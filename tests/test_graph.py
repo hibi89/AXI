@@ -61,3 +61,40 @@ class Graph(unittest.TestCase):
                          [True, True, True, False, False])
         with self.assertRaises(ValueError):
             operate(args)
+
+    def test_process_exit_after_write(self):
+        import subprocess
+        import sys
+        from axi.storage import exclusive
+        run = submit(self.task)
+        execute(run, solve_settlement)
+        name = extract(run)["node"]
+        verify(name, 1)
+        change(name, 1, "promote", "test")
+        path = Path(write_package(name)["file"])
+        run = submit(self.task)
+        code = """
+import os, sys
+from pathlib import Path
+from argparse import Namespace
+import axi.storage as store
+from axi.node import operate
+original = store.Broker.execute
+def stop(*args):
+    original(*args)
+    os._exit(55)
+store.Broker.execute = stop
+operate(Namespace(op="run", file=Path(sys.argv[1]), run_id=sys.argv[2]))
+"""
+        child = subprocess.run([sys.executable, "-I", "-c", code, path, run], timeout=15)
+        self.assertEqual(child.returncode, 55)
+        self.assertEqual(report(run)["events"][-1]["state"], "EVALUATING")
+        args = Namespace(op="run", file=path, run_id=run, resume=True)
+        with exclusive(run), self.assertRaises(OSError):
+            operate(args)
+        output = Path(".axi/workspaces") / run / self.task["output_schema"]["path"]
+        before = output.stat().st_mtime_ns
+        result = operate(args)
+        self.assertEqual(result["events"][-1]["state"], "COMPLETED")
+        self.assertEqual(before, output.stat().st_mtime_ns)
+        self.assertTrue(all(step["restored"] for step in result["events"][-2]["detail"]["steps"]))

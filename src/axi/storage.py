@@ -118,7 +118,40 @@ def report(run):
     return {"run_id": run, "events": events}
 
 
+@contextmanager
+def exclusive(run):
+    require(type(run) is str and len(run) == 32 and all(x in "0123456789abcdef" for x in run),
+            "invalid run")
+    locks = safe_dir(safe_dir(Path(".axi")) / "locks")
+    name = locks / run
+    if os.path.lexists(name):
+        info = name.lstat()
+        require(stat.S_ISREG(info.st_mode) and info.st_nlink == 1
+                and not getattr(info, "st_file_attributes", 0) & 1024, "lock file")
+    with name.open("a+b") as handle:
+        handle.seek(0)
+        if os.name == "nt":
+            import msvcrt
+            msvcrt.locking(handle.fileno(), msvcrt.LK_NBLCK, 1)
+        else:
+            import fcntl
+            fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        yield
+
+
+def matches(path, data):
+    info = path.lstat()
+    return (stat.S_ISREG(info.st_mode) and info.st_nlink == 1
+            and not getattr(info, "st_file_attributes", 0) & 1024
+            and info.st_size == len(data) and path.read_bytes() == data)
+
+
 def execute(run, solve, model=None, *, resume=False, lock=None):
+    with exclusive(run):
+        return _claimed(run, solve, model, resume, lock)
+
+
+def _claimed(run, solve, model, resume, lock):
     with ledger() as db:
         db.execute("BEGIN IMMEDIATE")
         row = db.execute("SELECT spec,hash FROM tasks WHERE id=?", (run,)).fetchone()
@@ -128,7 +161,7 @@ def execute(run, solve, model=None, *, resume=False, lock=None):
         state = db.execute("SELECT state FROM receipts WHERE id=? ORDER BY seq DESC LIMIT 1",
                            (run,)).fetchone()[0]
         if resume:
-            require(lock and state in ("RUNNING", "FAILED"), "not recoverable")
+            require(lock and state in ("RUNNING", "FAILED", "EVALUATING"), "not recoverable")
             original = db.execute("SELECT detail FROM receipts WHERE id=? AND state='RUNNING' "
                                   "ORDER BY seq LIMIT 1", (run,)).fetchone()
             require(original and parse(original[0]).get("package") == digest(lock), "lock mismatch")
@@ -146,16 +179,20 @@ def execute(run, solve, model=None, *, resume=False, lock=None):
         with ledger() as db:
             record(db, run, "EVALUATING", metrics)
         path = task["output_schema"]["path"]
-        sha = Broker(root, task).execute("scratch-write", path, result)
-        require(hashlib.sha256((root / path).read_bytes()).hexdigest() == sha, "output mismatch")
+        raw = canonical(result).encode()
+        try:
+            sha = Broker(root, task).execute("scratch-write", path, result)
+        except FileExistsError:
+            if not resume:
+                raise
+            sha = digest(result)
+        require(matches(root / path, raw), "output mismatch")
         objects = safe_dir(Path(".axi/objects"))
         try:
             publish(objects, sha, canonical(result).encode())
         except FileExistsError:
             existing = objects / sha
-            require(not existing.is_symlink() and existing.is_file()
-                    and existing.stat().st_size <= 1048576
-                    and existing.read_bytes() == canonical(result).encode(), "object conflict")
+            require(matches(existing, raw), "object conflict")
         with ledger() as db:
             record(db, run, "HOLD" if metrics.get("decision") == "HOLD" else "COMPLETED", {"artifact": sha, "path": path})
     except Exception as exc:
