@@ -1,0 +1,368 @@
+[
+  {
+    "id": "stock-reservation",
+    "request": "Given integer stock and units, return remaining stock for a positive available order, else null.",
+    "split": "development",
+    "inputs": [
+      "stock",
+      "units"
+    ]
+  },
+  {
+    "id": "customer-create",
+    "request": "Return HTTP 409 when email already exists in emails ignoring case and outer spaces on email only. Otherwise return 201. emails is normalized.",
+    "split": "development",
+    "inputs": [
+      "email",
+      "emails"
+    ]
+  },
+  {
+    "id": "version-patch",
+    "request": "If expected matches revision, merge incoming object patch into record with incoming precedence. Otherwise return null.",
+    "split": "development",
+    "inputs": [
+      "expected",
+      "revision",
+      "record",
+      "patch"
+    ]
+  },
+  {
+    "id": "retention",
+    "request": "Keep records whose deleted_at is null or strictly later than cutoff. Return their ids in input order.",
+    "split": "development",
+    "inputs": [
+      "records",
+      "cutoff"
+    ]
+  },
+  {
+    "id": "invoice",
+    "request": "Total invoice lines in cents using qty times price. Empty lines cost zero.",
+    "split": "development",
+    "inputs": [
+      "lines"
+    ]
+  },
+  {
+    "id": "page-window",
+    "request": "Return items for 1-based page with size elements. Invalid page or size returns null.",
+    "split": "development",
+    "inputs": [
+      "items",
+      "size",
+      "page"
+    ]
+  },
+  {
+    "id": "unicode-label",
+    "request": "Trim outer whitespace from text and collapse all internal whitespace runs into a single space.",
+    "split": "development",
+    "inputs": [
+      "text"
+    ]
+  },
+  {
+    "id": "indexed-lookup",
+    "request": "Return sku value from catalog or fallback if key missing. Preserve zero.",
+    "split": "development",
+    "inputs": [
+      "catalog",
+      "sku",
+      "fallback"
+    ]
+  },
+  {
+    "id": "shipment-order",
+    "request": "Return sorted unique nonempty tags across all shipments, each shipment has a tags array.",
+    "split": "development",
+    "inputs": [
+      "shipments"
+    ]
+  },
+  {
+    "id": "retry-delay",
+    "request": "Compute exponential retry delay in seconds: base doubled attempt times, capped at ceiling. attempt is 0..10.",
+    "split": "development",
+    "inputs": [
+      "base",
+      "attempt",
+      "ceiling"
+    ]
+  },
+  {
+    "id": "required-fields",
+    "request": "Return required key names missing from body or set to null in required order. Empty string is present.",
+    "split": "development",
+    "inputs": [
+      "required",
+      "body"
+    ]
+  },
+  {
+    "id": "session",
+    "request": "A session is usable if not disabled and start <= now < expiry. Return a boolean.",
+    "split": "development",
+    "inputs": [
+      "start",
+      "expiry",
+      "now",
+      "disabled"
+    ]
+  },
+  {
+    "id": "public-view",
+    "request": "Project person onto allow names that exist, excluding all others.",
+    "split": "development",
+    "inputs": [
+      "person",
+      "allow"
+    ]
+  },
+  {
+    "id": "orphan-check",
+    "request": "Return child ids whose parent key is not contained in parents.",
+    "split": "development",
+    "inputs": [
+      "children",
+      "parents"
+    ]
+  },
+  {
+    "id": "payment-kind",
+    "request": "Given integer due and paid, return over, exact, or short.",
+    "split": "development",
+    "inputs": [
+      "due",
+      "paid"
+    ]
+  },
+  {
+    "id": "queue-head",
+    "request": "Return first waiting job id in queue, or null. State field is state.",
+    "split": "development",
+    "inputs": [
+      "queue"
+    ]
+  },
+  {
+    "id": "bucket-count",
+    "request": "Return an object counting occurrences for every string in codes.",
+    "split": "development",
+    "inputs": [
+      "codes"
+    ]
+  },
+  {
+    "id": "plan-quota",
+    "request": "Return allowed if integer used plus cost is at most limit; otherwise return blocked. cost must be nonnegative or return invalid.",
+    "split": "development",
+    "inputs": [
+      "used",
+      "cost",
+      "limit"
+    ]
+  },
+  {
+    "id": "slug-prefix",
+    "request": "Build a path from slash-trimmed prefix and key joined by one slash. Ignore empty parts.",
+    "split": "development",
+    "inputs": [
+      "prefix",
+      "key"
+    ]
+  },
+  {
+    "id": "refund",
+    "request": "Return total positive amount of negative entries in ledger.",
+    "split": "development",
+    "inputs": [
+      "ledger"
+    ]
+  },
+  {
+    "id": "median-latency",
+    "request": "Compute the lower median of integer samples or null when empty.",
+    "split": "validation",
+    "inputs": [
+      "samples"
+    ]
+  },
+  {
+    "id": "interval-collision",
+    "request": "Return whether positive length half-open booking [start,end) overlaps any pair [a,b) in reserved.",
+    "split": "validation",
+    "inputs": [
+      "start",
+      "end",
+      "reserved"
+    ]
+  },
+  {
+    "id": "http-cache",
+    "request": "Return 304 for a matching non-null etag and supplied validator, otherwise 200.",
+    "split": "validation",
+    "inputs": [
+      "etag",
+      "validator"
+    ]
+  },
+  {
+    "id": "batch-chunks",
+    "request": "Split items into nonempty sequential chunks of positive integer size, retaining final partial chunk.",
+    "split": "validation",
+    "inputs": [
+      "items",
+      "size"
+    ]
+  },
+  {
+    "id": "rate-window",
+    "request": "Count request timestamps in times in the interval (now-width, now].",
+    "split": "validation",
+    "inputs": [
+      "times",
+      "now",
+      "width"
+    ]
+  },
+  {
+    "id": "delivery-days",
+    "request": "Given an ISO weekday start (1 Monday .. 7 Sunday), count weekdays in the following days calendar days excluding start.",
+    "split": "validation",
+    "inputs": [
+      "start",
+      "days"
+    ]
+  },
+  {
+    "id": "event-gap",
+    "request": "Return sorted missing integers between minimum and maximum ids, or [] when empty. ids span at most 100.",
+    "split": "validation",
+    "inputs": [
+      "ids"
+    ]
+  },
+  {
+    "id": "currency-round",
+    "request": "For nonnegative cents, apply basis points bp rounded half up to whole cents. 10000 bp equals 100%.",
+    "split": "validation",
+    "inputs": [
+      "cents",
+      "bp"
+    ]
+  },
+  {
+    "id": "idempotency",
+    "request": "Given object prior mapping keys to values, key and value, return apply for unseen, replay for identical, conflict otherwise.",
+    "split": "validation",
+    "inputs": [
+      "prior",
+      "key",
+      "value"
+    ]
+  },
+  {
+    "id": "schema-rename",
+    "request": "Rename field old to new in record. If both exist with different values return null. old and new are distinct.",
+    "split": "validation",
+    "inputs": [
+      "old",
+      "new",
+      "record"
+    ]
+  },
+  {
+    "id": "tenant-join",
+    "request": "For each ticket in order return the name of its matching user or null. Match both tenant and ticket.owner to user.id from users.",
+    "split": "public_regression",
+    "inputs": [
+      "tickets",
+      "users"
+    ]
+  },
+  {
+    "id": "weighted-average",
+    "request": "Compute floor weighted mean for entries with positive weight using integer value and weight. Return null if none.",
+    "split": "public_regression",
+    "inputs": [
+      "entries"
+    ]
+  },
+  {
+    "id": "inventory-transfer",
+    "request": "Transfer positive amount from source to target only if source covers it and target capacity cap is not exceeded. Return the two updated balances as an array, or the originals on failure.",
+    "split": "public_regression",
+    "inputs": [
+      "source",
+      "target",
+      "amount",
+      "cap"
+    ]
+  },
+  {
+    "id": "journal-balance",
+    "request": "Return true only when lines is nonempty, debits sum to credits and each line has one positive side and one zero side. Fields debit and credit.",
+    "split": "public_regression",
+    "inputs": [
+      "lines"
+    ]
+  },
+  {
+    "id": "feature-rollout",
+    "request": "Given integer user, percent 0..100, allow and deny arrays of user ids, return a boolean. Deny overrides allow, then default is user modulo 100 strictly below percent.",
+    "split": "public_regression",
+    "inputs": [
+      "user",
+      "allow",
+      "deny",
+      "percent"
+    ]
+  },
+  {
+    "id": "availability",
+    "request": "Given an array of replicas with zone and healthy boolean, return true when at least two distinct zones contain healthy replicas.",
+    "split": "public_regression",
+    "inputs": [
+      "replicas"
+    ]
+  },
+  {
+    "id": "stable-rank",
+    "request": "Return the ids of participants with the highest score, preserving input order; empty array when none.",
+    "split": "public_regression",
+    "inputs": [
+      "participants"
+    ]
+  },
+  {
+    "id": "backlog-drain",
+    "request": "Given nonnegative backlog, arrivals and capacity per minute, return minutes to empty with simultaneous arrivals, or null if impossible. Empty needs zero.",
+    "split": "public_regression",
+    "inputs": [
+      "backlog",
+      "arrivals",
+      "capacity"
+    ]
+  },
+  {
+    "id": "reconciliation",
+    "request": "Return sorted keys in either object bank or book that are missing from one side or differ in value. Preserve distinction between null and absent.",
+    "split": "public_regression",
+    "inputs": [
+      "bank",
+      "book"
+    ]
+  },
+  {
+    "id": "delivery-route",
+    "request": "Return the first provider name whose regions contain region and whose max_weight covers weight; otherwise return unserved.",
+    "split": "public_regression",
+    "inputs": [
+      "region",
+      "weight",
+      "providers"
+    ]
+  }
+]

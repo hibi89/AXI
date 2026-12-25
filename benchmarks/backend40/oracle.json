@@ -1,0 +1,1100 @@
+{
+  "stock-reservation": [
+    [
+      {
+        "stock": 9,
+        "units": 4
+      },
+      5
+    ],
+    [
+      {
+        "stock": 1,
+        "units": 2
+      },
+      null
+    ],
+    [
+      {
+        "stock": 9,
+        "units": 0
+      },
+      null
+    ]
+  ],
+  "customer-create": [
+    [
+      {
+        "email": " Ada@A.IO ",
+        "emails": [
+          "ada@a.io"
+        ]
+      },
+      409
+    ],
+    [
+      {
+        "email": "new",
+        "emails": []
+      },
+      201
+    ]
+  ],
+  "version-patch": [
+    [
+      {
+        "expected": 2,
+        "revision": 2,
+        "record": {
+          "x": 1,
+          "y": 7
+        },
+        "patch": {
+          "x": 3
+        }
+      },
+      {
+        "x": 3,
+        "y": 7
+      }
+    ],
+    [
+      {
+        "expected": 0,
+        "revision": 1,
+        "record": {},
+        "patch": {}
+      },
+      null
+    ]
+  ],
+  "retention": [
+    [
+      {
+        "records": [
+          {
+            "id": 1,
+            "deleted_at": null
+          },
+          {
+            "id": 2,
+            "deleted_at": 5
+          },
+          {
+            "id": 3,
+            "deleted_at": 6
+          }
+        ],
+        "cutoff": 5
+      },
+      [
+        1,
+        3
+      ]
+    ],
+    [
+      {
+        "records": [],
+        "cutoff": 0
+      },
+      []
+    ]
+  ],
+  "invoice": [
+    [
+      {
+        "lines": [
+          {
+            "qty": 3,
+            "price": 5
+          },
+          {
+            "qty": 2,
+            "price": 7
+          }
+        ]
+      },
+      29
+    ],
+    [
+      {
+        "lines": []
+      },
+      0
+    ]
+  ],
+  "page-window": [
+    [
+      {
+        "items": [
+          1,
+          2,
+          3
+        ],
+        "size": 2,
+        "page": 2
+      },
+      [
+        3
+      ]
+    ],
+    [
+      {
+        "items": [],
+        "page": 0,
+        "size": 2
+      },
+      null
+    ],
+    [
+      {
+        "items": [
+          3
+        ],
+        "page": 1,
+        "size": 0
+      },
+      null
+    ]
+  ],
+  "unicode-label": [
+    [
+      {
+        "text": "  가\t  나\n다 "
+      },
+      "가 나 다"
+    ],
+    [
+      {
+        "text": "  "
+      },
+      ""
+    ]
+  ],
+  "indexed-lookup": [
+    [
+      {
+        "catalog": {
+          "x": 0
+        },
+        "sku": "x",
+        "fallback": 9
+      },
+      0
+    ],
+    [
+      {
+        "catalog": {},
+        "sku": "y",
+        "fallback": 4
+      },
+      4
+    ]
+  ],
+  "shipment-order": [
+    [
+      {
+        "shipments": [
+          {
+            "tags": [
+              "b",
+              "",
+              "a"
+            ]
+          },
+          {
+            "tags": [
+              "b",
+              "c"
+            ]
+          }
+        ]
+      },
+      [
+        "a",
+        "b",
+        "c"
+      ]
+    ],
+    [
+      {
+        "shipments": []
+      },
+      []
+    ]
+  ],
+  "retry-delay": [
+    [
+      {
+        "base": 3,
+        "attempt": 2,
+        "ceiling": 10
+      },
+      10
+    ],
+    [
+      {
+        "base": 3,
+        "attempt": 0,
+        "ceiling": 10
+      },
+      3
+    ]
+  ],
+  "required-fields": [
+    [
+      {
+        "required": [
+          "b",
+          "a",
+          "c"
+        ],
+        "body": {
+          "a": null,
+          "c": ""
+        }
+      },
+      [
+        "b",
+        "a"
+      ]
+    ],
+    [
+      {
+        "required": [
+          "x"
+        ],
+        "body": {
+          "x": false
+        }
+      },
+      []
+    ]
+  ],
+  "session": [
+    [
+      {
+        "start": 5,
+        "expiry": 8,
+        "now": 5,
+        "disabled": false
+      },
+      true
+    ],
+    [
+      {
+        "start": 5,
+        "expiry": 8,
+        "now": 8,
+        "disabled": false
+      },
+      false
+    ],
+    [
+      {
+        "start": 5,
+        "expiry": 8,
+        "now": 6,
+        "disabled": true
+      },
+      false
+    ]
+  ],
+  "public-view": [
+    [
+      {
+        "person": {
+          "a": 1,
+          "b": 2
+        },
+        "allow": [
+          "c",
+          "b"
+        ]
+      },
+      {
+        "b": 2
+      }
+    ],
+    [
+      {
+        "person": {
+          "a": 1
+        },
+        "allow": []
+      },
+      {}
+    ]
+  ],
+  "orphan-check": [
+    [
+      {
+        "children": [
+          {
+            "id": 8,
+            "parent": 2
+          },
+          {
+            "id": 3,
+            "parent": 1
+          }
+        ],
+        "parents": [
+          1
+        ]
+      },
+      [
+        8
+      ]
+    ],
+    [
+      {
+        "children": [
+          {
+            "id": 9,
+            "parent": 1
+          }
+        ],
+        "parents": [
+          1
+        ]
+      },
+      []
+    ]
+  ],
+  "payment-kind": [
+    [
+      {
+        "due": 9,
+        "paid": 11
+      },
+      "over"
+    ],
+    [
+      {
+        "due": 10,
+        "paid": 10
+      },
+      "exact"
+    ],
+    [
+      {
+        "due": 4,
+        "paid": 1
+      },
+      "short"
+    ]
+  ],
+  "queue-head": [
+    [
+      {
+        "queue": [
+          {
+            "id": 1,
+            "state": "done"
+          },
+          {
+            "id": 9,
+            "state": "waiting"
+          },
+          {
+            "id": 3,
+            "state": "waiting"
+          }
+        ]
+      },
+      9
+    ],
+    [
+      {
+        "queue": []
+      },
+      null
+    ]
+  ],
+  "bucket-count": [
+    [
+      {
+        "codes": [
+          "a",
+          "b",
+          "a"
+        ]
+      },
+      {
+        "a": 2,
+        "b": 1
+      }
+    ],
+    [
+      {
+        "codes": []
+      },
+      {}
+    ]
+  ],
+  "plan-quota": [
+    [
+      {
+        "used": 3,
+        "cost": 2,
+        "limit": 5
+      },
+      "allowed"
+    ],
+    [
+      {
+        "used": 4,
+        "cost": 2,
+        "limit": 5
+      },
+      "blocked"
+    ],
+    [
+      {
+        "used": 4,
+        "cost": -1,
+        "limit": 5
+      },
+      "invalid"
+    ]
+  ],
+  "slug-prefix": [
+    [
+      {
+        "prefix": "/abc/",
+        "key": "//def"
+      },
+      "abc/def"
+    ],
+    [
+      {
+        "prefix": "",
+        "key": "k/"
+      },
+      "k"
+    ]
+  ],
+  "refund": [
+    [
+      {
+        "ledger": [
+          4,
+          -3,
+          -8,
+          0
+        ]
+      },
+      11
+    ],
+    [
+      {
+        "ledger": [
+          8
+        ]
+      },
+      0
+    ]
+  ],
+  "median-latency": [
+    [
+      {
+        "samples": [
+          10,
+          2,
+          3,
+          4
+        ]
+      },
+      3
+    ],
+    [
+      {
+        "samples": [
+          2,
+          9,
+          4
+        ]
+      },
+      4
+    ],
+    [
+      {
+        "samples": []
+      },
+      null
+    ]
+  ],
+  "interval-collision": [
+    [
+      {
+        "start": 1,
+        "end": 4,
+        "reserved": [
+          [
+            4,
+            6
+          ]
+        ]
+      },
+      false
+    ],
+    [
+      {
+        "start": 2,
+        "end": 4,
+        "reserved": [
+          [
+            1,
+            3
+          ]
+        ]
+      },
+      true
+    ]
+  ],
+  "http-cache": [
+    [
+      {
+        "etag": "a",
+        "validator": "a"
+      },
+      304
+    ],
+    [
+      {
+        "etag": null,
+        "validator": null
+      },
+      200
+    ],
+    [
+      {
+        "etag": "b",
+        "validator": "a"
+      },
+      200
+    ]
+  ],
+  "batch-chunks": [
+    [
+      {
+        "items": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "size": 2
+      },
+      [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          5
+        ]
+      ]
+    ],
+    [
+      {
+        "items": [],
+        "size": 1
+      },
+      []
+    ]
+  ],
+  "rate-window": [
+    [
+      {
+        "times": [
+          0,
+          1,
+          4,
+          5,
+          6
+        ],
+        "now": 5,
+        "width": 4
+      },
+      2
+    ],
+    [
+      {
+        "times": [],
+        "now": 3,
+        "width": 2
+      },
+      0
+    ]
+  ],
+  "delivery-days": [
+    [
+      {
+        "start": 5,
+        "days": 3
+      },
+      1
+    ],
+    [
+      {
+        "start": 7,
+        "days": 7
+      },
+      5
+    ],
+    [
+      {
+        "start": 1,
+        "days": 0
+      },
+      0
+    ]
+  ],
+  "event-gap": [
+    [
+      {
+        "ids": [
+          5,
+          1,
+          2,
+          2
+        ]
+      },
+      [
+        3,
+        4
+      ]
+    ],
+    [
+      {
+        "ids": []
+      },
+      []
+    ]
+  ],
+  "currency-round": [
+    [
+      {
+        "cents": 15,
+        "bp": 1000
+      },
+      2
+    ],
+    [
+      {
+        "cents": 14,
+        "bp": 1000
+      },
+      1
+    ],
+    [
+      {
+        "cents": 1,
+        "bp": 5000
+      },
+      1
+    ]
+  ],
+  "idempotency": [
+    [
+      {
+        "prior": {},
+        "key": "k",
+        "value": null
+      },
+      "apply"
+    ],
+    [
+      {
+        "prior": {
+          "k": 1
+        },
+        "key": "k",
+        "value": 2
+      },
+      "conflict"
+    ],
+    [
+      {
+        "prior": {
+          "k": 0
+        },
+        "key": "k",
+        "value": 0
+      },
+      "replay"
+    ]
+  ],
+  "schema-rename": [
+    [
+      {
+        "old": "x",
+        "new": "y",
+        "record": {
+          "x": 8,
+          "z": 2
+        }
+      },
+      {
+        "y": 8,
+        "z": 2
+      }
+    ],
+    [
+      {
+        "old": "x",
+        "new": "y",
+        "record": {
+          "x": 8,
+          "y": 7
+        }
+      },
+      null
+    ],
+    [
+      {
+        "old": "x",
+        "new": "y",
+        "record": {
+          "y": 7
+        }
+      },
+      {
+        "y": 7
+      }
+    ]
+  ],
+  "tenant-join": [
+    [
+      {
+        "tickets": [
+          {
+            "tenant": "a",
+            "owner": 1
+          },
+          {
+            "tenant": "b",
+            "owner": 2
+          }
+        ],
+        "users": [
+          {
+            "tenant": "b",
+            "id": 1,
+            "name": "bad"
+          },
+          {
+            "tenant": "a",
+            "id": 1,
+            "name": "ok"
+          }
+        ]
+      },
+      [
+        "ok",
+        null
+      ]
+    ],
+    [
+      {
+        "tickets": [],
+        "users": []
+      },
+      []
+    ]
+  ],
+  "weighted-average": [
+    [
+      {
+        "entries": [
+          {
+            "weight": 2,
+            "value": 8
+          },
+          {
+            "weight": 1,
+            "value": 1
+          },
+          {
+            "weight": -1,
+            "value": 10
+          }
+        ]
+      },
+      5
+    ],
+    [
+      {
+        "entries": []
+      },
+      null
+    ]
+  ],
+  "inventory-transfer": [
+    [
+      {
+        "source": 8,
+        "target": 1,
+        "amount": 3,
+        "cap": 4
+      },
+      [
+        5,
+        4
+      ]
+    ],
+    [
+      {
+        "source": 1,
+        "target": 0,
+        "amount": 2,
+        "cap": 4
+      },
+      [
+        1,
+        0
+      ]
+    ],
+    [
+      {
+        "source": 8,
+        "target": 4,
+        "amount": 1,
+        "cap": 4
+      },
+      [
+        8,
+        4
+      ]
+    ]
+  ],
+  "journal-balance": [
+    [
+      {
+        "lines": [
+          {
+            "debit": 5,
+            "credit": 0
+          },
+          {
+            "debit": 0,
+            "credit": 5
+          }
+        ]
+      },
+      true
+    ],
+    [
+      {
+        "lines": [
+          {
+            "debit": 5,
+            "credit": 5
+          }
+        ]
+      },
+      false
+    ],
+    [
+      {
+        "lines": []
+      },
+      false
+    ]
+  ],
+  "feature-rollout": [
+    [
+      {
+        "user": 9,
+        "allow": [
+          9
+        ],
+        "deny": [
+          9
+        ],
+        "percent": 90
+      },
+      false
+    ],
+    [
+      {
+        "user": 50,
+        "allow": [
+          50
+        ],
+        "deny": [],
+        "percent": 0
+      },
+      true
+    ],
+    [
+      {
+        "user": 105,
+        "allow": [],
+        "deny": [],
+        "percent": 5
+      },
+      false
+    ]
+  ],
+  "availability": [
+    [
+      {
+        "replicas": [
+          {
+            "zone": "a",
+            "healthy": true
+          },
+          {
+            "zone": "a",
+            "healthy": true
+          },
+          {
+            "zone": "b",
+            "healthy": false
+          }
+        ]
+      },
+      false
+    ],
+    [
+      {
+        "replicas": [
+          {
+            "zone": "a",
+            "healthy": true
+          },
+          {
+            "zone": "b",
+            "healthy": true
+          }
+        ]
+      },
+      true
+    ]
+  ],
+  "stable-rank": [
+    [
+      {
+        "participants": [
+          {
+            "id": 2,
+            "score": 9
+          },
+          {
+            "id": 1,
+            "score": 9
+          },
+          {
+            "id": 5,
+            "score": 2
+          }
+        ]
+      },
+      [
+        2,
+        1
+      ]
+    ],
+    [
+      {
+        "participants": []
+      },
+      []
+    ]
+  ],
+  "backlog-drain": [
+    [
+      {
+        "backlog": 7,
+        "arrivals": 1,
+        "capacity": 4
+      },
+      3
+    ],
+    [
+      {
+        "backlog": 5,
+        "arrivals": 3,
+        "capacity": 3
+      },
+      null
+    ],
+    [
+      {
+        "backlog": 0,
+        "arrivals": 4,
+        "capacity": 2
+      },
+      0
+    ]
+  ],
+  "reconciliation": [
+    [
+      {
+        "bank": {
+          "a": 1,
+          "b": null,
+          "c": 7
+        },
+        "book": {
+          "a": 1,
+          "c": 3,
+          "d": 1
+        }
+      },
+      [
+        "b",
+        "c",
+        "d"
+      ]
+    ],
+    [
+      {
+        "bank": {},
+        "book": {}
+      },
+      []
+    ]
+  ],
+  "delivery-route": [
+    [
+      {
+        "region": "west",
+        "weight": 4,
+        "providers": [
+          {
+            "name": "X",
+            "regions": [
+              "east"
+            ],
+            "max_weight": 10
+          },
+          {
+            "name": "Y",
+            "regions": [
+              "west"
+            ],
+            "max_weight": 4
+          }
+        ]
+      },
+      "Y"
+    ],
+    [
+      {
+        "region": "east",
+        "weight": 1,
+        "providers": []
+      },
+      "unserved"
+    ]
+  ]
+}
