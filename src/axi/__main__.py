@@ -49,6 +49,13 @@ def main(argv=None):
         sub.add_argument("version", type=int)
         if action != "verify":
             sub.add_argument("--reason", required=True)
+    node = commands.add_parser("node").add_subparsers(dest="op", required=True)
+    node.add_parser("export").add_argument("name")
+    for action in ("inspect", "validate", "run"):
+        sub = node.add_parser(action)
+        sub.add_argument("file", type=Path)
+        if action == "run":
+            sub.add_argument("run_id")
     args = cli.parse_args(argv)
     try:
         if args.command == "doctor":
@@ -72,6 +79,9 @@ def main(argv=None):
                 result = registry.verify(args.node, args.version)
             else:
                 result = registry.change(args.node, args.version, args.op, args.reason)
+        elif args.command == "node":
+            from .node import operate
+            result = operate(args)
         elif args.command == "task":
             with args.spec.open("rb") as source:
                 raw = source.read(65537)

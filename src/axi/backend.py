@@ -52,13 +52,19 @@ def candidate(case, model, retry=False):
             prompt += " Recheck the key against the requested identity and the JSON schema."
 
 
-def solve_settlement(t, model=None):
+def check_contract(t):
+    require(t["family"] == "backend.settlement" and not t["input_refs"], "family or dependencies")
     case = t["case"]
     require(t["objective"] == "settlement.v1" and t["evaluator_version"] == "settlement.v1"
             and len(t["requirements"]) == 1
             and t["requirements"][0] == dict(id="R1", text="settlement.v1", weight=100,
                                              critical=True, acceptance_ref="settlement.v1"),
             "unsupported settlement contract")
+
+
+def solve_settlement(t, model=None):
+    check_contract(t)
+    case = t["case"]
     if model is None:
         from .registry import route
         match = route(t)
