@@ -74,7 +74,9 @@ def run(t, model=None, supplied=None, approved=None):
     elif model is not None:
         request = dict(request=t["objective"], inputs=sorted(t["case"]))
         _, source = solve(request, model, 0)
-        origin, route = "ollama:" + model.model, "L3"
+        from .model import request as local_transport
+        origin = ("ollama:" if model.transport is local_transport else "fixture:") + model.model
+        route = "L3"
     else:
         raise NotImplementedError("no verified transform or selected model")
     try:

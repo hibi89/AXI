@@ -37,8 +37,10 @@ def prompt(request):
             "Inputs are variables: " + ", ".join(request["inputs"]) + ". Task: " + request["request"])
 
 
-def solve(request, model, retries):
+def solve(request, model, retries, context=None):
     text = prompt(request)
+    if context:
+        text += " Prior approved expression (data only): " + canonical(context)
     for attempt in range(1 + retries):
         try:
             answer = model.generate(text)
@@ -79,11 +81,13 @@ def validate_suite(requests, oracle):
                 "oracle signature")
 
 
-def measure(request, probes, mode, reference, model_name, arm, provider):
+def measure(request, probes, mode, reference, model_name, arm, provider, entries=None, cache=None):
+    from . import arms
     task_id = request["id"]
     model = None
     result = dict(id=task_id, split=request["split"], passed=0, probes=len(probes),
                   errors=[], status="FAILED", usage=[], candidate_hash=None)
+    result.update(arm=arm if mode != "deterministic" else None, route=None)
     if mode == "model" and not model_name:
         result.update(status="NOT_RUN", errors=["no model selected"], usage=None,
                       wall_ns=None, cpu_ns=None, python_peak_bytes=None)
@@ -94,20 +98,33 @@ def measure(request, probes, mode, reference, model_name, arm, provider):
     if profile:
         tracemalloc.start()
     try:
-        if mode == "model":
+        hit = arms.find(request, entries or {}) if arm in arms.ARMS[2:] else None
+        if hit:
+            arms.preflight(hit, probes)
+            result.update(experience=digest(hit), provenance=hit["origin"])
+        if hit and arm in arms.ARMS[3:]:
+            program, source, result["route"] = arms.choose(hit, arm, cache if cache is not None else {})
+        elif mode == "model":
             model = provider(model_name, limit=2)
-            program, source = solve(request, model, int(arm == "B1"))
+            result["route"] = "model-context" if hit else "model"
+            program, source = solve(request, model, int(arm != "B0"), hit["plan"] if hit else None)
+        elif mode == "replay":
+            result.update(status="NOT_RUN", errors=["no eligible development experience"])
+            return result
         else:
             source = reference[task_id]
             program = Program(source)
+            result["route"] = "reference"
         result["candidate_hash"] = digest(source)
         result["passed"], result["errors"] = score(program, probes)
+        if hit:
+            arms.authorize(hit)
         if not result["errors"]:
             result["status"] = "PASS"
     except ERRORS as exc:
         result["errors"].append(str(exc) if isinstance(exc, ModelError) else type(exc).__name__)
     finally:
-        result["usage"] = model.history if model else []
+        result["usage"] = model.history if model else None if result["status"] == "NOT_RUN" else []
         result["cpu_ns"] = time.process_time_ns() - cpu
         result["wall_ns"] = time.perf_counter_ns() - started
         result["python_peak_bytes"] = tracemalloc.get_traced_memory()[1] if profile else None
@@ -117,7 +134,13 @@ def measure(request, probes, mode, reference, model_name, arm, provider):
 
 
 def run(root, mode, model_name, arm, source, repeats=3, seed=42, provider=Ollama):
-    require(arm in ("B0", "B1") and mode in ("model", "deterministic"), "unsupported mode")
+    from .arms import ARMS, freeze
+    require(mode in ("model", "deterministic", "replay") and arm in (*ARMS, "compare"), "mode")
+    if mode == "deterministic":
+        require(arm in ("B0", "B1"), "deterministic path has no model arms")
+    if mode == "replay":
+        require(arm in ("B3", "B4", "B5", "compare"), "unknown replay arm")
+    choices = (ARMS[3:] if mode == "replay" else ARMS) if arm == "compare" else (arm,)
     require(not model_name or mode == "model", "model in deterministic mode")
     require(1 <= repeats <= 5, "repetitions")
     requests, request_hash = read_file(root / "requests.json")
@@ -130,8 +153,11 @@ def run(root, mode, model_name, arm, source, repeats=3, seed=42, provider=Ollama
     run_id = uuid.uuid4().hex
     directory = safe_dir(safe_dir(Path(".axi")) / "runs") / run_id
     directory.mkdir(mode=0o700)
-    arm_label = arm if mode == "model" else None
+    arm_label = arm if mode != "deterministic" else None
+    entries = freeze(requests) if mode != "deterministic" and any(a in ARMS[2:] for a in choices) else {}
+    cache = {}
     manifest = dict(run_id=run_id, started=stamp(utc()), source=source, mode=mode,
+                    arms=list(choices) if arm_label else [], registry_hash=digest(entries),
                     arm=arm_label, model=model_name, python=sys.version.split()[0],
                     system=platform.system(), cpu_count=os.cpu_count(), split_hash=digest(requests),
                     request_hash=request_hash, oracle_hash=oracle_hash, reference_hash=ref_hash,
@@ -146,10 +172,14 @@ def run(root, mode, model_name, arm, source, repeats=3, seed=42, provider=Ollama
             order = list(requests)
             rng.shuffle(order)
             for request in order:
-                row = measure(request, oracle[request["id"]], mode, reference, model_name, arm, provider)
-                row["rep"] = rep
-                rows.append(row)
-                print(canonical(row), file=output, flush=True)
+                sequence = list(choices)
+                rng.shuffle(sequence)
+                for selected in sequence:
+                    row = measure(request, oracle[request["id"]], mode, reference,
+                                  model_name, selected, provider, entries, cache)
+                    row["rep"] = rep
+                    rows.append(row)
+                    print(canonical(row), file=output, flush=True)
     measured = [r for r in rows if r["status"] != "NOT_RUN"]
     peaks = [r["python_peak_bytes"] for r in measured if r["python_peak_bytes"] is not None]
     summary = dict(run_id=run_id, mode=mode, arm=arm_label, denominator=len(rows),
@@ -160,5 +190,21 @@ def run(root, mode, model_name, arm, source, repeats=3, seed=42, provider=Ollama
                    max_python_peak_bytes=max(peaks) if peaks else None,
                    model_calls=sum(len(r["usage"]) for r in measured) if measured else None,
                    domain_score=None, results_hash=digest(rows), ended=stamp(utc()))
+    if arm_label:
+        summary["groups"] = {k: group_stats([r for r in rows if r["arm"] == k]) for k in choices}
     publish(directory, "summary.md", ("# Backend40 public diagnostics\n\n" + canonical(summary)).encode())
     return summary
+
+
+def group_stats(rows):
+    measured = [r for r in rows if r["status"] != "NOT_RUN"]
+    calls = [c for r in measured for c in r["usage"]]
+    result = dict(attempted=len(measured), missing=len(rows)-len(measured),
+                  passed=sum(r["status"] == "PASS" for r in measured),
+                  errors=sum(r["status"] == "FAILED" for r in measured),
+                  calls=len(calls) if measured else None,
+                  median_ns=statistics.median(r["wall_ns"] for r in measured) if measured else None)
+    for field in ("prompt_tokens", "eval_tokens"):
+        values = [c[field] for c in calls]
+        result[field] = sum(values) if measured and None not in values else None
+    return result
