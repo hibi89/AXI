@@ -1,3 +1,9 @@
+## 백엔드 40개 공개 과제와 그래프 재사용 · 613f82d
+
+[최신 연구용 ZIP](packaging/AXI-613f82d.zip)을 새 디렉터리에 풀고 해당 위치에서 `python -I axi.pyz bench run --suite backend40 --arm B0 --mode deterministic --source 613f82decb694f86cb133613af4005469ee69fe3`을 실행한다. 기본 CLI·작업대는 [설치 안내](packaging/OFFLINE.md)를 따른다. 아래 과거 버전 예제의 명령도 이 ZIP에서 지원한다. 정산과 Backend40의 점수 및 데이터는 별개다.
+
+인계 후 우선순위는 비공개 미지 평가 및 독립 검증 분리, Backend40의 경험 기반 시험군 확장, 다른 네 분야 실험과 작업대 진행 중 제어다. 모델이 없는 경우 실제 모델 시험은 NOT_RUN으로 유지한다. 현재 결과는 검증된 공개 기준식의 실행 결과이며 임의 코드를 실행하지 않는다.
+
 ## 자료·절차 교차 검증판 · a3e344e
 
 [최신 ZIP](packaging/AXI-a3e344e.zip) · [자료 선택과 절차 재현](docs/ASSET_DEMO.md) · [검증 상태](STATUS.md). 새 폴더에서 진행한다. 스키마가 같은 기존 설치본의 업데이트 시 종료 후 .axi 전체를 먼저 백업한다. 자료 등록에 필요한 테이블은 첫 등록에서 생성된다. 이전 버전과의 왕복 검증은 d8f60e0 ↔ 7831e67 조합에서만 수행했다.
