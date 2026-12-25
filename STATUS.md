@@ -1,3 +1,11 @@
+## 2026-12-25 18:12 KST · 단일 시험군 수정
+
+[최신 Windows 연구용 ZIP](packaging/AXI-7831e67.zip) · [직접 실행과 설치](packaging/OFFLINE.md) · [정산 실험](reports/51759617537/summary.md)
+
+소스 7831e67a2ac9a3aecbae64aea759332022c3048a · [수정 검증](https://github.com/hibi89/AXI/actions/runs/51760713640). 이전 빌드는 bench run에서 B2–B5 중 하나만 선택해도 전체 조합을 실행했다. 선택한 시험군만 1회씩 실행하도록 수정하고 각 결과 파일이 40행인지 확인했다. 6개 시험군 × 3회는 bench compare에 한정한다. 압축본 82,605바이트, SHA-256 `a70aa344c04b15077d45b88b8b8445ef7f306b03c1c667c8f239810176d15a65`.
+
+보관 커밋 33dbc5b6c6aa65a8192376cb57d125ed22bc88a5 · [재검증](https://github.com/hibi89/AXI/actions/runs/51760825009). Windows 39/39, Linux 36건 통과와 3건 환경상 생략. 두 ZIP의 파일별 무결성 확인. Windows에서 d8f60e0 설치 → 합성 과제 실행 → 7831e67 설치 → 이전 영수증 대조 → 새 데모 → 직전 빌드 복귀 → 동일 영수증 대조와 데모 성공. 두 버전은 동일 스키마다. 다른 스키마로의 이전은 별도 검증이 필요하다.
+
 # AXI 연구 빌드 · 2026-12-25 18:09 KST
 
 [오프라인 ZIP](packaging/AXI-d8f60e0.zip) · [사용법](packaging/OFFLINE.md) · [정산 경로 비교](reports/51759617537/summary.md)
