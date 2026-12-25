@@ -1,0 +1,164 @@
+"""Offline benchmark harness. The provider interface receives no evaluator data."""
+import hashlib
+import os
+import platform
+import random
+import statistics
+import sys
+import time
+import tracemalloc
+import uuid
+from pathlib import Path
+
+from .bench import stamp, utc
+from .expression import FUNCTIONS, Program
+from .model import ModelError, Ollama
+from .node import bounded
+from .storage import safe_dir, publish
+from .task import canonical, digest, fields, parse, require
+
+SPLITS = {"development": 20, "validation": 10, "public_regression": 10}
+ERRORS = (ValueError, TypeError, SyntaxError, LookupError, ArithmeticError, RecursionError, ModelError)
+
+
+def read_file(path):
+    raw = bounded(path, 2 << 20).replace(b"\r\n", b"\n")
+    return parse(raw), hashlib.sha256(raw).hexdigest()
+
+
+def prompt(request):
+    return ("Implement one pure JSON transformation. Reply only with a JSON object with a single "
+            "string field expression. Use Python expression syntax: literals (None for null), "
+            "lists, dicts, indexing, slices, if/else, list and dict comprehensions, comparisons, "
+            "boolean expressions, integer + - * // %. No attributes, imports, generators, tuples "
+            "or keyword arguments. Call only: " + ", ".join(sorted(FUNCTIONS)) +
+            ". String and dictionary methods take the object first. distinct(seq) preserves order, "
+            "first(seq,default) returns the first element or default. merge(a,b) overlays b on a. "
+            "Inputs are variables: " + ", ".join(request["inputs"]) + ". Task: " + request["request"])
+
+
+def solve(request, model, retries):
+    text = prompt(request)
+    for attempt in range(1 + retries):
+        try:
+            answer = model.generate(text)
+            fields(answer, "expression")
+            candidate = Program(answer["expression"])
+            return candidate, answer["expression"]
+        except ERRORS:
+            if attempt == retries:
+                raise
+            text += " The previous response was not a valid plan. Return only the permitted expression."
+
+
+def score(program, probes):
+    correct = 0
+    errors = []
+    for index, (args, expected) in enumerate(probes):
+        try:
+            if canonical(program.run(args)) == canonical(expected):
+                correct += 1
+            else:
+                errors.append([index, "mismatch"])
+        except ERRORS as exc:
+            errors.append([index, type(exc).__name__])
+    return correct, errors
+
+
+def validate_suite(requests, oracle):
+    require(len(requests) == len(oracle) == 40, "40 unique contracts required")
+    require({r["id"] for r in requests} == set(oracle), "family ids")
+    for split, expected in SPLITS.items():
+        require(sum(r["split"] == split for r in requests) == expected, "split count")
+    for r in requests:
+        fields(r, "id split request inputs")
+        require(type(r["request"]) is str and r["request"].strip() and
+                type(r["inputs"]) is list and all(k.isidentifier() for k in r["inputs"]), "request")
+        probes = oracle[r["id"]]
+        require(len(probes) >= 2 and all(set(args) == set(r["inputs"]) for args, _ in probes),
+                "oracle signature")
+
+
+def measure(request, probes, mode, reference, model_name, arm, provider):
+    task_id = request["id"]
+    model = None
+    result = dict(id=task_id, split=request["split"], passed=0, probes=len(probes),
+                  errors=[], status="FAILED", usage=[], candidate_hash=None)
+    if mode == "model" and not model_name:
+        result.update(status="NOT_RUN", errors=["no model selected"], usage=None,
+                      wall_ns=None, cpu_ns=None, python_peak_bytes=None)
+        return result
+    started = time.perf_counter_ns()
+    cpu = time.process_time_ns()
+    profile = not tracemalloc.is_tracing()
+    if profile:
+        tracemalloc.start()
+    try:
+        if mode == "model":
+            model = provider(model_name, limit=2)
+            program, source = solve(request, model, int(arm == "B1"))
+        else:
+            source = reference[task_id]
+            program = Program(source)
+        result["candidate_hash"] = digest(source)
+        result["passed"], result["errors"] = score(program, probes)
+        if not result["errors"]:
+            result["status"] = "PASS"
+    except ERRORS as exc:
+        result["errors"].append(str(exc) if isinstance(exc, ModelError) else type(exc).__name__)
+    finally:
+        result["usage"] = model.history if model else []
+        result["cpu_ns"] = time.process_time_ns() - cpu
+        result["wall_ns"] = time.perf_counter_ns() - started
+        result["python_peak_bytes"] = tracemalloc.get_traced_memory()[1] if profile else None
+        if profile:
+            tracemalloc.stop()
+    return result
+
+
+def run(root, mode, model_name, arm, source, repeats=3, seed=42, provider=Ollama):
+    require(arm in ("B0", "B1") and mode in ("model", "deterministic"), "unsupported mode")
+    require(not model_name or mode == "model", "model in deterministic mode")
+    require(1 <= repeats <= 5, "repetitions")
+    requests, request_hash = read_file(root / "requests.json")
+    oracle, oracle_hash = read_file(root / "oracle.json")
+    validate_suite(requests, oracle)
+    reference, ref_hash = {}, None
+    if mode == "deterministic":
+        reference, ref_hash = read_file(root / "reference.json")
+        require(set(reference) == set(oracle), "incomplete reference")
+    run_id = uuid.uuid4().hex
+    directory = safe_dir(safe_dir(Path(".axi")) / "runs") / run_id
+    directory.mkdir(mode=0o700)
+    arm_label = arm if mode == "model" else None
+    manifest = dict(run_id=run_id, started=stamp(utc()), source=source, mode=mode,
+                    arm=arm_label, model=model_name, python=sys.version.split()[0],
+                    system=platform.system(), cpu_count=os.cpu_count(), split_hash=digest(requests),
+                    request_hash=request_hash, oracle_hash=oracle_hash, reference_hash=ref_hash,
+                    rubric="exact-json-v1", independent_holdout=False, seed=seed, repeats=repeats,
+                    calls_per_task=2, timeout_per_call=30, model_seed=42, max_predict=256,
+                    temperature=0, resource_scope="Python evaluator process; excludes Ollama, GPU and OS")
+    publish(directory, "manifest.json", canonical(manifest).encode())
+    rng = random.Random(seed)
+    rows = []
+    with (directory / "results.jsonl").open("x", encoding="utf8") as output:
+        for rep in range(repeats):
+            order = list(requests)
+            rng.shuffle(order)
+            for request in order:
+                row = measure(request, oracle[request["id"]], mode, reference, model_name, arm, provider)
+                row["rep"] = rep
+                rows.append(row)
+                print(canonical(row), file=output, flush=True)
+    measured = [r for r in rows if r["status"] != "NOT_RUN"]
+    peaks = [r["python_peak_bytes"] for r in measured if r["python_peak_bytes"] is not None]
+    summary = dict(run_id=run_id, mode=mode, arm=arm_label, denominator=len(rows),
+                   counts={s: sum(r["status"] == s for r in rows) for s in ("PASS", "FAILED", "NOT_RUN")},
+                   probes=sum(r["probes"] for r in rows), passed_probes=sum(r["passed"] for r in rows),
+                   median_ns=statistics.median(r["wall_ns"] for r in measured) if measured else None,
+                   total_cpu_ns=sum(r["cpu_ns"] for r in measured) if measured else None,
+                   max_python_peak_bytes=max(peaks) if peaks else None,
+                   model_calls=sum(len(r["usage"]) for r in measured) if measured else None,
+                   domain_score=None, results_hash=digest(rows), ended=stamp(utc()))
+    publish(directory, "summary.md", ("# Backend40 public diagnostics\n\n" + canonical(summary)).encode())
+    return summary

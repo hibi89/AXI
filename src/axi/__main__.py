@@ -41,10 +41,11 @@ def main(argv=None):
     commands.add_parser("report").add_argument("--run", dest="run_id", required=True)
     bench = commands.add_parser("bench")
     bench.add_argument("action", choices=["run", "compare"])
-    bench.add_argument("--suite", choices=["backend"], required=True)
+    bench.add_argument("--suite", choices=["backend", "backend40"], required=True)
     bench.add_argument("--arm", choices=["base", "B0", "B1", "B2", "B3", "B4", "B5"])
     bench.add_argument("--mode", choices=["model", "deterministic"], default="model")
     bench.add_argument("--model")
+    bench.add_argument("--corpus", type=Path, default=Path("benchmarks/backend40"))
     bench.add_argument("--source", default="UNVERIFIED")
     exp = commands.add_parser("experience").add_subparsers(dest="op", required=True)
     extract = exp.add_parser("extract")
@@ -90,6 +91,13 @@ def main(argv=None):
             result = dict(python=platform.python_version(), sqlite=sqlite3.sqlite_version,
                           system=platform.system(), offline=True, model="NOT_RUN")
         elif args.command == "bench":
+            if args.suite == "backend40":
+                from .backend40 import run as run40
+                require(args.action == "run" and args.arm in ("base", "B0", "B1"), "select B0 or B1")
+                result = run40(args.corpus, args.mode, args.model, "B0" if args.arm == "base" else args.arm,
+                               args.source)
+                print(json.dumps(result))
+                return 1 if result["counts"]["FAILED"] else 3 if result["counts"]["NOT_RUN"] else 0
             require(args.action != "compare" or args.arm is None, "compare always runs all arms")
             if args.action == "compare" or args.arm in ("B2", "B3", "B4", "B5"):
                 from .paired import compare
