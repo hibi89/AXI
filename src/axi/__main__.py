@@ -29,6 +29,7 @@ def main(argv=None):
     cli = argparse.ArgumentParser(prog="axi")
     commands = cli.add_subparsers(dest="command", required=True)
     commands.add_parser("doctor")
+    commands.add_parser("ui")
     task = commands.add_parser("task")
     task.add_argument("action", choices=["submit"])
     task.add_argument("--spec", required=True, type=Path)
@@ -62,6 +63,10 @@ def main(argv=None):
             sub.add_argument("--resume", action="store_true")
     args = cli.parse_args(argv)
     try:
+        if args.command == "ui":
+            from .ui import start
+            start()
+            return 0
         if args.command == "doctor":
             with sqlite3.connect(":memory:") as db:
                 db.execute("SELECT 1")

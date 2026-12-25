@@ -202,3 +202,13 @@ def _claimed(run, solve, model, resume, lock):
                                    "usage": model.history if model else []})
         raise
     return report(run)
+
+
+def transition(run, target):
+    allowed = {"QUEUED": {"PAUSED", "CANCELLED"}, "PAUSED": {"QUEUED", "CANCELLED"}}
+    with exclusive(run), ledger() as db:
+        db.execute("BEGIN IMMEDIATE")
+        current = db.execute("SELECT state FROM receipts WHERE id=? ORDER BY seq DESC LIMIT 1",
+                             (run,)).fetchone()
+        require(current and target in allowed.get(current[0], set()), "invalid queue transition")
+        record(db, run, target, {"operator": "local"})
