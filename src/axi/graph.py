@@ -88,6 +88,19 @@ def operate(op, args, case, plan):
     return dict(status="HOLD" if args[0] is None else "OK", total_cents=args[0], count=args[1])
 
 
+def dependency_key(op, args, case, plan, context):
+    """Scope each pure operation to its direct inputs, never cache a write."""
+    if op == "SELECT":
+        used = [case["identity"], plan]
+    elif op == "FILTER":
+        used = [args, case["conflict"], case["rows"]]
+    elif op == "COUNT":
+        used = None if args[0] is None else len(args[0])
+    else:
+        used = args
+    return digest([context, op, used])
+
+
 def run_graph(run, task, plan, control, lock):
     nodes = control["graph"]
     case = task["case"]
@@ -95,18 +108,28 @@ def run_graph(run, task, plan, control, lock):
         schedule(nodes, identity)
     order = schedule(nodes, case["identity"])
     signature = digest([task, plan, control, lock, "synthetic-v1", "graph.v1"])
+    scope = digest(["graph.v1", "synthetic-v1", lock, task["evaluator_version"],
+                    task["environment_fingerprint"], task["approved_capabilities"], task["constraints"]])
     with ledger() as db:
         db.execute("""CREATE TABLE IF NOT EXISTS graph_locks(
             run TEXT PRIMARY KEY REFERENCES tasks(id), signature TEXT NOT NULL)""")
         db.execute("""CREATE TABLE IF NOT EXISTS checkpoints(
             run TEXT REFERENCES graph_locks, name TEXT, value TEXT NOT NULL, hash TEXT NOT NULL,
             PRIMARY KEY(run,name))""")
+        db.execute("""CREATE TABLE IF NOT EXISTS dependency_keys(
+            run TEXT, name TEXT, cache_key TEXT NOT NULL, binding TEXT NOT NULL, PRIMARY KEY(run,name),
+            FOREIGN KEY(run,name) REFERENCES checkpoints(run,name))""")
+        db.execute("CREATE INDEX IF NOT EXISTS deps_lookup ON dependency_keys(cache_key)")
+        db.execute("CREATE INDEX IF NOT EXISTS receipt_by_run ON receipts(id, state)")
         db.execute("INSERT OR IGNORE INTO graph_locks VALUES(?,?)", (run, signature))
         stored = db.execute("SELECT signature FROM graph_locks WHERE run=?", (run,)).fetchone()
         require(stored == (signature,), "checkpoint dependencies changed")
     values = {}
     trace = []
     for name, op, deps in order:
+        args = [values[k] for k in deps]
+        key = dependency_key(op, args, case, plan, scope)
+        reused = None
         with ledger() as db:
             db.execute("BEGIN IMMEDIATE")
             row = db.execute("SELECT value,hash FROM checkpoints WHERE run=? AND name=?",
@@ -115,11 +138,26 @@ def run_graph(run, task, plan, control, lock):
                 value = parse(row[0])
                 require(digest([signature, name, value]) == row[1], "checkpoint corruption")
             else:
-                value = operate(op, [values[k] for k in deps], case, plan)
+                cached = db.execute("""
+                    SELECT c.run,c.value,c.hash,g.signature,d.binding
+                    FROM dependency_keys d JOIN checkpoints c USING(run,name)
+                    JOIN graph_locks g USING(run)
+                    WHERE d.cache_key=? AND d.name=? AND d.run<>?
+                      AND EXISTS (SELECT 1 FROM receipts WHERE id=d.run AND state='COMPLETED')
+                    ORDER BY d.rowid DESC LIMIT 1""", (key, name, run)).fetchone()
+                if cached:
+                    reused, raw, expected, previous, binding = cached
+                    require(binding == digest([reused, key, expected]), "checkpoint key corruption")
+                    value = parse(raw)
+                    require(digest([previous, name, value]) == expected, "corrupt previous checkpoint")
+                else:
+                    value = operate(op, args, case, plan)
                 raw = canonical(value)
                 require(len(raw) <= 65536, "checkpoint quota")
                 db.execute("INSERT INTO checkpoints VALUES(?,?,?,?)",
                            (run, name, raw, digest([signature, name, value])))
+                db.execute("INSERT INTO dependency_keys VALUES(?,?,?,?)",
+                           (run, name, key, digest([run, key, digest([signature, name, value])])))
         values[name] = value
-        trace.append({"name": name, "restored": bool(row)})
+        trace.append({"name": name, "restored": bool(row), "reused_run": reused})
     return values["finish"], trace

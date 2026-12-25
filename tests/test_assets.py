@@ -154,3 +154,39 @@ class Assets(unittest.TestCase):
         self.assertEqual(cli("audit")["status"], "CLEAN")
         cli("asset", "revoke", "rates", "1")
         self.assertIsNotNone(cli("asset", "list")[0]["revoked_at"])
+
+    def test_change_impact(self):
+        run = self.run_case()[0]
+        name = extract(run)["node"]
+        verify(name, 1)
+        change(name, 1, "promote", "test")
+        path = Path(write_package(name)["file"])
+        def check(total, expected):
+            run, value, metrics, ns = self.run_case(path)
+            self.assertEqual(value["total_cents"], total)
+            reused = [s["name"] for s in metrics["steps"] if s["reused_run"]]
+            self.assertEqual(reused, expected)
+            print("DEPENDENCY", json.dumps(dict(total=total, reused=reused, ns=ns)))
+            self.assertTrue((Path(".axi/workspaces") / run / "out/result.json").is_file())
+        check(160, [])
+        check(160, ["key", "single", "total", "count", "finish"])
+        other = assets.register(dict(self.data, values={"shop": -7}))
+        self.task["input_refs"] = [assets.reference(other, "receipt")]
+        check(136, ["key", "count"])
+        self.task["environment_fingerprint"] = "other"
+        check(136, [])
+        with ledger() as db:
+            db.execute("UPDATE dependency_keys SET binding='bad' WHERE name='key'")
+        with self.assertRaisesRegex(ValueError, "checkpoint key corruption"):
+            self.run_case(path)
+
+    def test_no_cache_from_failed_task(self):
+        run = self.run_case()[0]
+        name = extract(run)["node"]
+        verify(name, 1)
+        change(name, 1, "promote", "test")
+        path = Path(write_package(name)["file"])
+        with patch("axi.storage.Broker.execute", side_effect=PermissionError()), self.assertRaises(PermissionError):
+            self.run_case(path)
+        metrics = self.run_case(path)[2]
+        self.assertFalse(any(s["reused_run"] for s in metrics["steps"]))
