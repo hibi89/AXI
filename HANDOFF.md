@@ -1,3 +1,17 @@
+## 정산 실험과 경험 관리
+
+아래 설치 후 fixtures/settlement.json을 접수하고 실행한다. 결과 금액은 150이다. 성공한 실행 ID로 다음 순서를 재현한다. 새 실험 디렉터리의 최초 버전 1 기준이다.
+
+```sh
+python -I -m axi experience extract RUN_ID
+python -I -m axi experience verify settlement.receipt 1
+python -I -m axi experience promote settlement.receipt 1 --reason synthetic-test
+python -I -m axi experience search settlement
+python -I -m axi bench run --suite backend --arm B0 --mode deterministic
+```
+
+재접수 후 새 ID로 실행하면 L2 경로가 기록된다. 기존 버전은 revoke 또는 rollback과 --reason으로 관리한다. 모델은 run RUN_ID --model MODEL_ID로 로컬에 이미 있는 모델을 명시할 때만 호출한다. 모의 응답 시험은 실제 모델 평가와 분리한다. bench의 deterministic 모드는 model_arm=null이며 모델 모드에서 모델 미지정은 NOT_RUN과 종료 코드 3을 반환한다.
+
 ## 재개 · S01–S04 첫 통합
 
 클라우드 전용 빈 작업 디렉터리에서 저장소의 합성 예제만 사용한다. 저장소 루트에서 다음 명령으로 재현한다.
