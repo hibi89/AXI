@@ -6,10 +6,19 @@ param(
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 $HomeDir = [IO.Path]::GetFullPath($HomeDir)
+function Get-AxiHash([string]$FileName) {
+    $Algorithm = [System.Security.Cryptography.SHA256]::Create()
+    try {
+        $Stream = [IO.File]::OpenRead($FileName)
+        try {
+            return [BitConverter]::ToString($Algorithm.ComputeHash($Stream)).Replace('-', '').ToLowerInvariant()
+        } finally { $Stream.Dispose() }
+    } finally { $Algorithm.Dispose() }
+}
 $Manifest = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'manifest.json') -Raw | ConvertFrom-Json
 foreach ($Entry in $Manifest.PSObject.Properties) {
     if ($Entry.Name -notmatch '^(axi\.pyz|operate\.ps1|OFFLINE\.md|fixtures/[A-Za-z0-9_.-]+\.json)$') { throw 'Unexpected member' }
-    $Actual = (Get-FileHash -LiteralPath (Join-Path $PSScriptRoot $Entry.Name) -Algorithm SHA256).Hash
+    $Actual = Get-AxiHash (Join-Path $PSScriptRoot $Entry.Name)
     if ($Actual -ne $Entry.Value) { throw 'Checksum mismatch' }
 }
 if ($Action -eq 'Verify') { Write-Output 'Verified package contents'; return }
@@ -20,7 +29,7 @@ if ($Version -notmatch '^[a-f0-9]{64}$') { throw 'Missing executable hash' }
 function Get-AxiProgram([string]$Digest) {
     if ($Digest -notmatch '^[a-f0-9]{64}$') { throw 'Bad version pointer' }
     $Target = Join-Path $HomeDir ($Digest + '.pyz')
-    if ((Get-FileHash -LiteralPath $Target -Algorithm SHA256).Hash -ne $Digest) { throw 'Damaged program' }
+    if ((Get-AxiHash $Target) -ne $Digest) { throw 'Damaged program' }
     return $Target
 }
 function Set-AxiPointer([string]$Digest) {
