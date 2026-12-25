@@ -61,6 +61,13 @@ def main(argv=None):
         if action == "run":
             sub.add_argument("run_id")
             sub.add_argument("--resume", action="store_true")
+    assets = commands.add_parser("asset").add_subparsers(dest="op", required=True)
+    assets.add_parser("list")
+    add = assets.add_parser("register")
+    add.add_argument("file", type=Path)
+    revoke = assets.add_parser("revoke")
+    revoke.add_argument("name")
+    revoke.add_argument("version", type=int)
     args = cli.parse_args(argv)
     try:
         if args.command == "ui":
@@ -90,6 +97,15 @@ def main(argv=None):
             result = bench("B0" if args.arm == "base" else args.arm, args.mode, args.model, args.source)
             print(json.dumps(result))
             return 1 if result["counts"]["FAILED"] else 3 if result["counts"]["NOT_RUN"] else 0
+        elif args.command == "asset":
+            from .assets import catalog, register, withdraw
+            from .node import bounded
+            if args.op == "register":
+                result = register(parse(bounded(args.file, 65536)))
+            elif args.op == "list":
+                result = catalog()
+            else:
+                result = withdraw(args.name, args.version)
         elif args.command == "experience":
             from . import registry
             if args.op == "extract":

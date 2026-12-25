@@ -57,7 +57,10 @@ def extract(run):
         require(digest(spec) == trace[0]["detail"]["task_digest"]
                 and spec["family"] == "backend.settlement", "incompatible source")
         plan = trace[-2]["detail"]["plan"]
-        case = spec["case"]
+        from .assets import materialize
+        prepared, asset_lock = materialize(db, spec)
+        require(trace[-2]["detail"].get("asset_lock") == asset_lock, "source binding changed")
+        case = prepared["case"]
         output = apply(case, plan)
         require(digest(output) == trace[-1]["detail"]["artifact"] and grade(case, output)["correct"],
                 "unverified source")

@@ -1,0 +1,99 @@
+import json
+import os
+import sqlite3
+import tempfile
+import time
+import unittest
+from argparse import Namespace
+from datetime import date
+from pathlib import Path
+from unittest.mock import patch
+
+from axi import assets
+from axi.__main__ import solve
+from axi.node import operate, write_package
+from axi.registry import extract, verify, change
+from axi.storage import execute, ledger, report, submit
+from axi.task import digest
+
+FIX = Path(__file__).resolve().parents[1] / "fixtures"
+
+
+class Assets(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.addCleanup(os.chdir, os.getcwd())
+        os.chdir(temp.name)
+        self.task = json.loads((FIX / "settlement.json").read_bytes())
+        self.data = json.loads((FIX / "adjustments.json").read_bytes())
+        self.first = assets.register(self.data)
+        self.task["input_refs"] = [assets.reference(self.first, "receipt")]
+
+    def run_case(self, package=None):
+        run = submit(self.task)
+        start = time.perf_counter_ns()
+        if package:
+            trace = operate(Namespace(file=package, op="run", run_id=run))
+        else:
+            trace = execute(run, solve)
+        elapsed = time.perf_counter_ns() - start
+        final = trace["events"][-1]
+        self.assertEqual(final["state"], "COMPLETED")
+        output = json.loads((Path(".axi/objects") / final["detail"]["artifact"]).read_bytes())
+        return run, output, trace["events"][-2]["detail"], elapsed
+
+    def test_cross(self):
+        run, old, _, _ = self.run_case()
+        name = extract(run)["node"]
+        verify(name, 1)
+        change(name, 1, "promote", "comparison")
+        path = Path(write_package(name)["file"])
+        second = assets.register(dict(self.data, values={"shop": -7}))
+        self.assertEqual([m["version"] for m in assets.catalog()], [1, 2])
+        for meta, total in [(self.first, 160), (second, 136)]:
+            self.task["input_refs"] = [assets.reference(meta, "receipt")]
+            for package in (None, path):
+                run, output, metrics, elapsed = self.run_case(package)
+                self.assertEqual(output, {"status": "OK", "count": 2, "total_cents": total})
+                self.assertEqual(metrics["asset_lock"]["version"], meta["version"])
+                self.assertEqual(metrics["route"], "AXNODE" if package else "L2")
+                print("ASSET_CROSS", json.dumps(dict(run=run, version=meta["version"], total=total,
+                      route=metrics["route"], input=digest(self.task["case"]), elapsed_ns=elapsed)))
+        self.task["input_refs"] = [assets.reference(self.first, "receipt")]
+        self.assertEqual(self.run_case(path)[1], old)
+
+    def test_selected_only(self):
+        other = assets.reference(self.first, "vendor_receipt")
+        other["path"] = "assets/vendor_receipt/unavailable/999"
+        self.task["input_refs"].append(other)
+        self.assertEqual(self.run_case()[1]["total_cents"], 160)
+        self.task["case"]["identity"] = "vendor_receipt"
+        run = submit(self.task)
+        with self.assertRaises(PermissionError):
+            execute(run, solve)
+        self.assertEqual(report(run)["events"][-1]["state"], "HOLD")
+
+    def test_revoke_before_commit(self):
+        run = submit(self.task)
+        def interrupt(task):
+            result = solve(task)
+            assets.withdraw("rates", 1)
+            return result
+        with self.assertRaises(PermissionError):
+            execute(run, interrupt)
+        self.assertFalse((Path(".axi/workspaces") / run / "out/result.json").exists())
+        with self.assertRaises(PermissionError):
+            self.run_case()
+
+    def test_expiry_and_digest(self):
+        with patch("axi.assets.today", return_value=date(2100, 1, 1)), self.assertRaises(PermissionError):
+            self.run_case()
+        with ledger() as db, self.assertRaises(sqlite3.IntegrityError):
+            db.execute("DELETE FROM payloads")
+        self.task["input_refs"][0]["sha256"] = "a" * 64
+        with self.assertRaises(ValueError):
+            self.run_case()
+        self.task["input_refs"][0]["path"] = "assets/receipt/rates/latest"
+        with self.assertRaises(ValueError):
+            submit(self.task)

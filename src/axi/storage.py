@@ -175,25 +175,42 @@ def _claimed(run, solve, model, resume, lock):
             safe_dir(root)
         else:
             root.mkdir(mode=0o700)
-        result, metrics = solve(task)
+        from .assets import authorize, materialize
+        if model is not None and task["input_refs"]:
+            raise PermissionError("asset not approved for model input")
+        with ledger() as db:
+            prepared, asset_lock = materialize(db, task)
+        result, metrics = solve(prepared)
+        if asset_lock:
+            metrics["asset_lock"] = asset_lock
         with ledger() as db:
             record(db, run, "EVALUATING", metrics)
-        path = task["output_schema"]["path"]
-        raw = canonical(result).encode()
-        try:
-            sha = Broker(root, task).execute("scratch-write", path, result)
-        except FileExistsError:
-            if not resume:
-                raise
-            sha = digest(result)
-        require(matches(root / path, raw), "output mismatch")
-        objects = safe_dir(Path(".axi/objects"))
-        try:
-            publish(objects, sha, canonical(result).encode())
-        except FileExistsError:
-            existing = objects / sha
-            require(matches(existing, raw), "object conflict")
         with ledger() as db:
+            db.execute("BEGIN IMMEDIATE")
+            if asset_lock:
+                require(digest(authorize(db, task)) == asset_lock["metadata_sha256"], "asset changed")
+            if metrics["route"] in ("L2", "AXNODE"):
+                from .registry import read, state
+                ref = metrics.get("lock", metrics)
+                body = read(db, ref["node"], ref["version"])
+                if (state(db, body["node"], body["version"]) != "promoted" or
+                        digest(body) != ref.get("source_sha256", ref.get("digest"))):
+                    raise PermissionError("experience changed before output")
+            path = task["output_schema"]["path"]
+            raw = canonical(result).encode()
+            try:
+                sha = Broker(root, task).execute("scratch-write", path, result)
+            except FileExistsError:
+                if not resume:
+                    raise
+                sha = digest(result)
+            require(matches(root / path, raw), "output mismatch")
+            objects = safe_dir(Path(".axi/objects"))
+            try:
+                publish(objects, sha, canonical(result).encode())
+            except FileExistsError:
+                existing = objects / sha
+                require(matches(existing, raw), "object conflict")
             record(db, run, "HOLD" if metrics.get("decision") == "HOLD" else "COMPLETED", {"artifact": sha, "path": path})
     except Exception as exc:
         with ledger() as db:

@@ -90,4 +90,7 @@ def validate(t):
     if t["family"] == "backend.settlement":
         from .backend import validate_case
         validate_case(t["case"])
+        if t["input_refs"]:
+            from .assets import bindings
+            bindings(t)
     return t
