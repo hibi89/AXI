@@ -32,6 +32,9 @@ def build():
         files[name] = read(ROOT / "packaging" / name)
     for item in (ROOT / "fixtures").glob("*.json"):
         files["fixtures/" + item.name] = read(item)
+    for name in ("requests.json", "oracle.json", "reference.json", "README.md"):
+        folder = "benchmarks/backend40/"
+        files[folder + name] = read(ROOT / folder / name)
     hashes = {path: hashlib.sha256(data).hexdigest() for path, data in files.items()}
     files["manifest.json"] = json.dumps(hashes, sort_keys=True, indent=2).encode()
     return archive(files)

@@ -1,4 +1,6 @@
 """Bounded, pure settlement graph. Only validated operators can be scheduled."""
+from contextlib import contextmanager
+
 from .backend import KEYS
 from .storage import ledger
 from .task import canonical, digest, parse, require
@@ -124,13 +126,25 @@ def run_graph(run, task, plan, control, lock):
         db.execute("INSERT OR IGNORE INTO graph_locks VALUES(?,?)", (run, signature))
         stored = db.execute("SELECT signature FROM graph_locks WHERE run=?", (run,)).fetchone()
         require(stored == (signature,), "checkpoint dependencies changed")
+        db.commit()
+        return _walk(db, run, case, plan, scope, signature, order)
+
+
+@contextmanager
+def checkpoint(connection):
+    # Reuse one connection but preserve durable commits after each completed step.
+    with connection:
+        yield connection
+
+
+def _walk(connection, run, case, plan, scope, signature, order):
     values = {}
     trace = []
     for name, op, deps in order:
         args = [values[k] for k in deps]
         key = dependency_key(op, args, case, plan, scope)
         reused = None
-        with ledger() as db:
+        with checkpoint(connection) as db:
             db.execute("BEGIN IMMEDIATE")
             row = db.execute("SELECT value,hash FROM checkpoints WHERE run=? AND name=?",
                              (run, name)).fetchone()

@@ -190,3 +190,24 @@ class Assets(unittest.TestCase):
             self.run_case(path)
         metrics = self.run_case(path)[2]
         self.assertFalse(any(s["reused_run"] for s in metrics["steps"]))
+
+    def test_database_lifetime(self):
+        import random
+        from axi import graph
+        run = self.run_case()[0]
+        name = extract(run)["node"]
+        verify(name, 1)
+        change(name, 1, "promote", "checkpoint experiment")
+        path = Path(write_package(name)["file"])
+        self.run_case(path)
+        rng = random.Random(610)
+        for pair in range(7):
+            modes = ["reuse", "reopen"]
+            rng.shuffle(modes)
+            for mode in modes:
+                transaction = graph.checkpoint if mode == "reuse" else lambda _: ledger()
+                with patch.object(graph, "checkpoint", transaction):
+                    _, result, info, ns = self.run_case(path)
+                self.assertEqual(result["total_cents"], 160)
+                self.assertEqual(sum(bool(s["reused_run"]) for s in info["steps"]), 5)
+                print("DB_LIFETIME", json.dumps(dict(pair=pair, mode=mode, ns=ns)))

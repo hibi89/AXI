@@ -17,7 +17,7 @@ function Get-AxiHash([string]$FileName) {
 }
 $Manifest = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'manifest.json') -Raw | ConvertFrom-Json
 foreach ($Entry in $Manifest.PSObject.Properties) {
-    if ($Entry.Name -notmatch '^(axi\.pyz|operate\.ps1|OFFLINE\.md|fixtures/[A-Za-z0-9_.-]+\.json)$') { throw 'Unexpected member' }
+    if ($Entry.Name -notmatch '^(axi\.pyz|operate\.ps1|OFFLINE\.md|benchmarks/backend40/(requests\.json|oracle\.json|reference\.json|README\.md)|fixtures/[A-Za-z0-9_.-]+\.json)$') { throw 'Unexpected member' }
     $Actual = Get-AxiHash (Join-Path $PSScriptRoot $Entry.Name)
     if ($Actual -ne $Entry.Value) { throw 'Checksum mismatch' }
 }
