@@ -1,4 +1,38 @@
-# AXI handoff
-2026-12-25 KST | newly created private repository hibi89/AXI.
-Owner concept: Artificial × Intelligence; research a practically useful personal local agent on GTX1050Ti 4GB, RAM 16GB. Domain scoring 90/95 target; use validated experience to compress decisions, preserve dependencies and modular/lazy execution in AXNODE. Develop and experiment in cloud environments before final owner PC tests. User has not approved paid cloud/GPU/API, production release, or broad disclosure.
-Start from README and linked final blueprint/experiment/AXNODE/queue. Existing MLA/EAI/AX ZERO/AXNODE inputs pinned in blueprint; preserve originals. Current code none; complete safe S01–S04 in dev/axi-v1 with native Python, synthetic fixtures and evidence. Continue S05–S08 baseline. Model/actual target PC availability may limit specific tests; don't block independent work. First success experiment: backend family baseline vs experience arms, heldout, zero/less model calls and no quality loss. Then other domains. Record evidence, don't fake 95 points. Source commit to be read from main HEAD (initial design commit) and implementation branch HEAD separately. No actual code or independent audit performed in this handoff.
+# AXI 클라우드 개발 인수인계
+
+2026-12-25 KST · 개인 연구 · A×I / Artificial × Intelligence  
+설계 기준 [0a179a8](https://github.com/hibi89/AXI/commit/0a179a83edecdf18d14058280344409990afa85d) · 구현 및 후속 기록은 [dev/axi-v1](https://github.com/hibi89/AXI/tree/dev/axi-v1)
+
+## 맡은 일
+
+클라우드에서 개인용 AI 에이전트를 처음부터 구현하고, 실험·결함 수정·재검증·패키징까지 수행한다. 사용자가 한 번 지시하면 가능한 후속 단위를 같은 작업에서 계속 진행한다. 설계 요약, 계획서, 테스트용 응답 시연 또는 첫 커밋에서 임무를 끝내지 않는다. 작업 한도나 세션 종료를 넘어 자동 실행이 계속된다고 가정하지 않는다.
+
+최종 사용자는 Windows 11 Pro, GTX 1050 Ti 4GB, RAM 16GB, Python 3.11, PowerShell 5.1 환경에서 자기 모델로 실행할 수 있어야 한다. 개발 중 사용자 PC의 브라우저·터미널·Ollama·저장장치·GPU·자체 호스팅 러너를 이용하지 않는다. 최종 실기기 측정은 패키지를 인계한 뒤 별도로 진행할 수 있게 준비한다.
+
+## 시작 순서
+
+1. 원격 hibi89/AXI와 dev/axi-v1 HEAD, 현재 브랜치, 작업 트리, 미반영 변경을 확인한다. 이미 작업이 있으면 해당 코드와 검증 기록을 먼저 대조한다. 타인의 변경을 초기화하거나 강제로 덮어쓰지 않는다.
+2. [AGENTS](AGENTS.md), 이 문서, [STATUS](STATUS.md), [최종설계](docs/FINAL_BLUEPRINT.md), [AXNODE](docs/AXNODE_CONTRACT.md), [실험 규약](docs/EXPERIMENT_PROTOCOL.md), [개발 큐](docs/IMPLEMENTATION_PLAN.md), [클라우드 절차](docs/CLOUD_RUNBOOK.md)를 읽는다. 중앙 공통 정책 최신 HEAD도 확인한다. 타 저장소는 읽기 전용으로 취급한다.
+3. 시작 시점에 코드가 없다면 S01부터 실제 파일을 만든다. 먼저 Python 패키지와 CLI, 작업 계약, SQLite 영수증, 임시 작업공간을 연결한다. 두 번째 실행에서도 이전 영수증을 조회하고 허용 경로 밖 쓰기가 거절되는지 시험한다. 이후 의존성을 따라 S20까지 간다.
+4. 각 단계에서 기능 경로와 핵심 오류를 시험하고 수정한다. 소스 커밋 SHA를 확보한 후 그 SHA에서 실제 실행한 검증 기록을 남긴다. 같은 브랜치에 순차 반영하고 원격 HEAD를 재확인한다. GitHub에 쓰지 못하면 작업을 보존하고 내보낼 패치와 미반영 목록을 제공한다.
+
+## 완료할 결과물
+
+| 단계 | 통과를 확인할 결과 |
+|---|---|
+| S01–S04 | CLI로 요청을 접수하고 격리된 작업 공간에서 정책을 적용한 뒤 영수증을 다시 조회한다. |
+| S05–S08 | 모델 연결, 실패 처리, 숨은 정답과 분리된 채점, 백엔드 기준 실험이 연결된다. |
+| S09–S16 | 검증된 경험을 추출·저장하고 AXNODE로 내보낸다. 다른 입력에 적용하고, 조건이 틀리면 재탐색한다. 중단 후 중복 실행 없이 복구한다. |
+| S17–S18 | 5개 영역의 시험군을 비교한다. 품질·지연·토큰·메모리·실패와 재사용 손익분기점을 보고한다. |
+| S19–S20 | 작업대, 실행·중단·결과 검토, 경험 버전 관리, Windows 설치·진단·제거·복구 및 압축 패키지를 제공한다. |
+| 검증 및 인계 | P2 G1–G7 증거표와 남은 제한을 제출한다. G7은 별도 독립 검토 결과를 참조한다. 실제 수행자와 대상 SHA가 같을 때만 동일 감사 증거를 연결한다. 사용자 인수는 별도다. |
+
+## 자동으로 계속할 수 있는 범위
+
+승인된 클라우드 작업 환경 안에서 무료 CPU 개발, 합성 데이터 실험, 테스트, 수정, 재시험, 개발 브랜치 커밋 및 결과물 작성까지 진행한다. 모델·GPU·Windows·독립 감사 중 일부가 없으면 관련 검사만 NOT_RUN으로 분리하고 나머지 구현과 시험을 계속한다. 실제 제공자 없이도 어댑터·예외 경로와 실험 실행기는 구현한다. 접근 권한을 우회하거나 테스트 전용 응답을 실제 모델 결과로 집계하지 않는다.
+
+유료 서비스, 카드 등록, 과금 가능성이 확인되지 않은 외부 실행, 민감 자료 전송, 보안·권한 변경, 원본 데이터 변경, main 병합, 공개 배포는 별도 승인 전 보류한다. 별도 외부 AI에 자료를 전송하지 않는다. 기존 AXNODE·MLA·EAI·AX ZERO 원본은 보존한다.
+
+## 종료 및 재개
+
+STATUS.md에 마지막 소스 SHA, 각 SWU 구현 상태와 검증 결과, 실행 명령, 실패 원인·재현법·수정 이력, 다음 READY와 차단 조건을 남긴다. HANDOFF.md에는 바뀐 실행 절차와 재개 지점을 갱신한다. 구조상 문서 커밋의 자기 SHA는 적지 않고 전달 시 원격 HEAD를 별도 보고한다. 제한 시간 종료 전에는 안전한 중간 커밋과 재개 명령을 남긴다. 전체 완료 보고에 소스·패키지·실험 결과 위치, 남은 실기기/독립 검증, 미측정 주장을 구분한다.

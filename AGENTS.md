@@ -1,4 +1,10 @@
-# AXI working instructions
+# AXI 개발 진입점
+
+사용자가 AXI 클라우드 개발을 맡긴 경우 이 브랜치의 HANDOFF.md와 docs/CLOUD_RUNBOOK.md를 함께 적용한다. 작업 위치는 hibi89/AXI의 dev/axi-v1이다. 시작 시 원격 HEAD와 진행 중인 변경을 대조한다. 인수인계 최초 상태를 이후 커밋에 덮어쓰지 않는다. 원격 기본 브랜치에서 시작했다면 먼저 dev/axi-v1으로 전환한다.
+
+사용자의 노트북을 개발·테스트 실행기로 쓰지 않는다. 실행 환경이 개인 PC라면 원격 클라우드 작업으로 전환할 수 있는지 확인한다. 클라우드 작업 공간이 없으면 그 사실을 알린다. 로컬 IDE의 모델 추론 위치와 명령이 실행되는 호스트를 구분한다.
+
+## Project rules
 Mission locked: AXI (A×I), independent personal research project, read README → docs/FINAL_BLUEPRINT.md → docs/AXNODE_CONTRACT.md → docs/EXPERIMENT_PROTOCOL.md → docs/IMPLEMENTATION_PLAN.md → STATUS.md/HANDOFF.md. Confirm repo/ref/remote HEAD; latest user instructions and project safety take precedence. Central policy reference hibi89/hackathon-command-center-2026@kmong-productization observed a8082726462d4685a4d6f8f3eb2fe93f59debdb8; read latest relevant sections when implementing. Do not change central repo.
 - Work on dev/axi-v1; main is design baseline, no merges without GO. User task to implement authorizes independent safe SWUs, not paid resources, production, public release or external data disclosure. No automatic cloud spending. Free/local first, cloud development/experiments before actual target laptop testing. No WSL2/VM/Docker required on target.
 - Choose ready units by dependency, critical path, risk, and measured cost. Implement actual callers and callees, normal+failure path, local checks, commit and record exact SHA. Continue independent READY when blocked. No empty commits, false percentages or self-review called independent audit.

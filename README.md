@@ -7,7 +7,10 @@
 ## 연구 질문
 Windows 11 Pro, GTX 1050 Ti 4GB, RAM 16GB, Python 3.11, 로컬 Ollama Qwen3-4B-Instruct 환경에서 경험 기반 판단 재사용, 동적인 연산 배분 및 AXNODE 섹터 실행을 결합하면 클라우드 고성능 AI에 얼마나 접근할 수 있는가? 최초 해법의 발견 비용까지 포함해서 검증한다.
 
-## 시작점
+## 개발 시작
+[클라우드 개발 인수인계](HANDOFF.md) · [실험과 납품 절차](docs/CLOUD_RUNBOOK.md) · 작업 브랜치 `dev/axi-v1`
+
+## 설계 문서
 - [최종설계 v1.0](docs/FINAL_BLUEPRINT.md) — 연구 목표, 아키텍처, 데이터·프로토콜, UI·안전, 실행 단계
 - [AXNODE 접속 규격](docs/AXNODE_CONTRACT.md) — 기존 A안 존중, 경험 패키지 및 지연 실행 계약
 - [실험 설계](docs/EXPERIMENT_PROTOCOL.md) — 분야별 채점표, 블라인드 비교, 성능 기준, 클라우드/실기기 분리
