@@ -140,3 +140,17 @@ class Assets(unittest.TestCase):
         change(name, active, "revoke", "end")
         with self.assertRaises(PermissionError):
             self.run_case(packages[active])
+
+    def test_cli_asset_binding(self):
+        import subprocess
+        import sys
+        def cli(*args):
+            return json.loads(subprocess.check_output([sys.executable, "-I", "-m", "axi", *args]))
+        second = cli("asset", "register", FIX / "adjustments.json")
+        self.assertEqual(second["version"], 2)
+        run = cli("task", "submit", "--spec", FIX / "settlement.json", "--asset", "rates", "1")["run_id"]
+        receipt = cli("run", run)
+        self.assertEqual(receipt["events"][-2]["detail"]["asset_lock"]["version"], 1)
+        self.assertEqual(cli("audit")["status"], "CLEAN")
+        cli("asset", "revoke", "rates", "1")
+        self.assertIsNotNone(cli("asset", "list")[0]["revoked_at"])

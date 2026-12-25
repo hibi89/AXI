@@ -71,3 +71,8 @@ class Audit(unittest.TestCase):
         ref["path"] = "assets/receipt/missing/1"
         submit(self.spec)
         self.check(["version_conflict", "broken_reference"])
+
+    def test_corrupt_file(self):
+        path = self.approve()
+        path.write_bytes(path.read_bytes()[:-1])
+        self.check(["package_invalid"])

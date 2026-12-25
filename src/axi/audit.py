@@ -139,8 +139,12 @@ def audit(db, root):
                 container = Container(blob)
                 container.verify()
                 control = parse(container.load("control", 1))
-                for branch in KEYS:
-                    schedule(control["graph"], branch)
+                try:
+                    for branch in KEYS:
+                        schedule(control["graph"], branch)
+                except (KeyError, TypeError, ValueError):
+                    issue("invalid_graph", sub.name)
+                    continue
                 sidecar = parse(bounded(sub / "backend.axnode.axi.json", 65536))
                 ref = (sidecar["node"], sidecar["version"])
                 if ref not in versions:
@@ -149,8 +153,8 @@ def audit(db, root):
                     issue("revoked_dependency", sub.name)
                 else:
                     resolve(blob, sidecar, versions[ref])
-            except (OSError, ValueError, TypeError, KeyError, RecursionError) as exc:
-                issue("invalid_graph" if "cycle" in str(exc) else "package_invalid", sub.name)
+            except (OSError, ValueError, TypeError, KeyError, RecursionError):
+                issue("package_invalid", sub.name)
     return {"checker": "repository-audit.v1", "tasks": tasks, "versions": len(versions),
             "data": len(data), "packages": package_count, "issues": issues,
             "status": "HOLD" if issues else "CLEAN" if tasks else "UNASSESSED"}

@@ -34,6 +34,7 @@ def main(argv=None):
     task = commands.add_parser("task")
     task.add_argument("action", choices=["submit"])
     task.add_argument("--spec", required=True, type=Path)
+    task.add_argument("--asset", nargs=2, metavar=("ID", "VERSION"))
     run = commands.add_parser("run")
     run.add_argument("run_id")
     run.add_argument("--model", help="explicit local Ollama model, synthetic data only")
@@ -131,7 +132,19 @@ def main(argv=None):
             with args.spec.open("rb") as source:
                 raw = source.read(65537)
             require(len(raw) <= 65536, "oversize spec")
-            result = {"run_id": submit(parse(raw))}
+            spec = parse(raw)
+            if args.asset:
+                from .assets import catalog, reference
+                from .task import validate
+                validate(spec)
+                require(spec["family"] == "backend.settlement" and not spec["input_refs"],
+                        "asset requires an unbound settlement contract")
+                name, version = args.asset
+                chosen = [item for item in catalog() if item["asset_id"] == name
+                          and str(item["version"]) == version and item["revoked_at"] is None]
+                require(len(chosen) == 1, "unknown or withdrawn asset")
+                spec["input_refs"] = [reference(chosen[0], spec["case"]["identity"])]
+            result = {"run_id": submit(spec)}
         elif args.command == "run":
             model = Ollama(args.model) if args.model else None
             result = execute(args.run_id, lambda task: solve(task, model), model)
