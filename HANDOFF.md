@@ -1,3 +1,11 @@
+## 현재 연구 빌드 · 2026-12-25
+
+[Windows 오프라인 ZIP](packaging/AXI-d8f60e0.zip)과 [설치·직접 실행·제거](packaging/OFFLINE.md), [수용 근거와 미해결 목록](STATUS.md)을 우선 확인한다. 보관본 소스 d8f60e0, 보관 커밋 490b9e8. 저장소 루트에서 `python -I packaging/build.py AXI.zip`으로 새 경로에 재빌드한다. 설치한 소스는 `python -I -m axi ui`, 압축 해제 후에는 `python -I axi.pyz ui`로 작업대를 연다.
+
+비교 명령은 `python -I -m axi bench run --suite backend --arm B0 --mode deterministic`과 `python -I -m axi bench compare --suite backend --mode deterministic`이다. 두 번째 명령은 현재 활성 경험 상태를 읽는다. 공개 합성 입력과 명시적인 실제 모델 호출을 구별한다. 이 빌드에서 B2–B5를 개별 지정해도 전체 비교를 실행하므로 모델 선택 시 특히 유의한다. [실측 결과와 제한](reports/51759617537/summary.md).
+
+다음은 전용 클라우드에서 STATUS의 미충족 항목을 이어간다. 최신 기준은 위 내용이며 이전 설명과 최초 문서는 아래 이력이다.
+
 ## AXNODE 재개 지점
 
 아래 정산 절차로 1개 버전을 승격한 다음 실행한다. FILE은 export가 출력한 파일명이다. 같은 폴더의 .axi.json도 보존한다. 새 정산 요청을 접수해 새 RUN_ID를 사용한다.

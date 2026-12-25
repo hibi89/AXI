@@ -1,3 +1,26 @@
+# AXI 연구 빌드 · 2026-12-25 18:09 KST
+
+[오프라인 ZIP](packaging/AXI-d8f60e0.zip) · [사용법](packaging/OFFLINE.md) · [정산 경로 비교](reports/51759617537/summary.md)
+
+현재 단계는 합성 과제 통합 및 Windows 연구 빌드다. 실제 모델 성적, 독립 미지 시험, 제품 인수와 출시는 보류한다. 아래 이전 인계 기록의 0/20은 착수 당시 기록이다. 각 단계 수용조건의 충족 여부는 다음 표를 기준으로 본다.
+
+| 단계 | 실행 근거 | 남은 범위 |
+|---|---|---|
+| S01–04 | 설치·진단·TaskSpec·SQLite·작업 폴더 및 권한 처리 | 설정 프로필, Windows 파일 경합 안전성, 일반 자료 버전 잠금 |
+| S05–08 | 로컬 어댑터·모의 응답·정산 계획 검증·정답 비교·40개 공개 변형 | 실제 모델, 일반 코드 작업 격리, 40개 독립 과제와 비공개 평가 |
+| S09–11 | 절차 추출·반례·수동 승격·동명 검색·재사용·철회 | 일반 경험 검색, 데이터 출처·유효기간·호환성 |
+| S12–16 | AXI 프로필 왕복·조건 분기·합류·복구·실패 시 이전 버전 선택 | 원본 호환, 일반 자원 지연 로드, 자료 변경 영향 추적, 자동 부분 재계획 및 복합 작업 |
+| S17 | [b9a93ea 비교](reports/51759617537/summary.md) 경로별 120건, 2개 운영체제 | 실제 B0–B5, 최초 발견 비용과 손익분기점, CPU·RAM·GPU |
+| S18 | [7f32b5b](https://github.com/hibi89/AXI/actions/runs/51759811268) HTML 표·자료 충돌·Python 규칙 2개·순서 검증과 중복 제거 | 전체 과제군, 자료×절차 교차 실험, 저장소 검수기와 독립 평가 |
+| S19 | [d5efaec](https://github.com/hibi89/AXI/actions/runs/51759959594) Windows Tk 작업대 버튼으로 명세→대기 보류/복귀→실행→결과 확인 | 진행 중 작업 제어와 경험 관리 UI, 시각·접근성 검수 |
+| S20 | [d8f60e0](https://github.com/hibi89/AXI/actions/runs/51760391655) Python 3.11 ZIP, 직접 실행·설치·데모·버전 포인터 복구·활성 앱 제거 | 실제 구버전 DB 이전, 장시간 복구와 목표 Windows 11 실기기 |
+
+설치 실패 이력: [06901a4](https://github.com/hibi89/AXI/actions/runs/51760134066)에서 Windows Verify 실패. [진단 로그](https://github.com/hibi89/AXI/actions/runs/51760264323)에서 Get-FileHash 미탐지 확인. d8f60e0d803ea9b3107a27ed5e2576246fb233c7의 .NET SHA256으로 교체 후 Windows 35/35, Linux 33 통과·2건 환경상 생략. 두 러너 모두 82,185바이트, SHA-256 `025d96a68e0a2263f2709bcef3c113289b122595fe8aaf3c831930c9bef4f6bf`.
+
+G1 빌드·단위 회귀 부분 확인, G2 오류 주입 일부, G3 자체 규격만, G4 합성 경로만, G5 NOT_RUN, G6 Windows UI 일부, G7 NOT_RUN. 독립 감사·인수 판정 없음. 다음은 미충족 기능과 증거 보강이다.
+
+보관본 490b9e8242be2c23c6c3910051b45bcf4e04ea4d · [실제 저장 파일 재검증](https://github.com/hibi89/AXI/actions/runs/51760508833) Windows 36건 통과, Linux 34건 통과·2건 생략. 압축본 해시, ZIP CRC와 내부 파일별 해시 검사 포함.
+
 # 개발 기록 · 2026-12-25 18:00 KST
 
 소스 8c98e0462d74e1d1d3c2a906e495eb8952f4294f · [CI 51759352503](https://github.com/hibi89/AXI/actions/runs/51759352503) Linux·Windows Python 3.11 각 25건 통과. 출력 작성 후 영수증 확정 전 EVALUATING 상태에서 재개 불가한 문제가 코드 검토에서 발견됐다. 프로세스 종료 시 풀리는 실행별 잠금, 기존 내용 대조와 무덮어쓰기 복구를 적용했다. test_process_exit_after_write는 자식 프로세스를 쓰기 직후 종료하고 중복 진입 차단, 체크포인트 전부 복원, 출력 수정 시간 유지와 COMPLETED를 검사한다. 외부 부작용이 없는 정산 그래프만 지원한다.
