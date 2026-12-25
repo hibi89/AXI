@@ -5,11 +5,17 @@ import sqlite3
 import sys
 from pathlib import Path
 
+from .backend import solve_settlement
+from .model import Ollama, ModelError
 from .storage import execute, report, submit
 from .task import digest, parse, require
 
 
-def solve(task):
+def solve(task, model=None):
+    if task["family"] == "backend.settlement" and not task["input_refs"]:
+        return solve_settlement(task, model)
+    if model is not None:
+        raise NotImplementedError("model not enabled for audit")
     if task["family"] != "contract.audit" or task["input_refs"]:
         raise NotImplementedError("unsupported family or unresolved inputs")
     return ({"requirements": [r["id"] for r in task["requirements"]], "digest": digest(task)},
@@ -23,7 +29,9 @@ def main(argv=None):
     task = commands.add_parser("task")
     task.add_argument("action", choices=["submit"])
     task.add_argument("--spec", required=True, type=Path)
-    commands.add_parser("run").add_argument("run_id")
+    run = commands.add_parser("run")
+    run.add_argument("run_id")
+    run.add_argument("--model", help="explicit local Ollama model, synthetic data only")
     commands.add_parser("report").add_argument("--run", dest="run_id", required=True)
     args = cli.parse_args(argv)
     try:
@@ -39,12 +47,13 @@ def main(argv=None):
             require(len(raw) <= 65536, "oversize spec")
             result = {"run_id": submit(parse(raw))}
         elif args.command == "run":
-            result = execute(args.run_id, solve)
+            model = Ollama(args.model) if args.model else None
+            result = execute(args.run_id, lambda task: solve(task, model), model)
         else:
             result = report(args.run_id)
         print(json.dumps(result))
         return 0
-    except (OSError, ValueError, sqlite3.Error, NotImplementedError, RecursionError) as exc:
+    except (ModelError, OSError, ValueError, sqlite3.Error, NotImplementedError, RecursionError) as exc:
         print(json.dumps({"error": type(exc).__name__}), file=sys.stderr)
         return 2
 

@@ -7,6 +7,7 @@ import uuid
 from contextlib import contextmanager
 from pathlib import Path
 
+from .model import ModelError
 from .task import canonical, digest, parse, relative, require, validate
 
 
@@ -117,7 +118,7 @@ def report(run):
     return {"run_id": run, "events": events}
 
 
-def execute(run, solve):
+def execute(run, solve, model=None):
     with ledger() as db:
         db.execute("BEGIN IMMEDIATE")
         row = db.execute("SELECT spec,hash FROM tasks WHERE id=?", (run,)).fetchone()
@@ -147,10 +148,11 @@ def execute(run, solve):
                     and existing.stat().st_size <= 1048576
                     and existing.read_bytes() == canonical(result).encode(), "object conflict")
         with ledger() as db:
-            record(db, run, "COMPLETED", {"artifact": sha, "path": path})
+            record(db, run, "HOLD" if metrics.get("decision") == "HOLD" else "COMPLETED", {"artifact": sha, "path": path})
     except Exception as exc:
         with ledger() as db:
             record(db, run, "HOLD" if isinstance(exc, (PermissionError, NotImplementedError))
-                   else "FAILED", {"reason": type(exc).__name__})
+                   else "FAILED", {"reason": str(exc) if isinstance(exc, ModelError) else type(exc).__name__,
+                                   "usage": model.history if model else []})
         raise
     return report(run)

@@ -1,0 +1,53 @@
+{
+  "task_id": "demo",
+  "family": "backend.settlement",
+  "objective": "settlement.v1",
+  "requirements": [
+    {
+      "id": "R1",
+      "text": "settlement.v1",
+      "weight": 100,
+      "critical": true,
+      "acceptance_ref": "settlement.v1"
+    }
+  ],
+  "input_refs": [],
+  "constraints": {
+    "offline": true,
+    "budget": 2,
+    "allowed_paths": [
+      "out/result.json"
+    ]
+  },
+  "output_schema": {
+    "path": "out/result.json",
+    "type": "object"
+  },
+  "environment_fingerprint": "cpu",
+  "risk_class": "synthetic",
+  "evaluator_version": "settlement.v1",
+  "approved_capabilities": [
+    "scratch-write"
+  ],
+  "case": {
+    "identity": "receipt",
+    "conflict": "hold",
+    "rows": [
+      {
+        "vendor": "shop",
+        "receipt": "A",
+        "cents": 100
+      },
+      {
+        "vendor": "shop",
+        "receipt": "A",
+        "cents": 100
+      },
+      {
+        "vendor": "shop",
+        "receipt": "B",
+        "cents": 50
+      }
+    ]
+  }
+}
