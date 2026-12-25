@@ -45,7 +45,9 @@ def main(argv=None):
     bench.add_argument("--model")
     bench.add_argument("--source", default="UNVERIFIED")
     exp = commands.add_parser("experience").add_subparsers(dest="op", required=True)
-    exp.add_parser("extract").add_argument("run_id")
+    extract = exp.add_parser("extract")
+    extract.add_argument("run_id")
+    extract.add_argument("--strategy", choices=["split.v1", "compact.v2"], default="split.v1")
     exp.add_parser("search").add_argument("term", nargs="?", default="")
     for action in ("verify", "promote", "rollback", "revoke"):
         sub = exp.add_parser(action)
@@ -109,7 +111,7 @@ def main(argv=None):
         elif args.command == "experience":
             from . import registry
             if args.op == "extract":
-                result = registry.extract(args.run_id)
+                result = registry.extract(args.run_id, args.strategy)
             elif args.op == "search":
                 result = registry.search(args.term)
             elif args.op == "verify":

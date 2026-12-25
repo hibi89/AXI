@@ -49,7 +49,8 @@ def state(db, node, version):
     return row[0]
 
 
-def extract(run):
+def extract(run, strategy="split.v1"):
+    require(strategy in ("split.v1", "compact.v2"), "unknown strategy")
     trace = report(run)["events"]
     require(trace[-1]["state"] == "COMPLETED" and trace[-2]["state"] == "EVALUATING", "no success")
     with registry() as db:
@@ -68,7 +69,7 @@ def extract(run):
         node = "settlement." + case["identity"]
         version = db.execute("SELECT coalesce(max(version),0)+1 FROM versions WHERE node=?",
                              (node,)).fetchone()[0]
-        body = dict(node=node, version=version, name="백엔드.axnode", family=spec["family"],
+        body = dict(node=node, version=version, strategy=strategy, name="백엔드.axnode", family=spec["family"],
                     identity=case["identity"], conflict="hold", evaluator="settlement.v1",
                     policy="synthetic-v1", plan=plan, source_run=run, effect="pure")
         db.execute("INSERT INTO versions VALUES(?,?,?,?)", (node, version, canonical(body), digest(body)))
@@ -80,16 +81,17 @@ def verify(node, version):
     with registry() as db:
         body = read(db, node, version)
         require(state(db, node, version) == "draft", "not draft")
+        from .graph import evaluate
         checks = []
         for vendor, amount in (("X", 37), ("X", 39), ("Y", 37), ("Y", 39)):
             case = dict(identity=body["identity"], conflict="hold",
                         rows=[dict(vendor="X", receipt="ref", cents=37),
                               dict(vendor=vendor, receipt="ref", cents=amount)])
-            result = apply(case, body["plan"])
+            result = evaluate(case, body["plan"], body.get("strategy", "split.v1"))
             checks.append(grade(case, result)["correct"])
         negative = dict(case, identity="receipt" if body["identity"] != "receipt" else "vendor_receipt")
         try:
-            apply(negative, body["plan"])
+            evaluate(negative, body["plan"], body.get("strategy", "split.v1"))
         except ValueError:
             checks.append(True)
         else:

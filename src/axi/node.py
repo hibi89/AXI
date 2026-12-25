@@ -93,7 +93,7 @@ def export(body):
     # AXI-specific routing metadata is external. No new binary opcode numbers.
     control = {"profile": "axi-settlement-v1", "entry": "settle", "resource": "rules"}
     from .graph import graph
-    control["graph"] = graph()
+    control["graph"] = graph(body.get("strategy", "split.v1"))
     data = pack([("control", 1, canonical(control).encode()),
                  ("rules", 3, canonical(body["plan"]).encode())])
     sidecar = {"node": body["node"], "version": body["version"],

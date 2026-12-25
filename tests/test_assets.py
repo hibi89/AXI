@@ -97,3 +97,46 @@ class Assets(unittest.TestCase):
         self.task["input_refs"][0]["path"] = "assets/receipt/rates/latest"
         with self.assertRaises(ValueError):
             submit(self.task)
+
+    def test_version_matrix(self):
+        from axi.bench import cases
+        from axi.backend import compile_plan
+        from axi.evaluate import expected
+        from axi.graph import evaluate
+        import random
+        seed = self.run_case()[0]
+        name = "settlement.receipt"
+        second = assets.register(dict(self.data, values={"shop": -7}))
+        packages = {}
+        for index, strategy in enumerate(("split.v1", "compact.v2"), 1):
+            for _, _, case in cases():
+                self.assertEqual(evaluate(case, compile_plan(case), strategy), expected(case))
+            body = extract(seed, strategy)
+            self.assertEqual(body["version"], index)
+            self.assertTrue(all(verify(name, index)["checks"]))
+            change(name, index, "promote", "matrix test")
+            packages[index] = Path(write_package(name)["file"])
+        rng = random.Random(42)
+        order = [(v, d) for v in (1, 2) for d in (1, 2)] * 3
+        rng.shuffle(order)
+        active = 2
+        for version, dataset in order:
+            if active != version:
+                change(name, version, "rollback", "matrix test")
+                active = version
+            meta = (self.first, second)[dataset - 1]
+            self.task["input_refs"] = [assets.reference(meta, "receipt")]
+            run, output, metrics, elapsed = self.run_case(packages[version])
+            self.assertEqual(output["total_cents"], (160, 136)[dataset - 1])
+            self.assertEqual(metrics["lock"]["version"], version)
+            self.assertEqual(metrics["asset_lock"]["version"], dataset)
+            self.assertEqual(len(metrics["steps"]), (5, 3)[version - 1])
+            print("MATRIX_ROW", json.dumps(dict(run=run, node=version, asset=dataset,
+                  ns=elapsed, output=output, selected_steps=len(metrics["steps"]),
+                  binary=metrics["lock"]["binary_sha256"],
+                  metadata=metrics["asset_lock"]["metadata_sha256"])))
+        with self.assertRaises(ValueError):
+            self.run_case(packages[3 - active])
+        change(name, active, "revoke", "end")
+        with self.assertRaises(PermissionError):
+            self.run_case(packages[active])

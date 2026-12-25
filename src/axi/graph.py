@@ -5,11 +5,13 @@ from .task import canonical, digest, parse, require
 
 TYPES = {"SELECT": ((), "key"), "FILTER": (("key",), "amounts"),
          "TOTAL": (("amounts",), "total"), "COUNT": (("amounts",), "count"),
-         "JOIN": (("total", "count"), "result")}
+         "JOIN": (("total", "count"), "result"),
+         "REDUCE": (("amounts",), "result")}
 
 
-def graph():
-    return [
+def graph(strategy="split.v1"):
+    require(strategy in ("split.v1", "compact.v2"), "unsupported procedure")
+    nodes = [
         ["key", "SELECT", [], None],
         ["single", "FILTER", ["key"], "receipt"],
         ["compound", "FILTER", ["key"], "vendor_receipt"],
@@ -17,6 +19,16 @@ def graph():
         ["count", "COUNT", ["single", "compound"], None],
         ["finish", "JOIN", ["total", "count"], None],
     ]
+    if strategy == "compact.v2":
+        return nodes[:3] + [["finish", "REDUCE", ["single", "compound"], None]]
+    return nodes
+
+
+def evaluate(case, plan, strategy):
+    values = {}
+    for name, op, parents in schedule(graph(strategy), case["identity"]):
+        values[name] = operate(op, [values[p] for p in parents], case, plan)
+    return values["finish"]
 
 
 def schedule(nodes, identity):
@@ -31,7 +43,7 @@ def schedule(nodes, identity):
                 and condition in (None, *KEYS), "node fields")
         pending[name] = node
     used = {p for node in nodes for p in node[2]}
-    require(set(pending) - used == {"finish"} and pending["finish"][1] == "JOIN", "graph sink")
+    require(set(pending) - used == {"finish"} and pending["finish"][1] in ("JOIN", "REDUCE"), "graph sink")
     order = []
     seen = set()
     selected = {}
@@ -64,6 +76,10 @@ def operate(op, args, case, plan):
             if amounts.setdefault(key, row["cents"]) != row["cents"]:
                 return None
         return list(amounts.values())
+    if op == "REDUCE":
+        if args[0] is None:
+            return dict(status="HOLD", total_cents=None, count=None)
+        return dict(status="OK", total_cents=sum(args[0]), count=len(args[0]))
     if op == "TOTAL":
         return None if args[0] is None else sum(args[0])
     if op == "COUNT":
