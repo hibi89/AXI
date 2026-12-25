@@ -11,7 +11,11 @@ from .storage import execute, report, submit
 from .task import digest, parse, require
 
 
-def solve(task, model=None):
+def solve(task, model=None, supplied=None):
+    if task["family"] == "backend.transform":
+        from .transform import run
+        return run(task, model, supplied)
+    require(supplied is None, "only backend.transform accepts a program")
     from .domains import DOMAINS, solve_domain
     if task["family"] in DOMAINS and model is None:
         return solve_domain(task)
@@ -37,7 +41,9 @@ def main(argv=None):
     task.add_argument("--asset", nargs=2, metavar=("ID", "VERSION"))
     run = commands.add_parser("run")
     run.add_argument("run_id")
-    run.add_argument("--model", help="explicit local Ollama model, synthetic data only")
+    method = run.add_mutually_exclusive_group()
+    method.add_argument("--program", type=Path)
+    method.add_argument("--model", help="explicit local Ollama model, synthetic data only")
     commands.add_parser("report").add_argument("--run", dest="run_id", required=True)
     bench = commands.add_parser("bench")
     bench.add_argument("action", choices=["run", "compare"])
@@ -56,7 +62,9 @@ def main(argv=None):
         sub = exp.add_parser(action)
         sub.add_argument("node")
         sub.add_argument("version", type=int)
-        if action != "verify":
+        if action == "verify":
+            sub.add_argument("--checks", type=Path)
+        else:
             sub.add_argument("--reason", required=True)
     node = commands.add_parser("node").add_subparsers(dest="op", required=True)
     node.add_parser("export").add_argument("name")
@@ -130,7 +138,9 @@ def main(argv=None):
             elif args.op == "search":
                 result = registry.search(args.term)
             elif args.op == "verify":
-                result = registry.verify(args.node, args.version)
+                from .node import bounded
+                probes = parse(bounded(args.checks, 65536)) if args.checks else None
+                result = registry.verify(args.node, args.version, probes)
             else:
                 result = registry.change(args.node, args.version, args.op, args.reason)
         elif args.command == "node":
@@ -155,7 +165,10 @@ def main(argv=None):
             result = {"run_id": submit(spec)}
         elif args.command == "run":
             model = Ollama(args.model) if args.model else None
-            result = execute(args.run_id, lambda task: solve(task, model), model)
+            from .node import bounded
+            supplied = parse(bounded(args.program, 8192)) if args.program else None
+            require(not args.program or type(supplied) is dict, "program object")
+            result = execute(args.run_id, lambda task: solve(task, model, supplied), model)
         else:
             result = report(args.run_id)
         print(json.dumps(result))

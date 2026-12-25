@@ -4,7 +4,7 @@ import re
 import struct
 import uuid
 
-from .task import canonical, parse, require
+from .task import canonical, digest, parse, require
 
 HEADER = struct.Struct("<8sHHIQQ32s")
 ENTRY = struct.Struct("<16sBBHQQ32sH")
@@ -91,6 +91,12 @@ class Container:
 
 def export(body):
     # AXI-specific routing metadata is external. No new binary opcode numbers.
+    if body["family"] == "backend.transform":
+        control = {"profile": "axi-transform-v1", "entry": "expression"}
+        data = pack([("control", 1, canonical(control).encode()),
+                     ("expression", 3, canonical(body["plan"]).encode())])
+        return data, dict(node=body["node"], version=body["version"], source_sha256=digest(body),
+                          binary_sha256=sha(data).hex(), effect="pure", evaluator=body["evaluator"])
     control = {"profile": "axi-settlement-v1", "entry": "settle", "resource": "rules"}
     from .graph import graph
     control["graph"] = graph(body.get("strategy", "split.v1"))
@@ -110,6 +116,9 @@ def resolve(data, metadata, approved):
             "untrusted package")
     container = Container(data)
     control = parse(container.load("control", 1))
+    if approved["family"] == "backend.transform":
+        require(control["profile"] == "axi-transform-v1", "unsupported profile")
+        return parse(container.load(control["entry"], 3)), control
     require(control["profile"] == "axi-settlement-v1", "unsupported profile")
     return parse(container.load(control["resource"], 3)), control
 
@@ -163,6 +172,16 @@ def operate(args):
     meta = parse(bounded(sidecar, 65536))
 
     def solve(task):
+        if task["family"] == "backend.transform":
+            from .transform import lookup, run
+            approved = lookup(task)
+            if approved is None:
+                raise PermissionError("unapproved transform")
+            plan, _ = resolve(data, meta, approved)
+            require(plan == approved["plan"], "program mismatch")
+            value, metrics = run(task, approved=approved)
+            metrics["lock"] = meta
+            return value, metrics
         check_contract(task)
         body = route(task)
         if body is None:

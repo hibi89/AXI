@@ -60,7 +60,13 @@ def audit(db, root):
                                      "ORDER BY seq", key))
             status = events[-1][0] if events else "unknown"
             states[key] = status
-            if not any(op == "validated" and parse(evidence).get("checks") == [True] * 5
+            if body["family"] == "backend.transform":
+                evidence = [parse(x) for op, x in events if op == "validated"]
+                if not any(item.get("checker") == "transform-exact.v1" and item.get("passed") == item.get("n")
+                           and item.get("n", 0) >= 3 and item.get("version_digest") == digest(body)
+                           for item in evidence):
+                    issue("unverified", subject)
+            elif not any(op == "validated" and parse(evidence).get("checks") == [True] * 5
                        and parse(evidence).get("checker") == "settlement-exact.v1"
                        for op, evidence in events):
                 issue("unverified", subject)
@@ -69,8 +75,12 @@ def audit(db, root):
             if status in ("revoked", "quarantined") and active.get(name) == version:
                 issue("revoked_dependency", subject)
             try:
-                for identity in KEYS:
-                    schedule(graph(body.get("strategy", "split.v1")), identity)
+                if body["family"] == "backend.transform":
+                    from .expression import Program
+                    Program(body["plan"]["expression"])
+                else:
+                    for identity in KEYS:
+                        schedule(graph(body.get("strategy", "split.v1")), identity)
             except ValueError:
                 issue("invalid_graph", subject)
     data = {}
@@ -140,8 +150,9 @@ def audit(db, root):
                 container.verify()
                 control = parse(container.load("control", 1))
                 try:
-                    for branch in KEYS:
-                        schedule(control["graph"], branch)
+                    if control.get("profile") != "axi-transform-v1":
+                        for branch in KEYS:
+                            schedule(control["graph"], branch)
                 except (KeyError, TypeError, ValueError):
                     issue("invalid_graph", sub.name)
                     continue

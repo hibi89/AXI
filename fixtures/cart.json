@@ -1,0 +1,39 @@
+{
+  "task_id": "demo",
+  "family": "backend.transform",
+  "objective": "Return the cart total after subtracting a fixed discount, never below zero.",
+  "requirements": [
+    {
+      "id": "R1",
+      "text": "Return the cart total after subtracting a fixed discount, never below zero.",
+      "weight": 100,
+      "critical": true,
+      "acceptance_ref": "transform-exact.v1"
+    }
+  ],
+  "input_refs": [],
+  "constraints": {
+    "offline": true,
+    "budget": 2,
+    "allowed_paths": [
+      "out/result.json"
+    ]
+  },
+  "output_schema": {
+    "path": "out/result.json",
+    "type": "object"
+  },
+  "environment_fingerprint": "cpu",
+  "risk_class": "synthetic",
+  "evaluator_version": "transform-exact.v1",
+  "approved_capabilities": [
+    "scratch-write"
+  ],
+  "case": {
+    "prices": [
+      50,
+      90
+    ],
+    "discount": 10
+  }
+}

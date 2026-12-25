@@ -56,7 +56,11 @@ def extract(run, strategy="split.v1"):
     with registry() as db:
         spec = parse(db.execute("SELECT spec FROM tasks WHERE id=?", (run,)).fetchone()[0])
         require(digest(spec) == trace[0]["detail"]["task_digest"]
-                and spec["family"] == "backend.settlement", "incompatible source")
+                and spec["family"] in ("backend.settlement", "backend.transform"), "incompatible source")
+        if spec["family"] == "backend.transform":
+            from .transform import draft
+            require(strategy == "split.v1", "invalid strategy for transformation")
+            return draft(db, spec, trace, run)
         plan = trace[-2]["detail"]["plan"]
         from .assets import materialize
         prepared, asset_lock = materialize(db, spec)
@@ -77,10 +81,14 @@ def extract(run, strategy="split.v1"):
         return body
 
 
-def verify(node, version):
+def verify(node, version, probes=None):
     with registry() as db:
         body = read(db, node, version)
         require(state(db, node, version) == "draft", "not draft")
+        if body["family"] == "backend.transform":
+            from .transform import verify as validate_transform
+            return validate_transform(db, body, probes)
+        require(probes is None, "unexpected checks")
         from .graph import evaluate
         checks = []
         for vendor, amount in (("X", 37), ("X", 39), ("Y", 37), ("Y", 39)):

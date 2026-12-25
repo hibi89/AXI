@@ -1,0 +1,1 @@
+{"expression":"max(0,sum(prices)-discount)"}
