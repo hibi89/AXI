@@ -25,6 +25,7 @@ class Bundle(unittest.TestCase):
         self.hashes = json.loads((self.root / "manifest.json").read_text())
 
     def test_clean_launch(self):
+        print("BUNDLE_MANIFEST", json.dumps(self.hashes, sort_keys=True))
         for name, expected in self.hashes.items():
             self.assertEqual(hashlib.sha256((self.root / name).read_bytes()).hexdigest(), expected)
         def cli(*args):
@@ -41,7 +42,7 @@ class Bundle(unittest.TestCase):
         def invoke(action):
             return subprocess.check_output(
                 ["powershell.exe", "-NoProfile", "-NonInteractive", "-File", "operate.ps1",
-                 action, "-HomeDir", home], cwd=self.root, timeout=30, stderr=subprocess.STDOUT)
+                 action, "-HomeDir", home], cwd=self.root, timeout=30, stderr=None)
         self.assertIn(b"Verified", invoke("Verify"))
         invoke("Install")
         invoke("Install")
