@@ -60,13 +60,13 @@ def break_even(initial, baseline, warm, equal_quality):
     return math.ceil(initial / (baseline - warm))
 
 
-def aggregate(rows):
+def aggregate(rows, arms=ARMS):
     require(rows and len({(r["id"], r["arm"]) for r in rows}) == len(rows), "duplicate")
     ids = {r["id"] for r in rows}
-    require(len(rows) == len(ids) * len(ARMS) and {r["arm"] for r in rows} == set(ARMS),
+    require(len(rows) == len(ids) * len(arms) and {r["arm"] for r in rows} == set(arms),
             "unpaired")
     table = {}
-    for arm in ARMS:
+    for arm in arms:
         group = [r for r in rows if r["arm"] == arm]
         times = [r["ns"] for r in group]
         table[arm] = dict(n=len(group), passed=sum(r["correct"] for r in group),
@@ -79,7 +79,9 @@ def aggregate(rows):
     return table
 
 
-def compare(mode, model, source, repetitions=3, seed=42):
+def compare(mode, model, source, repetitions=3, seed=42, selected=None):
+    require(selected is None or selected in ARMS, "unknown arm")
+    arms_to_run = (selected,) if selected else ARMS
     require(mode in ("model", "deterministic") and 1 <= repetitions <= 10, "settings")
     if mode == "model" and not model:
         return {"status": "NOT_RUN", "reason": "model not selected", "model_calls": None}
@@ -90,20 +92,20 @@ def compare(mode, model, source, repetitions=3, seed=42):
     root = safe_dir(safe_dir(Path(".axi")) / "runs") / run
     root.mkdir(mode=0o700)
     start = time.perf_counter_ns()
-    entries = snapshot()
+    entries = snapshot() if any(arm in ARMS[2:] for arm in arms_to_run) else {}
     lookup = time.perf_counter_ns() - start
     suite = list(cases())
     rng = random.Random(seed)
     manifest = dict(run=run, source=source, mode=mode, model=model, registry_hash=digest(entries),
                     split_hash=digest(suite), repetitions=repetitions, seed=seed, started=stamp(utc()),
                     score="settlement-exact.v1", independent_holdout=False, lookup_ns=lookup,
-                    max_calls=2, temperature=0, max_predict=256, timeout_s_per_call=30)
+                    arms=arms_to_run, max_calls=2, temperature=0, max_predict=256, timeout_s_per_call=30)
     publish(root, "manifest.json", canonical(manifest).encode())
     results = []
     with (root / "results.jsonl").open("x", encoding="utf8") as out:
         for rep in range(repetitions):
             for split, i, case in suite:
-                arms = list(ARMS)
+                arms = list(arms_to_run)
                 rng.shuffle(arms)
                 for arm in arms:
                     row = dict(id=f"{rep}/{split}/{i}", arm=arm, correct=False,
@@ -120,7 +122,7 @@ def compare(mode, model, source, repetitions=3, seed=42):
                     row["usage"] = provider.history if provider else []
                     results.append(row)
                     print(canonical(row), file=out, flush=True)
-    table = aggregate(results)
+    table = aggregate(results, arms_to_run)
     summary = dict(run_id=run, mode=mode, status="FINISHED", model_arms=bool(model),
                    results=table, active_nodes=len(entries), ended=stamp(utc()),
                    break_even=None, reason="discovery costs not measured", domain_score=None)

@@ -44,3 +44,17 @@ class Paired(unittest.TestCase):
                 self.assertEqual(sum(json.loads(r)["route"] == "fused" for r in rows), 90)
             finally:
                 os.chdir(old)
+
+    def test_select_one_arm(self):
+        import subprocess
+        import sys
+        with tempfile.TemporaryDirectory() as tmp:
+            for arm in ("B2", "B3", "B4", "B5"):
+                output = subprocess.check_output(
+                    [sys.executable, "-I", "-m", "axi", "bench", "run", "--suite", "backend",
+                     "--arm", arm, "--mode", "deterministic"], cwd=tmp, timeout=30)
+                summary = json.loads(output)
+                self.assertEqual(list(summary["results"]), [arm])
+                self.assertEqual(summary["selected"]["n"], 40)
+                log = Path(tmp) / ".axi/runs" / summary["run_id"] / "results.jsonl"
+                self.assertEqual(len(log.read_text().splitlines()), 40)

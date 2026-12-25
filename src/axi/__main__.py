@@ -74,9 +74,11 @@ def main(argv=None):
             result = dict(python=platform.python_version(), sqlite=sqlite3.sqlite_version,
                           system=platform.system(), offline=True, model="NOT_RUN")
         elif args.command == "bench":
+            require(args.action != "compare" or args.arm is None, "compare always runs all arms")
             if args.action == "compare" or args.arm in ("B2", "B3", "B4", "B5"):
                 from .paired import compare
-                result = compare(args.mode, args.model, args.source)
+                result = compare(args.mode, args.model, args.source, repetitions=1 if args.arm else 3,
+                                 selected=args.arm)
                 if args.arm and "results" in result:
                     result["selected"] = result["results"]["B0" if args.arm == "base" else args.arm]
                 print(json.dumps(result))
