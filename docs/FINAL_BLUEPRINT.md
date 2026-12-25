@@ -63,7 +63,7 @@ flowchart TD
 | Research Console | 사용자 작업·실험·경험·증거·성능 보기 | CLI 선행, localhost/Windows UI 후행 |
 
 ## 4. 추론/의사결정 경량화
-목적은 하나의 GDP처럼 큰 모델을 흉내내는 것이 아니라 문제 해결 성능을 분해해 각각의 병목을 검증하는 것이다.
+목적은 문제 해결 성능을 구성 요소별로 분해하고 각 병목의 개선 효과를 검증하는 것이다.
 
 ### 4.1 TaskSpec (필수 계약)
 task_id, family, objective, requirements[{id, text, weight, critical, acceptance_ref}], input_refs[{path,sha256,sensitivity}], constraints{offline,budget,allowed_paths}, output_schema, environment_fingerprint, risk_class, evaluator_version, approved_capabilities. 모델의 자유 텍스트는 계약 후보로 파싱하고 스키마 검증에 실패하면 실행 금지. 필수 요구의 불명확성은 UNKNOWN으로 두고 사용자 확인 필요 시 HOLD.
@@ -100,7 +100,7 @@ task_id, family, objective, requirements[{id, text, weight, critical, acceptance
 
 ## 6. 데이터 및 인터페이스 설계
 ### 저장 구조
-- repos/axi/src/axi/{task,router,model,tools,experiences,compiler,axnode,eval,scheduler,ledger,cli,ui}/ (실제 저장소 src/axi/...).
+- src/axi/{task,router,model,tools,experiences,compiler,axnode,eval,scheduler,ledger,cli,ui}/.
 - .axi/workspaces/<run-id>/ (복사된 실험 작업 트리, 실제 사용자 원본과 분리)
 - .axi/store.sqlite: tasks, runs, steps, receipts, artifacts, experiences, experience_versions, module_refs, eval_cases, eval_results, measurements, approvals, revocations. SQLite WAL, 트랜잭션, schema migration version, backup/restore 검사.
 - .axi/objects/<sha256>: 실행 전후 스냅샷, artefact, input/output 증거. 비밀·원본 고객 자료 저장/전송 금지. 로그 내용은 redaction 및 최소 수집.
