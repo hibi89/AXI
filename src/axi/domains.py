@@ -1,0 +1,115 @@
+"""Narrow offline domain tools. Inputs are synthetic data, never runnable scripts."""
+import ast
+import html
+from datetime import date
+from urllib.parse import urlsplit
+
+from .task import fields, label, require
+
+DOMAINS = ("frontend.table", "research.evidence", "qa.python", "workflow.events")
+
+
+def table(data):
+    fields(data, "heading columns rows")
+    columns = data["columns"]
+    label(data["heading"])
+    require(type(columns) is list and 1 <= len(columns) <= 12, "columns")
+    for col in columns:
+        label(col)
+    require(len(set(columns)) == len(columns), "duplicate keys")
+    require(type(data["rows"]) is list and len(data["rows"]) <= 200, "row count")
+    title = html.escape(data["heading"])
+    cells = "".join('<th scope="col">' + html.escape(c) + "</th>" for c in columns)
+    rows = []
+    for row in data["rows"]:
+        require(type(row) is dict and set(row) == set(columns)
+                and all(type(v) in (str, int) for v in row.values()), "row schema")
+        rows.append("<tr>" + "".join("<td>" + html.escape(str(row[c])) + "</td>"
+                                     for c in columns) + "</tr>")
+    document = ('<!doctype html><html lang="ko"><meta charset="utf-8">'
+                '<meta name="viewport" content="width=device-width,initial-scale=1">'
+                '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'">'
+                '<title>' + title + '</title><style>body{font:1rem system-ui;color:#172735;margin:5vw}'
+                'section{overflow:auto}table{border-collapse:collapse;width:100%}'
+                'th,td{text-align:left;padding:.8rem;border-bottom:1px solid #cad6da}'
+                'th{background:#132f45;color:white}caption{text-align:left;font-size:1.5rem;'
+                'font-weight:650;padding:1rem 0}</style><body><main><section aria-label="' + title +
+                '" tabindex="0"><table><caption>' + title + '</caption><thead><tr>' + cells +
+                '</tr></thead><tbody>' + "".join(rows) + '</tbody></table></section></main></body></html>')
+    return {"html": document, "rows": len(rows)}
+
+
+def evidence(data):
+    fields(data, "as_of sources")
+    label(data["as_of"])
+    today = date.fromisoformat(data["as_of"])
+    require(type(data["sources"]) is list and data["sources"], "no sources")
+    claims = {}
+    expired = []
+    seen = set()
+    for item in data["sources"]:
+        fields(item, "url published checked expires subject value")
+        for val in item.values():
+            label(val)
+        uri = urlsplit(item["url"])
+        require(uri.scheme == "https" and uri.hostname and not uri.username
+                and item["url"] not in seen, "invalid source")
+        seen.add(item["url"])
+        published, checked, expires = [date.fromisoformat(item[k]) for k in ("published", "checked", "expires")]
+        require(published <= checked <= today and checked <= expires, "source dates")
+        if expires < today:
+            expired.append(item["url"])
+        else:
+            claims.setdefault(item["subject"], {}).setdefault(item["value"], []).append(item)
+    disputes = sorted(k for k, values in claims.items() if len(values) > 1)
+    return {"status": "HOLD" if disputes or expired or not claims else "OK",
+            "claims": claims, "expired": expired, "disputed": disputes, "online_verified": False}
+
+
+def review(data):
+    fields(data, "source")
+    source = data["source"]
+    label(source)
+    require(len(source) <= 12000, "source limit")
+    tree = ast.parse(source)
+    findings = []
+    for node in ast.walk(tree):
+        if isinstance(node, ast.ExceptHandler) and node.type is None:
+            findings.append({"line": node.lineno, "rule": "bare-except"})
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.Lambda)):
+            for value in node.args.defaults + node.args.kw_defaults:
+                if isinstance(value, (ast.List, ast.Set, ast.Dict)):
+                    findings.append({"line": value.lineno, "rule": "mutable-default"})
+    return {"findings": findings, "executed": False, "rules": ["bare-except", "mutable-default"]}
+
+
+def workflow(data):
+    fields(data, "events")
+    require(type(data["events"]) is list, "events")
+    seen = {}
+    states = {}
+    transitions = {None: ["open"], "open": ["approved", "cancelled"], "approved": ["done"]}
+    for event in data["events"]:
+        fields(event, "id order state")
+        for val in event.values():
+            label(val)
+        key = event["id"]
+        if key in seen:
+            require(event == seen[key], "event conflict")
+            continue
+        order = event["order"]
+        require(event["state"] in transitions.get(states.get(order), []), "transition")
+        states[order] = event["state"]
+        seen[key] = event
+    return {"states": states, "applied": len(seen), "duplicates": len(data["events"]) - len(seen)}
+
+
+def solve_domain(task):
+    family = task["family"]
+    version = family + ".v1"
+    require(not task["input_refs"] and task["objective"] == task["evaluator_version"] == version
+            and task["requirements"] == [dict(id="R1", text=version, weight=100, critical=True,
+                                              acceptance_ref=version)], "unsupported contract")
+    result = dict(zip(DOMAINS, (table, evidence, review, workflow)))[family](task["case"])
+    return result, {"route": "L1", "tool": version, "model_calls": 0,
+                    "decision": result.get("status", "OK")}

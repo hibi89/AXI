@@ -1,0 +1,45 @@
+{
+  "task_id": "demo",
+  "family": "frontend.table",
+  "objective": "frontend.table.v1",
+  "requirements": [
+    {
+      "id": "R1",
+      "text": "frontend.table.v1",
+      "weight": 100,
+      "critical": true,
+      "acceptance_ref": "frontend.table.v1"
+    }
+  ],
+  "input_refs": [],
+  "constraints": {
+    "offline": true,
+    "budget": 2,
+    "allowed_paths": [
+      "out/result.json"
+    ]
+  },
+  "output_schema": {
+    "path": "out/result.json",
+    "type": "object"
+  },
+  "environment_fingerprint": "cpu",
+  "risk_class": "synthetic",
+  "evaluator_version": "frontend.table.v1",
+  "approved_capabilities": [
+    "scratch-write"
+  ],
+  "case": {
+    "heading": "정산 내역",
+    "columns": [
+      "거래처",
+      "금액"
+    ],
+    "rows": [
+      {
+        "거래처": "<script>",
+        "금액": 150
+      }
+    ]
+  }
+}

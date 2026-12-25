@@ -12,6 +12,9 @@ from .task import digest, parse, require
 
 
 def solve(task, model=None):
+    from .domains import DOMAINS, solve_domain
+    if task["family"] in DOMAINS and model is None:
+        return solve_domain(task)
     if task["family"] == "backend.settlement" and not task["input_refs"]:
         return solve_settlement(task, model)
     if model is not None:
@@ -105,7 +108,7 @@ def main(argv=None):
             result = report(args.run_id)
         print(json.dumps(result))
         return 0
-    except (ModelError, OSError, ValueError, sqlite3.Error, NotImplementedError, RecursionError) as exc:
+    except (SyntaxError, ModelError, OSError, ValueError, sqlite3.Error, NotImplementedError, RecursionError) as exc:
         print(json.dumps({"error": type(exc).__name__}), file=sys.stderr)
         return 2
 

@@ -48,7 +48,8 @@ def label(s):
 
 def validate(t):
     require(type(t) is dict, "task")
-    extra = " case" if t.get("family") == "backend.settlement" else ""
+    from .domains import DOMAINS
+    extra = " case" if t.get("family") in (*DOMAINS, "backend.settlement") else ""
     fields(t, "task_id family objective requirements input_refs constraints "
            "output_schema environment_fingerprint risk_class evaluator_version approved_capabilities" + extra)
     for k in ("task_id", "family", "objective", "environment_fingerprint", "evaluator_version"):
@@ -85,6 +86,8 @@ def validate(t):
         relative(path)
     require(str(relative(t["output_schema"]["path"])) in c["allowed_paths"], "output scope")
     if extra:
+        require(type(t["case"]) is dict, "case")
+    if t["family"] == "backend.settlement":
         from .backend import validate_case
         validate_case(t["case"])
     return t

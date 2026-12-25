@@ -1,0 +1,56 @@
+{
+  "task_id": "demo",
+  "family": "workflow.events",
+  "objective": "workflow.events.v1",
+  "requirements": [
+    {
+      "id": "R1",
+      "text": "workflow.events.v1",
+      "weight": 100,
+      "critical": true,
+      "acceptance_ref": "workflow.events.v1"
+    }
+  ],
+  "input_refs": [],
+  "constraints": {
+    "offline": true,
+    "budget": 2,
+    "allowed_paths": [
+      "out/result.json"
+    ]
+  },
+  "output_schema": {
+    "path": "out/result.json",
+    "type": "object"
+  },
+  "environment_fingerprint": "cpu",
+  "risk_class": "synthetic",
+  "evaluator_version": "workflow.events.v1",
+  "approved_capabilities": [
+    "scratch-write"
+  ],
+  "case": {
+    "events": [
+      {
+        "id": "open",
+        "order": "A",
+        "state": "open"
+      },
+      {
+        "id": "approved",
+        "order": "A",
+        "state": "approved"
+      },
+      {
+        "id": "approved",
+        "order": "A",
+        "state": "approved"
+      },
+      {
+        "id": "done",
+        "order": "A",
+        "state": "done"
+      }
+    ]
+  }
+}

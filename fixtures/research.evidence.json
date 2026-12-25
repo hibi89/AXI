@@ -1,0 +1,53 @@
+{
+  "task_id": "demo",
+  "family": "research.evidence",
+  "objective": "research.evidence.v1",
+  "requirements": [
+    {
+      "id": "R1",
+      "text": "research.evidence.v1",
+      "weight": 100,
+      "critical": true,
+      "acceptance_ref": "research.evidence.v1"
+    }
+  ],
+  "input_refs": [],
+  "constraints": {
+    "offline": true,
+    "budget": 2,
+    "allowed_paths": [
+      "out/result.json"
+    ]
+  },
+  "output_schema": {
+    "path": "out/result.json",
+    "type": "object"
+  },
+  "environment_fingerprint": "cpu",
+  "risk_class": "synthetic",
+  "evaluator_version": "research.evidence.v1",
+  "approved_capabilities": [
+    "scratch-write"
+  ],
+  "case": {
+    "as_of": "2026-12-25",
+    "sources": [
+      {
+        "url": "https://one.example.test/a",
+        "published": "2026-12-01",
+        "checked": "2026-12-02",
+        "expires": "2027-01-01",
+        "subject": "units",
+        "value": "1"
+      },
+      {
+        "url": "https://two.example.test/a",
+        "published": "2026-12-01",
+        "checked": "2026-12-02",
+        "expires": "2027-01-01",
+        "subject": "units",
+        "value": "2"
+      }
+    ]
+  }
+}
