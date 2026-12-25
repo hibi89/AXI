@@ -1,4 +1,7 @@
-# AXI handoff
-2026-12-25 KST | newly created private repository hibi89/AXI.
-Owner concept: Artificial × Intelligence; research a practically useful personal local agent on GTX1050Ti 4GB, RAM 16GB. Domain scoring 90/95 target; use validated experience to compress decisions, preserve dependencies and modular/lazy execution in AXNODE. Develop and experiment in cloud environments before final owner PC tests. User has not approved paid cloud/GPU/API, production release, or broad disclosure.
-Start from README and linked final blueprint/experiment/AXNODE/queue. Existing MLA/EAI/AX ZERO/AXNODE inputs pinned in blueprint; preserve originals. Current code none; complete safe S01–S04 in dev/axi-v1 with native Python, synthetic fixtures and evidence. Continue S05–S08 baseline. Model/actual target PC availability may limit specific tests; don't block independent work. First success experiment: backend family baseline vs experience arms, heldout, zero/less model calls and no quality loss. Then other domains. Record evidence, don't fake 95 points. Source commit to be read from main HEAD (initial design commit) and implementation branch HEAD separately. No actual code or independent audit performed in this handoff.
+# AXI 인수인계
+
+**[Codex 전달문 · AXI v1.1](CODEX_START.md)** — AXI 개발 중 ‘깃헙 한번 확인해봐’라는 요청을 받으면 이 문서를 먼저 읽고 원격 dev/axi-v1의 최신 상태에서 작업을 이어간다.
+
+[개발 브랜치 인계 원문](https://github.com/hibi89/AXI/blob/dev/axi-v1/HANDOFF.md) · [클라우드 실행 절차](https://github.com/hibi89/AXI/blob/dev/axi-v1/docs/CLOUD_RUNBOOK.md)
+
+기본 브랜치는 설계 참조용이다. 원격 개발 브랜치의 현재 진행 상황을 먼저 확인한다.

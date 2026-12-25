@@ -36,3 +36,20 @@ AXI experience manifest는 원본 규격이 허용하는 payload 또는 sidecar 
 저장 용량과 실행 메모리는 별개의 지표. 3GB 본체를 참고하는 1KB AXNODE가 본체의 3GB를 제거하지는 않는다. 외부 참조가 없거나 digest가 다르면 HOLD. SHA256은 무결성 확인용, 게시자 신뢰는 별도. 기본 파일 64MiB/sector 64개/resource 10MiB 등 POC 제한을 일단 유지하고 측정으로 상향 여부 검토; 압축 지원 없음 기본, 도입 시 출력 제한. 대형 자원은 stream, 독립 artifact 경계, quota.
 ## 6. acceptance
 Golden POC 호환 fixture 실제 확보 또는 재현 후 exact hash; pack→inspect→validate→run→result; corrupt index/payload, duplicate, unknown mandatory, overlaps, traversal, oversize, invalid DAG, type mismatch, stale external ref, unauthorized execute, pause/resume, idempotent retry, missing branch, incomplete join; 각 실패는 명시 오류와 zero unauthorized effects. 실제 원본 AXNODE 런타임 호환성 NOT_RUN.
+
+## 7. AXI v1.1 검색·결합 계약
+
+새 바이너리 타입을 할당하지 않는다. AXI 레지스트리와 별도 메타데이터에서 다음 정보를 관리한다.
+
+| 레코드 | 필수 정보 |
+|---|---|
+| NodeVersion | node_id, version, display_name, aliases, binary_digest, manifest_digest, ports, predicates, effects, evaluator_refs |
+| DataVersion | asset_id, version, digest, local_resolver_id, schema, source, observed_at, review_at, usage_scope |
+| Dependency | parent_version, step_id, child_version 또는 asset_version, required_ports, condition, join_policy |
+| RunLock | run_id, root_version, resolved_refs, input_digest, policy_version, evaluator_version, environment, model_if_used |
+| Evaluation | subject_version, suite_digest, checker_version, score_by_check, critical_failures, cost, evidence, assessed_at |
+| Promotion | old_version, new_version, reason, evidence_refs, authorized_by, timestamp, rollback_target |
+
+실행 시에는 latest와 같은 이동 참조를 허용하지 않는다. 별칭은 검색에만 쓴다. 내부 참조는 ID와 버전으로 해결한 뒤 다이제스트를 확인한다. 데이터 본문·사용자 원본·인증 정보는 메타데이터에서 제외한다. 참조가 없거나 다른 파일로 바뀌었으면 해당 경로를 HOLD한다.
+
+예시로 백엔드.axnode의 영구 ID는 backend이고, 정산 규칙은 settlement-rules의 특정 버전으로 고정한다. 새 버전은 따로 등록한다. 이전 실행을 재개할 때 새 규칙으로 조용히 바뀌면 실패다. 하위 검수 노드도 같은 규칙을 적용하며, 노드 파일에 적힌 점수는 검증 저장소의 증거와 대조하기 전에는 신뢰하지 않는다.

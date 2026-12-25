@@ -1,4 +1,7 @@
 # AXI working instructions
+
+**[Codex 전달문 · AXI v1.1](CODEX_START.md)** — AXI 개발 중 ‘깃헙 한번 확인해봐’라는 요청을 받으면 이 문서를 먼저 읽고 원격 dev/axi-v1의 최신 상태에서 작업을 이어간다.
+
 Mission locked: AXI (A×I), independent personal research project, read README → docs/FINAL_BLUEPRINT.md → docs/AXNODE_CONTRACT.md → docs/EXPERIMENT_PROTOCOL.md → docs/IMPLEMENTATION_PLAN.md → STATUS.md/HANDOFF.md. Confirm repo/ref/remote HEAD; latest user instructions and project safety take precedence. Central policy reference hibi89/hackathon-command-center-2026@kmong-productization observed a8082726462d4685a4d6f8f3eb2fe93f59debdb8; read latest relevant sections when implementing. Do not change central repo.
 - Work on dev/axi-v1; main is design baseline, no merges without GO. User task to implement authorizes independent safe SWUs, not paid resources, production, public release or external data disclosure. No automatic cloud spending. Free/local first, cloud development/experiments before actual target laptop testing. No WSL2/VM/Docker required on target.
 - Choose ready units by dependency, critical path, risk, and measured cost. Implement actual callers and callees, normal+failure path, local checks, commit and record exact SHA. Continue independent READY when blocked. No empty commits, false percentages or self-review called independent audit.
