@@ -30,6 +30,7 @@ def main(argv=None):
     commands = cli.add_subparsers(dest="command", required=True)
     commands.add_parser("doctor")
     commands.add_parser("ui")
+    commands.add_parser("audit")
     task = commands.add_parser("task")
     task.add_argument("action", choices=["submit"])
     task.add_argument("--spec", required=True, type=Path)
@@ -72,6 +73,11 @@ def main(argv=None):
     revoke.add_argument("version", type=int)
     args = cli.parse_args(argv)
     try:
+        if args.command == "audit":
+            from .audit import inspect_store
+            result = inspect_store()
+            print(json.dumps(result))
+            return 0 if result["status"] == "CLEAN" else 3
         if args.command == "ui":
             from .ui import start
             start()
