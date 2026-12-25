@@ -60,10 +60,17 @@ def solve_settlement(t, model=None):
                                              critical=True, acceptance_ref="settlement.v1"),
             "unsupported settlement contract")
     if model is None:
-        plan = compile_plan(case)
+        from .registry import route
+        match = route(t)
+        plan = match["plan"] if match else compile_plan(case)
         result = apply(case, plan)
     else:
         plan, result = candidate(case, model)
+    if model is None and match:
+        from .task import digest
+        return result, {"route": "L2", "plan": plan, "node": match["node"],
+                        "version": match["version"], "digest": digest(match), "model_calls": 0,
+                        "decision": result["status"]}
     return result, {"route": "L1" if model is None else "L3", "plan": plan,
                     "model_calls": len(model.history) if model else 0,
                     "usage": model.history if model else [], "decision": result["status"]}

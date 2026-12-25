@@ -40,6 +40,15 @@ def main(argv=None):
     bench.add_argument("--mode", choices=["model", "deterministic"], default="model")
     bench.add_argument("--model")
     bench.add_argument("--source", default="UNVERIFIED")
+    exp = commands.add_parser("experience").add_subparsers(dest="op", required=True)
+    exp.add_parser("extract").add_argument("run_id")
+    exp.add_parser("search").add_argument("term", nargs="?", default="")
+    for action in ("verify", "promote", "rollback", "revoke"):
+        sub = exp.add_parser(action)
+        sub.add_argument("node")
+        sub.add_argument("version", type=int)
+        if action != "verify":
+            sub.add_argument("--reason", required=True)
     args = cli.parse_args(argv)
     try:
         if args.command == "doctor":
@@ -53,6 +62,16 @@ def main(argv=None):
             result = bench("B0" if args.arm == "base" else args.arm, args.mode, args.model, args.source)
             print(json.dumps(result))
             return 1 if result["counts"]["FAILED"] else 3 if result["counts"]["NOT_RUN"] else 0
+        elif args.command == "experience":
+            from . import registry
+            if args.op == "extract":
+                result = registry.extract(args.run_id)
+            elif args.op == "search":
+                result = registry.search(args.term)
+            elif args.op == "verify":
+                result = registry.verify(args.node, args.version)
+            else:
+                result = registry.change(args.node, args.version, args.op, args.reason)
         elif args.command == "task":
             with args.spec.open("rb") as source:
                 raw = source.read(65537)

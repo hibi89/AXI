@@ -1,0 +1,145 @@
+"""Immutable settlement experiences, independent evidence and transactional activation."""
+from contextlib import contextmanager
+
+from .backend import apply
+from .evaluate import grade
+from .storage import ledger, report
+from .task import canonical, digest, label, parse, require
+
+
+@contextmanager
+def registry():
+    with ledger() as db:
+        db.execute("BEGIN IMMEDIATE")
+        db.execute("""CREATE TABLE IF NOT EXISTS versions(
+            node TEXT, version INTEGER, body TEXT NOT NULL, hash TEXT NOT NULL,
+            PRIMARY KEY(node,version))""")
+        db.execute("""CREATE TABLE IF NOT EXISTS changes(
+            seq INTEGER PRIMARY KEY, node TEXT, version INTEGER, action TEXT,
+            evidence TEXT NOT NULL, at TEXT DEFAULT CURRENT_TIMESTAMP,
+            FOREIGN KEY(node,version) REFERENCES versions(node,version))""")
+        db.execute("""CREATE TABLE IF NOT EXISTS active(
+            node TEXT PRIMARY KEY, version INTEGER,
+            FOREIGN KEY(node,version) REFERENCES versions(node,version))""")
+        for table in ("versions", "changes"):
+            for op in ("DELETE", "UPDATE"):
+                db.execute(f"""CREATE TRIGGER IF NOT EXISTS lock_{table}_{op}
+                    BEFORE {op} ON {table} BEGIN SELECT RAISE(ABORT,'immutable'); END""")
+        yield db
+
+
+def event(db, node, version, action, evidence):
+    db.execute("INSERT INTO changes(node,version,action,evidence) VALUES(?,?,?,?)",
+               (node, version, action, canonical(evidence)))
+
+
+def read(db, node, version):
+    row = db.execute("SELECT body,hash FROM versions WHERE node=? AND version=?",
+                     (node, version)).fetchone()
+    require(row, "unknown version")
+    body = parse(row[0])
+    require(digest(body) == row[1], "version digest")
+    return body
+
+
+def state(db, node, version):
+    row = db.execute("SELECT action FROM changes WHERE node=? AND version=? ORDER BY seq DESC LIMIT 1",
+                     (node, version)).fetchone()
+    require(row, "no state")
+    return row[0]
+
+
+def extract(run):
+    trace = report(run)["events"]
+    require(trace[-1]["state"] == "COMPLETED" and trace[-2]["state"] == "EVALUATING", "no success")
+    with registry() as db:
+        spec = parse(db.execute("SELECT spec FROM tasks WHERE id=?", (run,)).fetchone()[0])
+        require(digest(spec) == trace[0]["detail"]["task_digest"]
+                and spec["family"] == "backend.settlement", "incompatible source")
+        plan = trace[-2]["detail"]["plan"]
+        case = spec["case"]
+        output = apply(case, plan)
+        require(digest(output) == trace[-1]["detail"]["artifact"] and grade(case, output)["correct"],
+                "unverified source")
+        # Never retain rows, objectives, arbitrary labels, user paths or free-form model text.
+        node = "settlement." + case["identity"]
+        version = db.execute("SELECT coalesce(max(version),0)+1 FROM versions WHERE node=?",
+                             (node,)).fetchone()[0]
+        body = dict(node=node, version=version, name="백엔드.axnode", family=spec["family"],
+                    identity=case["identity"], conflict="hold", evaluator="settlement.v1",
+                    policy="synthetic-v1", plan=plan, source_run=run, effect="pure")
+        db.execute("INSERT INTO versions VALUES(?,?,?,?)", (node, version, canonical(body), digest(body)))
+        event(db, node, version, "draft", {"trace": digest(trace)})
+        return body
+
+
+def verify(node, version):
+    with registry() as db:
+        body = read(db, node, version)
+        require(state(db, node, version) == "draft", "not draft")
+        checks = []
+        for vendor, amount in (("X", 37), ("X", 39), ("Y", 37), ("Y", 39)):
+            case = dict(identity=body["identity"], conflict="hold",
+                        rows=[dict(vendor="X", receipt="ref", cents=37),
+                              dict(vendor=vendor, receipt="ref", cents=amount)])
+            result = apply(case, body["plan"])
+            checks.append(grade(case, result)["correct"])
+        negative = dict(case, identity="receipt" if body["identity"] != "receipt" else "vendor_receipt")
+        try:
+            apply(negative, body["plan"])
+        except ValueError:
+            checks.append(True)
+        else:
+            checks.append(False)
+        action = "validated" if all(checks) else "quarantined"
+        event(db, node, version, action, dict(checks=checks, checker="settlement-exact.v1"))
+        return {"state": action, "checks": checks}
+
+
+def change(node, version, action, reason):
+    label(reason)
+    with registry() as db:
+        read(db, node, version)
+        current = db.execute("SELECT version FROM active WHERE node=?", (node,)).fetchone()
+        previous = current[0] if current else None
+        status = state(db, node, version)
+        if action == "revoke":
+            require(status != "revoked", "already revoked")
+            db.execute("DELETE FROM active WHERE node=? AND version=?", (node, version))
+            target = "revoked"
+        else:
+            require((action == "promote" and status == "validated")
+                    or (action == "rollback" and status == "retired"), "not eligible")
+            if current:
+                event(db, node, previous, "retired", {"replacement": version})
+            db.execute("INSERT INTO active VALUES(?,?) ON CONFLICT(node) DO UPDATE SET version=excluded.version",
+                       (node, version))
+            target = "promoted"
+        event(db, node, version, target, dict(reason_digest=digest(reason), previous=previous,
+                                              action=action, authority="local-operator"))
+        return {"node": node, "version": version, "state": target, "previous": previous}
+
+
+def search(term):
+    with registry() as db:
+        rows = db.execute("SELECT node,version FROM versions ORDER BY node,version").fetchall()
+        results = []
+        for node, version in rows:
+            body = read(db, node, version)
+            if term.casefold() in (node + " " + body["name"]).casefold():
+                results.append(dict(body, status=state(db, node, version), sha256=digest(body)))
+        return results
+
+
+def route(task):
+    node = "settlement." + task["case"]["identity"]
+    with registry() as db:
+        row = db.execute("SELECT version FROM active WHERE node=?", (node,)).fetchone()
+        if row is None:
+            return None
+        body = read(db, node, row[0])
+        require(state(db, node, row[0]) == "promoted", "inactive")
+        if (body["family"] != task["family"] or body["evaluator"] != task["evaluator_version"]
+                or body["conflict"] != task["case"]["conflict"] or body["policy"] != "synthetic-v1"):
+            return None
+        return body
