@@ -1,3 +1,18 @@
+## AXNODE 재개 지점
+
+아래 정산 절차로 1개 버전을 승격한 다음 실행한다. FILE은 export가 출력한 파일명이다. 같은 폴더의 .axi.json도 보존한다. 새 정산 요청을 접수해 새 RUN_ID를 사용한다.
+
+```sh
+python -I -m axi node export settlement.receipt
+python -I -m axi node inspect FILE
+python -I -m axi node validate FILE
+python -I -m axi task submit --spec fixtures/settlement.json
+python -I -m axi node run FILE RUN_ID
+python -I -m axi report --run RUN_ID
+```
+
+중단된 그래프는 같은 파일·버전·실행 ID로 node run FILE RUN_ID --resume 을 사용한다. 완료된 작업과 승인 철회된 노드는 재실행할 수 없다. inspect는 색인만 읽어 해석하며 현재 파일은 메모리에 일괄 적재한다. validate는 포맷과 해시 검사만 한다.
+
 ## 정산 실험과 경험 관리
 
 아래 설치 후 fixtures/settlement.json을 접수하고 실행한다. 결과 금액은 150이다. 성공한 실행 ID로 다음 순서를 재현한다. 새 실험 디렉터리의 최초 버전 1 기준이다.
