@@ -34,9 +34,9 @@ def main(argv=None):
     run.add_argument("--model", help="explicit local Ollama model, synthetic data only")
     commands.add_parser("report").add_argument("--run", dest="run_id", required=True)
     bench = commands.add_parser("bench")
-    bench.add_argument("action", choices=["run"])
+    bench.add_argument("action", choices=["run", "compare"])
     bench.add_argument("--suite", choices=["backend"], required=True)
-    bench.add_argument("--arm", choices=["base", "B0", "B1"], required=True)
+    bench.add_argument("--arm", choices=["base", "B0", "B1", "B2", "B3", "B4", "B5"])
     bench.add_argument("--mode", choices=["model", "deterministic"], default="model")
     bench.add_argument("--model")
     bench.add_argument("--source", default="UNVERIFIED")
@@ -66,6 +66,16 @@ def main(argv=None):
             result = dict(python=platform.python_version(), sqlite=sqlite3.sqlite_version,
                           system=platform.system(), offline=True, model="NOT_RUN")
         elif args.command == "bench":
+            if args.action == "compare" or args.arm in ("B2", "B3", "B4", "B5"):
+                from .paired import compare
+                result = compare(args.mode, args.model, args.source)
+                if args.arm and "results" in result:
+                    result["selected"] = result["results"]["B0" if args.arm == "base" else args.arm]
+                print(json.dumps(result))
+                if result["status"] == "NOT_RUN":
+                    return 3
+                return int(any(r["passed"] != r["n"] for r in result["results"].values()))
+            require(args.arm, "select arm")
             from .bench import bench
             result = bench("B0" if args.arm == "base" else args.arm, args.mode, args.model, args.source)
             print(json.dumps(result))
