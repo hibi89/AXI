@@ -1,5 +1,8 @@
 # AXI 클라우드 개발 인수인계
 
+**[Codex 전달문 · AXI v1.1](CODEX_START.md)** — AXI 개발 중 ‘깃헙 한번 확인해봐’라는 요청을 받으면 이 문서를 먼저 읽고 원격 dev/axi-v1의 최신 상태에서 작업을 이어간다.
+
+
 2026-12-25 KST · 개인 연구 · A×I / Artificial × Intelligence  
 설계 기준 [0a179a8](https://github.com/hibi89/AXI/commit/0a179a83edecdf18d14058280344409990afa85d) · 구현 및 후속 기록은 [dev/axi-v1](https://github.com/hibi89/AXI/tree/dev/axi-v1)
 
