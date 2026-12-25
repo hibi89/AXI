@@ -1,3 +1,13 @@
+# 자료 버전·검수·실험 · 2026-12-25 18:19 KST
+
+[연구용 ZIP](packaging/AXI-a3e344e.zip) · [재현 예제](docs/ASSET_DEMO.md) · [교차 실험과 원시 행](reports/51761372969/summary.md)
+
+- [d3ea907](https://github.com/hibi89/AXI/actions/runs/51761227194) 자료 버전 고정, 비선택 분기 자료 미조회, 선택한 자료 누락 시 보류, 결과 저장 전 권한 재검사. 보정 자료만 적용하며 일반 자원과 대형 파일 지연 읽기는 남았다.
+- [cf377ff](https://github.com/hibi89/AXI/actions/runs/51761372969) 두 자료와 두 절차를 동일 과제에 적용했다. Windows와 Linux 총 24회 모두 일치했다. 분리 5단계에서 통합 3단계로 변경했을 때 각 조합 3회 중앙값은 이 표본에서 12.4~27.9% 감소했다. 다른 과제와 실기기로 일반화할 수 없다. 기존 절차를 기본으로 보존하고 사용자가 compact.v2를 선택해 검증 후 승격한다.
+- [5d6d117 검수 결함](https://github.com/hibi89/AXI/actions/runs/51761551831) 순환 그래프를 package_invalid로 분류해 각 OS 1건 실패. 메시지 문자열에 의존하던 분류를 검증 단계별 처리로 변경했다. [a3e344e 재시험](https://github.com/hibi89/AXI/actions/runs/51761674245) 그래프 오류·포맷 손상·미검증·만료·철회·버전 충돌·단절 참조·정상 판정 7개 시나리오에서 예상 이슈와 관측 이슈 일치. 검수기의 읽기 전용 동작 확인. 독립 감사는 NOT_RUN.
+- 보관 소스 a3e344e147138afbf9328bae930d31fa900a1bad, 크기 100,773바이트, SHA-256 `70bdb2763048da9f52ff36e12ba2d3c7cba1611ac83ee12d98bb8f61c9227cdf`.
+- [9d4e8ad ZIP 재검증](https://github.com/hibi89/AXI/actions/runs/51761820225) Windows 50건 통과, Linux 47건 통과·3건 생략. 각 환경에서 보관 ZIP을 빈 폴더에 풀고 격리 모드로 자료 등록→명세 고정→정산→경험 추출·검증·승격→노드 내보내기→새 요청에 실행→합계 160과 3단계 확인→저장소 검수까지 재현했다.
+
 ## 2026-12-25 18:12 KST · 단일 시험군 수정
 
 [최신 Windows 연구용 ZIP](packaging/AXI-7831e67.zip) · [직접 실행과 설치](packaging/OFFLINE.md) · [정산 실험](reports/51759617537/summary.md)
