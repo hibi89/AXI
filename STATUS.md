@@ -1,3 +1,11 @@
+# 개발 기록 · 2026-12-25 17:52 KST
+
+소스 2896edfa6cda14d66eb065b4803c295bcf5457fd · [CI 51758273874](https://github.com/hibi89/AXI/actions/runs/51758273874) · 기준 정책 3abfd068928a6f3ea8daf827230ebc7f6c967301
+
+S01–S04 구현 후보, 수용 검증 진행 중. 표준 Linux Python 3.11.18과 Windows Server Python 3.11.9 각각 7개 시험 통과. 설치 후 doctor, 새 프로세스에서 접수·실행·재조회, 이중 실행 거부, 잘못된 계약, 실행 권한·경로 거부, 링크와 Windows junction, 원본 보존, DB 동시 읽기·트랜잭션 취소·영수증 수정 방지 확인. 실패 주입은 예외 수준이며 강제 종료 복구와 Windows 경합 내성은 미확인. 작업 루트는 전용 신뢰 디렉터리로 한정한다.
+
+계약 검사만 L1로 실행한다. 모델 호출 0건은 계약 검사의 결과다. v1.1 노드·자료 잠금과 통합은 후속 과제. 다음 S05–S08. G1–G7 전체 판정, 실제 모델·GPU·목표 PC·독립 감사 NOT_RUN. 이전 기록은 아래 보존한다.
+
 # v1.1 인계 · 2026-12-25 KST
 
 [Codex 전달문](CODEX_START.md) · [작업 브랜치 최신 상태](https://github.com/hibi89/AXI/blob/dev/axi-v1/STATUS.md)

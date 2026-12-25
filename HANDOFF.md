@@ -1,3 +1,18 @@
+## 재개 · S01–S04 첫 통합
+
+클라우드 전용 빈 작업 디렉터리에서 저장소의 합성 예제만 사용한다. 저장소 루트에서 다음 명령으로 재현한다.
+
+```sh
+python -m pip install --no-deps .
+python -I -m axi doctor
+python -I -m unittest discover -s tests -v
+python -I -m axi task submit --spec fixtures/audit.json
+python -I -m axi run RUN_ID
+python -I -m axi report --run RUN_ID
+```
+
+RUN_ID는 접수 결과의 run_id로 교체한다. 같은 작업 디렉터리에서 실행해야 한다. 현재 작업 영역은 .axi/workspaces 아래 자동 생성한다. 결과는 .axi/objects에 저장된다. 접수 명세는 DB에 보관하므로 비밀과 실제 고객 자료를 넣지 않는다. 소스와 시험 근거는 STATUS.md에서 확인한다.
+
 # AXI 클라우드 개발 인수인계
 
 **[Codex 전달문 · AXI v1.1](CODEX_START.md)** — AXI 개발 중 ‘깃헙 한번 확인해봐’라는 요청을 받으면 이 문서를 먼저 읽고 원격 dev/axi-v1의 최신 상태에서 작업을 이어간다.
