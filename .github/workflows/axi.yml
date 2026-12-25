@@ -29,3 +29,5 @@ jobs:
         run: python -I -m axi doctor
       - if: hashFiles('tests/test*.py') != ''
         run: python -I -m unittest discover -s tests -v
+      - if: hashFiles('src/axi/bench.py') != ''
+        run: python -I -m axi bench run --suite backend --arm B0 --mode deterministic --source ${{ github.sha }}

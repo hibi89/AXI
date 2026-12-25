@@ -33,6 +33,13 @@ def main(argv=None):
     run.add_argument("run_id")
     run.add_argument("--model", help="explicit local Ollama model, synthetic data only")
     commands.add_parser("report").add_argument("--run", dest="run_id", required=True)
+    bench = commands.add_parser("bench")
+    bench.add_argument("action", choices=["run"])
+    bench.add_argument("--suite", choices=["backend"], required=True)
+    bench.add_argument("--arm", choices=["base", "B0", "B1"], required=True)
+    bench.add_argument("--mode", choices=["model", "deterministic"], default="model")
+    bench.add_argument("--model")
+    bench.add_argument("--source", default="UNVERIFIED")
     args = cli.parse_args(argv)
     try:
         if args.command == "doctor":
@@ -41,6 +48,11 @@ def main(argv=None):
             db.close()
             result = dict(python=platform.python_version(), sqlite=sqlite3.sqlite_version,
                           system=platform.system(), offline=True, model="NOT_RUN")
+        elif args.command == "bench":
+            from .bench import bench
+            result = bench("B0" if args.arm == "base" else args.arm, args.mode, args.model, args.source)
+            print(json.dumps(result))
+            return 1 if result["counts"]["FAILED"] else 3 if result["counts"]["NOT_RUN"] else 0
         elif args.command == "task":
             with args.spec.open("rb") as source:
                 raw = source.read(65537)
