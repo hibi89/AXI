@@ -1,0 +1,156 @@
+"""Operator-owned state. No external executable or user-provided workspace roots."""
+import hashlib
+import os
+import sqlite3
+import stat
+import uuid
+from contextlib import contextmanager
+from pathlib import Path
+
+from .task import canonical, digest, parse, relative, require, validate
+
+
+def safe_dir(path):
+    path.mkdir(mode=0o700, exist_ok=True)
+    info = path.lstat()
+    require(stat.S_ISDIR(info.st_mode) and not getattr(info, "st_file_attributes", 0) & 1024,
+            "workspace link or reparse point")
+    return path
+
+
+def publish(root, name, data):
+    """Create only, never replace existing paths. POSIX traversal stays fd-relative."""
+    parts = relative(name).parts
+    require(len(data) <= 1048576, "output quota")
+    flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_BINARY", 0)
+    if os.name == "nt":
+        current = safe_dir(root)
+        for part in parts[:-1]:
+            current = safe_dir(current / part)
+        fd = os.open(current / parts[-1], flags, 0o600)
+    else:
+        access = os.O_DIRECTORY | os.O_NOFOLLOW | os.O_RDONLY
+        parent = os.open(root, access)
+        try:
+            for part in parts[:-1]:
+                try:
+                    os.mkdir(part, 0o700, dir_fd=parent)
+                except FileExistsError:
+                    pass
+                child = os.open(part, access, dir_fd=parent)
+                os.close(parent)
+                parent = child
+            fd = os.open(parts[-1], flags | os.O_NOFOLLOW, 0o600, dir_fd=parent)
+        finally:
+            os.close(parent)
+    with os.fdopen(fd, "wb") as out:
+        out.write(data)
+        out.flush()
+        os.fsync(out.fileno())
+
+
+class Broker:
+    def __init__(self, root, task):
+        self.root = root
+        self.task = validate(task)
+
+    def execute(self, operation, name, value):
+        if (operation != "scratch-write" or operation not in self.task["approved_capabilities"]
+                or name not in self.task["constraints"]["allowed_paths"]):
+            raise PermissionError("operation outside grant")
+        require(type(value) is dict, "object required")
+        data = canonical(value).encode()
+        publish(self.root, name, data)
+        return hashlib.sha256(data).hexdigest()
+
+
+@contextmanager
+def ledger():
+    root = safe_dir(Path(".axi"))
+    dbpath = root / "store.sqlite"
+    for suffix in ("", "-shm", "-wal", "-journal"):
+        path = root / (dbpath.name + suffix)
+        if os.path.lexists(path):
+            st = path.lstat()
+            require(stat.S_ISREG(st.st_mode) and st.st_nlink == 1
+                    and not getattr(st, "st_file_attributes", 0) & 1024, "unsafe database")
+    db = sqlite3.connect(dbpath, timeout=10)
+    try:
+        db.execute("PRAGMA journal_mode=WAL")
+        db.execute("PRAGMA foreign_keys=ON")
+        db.execute("BEGIN IMMEDIATE")
+        version = db.execute("PRAGMA user_version").fetchone()[0]
+        require(version in (0, 1), "unsupported ledger")
+        if not version:
+            db.execute("CREATE TABLE tasks(id TEXT PRIMARY KEY, spec TEXT NOT NULL, hash TEXT NOT NULL)")
+            db.execute("CREATE TABLE receipts(seq INTEGER PRIMARY KEY, id TEXT REFERENCES tasks, "
+                       "state TEXT NOT NULL, detail TEXT NOT NULL, at TEXT DEFAULT CURRENT_TIMESTAMP)")
+            for op in ("UPDATE", "DELETE"):
+                db.execute(f"CREATE TRIGGER immutable_{op} BEFORE {op} ON receipts "
+                           "BEGIN SELECT RAISE(ABORT,'immutable receipt'); END")
+            db.execute("PRAGMA user_version=1")
+        db.commit()
+        with db:
+            yield db
+    finally:
+        db.close()
+
+
+def record(db, run, state, detail):
+    db.execute("INSERT INTO receipts(id,state,detail) VALUES(?,?,?)", (run, state, canonical(detail)))
+
+
+def submit(spec):
+    validate(spec)
+    run = uuid.uuid4().hex
+    with ledger() as db:
+        db.execute("INSERT INTO tasks VALUES(?,?,?)", (run, canonical(spec), digest(spec)))
+        record(db, run, "QUEUED", {"task_digest": digest(spec)})
+    return run
+
+
+def report(run):
+    with ledger() as db:
+        rows = db.execute("SELECT seq,state,detail,at FROM receipts WHERE id=? ORDER BY seq", (run,))
+        events = [dict(seq=n, state=s, detail=parse(d), utc=t) for n,s,d,t in rows]
+    require(events, "unknown run")
+    return {"run_id": run, "events": events}
+
+
+def execute(run, solve):
+    with ledger() as db:
+        db.execute("BEGIN IMMEDIATE")
+        row = db.execute("SELECT spec,hash FROM tasks WHERE id=?", (run,)).fetchone()
+        require(row and len(run) == 32 and all(x in "0123456789abcdef" for x in run), "unknown run")
+        task = validate(parse(row[0]))
+        require(digest(task) == row[1], "task changed")
+        state = db.execute("SELECT state FROM receipts WHERE id=? ORDER BY seq DESC LIMIT 1",
+                           (run,)).fetchone()[0]
+        require(state == "QUEUED", "run already claimed")
+        record(db, run, "PRECHECK", {"policy": "synthetic-v1"})
+        record(db, run, "RUNNING", {})
+    try:
+        root = safe_dir(Path(".axi/workspaces")) / run
+        root.mkdir(mode=0o700)
+        result, metrics = solve(task)
+        with ledger() as db:
+            record(db, run, "EVALUATING", metrics)
+        path = task["output_schema"]["path"]
+        sha = Broker(root, task).execute("scratch-write", path, result)
+        require(hashlib.sha256((root / path).read_bytes()).hexdigest() == sha, "output mismatch")
+        objects = safe_dir(Path(".axi/objects"))
+        try:
+            publish(objects, sha, canonical(result).encode())
+        except FileExistsError:
+            existing = objects / sha
+            require(not existing.is_symlink() and existing.is_file()
+                    and existing.stat().st_size <= 1048576
+                    and existing.read_bytes() == canonical(result).encode(), "object conflict")
+        with ledger() as db:
+            record(db, run, "COMPLETED", {"artifact": sha, "path": path})
+    except Exception as exc:
+        with ledger() as db:
+            record(db, run, "HOLD" if isinstance(exc, (PermissionError, NotImplementedError))
+                   else "FAILED", {"reason": type(exc).__name__})
+        raise
+    return report(run)

@@ -1,0 +1,32 @@
+{
+  "task_id": "demo",
+  "family": "contract.audit",
+  "objective": "Record validated requirement identifiers",
+  "requirements": [
+    {
+      "id": "R1",
+      "text": "List validated IDs",
+      "weight": 100,
+      "critical": true,
+      "acceptance_ref": "ids.v1"
+    }
+  ],
+  "input_refs": [],
+  "constraints": {
+    "offline": true,
+    "budget": 2,
+    "allowed_paths": [
+      "out/result.json"
+    ]
+  },
+  "output_schema": {
+    "path": "out/result.json",
+    "type": "object"
+  },
+  "environment_fingerprint": "cpu",
+  "risk_class": "synthetic",
+  "evaluator_version": "ids.v1",
+  "approved_capabilities": [
+    "scratch-write"
+  ]
+}
