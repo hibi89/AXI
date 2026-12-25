@@ -92,6 +92,8 @@ class Container:
 def export(body):
     # AXI-specific routing metadata is external. No new binary opcode numbers.
     control = {"profile": "axi-settlement-v1", "entry": "settle", "resource": "rules"}
+    from .graph import graph
+    control["graph"] = graph()
     data = pack([("control", 1, canonical(control).encode()),
                  ("rules", 3, canonical(body["plan"]).encode())])
     sidecar = {"node": body["node"], "version": body["version"],
@@ -109,7 +111,7 @@ def resolve(data, metadata, approved):
     container = Container(data)
     control = parse(container.load("control", 1))
     require(control["profile"] == "axi-settlement-v1", "unsupported profile")
-    return parse(container.load(control["resource"], 3))
+    return parse(container.load(control["resource"], 3)), control
 
 
 def bounded(path, limit):
@@ -143,7 +145,8 @@ def write_package(name):
 
 
 def operate(args):
-    from .backend import apply, check_contract
+    from .backend import check_contract
+    from .graph import run_graph
     from .registry import route
     from .storage import execute
 
@@ -164,8 +167,8 @@ def operate(args):
         body = route(task)
         if body is None:
             raise PermissionError("missing active local experience")
-        plan = resolve(data, meta, body)
-        value = apply(task["case"], plan)
+        plan, control = resolve(data, meta, body)
+        value, steps = run_graph(args.run_id, task, plan, control, meta)
         return value, {"route": "AXNODE", "model_calls": 0, "plan": plan,
-                       "decision": value["status"], "lock": meta}
-    return execute(args.run_id, solve)
+                       "decision": value["status"], "lock": meta, "steps": steps}
+    return execute(args.run_id, solve, resume=getattr(args, "resume", False), lock=meta)

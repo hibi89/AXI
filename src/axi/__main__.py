@@ -56,6 +56,7 @@ def main(argv=None):
         sub.add_argument("file", type=Path)
         if action == "run":
             sub.add_argument("run_id")
+            sub.add_argument("--resume", action="store_true")
     args = cli.parse_args(argv)
     try:
         if args.command == "doctor":

@@ -118,7 +118,7 @@ def report(run):
     return {"run_id": run, "events": events}
 
 
-def execute(run, solve, model=None):
+def execute(run, solve, model=None, *, resume=False, lock=None):
     with ledger() as db:
         db.execute("BEGIN IMMEDIATE")
         row = db.execute("SELECT spec,hash FROM tasks WHERE id=?", (run,)).fetchone()
@@ -127,12 +127,21 @@ def execute(run, solve, model=None):
         require(digest(task) == row[1], "task changed")
         state = db.execute("SELECT state FROM receipts WHERE id=? ORDER BY seq DESC LIMIT 1",
                            (run,)).fetchone()[0]
-        require(state == "QUEUED", "run already claimed")
+        if resume:
+            require(lock and state in ("RUNNING", "FAILED"), "not recoverable")
+            original = db.execute("SELECT detail FROM receipts WHERE id=? AND state='RUNNING' "
+                                  "ORDER BY seq LIMIT 1", (run,)).fetchone()
+            require(original and parse(original[0]).get("package") == digest(lock), "lock mismatch")
+        else:
+            require(state == "QUEUED", "run already claimed")
         record(db, run, "PRECHECK", {"policy": "synthetic-v1"})
-        record(db, run, "RUNNING", {})
+        record(db, run, "RUNNING", {"package": digest(lock) if lock else None})
     try:
         root = safe_dir(Path(".axi/workspaces")) / run
-        root.mkdir(mode=0o700)
+        if resume:
+            safe_dir(root)
+        else:
+            root.mkdir(mode=0o700)
         result, metrics = solve(task)
         with ledger() as db:
             record(db, run, "EVALUATING", metrics)
