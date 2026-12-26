@@ -1,3 +1,9 @@
+## 2026-12-26 17:09 KST · S12·S13·S17·S20 · 승인 대조와 실행의 파일 읽기 비용
+
+[Python 3.11 ZIP](packaging/AXI-2bec5e5.zip) · [측정 결과](reports/51919247026/summary.md) · [Actions](https://github.com/hibi89/AXI/actions/runs/51919247026)
+
+소스 2bec5e522cdf093d1f42ac2b65085d1465787ab1, 패키지 및 시험 ce6c01b12c8e4be0e86b4f24020e07e28aa69da2. ubuntu-24.04 334건 통과·36건 생략, windows-2022 369건 통과·1건 생략. 승인 대조와 실행에서 590바이트 정산 노드와 272바이트 부속 파일에 각각 실제 길이만큼 읽기를 요청했다. 결과 해시와 철회 후 보류가 일치했다. 다음은 [서비스 단절 상태의 통합 작업 시험](docs/offline/continuity-v1.md)이다. 실제 모델, GTX 1050 Ti, 망 분리 재부팅, USB 실기기와 독립 감사는 남아 있다.
+
 ## 2026-12-26 16:59 KST · S12·S13·S17·S19·S20 · AXNODE 목차와 본문의 분할 읽기
 
 [Python 3.11 ZIP](packaging/AXI-2e673f8.zip) · [메모리·시간 측정](reports/51918028459/summary.md) · [Actions](https://github.com/hibi89/AXI/actions/runs/51918028459)
