@@ -159,3 +159,36 @@ RECONCILED는 기록이 일치한다는 뜻이다. 미실행도 일치할 수 �
 - SAME과 CHANGED는 저장 결과와 재계산 결과의 일치 여부다. 정답 판정은 별도다.
 - NO_REPLACEMENT는 승인된 대체 버전이 없고, UNVERIFIED는 원본 확인 실패, RECHECK_FAILED는 다시 계산하지 못한 경우다. REVIEW 또는 HOLD는 종료 코드 3이다.
 - 한 페이지는 최대 100건이다. next_after가 숫자이면 다음 결과 버튼 또는 --after 숫자로 이어간다. 각 페이지 상태는 해당 범위만 나타낸다. 페이지 간 activation 값이 바뀌면 최신 승인으로 처음부터 다시 확인한다.
+
+## 여러 승인 계산식 연결
+
+각 단계에 활성 상태인 backend.transform의 논리 ID가 필요하다. 아래 예시는 장바구니 계산식 승격 후 같은 계산식을 두 번 연결한다. 첫 번째 장바구니의 순액 8을 두 번째 장바구니의 할인액으로 적용해 22를 얻는다. 앞서 실행한 PowerShell의 $Draft.node를 사용한다. 새 파일을 만들 빈 작업 경로에서 실행한다.
+
+```powershell
+$Task = Get-Content fixtures/cart.json -Raw | ConvertFrom-Json
+$Task.family = 'backend.pipeline'
+$Task.evaluator_version = 'pipeline.v1'
+$Task.requirements[0].acceptance_ref = 'pipeline.v1'
+$Task.objective = 'Apply net credit to goods'
+$Task.requirements[0].text = $Task.objective
+$Task.case = @{
+  inputs = @{ amounts = @(10,20); credits = @(5,4); discount = 1 }
+  steps = @{
+    credit = @{ node = $Draft.node; args = @{ prices = 'input.credits'; discount = 'input.discount' } }
+    finish = @{ node = $Draft.node; args = @{ prices = 'input.amounts'; discount = 'step.credit' } }
+  }
+}
+$Task | ConvertTo-Json -Depth 12 | Out-File pipeline.json -Encoding utf8 -NoClobber
+$Pinned = python -I axi.pyz prepare-pipeline pipeline.json | ConvertFrom-Json
+$Pinned.steps
+$Run = python -I axi.pyz task submit --spec $Pinned.file | ConvertFrom-Json
+python -I axi.pyz run $Run.run_id --auto
+```
+
+작업대의 계산식 연결 메뉴에서도 초안을 열고 버전을 검토해 대기열에 추가할 수 있다. 새 사본은 .axi/pipelines에 저장한다. 기존 버전이 바뀌었을 때는 원래 명세를 보존하고 `prepare-pipeline FILE --refresh` 또는 활성 버전으로 새 사본 준비를 사용한다. 사본을 검토한 뒤 별도로 실행한다.
+
+입력은 input.이름, 앞선 결과는 step.이름으로 지정한다. 마지막 단계 이름은 finish다. 모든 단계가 최종 결과에 연결되어야 하고 순환을 허용하지 않는다. 단계 수는 constraints.budget 이하이며 최대 32개다. 계산식과 실행 환경, 권한이 맞아야 하고 외부 자료와 모델 호출은 허용하지 않는다. 모델이 검증 자료나 승인 권한을 제공하지 않는다.
+
+각 단계의 값은 작업공간 원장에 보관되며 민감한 실자료를 쓰지 않는다. 완료한 실행의 중간값만 이력과 대조해 재사용한다. 버전이나 승인이 바뀌면 해당 단계와 의존 단계의 재사용을 막는다. 입력 변경으로 중간값이 그대로면 그 이후는 재사용할 수 있다. 일시정지·취소는 단계 경계에 적용한다. 중단된 연결 작업은 새로 제출한다.
+
+경험 관리의 영향 확인에서 direct는 해당 버전을 사용한 단계, affected는 다시 살펴볼 단계, changed는 재계산 시 실제로 값이 달라진 단계다. 다른 단계의 승인이 바뀌면 OTHER_DEPENDENCY_CHANGED로 표시하고 비교를 보류한다. 기존 파일이나 과거 실행을 수정하지 않는다.

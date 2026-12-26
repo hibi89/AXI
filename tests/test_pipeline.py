@@ -31,7 +31,7 @@ class Pipeline(unittest.TestCase):
         self.steps = self.spec["case"]["steps"]
         self.goods = self.add("goods", "Sum goods", "sum(prices)", {"prices":"input.prices"},
                               [[{"prices":[n]}, n] for n in range(4)])
-        self.fee = self.add("fee", "Double distance below four, otherwise triple", "distance*2", {"distance":"input.distance"},
+        self.fee = self.add("fee", "Double distance", "distance*2", {"distance":"input.distance"},
                             [[{"distance":n}, 2*n] for n in range(4)])
         self.add("finish", "Add goods and fee", "goods+fee", {"goods":"step.goods", "fee":"step.fee"},
                  [[{"goods":n, "fee":1}, n+1] for n in range(4)])
@@ -78,7 +78,7 @@ class Pipeline(unittest.TestCase):
     def test_version(self):
         self.check_run(38, set())
         old = deepcopy(self.spec)
-        self.add("fee", "Double distance below four, otherwise triple", "distance+distance", {"distance":"input.distance"},
+        self.add("fee", "Double distance", "distance+distance", {"distance":"input.distance"},
                  [[{"distance":n}, 2*n] for n in range(4)])
         self.assertEqual(automatic(submit(old))["events"][-1]["state"], "HOLD")
         self.check_run(38, {"goods"})
@@ -115,6 +115,10 @@ class Pipeline(unittest.TestCase):
         from axi.graph import prepare_pipeline
         from axi.audit import impact
         from axi.expression import Program
+        from axi.transform import revalidate
+        title = "Double distance below four, otherwise triple"
+        cases = [[{"distance":n}, 2*n] for n in range(4)]
+        self.fee = self.add("fee", title, "distance*2", {"distance":"input.distance"}, cases)
         draft = deepcopy(self.spec)
         for step in draft["case"]["steps"].values():
             del step["version"], step["sha256"]
@@ -123,8 +127,11 @@ class Pipeline(unittest.TestCase):
         path = Path(prepare_pipeline(source)["file"])
         self.assertEqual(json.loads(path.read_bytes()), self.spec)
         run = self.check_run(38, set())
-        self.add("fee", "Double distance below four, otherwise triple", "distance*2 if distance<4 else distance*3",
-                 {"distance":"input.distance"}, [[{"distance":n}, 2*n] for n in range(4)])
+        fresh_cases = [[{"distance":n}, 3*n] for n in (4, 5, 6)]
+        self.assertEqual(revalidate(self.fee, 1, cases[1:], fresh_cases)["state"], "quarantined")
+        self.assertEqual(impact(self.fee, 1)["items"][-1]["outcome"], "NO_REPLACEMENT")
+        self.add("fee", title, "distance*2 if distance<4 else distance*3",
+                 {"distance":"input.distance"}, cases + fresh_cases)
         fresh = prepare_pipeline(path, refresh=True)
         self.assertEqual(json.loads(Path(fresh["file"]).read_bytes()), self.spec)
         self.assertNotEqual(path, Path(fresh["file"]))
@@ -148,6 +155,26 @@ class Pipeline(unittest.TestCase):
         change(self.goods, 1, "revoke", "test")
         after = impact(self.fee, 1)
         self.assertEqual(after["items"][-1]["outcome"], "OTHER_DEPENDENCY_CHANGED")
+
+    @unittest.skipUnless(os.name == "nt" or os.environ.get("DISPLAY"), "requires desktop")
+    def test_pipeline_menu(self):
+        from axi.ui import Desk, tk
+        from axi.storage import report
+        window = tk.Tk()
+        self.addCleanup(window.destroy)
+        desk = Desk(window)
+        self.addCleanup(desk.worker.shutdown)
+        draft = deepcopy(self.spec)
+        for step in draft["case"]["steps"].values():
+            del step["version"], step["sha256"]
+        path = Path("draft.json")
+        path.write_text(json.dumps(draft), encoding="utf8")
+        with patch("axi.ui.filedialog.askopenfilename", return_value=str(path)), \
+                patch("axi.ui.messagebox.askyesno", return_value=True):
+            desk.pipeline_menu.invoke(0)
+        run = desk.selected()
+        self.assertEqual(report(run)["events"][0]["detail"]["task_digest"], digest(self.spec))
+        self.assertEqual(automatic(run)["events"][-1]["detail"]["artifact"], digest({"value": 38}))
 
     def test_corruption(self):
         run = self.check_run(38, set())

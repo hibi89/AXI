@@ -93,6 +93,11 @@ class Desk:
         self.review_menu.add_command(label="정답 파일로 결과 확인", command=lambda: self.guard(self.confirm))
         self.review_menu.add_command(label="결과 재사용 철회", command=lambda: self.guard(self.withdraw_result))
         bar_menu.add_cascade(label="결과 재사용", menu=self.review_menu)
+        self.pipeline_menu = tk.Menu(bar_menu, tearoff=False)
+        self.pipeline_menu.add_command(label="연결 명세 준비", command=lambda: self.guard(self.prepare))
+        self.pipeline_menu.add_command(label="활성 버전으로 새 사본 준비",
+                                       command=lambda: self.guard(lambda: self.prepare(True)))
+        bar_menu.add_cascade(label="계산식 연결", menu=self.pipeline_menu)
         window.configure(menu=bar_menu)
         self.guard(self.refresh)
 
@@ -209,6 +214,23 @@ class Desk:
     def experiences(self):
         self.manager = ExperienceManager(self)
 
+    def prepare(self, refresh=False):
+        from .graph import prepare_pipeline
+        from .task import digest
+        path = filedialog.askopenfilename(parent=self.window, filetypes=[("Pipeline", "*.json")])
+        if not path:
+            return
+        result = prepare_pipeline(Path(path), refresh)
+        self.show(result)
+        self.status.set("연결 명세 저장 · " + result["file"])
+        labels = [f"{s['step']}   {s['previous'] or '–'} → {s['version']}" for s in result["steps"]]
+        if messagebox.askyesno("계산식 연결", "\n".join(labels) + "\n\n새 작업을 대기열에 추가할까요?",
+                               parent=self.window):
+            spec = parse(bounded(Path(result["file"]), 65536))
+            if digest(spec) != result["sha256"]:
+                raise ValueError("prepared pipeline changed")
+            self.refresh(submit(spec))
+
     def open_task(self):
         path = filedialog.askopenfilename(filetypes=[("TaskSpec", "*.json")])
         if path:
@@ -236,7 +258,11 @@ class Desk:
             self.launch(run, lambda: automatic(run, name))
             return
         model = Ollama(name) if name else None
-        self.launch(run, lambda: execute(run, lambda task: solve(task, model, run_id=run), model))
+        def selected_solver(task):
+            if task["family"] == "backend.pipeline":
+                return solve(task, model, run_id=run)
+            return solve(task, model)
+        self.launch(run, lambda: execute(run, selected_solver, model))
 
     def node_run(self, resume=False):
         from .node import operate
