@@ -128,3 +128,10 @@ class ChatBudget(unittest.TestCase):
     @unittest.skipUnless(sys.platform=="win32","Windows desktop")
     def test_short_window(self):
         exercise(self,mode="window")
+
+    def test_short_package(self):
+        exercise(self,("AXI-2a03b84.zip","ddc3b06c7c11ed82ed97d330251916e76271b69cfcb8712b426dbb861a80010a"))
+
+    @unittest.skipUnless(sys.platform=="win32","Windows desktop")
+    def test_short_package_window(self):
+        exercise(self,("AXI-2a03b84.zip","ddc3b06c7c11ed82ed97d330251916e76271b69cfcb8712b426dbb861a80010a"),mode="window")
