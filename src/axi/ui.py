@@ -7,7 +7,7 @@ from pathlib import Path
 from tkinter import filedialog, ttk, messagebox, simpledialog
 
 from .__main__ import solve, automatic
-from .node import Container, MAX_SIZE, bounded
+from .node import bounded, inspect_file
 from .registry import search
 from .storage import execute, ledger, report, submit, control, RestoreHold, workspace_authority
 from .task import parse, require
@@ -992,7 +992,7 @@ class Desk:
     def inspect(self):
         path = filedialog.askopenfilename(filetypes=[("AXNODE", "*.axnode")])
         if path:
-            self.show(Container(bounded(Path(path), MAX_SIZE), inspection=True).entries)
+            self.show(inspect_file(Path(path))["entries"])
 
     def retry_held(self):
         from .storage import retry_held

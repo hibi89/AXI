@@ -37,46 +37,57 @@ def pack(sectors):
     return result
 
 
+def _layout(header, total):
+    require(HEADER.size <= total <= MAX_SIZE and len(header) == HEADER.size, "file size")
+    magic, major, minor, count, offset, size, expected = HEADER.unpack(header)
+    require(magic == MAGIC and (major, minor) == VERSION and 1 <= count <= 64, "header")
+    require(HEADER.size <= offset and offset + size == total
+            and count * ENTRY.size <= size <= count * (ENTRY.size + 80), "index bounds")
+    return count, offset, size, expected
+
+
+def _entries(index, layout, *, inspection):
+    count, offset, size, expected = layout
+    require(len(index) == size and sha(index) == expected, "index hash")
+    entries = {}
+    ids = set()
+    spans = []
+    # Only read-only views accept composed Hangul syllables. Both alphabets
+    # are NFC-stable, with no combining marks or decomposed jamo allowed.
+    pattern = (r"[A-Za-z가-힣][A-Za-z가-힣0-9_-]*" if inspection
+               else r"[A-Za-z][A-Za-z0-9_-]*")
+    pos = 0
+    for _ in range(count):
+        require(pos + ENTRY.size <= size, "entry truncated")
+        uid, kind, flags, reserved, start, length, checksum, width = ENTRY.unpack_from(index, pos)
+        pos += ENTRY.size
+        require(1 <= width <= 80 and pos + width <= size, "name bounds")
+        name = index[pos:pos + width].decode("utf8")
+        pos += width
+        require(re.fullmatch(pattern, name)
+                and name not in entries and uid not in ids, "name or id")
+        require(kind in (1, 2, 3) and not flags and not reserved, "unsupported flags")
+        require(HEADER.size <= start and 0 < length <= MAX_SECTOR and start + length <= offset,
+                "payload bounds")
+        ids.add(uid)
+        spans.append((start, start + length))
+        entries[name] = dict(kind=kind, offset=start, size=length, sha256=checksum.hex())
+    require(pos == size and sum(e["kind"] == 1 for e in entries.values()) == 1, "control")
+    cursor = HEADER.size
+    for start, end in sorted(spans):
+        require(start == cursor, "gap or overlap")
+        cursor = end
+    require(cursor == offset, "unindexed bytes")
+    return entries
+
+
 class Container:
     def __init__(self, data, *, inspection=False):
-        require(type(data) is bytes and HEADER.size <= len(data) <= MAX_SIZE, "file size")
-        magic, major, minor, count, offset, size, expected = HEADER.unpack_from(data)
-        require(magic == MAGIC and (major, minor) == VERSION and 1 <= count <= 64, "header")
-        require(HEADER.size <= offset and offset + size == len(data)
-                and count * ENTRY.size <= size <= count * (ENTRY.size + 80), "index bounds")
-        index = data[offset:]
-        require(sha(index) == expected, "index hash")
+        require(type(data) is bytes, "file size")
+        layout = _layout(data[:HEADER.size], len(data))
+        self.entries = _entries(data[layout[1]:], layout, inspection=inspection)
         self.data = data
-        self.entries = {}
         self.loaded = []
-        ids = set()
-        spans = []
-        # Only read-only views accept composed Hangul syllables. Both alphabets
-        # are NFC-stable, with no combining marks or decomposed jamo allowed.
-        pattern = (r"[A-Za-z가-힣][A-Za-z가-힣0-9_-]*" if inspection
-                   else r"[A-Za-z][A-Za-z0-9_-]*")
-        pos = 0
-        for _ in range(count):
-            require(pos + ENTRY.size <= size, "entry truncated")
-            uid, kind, flags, reserved, start, length, checksum, width = ENTRY.unpack_from(index, pos)
-            pos += ENTRY.size
-            require(1 <= width <= 80 and pos + width <= size, "name bounds")
-            name = index[pos:pos + width].decode("utf8")
-            pos += width
-            require(re.fullmatch(pattern, name)
-                    and name not in self.entries and uid not in ids, "name or id")
-            require(kind in (1, 2, 3) and not flags and not reserved, "unsupported flags")
-            require(HEADER.size <= start and 0 < length <= MAX_SECTOR and start + length <= offset,
-                    "payload bounds")
-            ids.add(uid)
-            spans.append((start, start + length))
-            self.entries[name] = dict(kind=kind, offset=start, size=length, sha256=checksum.hex())
-        require(pos == size and sum(e["kind"] == 1 for e in self.entries.values()) == 1, "control")
-        cursor = HEADER.size
-        for start, end in sorted(spans):
-            require(start == cursor, "gap or overlap")
-            cursor = end
-        require(cursor == offset, "unindexed bytes")
 
     def load(self, name, kind):
         entry = self.entries.get(name)
@@ -289,6 +300,59 @@ def _single_lookup(task, db):
 _lookup_package = _single_lookup
 
 
+def _read_exact(source, amount):
+    data = source.read(amount)
+    require(len(data) == amount, "short package read")
+    return data
+
+
+def _stream_verify(source, header, index, entries):
+    # The physical order may differ from the order of the index entries.
+    full = hashlib.sha256(header)
+    source.seek(HEADER.size)
+    for item in sorted(entries.values(), key=lambda entry: entry["offset"]):
+        sector = hashlib.sha256()
+        left = item["size"]
+        while left:
+            block = _read_exact(source, min(left, 256 * 1024))
+            sector.update(block)
+            full.update(block)
+            left -= len(block)
+        require(sector.hexdigest() == item["sha256"], "payload hash")
+    full.update(index)
+    return full.hexdigest()
+
+
+def inspect_file(path, *, verify=False):
+    """Read only the envelope directory unless full verification was requested."""
+    import os
+    import stat
+
+    before = path.lstat()
+
+    def check(info):
+        require(stat.S_ISREG(info.st_mode) and not getattr(info, "st_file_attributes", 0) & 1024
+                and HEADER.size <= info.st_size <= MAX_SIZE and os.path.samestat(before, info)
+                and (before.st_size, before.st_mtime_ns) == (info.st_size, info.st_mtime_ns),
+                "invalid or changed package")
+
+    check(before)
+    with path.open("rb", buffering=0) as source:
+        check(os.fstat(source.fileno()))
+        header = _read_exact(source, HEADER.size)
+        layout = _layout(header, before.st_size)
+        source.seek(layout[1])
+        index = _read_exact(source, layout[2])
+        entries = _entries(index, layout, inspection=True)
+        if verify:
+            result = dict(envelope_sha256=_stream_verify(source, header, index, entries), trust="UNASSESSED")
+        else:
+            result = dict(entries=entries, payloads_verified=False)
+        check(os.fstat(source.fileno()))
+        check(path.lstat())
+    return result
+
+
 def operate(args):
     from .backend import check_contract
     from .graph import run_graph
@@ -298,13 +362,11 @@ def operate(args):
         return write_package(args.name)
     if args.op == "preflight":
         return preflight(args.file)
-    data = bounded(args.file, MAX_SIZE)
-    container = Container(data, inspection=args.op in ("inspect", "validate"))
-    if args.op == "inspect":
-        return {"entries": container.entries, "payloads_verified": False}
-    if args.op == "validate":
-        return {"envelope_sha256": container.verify(), "trust": "UNASSESSED"}
+    if args.op in ("inspect", "validate"):
+        return inspect_file(args.file, verify=args.op == "validate")
     require(args.op == "run", "operation")
+    data = bounded(args.file, MAX_SIZE)
+    Container(data)
     sidecar = args.file.with_name(args.file.name + ".axi.json")
     meta = parse(bounded(sidecar, 65536))
 
