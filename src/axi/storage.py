@@ -67,7 +67,7 @@ class Broker:
 
 
 @contextmanager
-def ledger():
+def _store():
     root = safe_dir(Path(".axi"))
     dbpath = root / "store.sqlite"
     for suffix in ("", "-shm", "-wal", "-journal"):
@@ -91,11 +91,102 @@ def ledger():
                 db.execute(f"CREATE TRIGGER immutable_{op} BEFORE {op} ON receipts "
                            "BEGIN SELECT RAISE(ABORT,'immutable receipt'); END")
             db.execute("PRAGMA user_version=1")
+            _enroll(db)
         db.commit()
         with db:
             yield db
     finally:
         db.close()
+
+
+class RestoreHold(PermissionError):
+    pass
+
+
+def _location():
+    path = Path(".axi/store.sqlite").resolve()
+    info = path.stat()
+    return digest([os.path.normcase(str(path)), str(info.st_dev), str(info.st_ino)])
+
+
+def _enroll(db):
+    db.execute("""CREATE TABLE workspace_bindings(
+        seq INTEGER PRIMARY KEY, lineage TEXT NOT NULL, location TEXT NOT NULL,
+        approved TEXT, at TEXT DEFAULT CURRENT_TIMESTAMP)""")
+    for op in ("DELETE", "UPDATE"):
+        db.execute(f"""CREATE TRIGGER immutable_binding_{op} BEFORE {op} ON workspace_bindings
+                       BEGIN SELECT RAISE(ABORT,'immutable binding'); END""")
+    db.execute("INSERT INTO workspace_bindings(lineage,location) VALUES(?,?)",
+               (uuid.uuid4().hex, _location()))
+
+
+def _binding(db):
+    if not db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='workspace_bindings'").fetchone():
+        return None
+    row = db.execute("SELECT lineage,location,seq FROM workspace_bindings ORDER BY seq DESC LIMIT 1").fetchone()
+    if not row:
+        raise RestoreHold("missing_binding")
+    return row
+
+
+def _authority(db, binding):
+    # Do not include task contents, paths or private operator notes in the exported receipt.
+    h = hashlib.sha256(canonical(["authority.v1", *binding]).encode())
+    tables = {r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+    for table, columns, order in (
+            ("versions", "node,version,body,hash", "node,version"),
+            ("changes", "seq,node,version,action,evidence", "seq"),
+            ("active", "node,version", "node"),
+            ("assets", "asset,version,metadata,hash", "asset,version"),
+            ("withdrawn", "asset,version", "asset,version")):
+        if table not in tables:
+            continue
+        for row in db.execute(f"SELECT {columns} FROM {table} ORDER BY {order}"):
+            if table in ("versions", "assets"):
+                require(digest(parse(row[2])) == row[3], "authority content mismatch")
+            h.update(canonical([table, *row]).encode())
+    return h.hexdigest()
+
+
+@contextmanager
+def ledger():
+    with _store() as db:
+        binding = _binding(db)
+        if not binding:
+            raise RestoreHold("legacy_enrollment_required")
+        if binding[1] != _location():
+            raise RestoreHold("workspace_moved")
+        yield db
+
+
+def workspace_authority(*, enroll=False, expected=None):
+    """Issue on the trusted source or bind an exact copy in one write transaction."""
+    require(Path(".axi/store.sqlite").is_file(), "missing ledger")
+    with _store() as db:
+        db.execute("BEGIN IMMEDIATE")
+        binding = _binding(db)
+        if binding is None:
+            if not enroll or expected is not None:
+                raise RestoreHold("legacy_enrollment_required")
+            _enroll(db)
+            binding = _binding(db)
+        elif enroll:
+            raise RestoreHold("already_enrolled")
+        moved = binding[1] != _location()
+        if expected is None and moved:
+            raise RestoreHold("workspace_moved")
+        if expected is not None:
+            if not moved:
+                raise RestoreHold("already_bound")
+            if expected != _authority(db, binding):
+                raise RestoreHold("authority_mismatch")
+            require(db.execute("PRAGMA integrity_check").fetchall() == [("ok",)]
+                    and not db.execute("PRAGMA foreign_key_check").fetchone(), "damaged ledger")
+            db.execute("INSERT INTO workspace_bindings(lineage,location,approved) VALUES(?,?,?)",
+                       (binding[0], _location(), expected))
+            binding = _binding(db)
+        return dict(status="BOUND" if expected is not None else "CURRENT",
+                    authority=_authority(db, binding), generation=binding[2])
 
 
 def record(db, run, state, detail):

@@ -7,7 +7,7 @@ from pathlib import Path
 
 from .backend import solve_settlement
 from .model import Ollama, ModelError
-from .storage import execute, report, submit
+from .storage import execute, report, submit, RestoreHold, workspace_authority
 from .task import digest, parse, require
 
 
@@ -32,6 +32,10 @@ def solve(task, model=None, supplied=None):
 def main(argv=None):
     cli = argparse.ArgumentParser(prog="axi")
     commands = cli.add_subparsers(dest="command", required=True)
+    commands.add_parser("authority").add_argument("--enroll-existing", action="store_true")
+    restore = commands.add_parser("restore")
+    restore.add_argument("--authority", required=True)
+    restore.add_argument("--approve", action="store_true", required=True)
     diagnostic = commands.add_parser("diagnose")
     diagnostic.add_argument("--seconds", type=int, default=0)
     diagnostic.add_argument("--resume")
@@ -100,6 +104,11 @@ def main(argv=None):
     revoke.add_argument("version", type=int)
     args = cli.parse_args(argv)
     try:
+        if args.command in ("authority", "restore"):
+            result = (workspace_authority(enroll=args.enroll_existing) if args.command == "authority"
+                      else workspace_authority(expected=args.authority))
+            print(json.dumps(result))
+            return 0
         if args.command == "diagnose":
             from .diagnostic import diagnose
             result = diagnose(args.seconds, args.resume)
@@ -225,6 +234,9 @@ def main(argv=None):
             result = report(args.run_id)
         print(json.dumps(result))
         return 0
+    except RestoreHold as exc:
+        print(json.dumps(dict(status="HOLD", reason=str(exc))))
+        return 3
     except (SyntaxError, ModelError, OSError, ValueError, sqlite3.Error, NotImplementedError, RecursionError) as exc:
         print(json.dumps({"error": type(exc).__name__}), file=sys.stderr)
         return 2
