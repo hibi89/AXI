@@ -1304,6 +1304,68 @@ class RuleLesson:
         desk.status.set("초안을 저장했습니다. 훈련에 쓰지 않은 별도 자료로 검증하세요.")
 
 
+class LessonCheck:
+    def __init__(self, manager):
+        from .transform import lesson_challenge
+        self.manager = manager
+        item = manager.item
+        self.ref = item["node"], item["version"], item["sha256"]
+        data = self.data = lesson_challenge(*self.ref)
+        win = self.win = tk.Toplevel(manager.win)
+        win.title(f"AXI   /   별도 검증   ·   v{item['version']}")
+        win.minsize(640, 420)
+        frame = ttk.Frame(win, padding=18)
+        frame.pack(fill="both", expand=True)
+        frame.columnconfigure(0, weight=1)
+        ttk.Label(frame, text="훈련에 없던 입력 네 건의 정답을 직접 확인하세요.",
+                  font=("Segoe UI", 12, "bold")).grid(row=0, column=0, columnspan=3, sticky="w")
+        goal = tk.Text(frame, height=4, width=60, wrap="word")
+        goal.insert("end", data["objective"])
+        goal.configure(state="disabled")
+        goal.grid(row=1, column=0, columnspan=3, sticky="ew", pady=10)
+        for i, title in enumerate((data["items"], data["scalar"], "확인한 정답")):
+            ttk.Label(frame, text=title, wraplength=180).grid(row=2,column=i,sticky="w")
+        self.fields = []
+        for n, case in enumerate(data["cases"],3):
+            for i, key in enumerate((data["items"], data["scalar"])):
+                ttk.Label(frame, text=str(case[key])).grid(row=n,column=i,sticky="w")
+            entry = ttk.Entry(frame, width=22)
+            entry.grid(row=n,column=2,pady=4)
+            self.fields.append(entry)
+        self.feedback = tk.StringVar(master=win, value="불일치하면 초안을 격리합니다. 통과해도 승격은 별도입니다.")
+        ttk.Label(frame,textvariable=self.feedback,wraplength=560).grid(row=7,column=0,columnspan=3,
+                                                                        sticky="w",pady=10)
+        self.button = ttk.Button(frame,text="정답 저장 및 검증",command=self.submit)
+        self.button.grid(row=8,column=2,sticky="e")
+        self.fields[0].focus_set()
+
+    def submit(self):
+        from .transform import check_lesson
+        original = [x.get() for x in self.fields]
+        try:
+            answers = [RuleLesson.integer(x, signed=True) for x in original]
+            require(len(set(answers)) >= 2, "distinct answers")
+        except ValueError:
+            self.feedback.set("네 칸 모두 정수를 입력하세요. 서로 다른 정답이 두 개 이상 필요합니다.")
+            return
+        if not messagebox.askyesno("별도 검증", "입력과 정답을 .axi/checks에 저장하고 확인합니다. "
+                                   "한 건이라도 다르면 이 초안을 격리합니다. 계속할까요?",
+                                   parent=self.win, default="no"):
+            return
+        if original != [x.get() for x in self.fields]:
+            self.feedback.set("답이 변경됐습니다. 다시 확인하세요.")
+            return
+        try:
+            result = check_lesson(*self.ref, self.data, answers)
+        except Exception:
+            self.feedback.set("검증 보류 · 초안 상태와 확인 자료의 저장 위치를 확인하세요.")
+            return
+        self.win.destroy()
+        self.manager.reload(self.ref[2])
+        self.manager.status.set("검증 통과 · 승격 대기" if result["state"] == "validated" else "불일치 · 격리")
+        messagebox.showinfo("확인 자료 보관 위치", result["file"], parent=self.manager.win)
+
+
 class ExperienceManager:
     def __init__(self, desk):
         self.desk = desk
@@ -1323,6 +1385,8 @@ class ExperienceManager:
         self.buttons = {}
         self.buttons["repair"] = ttk.Button(top, text="수정 후보", command=lambda: self.handle("repair"))
         self.buttons["repair"].pack(side="left", padx=5)
+        self.buttons["challenge"] = ttk.Button(top, text="정답 입력", command=lambda: self.handle("challenge"))
+        self.buttons["challenge"].pack(side="left")
         bar = ttk.Frame(self.win, padding=10)
         bar.pack(side="bottom", fill="x")
         for action, label in (("verify", "검증"), ("revalidate", "재검증"), ("impact", "영향 확인"), ("promote", "승격"), ("rollback", "이전판 복귀"),
@@ -1367,7 +1431,8 @@ class ExperienceManager:
         self.impact_after = 0
         self.buttons["impact"].configure(text="영향 확인")
         for action, button in self.buttons.items():
-            states = {"repair": ["quarantined"] if self.item and self.item["family"] == "backend.transform" else [],
+            states = {"challenge": ["draft"] if self.item and "induction" in self.item else [],
+                      "repair": ["quarantined"] if self.item and self.item["family"] == "backend.transform" else [],
                       "impact": ["retired", "quarantined", "revoked"]
                       if self.item and self.item["family"] == "backend.transform" else [],
                       "revalidate": ["promoted"] if self.item and self.item["family"] == "backend.transform" else [],
@@ -1388,6 +1453,12 @@ class ExperienceManager:
             return
         name, version = self.item["node"], self.item["version"]
         try:
+            if action == "challenge":
+                try:
+                    self.challenge = LessonCheck(self)
+                except ValueError:
+                    self.status.set("초안 확인 · 기존 반례는 파일로 검증하세요.")
+                return
             if action == "repair":
                 from .transform import repair
                 files = []

@@ -441,6 +441,61 @@ class _RepairCheck(Program):
         return super().visit(node, env)
 
 
+def _lesson_challenge(db, node, version, checksum):
+    body = read(db, node, version)
+    require(digest(body) == checksum and state(db, node, version) == "draft" and "induction" in body,
+            "draft changed")
+    require(not regressions(db, node), "include prior counterexamples via file")
+    task, _ = checked_spec(db, body["source_run"])
+    require(contract(task) == (node, body["binding"]), "source changed")
+    fields_by_type = {v:k for k,v in body["binding"]["schema"].items()}
+    items, scalar = fields_by_type["list"], fields_by_type["int"]
+    used = set(body["induction"]["pairs"])
+    require(3 <= len(used) <= 32, "unexpected training size")
+    cases = []
+    # More distinct choices per group than the maximum number of training pairs.
+    for make in (lambda i: ([], 7+i), lambda i: ([0, 4+i], 0),
+                 lambda i: ([1, 0, 2], 8+i), lambda i: ([81+i, 39], 5)):
+        for i in range(33):
+            values, number = make(i)
+            case = {items:values, scalar:number}
+            if digest(case) not in used:
+                cases.append(case)
+                break
+    require(len(cases) == 4, "no fresh inputs")
+    return dict(objective=task["objective"], items=items, scalar=scalar, cases=cases), body
+
+
+def lesson_challenge(node, version, checksum):
+    with registry() as db:
+        return _lesson_challenge(db, node, version, checksum)[0]
+
+
+def check_lesson(node, version, checksum, challenge, answers):
+    """Use only operator answers for the pinned draft. Preserve the checks for later review."""
+    from pathlib import Path
+    from .storage import safe_dir, publish
+    from .node import bounded
+    started = time.perf_counter_ns()
+    require(type(answers) is list and len(answers) == 4 and
+            all(type(x) is int and x.bit_length() <= 96 for x in answers) and
+            len(set(answers)) >= 2, "need distinct integer answers")
+    with registry() as db:
+        actual, body = _lesson_challenge(db, node, version, checksum)
+        require(digest(actual) == digest(challenge), "questions changed")
+        probes = [[case,y] for case,y in zip(actual["cases"], answers)]
+        raw = canonical(probes).encode()
+        folder = safe_dir(safe_dir(Path(".axi")) / "checks")
+        file = folder / (digest(probes) + ".json")
+        try:
+            publish(folder, file.name, raw)
+        except FileExistsError:
+            pass
+        require(bounded(file,65536) == raw, "saved checks differ")
+        result = verify(db, body, probes, started=started)
+        return dict(result, file=str(file))
+
+
 def verify(db, body, probes, *, started=None):
     required = regressions(db, body["node"])
     require(type(probes) is list and 3 <= len(probes) <= min(512, 64 + len(required)),

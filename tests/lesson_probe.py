@@ -83,68 +83,130 @@ def confirm(lesson, accept):
     assert dialog.call_args.kwargs["default"] == "no" and not errors, errors
 
 
-try:
-    altered = Path("changed.json")
-    altered.write_bytes(raw)
-    lesson = begin(altered)
-    prepare(lesson)
-    confirm(lesson, False)
-    assert registry.search("") == []
-    original = json.loads(raw)
-    original["environment_fingerprint"] = "other"
-    altered.write_text(json.dumps(original), encoding="utf8")
-    confirm(lesson, True)
-    assert "바뀌" in lesson.feedback.get() and not registry.search("")
-    assert not desk.queue.get_children()
-    with storage.ledger() as db:
-        assert db.execute("SELECT count(*) FROM tasks").fetchone()[0] == 0
-    lesson.win.destroy()
-    lesson = begin(task)
-    prepare(lesson)
-    confirm(lesson, True)
-    root.update()
-    manager = desk.manager
-    item = manager.item
-    assert item["status"] == "draft" and len(registry.search("")) == 1
-    assert manager.buttons["promote"].instate(["disabled"])
-    assert manager.buttons["export"].instate(["disabled"])
-    with patch.object(ui.filedialog, "askopenfilename", return_value=str(validation)):
-        manager.buttons["verify"].invoke()
-    assert manager.item["status"] == "validated"
-    with patch.object(ui.simpledialog, "askstring", return_value="synthetic"):
-        manager.buttons["promote"].invoke()
-    assert manager.item["status"] == "promoted"
-    with patch.object(ui.messagebox, "showinfo") as notice:
-        manager.buttons["export"].invoke()
-    package = Path(notice.call_args.args[1])
-    assert node.preflight(package)["status"] == "MATCH"
-    totals = []
-    for prices, discount, expected in [([2,8], 15, 0), ([12,16,5], 6, 27)]:
-        spec = json.loads(raw)
-        spec["case"] = dict(prices=prices, discount=discount)
-        run = storage.submit(spec)
-        events = node.operate(Namespace(op="run", file=package, run_id=run))["events"]
-        assert events[-1]["state"] == "COMPLETED"
-        assert events[-2]["detail"]["model_calls"] == 0 and events[-2]["detail"]["route"] == "AXNODE"
-        answer = json.loads(Path(".axi/workspaces",run,"out/result.json").read_bytes())
-        assert answer == {"value":expected}
-        totals.append(expected)
-    lesson = begin(task)
-    prepare(lesson)
-    for n in range(28):
-        add(lesson, str(100+n), "1", str(99+n))
-    assert len(lesson.examples) == 32
-    add(lesson, "199", "1", "198")
-    assert len(lesson.examples) == 32 and "32" in lesson.feedback.get()
-    assert lesson.save_button.instate(["disabled"])
-    lesson.undo_button.invoke()
-    add(lesson, "127", "1", "126")
-    confirm(lesson, True)
-    assert desk.manager.item["version"] == 2 and desk.manager.item["status"] == "draft"
-    assert node.preflight(package)["status"] == "MATCH"
-    assert raw == task.read_bytes() and checks == validation.read_bytes() and not errors, errors
-    print(json.dumps(dict(totals=totals, model_calls=0, stale=True, declined=True, retained=True, limit=32, minimum=[760,570],
-                          tk=root.tk.call("info","patchlevel"), examples=len(item["induction"]["pairs"]))))
-finally:
-    desk.worker.shutdown()
-    root.destroy()
+if sys.argv[2:] == ["check"]:
+
+    def dialog(values):
+        lesson = begin(task)
+        prepare(lesson)
+        confirm(lesson, True)
+        root.update()
+        manager = desk.manager
+        manager.buttons["challenge"].invoke()
+        root.update()
+        win = manager.challenge
+        assert win.button.winfo_ismapped() and not errors
+        assert [x.get() for x in win.fields] == [""]*4
+        win.button.invoke()
+        assert "정수" in win.feedback.get()
+        for field,value in zip(win.fields, values):
+            field.insert(0,str(value))
+        return win
+
+
+    try:
+        answers = [0,4,0,115]
+        win = dialog(answers)
+        with patch.object(ui.messagebox,"askyesno",return_value=False) as ask:
+            win.button.invoke()
+            assert ask.call_args.kwargs["default"] == "no"
+        assert not Path(".axi/checks").exists()
+        def edit(*a, **k):
+            win.fields[1].insert(0,"3")
+            return True
+        with patch.object(ui.messagebox,"askyesno",side_effect=edit):
+            win.button.invoke()
+        assert "변경" in win.feedback.get() and not Path(".axi/checks").exists()
+        def revoke(*a, **k):
+            registry.change(*win.ref[:2],"revoke","synthetic")
+            return True
+        with patch.object(ui.messagebox,"askyesno",side_effect=revoke):
+            win.button.invoke()
+        assert "보류" in win.feedback.get() and not Path(".axi/checks").exists()
+        win.win.destroy()
+        proofs = []
+        for values, target in [(answers,"validated"),([0,4,0,100],"quarantined")]:
+            win = dialog(values)
+            with patch.object(ui.messagebox,"askyesno",return_value=True), patch.object(ui.messagebox,"showinfo") as info:
+                win.button.invoke()
+            assert not errors and desk.manager.item["status"] == target
+            assert desk.manager.buttons["promote"].instate(["!disabled" if target=="validated" else "disabled"])
+            file = Path(info.call_args.args[1])
+            import hashlib
+            saved = json.loads(file.read_bytes())
+            assert saved == [[x,y] for x,y in zip(win.data["cases"],values)]
+            sha = hashlib.sha256(file.read_bytes()).hexdigest()
+            assert sha == file.stem
+            proofs.append(sha)
+        assert len(set(proofs)) == 2
+        print(json.dumps(dict(validated=True,quarantined=True,stale=True,files=proofs)))
+    finally:
+        desk.worker.shutdown()
+        root.destroy()
+
+else:
+
+    try:
+        altered = Path("changed.json")
+        altered.write_bytes(raw)
+        lesson = begin(altered)
+        prepare(lesson)
+        confirm(lesson, False)
+        assert registry.search("") == []
+        original = json.loads(raw)
+        original["environment_fingerprint"] = "other"
+        altered.write_text(json.dumps(original), encoding="utf8")
+        confirm(lesson, True)
+        assert "바뀌" in lesson.feedback.get() and not registry.search("")
+        assert not desk.queue.get_children()
+        with storage.ledger() as db:
+            assert db.execute("SELECT count(*) FROM tasks").fetchone()[0] == 0
+        lesson.win.destroy()
+        lesson = begin(task)
+        prepare(lesson)
+        confirm(lesson, True)
+        root.update()
+        manager = desk.manager
+        item = manager.item
+        assert item["status"] == "draft" and len(registry.search("")) == 1
+        assert manager.buttons["promote"].instate(["disabled"])
+        assert manager.buttons["export"].instate(["disabled"])
+        with patch.object(ui.filedialog, "askopenfilename", return_value=str(validation)):
+            manager.buttons["verify"].invoke()
+        assert manager.item["status"] == "validated"
+        with patch.object(ui.simpledialog, "askstring", return_value="synthetic"):
+            manager.buttons["promote"].invoke()
+        assert manager.item["status"] == "promoted"
+        with patch.object(ui.messagebox, "showinfo") as notice:
+            manager.buttons["export"].invoke()
+        package = Path(notice.call_args.args[1])
+        assert node.preflight(package)["status"] == "MATCH"
+        totals = []
+        for prices, discount, expected in [([2,8], 15, 0), ([12,16,5], 6, 27)]:
+            spec = json.loads(raw)
+            spec["case"] = dict(prices=prices, discount=discount)
+            run = storage.submit(spec)
+            events = node.operate(Namespace(op="run", file=package, run_id=run))["events"]
+            assert events[-1]["state"] == "COMPLETED"
+            assert events[-2]["detail"]["model_calls"] == 0 and events[-2]["detail"]["route"] == "AXNODE"
+            answer = json.loads(Path(".axi/workspaces",run,"out/result.json").read_bytes())
+            assert answer == {"value":expected}
+            totals.append(expected)
+        lesson = begin(task)
+        prepare(lesson)
+        for n in range(28):
+            add(lesson, str(100+n), "1", str(99+n))
+        assert len(lesson.examples) == 32
+        add(lesson, "199", "1", "198")
+        assert len(lesson.examples) == 32 and "32" in lesson.feedback.get()
+        assert lesson.save_button.instate(["disabled"])
+        lesson.undo_button.invoke()
+        add(lesson, "127", "1", "126")
+        confirm(lesson, True)
+        assert desk.manager.item["version"] == 2 and desk.manager.item["status"] == "draft"
+        assert node.preflight(package)["status"] == "MATCH"
+        assert raw == task.read_bytes() and checks == validation.read_bytes() and not errors, errors
+        print(json.dumps(dict(totals=totals, model_calls=0, stale=True, declined=True, retained=True, limit=32, minimum=[760,570],
+                              tk=root.tk.call("info","patchlevel"), examples=len(item["induction"]["pairs"]))))
+    finally:
+        desk.worker.shutdown()
+        root.destroy()
