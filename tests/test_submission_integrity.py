@@ -23,7 +23,10 @@ class SubmissionIntegrity(unittest.TestCase):
         self.run = submit(self.task)
 
     def replace_spec(self, run, spec):
-        updated = dict(spec, objective="Changed after submission")
+        updated = json.loads(canonical(spec))
+        updated["objective"] = "Changed after submission"
+        if updated["family"] == "backend.transform":
+            updated["requirements"][0]["text"] = updated["objective"]
         with ledger() as db:
             db.execute("UPDATE tasks SET spec=?,hash=? WHERE id=?",
                        (canonical(updated), digest(updated), run))

@@ -1,0 +1,56 @@
+{
+  "run": 51884488323,
+  "source": "db8f53285b720e4a35c90ab09422975f6c008d5e",
+  "commit": "ce3abe0a0b1f7640c2cbb0b2d4a16b57b3e637d9",
+  "zip": "be8fb12d2381cccb2462a613866389969a15bb166a7e034bff2ff1e50ac322f6",
+  "samples": [
+    {
+      "job": 160411346283,
+      "runner": "ubuntu-24.04",
+      "passed": 177,
+      "skipped": 15,
+      "seconds": 44.401,
+      "sample": {
+        "exits": [
+          71,
+          72,
+          73
+        ],
+        "generation": 2,
+        "state": "COMPLETED",
+        "audit": "CLEAN"
+      },
+      "boundaries": {
+        "exit": 74,
+        "before": "absent",
+        "after": "readable",
+        "retained": true,
+        "generation": 2
+      }
+    },
+    {
+      "job": 160411346644,
+      "runner": "windows-2022",
+      "passed": 192,
+      "skipped": 0,
+      "seconds": 192.58,
+      "sample": {
+        "exits": [
+          71,
+          72,
+          73
+        ],
+        "generation": 2,
+        "state": "COMPLETED",
+        "audit": "CLEAN"
+      },
+      "boundaries": {
+        "exit": 74,
+        "before": "absent",
+        "after": "readable",
+        "retained": true,
+        "generation": 2
+      }
+    }
+  ]
+}

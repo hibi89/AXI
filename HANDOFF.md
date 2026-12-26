@@ -1,3 +1,11 @@
+## 2026-12-26 11:36 KST · 복원 중 강제 종료와 재시도
+
+[Python 3.11 ZIP](packaging/AXI-db8f532.zip) · [사용법](packaging/OFFLINE.md) · [실험 기록](reports/51884488323/summary.md) · [자동 검사](https://github.com/hibi89/AXI/actions/runs/51884488323)
+
+S03·S14·S19·S20. 소스 db8f53285b720e4a35c90ab09422975f6c008d5e, 패키지와 시험 ce3abe0a0b1f7640c2cbb0b2d4a16b57b3e637d9. ubuntu-24.04 177건 통과·15건 생략, windows-2022 192건 통과. 복원용 폴더에 새 위치를 등록하고 검사한 뒤 대상이 없을 때만 이동한다. 복사와 등록 중 중단된 경우 같은 백업으로 재시도했고 이동 직후 중단된 경우 대기 중인 작업을 완료했다.
+
+다음은 과제 명세와 최초 접수 기록, 완료 영수증과 결과물 사이의 불일치 검출 시험이다. 전원 손실, USB 분리, 실제 모델·목표 GPU와 독립 검수는 미확인이다. 아래는 이전 기록이다.
+
 ## 2026-12-26 11:29 KST · 중단된 작업의 백업과 새 폴더 복원
 
 [Python 3.11 ZIP](packaging/AXI-0b1b5c1.zip) · [사용법](packaging/OFFLINE.md) · [실험 기록](reports/51883761980/summary.md) · [자동 검사](https://github.com/hibi89/AXI/actions/runs/51883761980)
