@@ -141,6 +141,7 @@ def main(argv=None):
     inspect = commands.add_parser("inspect-export")
     inspect.add_argument("file", type=Path)
     inspect.add_argument("--spec", type=Path)
+    commands.add_parser("chat-check").add_argument("--model", required=True)
     commands.add_parser("chat").add_argument("--model", required=True)
     commands.add_parser("offline-check").add_argument("--model", default="")
     ask = commands.add_parser("ask")
@@ -262,6 +263,14 @@ def main(argv=None):
     revoke.add_argument("version", type=int)
     args = cli.parse_args(argv)
     try:
+        if args.command == "chat-check":
+            from .model import conversation_check
+            try:
+                result = conversation_check(args.model)
+            except KeyboardInterrupt:
+                return 130
+            print(json.dumps(result))
+            return 0 if result["status"] == "PROBES_PASS" else 3
         if args.command == "chat":
             return chat_loop(args.model)
         if args.command == "offline-check":

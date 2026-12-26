@@ -23,7 +23,7 @@ class LocalChat:
     def __init__(self, desk):
         from tkinter.scrolledtext import ScrolledText
         self.desk = desk
-        self.chat = self.pending = self.timer = None
+        self.chat = self.pending = self.timer = self.stop_check = None
         win = self.win = tk.Toplevel(desk.window)
         win.title("AXI   /   로컬 대화")
         win.geometry("760x620")
@@ -41,6 +41,8 @@ class LocalChat:
         self.model.pack(side="left", fill="x", expand=True, padx=8)
         self.reset = ttk.Button(header, text="대화 지우기", command=self.clear)
         self.reset.pack(side="right")
+        self.probe = ttk.Button(header, text="대화 점검", command=self.check)
+        self.probe.pack(side="right", padx=5)
         self.status = tk.StringVar(value="외부 연결이 없는 로컬 모델인지 확인한 뒤 시작하세요.")
         ttk.Label(panel, textvariable=self.status, wraplength=530).pack(side="bottom", anchor="w", pady=4)
         row = ttk.Frame(panel)
@@ -58,6 +60,8 @@ class LocalChat:
     def destroyed(self, event):
         if event.widget != self.win:
             return
+        if self.stop_check is not None:
+            self.stop_check.set()
         if self.timer is not None:
             self.win.after_cancel(self.timer)
             self.timer = None
@@ -77,6 +81,28 @@ class LocalChat:
         self.out.configure(state="disabled")
         self.status.set("새 대화입니다. 이전 문답은 다음 요청에 포함되지 않습니다.")
 
+    def check(self):
+        from threading import Event
+        from .model import conversation_check
+        if self.stop_check is not None:
+            self.stop_check.set()
+            self.status.set("진행 중인 응답이 끝나면 다음 점검 요청을 보내지 않습니다.")
+            return
+        model = self.model.get().strip()
+        if self.pending or not model:
+            self.status.set("설치한 로컬 모델 ID를 입력하세요.")
+            return
+        if not messagebox.askyesno("대화 점검", "별도 세션에서 합성 질문을 최대 5회 로컬 Ollama에 보냅니다. "
+                                   "현재 대화 내용은 사용하지 않습니다. 시작할까요?", parent=self.win, default="no"):
+            return
+        self.stop_check = Event()
+        self.probe.configure(text="점검 중지")
+        for w in (self.send_button, self.reset, self.question, self.model):
+            w.configure(state="disabled")
+        self.status.set("문맥 없는 질문과 두 개의 독립 대화를 점검 중입니다.")
+        self.pending = self.desk.worker.submit(conversation_check, model, self.stop_check)
+        self.timer = self.win.after(80, self.poll)
+
     def send(self, event=None):
         from .model import Conversation
         question = self.question.get("1.0", "end-1c").strip()
@@ -92,7 +118,7 @@ class LocalChat:
             self.chat = Conversation(model)
             self.model.configure(state="disabled")
         self.status.set("답변을 기다리고 있습니다.")
-        for w in (self.send_button, self.reset, self.question):
+        for w in (self.send_button, self.reset, self.question, self.probe):
             w.configure(state="disabled")
         self.pending = self.desk.worker.submit(self.chat.send, question)
         self.timer = self.win.after(80, self.poll)
@@ -104,8 +130,21 @@ class LocalChat:
             self.timer = self.win.after(80, self.poll)
             return
         pending, self.pending = self.pending, None
-        for w in (self.send_button, self.reset, self.question):
+        for w in (self.send_button, self.reset, self.question, self.probe):
             w.configure(state="normal")
+        if self.stop_check is not None:
+            self.stop_check = None
+            self.probe.configure(text="대화 점검")
+            self.model.configure(state="disabled" if self.chat else "normal")
+            data = pending.result()
+            rows = data["rows"]
+            matched = sum(r.get("context_ok", False) for r in rows)
+            skipped = sum(r["status"] == "NOT_RUN" for r in rows)
+            title = "지정 문답 통과" if data["status"] == "PROBES_PASS" else "점검 보류"
+            self.status.set(f"{title} · 대조 {data['control']} · 정답 {data['correct']}/4 · "
+                            f"문맥 일치 {matched}/5 · 미실행 {skipped} · 요청 {data['model_calls']}회 "
+                            + data.get("reason", ""))
+            return
         result = pending.result()
         if result["status"] != "MODEL_DRAFT":
             self.status.set("보류 · " + result["reason"] + " · 실패한 문답은 제외했습니다. 모델을 바꾸려면 대화를 지우세요.")

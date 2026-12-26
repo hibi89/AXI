@@ -470,7 +470,8 @@ class Conversation:
                 '도구를 실행하거나 파일에 접근했다고 주장하지 마세요.\n'
                 + json.dumps(data, ensure_ascii=False, separators=(",", ":")))
 
-    def send(self, question):
+    def send(self, question, *, _metrics=None):
+        engine = None
         with self._lock:
             if self._closed or self._busy:
                 return dict(status="HOLD", reason="closed" if self._closed else "busy")
@@ -488,6 +489,8 @@ class Conversation:
                 prompt = self._prompt(pairs, question)
             engine = Ollama(self._model, timeout=120)
             engine.pinned = pinned
+            if _metrics is not None:
+                _metrics.update(prompt_bytes=len(prompt.encode()), prepared_pairs=len(pairs))
             response = engine.generate(prompt)
             answer = response.get("answer")
             if (not engine.pinned or not engine.history[-1].get("identity_verified")
@@ -509,3 +512,64 @@ class Conversation:
         finally:
             with self._lock:
                 self._busy = False
+            if _metrics is not None and engine is not None and engine.history:
+                entry = engine.history[0]
+                _metrics.update(calls=1, prior_pairs=len(pairs), prompt_tokens=entry["prompt_tokens"],
+                                eval_tokens=entry["eval_tokens"], identity_verified=entry.get("identity_verified", False))
+
+
+def conversation_check(model, cancel=None):
+    """Run fixed, isolated readiness questions without retaining user or model text."""
+    follow = "그 상자 이름을 다시 말해 줘."
+    names = ("노을", "바다")
+    trials = [("control", follow, None)]
+    for index, name in enumerate(names, 1):
+        trials.extend([(f"start_{index}", f"앞으로 이 대화에서 가상의 상자 이름은 {name}야. 이름만 답해.", name),
+                       (f"follow_{index}", follow, name)])
+    rows = [dict(step=step, status="NOT_RUN", expected_pairs=int(step.startswith("follow")),
+                 prior_pairs=None, prompt_tokens=None, eval_tokens=None, calls=0, ns=None)
+            for step, _, _ in trials]
+    result = dict(protocol="conversation-v2", status="HOLD", correct=0, total=4,
+                  control="NOT_RUN", model_calls=0, rows=rows, network_isolation="NOT_VERIFIED")
+    if cancel is not None and cancel.is_set():
+        return dict(result, reason="cancelled")
+    try:
+        info = local_model(model)
+    except ModelError as exc:
+        return dict(result, reason=str(exc))
+    pin = info["name"] + "@sha256:" + info["digest"]
+    result["model_pin"] = pin
+    session = None
+    try:
+        for row, (_, prompt, target) in zip(rows, trials):
+            if cancel is not None and cancel.is_set():
+                return dict(result, reason="cancelled")
+            if not row["expected_pairs"]:
+                if session is not None:
+                    session.clear(close=True)
+                session = Conversation(pin)
+            start = time.perf_counter_ns()
+            reply = session.send(prompt, _metrics=row)
+            row["ns"] = time.perf_counter_ns()-start
+            result["model_calls"] += row["calls"]
+            if reply["status"] != "MODEL_DRAFT":
+                row.update(status="HOLD", reason=reply["reason"])
+                return dict(result, reason=reply["reason"])
+            answer = reply["answer"].strip().removesuffix(".")
+            matched = answer not in names if target is None else answer == target
+            row.update(context_ok=row["prior_pairs"] == row["expected_pairs"],
+                       status="PASS" if matched else "MISS")
+            if target is None:
+                result["control"] = row["status"]
+            else:
+                result["correct"] += int(matched)
+        if not all(row["context_ok"] and row.get("identity_verified") for row in rows):
+            return dict(result, reason="context_or_identity")
+        if result["control"] != "PASS":
+            return dict(result, reason="control_inconclusive")
+        if result["correct"] != result["total"]:
+            return dict(result, reason="answer_mismatch")
+        return dict(result, status="PROBES_PASS")
+    finally:
+        if session is not None:
+            session.clear(close=True)
