@@ -25,6 +25,28 @@ class RecordLookup(unittest.TestCase):
         with patch("axi.model.local_model", side_effect=AssertionError("no model")):
             return offline_ask(question, paths, "test")
 
+    def test_cli_file_order_and_exit(self):
+        import io
+        from contextlib import redirect_stdout
+        from axi.__main__ import main
+        for directory, value in (("a", "1"), ("b", "2")):
+            Path(directory).mkdir()
+            (Path(directory)/"list.txt").write_text("구역 8 내선: "+value, encoding="utf8")
+        args = ["ask", "--question", "구역 8 내선", "--text", "b/list.txt"]
+        stream = io.StringIO()
+        with redirect_stdout(stream):
+            self.assertEqual(main(args), 0)
+        self.assertEqual(json.loads(stream.getvalue())["answer"], "2")
+        stream = io.StringIO()
+        with redirect_stdout(stream), patch("axi.model.local_model", side_effect=AssertionError("network")):
+            self.assertEqual(main(args + ["--text", "a/list.txt", "--model", "sample"]), 3)
+        result = json.loads(stream.getvalue())
+        self.assertEqual(result["reason"], "conflicting_values")
+        self.assertEqual([(r["document"], r["text"]) for r in result["excerpts"]],
+                         [(1, "구역 8 내선: 2"), (2, "구역 8 내선: 1")])
+        self.assertNotIn("answer", result)
+        self.assertFalse(Path(".axi").exists())
+
     def test_late_conflict(self):
         result = self.query("열쇠 1 위치: 본관\n"*900, "열쇠 1 위치：별관")
         self.assertEqual(result["reason"], "conflicting_values")
