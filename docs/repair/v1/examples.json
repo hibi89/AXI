@@ -1,0 +1,220 @@
+[
+  {
+    "id": "conditional",
+    "broken": "max(0,sum(prices)-discount) if len(prices)<3 else 0",
+    "source": {
+      "prices": [
+        50,
+        90
+      ],
+      "discount": 10
+    },
+    "original": [
+      [
+        {
+          "prices": [
+            5,
+            4
+          ],
+          "discount": 12
+        },
+        0
+      ],
+      [
+        {
+          "prices": [
+            10,
+            12
+          ],
+          "discount": 2
+        },
+        20
+      ],
+      [
+        {
+          "prices": [],
+          "discount": 0
+        },
+        0
+      ],
+      [
+        {
+          "prices": [
+            17
+          ],
+          "discount": 0
+        },
+        17
+      ]
+    ],
+    "counter": [
+      {
+        "prices": [
+          2,
+          3,
+          4,
+          6
+        ],
+        "discount": 1
+      },
+      14
+    ],
+    "fresh": [
+      [
+        {
+          "prices": [
+            3,
+            4,
+            5
+          ],
+          "discount": 1
+        },
+        11
+      ],
+      [
+        {
+          "prices": [
+            20
+          ],
+          "discount": 9
+        },
+        11
+      ],
+      [
+        {
+          "prices": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "discount": 12
+        },
+        0
+      ]
+    ],
+    "unseen": [
+      [
+        {
+          "prices": [
+            1,
+            2,
+            3
+          ],
+          "discount": 5
+        },
+        1
+      ],
+      [
+        {
+          "prices": [
+            9,
+            8,
+            7,
+            6
+          ],
+          "discount": 1
+        },
+        29
+      ],
+      [
+        {
+          "prices": [
+            5,
+            6,
+            9,
+            2,
+            4
+          ],
+          "discount": 4
+        },
+        22
+      ]
+    ]
+  },
+  {
+    "id": "operator",
+    "broken": "amount + credit",
+    "source": {
+      "amount": 40,
+      "credit": 0
+    },
+    "original": [
+      [
+        {
+          "amount": 1,
+          "credit": 0
+        },
+        1
+      ],
+      [
+        {
+          "amount": 2,
+          "credit": 0
+        },
+        2
+      ],
+      [
+        {
+          "amount": 3,
+          "credit": 0
+        },
+        3
+      ]
+    ],
+    "counter": [
+      {
+        "amount": 15,
+        "credit": 2
+      },
+      13
+    ],
+    "fresh": [
+      [
+        {
+          "amount": 3,
+          "credit": 1
+        },
+        2
+      ],
+      [
+        {
+          "amount": 2,
+          "credit": 4
+        },
+        -2
+      ],
+      [
+        {
+          "amount": 23,
+          "credit": 10
+        },
+        13
+      ]
+    ],
+    "unseen": [
+      [
+        {
+          "amount": 22,
+          "credit": 3
+        },
+        19
+      ],
+      [
+        {
+          "amount": 13,
+          "credit": 4
+        },
+        9
+      ],
+      [
+        {
+          "amount": 5,
+          "credit": -2
+        },
+        7
+      ]
+    ]
+  }
+]
