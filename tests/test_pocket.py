@@ -11,3 +11,8 @@ class Pocket(unittest.TestCase):
         data=(ROOT/"packaging/AXI-Pocket.html").read_text(encoding="utf8").encode()
         self.assertEqual(hashlib.sha256(data).hexdigest(),DIGEST)
         self.assertIn(b"connect-src 'none'",data)
+
+    def test_pocket_in_zip(self):
+        import zipfile
+        with zipfile.ZipFile(ROOT/"packaging/AXI-3c7ee2b.zip") as z:
+            self.assertEqual(hashlib.sha256(z.read("AXI-Pocket.html")).hexdigest(),DIGEST)
