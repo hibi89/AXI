@@ -54,3 +54,11 @@ def exercise(case,archive=None):
 class NativeQuestions(unittest.TestCase):
     def test_native_questions(self):
         exercise(self)
+
+    def test_native_bundle(self):
+        exercise(self,("AXI-8a94dc4.zip","809bafcb52ab93e11f7e46f00eec11c0a91aedead5f1956003b702b2d5390b8d"))
+
+    @unittest.skipUnless(sys.platform=="win32","Windows desktop")
+    def test_diverse_window(self):
+        from test_question_cost import screen
+        screen(self,("AXI-8a94dc4.zip","809bafcb52ab93e11f7e46f00eec11c0a91aedead5f1956003b702b2d5390b8d"))
