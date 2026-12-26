@@ -57,6 +57,7 @@ class FieldCases(unittest.TestCase):
             actual = any(x["rule"] == "mutable-default" for x in value["findings"])
             counts[("t" if actual == expected else "f") + ("p" if actual else "n")] += 1
         print("REVIEW_LABELS", json.dumps(counts))
+        self.assertEqual(counts, dict(tp=9, tn=7, fp=0, fn=0))
 
     def test_research_labels(self):
         s = json.loads((ROOT / "research.evidence.json").read_bytes())["case"]["sources"][0]
@@ -86,6 +87,7 @@ class FieldCases(unittest.TestCase):
             if status != ("COMPLETED" if label == "OK" else label):
                 mismatches.append(i)
         print("RESEARCH_MISSES", json.dumps(mismatches))
+        self.assertEqual(mismatches, [])
 
     def test_interleaved(self):
         events = [dict(order=o, id=str(i), state=s) for i, (o, s) in enumerate([
@@ -98,6 +100,13 @@ class FieldCases(unittest.TestCase):
 
     def test_rendered_table(self):
         chrome = shutil.which("google-chrome") or shutil.which("chromium")
+        if os.name == "nt":
+            for root in ("ProgramFiles", "ProgramFiles(x86)"):
+                if root in os.environ:
+                    candidate = Path(os.environ[root]) / "Google/Chrome/Application/chrome.exe"
+                    if candidate.is_file():
+                        chrome = str(candidate)
+                        break
         if not chrome:
             self.skipTest("Chrome unavailable")
         heading = "정산 & <표>"

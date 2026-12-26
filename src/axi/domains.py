@@ -39,6 +39,20 @@ def table(data):
     return {"html": document, "rows": len(rows)}
 
 
+def source_identity(url):
+    """Identify a document without fetching it. Preserve path and query semantics."""
+    require(not any(c.isspace() or ord(c) < 32 or ord(c) == 127 for c in url)
+            and "\\" not in url, "invalid URL characters")
+    uri = urlsplit(url)
+    require(uri.scheme == "https" and uri.hostname and uri.username is None
+            and uri.password is None and not uri.netloc.endswith(":"), "invalid source")
+    port = uri.port
+    require(port != 0, "invalid port")
+    host = uri.hostname.removesuffix(".")
+    require(host and not host.endswith("."), "invalid host")
+    return (host, 443 if port is None else port, uri.path or "/", uri.query)
+
+
 def evidence(data):
     fields(data, "as_of sources")
     label(data["as_of"])
@@ -51,10 +65,9 @@ def evidence(data):
         fields(item, "url published checked expires subject value")
         for val in item.values():
             label(val)
-        uri = urlsplit(item["url"])
-        require(uri.scheme == "https" and uri.hostname and not uri.username
-                and item["url"] not in seen, "invalid source")
-        seen.add(item["url"])
+        identity = source_identity(item["url"])
+        require(identity not in seen, "duplicate document")
+        seen.add(identity)
         published, checked, expires = [date.fromisoformat(item[k]) for k in ("published", "checked", "expires")]
         require(published <= checked <= today and checked <= expires, "source dates")
         if expires < today:
@@ -64,6 +77,17 @@ def evidence(data):
     disputes = sorted(k for k, values in claims.items() if len(values) > 1)
     return {"status": "HOLD" if disputes or expired or not claims else "OK",
             "claims": claims, "expired": expired, "disputed": disputes, "online_verified": False}
+
+
+def mutable_literal(expr):
+    """Only report containers known to be retained, without evaluating user code."""
+    if isinstance(expr, (ast.List, ast.Set, ast.Dict, ast.ListComp, ast.SetComp, ast.DictComp)):
+        return True
+    if isinstance(expr, ast.Tuple):
+        return any(mutable_literal(element) for element in expr.elts)
+    if isinstance(expr, ast.IfExp):
+        return mutable_literal(expr.body) and mutable_literal(expr.orelse)
+    return False
 
 
 def review(data):
@@ -78,7 +102,7 @@ def review(data):
             findings.append({"line": node.lineno, "rule": "bare-except"})
         if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.Lambda)):
             for value in node.args.defaults + node.args.kw_defaults:
-                if isinstance(value, (ast.List, ast.Set, ast.Dict)):
+                if mutable_literal(value):
                     findings.append({"line": value.lineno, "rule": "mutable-default"})
     return {"findings": findings, "executed": False, "rules": ["bare-except", "mutable-default"]}
 

@@ -70,3 +70,12 @@ python -I axi.pyz node run $Package.file $Next.run_id
 ## 경험별 비용
 
 경험 관리에서 버전을 선택하거나 `python -I axi.pyz experience details settlement.receipt 1`을 실행한다. source는 원본 실행이다. use_totals는 같은 버전과 해시를 사용해 결과를 낸 실행의 합계로 보류 건수는 holds에 표시한다. solve_ns는 계산 함수, attempt_ns는 작업 인수 직후부터 결과 기록 직전까지의 경과 시간으로 일시정지 대기가 포함될 수 있다. 실패와 취소, 승격 준비, 마지막 커밋과 보고서 조회는 합계에서 제외된다. 누락된 시간과 토큰 수는 null이다.
+
+## 분야별 오프라인 실행
+
+`python -I axi.pyz task submit --spec fixtures/qa.python.json`으로 접수하고 반환된 ID로 `python -I axi.pyz run ID`를 실행한다. 결과 해시는 마지막 이벤트의 artifact이며 해당 파일은 .axi/objects 아래에 있다.
+
+- qa.python은 소스를 실행하지 않고 예외 처리와 변경 가능한 기본값의 일부 패턴을 검사한다. 함수 호출의 반환값이나 변수 별칭은 추론하지 않는다.
+- research.evidence는 제공된 날짜와 주장을 대조한다. 링크는 열지 않는다. 호스트 대소문자, HTTPS 기본 포트, 문서 내 위치만 다른 주소는 중복으로 거절한다. 예제의 상충한 주장은 HOLD다.
+- workflow.events는 주문별 상태와 중복을 검사하며 외부 주문을 변경하지 않는다.
+- frontend.table은 JSON의 html 필드에 스크립트 없는 표를 반환한다.
