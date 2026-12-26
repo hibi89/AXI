@@ -1,3 +1,9 @@
+## 2026-12-26 19:44 KST · AX ZERO에 사용자 예외 사례 추가
+
+[연구용 ZIP](packaging/AXI-2529018.zip) · [검사 결과](reports/51935390775/summary.md) · [실험과 한계](reports/51934784762/summary.md)
+
+소스 252901859b0e3b92090fe1d57e7490183eea2e13, 패키지 2d38e6c7d19b1db6dcf09f04a1c72d4a43fafba4. ubuntu-24.04 384건 통과·52건 생략, windows-2022 435건 통과·1건 생략. 경험 관리 → 정답 입력의 아래 세 칸은 선택 사항이다. 사용자에게 알려진 예외를 검증할 수 있다. 모르는 예외를 스스로 발견하지는 않는다. 다음은 21시 인수 대조와 자동 재사용의 적용 범위 확인이다.
+
 ## 2026-12-26 19:37 KST · AX ZERO 질문 선택과 Windows 메뉴 수정
 
 [최종 보고서](reports/51934682003/summary.md) · [Actions](https://github.com/hibi89/AXI/actions/runs/51934682003) · [Python 3.11 ZIP](packaging/AXI-caa863f.zip) · [검증 한계](reports/51933354829/summary.md)
