@@ -195,10 +195,70 @@ def _topics(text):
             if len(word) >= len(suffix)+2 and word.endswith(suffix):
                 word = word[:-len(suffix)]
                 break
-        if len(word) >= 2 and word not in {"언제", "어디", "무엇", "어떻게", "알려줘", "있나요", "어디야",
+        if (len(word) >= 2 or word.isascii()) and word not in {"언제", "어디", "무엇", "어떻게", "알려줘", "있나요", "어디야",
                                           "알려주세요", "해주세요", "어떤", "얼마", "내용", "the", "what", "is"}:
             terms.add(word)
     return terms
+
+
+def _key_query(question):
+    """Keep labels ordered and case-sensitive, including single digits and units."""
+    text = " ".join(question.split()).rstrip("?？.").strip()
+    base = re.sub(r"\s+(?:어디|누구|언제|무엇|얼마)(?:인가요|예요|에요|야)?$", "", text)
+    base = re.sub(r"\s+(?:알려줘|알려주세요)$", "", base)
+    keys = {text, base}
+    if base != text and len(base) > 1 and base[-1] in "은는이가을를":
+        keys.add(base[:-1].rstrip())
+    return keys
+
+
+class _Records:
+    """Match label lines before truncating the general text search results."""
+    def __init__(self, question):
+        self.keys = _key_query(question)
+        self.records = self.prose = self.invalid = self.overflow = self.partial = False
+        self.terms = _topics(question)
+        self.values = {}
+
+    def add(self, raw, index, path, line):
+        if not raw.strip() or raw.lstrip().startswith("# "):
+            return
+        match = re.match(r"^([^:：\t]{1,160})[:：](.*)$", raw)
+        if (not match or match[2].startswith("//") or not match[1].strip()
+                or re.match(r"^\d{1,2}:\d{2}", raw)):
+            self.prose = True
+            return
+        self.records = True
+        if " ".join(match[1].split()) not in self.keys:
+            if self.terms & _topics(match[1]):
+                self.partial = True
+            return
+        value = match[2].strip()
+        if not value or len(raw) > 480 or re.search(r"[\x00-\x1f\x7f]", raw):
+            self.invalid = True
+            return
+        if value in self.values:
+            return
+        if len(self.values) == 5:
+            self.overflow = True
+            return
+        self.values[value] = dict(id=len(self.values)+1, file=path.name, document=index+1,
+                                  line=line, column=1, text=raw)
+
+    def result(self):
+        if not self.records or (self.prose and not self.values and not self.invalid and not self.partial):
+            return None
+        refs = list(self.values.values())
+        common = dict(excerpts=refs, model_calls=0, more_values=self.overflow)
+        if len(refs) > 1:
+            return dict(status="HOLD", reason="conflicting_values", **common)
+        if self.invalid:
+            return dict(status="HOLD", reason="invalid_record", **common)
+        if not refs:
+            return dict(status="HOLD", reason="key_not_found", **common)
+        if self.prose:
+            return dict(status="EXCERPTS", reason="mixed_document", **common)
+        return dict(status="LOCAL_VALUE", answer=next(iter(self.values)), sources=[1], **common)
 
 
 def offline_ask(question, documents=(), model=""):
@@ -209,6 +269,7 @@ def offline_ask(question, documents=(), model=""):
     from .node import bounded
     require(type(question) is str and 0 < len(question.strip()) <= 2048
             and len(documents) <= 8, "question or document limit")
+    records = _Records(question)
     terms = _topics(question)
     matches = []
     for index, filename in enumerate(documents):
@@ -218,6 +279,7 @@ def offline_ask(question, documents=(), model=""):
         data = bounded(path, 512 * 1024).decode("utf-8-sig")
         require("\x00" not in data, "text only")
         for line, raw in enumerate(data.splitlines(), 1):
+            records.add(raw, index, path, line)
             for start in range(0, len(raw), 480):
                 part = raw[start:start+480]
                 hits = len(terms & _topics(part))
@@ -225,6 +287,9 @@ def offline_ask(question, documents=(), model=""):
                     matches.append((-hits, index, line, start, part))
                     if len(matches) > 64:
                         matches = heapq.nsmallest(5, matches)
+    direct = records.result()
+    if direct is not None:
+        return direct
     excerpts = [dict(id=i, file=Path(documents[j]).name, line=line, column=start+1, text=part)
                 for i, (_, j, line, start, part) in enumerate(sorted(matches)[:5], 1)]
     result = dict(status="EXCERPTS" if excerpts else "HOLD", excerpts=excerpts, model_calls=0)
@@ -270,13 +335,13 @@ def offline_check(model=""):
     from .domains import review
     checks = {}
     def record(name, operation):
-        start = time.monotonic_ns()
+        start = time.perf_counter_ns()
         try:
             ok = operation()
             status = "PASS" if ok is True else "FAIL"
         except (ValueError, OSError, KeyError, IndexError, TypeError, SyntaxError):
             status = "ERROR"
-        checks[name] = dict(status=status, ns=time.monotonic_ns()-start)
+        checks[name] = dict(status=status, ns=time.perf_counter_ns()-start)
 
     def settle(conflict):
         rows = [dict(vendor="X", receipt="A", cents=100),
@@ -321,7 +386,7 @@ def offline_check(model=""):
         trials = [("general", "사과 2개와 3개를 합치면 몇 개인가요? 답은 아라비아 숫자와 개만 쓰세요.",
                    (), "5개", []), ("document", question, [doc], "7번 서랍", [1])]
         for name, prompt, files, expected, refs in trials:
-            start = time.monotonic_ns()
+            start = time.perf_counter_ns()
             data = offline_ask(prompt, files, pin)
             report["model_calls"] += data["model_calls"]
             correct = (data["status"] == "MODEL_DRAFT" and data["model_calls"] == 1
@@ -329,7 +394,7 @@ def offline_check(model=""):
                        and data.get("sources") == refs)
             reason = data.get("reason", "answer_or_source_mismatch")
             report["generation"][name] = dict(status="PASS" if correct else "FAIL",
-                                               ns=time.monotonic_ns()-start,
+                                               ns=time.perf_counter_ns()-start,
                                                reason=None if correct else reason)
             if not correct and data["status"] != "MODEL_DRAFT":
                 return dict(report, reason=reason)

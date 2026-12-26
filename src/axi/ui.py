@@ -124,19 +124,28 @@ class OfflineQuestions:
             lines.append("이 점검으로 기기의 외부망 차단 여부는 확인할 수 없습니다.")
             self.show("\n".join(lines))
             return
-        hints = {"no_matching_text": "일치하는 원문이 없습니다. 검색어를 바꿔 보세요.",
+        hints = {"conflicting_values": "서로 다른 값이 있습니다. 원문을 대조하세요.",
+                 "key_not_found": "조건이 일치하는 항목이 없습니다. 번호와 항목 이름을 확인하세요.",
+                 "invalid_record": "일치 항목이 비어 있거나 한 줄에 표시할 수 없습니다.",
+                 "mixed_document": "일반 문장과 항목이 섞여 있어 일치한 원문만 표시합니다.",
+                 "no_matching_text": "일치하는 원문이 없습니다. 검색어를 바꿔 보세요.",
                  "local_model_or_text_required": "문서를 선택하거나 설치한 로컬 모델 ID를 입력하세요."}
         lines = []
         if data.get("reason"):
             lines.append(hints.get(data["reason"], "모델 답변 보류 · " + data["reason"]))
-        if data.get("answer"):
+        if data.get("more_values"):
+            lines.append("서로 다른 값 중 처음 5개만 표시합니다.")
+        if data["status"] == "LOCAL_VALUE":
+            lines.extend(["문서에 적힌 값 · 모델 호출 없음", data["answer"]])
+        elif data.get("answer"):
             lines.extend(["모델 초안 · 내용을 직접 확인하세요.", data["answer"]])
             if data["sources"]:
                 lines.append("모델이 참조한 번호  " + ", ".join(map(str, data["sources"])))
         if data["excerpts"]:
             lines.append("관련 원문")
         for ref in data["excerpts"]:
-            lines.append(f"[{ref['id']}] {ref['file']} · {ref['line']}행 {ref['column']}열\n{ref['text']}")
+            label = f"문서 {ref['document']} · " if "document" in ref else ""
+            lines.append(f"[{ref['id']}] {label}{ref['file']} · {ref['line']}행 {ref['column']}열\n{ref['text']}")
         self.show("\n\n".join(lines))
 
 
