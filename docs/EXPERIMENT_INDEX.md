@@ -2,7 +2,7 @@
 
 2026년 12월 25~26일 · [중단 지점](RESUME.md) · [남은 일과 완료 조건](NEXT_STEPS.md) · [당시 진척 원문](../STATUS.md)
 
-각 시각은 한국 시간 기준 기록 시각이다. 같은 시험을 여러 운영체제에서 반복하거나 기존 검사를 다시 실행한 수가 포함되므로 행별 건수를 합산하지 않는다. 아래 64개 기록은 진척 문서의 시각별 대표 보고서다. 추가 비교와 실패 이력은 별도로 연결했다. 코드와 패키지는 보고서 안의 커밋을 따른다.
+각 시각은 한국 시간 기준 기록 시각이다. 같은 시험을 여러 운영체제에서 반복하거나 기존 검사를 다시 실행한 수가 포함되므로 행별 건수를 합산하지 않는다. 아래 73개 기록은 진척 문서의 시각별 대표 보고서다. 추가 비교와 실패 이력은 별도로 연결했다. 코드와 패키지는 보고서 안의 커밋을 따른다.
 
 ## 먼저 볼 실패와 수정
 
@@ -19,6 +19,15 @@
 
 |월일 시각|실험과 구현|실행 번호|
 |---|---|---|
+|12-26 저녁|[오프라인 CSV·TSV 원문과 충돌 확인](../reports/51943696686/summary.md)|[51943696686](https://github.com/hibi89/AXI/actions/runs/51943696686)|
+|12-26 저녁|[경험과 작업 명세의 사전 대조](../reports/51942731429/summary.md)|[51942731429](https://github.com/hibi89/AXI/actions/runs/51942731429)|
+|12-26 저녁|[한영 경험 검색과 버전 선택](../reports/51941830114/summary.md)|[51941830114](https://github.com/hibi89/AXI/actions/runs/51941830114)|
+|12-26 저녁|[다중 프로세스 재접수](../reports/51940676325/summary.md)|[51940676325](https://github.com/hibi89/AXI/actions/runs/51940676325)|
+|12-26 저녁|[반례 고정 전후 같은 오답 25건](../reports/51940508306/summary.md)|[51940508306](https://github.com/hibi89/AXI/actions/runs/51940508306)|
+|12-26 저녁|[첫 반례 고정 ZIP](../reports/51940508262/summary.md)|[51940508262](https://github.com/hibi89/AXI/actions/runs/51940508262)|
+|12-26 저녁|[두 Windows 환경 간 검증 파일 복원](../reports/51940218536/summary.md)|[51940218536](https://github.com/hibi89/AXI/actions/runs/51940218536)|
+|12-26 저녁|[동시 재접수 결함 수정과 재현](../reports/51940090233/summary.md)|[51940090233](https://github.com/hibi89/AXI/actions/runs/51940090233)|
+|12-26 저녁|[최초 반례 고정 소스의 Windows 재접수 오류](../reports/51938532709/summary.md)|[51938532709](https://github.com/hibi89/AXI/actions/runs/51938532709)|
 |12-26 20:00|[결과 상한을 지정한 합계 규칙 재교육](../reports/51937094363/summary.md)|[51937094363](https://github.com/hibi89/AXI/actions/runs/51937094363)|
 |12-26 19:44|[AX ZERO에 사용자 예외 사례 추가](../reports/51935390775/summary.md)|[51935390775](https://github.com/hibi89/AXI/actions/runs/51935390775)|
 |12-26 19:37|[AX ZERO 질문 선택과 Windows 메뉴 수정](../reports/51934682003/summary.md)|[51934682003](https://github.com/hibi89/AXI/actions/runs/51934682003)|

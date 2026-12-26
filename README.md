@@ -24,7 +24,7 @@ Windows 11 Pro, GTX 1050 Ti 4GB, RAM 16GB, Python 3.11, 로컬 Ollama Qwen3-4B-I
 
 **[현재 상태와 실행본](docs/RESUME.md) · [다음 작업 S01~S20](docs/NEXT_STEPS.md) · [실험 기록 색인](docs/EXPERIMENT_INDEX.md)**
 
-2026-12-26 저녁 개발을 재개했다. [새 검증 ZIP](packaging/AXI-1588002.zip)에서 [Windows 동시 재접수](reports/51940090233/summary.md)와 [반례 고정](reports/51940508262/summary.md)을 다시 확인했다. 이후 기능 후보와 검증본은 [최신 진척](STATUS.md)에서 구분한다.
+[21시 점검](docs/REVIEW_2100.md) · [확인한 ZIP](packaging/AXI-9814b37.zip). [이전 ZIP](packaging/AXI-1588002.zip)에서 [Windows 동시 재접수](reports/51940090233/summary.md)와 [반례 고정](reports/51940508262/summary.md)을 다시 확인했다. 이후 기능 후보와 검증본은 [최신 진척](STATUS.md)에서 구분한다.
 
 Python 3.11 기반 연구용 실행본이 있다. [최신 검증 기록](STATUS.md)에서 사용 중인 ZIP과 소스 버전을 대조할 수 있다. 실험은 공개 가능한 합성 입력으로 진행했다. 독립 검수, 실제 로컬 모델 비교, GTX 1050 Ti 4GB 환경의 인수 시험은 남아 있다.
 
