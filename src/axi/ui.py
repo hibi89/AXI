@@ -1505,7 +1505,7 @@ class ExperienceManager:
         self.term = tk.StringVar(value=desk.term.get())
         top = ttk.Frame(self.win, padding=10)
         top.pack(fill="x")
-        field = ttk.Entry(top, textvariable=self.term, width=42)
+        field = self.search_field = ttk.Entry(top, textvariable=self.term, width=32)
         field.pack(side="left", padx=5)
         field.bind("<Return>", lambda _: self.reload())
         ttk.Button(top, text="검색", command=self.reload).pack(side="left")
@@ -1545,14 +1545,18 @@ class ExperienceManager:
     def reload(self, selected=None):
         self.list.delete(*self.list.get_children())
         self.items = search(self.term.get())
-        self.status.set(f"{len(self.items)}개 버전")
+        self.status.set(f"{len(self.items)}개 버전" if self.items else "일치하는 버전 없음")
         for i, item in enumerate(self.items):
             self.list.insert("", "end", iid=str(i), values=(item["name"], item["node"],
                                                             item["version"], item["status"]))
-        if self.items:
-            i = next((i for i, item in enumerate(self.items) if item["sha256"] == selected), 0)
-            self.list.selection_set(str(i))
-            self.list.see(str(i))
+        chosen = next((i for i, item in enumerate(self.items) if item["sha256"] == selected), None)
+        if chosen is None and (len(self.items)==1 or (self.items and not self.term.get().strip())):
+            chosen = 0
+        if chosen is not None:
+            self.list.selection_set(str(chosen))
+            self.list.see(str(chosen))
+        elif self.items:
+            self.status.set(f"{len(self.items)}개 버전 · 직접 선택하세요")
         self.detail()
 
     def display(self, value):
@@ -1580,7 +1584,8 @@ class ExperienceManager:
                       "export": ["promoted"], "revoke": ["draft", "validated", "promoted", "retired"]}
             button.state(["!disabled" if self.item and self.item["status"] in states[action] else "disabled"])
         if not self.item:
-            self.display({})
+            self.display({"안내":"노드 ID와 버전을 확인하고 목록에서 직접 선택하세요."} if self.items else
+                         {"검색 예시":["백엔드 정산","상한 초안","backend prices","격리"]})
             return
         from .registry import details
         self.display(details(self.item["node"], self.item["version"]))

@@ -270,6 +270,7 @@ def main(argv=None):
     info = exp.add_parser("details")
     info.add_argument("node")
     info.add_argument("version", type=int)
+    exp.add_parser("discover").add_argument("term")
     exp.add_parser("search").add_argument("term", nargs="?", default="")
     for action in ("verify", "promote", "rollback", "revoke"):
         sub = exp.add_parser(action)
@@ -551,6 +552,8 @@ def main(argv=None):
                 return 3 if result["status"] in ("HOLD", "REVIEW") else 0
             elif args.op == "details":
                 result = registry.details(args.node, args.version)
+            elif args.op == "discover":
+                result = registry.discover(args.term)
             elif args.op == "search":
                 result = registry.search(args.term)
             elif args.op == "revalidate":

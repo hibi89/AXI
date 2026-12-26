@@ -148,15 +148,73 @@ def change(node, version, action, reason):
         return {"node": node, "version": version, "state": target, "previous": previous}
 
 
+def _fold(term):
+    import unicodedata
+    return " ".join(unicodedata.normalize("NFC",term).casefold().split())
+
+
+def _lookup_terms(body,status):
+    """Only registered metadata, never free-form tasks, examples or model output."""
+    family = body["family"]
+    aliases = {"백엔드","backend"}
+    tags = {status, family}
+    states = {"draft":"초안","validated":"검증","promoted":"승격","retired":"퇴역",
+              "revoked":"철회","quarantined":"격리"}
+    if status in states:
+        tags.add(states[status])
+    if family=="backend.settlement":
+        aliases.update(("정산","settlement"))
+        tags.update((body["identity"],body["strategy"]))
+    elif family=="backend.transform":
+        aliases.update(("계산식","변환","transform"))
+        schema = body["binding"]["schema"]
+        tags.update(schema)
+        tags.update(schema.values())
+        if "induction" in body:
+            tags.update(("axzero","예제",body["induction"]["grammar"]))
+            if "ceiling" in body["induction"]:
+                tags.update(("상한","ceiling"))
+    return aliases, {_fold(v) for v in tags}
+
+
+def _rank(query,body,status):
+    if not query:
+        return 0
+    node, name = _fold(body["node"]), _fold(body["name"])
+    if query == node:
+        return 0
+    if query == name:
+        return 1
+    aliases, tags = _lookup_terms(body,status)
+    if query in aliases:
+        return 2
+    if set(query.split()) <= aliases | tags | {node,name}:
+        return 3
+    if query in node or query in name:
+        return 4
+    return None
+
+
 def search(term):
+    query = _fold(term)
     with registry() as db:
         rows = db.execute("SELECT node,version FROM versions ORDER BY node,version").fetchall()
         results = []
         for node, version in rows:
             body = read(db, node, version)
-            if term.casefold() in (node + " " + body["name"]).casefold():
-                results.append(dict(body, status=state(db, node, version), sha256=digest(body)))
-        return results
+            status = state(db, node, version)
+            rank = _rank(query,body,status)
+            if rank is not None:
+                results.append((rank,dict(body, status=status, sha256=digest(body))))
+        return [item for _,item in sorted(results,key=lambda row:row[0])]
+
+
+def discover(term):
+    """A choice list only. No authority to invoke or activate any candidate."""
+    hits = search(term)
+    status = "CHOOSE" if len(hits)>1 else "FOUND" if hits else "NO_MATCH"
+    return dict(status=status, count=len(hits), candidates=[
+        {k:r[k] for k in ("node","name","version","family","status","sha256")} for r in hits])
 
 
 def route(task):

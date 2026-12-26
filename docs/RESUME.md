@@ -1,6 +1,6 @@
 # AXI 개발 인계 · 2026-12-26 저녁
 
-**개발은 여기서 일시 정리했다.** 소유자가 다시 개발을 요청하면 [다음 작업 R1~R4](NEXT_STEPS.md)부터 시작한다. 이 문서는 이전의 자동 계속 진행 문구보다 최신이다. 브랜치는 [dev/axi-v1](https://github.com/hibi89/AXI/tree/dev/axi-v1)이다. main 병합과 정식 출시는 하지 않았다.
+**20:10 시점 기록이다. 이후 개발을 재개했다.** [현재 상태](../STATUS.md)와 [이후 검증 ZIP](../packaging/AXI-1588002.zip)을 우선한다. 소유자가 다시 개발을 요청하면 [다음 작업 R1~R4](NEXT_STEPS.md)부터 시작한다. 이 문서는 이전의 자동 계속 진행 문구보다 최신이다. 브랜치는 [dev/axi-v1](https://github.com/hibi89/AXI/tree/dev/axi-v1)이다. main 병합과 정식 출시는 하지 않았다.
 
 [단계별 계획](NEXT_STEPS.md) · [실험 색인](EXPERIMENT_INDEX.md) · [진척 원문](../STATUS.md) · [설계](FINAL_BLUEPRINT.md) · [클라우드 절차](CLOUD_RUNBOOK.md)
 
