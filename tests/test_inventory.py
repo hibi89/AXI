@@ -1,107 +1,109 @@
-import contextlib
-import io
 import json
+import os
+import tempfile
 import unittest
+from contextlib import chdir
+from pathlib import Path
 from unittest.mock import patch
 
-from axi.__main__ import main
-from axi.model import ModelError, Ollama
+from axi.model import Conversation, list_local_models, local_model
+
+
+def row(name="demo:latest", **opts):
+    return dict(dict(name=name, size=321, digest="a"*64,
+                     details=dict(format="gguf", quantization_level="Q4")), **opts)
 
 
 class Inventory(unittest.TestCase):
     def setUp(self):
-        mock = patch("axi.model.http.client.HTTPConnection")
-        self.addCleanup(mock.stop)
-        self.client = mock.start().return_value
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.enterContext(chdir(tmp.name))
+        self.http = self.enterContext(patch("axi.model.http.client.HTTPConnection"))
+        self.client = self.http.return_value
         self.reply = self.client.getresponse.return_value
         self.reply.status = 200
-        self.item = dict(name="demo:latest", digest="1"*64, size=987,
-                         details=dict(format="gguf", quantization_level="Q4_K_M"))
+        self.items([row()])
 
-    def inventory(self, *items):
-        return json.dumps(dict(models=items)).encode()
+    def items(self, rows):
+        self.reply.read.return_value = json.dumps(dict(models=rows)).encode()
 
-    def test_hold_without_prompt(self):
-        for items in ([], [self.item]*2, [dict(self.item, remote_host="remote")],
-                      [dict(self.item, remote_model="remote")], [dict(self.item, size=0)],
-                      [dict(self.item, digest="unknown")], [dict(self.item, details={})]):
-            self.reply.read.return_value = self.inventory(*items)
-            model = Ollama("demo")
-            with self.assertRaises(ModelError):
-                model.generate("private")
-            self.assertFalse(model.history)
-        self.assertEqual(self.client.request.call_count, 7)
-        for call in self.client.request.call_args_list:
-            self.assertEqual(call.args, ("GET", "/api/tags"))
+    def test_mixed(self):
+        rows = [row("two:1"), row(), row("dup:a"), row("dup:a", remote_model="private"),
+                row("remote:a", remote_host="private"), row("cloud:x"), row("invalid:x", size=True),
+                row("bad:a", digest=[]), row("bad:b", details={}), row("bad:c", model="private"),
+                row(["bad"]), {}, row("bad:d", size=2**63), row("bad:e", details=None)]
+        for ordered in (rows, rows[::-1]):
+            self.items(ordered)
+            self.http.reset_mock()
+            data = list_local_models()
+            self.http.assert_called_once_with("127.0.0.1", 11434, timeout=5)
+            self.client.request.assert_called_once_with("GET", "/api/tags")
+            self.client.close.assert_called_once()
+            self.assertEqual(data["excluded"], len(rows)-2)
+            self.assertNotIn("private", str(data))
+            self.assertEqual([x["name"] for x in data["candidates"]], ["demo:latest", "two:1"])
+            for item in data["candidates"]:
+                self.assertEqual(local_model(item["pin"]), local_model(item["name"]))
+        self.assertEqual(list(Path.cwd().iterdir()), [])
 
-    def test_cloud_rejected_before_connection(self):
-        with self.assertRaises(ModelError):
-            Ollama("demo:cloud").generate("private")
-        self.client.request.assert_not_called()
+    def test_failures(self):
+        for value, reason in [(b'{"models":[]}', "empty_inventory"),
+                              (b'{"models":[{}]}', "no_local_candidates"),
+                              (b"private", "invalid_inventory"),
+                              (b"x"*1048577, "inventory_too_large"),
+                              (TimeoutError(), "timeout"), (ConnectionRefusedError(), "unavailable")]:
+            self.reply.read.return_value = value
+            self.reply.read.side_effect = value if isinstance(value, Exception) else None
+            data = list_local_models()
+            self.assertEqual((data["reason"], data["candidates"]), (reason, []))
+            self.assertNotIn("private", str(data))
+        self.reply.read.side_effect = None
+        self.reply.status = 500
+        self.items([row()])
+        self.assertEqual(list_local_models()["reason"], "inventory_failed")
 
-    def test_changed_model(self):
-        self.reply.read.side_effect = [self.inventory(self.item), b'{"done":true,"model":"demo:latest","response":"{}"}',
-                                       self.inventory(self.item),
-                                       self.inventory(dict(self.item, digest="2"*64))]
-        model = Ollama("demo", limit=2)
-        model.generate("first")
-        with self.assertRaisesRegex(ModelError, "model_changed"):
-            model.generate("second")
-        self.assertEqual(len(model.history), 1)
-        self.assertEqual([x.args[0] for x in self.client.request.call_args_list], ["GET", "POST", "GET", "GET"])
+    def test_switch(self):
+        pin = list_local_models()["candidates"][0]["pin"]
+        self.items([row(digest="b"*64)])
+        self.assertEqual(Conversation(pin).send("private")["reason"], "model_pin_mismatch")
+        self.assertEqual([x.args for x in self.client.request.call_args_list], [("GET", "/api/tags")]*2)
 
-    def test_final_reply(self):
-        for name in ("demo:latest", "other", None):
-            data = dict(done=True, response='{"value":123}', eval_count=4)
-            if name:
-                data["model"] = name
-            self.reply.read.side_effect = [self.inventory(self.item), json.dumps(data).encode(),
-                                           self.inventory(dict(self.item, digest="2"*64))]
-            model = Ollama("demo")
-            reason = "model_changed" if name == "demo:latest" else "response_model_mismatch"
-            with self.assertRaisesRegex(ModelError, reason):
-                model.generate("only")
-            self.assertEqual(model.history[0]["status"], "failed")
-            self.assertEqual(model.history[0]["eval_tokens"], 4)
-            self.assertFalse(model.history[0]["identity_verified"])
-
-    def test_explicit_pin(self):
-        self.reply.read.return_value = self.inventory(self.item)
-        with contextlib.redirect_stdout(io.StringIO()) as out:
-            self.assertEqual(main(["doctor", "--model", "demo"]), 0)
-        pin = json.loads(out.getvalue())["model_pin"]
-        self.assertEqual(pin, "demo:latest@sha256:" + "1"*64)
-        with self.assertRaisesRegex(ModelError, "model_pin_mismatch"):
-            Ollama(pin.replace("1", "2")).generate("must not send")
-        with self.assertRaises(ValueError):
-            Ollama(pin[:-1])
-        self.assertTrue(all(c.args[0] == "GET" for c in self.client.request.call_args_list))
-        data = dict(done=True, model="demo:latest", response='{"value":12}')
-        self.reply.read.side_effect = [self.inventory(self.item), json.dumps(data).encode(),
-                                       self.inventory(self.item)]
-        self.assertEqual(Ollama(pin).generate("example"), {"value":12})
-        sent = self.client.request.call_args_list[-2].args
-        self.assertEqual(json.loads(sent[2])["model"], "demo:latest")
-
-    def test_clipped_json(self):
-        data = dict(done=True, model="demo:latest", response="{}", done_reason="length", eval_count=256)
-        self.reply.read.side_effect = [self.inventory(self.item), json.dumps(data).encode(),
-                                       self.inventory(self.item)]
-        model = Ollama("demo")
-        with self.assertRaisesRegex(ModelError, "generation_limit"):
-            model.generate("example")
-        self.assertEqual(model.history[0]["eval_tokens"], 256)
-        self.assertTrue(model.history[0]["identity_verified"])
-        self.assertEqual(model.history[0]["status"], "failed")
-
-    def test_diagnostic(self):
-        for items, code in (([], 3), ([self.item], 0)):
-            self.reply.read.return_value = self.inventory(*items)
-            with contextlib.redirect_stdout(io.StringIO()) as out:
-                self.assertEqual(main(["doctor", "--model", "demo"]), code)
-            result = json.loads(out.getvalue())
-            self.assertEqual(result["model"], "NOT_RUN")
-            if code:
-                self.assertIn("hold", result)
-            else:
-                self.assertEqual(result["inventory"]["quantization"], "Q4_K_M")
+    @unittest.skipUnless(os.name == "nt" or os.environ.get("DISPLAY"), "requires desktop")
+    def test_picker(self):
+        from axi.ui import Desk, LocalChat, tk
+        from desktop_support import desktop_window
+        desk = Desk(desktop_window(self, tk))
+        self.addCleanup(desk.worker.shutdown)
+        box = LocalChat(desk)
+        self.http.assert_not_called()
+        box.question.insert("1.0", "private")
+        def finish():
+            box.pending.result(timeout=5)
+            box.win.after_cancel(box.timer)
+            box.poll()
+        def select():
+            box.refresh.invoke()
+            finish()
+            self.assertFalse(box.model.get())
+            box.choices.current(0)
+            box.choices.event_generate("<<ComboboxSelected>>")
+            self.assertEqual(box.model.get(), "demo:latest@sha256:"+"a"*64)
+        select()
+        self.client.request.side_effect = ConnectionRefusedError()
+        box.refresh.invoke()
+        finish()
+        self.assertFalse(box.model.get() or box.choices.get() or box.candidates)
+        self.assertEqual(box.question.get("1.0", "end-1c"), "private")
+        self.client.request.side_effect = None
+        select()
+        self.items([row(digest="b"*64)])
+        with patch("axi.ui.messagebox.askyesno", return_value=True):
+            box.send_button.invoke()
+            finish()
+        self.assertIn("model_pin_mismatch", box.status.get())
+        self.assertTrue(box.refresh.instate(["disabled"]))
+        self.assertEqual([x.args for x in self.client.request.call_args_list], [("GET", "/api/tags")]*4)
+        box.reset.invoke()
+        self.assertFalse(box.refresh.instate(["disabled"]))
+        box.win.destroy()

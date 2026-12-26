@@ -34,10 +34,21 @@ class LocalChat:
         ttk.Label(panel, text="로컬 대화", font=("Segoe UI", 16, "bold")).pack(anchor="w")
         ttk.Label(panel, text="최근 문답 최대 8쌍을 이 PC의 Ollama로 보냅니다. AXI는 대화를 파일로 저장하지 않습니다.",
                   wraplength=530).pack(anchor="w", pady=6)
+        self.loading = False
+        self.candidates = []
+        picker = ttk.Frame(panel)
+        picker.pack(fill="x", pady=4)
+        self.refresh = ttk.Button(picker, text="설치 목록 조회", command=self.discover)
+        self.refresh.pack(side="left")
+        self.choices = ttk.Combobox(picker, state="disabled")
+        self.choices.pack(side="left", fill="x", expand=True, padx=(8, 0))
+        self.choices.bind("<<ComboboxSelected>>", self.choose)
         header = ttk.Frame(panel)
         header.pack(fill="x", pady=5)
         ttk.Label(header, text="설치한 모델 ID").pack(side="left")
-        self.model = ttk.Entry(header)
+        self.model_id = tk.StringVar(master=win)
+        self.model = ttk.Entry(header, textvariable=self.model_id)
+        self.model_id.trace_add("write", self.edited)
         self.model.pack(side="left", fill="x", expand=True, padx=8)
         self.reset = ttk.Button(header, text="대화 지우기", command=self.clear)
         self.reset.pack(side="right")
@@ -70,10 +81,67 @@ class LocalChat:
         if self.pending:
             self.pending.cancel()
 
+    def edited(self, *args):
+        i = self.choices.current()
+        if 0 <= i < len(self.candidates) and self.model.get() != self.candidates[i]["pin"]:
+            self.choices.set("")
+            self.status.set("입력란의 모델 ID를 사용합니다.")
+
+    def picker_state(self):
+        available = not self.pending and not self.chat
+        self.refresh.configure(state="normal" if available else "disabled")
+        self.choices.configure(state="readonly" if available and self.candidates else "disabled")
+
+    def choose(self, event=None):
+        index = self.choices.current()
+        if not self.pending and not self.chat and 0 <= index < len(self.candidates):
+            item = self.candidates[index]
+            self.model_id.set(item["pin"])
+            self.status.set("모델 확인값을 고정했습니다. 대화 점검으로 응답을 확인하세요.\nSHA-256 " + item["digest"])
+
+    def discover(self):
+        from .model import list_local_models
+        if self.pending or self.chat:
+            return
+        if any(self.model.get() == row["pin"] for row in self.candidates):
+            self.model.delete(0, "end")
+        self.candidates = []
+        self.choices.set("")
+        self.choices.configure(values=())
+        self.loading = True
+        for widget in (self.send_button, self.reset, self.question, self.model, self.probe):
+            widget.configure(state="disabled")
+        self.status.set("이 PC의 Ollama에서 설치 목록을 확인합니다.")
+        self.pending = self.desk.worker.submit(list_local_models)
+        self.picker_state()
+        self.timer = self.win.after(80, self.poll)
+
+    def show_candidates(self, result):
+        self.loading = False
+        self.model.configure(state="normal")
+        self.candidates = result["candidates"]
+        self.choices.configure(values=[
+            f"{x['name']}   ·   {x['size'] / 2**20:,.1f} MiB   ·   {x['quantization']}"
+            for x in self.candidates])
+        self.picker_state()
+        if self.candidates:
+            self.status.set(f"후보 {len(self.candidates)}개 · 제외 {result['excluded']}개 · 목록에서 선택하세요. "
+                            "실제 응답과 메모리 적합성은 확인 전입니다.")
+        else:
+            reason = result["reason"]
+            self.status.set({
+                "unavailable": "이 PC의 Ollama에 연결할 수 없습니다. 실행 상태를 확인하세요.",
+                "timeout": "설치 목록 조회 시간이 초과됐습니다.",
+                "empty_inventory": "서버에 등록된 모델이 없습니다.",
+                "no_local_candidates": "로컬 파일 정보를 확인할 수 있는 모델이 없습니다.",
+                "inventory_too_large": "목록이 1 MiB를 초과했습니다.",
+            }.get(reason, "목록을 확인할 수 없습니다. " + reason))
+
     def clear(self):
         if self.chat:
             self.chat.clear(close=True)
         self.chat = None
+        self.picker_state()
         self.model.configure(state="normal")
         self.question.delete("1.0", "end")
         self.out.configure(state="normal")
@@ -101,6 +169,7 @@ class LocalChat:
             w.configure(state="disabled")
         self.status.set("문맥 없는 질문과 두 개의 독립 대화를 점검 중입니다.")
         self.pending = self.desk.worker.submit(conversation_check, model, self.stop_check)
+        self.picker_state()
         self.timer = self.win.after(80, self.poll)
 
     def send(self, event=None):
@@ -121,6 +190,7 @@ class LocalChat:
         for w in (self.send_button, self.reset, self.question, self.probe):
             w.configure(state="disabled")
         self.pending = self.desk.worker.submit(self.chat.send, question)
+        self.picker_state()
         self.timer = self.win.after(80, self.poll)
         return "break"
 
@@ -132,6 +202,10 @@ class LocalChat:
         pending, self.pending = self.pending, None
         for w in (self.send_button, self.reset, self.question, self.probe):
             w.configure(state="normal")
+        if self.loading:
+            self.show_candidates(pending.result())
+            return
+        self.picker_state()
         if self.stop_check is not None:
             self.stop_check = None
             self.probe.configure(text="대화 점검")

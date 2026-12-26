@@ -11,8 +11,7 @@ class ModelError(RuntimeError):
     pass
 
 
-def local_model(name, timeout=5):
-    """Inspect only loopback metadata. Never pull a model or send a prompt here."""
+def _identity(name):
     if not isinstance(name, str):
         raise ModelError("local_id_required")
     name, separator, expected = name.partition("@")
@@ -24,30 +23,22 @@ def local_model(name, timeout=5):
     target = name if ":" in name else name + ":latest"
     if len(target) > 128:
         raise ModelError("local_id_required")
+    return target, expected
+
+
+def _inventory(timeout):
     client = http.client.HTTPConnection("127.0.0.1", 11434, timeout=timeout)
     try:
         client.request("GET", "/api/tags")
         reply = client.getresponse()
         raw = reply.read(1048577)
-        if reply.status != 200 or len(raw) > 1048576:
+        if len(raw) > 1048576:
+            raise ModelError("inventory_too_large")
+        if reply.status != 200:
             raise ModelError("inventory_failed")
         items = parse(raw)["models"]
         require(type(items) is list and all(type(x) is dict for x in items), "inventory")
-        found = [x for x in items if x.get("name") == target]
-        if len(found) != 1:
-            raise ModelError("local_model_missing_or_ambiguous")
-        item = found[0]
-        details = item["details"]
-        if (item.get("model", target) != target or item.get("remote_host") or item.get("remote_model")
-                or type(details) is not dict or details.get("format") != "gguf"
-                or type(item.get("size")) is not int or item["size"] <= 0
-                or not re.fullmatch("[0-9a-f]{64}", item.get("digest", ""))):
-            raise ModelError("local_weights_unconfirmed")
-        if separator and expected != "sha256:" + item["digest"]:
-            raise ModelError("model_pin_mismatch")
-        quant = details.get("quantization_level")
-        require(isinstance(quant, str) and re.fullmatch("[A-Za-z0-9._-]{1,48}", quant), "quantization")
-        return dict(name=target, digest=item["digest"], size=item["size"], quantization=quant)
+        return items
     except TimeoutError as exc:
         raise ModelError("timeout") from exc
     except (OSError, http.client.HTTPException) as exc:
@@ -56,6 +47,58 @@ def local_model(name, timeout=5):
         raise ModelError("invalid_inventory") from exc
     finally:
         client.close()
+
+
+def _weight_info(item, target, expected):
+    try:
+        details = item["details"]
+        if (item.get("model", target) != target or item.get("remote_host") or item.get("remote_model")
+                or type(details) is not dict or details.get("format") != "gguf"
+                or type(item.get("size")) is not int or not 0 < item["size"] < 2**63
+                or not re.fullmatch("[0-9a-f]{64}", item.get("digest", ""))):
+            raise ModelError("local_weights_unconfirmed")
+        if expected and expected != "sha256:" + item["digest"]:
+            raise ModelError("model_pin_mismatch")
+        quant = details.get("quantization_level")
+        require(isinstance(quant, str) and re.fullmatch("[A-Za-z0-9._-]{1,48}", quant), "quantization")
+        return dict(name=target, digest=item["digest"], size=item["size"], quantization=quant)
+    except (TypeError, KeyError, ValueError) as exc:
+        raise ModelError("invalid_inventory") from exc
+
+
+def local_model(name, timeout=5):
+    """Inspect only loopback metadata. Never pull a model or send a prompt here."""
+    target, expected = _identity(name)
+    found = [x for x in _inventory(timeout) if x.get("name") == target]
+    if len(found) != 1:
+        raise ModelError("local_model_missing_or_ambiguous")
+    return _weight_info(found[0], target, expected)
+
+
+def list_local_models():
+    """One explicit lookup. No implicit selection, persistence or generation."""
+    from collections import Counter
+    report = dict(status="HOLD", candidates=[], generation="NOT_RUN", network_isolation="NOT_VERIFIED")
+    try:
+        items = _inventory(5)
+    except ModelError as exc:
+        return dict(report, reason=str(exc))
+    counts = Counter(x["name"] for x in items if isinstance(x.get("name"), str))
+    for item in items:
+        name = item.get("name")
+        try:
+            target, expected = _identity(name)
+            if target != name or counts[name] != 1:
+                continue
+            row = _weight_info(item, target, expected)
+        except ModelError:
+            continue
+        report["candidates"].append(dict(row, pin=name+"@sha256:"+row["digest"]))
+    report["candidates"].sort(key=lambda row: row["name"])
+    report["excluded"] = len(items) - len(report["candidates"])
+    if not report["candidates"]:
+        return dict(report, reason="no_local_candidates" if items else "empty_inventory")
+    return dict(report, status="CANDIDATES")
 
 
 def request(payload, timeout):
