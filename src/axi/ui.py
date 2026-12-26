@@ -676,7 +676,10 @@ class ExperienceManager:
             if action == "export":
                 messagebox.showinfo("노드 내보내기", result["file"], parent=self.win)
         except Exception as exc:
-            self.status.set("처리 보류   ·   " + type(exc).__name__)
+            if action == "verify" and isinstance(exc, ValueError) and str(exc).startswith("untested conditional arms:"):
+                self.status.set("검증 보류 · 조건식의 양쪽 결과를 모두 실행할 입력을 추가하세요.")
+            else:
+                self.status.set("처리 보류   ·   " + type(exc).__name__)
 
 
 def backup_dialog(window, *, restore=False):

@@ -308,6 +308,20 @@ def require_regressions(db, node, version):
                 "new counterexamples require a newly verified draft")
 
 
+class _RepairCheck(Program):
+    """Record actual visits to conditional arms during the ordinary scoring pass."""
+    def __init__(self, text):
+        import ast
+        super().__init__(text)
+        self.pending = {arm for node in ast.walk(self.root) if isinstance(node, ast.IfExp)
+                        for arm in (node.body, node.orelse)}
+        self.arms = len(self.pending)
+
+    def visit(self, node, env):
+        self.pending.discard(node)
+        return super().visit(node, env)
+
+
 def verify(db, body, probes, *, started=None):
     required = regressions(db, body["node"])
     require(type(probes) is list and 3 <= len(probes) <= min(512, 64 + len(required)),
@@ -342,11 +356,18 @@ def verify(db, body, probes, *, started=None):
     if repair:
         require(source_key in prior and len(prior) >= 4, "include failed input and three independent pairs")
     require(len(targets) >= 2, "no discriminating target")
-    program = Program(body["plan"]["expression"])
+    synthesized = "synthesis" in body
+    program = (_RepairCheck if synthesized else Program)(body["plan"]["expression"])
     count, errors = score(program, probes)
+    if synthesized and not errors:
+        require(not program.pending,
+                f"untested conditional arms: {len(program.pending)}/{program.arms} · "
+                "실행되지 않은 조건 분기가 있습니다. 각 분기를 실행할 검증 입력을 추가하세요.")
     result = "validated" if count == len(probes) else "quarantined"
     evidence = dict(checker=EVALUATOR, passed=count, n=len(probes), errors=errors,
                     suite_digest=digest(probes), version_digest=digest(body), regressions=matched)
+    if synthesized:
+        evidence.update(conditional_arms=program.arms, covered_arms=program.arms-len(program.pending))
     timed_event(db, body["node"], body["version"], result, evidence, started=started)
     return dict(state=result, **evidence)
 

@@ -179,3 +179,48 @@ def make_probe(case):
 
 for index, example in enumerate(STRESS):
     setattr(RepairLimits, f"test_{index:02}_{example['id']}", make_probe(example))
+
+
+class BranchTrial(RepairWorkspace):
+    def compare_branches(self, sound):
+        from axi.backend40 import score
+        case = dict(STRESS[-1])
+        if sound:
+            case["broken"] = "amount + credit if amount >= 0 else -abs(amount) - credit"
+        self.quarantine(case)
+        proposal = repair(*self.args)
+        self.assertEqual(proposal["status"], "PROPOSED", proposal)
+        repair(*self.args, approve=proposal["evidence"])
+        positive = case["original"] + [case["counter"]] + EXAMPLES[1]["fresh"]
+        program = Program(proposal["expression"])
+        passed, errors = score(program, positive)
+        self.assertEqual((passed, errors), (7, []))
+        negative_errors = len(score(program, case["unseen"])[1])
+        self.assertEqual(negative_errors, 0 if sound else 2)
+        before = workspace_authority()
+        with self.assertRaisesRegex(ValueError, "untested conditional arms: 1/2"):
+            verify(self.node, 2, positive)
+        self.assertEqual(before, workspace_authority())
+        self.assertEqual(search(self.node)[-1]["status"], "draft")
+        with self.assertRaises(ValueError):
+            change(self.node, 2, "promote", "uncovered")
+        result = verify(self.node, 2, positive + [case["fresh"][-1]])
+        self.assertEqual(result["state"], "validated" if sound else "quarantined")
+        self.assertEqual((result["covered_arms"], result["conditional_arms"]), (2, 2))
+        if sound:
+            change(self.node, 2, "promote", "covered")
+        print("BRANCH_TRIAL", json.dumps(dict(sound=sound, exact=passed, negative_errors=negative_errors,
+              held=True, added=result["n"]-passed, state=result["state"])), flush=True)
+
+    def test_partial(self):
+        self.compare_branches(False)
+
+    def test_sound(self):
+        self.compare_branches(True)
+
+    def test_nested(self):
+        from axi.transform import _RepairCheck
+        program = _RepairCheck("(a if b else 0) if c else 0")
+        for b, c, expected in [(0, 0, 3), (1, 1, 1), (0, 1, 0)]:
+            program.run(dict(a=5, b=b, c=c))
+            self.assertEqual(len(program.pending), expected)
