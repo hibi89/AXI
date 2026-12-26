@@ -395,7 +395,7 @@ def offline_ask(question, documents=(), model="", *, recheck=None):
     try:
         for filename in documents:
             path = Path(filename)
-            require(not str(path).startswith(("\\\\", "//")) and path.suffix.lower() in (".txt", ".md"),
+            require(not str(path).startswith(("\\\\", "//")) and path.suffix.lower() in (".txt", ".md", ".csv", ".tsv"),
                     "select a local text file")
             sources.append((path, bounded(path, 512 * 1024)))
     except (OSError, ValueError):
@@ -404,12 +404,87 @@ def offline_ask(question, documents=(), model="", *, recheck=None):
         raise
     receipt = digest(["offline-inputs.v1", question, [hashlib.sha256(raw).hexdigest()
                                                     for _, raw in sources]])
+    table = any(path.suffix.lower() in (".csv", ".tsv") for path, _ in sources)
+    if table:
+        receipt = digest(["offline-table.v1", question, [[path.suffix.lower(),
+                          hashlib.sha256(raw).hexdigest()] for path, raw in sources]])
     if recheck is not None and recheck != receipt:
         return hold("inputs_changed")
-    result = _answer(question, sources, "" if recheck is not None else model)
+    result = (_table_answer(question, sources) if table else
+              _answer(question, sources, "" if recheck is not None else model))
     if sources:
         result.update(input_receipt=receipt, rechecked=recheck is not None)
     return result
+
+
+def _table_answer(question, sources):
+    """Exact lookup over a restricted UTF-8 CSV/TSV subset, without generation."""
+    import csv
+
+    def hold(reason):
+        return dict(status="HOLD", reason=reason, excerpts=[], model_calls=0)
+
+    if any(path.suffix.lower() not in (".csv", ".tsv") for path, _ in sources):
+        return hold("mixed_sources")
+    if question.count("->") != 1 or not question.isprintable():
+        return hold("table_query")
+    terms, target = (s.strip() for s in question.split("->"))
+    filters = {}
+    for term in terms.split("&"):
+        if term.count("=") != 1:
+            return hold("table_query")
+        key, value = (s.strip() for s in term.split("="))
+        if not key or not value or key in filters:
+            return hold("table_query")
+        filters[key] = value
+    if not target or "&" in target or "=" in target or len(filters) > 8:
+        return hold("table_query")
+
+    refs, seen, count = [], set(), 0
+    try:
+        for index, (path, content) in enumerate(sources, 1):
+            sep = "," if path.suffix.lower() == ".csv" else "\t"
+            data = content.decode("utf-8-sig")
+            lines = data.splitlines()
+            if not lines:
+                return hold("table_format")
+            # Do not treat embedded Unicode separators as new physical records.
+            if any(c in data for c in "\v\f\x1c\x1d\x1e\x85\u2028\u2029"):
+                return hold("table_format")
+            for line, raw in enumerate(lines, 1):
+                if not raw or len(raw) > 480 or not raw.replace(sep, "").isprintable():
+                    return hold("table_format")
+                row = next(csv.reader([raw], delimiter=sep, strict=True))
+                if line == 1:
+                    if (len(row) > 64 or len(row) != len(set(row))
+                            or any(not s or s != s.strip() for s in row)):
+                        return hold("table_format")
+                    header = row
+                    if target not in header or not filters.keys() <= set(header):
+                        return hold("table_columns")
+                    checks = [(header.index(k), v) for k, v in filters.items()]
+                    output = header.index(target)
+                    continue
+                if len(row) != len(header):
+                    return hold("table_format")
+                if any(row[i] != v for i, v in checks):
+                    continue
+                answer = row[output]
+                if not answer.strip() or answer != answer.strip():
+                    return hold("invalid_record")
+                count += 1
+                if answer not in seen and len(refs) < 5:
+                    refs.append(dict(id=len(refs)+1, document=index, file=path.name,
+                                     line=line, column=1, text=raw, header=lines[0]))
+                seen.add(answer)
+    except (UnicodeError, csv.Error):
+        return hold("table_format")
+    if not count:
+        return hold("key_not_found")
+    common = dict(excerpts=refs, matches=count, model_calls=0, more_values=len(seen) > 5)
+    if len(seen) != 1:
+        return dict(status="HOLD", reason="conflicting_values", **common)
+    return dict(status="LOCAL_VALUE", answer=next(iter(seen)), sources=[1], **common)
 
 
 def _answer(question, sources, model):

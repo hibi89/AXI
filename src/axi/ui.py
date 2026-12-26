@@ -326,11 +326,17 @@ class OfflineQuestions:
         self.files = tuple(files)
         labels = [f"문서 {n} · {Path(f).name}" for n, f in enumerate(self.files, 1)]
         self.names.set("   ".join(labels) or "선택한 문서 없음")
+        if self.has_table():
+            self.show("표 조회 예시   품목=손전등 & 창고=동쪽 -> 수량\n열 이름과 값을 정확히 입력하세요. 모델은 사용하지 않습니다.")
+            return
         self.show("")
+
+    def has_table(self):
+        return any(Path(p).suffix.lower() in (".csv", ".tsv") for p in self.files)
 
     def select(self, append=False):
         paths = filedialog.askopenfilenames(parent=self.win, title="미리 준비한 로컬 문서 선택",
-                                             filetypes=[("UTF-8", "*.txt *.md")])
+                                             filetypes=[("UTF-8", "*.txt *.md *.csv *.tsv")])
         if paths:
             self.attach(self.files + tuple(paths) if append else paths)
 
@@ -347,6 +353,8 @@ class OfflineQuestions:
         if not question or len(question) > 2048 or len(self.files) > 8:
             self.show("질문은 1~2048자, 문서는 최대 8개입니다.")
             return
+        if self.has_table():
+            model = ""
         if model and not messagebox.askyesno("이 PC의 모델 사용",
                 "질문과 일치하는 발췌를 이 PC의 Ollama에 보냅니다. 로컬 전용 설정을 확인했나요?",
                 parent=self.win, default="no"):
@@ -389,7 +397,7 @@ class OfflineQuestions:
         try:
             data = self.pending.result()
         except (OSError, ValueError, UnicodeError):
-            self.show("입력을 확인하세요. UTF-8 TXT 또는 MD 문서는 파일당 최대 512 KiB입니다.")
+            self.show("입력을 확인하세요. UTF-8 TXT, MD, CSV, TSV 문서는 파일당 최대 512 KiB입니다.")
             return
         if "checks" in data:
             labels = {"settlement": "정산", "conflict": "금액 충돌 보류", "review": "코드 검토",
@@ -404,7 +412,11 @@ class OfflineQuestions:
             lines.append("이 점검으로 기기의 외부망 차단 여부는 확인할 수 없습니다.")
             self.show("\n".join(lines))
             return
-        hints = {**_model_wait, "inputs_changed": "질문, 파일 내용 또는 순서가 달라졌습니다. 새 조회는 질문하기를 누르세요.",
+        hints = {**_model_wait, "mixed_sources": "표와 일반 문서를 따로 선택하세요.",
+                 "table_query": "표 질문 예시   품목=손전등 & 창고=동쪽 -> 수량",
+                 "table_columns": "모든 표에 필요한 열이 있는지 확인하세요.",
+                 "table_format": "표 형식 오류 · UTF-8, 고유한 열 이름, 각 행의 열 수와 길이를 확인하세요.",
+                 "inputs_changed": "질문, 파일 내용 또는 순서가 달라졌습니다. 새 조회는 질문하기를 누르세요.",
                  "invalid_receipt": "이전 문서 확인값 64자를 붙여 넣으세요.",
                  "documents_required": "재확인할 문서를 이전 순서대로 선택하세요.",
                  "documents_unavailable": "파일을 읽지 못했습니다. 문서 위치와 크기를 확인하세요.",
@@ -425,6 +437,8 @@ class OfflineQuestions:
                 lines.append("다음 조회 전에 확인값을 별도로 보관하세요. 답변의 진위를 보증하지 않습니다.")
         if data.get("reason"):
             lines.append(hints.get(data["reason"], "모델 답변 보류 · " + data["reason"]))
+        if data.get("matches"):
+            lines.append(f"일치한 행 {data['matches']}개 · 서로 다른 값마다 첫 행 표시")
         if data.get("more_values"):
             lines.append("서로 다른 값 중 처음 5개만 표시합니다.")
         if data["status"] == "LOCAL_VALUE":
@@ -437,6 +451,8 @@ class OfflineQuestions:
             lines.append("관련 원문")
         for ref in data["excerpts"]:
             label = f"문서 {ref['document']} · " if "document" in ref else ""
+            if "header" in ref:
+                lines.append("열 이름   " + ref["header"])
             lines.append(f"[{ref['id']}] {label}{ref['file']} · {ref['line']}행 {ref['column']}열\n{ref['text']}")
         self.show("\n\n".join(lines))
 
