@@ -1,3 +1,11 @@
+## 2026-12-26 10:22 KST · 결과 재사용과 계산식 비용
+
+[연구용 ZIP](packaging/AXI-e5bd051.zip) · [사용법](packaging/OFFLINE.md) · [측정 결과](reports/51876647973/summary.md) · [회귀 시험](https://github.com/hibi89/AXI/actions/runs/51876647973)
+
+승격한 순수 계산식의 자동 실행 결과를 별도 정답과 대조해 기한부로 승인할 수 있다. 같은 조건에서만 결과를 재사용하며 철회하면 다시 계산한다. 목록과 사전을 만들 때 앞부분을 매번 검사하던 비용을 줄였다.
+
+Windows Server 2022에서 134건 통과, Ubuntu 24.04에서 124건 통과·10건 생략. ZIP을 풀어 명령행에서 계산 → 승인 → 재사용 → 철회 → 재계산을 확인했다. Python 3.11이 필요하다. 실제 모델, GTX 1050 Ti 4GB, 장시간 운전, USB 및 휴대폰 연동, 비공개 과제와 독립 검수는 미확인이다.
+
 ## 2026-12-26 10:14 KST · 자동 실행 경로
 
 [연구용 ZIP](packaging/AXI-20e2fd5.zip) · [사용법](packaging/OFFLINE.md) · [이전 원장과 사본 복원](docs/COLD_RESTORE.md) · [경로 비교와 원시 기록](reports/51875724721/summary.md)
