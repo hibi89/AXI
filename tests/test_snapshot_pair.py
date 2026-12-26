@@ -72,6 +72,13 @@ def exercise(case, archive=None):
     rebound = compare(initial, backup(away))
     case.assertEqual(sum(rebound["tasks"].values()), 0)
     case.assertEqual(sum(rebound["active_but_revoked_elsewhere"].values()), 0)
+    for folder, marker in ((home, "home"), (away, "away")):
+        (folder/".axi"/"shared.txt").write_text(marker, encoding="utf8")
+        (folder/".axi"/(marker+".txt")).write_text("unique", encoding="utf8")
+    files_only = compare(backup(home), backup(away))
+    case.assertEqual(files_only["files"], dict(left_only=1, right_only=1, changed=1))
+    case.assertEqual(sum(files_only["tasks"].values()), 0)
+    case.assertEqual(sum(files_only["active_only"].values()), 0)
     cli(home, *task)
     cli(away, *task)
     events = cli(home, "run", pending)["events"]
@@ -102,7 +109,7 @@ def exercise(case, archive=None):
     cli(other, *task)
     case.assertEqual(compare(left, backup(other)), dict(status="HOLD", reason="unrelated_workspaces"))
     case.assertEqual(before, (hashes(home), hashes(away)))
-    print("PAIR_CHECK", json.dumps(dict(processes=len(calls), same=same["status"],
+    print("PAIR_CHECK", json.dumps(dict(processes=len(calls), same=same["status"], file_delta=files_only["files"],
           forward=forward, reverse=reverse["active_but_revoked_elsewhere"])), flush=True)
 
 
