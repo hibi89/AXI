@@ -22,7 +22,8 @@ class CheckChatBundle(unittest.TestCase):
             root = Path(tmp)
             harness = r"""
 import http.client, json, runpy, sys
-first = "앞으로 이 대화에서 가상의 상자 이름은 노을이야. 이름만 답해."
+# Historical ebb7983 generated an incorrect suffix. Check its exact behavior until repackaging.
+first = "앞으로 이 대화에서 가상의 상자 이름은 노을야. 이름만 답해."
 follow = "그 상자 이름을 다시 말해 줘."
 seen = []
 gets = 0

@@ -522,9 +522,10 @@ def conversation_check(model, cancel=None):
     """Run fixed, isolated readiness questions without retaining user or model text."""
     follow = "그 상자 이름을 다시 말해 줘."
     names = ("노을", "바다")
+    labels = ("노을이야", "바다야")
     trials = [("control", follow, None)]
     for index, name in enumerate(names, 1):
-        trials.extend([(f"start_{index}", f"앞으로 이 대화에서 가상의 상자 이름은 {name}야. 이름만 답해.", name),
+        trials.extend([(f"start_{index}", f"앞으로 이 대화에서 가상의 상자 이름은 {labels[index-1]}. 이름만 답해.", name),
                        (f"follow_{index}", follow, name)])
     rows = [dict(step=step, status="NOT_RUN", expected_pairs=int(step.startswith("follow")),
                  prior_pairs=None, prompt_tokens=None, eval_tokens=None, calls=0, ns=None)

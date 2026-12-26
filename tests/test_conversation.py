@@ -91,6 +91,7 @@ class Chat(unittest.TestCase):
         self.assertTrue(all(r["prompt_tokens"] == 10 and r["eval_tokens"] == 3 for r in data["rows"]))
         contexts = [json.loads(text.split("\n", 1)[1]) for text in self.sent]
         self.assertEqual([len(c["history"]) for c in contexts], [0, 0, 2, 0, 2])
+        self.assertEqual([c["question"] for c in contexts[1::2]], [FIRST, "앞으로 이 대화에서 가상의 상자 이름은 바다야. 이름만 답해."])
         self.assertEqual([c["question"] for c in contexts[::2]], [FOLLOW]*3)
         self.assertNotIn("노을", self.sent[-1])
         self.assertNotIn("바다", str(data))
