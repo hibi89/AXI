@@ -134,3 +134,27 @@ def inspect_export(path, spec=None):
     return dict(status="HOLD" if issues else "REFERENCES_MATCH", trust="UNASSESSED",
                 issues=issues, sha256=envelope["sha256"], result_included=data["result"] is not None,
                 artifact_sha256=data["artifact_sha256"])
+
+
+def export_table(run):
+    """Only export an exact match to our current static renderer. Never launch a browser."""
+    import hashlib
+    from .domains import solve_domain
+    events = report(run)["events"]
+    require(events[-1]["state"] == "COMPLETED", "table not completed")
+    with ledger() as db:
+        raw, expected = db.execute("SELECT spec,hash FROM tasks WHERE id=?", (run,)).fetchone()
+    spec = validate(parse(raw))
+    require(spec["family"] == "frontend.table" and digest(spec) == expected ==
+            events[0]["detail"]["task_digest"], "table contract")
+    result, _ = solve_domain(spec)
+    key = digest(result)
+    require(events[-1]["detail"].get("artifact") == key and
+            bounded(Path(".axi/objects") / key, 1048576) == canonical(result).encode(),
+            "table changed")
+    content = result["html"].encode("utf-8")
+    folder = safe_dir(Path(".axi/exports"))
+    filename = uuid.uuid4().hex + ".html"
+    publish(folder, filename, content)
+    return dict(file=str(folder / filename), sha256=hashlib.sha256(content).hexdigest(),
+                rows=result["rows"])

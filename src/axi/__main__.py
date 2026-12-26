@@ -35,6 +35,7 @@ def main(argv=None):
     diagnostic = commands.add_parser("diagnose")
     diagnostic.add_argument("--seconds", type=int, default=0)
     diagnostic.add_argument("--resume")
+    commands.add_parser("export-table").add_argument("--run", required=True)
     export = commands.add_parser("export")
     export.add_argument("--run", required=True)
     export.add_argument("--redacted", action="store_true", required=True)
@@ -104,6 +105,10 @@ def main(argv=None):
             result = diagnose(args.seconds, args.resume)
             print(json.dumps(result))
             return 0 if result["status"] == "FINISHED" else 3
+        if args.command == "export-table":
+            from .transfer import export_table
+            print(json.dumps(export_table(args.run)))
+            return 0
         if args.command == "export":
             from .transfer import export_run
             print(json.dumps(export_run(args.run, args.include_result)))

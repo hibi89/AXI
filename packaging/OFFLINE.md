@@ -79,3 +79,5 @@ python -I axi.pyz node run $Package.file $Next.run_id
 - research.evidence는 제공된 날짜와 주장을 대조한다. 링크는 열지 않는다. 호스트 대소문자, HTTPS 기본 포트, 문서 내 위치만 다른 주소는 중복으로 거절한다. 예제의 상충한 주장은 HOLD다.
 - workflow.events는 주문별 상태와 중복을 검사하며 외부 주문을 변경하지 않는다.
 - frontend.table은 JSON의 html 필드에 스크립트 없는 표를 반환한다.
+
+표 작업을 완료한 뒤 작업대의 **표 저장** 또는 `python -I axi.pyz export-table --run ID`를 사용하면 .axi/exports에 UTF-8 HTML 파일을 만든다. 표 내용 전체가 들어가므로 공유 전에 확인한다. 현재 렌더러로 재생성한 결과가 원래 기록과 다르면 저장을 거절한다.

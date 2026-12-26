@@ -98,6 +98,23 @@ class FieldCases(unittest.TestCase):
                       dict(events[4], id="7")):
             self.run_tool("workflow.events", dict(events=events + [extra]), "FAILED")
 
+    def test_table_integrity(self):
+        from axi.transfer import export_table
+        for family in ("qa.python", "frontend.table"):
+            run = submit(json.loads((ROOT / (family + ".json")).read_bytes()))
+            last = execute(run, solve)["events"][-1]
+            if family == "qa.python":
+                with self.assertRaises(ValueError):
+                    export_table(run)
+                continue
+            path = Path(".axi/objects") / last["detail"]["artifact"]
+            saved = export_table(run)
+            self.assertEqual(Path(saved["file"]).read_bytes(), json.loads(path.read_bytes())["html"].encode())
+            path.write_bytes(b"{}")
+            with self.assertRaises(ValueError):
+                export_table(run)
+            self.assertEqual(len(list(Path(".axi/exports").glob("*.html"))), 1)
+
     def test_rendered_table(self):
         chrome = shutil.which("google-chrome") or shutil.which("chromium")
         if os.name == "nt":

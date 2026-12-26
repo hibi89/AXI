@@ -48,7 +48,7 @@ class Desk:
                              ("일시정지", lambda: self.change("pause")),
                              ("계속", lambda: self.change("resume")),
                              ("취소", lambda: self.change("cancel")),
-                             ("결과", self.result), ("새로고침", self.refresh)]:
+                             ("결과", self.result), ("표 저장", self.export_table), ("새로고침", self.refresh)]:
             button = ttk.Button(bar, text=name, command=lambda f=action: self.guard(f))
             button.pack(side="left", padx=3)
             self.buttons[name] = button
@@ -214,6 +214,12 @@ class Desk:
         value = parse(bounded(Path(".axi/objects") / key, 1048576))
         require(digest(value) == key, "output mismatch")
         self.show(value)
+
+    def export_table(self):
+        from .transfer import export_table
+        result = export_table(self.selected())
+        self.show(result)
+        self.status.set("HTML 저장됨   ·   " + result["file"])
 
     def export_run(self):
         from .transfer import export_run

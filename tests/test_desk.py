@@ -44,6 +44,22 @@ class DeskTests(unittest.TestCase):
         window.update()
         self.assertIn('"total_cents": 150', desk.view.get("1.0", "end"))
 
+    @unittest.skipUnless(os.name == "nt" or os.environ.get("DISPLAY"), "requires desktop")
+    def test_save_table(self):
+        from axi.ui import Desk, tk
+        window = tk.Tk()
+        self.addCleanup(window.destroy)
+        desk = Desk(window)
+        path = SPEC.with_name("frontend.table.json")
+        with patch("axi.ui.filedialog.askopenfilename", return_value=str(path)):
+            desk.buttons["명세 열기"].invoke()
+        window.update()
+        desk.buttons["실행"].invoke()
+        self.pump(window, lambda: desk.pending is None)
+        desk.buttons["표 저장"].invoke()
+        saved, = Path(".axi/exports").glob("*.html")
+        self.assertIn("&lt;script&gt;", saved.read_text(encoding="utf8"))
+
     def pump(self, window, predicate):
         deadline = time.monotonic() + 15
         while time.monotonic() < deadline:
