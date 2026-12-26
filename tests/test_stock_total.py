@@ -112,3 +112,10 @@ class StockTotal(unittest.TestCase):
     @unittest.skipUnless(sys.platform=="win32","Windows desktop")
     def test_stock_window(self):
         exercise(self,mode="window")
+
+    def test_stock_package(self):
+        exercise(self,("AXI-54c28bc.zip","952b28e194ba46aeeaf9f22c6b2964b9904ce8d3dd818f763e2218134e14d34a"))
+
+    @unittest.skipUnless(sys.platform=="win32","Windows desktop")
+    def test_stock_package_window(self):
+        exercise(self,("AXI-54c28bc.zip","952b28e194ba46aeeaf9f22c6b2964b9904ce8d3dd818f763e2218134e14d34a"),mode="window")
