@@ -402,12 +402,13 @@ def offline_ask(question, documents=(), model="", *, recheck=None):
         if recheck is not None:
             return hold("documents_unavailable")
         raise
-    receipt = digest(["offline-inputs.v1", question, [hashlib.sha256(raw).hexdigest()
-                                                    for _, raw in sources]])
     table = any(path.suffix.lower() in (".csv", ".tsv") for path, _ in sources)
     if table:
         receipt = digest(["offline-table.v1", question, [[path.suffix.lower(),
                           hashlib.sha256(raw).hexdigest()] for path, raw in sources]])
+    else:
+        receipt = digest(["offline-inputs.v1", question, [hashlib.sha256(raw).hexdigest()
+                                                        for _, raw in sources]])
     if recheck is not None and recheck != receipt:
         return hold("inputs_changed")
     result = (_table_answer(question, sources) if table else
@@ -420,6 +421,7 @@ def offline_ask(question, documents=(), model="", *, recheck=None):
 def _table_answer(question, sources):
     """Exact lookup over a restricted UTF-8 CSV/TSV subset, without generation."""
     import csv
+    import io
 
     def hold(reason):
         return dict(status="HOLD", reason=reason, excerpts=[], model_calls=0)
@@ -445,38 +447,44 @@ def _table_answer(question, sources):
         for index, (path, content) in enumerate(sources, 1):
             sep = "," if path.suffix.lower() == ".csv" else "\t"
             data = content.decode("utf-8-sig")
-            lines = data.splitlines()
-            if not lines:
+            if not data:
                 return hold("table_format")
             # Do not treat embedded Unicode separators as new physical records.
             if any(c in data for c in "\v\f\x1c\x1d\x1e\x85\u2028\u2029"):
                 return hold("table_format")
-            for line, raw in enumerate(lines, 1):
+            # Decode once, iterate physical records without retaining every line.
+            for line, record in enumerate(io.StringIO(data, newline=None), 1):
+                raw = record.removesuffix("\n")
                 if not raw or len(raw) > 480 or not raw.replace(sep, "").isprintable():
                     return hold("table_format")
-                row = next(csv.reader([raw], delimiter=sep, strict=True))
+                row = (next(csv.reader([raw], delimiter=sep, strict=True))
+                       if '"' in raw else raw.split(sep))
                 if line == 1:
                     if (len(row) > 64 or len(row) != len(set(row))
                             or any(not s or s != s.strip() for s in row)):
                         return hold("table_format")
-                    header = row
+                    header, header_text = row, raw
                     if target not in header or not filters.keys() <= set(header):
                         return hold("table_columns")
                     checks = [(header.index(k), v) for k, v in filters.items()]
+                    first, wanted = checks.pop()
                     output = header.index(target)
                     continue
                 if len(row) != len(header):
                     return hold("table_format")
-                if any(row[i] != v for i, v in checks):
+                if row[first] != wanted or (checks and any(row[i] != v for i, v in checks)):
                     continue
                 answer = row[output]
                 if not answer.strip() or answer != answer.strip():
                     return hold("invalid_record")
                 count += 1
-                if answer not in seen and len(refs) < 5:
-                    refs.append(dict(id=len(refs)+1, document=index, file=path.name,
-                                     line=line, column=1, text=raw, header=lines[0]))
-                seen.add(answer)
+                # Only five value examples and one overflow bit can affect output.
+                # Continue checking every later row even once this set is full.
+                if len(seen) < 6 and answer not in seen:
+                    seen.add(answer)
+                    if len(refs) < 5:
+                        refs.append(dict(id=len(refs)+1, document=index, file=path.name,
+                                         line=line, column=1, text=raw, header=header_text))
     except (UnicodeError, csv.Error):
         return hold("table_format")
     if not count:
