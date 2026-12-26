@@ -1,3 +1,11 @@
+## 2026-12-26 12:32 KST · S11·S16·S17·S20 · 재접수 전 입력 검사
+
+[Windows용 Python 3.11 ZIP](packaging/AXI-62578c8.zip) · [사용법](packaging/OFFLINE.md) · [진단 결과](reports/51890351980/summary.md) · [자동 검사](https://github.com/hibi89/AXI/actions/runs/51890351980)
+
+소스 62578c8754fb8484efb854b65c992737dd0a1669, ZIP과 시험 cd105169b36c5b5a39505330c97094af5723b239. windows-2022 229건 통과, ubuntu-24.04 209건 통과·20건 생략. 기존 승인 조회가 허용한 공개 입력 14개 중 6개에서 실행 오류가 났다. retry-held가 같은 6개를 보류했다. 나머지 8개를 재접수해 예상값과 대조했다. 실행 가능한 오답은 입력 검사만으로 검출할 수 없다.
+
+다음은 승인 계산식의 알려진 반례와 연산 실패를 구분하고 새 버전의 회귀 시험에 반영하는 경로를 확인하는 일이다. 실제 모델과 미지 과제 성능, 목표 GPU, 실물 USB와 독립 검수는 미검증이다. 아래는 이전 기록이다.
+
 ## 2026-12-26 12:23 KST · S03·S11·S16·S19·S20 · 보류 작업의 승인 경로 재확인
 
 [Windows용 Python 3.11 ZIP](packaging/AXI-c266460.zip) · [사용법](packaging/OFFLINE.md) · [시험 기록](reports/51889354393/summary.md) · [자동 검사](https://github.com/hibi89/AXI/actions/runs/51889354393)

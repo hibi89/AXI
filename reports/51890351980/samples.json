@@ -1,0 +1,309 @@
+{
+  "run": 51890351980,
+  "source": "62578c8754fb8484efb854b65c992737dd0a1669",
+  "commit": "cd105169b36c5b5a39505330c97094af5723b239",
+  "freeze": "e5946a6bd8a4fe3185a38b596d96504af75a1d33",
+  "zip": "0bca49088885da3e0a588dae2d284e968efe07de3463e80c7c2ddba192199112",
+  "samples": [
+    {
+      "runner": "windows-2022",
+      "job": 160430081318,
+      "passed": 229,
+      "skipped": 0,
+      "seconds": 238.529,
+      "report": {
+        "accepted": 8,
+        "errors": 6,
+        "lookup_ms": 0.2013,
+        "preview_ms": 1.94735,
+        "check_ms": 0.10355
+      },
+      "rows": [
+        {
+          "case": 1,
+          "baseline": "COMPLETED",
+          "accepted": true,
+          "lookup_ns": 218100,
+          "preview_ns": 1854300,
+          "check_ns": 104100,
+          "reason": null
+        },
+        {
+          "case": 2,
+          "baseline": "COMPLETED",
+          "accepted": true,
+          "lookup_ns": 193600,
+          "preview_ns": 1998700,
+          "check_ns": 106100,
+          "reason": null
+        },
+        {
+          "case": 3,
+          "baseline": "COMPLETED",
+          "accepted": true,
+          "lookup_ns": 209000,
+          "preview_ns": 1869700,
+          "check_ns": 102000,
+          "reason": null
+        },
+        {
+          "case": 4,
+          "baseline": "COMPLETED",
+          "accepted": true,
+          "lookup_ns": 213600,
+          "preview_ns": 1977000,
+          "check_ns": 106900,
+          "reason": null
+        },
+        {
+          "case": 5,
+          "baseline": "COMPLETED",
+          "accepted": true,
+          "lookup_ns": 216600,
+          "preview_ns": 1911700,
+          "check_ns": 103000,
+          "reason": null
+        },
+        {
+          "case": 6,
+          "baseline": "COMPLETED",
+          "accepted": true,
+          "lookup_ns": 225300,
+          "preview_ns": 1980400,
+          "check_ns": 108300,
+          "reason": null
+        },
+        {
+          "case": 7,
+          "baseline": "FAILED",
+          "accepted": false,
+          "lookup_ns": 217000,
+          "preview_ns": 2004900,
+          "check_ns": 97800,
+          "reason": "input_type"
+        },
+        {
+          "case": 8,
+          "baseline": "FAILED",
+          "accepted": false,
+          "lookup_ns": 172500,
+          "preview_ns": 2057600,
+          "check_ns": 133600,
+          "reason": "input_type"
+        },
+        {
+          "case": 9,
+          "baseline": "FAILED",
+          "accepted": false,
+          "lookup_ns": 169300,
+          "preview_ns": 1879800,
+          "check_ns": 95500,
+          "reason": "input_type"
+        },
+        {
+          "case": 10,
+          "baseline": "FAILED",
+          "accepted": false,
+          "lookup_ns": 148900,
+          "preview_ns": 1907700,
+          "check_ns": 96500,
+          "reason": "input_type"
+        },
+        {
+          "case": 11,
+          "baseline": "FAILED",
+          "accepted": false,
+          "lookup_ns": 161400,
+          "preview_ns": 1907500,
+          "check_ns": 96700,
+          "reason": "input_type"
+        },
+        {
+          "case": 12,
+          "baseline": "COMPLETED",
+          "accepted": true,
+          "lookup_ns": 151600,
+          "preview_ns": 2076900,
+          "check_ns": 107300,
+          "reason": null
+        },
+        {
+          "case": 13,
+          "baseline": "FAILED",
+          "accepted": false,
+          "lookup_ns": 220400,
+          "preview_ns": 1917700,
+          "check_ns": 95600,
+          "reason": "expression_rejected"
+        },
+        {
+          "case": 14,
+          "baseline": "COMPLETED",
+          "accepted": true,
+          "lookup_ns": 168300,
+          "preview_ns": 2072800,
+          "check_ns": 110300,
+          "reason": null
+        }
+      ],
+      "packaged": {
+        "invalid": "input_type",
+        "child": "COMPLETED",
+        "route": "L2",
+        "calls": 0,
+        "value": 118,
+        "audit": "CLEAN"
+      }
+    },
+    {
+      "runner": "ubuntu-24.04",
+      "job": 160430081527,
+      "passed": 209,
+      "skipped": 20,
+      "seconds": 58.398,
+      "report": {
+        "accepted": 8,
+        "errors": 6,
+        "lookup_ms": 0.133587,
+        "preview_ms": 0.9232905,
+        "check_ms": 0.0665435
+      },
+      "rows": [
+        {
+          "case": 1,
+          "baseline": "COMPLETED",
+          "accepted": true,
+          "lookup_ns": 171463,
+          "preview_ns": 915303,
+          "check_ns": 65807,
+          "reason": null
+        },
+        {
+          "case": 2,
+          "baseline": "COMPLETED",
+          "accepted": true,
+          "lookup_ns": 133347,
+          "preview_ns": 919019,
+          "check_ns": 68601,
+          "reason": null
+        },
+        {
+          "case": 3,
+          "baseline": "COMPLETED",
+          "accepted": true,
+          "lookup_ns": 134589,
+          "preview_ns": 952549,
+          "check_ns": 76984,
+          "reason": null
+        },
+        {
+          "case": 4,
+          "baseline": "COMPLETED",
+          "accepted": true,
+          "lookup_ns": 136833,
+          "preview_ns": 927562,
+          "check_ns": 69603,
+          "reason": null
+        },
+        {
+          "case": 5,
+          "baseline": "COMPLETED",
+          "accepted": true,
+          "lookup_ns": 132987,
+          "preview_ns": 928282,
+          "check_ns": 67280,
+          "reason": null
+        },
+        {
+          "case": 6,
+          "baseline": "COMPLETED",
+          "accepted": true,
+          "lookup_ns": 188579,
+          "preview_ns": 933550,
+          "check_ns": 84575,
+          "reason": null
+        },
+        {
+          "case": 7,
+          "baseline": "FAILED",
+          "accepted": false,
+          "lookup_ns": 133827,
+          "preview_ns": 907933,
+          "check_ns": 57675,
+          "reason": "input_type"
+        },
+        {
+          "case": 8,
+          "baseline": "FAILED",
+          "accepted": false,
+          "lookup_ns": 121149,
+          "preview_ns": 886551,
+          "check_ns": 74400,
+          "reason": "input_type"
+        },
+        {
+          "case": 9,
+          "baseline": "FAILED",
+          "accepted": false,
+          "lookup_ns": 120729,
+          "preview_ns": 1061810,
+          "check_ns": 59658,
+          "reason": "input_type"
+        },
+        {
+          "case": 10,
+          "baseline": "FAILED",
+          "accepted": false,
+          "lookup_ns": 122651,
+          "preview_ns": 878840,
+          "check_ns": 55552,
+          "reason": "input_type"
+        },
+        {
+          "case": 11,
+          "baseline": "FAILED",
+          "accepted": false,
+          "lookup_ns": 126677,
+          "preview_ns": 873201,
+          "check_ns": 54891,
+          "reason": "input_type"
+        },
+        {
+          "case": 12,
+          "baseline": "COMPLETED",
+          "accepted": true,
+          "lookup_ns": 139777,
+          "preview_ns": 901312,
+          "check_ns": 62853,
+          "reason": null
+        },
+        {
+          "case": 13,
+          "baseline": "FAILED",
+          "accepted": false,
+          "lookup_ns": 127519,
+          "preview_ns": 940601,
+          "check_ns": 63604,
+          "reason": "expression_rejected"
+        },
+        {
+          "case": 14,
+          "baseline": "COMPLETED",
+          "accepted": true,
+          "lookup_ns": 142451,
+          "preview_ns": 935944,
+          "check_ns": 71556,
+          "reason": null
+        }
+      ],
+      "packaged": {
+        "invalid": "input_type",
+        "child": "COMPLETED",
+        "route": "L2",
+        "calls": 0,
+        "value": 118,
+        "audit": "CLEAN"
+      }
+    }
+  ]
+}
