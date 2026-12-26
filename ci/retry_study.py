@@ -22,6 +22,8 @@ start = time.monotonic_ns()
 def watch(path):
     if path.name not in ("store.sqlite","store.sqlite-wal","store.sqlite-shm","store.sqlite-journal"):
         return original(path)
+    if sys._getframe(1).f_code.co_name != "_store":
+        return original(path)
     try:
         st = original(path)
     except OSError as exc:
@@ -43,7 +45,7 @@ def run():
     failures = 0
     for workers in (1,4):
         suite.ThreadPoolExecutor = lambda max_workers: pool(max_workers=workers)
-        for attempt in range(30):
+        for attempt in range(30 if workers == 1 else 90):
             observed.clear()
             started = time.monotonic_ns()
             test = suite.RetryHeld("test_serialized")
@@ -54,7 +56,7 @@ def run():
             ok = result.wasSuccessful() and result.testsRun == 1 and not result.skipped
             failures += int(not ok)
             print("LEDGER_TRIAL",json.dumps(dict(workers=workers,index=attempt,ok=ok,ns=elapsed,
-                  failure=last,observed=observed[:12],anomalies=len(observed))),flush=True)
+                  failure=last,observed=observed,anomalies=len(observed))),flush=True)
     print("LEDGER_FAILURES",failures,flush=True)
     if failures and "--require-clean" in sys.argv:
         raise SystemExit(1)
