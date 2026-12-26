@@ -1,0 +1,1115 @@
+{
+ "zip": "31db7584cdb977d318c46920d0251031859fe33f09de08b3f48b7f1b84d41bae",
+ "results": [
+  {
+   "head": "f0234d3e4c5a6d78f3177d1166d03701edfb38db",
+   "run": 51951487150,
+   "id": 160624158766,
+   "runner": "windows-2022",
+   "n": 501,
+   "passed": 500,
+   "skipped": 1,
+   "seconds": 535.195,
+   "omitted": [
+    "test_link (test_snapshot_copy.Copy.test_link) ... skipped 'symlink creation privileges vary'"
+   ]
+  },
+  {
+   "head": "f0234d3e4c5a6d78f3177d1166d03701edfb38db",
+   "run": 51951487150,
+   "id": 160624159180,
+   "runner": "ubuntu-24.04",
+   "n": 501,
+   "passed": 427,
+   "skipped": 74,
+   "seconds": 179.001,
+   "omitted": [
+    "test_desk (test_activity.Activity.test_desk) ... skipped 'requires desktop'",
+    "test_restore_menu (test_authority.WorkspaceAuthority.test_restore_menu) ... skipped 'requires desktop'",
+    "test_archive_window (test_boundary_lesson.BoundaryLesson.test_archive_window) ... skipped 'Windows desktop'",
+    "test_optional_window (test_boundary_lesson.BoundaryLesson.test_optional_window) ... skipped 'Windows desktop'",
+    "test_install (test_bundle.Bundle.test_install) ... skipped 'PowerShell 5.1 only'",
+    "test_cap_window (test_capped_lesson.CappedLesson.test_cap_window) ... skipped 'Windows desktop'",
+    "test_zip_ceiling_tk (test_capped_lesson.CappedLesson.test_zip_ceiling_tk) ... skipped 'Windows desktop'",
+    "test_short_package_window (test_chat_budget.ChatBudget.test_short_package_window) ... skipped 'Windows desktop'",
+    "test_short_window (test_chat_budget.ChatBudget.test_short_window) ... skipped 'Windows desktop'",
+    "test_check_archive (test_check_ui.CheckUI.test_check_archive) ... skipped 'Windows desktop'",
+    "test_check_source (test_check_ui.CheckUI.test_check_source) ... skipped 'Windows desktop'",
+    "test_window (test_conversation.Chat.test_window) ... skipped 'requires desktop'",
+    "test_feedback_ui (test_counterexample.Feedback.test_feedback_ui) ... skipped 'requires desktop'",
+    "test_cart_lifecycle (test_desk.DeskTests.test_cart_lifecycle) ... skipped 'requires desktop'",
+    "test_native_flow (test_desk.DeskTests.test_native_flow) ... skipped 'requires desktop'",
+    "test_native_inflight_cancel (test_desk.DeskTests.test_native_inflight_cancel) ... skipped 'requires desktop'",
+    "test_save_table (test_desk.DeskTests.test_save_table) ... skipped 'requires desktop'",
+    "test_band_package_window (test_discount_band.BandRule.test_band_package_window) ... skipped 'Windows desktop'",
+    "test_band_window (test_discount_band.BandRule.test_band_window) ... skipped 'Windows desktop'",
+    "test_window_add (test_document_ordinal.Ordinal.test_window_add) ... skipped 'requires desktop'",
+    "test_hangul_window (test_envelope_wire.Envelope.test_hangul_window) ... skipped 'requires desktop'",
+    "test_exact_menu (test_exact.Exact.test_exact_menu) ... skipped 'requires desktop'",
+    "test_archive_choice (test_experience_lookup.Discovery.test_archive_choice) ... skipped 'Windows desktop'",
+    "test_explicit_choice (test_experience_lookup.Discovery.test_explicit_choice) ... skipped 'Windows desktop'",
+    "test_desk_follow (test_follow_workflow.FollowWorkflow.test_desk_follow) ... skipped 'requires desktop'",
+    "test_refresh (test_host_resources.Resources.test_refresh) ... skipped 'Windows desktop'",
+    "test_guess_package_window (test_inferred_cap.InferredCap.test_guess_package_window) ... skipped 'Windows desktop'",
+    "test_guess_window (test_inferred_cap.InferredCap.test_guess_window) ... skipped 'Windows desktop'",
+    "test_install_actual_zip (test_install_pocket.InstallPocket.test_install_actual_zip) ... skipped 'Windows PowerShell'",
+    "test_install_with_pocket (test_install_pocket.InstallPocket.test_install_with_pocket) ... skipped 'Windows PowerShell'",
+    "test_picker (test_inventory_picker.Inventory.test_picker) ... skipped 'requires desktop'",
+    "test_again_package_window (test_lesson_reask.AskAgain.test_again_package_window) ... skipped 'Windows desktop'",
+    "test_again_window (test_lesson_reask.AskAgain.test_again_window) ... skipped 'Windows desktop'",
+    "test_lesson_archive (test_lesson_ui.Lesson.test_lesson_archive) ... skipped 'Windows desktop'",
+    "test_lesson_source (test_lesson_ui.Lesson.test_lesson_source) ... skipped 'Windows desktop'",
+    "test_table_package_window (test_local_table.LocalTable.test_table_package_window) ... skipped 'Windows desktop'",
+    "test_table_window (test_local_table.LocalTable.test_table_window) ... skipped 'Windows desktop'",
+    "test_render (test_lookup.RecordLookup.test_render) ... skipped 'requires desktop'",
+    "test_diverse_window (test_native_questions.NativeQuestions.test_diverse_window) ... skipped 'Windows desktop'",
+    "test_fixed_menu_window (test_native_questions.NativeQuestions.test_fixed_menu_window) ... skipped 'Windows desktop'",
+    "test_window (test_node_preflight.NodeCheck.test_window) ... skipped 'requires desktop'",
+    "test_notice_desktop (test_notice.Review.test_notice_desktop) ... skipped 'Windows desktop'",
+    "test_notice_desktop_bundle (test_notice.Review.test_notice_desktop_bundle) ... skipped 'Windows desktop'",
+    "test_window (test_offline_ask.OfflineAsk.test_window) ... skipped 'requires desktop'",
+    "test_window (test_offline_kit.Kit.test_window) ... skipped 'requires desktop'",
+    "test_pipeline_menu (test_pipeline.Pipeline.test_pipeline_menu) ... skipped 'requires desktop'",
+    "test_resume_menu (test_pipeline.Pipeline.test_resume_menu) ... skipped 'requires desktop'",
+    "test_moved_runtime (test_portable_folder.PersonalFolder.test_moved_runtime) ... skipped 'Windows private runtime'",
+    "test_power_before_python (test_portable_powershell.BeforeLaunch.test_power_before_python) ... skipped 'Windows PowerShell'",
+    "test_constant_answer_tk (test_question_cost.Followup.test_constant_answer_tk) ... skipped 'Windows desktop'",
+    "test_followup_tk_bundle (test_question_cost.Followup.test_followup_tk_bundle) ... skipped 'Windows desktop'",
+    "test_navigation (test_queue.Queue.test_navigation) ... skipped 'requires desktop'",
+    "test_window_receipt (test_recheck.Recheck.test_window_receipt) ... skipped 'requires desktop'",
+    "test_pin_rejected_window (test_rejected_lesson.PinnedCase.test_pin_rejected_window) ... skipped 'Windows desktop'",
+    "test_zip_pin_tk (test_rejected_lesson.PinnedCase.test_zip_pin_tk) ... skipped 'Windows desktop'",
+    "test_compare_window (test_research_comparison.ResearchComparison.test_compare_window) ... skipped 'requires desktop'",
+    "test_retry_ui (test_retry_held.RetryHeld.test_retry_ui) ... skipped 'requires desktop'",
+    "test_manager (test_revalidate.Retest.test_manager) ... skipped 'requires desktop'",
+    "test_flow_package_window (test_review_flow.ReviewFlow.test_flow_package_window) ... skipped 'Windows desktop'",
+    "test_flow_window (test_review_flow.ReviewFlow.test_flow_window) ... skipped 'Windows desktop'",
+    "test_review_menu (test_review_research.ReviewResearch.test_review_menu) ... skipped 'requires desktop'",
+    "test_desktop (test_review_ui.ReviewFlow.test_desktop) ... skipped 'requires desktop'",
+    "test_desktop_lifetime (test_review_ui.ReviewFlow.test_desktop_lifetime) ... skipped 'requires desktop'",
+    "test_snapshot_ui (test_snapshot.Snapshots.test_snapshot_ui) ... skipped 'requires desktop'",
+    "test_window (test_snapshot_copy.Copy.test_window) ... skipped 'requires desktop'",
+    "test_assess_package_window (test_spec_assessment.SpecAssessment.test_assess_package_window) ... skipped 'Windows desktop'",
+    "test_assessment_window (test_spec_assessment.SpecAssessment.test_assessment_window) ... skipped 'Windows desktop'",
+    "test_workbench_reads (test_stream_read.StreamRead.test_workbench_reads) ... skipped 'requires desktop'",
+    "test_fixed_lesson (test_strict_bundle.StrictDoctor.test_fixed_lesson) ... skipped 'Windows desktop'",
+    "test_failed_suite_ui (test_synthesis.ConsecutiveRepair.test_failed_suite_ui) ... skipped 'requires desktop'",
+    "test_repair_ui (test_synthesis.Synthesis.test_repair_ui) ... skipped 'requires desktop'",
+    "test_roundtrip (test_upgrade.Upgrade.test_roundtrip) ... skipped 'Windows PowerShell upgrade'",
+    "test_session_upgrade (test_upgrade.Upgrade.test_session_upgrade) ... skipped 'Windows PowerShell upgrade'",
+    "test_transfer_upgrade (test_upgrade.Upgrade.test_transfer_upgrade) ... skipped 'Windows PowerShell upgrade'"
+   ]
+  },
+  {
+   "head": "b5c39871d8541967cd180ad6cd8ed2243a695c2e",
+   "run": 51951971799,
+   "id": 160625671317,
+   "runner": "ubuntu-24.04",
+   "n": 503,
+   "passed": 429,
+   "skipped": 74,
+   "seconds": 184.219,
+   "omitted": [
+    "test_desk (test_activity.Activity.test_desk) ... skipped 'requires desktop'",
+    "test_restore_menu (test_authority.WorkspaceAuthority.test_restore_menu) ... skipped 'requires desktop'",
+    "test_archive_window (test_boundary_lesson.BoundaryLesson.test_archive_window) ... skipped 'Windows desktop'",
+    "test_optional_window (test_boundary_lesson.BoundaryLesson.test_optional_window) ... skipped 'Windows desktop'",
+    "test_install (test_bundle.Bundle.test_install) ... skipped 'PowerShell 5.1 only'",
+    "test_cap_window (test_capped_lesson.CappedLesson.test_cap_window) ... skipped 'Windows desktop'",
+    "test_zip_ceiling_tk (test_capped_lesson.CappedLesson.test_zip_ceiling_tk) ... skipped 'Windows desktop'",
+    "test_short_package_window (test_chat_budget.ChatBudget.test_short_package_window) ... skipped 'Windows desktop'",
+    "test_short_window (test_chat_budget.ChatBudget.test_short_window) ... skipped 'Windows desktop'",
+    "test_check_archive (test_check_ui.CheckUI.test_check_archive) ... skipped 'Windows desktop'",
+    "test_check_source (test_check_ui.CheckUI.test_check_source) ... skipped 'Windows desktop'",
+    "test_window (test_conversation.Chat.test_window) ... skipped 'requires desktop'",
+    "test_feedback_ui (test_counterexample.Feedback.test_feedback_ui) ... skipped 'requires desktop'",
+    "test_cart_lifecycle (test_desk.DeskTests.test_cart_lifecycle) ... skipped 'requires desktop'",
+    "test_native_flow (test_desk.DeskTests.test_native_flow) ... skipped 'requires desktop'",
+    "test_native_inflight_cancel (test_desk.DeskTests.test_native_inflight_cancel) ... skipped 'requires desktop'",
+    "test_save_table (test_desk.DeskTests.test_save_table) ... skipped 'requires desktop'",
+    "test_band_package_window (test_discount_band.BandRule.test_band_package_window) ... skipped 'Windows desktop'",
+    "test_band_window (test_discount_band.BandRule.test_band_window) ... skipped 'Windows desktop'",
+    "test_window_add (test_document_ordinal.Ordinal.test_window_add) ... skipped 'requires desktop'",
+    "test_hangul_window (test_envelope_wire.Envelope.test_hangul_window) ... skipped 'requires desktop'",
+    "test_exact_menu (test_exact.Exact.test_exact_menu) ... skipped 'requires desktop'",
+    "test_archive_choice (test_experience_lookup.Discovery.test_archive_choice) ... skipped 'Windows desktop'",
+    "test_explicit_choice (test_experience_lookup.Discovery.test_explicit_choice) ... skipped 'Windows desktop'",
+    "test_desk_follow (test_follow_workflow.FollowWorkflow.test_desk_follow) ... skipped 'requires desktop'",
+    "test_refresh (test_host_resources.Resources.test_refresh) ... skipped 'Windows desktop'",
+    "test_guess_package_window (test_inferred_cap.InferredCap.test_guess_package_window) ... skipped 'Windows desktop'",
+    "test_guess_window (test_inferred_cap.InferredCap.test_guess_window) ... skipped 'Windows desktop'",
+    "test_install_actual_zip (test_install_pocket.InstallPocket.test_install_actual_zip) ... skipped 'Windows PowerShell'",
+    "test_install_with_pocket (test_install_pocket.InstallPocket.test_install_with_pocket) ... skipped 'Windows PowerShell'",
+    "test_picker (test_inventory_picker.Inventory.test_picker) ... skipped 'requires desktop'",
+    "test_again_package_window (test_lesson_reask.AskAgain.test_again_package_window) ... skipped 'Windows desktop'",
+    "test_again_window (test_lesson_reask.AskAgain.test_again_window) ... skipped 'Windows desktop'",
+    "test_lesson_archive (test_lesson_ui.Lesson.test_lesson_archive) ... skipped 'Windows desktop'",
+    "test_lesson_source (test_lesson_ui.Lesson.test_lesson_source) ... skipped 'Windows desktop'",
+    "test_table_package_window (test_local_table.LocalTable.test_table_package_window) ... skipped 'Windows desktop'",
+    "test_table_window (test_local_table.LocalTable.test_table_window) ... skipped 'Windows desktop'",
+    "test_render (test_lookup.RecordLookup.test_render) ... skipped 'requires desktop'",
+    "test_diverse_window (test_native_questions.NativeQuestions.test_diverse_window) ... skipped 'Windows desktop'",
+    "test_fixed_menu_window (test_native_questions.NativeQuestions.test_fixed_menu_window) ... skipped 'Windows desktop'",
+    "test_window (test_node_preflight.NodeCheck.test_window) ... skipped 'requires desktop'",
+    "test_notice_desktop (test_notice.Review.test_notice_desktop) ... skipped 'Windows desktop'",
+    "test_notice_desktop_bundle (test_notice.Review.test_notice_desktop_bundle) ... skipped 'Windows desktop'",
+    "test_window (test_offline_ask.OfflineAsk.test_window) ... skipped 'requires desktop'",
+    "test_window (test_offline_kit.Kit.test_window) ... skipped 'requires desktop'",
+    "test_pipeline_menu (test_pipeline.Pipeline.test_pipeline_menu) ... skipped 'requires desktop'",
+    "test_resume_menu (test_pipeline.Pipeline.test_resume_menu) ... skipped 'requires desktop'",
+    "test_moved_runtime (test_portable_folder.PersonalFolder.test_moved_runtime) ... skipped 'Windows private runtime'",
+    "test_power_before_python (test_portable_powershell.BeforeLaunch.test_power_before_python) ... skipped 'Windows PowerShell'",
+    "test_constant_answer_tk (test_question_cost.Followup.test_constant_answer_tk) ... skipped 'Windows desktop'",
+    "test_followup_tk_bundle (test_question_cost.Followup.test_followup_tk_bundle) ... skipped 'Windows desktop'",
+    "test_navigation (test_queue.Queue.test_navigation) ... skipped 'requires desktop'",
+    "test_window_receipt (test_recheck.Recheck.test_window_receipt) ... skipped 'requires desktop'",
+    "test_pin_rejected_window (test_rejected_lesson.PinnedCase.test_pin_rejected_window) ... skipped 'Windows desktop'",
+    "test_zip_pin_tk (test_rejected_lesson.PinnedCase.test_zip_pin_tk) ... skipped 'Windows desktop'",
+    "test_compare_window (test_research_comparison.ResearchComparison.test_compare_window) ... skipped 'requires desktop'",
+    "test_retry_ui (test_retry_held.RetryHeld.test_retry_ui) ... skipped 'requires desktop'",
+    "test_manager (test_revalidate.Retest.test_manager) ... skipped 'requires desktop'",
+    "test_flow_package_window (test_review_flow.ReviewFlow.test_flow_package_window) ... skipped 'Windows desktop'",
+    "test_flow_window (test_review_flow.ReviewFlow.test_flow_window) ... skipped 'Windows desktop'",
+    "test_review_menu (test_review_research.ReviewResearch.test_review_menu) ... skipped 'requires desktop'",
+    "test_desktop (test_review_ui.ReviewFlow.test_desktop) ... skipped 'requires desktop'",
+    "test_desktop_lifetime (test_review_ui.ReviewFlow.test_desktop_lifetime) ... skipped 'requires desktop'",
+    "test_snapshot_ui (test_snapshot.Snapshots.test_snapshot_ui) ... skipped 'requires desktop'",
+    "test_window (test_snapshot_copy.Copy.test_window) ... skipped 'requires desktop'",
+    "test_assess_package_window (test_spec_assessment.SpecAssessment.test_assess_package_window) ... skipped 'Windows desktop'",
+    "test_assessment_window (test_spec_assessment.SpecAssessment.test_assessment_window) ... skipped 'Windows desktop'",
+    "test_workbench_reads (test_stream_read.StreamRead.test_workbench_reads) ... skipped 'requires desktop'",
+    "test_fixed_lesson (test_strict_bundle.StrictDoctor.test_fixed_lesson) ... skipped 'Windows desktop'",
+    "test_failed_suite_ui (test_synthesis.ConsecutiveRepair.test_failed_suite_ui) ... skipped 'requires desktop'",
+    "test_repair_ui (test_synthesis.Synthesis.test_repair_ui) ... skipped 'requires desktop'",
+    "test_roundtrip (test_upgrade.Upgrade.test_roundtrip) ... skipped 'Windows PowerShell upgrade'",
+    "test_session_upgrade (test_upgrade.Upgrade.test_session_upgrade) ... skipped 'Windows PowerShell upgrade'",
+    "test_transfer_upgrade (test_upgrade.Upgrade.test_transfer_upgrade) ... skipped 'Windows PowerShell upgrade'"
+   ]
+  },
+  {
+   "head": "b5c39871d8541967cd180ad6cd8ed2243a695c2e",
+   "run": 51951971799,
+   "id": 160625671748,
+   "runner": "windows-2022",
+   "n": 503,
+   "passed": 502,
+   "skipped": 1,
+   "seconds": 577.806,
+   "omitted": [
+    "test_link (test_snapshot_copy.Copy.test_link) ... skipped 'symlink creation privileges vary'"
+   ]
+  }
+ ],
+ "study": {
+  "adopt": true,
+  "runs": [
+   {
+    "job": 160625706303,
+    "name": "compare (ubuntu-24.04)",
+    "rows": [
+     {
+      "size": 24,
+      "before": [
+       {
+        "q": "",
+        "sha": "24fd201ace4570419d358a86ca3930097edb58e66750ee6e77fae464362afe35",
+        "count": 24,
+        "sql": 49,
+        "ms": [
+         1.127518,
+         1.114959,
+         1.109091,
+         1.088581,
+         1.07412
+        ],
+        "mid": 1.109091,
+        "peak": 56421
+       },
+       {
+        "q": "구간 초안",
+        "sha": "974d70e48250447f56b12d5a929024614eac44157aa45cbc59ddbdc60ed0a72c",
+        "count": 6,
+        "sql": 49,
+        "ms": [
+         1.184292,
+         1.186565,
+         1.165023,
+         1.15621,
+         1.23032
+        ],
+        "mid": 1.184292
+       },
+       {
+        "q": "settlement revoked",
+        "sha": "5d0328286173e9fd7f9dddfef62a9dd74c89f7e218789a322520307762c3312a",
+        "count": 6,
+        "sql": 49,
+        "ms": [
+         1.147307,
+         1.141979,
+         1.123472,
+         1.144734,
+         1.14926
+        ],
+        "mid": 1.144734
+       },
+       {
+        "q": "node009",
+        "sha": "aecff98da943b0d517135a4e06c3da1e2db7ce1579d7440877c3237222e74970",
+        "count": 2,
+        "sql": 49,
+        "ms": [
+         1.100639,
+         1.100027,
+         1.119947,
+         1.116342,
+         1.152715
+        ],
+        "mid": 1.116342
+       },
+       {
+        "q": "no-such-tag",
+        "sha": "bdc8ff0c03d82e3a2cf14aeb37bdcd256c1e6203e688e81be8096d1afe5fd6a8",
+        "count": 0,
+        "sql": 49,
+        "ms": [
+         1.123602,
+         1.097894,
+         1.113187,
+         1.116151,
+         1.105195
+        ],
+        "mid": 1.113187
+       }
+      ],
+      "after": [
+       {
+        "q": "",
+        "sha": "24fd201ace4570419d358a86ca3930097edb58e66750ee6e77fae464362afe35",
+        "count": 24,
+        "sql": 1,
+        "ms": [
+         0.977857,
+         1.006078,
+         0.987751,
+         0.975894,
+         0.98664
+        ],
+        "mid": 0.98664,
+        "peak": 31466
+       },
+       {
+        "q": "구간 초안",
+        "sha": "974d70e48250447f56b12d5a929024614eac44157aa45cbc59ddbdc60ed0a72c",
+        "count": 6,
+        "sql": 1,
+        "ms": [
+         1.132685,
+         1.133888,
+         1.136841,
+         1.103693,
+         1.10168
+        ],
+        "mid": 1.132685
+       },
+       {
+        "q": "settlement revoked",
+        "sha": "5d0328286173e9fd7f9dddfef62a9dd74c89f7e218789a322520307762c3312a",
+        "count": 6,
+        "sql": 1,
+        "ms": [
+         1.092547,
+         1.121108,
+         1.144143,
+         1.126577,
+         1.111183
+        ],
+        "mid": 1.121108
+       },
+       {
+        "q": "node009",
+        "sha": "aecff98da943b0d517135a4e06c3da1e2db7ce1579d7440877c3237222e74970",
+        "count": 2,
+        "sql": 1,
+        "ms": [
+         1.089853,
+         1.097835,
+         1.083102,
+         1.126096,
+         1.099547
+        ],
+        "mid": 1.097835
+       },
+       {
+        "q": "no-such-tag",
+        "sha": "bdc8ff0c03d82e3a2cf14aeb37bdcd256c1e6203e688e81be8096d1afe5fd6a8",
+        "count": 0,
+        "sql": 1,
+        "ms": [
+         1.094879,
+         1.096713,
+         1.096232,
+         1.103663,
+         1.090874
+        ],
+        "mid": 1.096232
+       }
+      ]
+     },
+     {
+      "size": 240,
+      "before": [
+       {
+        "q": "",
+        "sha": "a05a5aab7bb4432bf942b31a497f3a5d12caa96f98046a593a9b7ba9b9273304",
+        "count": 240,
+        "sql": 481,
+        "ms": [
+         7.785939,
+         7.096669,
+         7.053606,
+         6.970131,
+         6.926086
+        ],
+        "mid": 7.053606,
+        "peak": 450591
+       },
+       {
+        "q": "구간 초안",
+        "sha": "2c0d26540d832953adf3b5b086f141953a20be03bf36abce79a0b357ae3bd238",
+        "count": 60,
+        "sql": 481,
+        "ms": [
+         7.686442,
+         7.593074,
+         7.487567,
+         7.490803,
+         7.446206
+        ],
+        "mid": 7.490803
+       },
+       {
+        "q": "settlement revoked",
+        "sha": "e7e7a964e86160661fe3273d82edbceab70955adfc2a0511a32f1b711346279d",
+        "count": 60,
+        "sql": 481,
+        "ms": [
+         7.455931,
+         7.527796,
+         7.722214,
+         7.701854,
+         7.567335
+        ],
+        "mid": 7.567335
+       },
+       {
+        "q": "node009",
+        "sha": "aecff98da943b0d517135a4e06c3da1e2db7ce1579d7440877c3237222e74970",
+        "count": 2,
+        "sql": 481,
+        "ms": [
+         7.31381,
+         7.252199,
+         7.215375,
+         7.25259,
+         7.388561
+        ],
+        "mid": 7.25259
+       },
+       {
+        "q": "no-such-tag",
+        "sha": "bdc8ff0c03d82e3a2cf14aeb37bdcd256c1e6203e688e81be8096d1afe5fd6a8",
+        "count": 0,
+        "sql": 481,
+        "ms": [
+         7.224918,
+         7.249815,
+         7.430222,
+         7.281763,
+         7.239691
+        ],
+        "mid": 7.249815
+       }
+      ],
+      "after": [
+       {
+        "q": "",
+        "sha": "a05a5aab7bb4432bf942b31a497f3a5d12caa96f98046a593a9b7ba9b9273304",
+        "count": 240,
+        "sql": 1,
+        "ms": [
+         4.215236,
+         4.232792,
+         4.205371,
+         4.263197,
+         4.230088
+        ],
+        "mid": 4.230088,
+        "peak": 192571
+       },
+       {
+        "q": "구간 초안",
+        "sha": "2c0d26540d832953adf3b5b086f141953a20be03bf36abce79a0b357ae3bd238",
+        "count": 60,
+        "sql": 1,
+        "ms": [
+         5.442932,
+         5.379509,
+         5.404586,
+         5.38056,
+         5.452647
+        ],
+        "mid": 5.404586
+       },
+       {
+        "q": "settlement revoked",
+        "sha": "e7e7a964e86160661fe3273d82edbceab70955adfc2a0511a32f1b711346279d",
+        "count": 60,
+        "sql": 1,
+        "ms": [
+         5.452486,
+         5.438716,
+         5.379308,
+         5.382042,
+         5.363705
+        ],
+        "mid": 5.382042
+       },
+       {
+        "q": "node009",
+        "sha": "aecff98da943b0d517135a4e06c3da1e2db7ce1579d7440877c3237222e74970",
+        "count": 2,
+        "sql": 1,
+        "ms": [
+         5.239702,
+         5.36669,
+         5.337336,
+         5.467809,
+         5.297137
+        ],
+        "mid": 5.337336
+       },
+       {
+        "q": "no-such-tag",
+        "sha": "bdc8ff0c03d82e3a2cf14aeb37bdcd256c1e6203e688e81be8096d1afe5fd6a8",
+        "count": 0,
+        "sql": 1,
+        "ms": [
+         5.319921,
+         5.325059,
+         5.337777,
+         5.318539,
+         5.248354
+        ],
+        "mid": 5.319921
+       }
+      ]
+     },
+     {
+      "size": 2400,
+      "before": [
+       {
+        "q": "",
+        "sha": "231aa07af87bc3802789d7f1c09fdb5fad5971f14c4934680cc124692b0ff36e",
+        "count": 2400,
+        "sql": 4801,
+        "ms": [
+         194.4609,
+         191.973089,
+         199.992183,
+         194.757457,
+         194.304677
+        ],
+        "mid": 194.4609,
+        "peak": 4485916
+       },
+       {
+        "q": "구간 초안",
+        "sha": "fd13b19e9b3a66f1ffe519012314314aa5f09f56404481b939c441f93fb8dee5",
+        "count": 600,
+        "sql": 4801,
+        "ms": [
+         196.593267,
+         197.724129,
+         196.721106,
+         197.578724,
+         196.855364
+        ],
+        "mid": 196.855364
+       },
+       {
+        "q": "settlement revoked",
+        "sha": "ab17b46cfa3562671817329608bce4847b1df74df68f5c40ccb31e56f2ab6975",
+        "count": 600,
+        "sql": 4801,
+        "ms": [
+         194.907975,
+         195.376317,
+         195.083594,
+         200.230085,
+         195.299794
+        ],
+        "mid": 195.299794
+       },
+       {
+        "q": "node009",
+        "sha": "aecff98da943b0d517135a4e06c3da1e2db7ce1579d7440877c3237222e74970",
+        "count": 2,
+        "sql": 4801,
+        "ms": [
+         189.686673,
+         190.713581,
+         194.728625,
+         189.485565,
+         190.526685
+        ],
+        "mid": 190.526685
+       },
+       {
+        "q": "no-such-tag",
+        "sha": "bdc8ff0c03d82e3a2cf14aeb37bdcd256c1e6203e688e81be8096d1afe5fd6a8",
+        "count": 0,
+        "sql": 4801,
+        "ms": [
+         189.793041,
+         190.220863,
+         189.509812,
+         189.05543,
+         189.924835
+        ],
+        "mid": 189.793041
+       }
+      ],
+      "after": [
+       {
+        "q": "",
+        "sha": "231aa07af87bc3802789d7f1c09fdb5fad5971f14c4934680cc124692b0ff36e",
+        "count": 2400,
+        "sql": 1,
+        "ms": [
+         36.470613,
+         36.355823,
+         36.532645,
+         36.777247,
+         36.494259
+        ],
+        "mid": 36.494259,
+        "peak": 1626355
+       },
+       {
+        "q": "구간 초안",
+        "sha": "fd13b19e9b3a66f1ffe519012314314aa5f09f56404481b939c441f93fb8dee5",
+        "count": 600,
+        "sql": 1,
+        "ms": [
+         47.796262,
+         48.001846,
+         48.145759,
+         47.76085,
+         48.434416
+        ],
+        "mid": 48.001846
+       },
+       {
+        "q": "settlement revoked",
+        "sha": "ab17b46cfa3562671817329608bce4847b1df74df68f5c40ccb31e56f2ab6975",
+        "count": 600,
+        "sql": 1,
+        "ms": [
+         47.902139,
+         47.661392,
+         48.003419,
+         47.824324,
+         48.088594
+        ],
+        "mid": 47.902139
+       },
+       {
+        "q": "node009",
+        "sha": "aecff98da943b0d517135a4e06c3da1e2db7ce1579d7440877c3237222e74970",
+        "count": 2,
+        "sql": 1,
+        "ms": [
+         46.360289,
+         46.266971,
+         46.204408,
+         46.287491,
+         46.016621
+        ],
+        "mid": 46.266971
+       },
+       {
+        "q": "no-such-tag",
+        "sha": "bdc8ff0c03d82e3a2cf14aeb37bdcd256c1e6203e688e81be8096d1afe5fd6a8",
+        "count": 0,
+        "sql": 1,
+        "ms": [
+         45.885887,
+         45.997882,
+         46.30002,
+         46.077601,
+         46.13832
+        ],
+        "mid": 46.077601
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "job": 160625706594,
+    "name": "compare (windows-2022)",
+    "rows": [
+     {
+      "size": 24,
+      "before": [
+       {
+        "q": "",
+        "sha": "24fd201ace4570419d358a86ca3930097edb58e66750ee6e77fae464362afe35",
+        "count": 24,
+        "sql": 49,
+        "ms": [
+         1.591,
+         1.5576,
+         1.5126,
+         1.534,
+         1.5746
+        ],
+        "mid": 1.5576,
+        "peak": 56486
+       },
+       {
+        "q": "구간 초안",
+        "sha": "974d70e48250447f56b12d5a929024614eac44157aa45cbc59ddbdc60ed0a72c",
+        "count": 6,
+        "sql": 49,
+        "ms": [
+         1.5773,
+         1.5566,
+         1.5615,
+         1.5738,
+         1.5787
+        ],
+        "mid": 1.5738
+       },
+       {
+        "q": "settlement revoked",
+        "sha": "5d0328286173e9fd7f9dddfef62a9dd74c89f7e218789a322520307762c3312a",
+        "count": 6,
+        "sql": 49,
+        "ms": [
+         1.5422,
+         1.6292,
+         1.5687,
+         1.5484,
+         1.547
+        ],
+        "mid": 1.5484
+       },
+       {
+        "q": "node009",
+        "sha": "aecff98da943b0d517135a4e06c3da1e2db7ce1579d7440877c3237222e74970",
+        "count": 2,
+        "sql": 49,
+        "ms": [
+         1.5137,
+         1.5307,
+         1.5084,
+         1.5063,
+         1.5113
+        ],
+        "mid": 1.5113
+       },
+       {
+        "q": "no-such-tag",
+        "sha": "bdc8ff0c03d82e3a2cf14aeb37bdcd256c1e6203e688e81be8096d1afe5fd6a8",
+        "count": 0,
+        "sql": 49,
+        "ms": [
+         1.5122,
+         1.4989,
+         1.5025,
+         1.4984,
+         1.4995
+        ],
+        "mid": 1.4995
+       }
+      ],
+      "after": [
+       {
+        "q": "",
+        "sha": "24fd201ace4570419d358a86ca3930097edb58e66750ee6e77fae464362afe35",
+        "count": 24,
+        "sql": 1,
+        "ms": [
+         1.5756,
+         1.5319,
+         1.469,
+         1.5143,
+         1.523
+        ],
+        "mid": 1.523,
+        "peak": 30361
+       },
+       {
+        "q": "구간 초안",
+        "sha": "974d70e48250447f56b12d5a929024614eac44157aa45cbc59ddbdc60ed0a72c",
+        "count": 6,
+        "sql": 1,
+        "ms": [
+         1.5998,
+         1.5942,
+         1.581,
+         1.5364,
+         1.5406
+        ],
+        "mid": 1.581
+       },
+       {
+        "q": "settlement revoked",
+        "sha": "5d0328286173e9fd7f9dddfef62a9dd74c89f7e218789a322520307762c3312a",
+        "count": 6,
+        "sql": 1,
+        "ms": [
+         1.5189,
+         1.5409,
+         1.5304,
+         1.5343,
+         1.5206
+        ],
+        "mid": 1.5304
+       },
+       {
+        "q": "node009",
+        "sha": "aecff98da943b0d517135a4e06c3da1e2db7ce1579d7440877c3237222e74970",
+        "count": 2,
+        "sql": 1,
+        "ms": [
+         1.5017,
+         1.503,
+         1.5215,
+         1.5043,
+         1.5929
+        ],
+        "mid": 1.5043
+       },
+       {
+        "q": "no-such-tag",
+        "sha": "bdc8ff0c03d82e3a2cf14aeb37bdcd256c1e6203e688e81be8096d1afe5fd6a8",
+        "count": 0,
+        "sql": 1,
+        "ms": [
+         1.4919,
+         1.562,
+         1.4971,
+         1.5016,
+         1.4905
+        ],
+        "mid": 1.4971
+       }
+      ]
+     },
+     {
+      "size": 240,
+      "before": [
+       {
+        "q": "",
+        "sha": "a05a5aab7bb4432bf942b31a497f3a5d12caa96f98046a593a9b7ba9b9273304",
+        "count": 240,
+        "sql": 481,
+        "ms": [
+         5.903,
+         6.195,
+         5.8231,
+         5.862,
+         5.8493
+        ],
+        "mid": 5.862,
+        "peak": 452203
+       },
+       {
+        "q": "구간 초안",
+        "sha": "2c0d26540d832953adf3b5b086f141953a20be03bf36abce79a0b357ae3bd238",
+        "count": 60,
+        "sql": 481,
+        "ms": [
+         6.2156,
+         7.8233,
+         6.2823,
+         6.3374,
+         6.2119
+        ],
+        "mid": 6.2823
+       },
+       {
+        "q": "settlement revoked",
+        "sha": "e7e7a964e86160661fe3273d82edbceab70955adfc2a0511a32f1b711346279d",
+        "count": 60,
+        "sql": 481,
+        "ms": [
+         6.1295,
+         6.3231,
+         6.1638,
+         6.1283,
+         6.4817
+        ],
+        "mid": 6.1638
+       },
+       {
+        "q": "node009",
+        "sha": "aecff98da943b0d517135a4e06c3da1e2db7ce1579d7440877c3237222e74970",
+        "count": 2,
+        "sql": 481,
+        "ms": [
+         5.8777,
+         5.8402,
+         5.9075,
+         5.8994,
+         5.8374
+        ],
+        "mid": 5.8777
+       },
+       {
+        "q": "no-such-tag",
+        "sha": "bdc8ff0c03d82e3a2cf14aeb37bdcd256c1e6203e688e81be8096d1afe5fd6a8",
+        "count": 0,
+        "sql": 481,
+        "ms": [
+         5.8902,
+         5.8012,
+         5.8148,
+         5.8557,
+         5.8034
+        ],
+        "mid": 5.8148
+       }
+      ],
+      "after": [
+       {
+        "q": "",
+        "sha": "a05a5aab7bb4432bf942b31a497f3a5d12caa96f98046a593a9b7ba9b9273304",
+        "count": 240,
+        "sql": 1,
+        "ms": [
+         3.877,
+         3.8447,
+         3.8132,
+         3.7696,
+         3.8339
+        ],
+        "mid": 3.8339,
+        "peak": 187231
+       },
+       {
+        "q": "구간 초안",
+        "sha": "2c0d26540d832953adf3b5b086f141953a20be03bf36abce79a0b357ae3bd238",
+        "count": 60,
+        "sql": 1,
+        "ms": [
+         4.6487,
+         4.6697,
+         4.6475,
+         4.5211,
+         4.6144
+        ],
+        "mid": 4.6475
+       },
+       {
+        "q": "settlement revoked",
+        "sha": "e7e7a964e86160661fe3273d82edbceab70955adfc2a0511a32f1b711346279d",
+        "count": 60,
+        "sql": 1,
+        "ms": [
+         4.8418,
+         4.9849,
+         4.7758,
+         4.8646,
+         4.8975
+        ],
+        "mid": 4.8646
+       },
+       {
+        "q": "node009",
+        "sha": "aecff98da943b0d517135a4e06c3da1e2db7ce1579d7440877c3237222e74970",
+        "count": 2,
+        "sql": 1,
+        "ms": [
+         4.6496,
+         4.6079,
+         4.5609,
+         4.5317,
+         4.5856
+        ],
+        "mid": 4.5856
+       },
+       {
+        "q": "no-such-tag",
+        "sha": "bdc8ff0c03d82e3a2cf14aeb37bdcd256c1e6203e688e81be8096d1afe5fd6a8",
+        "count": 0,
+        "sql": 1,
+        "ms": [
+         4.4844,
+         4.4681,
+         4.463,
+         4.4632,
+         4.4916
+        ],
+        "mid": 4.4681
+       }
+      ]
+     },
+     {
+      "size": 2400,
+      "before": [
+       {
+        "q": "",
+        "sha": "231aa07af87bc3802789d7f1c09fdb5fad5971f14c4934680cc124692b0ff36e",
+        "count": 2400,
+        "sql": 4801,
+        "ms": [
+         136.5093,
+         136.4022,
+         139.4788,
+         137.5068,
+         137.6953
+        ],
+        "mid": 137.5068,
+        "peak": 4486009
+       },
+       {
+        "q": "구간 초안",
+        "sha": "fd13b19e9b3a66f1ffe519012314314aa5f09f56404481b939c441f93fb8dee5",
+        "count": 600,
+        "sql": 4801,
+        "ms": [
+         150.4791,
+         140.9236,
+         139.3753,
+         141.8022,
+         148.7211
+        ],
+        "mid": 141.8022
+       },
+       {
+        "q": "settlement revoked",
+        "sha": "ab17b46cfa3562671817329608bce4847b1df74df68f5c40ccb31e56f2ab6975",
+        "count": 600,
+        "sql": 4801,
+        "ms": [
+         163.0972,
+         141.3485,
+         178.025,
+         143.6882,
+         139.8396
+        ],
+        "mid": 143.6882
+       },
+       {
+        "q": "node009",
+        "sha": "aecff98da943b0d517135a4e06c3da1e2db7ce1579d7440877c3237222e74970",
+        "count": 2,
+        "sql": 4801,
+        "ms": [
+         144.2225,
+         137.5439,
+         141.6829,
+         140.7278,
+         137.1732
+        ],
+        "mid": 140.7278
+       },
+       {
+        "q": "no-such-tag",
+        "sha": "bdc8ff0c03d82e3a2cf14aeb37bdcd256c1e6203e688e81be8096d1afe5fd6a8",
+        "count": 0,
+        "sql": 4801,
+        "ms": [
+         136.3527,
+         138.9703,
+         136.1781,
+         138.4543,
+         136.3126
+        ],
+        "mid": 136.3527
+       }
+      ],
+      "after": [
+       {
+        "q": "",
+        "sha": "231aa07af87bc3802789d7f1c09fdb5fad5971f14c4934680cc124692b0ff36e",
+        "count": 2400,
+        "sql": 1,
+        "ms": [
+         27.5832,
+         27.3552,
+         27.3638,
+         27.2762,
+         27.2828
+        ],
+        "mid": 27.3552,
+        "peak": 1624934
+       },
+       {
+        "q": "구간 초안",
+        "sha": "fd13b19e9b3a66f1ffe519012314314aa5f09f56404481b939c441f93fb8dee5",
+        "count": 600,
+        "sql": 1,
+        "ms": [
+         35.4648,
+         35.3107,
+         35.0464,
+         35.0442,
+         35.1605
+        ],
+        "mid": 35.1605
+       },
+       {
+        "q": "settlement revoked",
+        "sha": "ab17b46cfa3562671817329608bce4847b1df74df68f5c40ccb31e56f2ab6975",
+        "count": 600,
+        "sql": 1,
+        "ms": [
+         35.2874,
+         35.0659,
+         35.2231,
+         35.4088,
+         37.493
+        ],
+        "mid": 35.2874
+       },
+       {
+        "q": "node009",
+        "sha": "aecff98da943b0d517135a4e06c3da1e2db7ce1579d7440877c3237222e74970",
+        "count": 2,
+        "sql": 1,
+        "ms": [
+         34.6799,
+         34.5052,
+         34.3601,
+         34.3214,
+         34.1039
+        ],
+        "mid": 34.3601
+       },
+       {
+        "q": "no-such-tag",
+        "sha": "bdc8ff0c03d82e3a2cf14aeb37bdcd256c1e6203e688e81be8096d1afe5fd6a8",
+        "count": 0,
+        "sql": 1,
+        "ms": [
+         34.5495,
+         34.2837,
+         34.2825,
+         34.3698,
+         34.5245
+        ],
+        "mid": 34.3698
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "head": "1622c9c1f120c66c2e596643937f0c98f9573db7"
+ }
+}
