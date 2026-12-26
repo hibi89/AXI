@@ -8,7 +8,7 @@ from pathlib import Path
 from .backend import solve_settlement
 from .model import Ollama, ModelError
 from .transform import CoverageHold
-from .storage import execute, report, submit, RestoreHold, workspace_authority
+from .storage import execute, report, submit, RestoreHold, PackageHold, workspace_authority
 from .task import digest, parse, require
 
 
@@ -546,7 +546,7 @@ def main(argv=None):
         print(json.dumps(dict(status="HOLD", reason="untested_conditional_arms",
                               missing=exc.missing, total=exc.total)))
         return 3
-    except RestoreHold as exc:
+    except (RestoreHold, PackageHold) as exc:
         print(json.dumps(dict(status="HOLD", reason=str(exc))))
         return 3
     except (SyntaxError, ModelError, OSError, ValueError, sqlite3.Error, NotImplementedError, RecursionError) as exc:

@@ -103,6 +103,10 @@ class RouteHold(PermissionError):
     """A local route was unavailable. Persist a reason without fabricating output."""
 
 
+class PackageHold(PermissionError):
+    """The AXNODE approval is no longer the one recorded at the start."""
+
+
 class RestoreHold(PermissionError):
     pass
 
@@ -485,7 +489,7 @@ def matches(path, data):
 def execute_package(run, solve, *, resume, lock):
     """Give the built-in AXNODE solver the current ledger, never a model or external program."""
     with exclusive(run), ledger() as db:
-        return _claimed(db, run, lambda task: solve(task, db), None, resume, lock, None)
+        return _claimed(db, run, solve, None, resume, lock, None, package=True)
 
 
 def execute(run, solve, model=None, *, resume=False, lock=None, select_model=None):
@@ -497,7 +501,21 @@ def execute(run, solve, model=None, *, resume=False, lock=None, select_model=Non
         return _claimed(db, run, solve, model, resume, lock, select_model)
 
 
-def _claimed(db, run, solve, model, resume, lock, select_model):
+def _package_epoch(db, lock):
+    # A file supplies lookup keys only. The solver still validates both files and the active body.
+    if not isinstance(lock, dict) or not isinstance(lock.get("node"), str):
+        return None
+    version = lock.get("version")
+    if type(version) is not int or not 0 < version < 2**63:
+        return None
+    if not db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='changes'").fetchone():
+        return None
+    row = db.execute("SELECT seq FROM changes WHERE node=? AND version=? ORDER BY seq DESC LIMIT 1",
+                     (lock["node"], version)).fetchone()
+    return row[0] if row else None
+
+
+def _claimed(db, run, solve, model, resume, lock, select_model, *, package=False):
     with db:
         db.execute("BEGIN IMMEDIATE")
         task, checksum = checked_spec(db, run)
@@ -524,6 +542,9 @@ def _claimed(db, run, solve, model, resume, lock, select_model):
             require(state == "QUEUED", "run already claimed")
         record(db, run, "PRECHECK", {"policy": "synthetic-v1"})
         running = {"package": digest(lock) if lock else None}
+        if package:
+            epoch = parse(original[0]).get("node_activation") if resume else _package_epoch(db, lock)
+            running["node_activation"] = epoch
         if pipeline:
             running["recovery"] = resume
         record(db, run, "RUNNING", running)
@@ -548,6 +569,8 @@ def _claimed(db, run, solve, model, resume, lock, select_model):
             result, metrics = transform_run(prepared, automatic=True, connection=db,
                                             expected_plan=retry["retry_plan"])
             metrics.update(selection="auto.v1", selection_reason="approved_retry")
+        elif package:
+            result, metrics = solve(prepared, db, epoch)
         else:
             result, metrics = solve(prepared, model, db) if select_model is not None else solve(prepared)
         intermediates = metrics.pop("_pipeline_values", None)
@@ -585,6 +608,8 @@ def _claimed(db, run, solve, model, resume, lock, select_model):
                     from .transform import activation, confirmed
                     seq = activation(db, body)
                     if seq != metrics["activation"]:
+                        if package:
+                            raise PackageHold("node_activation_changed")
                         raise RouteHold("approval_changed")
                     if metrics["route"] == "L0":
                         hit = confirmed(db, task, body, seq)
@@ -612,11 +637,13 @@ def _claimed(db, run, solve, model, resume, lock, select_model):
             db.execute("BEGIN IMMEDIATE")
             cancelled = current_state(db, run) == "CANCEL_REQUESTED"
             target = "HOLD" if isinstance(exc, (PermissionError, NotImplementedError)) else "FAILED"
-            detail = dict(reason=str(exc) if isinstance(exc, (ModelError, RouteHold)) else type(exc).__name__,
+            detail = dict(reason=str(exc) if isinstance(exc, (ModelError, RouteHold, PackageHold)) else type(exc).__name__,
                           attempt_ns=time.perf_counter_ns() - started,
                           usage=model.history if model else [])
             if model is not None or select_model is not None:
                 detail["model_calls"] = len(detail["usage"])
+            if package:
+                detail.update(selection="AXNODE", model_calls=0)
             if isinstance(exc, RouteHold):
                 detail.update(selection="auto.v1", model_calls=len(detail["usage"]))
             if pipeline and (cancelled or target == "HOLD"):

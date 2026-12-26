@@ -186,6 +186,7 @@ def _approval_history(db, body):
             raise ValueError("approval sequence")
         phase, previous = action, seq
     require(phase == "promoted", "inactive")
+    return previous
 
 
 def _transform_evidence(body, evidence):
@@ -277,8 +278,8 @@ def _single_lookup(task, db):
         if body is not None:
             if db.execute("SELECT version FROM active WHERE node=?", (body["node"],)).fetchone() != (body["version"],):
                 raise PermissionError("inactive package")
-            _approval_history(db, body)
-        return body
+            return body, _approval_history(db, body)
+        return None
 
 
 _lookup_package = _single_lookup
@@ -287,7 +288,7 @@ _lookup_package = _single_lookup
 def operate(args):
     from .backend import check_contract
     from .graph import run_graph
-    from .storage import execute_package
+    from .storage import execute_package, PackageHold
 
     if args.op == "export":
         return write_package(args.name)
@@ -303,23 +304,29 @@ def operate(args):
     sidecar = args.file.with_name(args.file.name + ".axi.json")
     meta = parse(bounded(sidecar, 65536))
 
-    def solve(task, db):
+    def solve(task, db, epoch):
+        def current_body(message):
+            selected = _lookup_package(task, db)
+            if selected is None:
+                raise PermissionError(message)
+            body, active = selected
+            plan, control = resolve(data, meta, body)
+            if epoch is None:
+                raise PackageHold("node_activation_unknown")
+            if active != epoch:
+                raise PackageHold("node_activation_changed")
+            return body, plan, control
+
         if task["family"] == "backend.transform":
             from .transform import run
-            approved = _lookup_package(task, db)
-            if approved is None:
-                raise PermissionError("unapproved transform")
-            plan, _ = resolve(data, meta, approved)
+            approved, plan, _ = current_body("unapproved transform")
             require(plan == approved["plan"], "program mismatch")
             value, metrics = run(task, approved=approved)
-            metrics["lock"] = meta
+            metrics.update(lock=meta, activation=epoch)
             return value, metrics
         check_contract(task)
-        body = _lookup_package(task, db)
-        if body is None:
-            raise PermissionError("missing active local experience")
-        plan, control = resolve(data, meta, body)
-        value, steps = run_graph(args.run_id, task, plan, control, meta)
+        _, plan, control = current_body("missing active local experience")
+        value, steps = run_graph(args.run_id, task, plan, control, dict(meta, activation=epoch))
         return value, {"route": "AXNODE", "model_calls": 0, "plan": plan,
-                       "decision": value["status"], "lock": meta, "steps": steps}
+                       "decision": value["status"], "lock": meta, "activation": epoch, "steps": steps}
     return execute_package(args.run_id, solve, resume=getattr(args, "resume", False), lock=meta)
