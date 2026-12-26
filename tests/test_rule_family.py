@@ -125,14 +125,20 @@ print(json.dumps(rows))
 
 class RuleFamily(unittest.TestCase):
     def test_label_effort_and_transfer(self):
+        self.exercise("AXI-85bb56c.zip","603b652f0f6daa2f7a1656ee9f8daf84aa6020d114b14ffb7d629cd51b7d6d6a")
+
+    def test_fixed_rule_transfer(self):
+        self.exercise("AXI-42ddbe3.zip","b291a6bf6b5285ec73df3aecaa9982a900d2dd59e0a0196a2cb89b55b8d400fb")
+
+    def exercise(self,name,digest):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)/"rules"
-            target = unpack(self,root,"AXI-85bb56c.zip","603b652f0f6daa2f7a1656ee9f8daf84aa6020d114b14ffb7d629cd51b7d6d6a")
+            target = unpack(self,root,name,digest)
             proc = subprocess.run([sys.executable,"-I","-X","utf8","-c",DRIVER,str(target)],
                                   cwd=root, capture_output=True,timeout=120)
             self.assertEqual(proc.returncode,0,proc.stderr[-900:])
             rows = json.loads(proc.stdout)
             self.assertEqual(len(rows),12)
             for row in rows:
-                print("RULE_FAMILY",json.dumps(row),flush=True)
+                print("RULE_FAMILY",json.dumps(dict(row, archive=name)),flush=True)
             print("CAP_QUARANTINE",json.dumps({"promote":False,"export":False}),flush=True)
