@@ -16,6 +16,10 @@ def link(path):
 
 
 def inspect_store():
+    return _inspect(audit)
+
+
+def _inspect(reader):
     root = Path(".axi")
     path = root / "store.sqlite"
     if link(root) or not path.is_file() or any(link(root / (path.name + suffix))
@@ -27,7 +31,7 @@ def inspect_store():
         db.execute("BEGIN")
         try:
             check_workspace(db)
-            return audit(db, root)
+            return reader(db, root)
         except RestoreHold as exc:
             return {"status": "HOLD", "issues": [{"code": str(exc), "subject": "ledger"}]}
         except (TypeError, KeyError, RecursionError, ValueError, sqlite3.DatabaseError):
@@ -172,3 +176,79 @@ def audit(db, root):
     return {"checker": "repository-audit.v1", "tasks": tasks, "versions": len(versions),
             "data": len(data), "packages": package_count, "issues": issues,
             "status": "HOLD" if issues else "CLEAN" if tasks else "UNASSESSED"}
+
+
+def impact(node, version, after=0, limit=50):
+    """Compare recorded results with the current approved pure expression without publishing."""
+    from .registry import read, state
+    from .transform import activation, contract, FAMILY
+    from .expression import Program
+    from .task import require
+    from .backend40 import ERRORS
+
+    require(type(after) is int and 0 <= after < 2**63 and type(limit) is int and 1 <= limit <= 100,
+            "invalid impact page")
+
+    def compare(db, root):
+        old = read(db, node, version)
+        require(old["family"] == FAMILY and old["effect"] == "pure", "pure transform required")
+        status = state(db, node, version)
+        current = db.execute("SELECT version FROM active WHERE node=?", (node,)).fetchone()
+        program = None
+        approval = None
+        if current and current[0] != version:
+            body = read(db, node, current[0])
+            require(body["family"] == FAMILY and body["effect"] == "pure"
+                    and body["binding"] == old["binding"], "incompatible replacement")
+            approval = activation(db, body)
+            program = Program(body["plan"]["expression"])
+        checksum = digest(old)
+        rows = db.execute("""
+            WITH events AS (
+                SELECT seq,id,state,detail,lag(state) OVER w prev,lag(detail) OVER w metrics
+                FROM receipts WINDOW w AS (PARTITION BY id ORDER BY seq))
+            SELECT e.seq,e.id,e.metrics,e.detail,t.spec,t.hash FROM events e
+            JOIN tasks t ON t.id=e.id
+            WHERE e.state='COMPLETED' AND e.prev='EVALUATING' AND e.seq>? ORDER BY e.seq
+        """, (after,))
+        items = []
+        cursor = None
+        for seq, run, raw, final, spec, task_hash in rows:
+            metrics = parse(raw)
+            ref = metrics.get("lock", metrics)
+            source = run == old["source_run"]
+            if not source and (metrics.get("route") not in ("AXNODE", "L2", "L0")
+                               or ref.get("node") != node or ref.get("version") != version):
+                continue
+            if len(items) == limit:
+                cursor = items[-1]["seq"]
+                break
+            item = dict(seq=seq, run_id=run, route=metrics["route"], source=source, outcome="UNVERIFIED")
+            items.append(item)
+            try:
+                if not source:
+                    require(ref.get("source_sha256", ref.get("digest")) == checksum, "wrong version")
+                task = parse(spec)
+                require(digest(task) == task_hash and contract(task) == (node, old["binding"])
+                        and "scratch-write" in task["approved_capabilities"], "task mismatch")
+                key = parse(final)["artifact"]
+                require(type(key) is str and len(key) == 64 and all(c in "0123456789abcdef" for c in key),
+                        "invalid artifact")
+                objects = root / "objects"
+                require(not link(objects), "unsafe directory")
+                path = objects / key
+                blob = bounded(path, 1048576)
+                require(matches(path, blob) and digest(parse(blob)) == key, "artifact mismatch")
+                if program is None:
+                    item["outcome"] = "NO_REPLACEMENT"
+                    continue
+                item["outcome"] = "RECHECK_FAILED"
+                value = program.run(task["case"])
+                item["outcome"] = "SAME" if digest({"value": value}) == key else "CHANGED"
+            except (*ERRORS, OSError, AttributeError):
+                continue
+        return dict(status="REVIEW" if any(r["outcome"] != "SAME" for r in items) else
+                    ("MATCH" if items else "EMPTY"), node=node, version=version, version_state=status,
+                    replacement=current[0] if program else None, activation=approval,
+                    next_after=cursor, items=items)
+    return _inspect(compare)

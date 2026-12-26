@@ -344,7 +344,7 @@ class ExperienceManager:
         self.buttons = {}
         bar = ttk.Frame(self.win, padding=10)
         bar.pack(side="bottom", fill="x")
-        for action, label in (("verify", "검증"), ("revalidate", "재검증"), ("promote", "승격"), ("rollback", "이전판 복귀"),
+        for action, label in (("verify", "검증"), ("revalidate", "재검증"), ("impact", "영향 확인"), ("promote", "승격"), ("rollback", "이전판 복귀"),
                               ("revoke", "승인 철회"), ("export", "노드 내보내기")):
             self.buttons[action] = ttk.Button(bar, text=label, command=lambda op=action: self.handle(op))
             self.buttons[action].pack(side="left", padx=3)
@@ -383,8 +383,12 @@ class ExperienceManager:
     def detail(self):
         ids = self.list.selection()
         self.item = self.items[int(ids[0])] if ids else None
+        self.impact_after = 0
+        self.buttons["impact"].configure(text="영향 확인")
         for action, button in self.buttons.items():
-            states = {"revalidate": ["promoted"] if self.item and self.item["family"] == "backend.transform" else [],
+            states = {"impact": ["retired", "quarantined", "revoked"]
+                      if self.item and self.item["family"] == "backend.transform" else [],
+                      "revalidate": ["promoted"] if self.item and self.item["family"] == "backend.transform" else [],
                       "verify": ["draft"], "promote": ["validated"], "rollback": ["retired"],
                       "export": ["promoted"], "revoke": ["draft", "validated", "promoted", "retired"]}
             button.state(["!disabled" if self.item and self.item["status"] in states[action] else "disabled"])
@@ -401,6 +405,14 @@ class ExperienceManager:
             return
         name, version = self.item["node"], self.item["version"]
         try:
+            if action == "impact":
+                from .audit import impact
+                result = impact(name, version, self.impact_after)
+                self.impact_after = result.get("next_after") or 0
+                self.buttons["impact"].configure(text="다음 결과" if self.impact_after else "영향 확인")
+                self.display(result)
+                self.status.set("영향 확인 · " + result["status"])
+                return
             if action == "revalidate":
                 from .transform import revalidate
                 suites = []

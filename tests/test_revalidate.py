@@ -127,6 +127,39 @@ class Retest(unittest.TestCase):
             operate(Namespace(file=exported, op="run", run_id=run_id))
         self.assertFalse((Path(".axi/workspaces") / run_id / "out/result.json").exists())
 
+    def test_impact(self):
+        from axi.audit import impact
+        from axi.storage import report
+        node = self.install(True)
+        changed = submit(dict(self.task, case=NEW[0][0]))
+        original = automatic(changed)
+        revalidate(node, 1, self.original, NEW)
+        held = impact(node, 1)
+        self.assertEqual([r["outcome"] for r in held["items"]], ["NO_REPLACEMENT"]*4)
+        revised = submit(self.task)
+        execute(revised, lambda t: solve(t, supplied=read("cart-expression")))
+        extract(revised)
+        verify(node, 2, self.original + NEW[:1])
+        change(node, 2, "promote", "corrected")
+        authority = workspace_authority()["authority"]
+        with patch("axi.model.local_model", side_effect=AssertionError("unexpected model")):
+            head = impact(node, 1, limit=2)
+            tail = impact(node, 1, after=head["next_after"], limit=2)
+        self.assertIsNone(tail["next_after"])
+        self.assertEqual(head["activation"], tail["activation"])
+        self.assertEqual((head["status"], tail["status"]), ("MATCH", "REVIEW"))
+        items = head["items"] + tail["items"]
+        self.assertEqual([r["route"] for r in items], ["L1", "L2", "L0", "L2"])
+        self.assertEqual([r["outcome"] for r in items], ["SAME"]*3 + ["CHANGED"])
+        self.assertEqual(items[-1]["run_id"], changed)
+        self.assertNotIn("prices", json.dumps(items))
+        self.assertEqual(workspace_authority()["authority"], authority)
+        self.assertEqual(report(changed), original)
+        path = Path(".axi/objects") / original["events"][-1]["detail"]["artifact"]
+        path.write_bytes(b"{}")
+        self.assertEqual(impact(node, 1)["items"][-1]["outcome"], "UNVERIFIED")
+        print("AXI_IMPACT", json.dumps([r["outcome"] for r in items]), flush=True)
+
     def test_abort(self):
         node = self.install(True)
         with patch("axi.registry.event", side_effect=RuntimeError("interrupted")):
@@ -163,3 +196,5 @@ class Retest(unittest.TestCase):
             manager.buttons["revalidate"].invoke()
         self.assertEqual(details(node, 1)["version"]["status"], "quarantined")
         self.assertTrue(manager.buttons["revalidate"].instate(["disabled"]))
+        manager.buttons["impact"].invoke()
+        self.assertIn("NO_REPLACEMENT", manager.info.get("1.0", "end"))

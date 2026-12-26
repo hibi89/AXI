@@ -128,6 +128,11 @@ def main(argv=None):
     extract = exp.add_parser("extract")
     extract.add_argument("run_id")
     extract.add_argument("--strategy", choices=["split.v1", "compact.v2"], default="split.v1")
+    impact = exp.add_parser("impact")
+    impact.add_argument("node")
+    impact.add_argument("version", type=int)
+    impact.add_argument("--after", type=int, default=0)
+    impact.add_argument("--limit", type=int, default=50)
     info = exp.add_parser("details")
     info.add_argument("node")
     info.add_argument("version", type=int)
@@ -262,6 +267,11 @@ def main(argv=None):
                           review_result(args.run_id, parse(bounded(args.expected, 1048576)), args.through))
             elif args.op == "extract":
                 result = registry.extract(args.run_id, args.strategy)
+            elif args.op == "impact":
+                from .audit import impact
+                result = impact(args.node, args.version, args.after, args.limit)
+                print(json.dumps(result))
+                return 3 if result["status"] in ("HOLD", "REVIEW") else 0
             elif args.op == "details":
                 result = registry.details(args.node, args.version)
             elif args.op == "search":
