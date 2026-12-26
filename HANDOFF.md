@@ -1,3 +1,11 @@
+## 2026-12-26 13:53 KST · S18·S19·S20 · 문서 이동과 질문 근거 재확인
+
+[Windows용 Python 3.11 ZIP](packaging/AXI-69a696f.zip) · [사용법](packaging/OFFLINE.md) · [시험 기록](reports/51898898185/summary.md) · [자동 검사](https://github.com/hibi89/AXI/actions/runs/51898898185)
+
+소스 69a696f91c10bae707fbe7e64271cde1f75e34e8, ZIP 23c526aa62f73396a539be15fb3b305ded0136bc, 최종 시험 cfbadafc1c38cdae09dca41a1b5007ca7bc89737. windows-2022 276건 통과, ubuntu-24.04 250건 통과·26건 생략. 작업대의 오프라인 질문에서 문서 확인값을 따로 보관한 뒤 근거 재확인으로 입력이 그대로인지 대조한다. 명령행은 ask --recheck를 쓴다. 같은 내용을 옮긴 파일은 통과했고 원문을 바꾸거나 파일 순서 또는 질문이 달라진 경우에는 답을 보류했다. 사용자가 보관한 확인값은 입력 내용만 대조하며 작성자나 답변을 인증하지 않는다.
+
+다음은 로컬 모델을 이용한 여러 차례의 질문에서 맥락을 명시적으로 이어 가고 지우는 기능이다. 실제 모델, 물리적 망 분리, 목표 GPU와 물리 USB, 독립 검수는 미확인이다. 아래는 이전 기록이다.
+
 ## 2026-12-26 13:41 KST · S18·S19·S20 · 한국어 문서 항목 대조와 충돌 보류
 
 [Windows용 Python 3.11 ZIP](packaging/AXI-aef2b69.zip) · [사용법](packaging/OFFLINE.md) · [시험 기록](reports/51897613969/summary.md) · [자동 검사](https://github.com/hibi89/AXI/actions/runs/51897613969)
