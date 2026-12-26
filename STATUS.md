@@ -1,3 +1,11 @@
+## 2026-12-26 12:23 KST · S03·S11·S16·S19·S20 · 보류 작업의 승인 경로 재확인
+
+[Windows용 Python 3.11 ZIP](packaging/AXI-c266460.zip) · [사용법](packaging/OFFLINE.md) · [시험 기록](reports/51889354393/summary.md) · [자동 검사](https://github.com/hibi89/AXI/actions/runs/51889354393)
+
+소스 c26646017beb57de5757a34a42ddd5029d9eb7b1, ZIP과 시험 441685b963432c958f539c56497eab5173c34679. ubuntu-24.04 203건 통과·20건 생략, windows-2022 223건 통과. 자동 변환이 보류된 뒤 승인된 계산식 또는 확인한 동일 결과가 생겼을 때 보류 재확인 메뉴나 retry-held로 다시 접수한다. 원본을 변경하지 않고 승인된 경로를 고정한다. 합성 입력에서 가격 세 개의 합계에 할인을 적용해 118을 얻었고 재접수된 작업은 모델 호출 0건이었다.
+
+다음은 승인 계산식의 적용 범위를 점검하고 변경된 입력에서 실행할 수 없는 계산을 재접수 전에 걸러내는 시험이다. 실제 모델과 비공개 일반화, 실물 USB, 목표 GPU와 독립 검수는 미확인이다. 아래는 이전 기록이다.
+
 ## 2026-12-26 12:14 KST · S03·S18·S19·S20 · 분야별 실행 현황과 보류 사유
 
 [Windows용 Python 3.11 ZIP](packaging/AXI-d3faab2.zip) · [사용법](packaging/OFFLINE.md) · [시험 기록](reports/51888455513/summary.md) · [자동 검사](https://github.com/hibi89/AXI/actions/runs/51888455513)
