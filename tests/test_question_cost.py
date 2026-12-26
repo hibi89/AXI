@@ -77,6 +77,14 @@ class Followup(unittest.TestCase):
         screen(self)
 
 
+    def test_followup_bundle(self):
+        check(self,("AXI-34c727b.zip","8e9209ee9e06af9798a5a3a8642c2f8355d28ead07e43593729da1830798ab39"))
+
+    @unittest.skipUnless(sys.platform=="win32","Windows desktop")
+    def test_followup_tk_bundle(self):
+        screen(self,("AXI-34c727b.zip","8e9209ee9e06af9798a5a3a8642c2f8355d28ead07e43593729da1830798ab39"))
+
+
 SCREEN = """
 import json,sys
 from pathlib import Path

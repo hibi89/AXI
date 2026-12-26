@@ -127,3 +127,6 @@ def exercise(case,archive=None):
 class GpuObservation(unittest.TestCase):
     def test_gpu_opt_in(self):
         exercise(self)
+
+    def test_gpu_archive(self):
+        exercise(self, ("AXI-34c727b.zip","8e9209ee9e06af9798a5a3a8642c2f8355d28ead07e43593729da1830798ab39"))
