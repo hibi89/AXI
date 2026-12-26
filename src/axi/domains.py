@@ -298,16 +298,17 @@ def research_review(run):
                 summary=_review_text(result), result=result)
 
 
-def _review_text(result):
+def _quoted(value):
     import json
     import unicodedata
+    # Keep every operator-supplied field inside one quoted line.
+    text = json.dumps(value, ensure_ascii=False)
+    return "".join(ascii(c)[1:-1] if unicodedata.category(c) in
+                   ("Cc","Cf","Cs","Zl","Zp") else c for c in text)
 
-    def quoted(value):
-        # Keep every operator-supplied field inside one quoted line.
-        text = json.dumps(value, ensure_ascii=False)
-        return "".join(ascii(c)[1:-1] if unicodedata.category(c) in
-                       ("Cc","Cf","Cs","Zl","Zp") else c for c in text)
 
+def _review_text(result):
+    quoted = _quoted
     labels = {"subject":"주제", "target_version":"대상 버전", "environment":"환경",
               "no_applicable_source":"적용 가능한 자료 없음", "expired_source":"유효기간 만료",
               "conflicting_values":"자료 간 값 상충"}
@@ -339,3 +340,58 @@ def _review_text(result):
     if len(lines) == 5:
         lines.append("제공된 자료 없음")
     return "\n".join(lines)
+
+
+def _research_index(result):
+    docs = {}
+    for group in ("applicable", "expired", "excluded"):
+        for row in result[group]:
+            item = row["source"] if group == "excluded" else row
+            docs[source_identity(item["url"])] = (item, group)
+    return docs
+
+
+def compare_research(before, after):
+    """Compare only two independently replayed decisions for the same question."""
+    require(before != after, "select two different runs")
+    left, right = research_review(before), research_review(after)
+    a, b = left["result"], right["result"]
+    require(a["target"] == b["target"] and a["current"] == b["current"], "different research targets")
+    start, end = (date.fromisoformat(r["as_of"]) for r in (a, b))
+    require(start <= end, "research dates reversed")
+    old, new = _research_index(a), _research_index(b)
+    added = [new[k][0]["url"] for k in sorted(new.keys()-old.keys())]
+    removed = [old[k][0]["url"] for k in sorted(old.keys()-new.keys())]
+    edits, transitions = [], []
+    for key in sorted(old.keys() & new.keys()):
+        prev, was = old[key]
+        curr, now = new[key]
+        changed = sorted(k for k in prev if k != "url" and prev[k] != curr[k])
+        if changed:
+            edits.append(dict(url=curr["url"], fields=changed))
+        if was != now:
+            transitions.append(dict(url=curr["url"], before=was, after=now))
+
+    def verdict(result):
+        return (result.get("recommendation", "HOLD"), result.get("value"), result["reasons"])
+
+    decision_changed = verdict(a) != verdict(b)
+    summary = ["판정 변경" if decision_changed else "판정 동일",
+               left["summary"].split("\n",1)[0] + " → " + right["summary"].split("\n",1)[0],
+               "기준일 " + start.isoformat() + " → " + end.isoformat(),
+               f"자료 추가 {len(added)}건 · 삭제 {len(removed)}건 · 수정 {len(edits)}건 · 적용 상태 변경 {len(transitions)}건"]
+    fields_ko = {"published":"발행일", "checked":"확인일", "expires":"만료일", "source_version":"자료 버전",
+                 "target_version":"대상 버전", "environment":"환경", "subject":"주제", "value":"값"}
+    groups = {"applicable":"조건 일치", "expired":"만료", "excluded":"제외"}
+    summary.extend("추가 · " + _quoted(url) for url in added)
+    summary.extend("삭제 · " + _quoted(url) for url in removed)
+    for row in edits:
+        summary.append("수정 · " + _quoted(row["url"]) + " · " +
+                       ", ".join(fields_ko[field] for field in row["fields"]))
+    for row in transitions:
+        summary.append("적용 상태 · " + _quoted(row["url"]) + " · " + groups[row["before"]] +
+                       " → " + groups[row["after"]])
+    for label, review in (("이전", left), ("이후", right)):
+        summary.extend(["", label + " 실행 " + review["run_id"], review["summary"]])
+    return dict(before=left, after=right, decision_changed=decision_changed, date_changed=start != end,
+                added=added, removed=removed, edited=edits, transitions=transitions, summary="\n".join(summary))

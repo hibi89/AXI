@@ -518,13 +518,16 @@ class Desk:
             self.buttons[name] = ttk.Button(tools, text=name, command=lambda f=action: self.guard(f))
             self.buttons[name].pack(side="left", padx=3)
         bar_menu = tk.Menu(window)
+        self.research_base = None
         self.transfer_menu = tk.Menu(bar_menu, tearoff=False)
         for label, method in [("권한 확인값 표시", self.authority), ("사본 복원 승인", self.restore),
                               ("구버전 원본 등록", self.enroll), ("백업 만들기", self.backup),
                               ("백업 대조", self.verify_backup),
                               ("백업 복사", self.copy_backup),
                               ("AXNODE 승인 대조", self.node_preflight),
-                              ("연구 근거 재검토", self.review_research)]:
+                              ("연구 근거 재검토", self.review_research),
+                              ("연구 비교 기준 지정", self.pin_research),
+                              ("선택한 연구와 비교", self.compare_research)]:
             self.transfer_menu.add_command(label=label, command=lambda fn=method: self.guard(fn))
         bar_menu.add_cascade(label="작업공간", menu=self.transfer_menu)
         self.review_menu = tk.Menu(bar_menu, tearoff=False)
@@ -921,6 +924,30 @@ class Desk:
             return
         self.worker.shutdown(wait=False)
         self.window.destroy()
+
+    def _research_view(self, text):
+        self.view.configure(state="normal")
+        self.view.delete("1.0", "end")
+        self.view.insert("end", text)
+        self.view.configure(state="disabled")
+
+    def pin_research(self):
+        from .domains import research_review
+        self.research_base = None
+        self._research_view("비교 기준으로 사용할 연구 실행을 선택하세요.")
+        data = research_review(self.selected())
+        self.research_base = data["run_id"]
+        self._research_view("비교 기준 " + self.research_base + "\n\n" + data["summary"])
+        self.status.set("두 번째 작업 선택 후 작업공간에서 선택한 연구와 비교를 누르세요.")
+
+    def compare_research(self):
+        from .domains import compare_research
+        self._research_view("비교 기준과 다른 연구를 선택하세요. 두 작업의 주제, 버전, 환경, 현행 값이 같고 "
+                            "기준일이 순서대로여야 합니다. 두 원본과 기록을 확인하세요.")
+        require(self.research_base, "select baseline first")
+        data = compare_research(self.research_base, self.selected())
+        self._research_view(data["summary"])
+        self.status.set("두 연구의 원본 대조 완료 · " + ("판정 변경" if data["decision_changed"] else "판정 동일"))
 
     def review_research(self):
         from .domains import research_review

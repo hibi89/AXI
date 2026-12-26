@@ -188,6 +188,9 @@ def main(argv=None):
     queue.add_argument("--limit", type=int, default=50)
     queue.add_argument("--before", type=int)
     queue.add_argument("--snapshot", type=int)
+    compare = commands.add_parser("compare-research")
+    compare.add_argument("--before", required=True)
+    compare.add_argument("--after", required=True)
     commands.add_parser("review-research").add_argument("--run", required=True)
     commands.add_parser("report").add_argument("--run", dest="run_id", required=True)
     review = commands.add_parser("review-python")
@@ -384,6 +387,11 @@ def main(argv=None):
             from .transfer import export_run
             print(json.dumps(export_run(args.run, args.include_result)))
             return 0
+        if args.command == "compare-research":
+            from .domains import compare_research
+            result = compare_research(args.before, args.after)
+            print(json.dumps(result, ensure_ascii=not sys.stdout.isatty()))
+            return 3 if result["after"]["state"] == "HOLD" else 0
         if args.command == "review-research":
             from .domains import research_review
             result = research_review(args.run)
