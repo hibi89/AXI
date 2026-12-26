@@ -1,3 +1,11 @@
+## 2026-12-26 15:24 KST · S12·S13·S16·S17·S20 · AXNODE 승인 조회 원장 연결 재사용
+
+[Windows용 Python 3.11 ZIP](packaging/AXI-a55352b.zip) · [최초 비교](reports/51907288337/summary.md) · [재검증](reports/51908235504/summary.md) · [Actions](https://github.com/hibi89/AXI/actions/runs/51908235504)
+
+소스 a55352bd63fcad22b767946bc7e8496c893b2faa, ZIP 및 시험 2eadc0186ede1b12c72f24f5f1a51debc511a845. windows-2022 320건 통과·1건 생략, ubuntu-24.04 290건 통과·31건 생략. 정산과 장바구니 계산의 명시적 파일 실행에서 원장 연결을 각각 5회에서 3회, 4회에서 2회로 줄였다. 추가 반복 8개 조합 중 후보 중앙값이 더 긴 경우는 0개, 사전 기준을 벗어난 경우는 0개다. 실제 모델과 GTX 1050 Ti 성능은 측정하지 않았다.
+
+다음은 [승인 이력 변경 시험](docs/offline/activation-change-v1.md)이다. 실제 망 차단과 재부팅, 복수 기기와 USB, 독립 검수 및 사용자 인수가 남았다. 아래는 이전 기록이다.
+
 ## 2026-12-26 15:07 KST · S09·S12·S13·S19·S20 · AXNODE 실행 전 대조와 승인 복원 후 재현
 
 [Windows용 Python 3.11 ZIP](packaging/AXI-fef6b19.zip) · [사용법](docs/offline/READINESS.md) · [시험 기록](reports/51906594146/summary.md) · [자동 검사](https://github.com/hibi89/AXI/actions/runs/51906594146)

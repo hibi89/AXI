@@ -1,0 +1,2147 @@
+{
+  "source": "a55352bd63fcad22b767946bc7e8496c893b2faa",
+  "commit": "2eadc0186ede1b12c72f24f5f1a51debc511a845",
+  "zip": "b47fa8930c515376811507ee3d90702978f1841e733efc8e5207f9706348ce10",
+  "all": [
+    {
+      "run": 51908193611,
+      "tests": [
+        {
+          "id": 160487110768,
+          "runner": "windows-2022",
+          "passed": 319,
+          "skipped": 1,
+          "seconds": 253.187,
+          "packaged": null,
+          "stats": [
+            {
+              "env": "windows-2022",
+              "id": 160487110768,
+              "label": "settlement",
+              "baseline": {
+                "success": 13,
+                "failed": 0,
+                "hold": 0,
+                "cold_ns": 112655100,
+                "enqueue_ns": 21885200,
+                "median_ns": 67890900,
+                "connections": 5
+              },
+              "candidate": {
+                "success": 13,
+                "failed": 0,
+                "hold": 0,
+                "cold_ns": 90503200,
+                "enqueue_ns": 22743800,
+                "median_ns": 65960850,
+                "connections": 3
+              },
+              "paired_ns": -1326150,
+              "faster": 10,
+              "pct": -2.8428699575348104,
+              "pass": true,
+              "delta": [
+                -3639300,
+                -1828900,
+                2802000,
+                -3353400,
+                -3224100,
+                227000,
+                -823400,
+                -193300,
+                -279300,
+                -2205300,
+                -2076300,
+                -273900
+              ],
+              "raw": {
+                "label": "settlement",
+                "setup": 66295700,
+                "samples": {
+                  "baseline": [
+                    [
+                      35541500,
+                      112655100,
+                      5,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      19182100,
+                      62233200,
+                      5,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      18942500,
+                      67807900,
+                      5,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      21462400,
+                      58600200,
+                      5,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      28373800,
+                      69296100,
+                      5,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      21924300,
+                      60798200,
+                      5,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      23312400,
+                      68284100,
+                      5,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      22851100,
+                      62054100,
+                      5,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      21756900,
+                      67973900,
+                      5,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      25882000,
+                      64489400,
+                      5,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      22137400,
+                      68235200,
+                      5,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      21846100,
+                      69084400,
+                      5,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      21155600,
+                      69428900,
+                      5,
+                      "COMPLETED",
+                      true,
+                      0
+                    ]
+                  ],
+                  "candidate": [
+                    [
+                      37298800,
+                      90503200,
+                      3,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      22235900,
+                      58593900,
+                      3,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      33904500,
+                      65979000,
+                      3,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      21138500,
+                      61402200,
+                      3,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      21730800,
+                      65942700,
+                      3,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      21490300,
+                      57574100,
+                      3,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      22486700,
+                      68511100,
+                      3,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      23017800,
+                      61230700,
+                      3,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      23000900,
+                      67780600,
+                      3,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      23035300,
+                      64210100,
+                      3,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      21441200,
+                      66029900,
+                      3,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      24263900,
+                      67008100,
+                      3,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      24573900,
+                      69155000,
+                      3,
+                      "COMPLETED",
+                      true,
+                      0
+                    ]
+                  ]
+                }
+              }
+            },
+            {
+              "env": "windows-2022",
+              "id": 160487110768,
+              "label": "cart",
+              "baseline": {
+                "success": 13,
+                "failed": 0,
+                "hold": 0,
+                "cold_ns": 43738300,
+                "enqueue_ns": 21101400,
+                "median_ns": 44348000,
+                "connections": 4
+              },
+              "candidate": {
+                "success": 13,
+                "failed": 0,
+                "hold": 0,
+                "cold_ns": 42886900,
+                "enqueue_ns": 21711900,
+                "median_ns": 43104450,
+                "connections": 2
+              },
+              "paired_ns": -2033300,
+              "faster": 10,
+              "pct": -2.8040723369712306,
+              "pass": true,
+              "delta": [
+                -1342600,
+                -2137500,
+                -1929100,
+                -3618500,
+                4849700,
+                -789700,
+                2531100,
+                -2454500,
+                -196500,
+                -6109400,
+                -2660400,
+                -2934100
+              ],
+              "raw": {
+                "label": "cart",
+                "setup": 66541100,
+                "samples": {
+                  "baseline": [
+                    [
+                      34696100,
+                      43738300,
+                      4,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      17714400,
+                      46146000,
+                      4,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      18325600,
+                      49146700,
+                      4,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      19713200,
+                      44420100,
+                      4,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      23854300,
+                      42881800,
+                      4,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      25597800,
+                      40640300,
+                      4,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      25509100,
+                      44150900,
+                      4,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      20822200,
+                      50575700,
+                      4,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      20212400,
+                      45302200,
+                      4,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      25518800,
+                      41569900,
+                      4,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      23429400,
+                      53298600,
+                      4,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      21380600,
+                      44275900,
+                      4,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      19960800,
+                      44158100,
+                      4,
+                      "COMPLETED",
+                      true,
+                      0
+                    ]
+                  ],
+                  "candidate": [
+                    [
+                      35216700,
+                      42886900,
+                      2,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      18737600,
+                      44803400,
+                      2,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      25441300,
+                      47009200,
+                      2,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      18674800,
+                      42491000,
+                      2,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      24865100,
+                      39263300,
+                      2,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      21662900,
+                      45490000,
+                      2,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      19662300,
+                      43361200,
+                      2,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      23334900,
+                      53106800,
+                      2,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      22743900,
+                      42847700,
+                      2,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      21760900,
+                      41373400,
+                      2,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      20378000,
+                      47189200,
+                      2,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      21961500,
+                      41615500,
+                      2,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      20117200,
+                      41224000,
+                      2,
+                      "COMPLETED",
+                      true,
+                      0
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": 160487111067,
+          "runner": "ubuntu-24.04",
+          "passed": 289,
+          "skipped": 31,
+          "seconds": 92.619,
+          "packaged": null,
+          "stats": [
+            {
+              "env": "ubuntu-24.04",
+              "id": 160487111067,
+              "label": "settlement",
+              "baseline": {
+                "success": 13,
+                "failed": 0,
+                "hold": 0,
+                "cold_ns": 11235546,
+                "enqueue_ns": 1789668.5,
+                "median_ns": 7332061,
+                "connections": 5
+              },
+              "candidate": {
+                "success": 13,
+                "failed": 0,
+                "hold": 0,
+                "cold_ns": 10504425,
+                "enqueue_ns": 1709591.5,
+                "median_ns": 6363775.5,
+                "connections": 3
+              },
+              "paired_ns": -841378,
+              "faster": 11,
+              "pct": -13.206184454821091,
+              "pass": true,
+              "delta": [
+                -737339,
+                -657348,
+                -745142,
+                375040,
+                -4395748,
+                -589635,
+                -1357221,
+                -1742156,
+                -937614,
+                -743926,
+                -4227581,
+                -1571647
+              ],
+              "raw": {
+                "label": "settlement",
+                "setup": 10265081,
+                "samples": {
+                  "baseline": [
+                    [
+                      2328036,
+                      11235546,
+                      5,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      2057545,
+                      6851636,
+                      5,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      1704439,
+                      6866439,
+                      5,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      1667472,
+                      6799107,
+                      5,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      1983643,
+                      7107215,
+                      5,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      1592799,
+                      10340577,
+                      5,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      5947173,
+                      7390074,
+                      5,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      2128233,
+                      8521723,
+                      5,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      2162665,
+                      8355471,
+                      5,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      1796949,
+                      7274048,
+                      5,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      1710167,
+                      7135043,
+                      5,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      1782388,
+                      10921448,
+                      5,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      1659300,
+                      7842272,
+                      5,
+                      "COMPLETED",
+                      true,
+                      0
+                    ]
+                  ],
+                  "candidate": [
+                    [
+                      2397542,
+                      10504425,
+                      3,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      1686111,
+                      6114297,
+                      3,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      1605258,
+                      6209091,
+                      3,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      1656886,
+                      6053965,
+                      3,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      1865213,
+                      7482255,
+                      3,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      1665730,
+                      5944829,
+                      3,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      21153359,
+                      6800439,
+                      3,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      2850519,
+                      7164502,
+                      3,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      1699021,
+                      6613315,
+                      3,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      1920898,
+                      6336434,
+                      3,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      1720162,
+                      6391117,
+                      3,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      1675034,
+                      6693867,
+                      3,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      1754095,
+                      6270625,
+                      3,
+                      "COMPLETED",
+                      true,
+                      0
+                    ]
+                  ]
+                }
+              }
+            },
+            {
+              "env": "ubuntu-24.04",
+              "id": 160487111067,
+              "label": "cart",
+              "baseline": {
+                "success": 13,
+                "failed": 0,
+                "hold": 0,
+                "cold_ns": 5277696,
+                "enqueue_ns": 1671438.5,
+                "median_ns": 5317762,
+                "connections": 4
+              },
+              "candidate": {
+                "success": 13,
+                "failed": 0,
+                "hold": 0,
+                "cold_ns": 4527447,
+                "enqueue_ns": 1662415.5,
+                "median_ns": 4800536.5,
+                "connections": 2
+              },
+              "paired_ns": -512308.5,
+              "faster": 9,
+              "pct": -9.726375494051819,
+              "pass": true,
+              "delta": [
+                -669406,
+                20037003,
+                1251355,
+                -1306775,
+                596126,
+                -848739,
+                -244451,
+                -514742,
+                -509875,
+                -533770,
+                -433689,
+                -845354
+              ],
+              "raw": {
+                "label": "cart",
+                "setup": 9225422,
+                "samples": {
+                  "baseline": [
+                    [
+                      2643755,
+                      5277696,
+                      4,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      1637107,
+                      5148540,
+                      4,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      1544115,
+                      5224266,
+                      4,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      1771952,
+                      5266239,
+                      4,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      2338391,
+                      6000494,
+                      4,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      2055341,
+                      6375824,
+                      4,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      1601162,
+                      5369285,
+                      4,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      1620672,
+                      5532343,
+                      4,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      1564206,
+                      5214250,
+                      4,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      2682705,
+                      5914584,
+                      4,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      2275977,
+                      5435335,
+                      4,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      1705770,
+                      4996359,
+                      4,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      1563044,
+                      5187289,
+                      4,
+                      "COMPLETED",
+                      true,
+                      0
+                    ]
+                  ],
+                  "candidate": [
+                    [
+                      2348727,
+                      4527447,
+                      2,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      1662205,
+                      4479134,
+                      2,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      1611618,
+                      25261269,
+                      2,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      1608297,
+                      6517594,
+                      2,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      2012086,
+                      4693719,
+                      2,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      1613441,
+                      6971950,
+                      2,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      1728525,
+                      4520546,
+                      2,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      1693192,
+                      5287892,
+                      2,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      1830140,
+                      4699508,
+                      2,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      1910872,
+                      5404709,
+                      2,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      1644818,
+                      4901565,
+                      2,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      1662626,
+                      4562670,
+                      2,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      1554371,
+                      4341935,
+                      2,
+                      "COMPLETED",
+                      true,
+                      0
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": 51908235504,
+      "tests": [
+        {
+          "id": 160487244379,
+          "runner": "windows-2022",
+          "passed": 320,
+          "skipped": 1,
+          "seconds": 325.77,
+          "packaged": {
+            "settlement": [
+              "COMPLETED",
+              "HOLD"
+            ],
+            "cart": [
+              "COMPLETED",
+              "HOLD"
+            ]
+          },
+          "stats": [
+            {
+              "env": "windows-2022",
+              "id": 160487244379,
+              "label": "settlement",
+              "baseline": {
+                "success": 13,
+                "failed": 0,
+                "hold": 0,
+                "cold_ns": 139368500,
+                "enqueue_ns": 30544350,
+                "median_ns": 87082050,
+                "connections": 5
+              },
+              "candidate": {
+                "success": 13,
+                "failed": 0,
+                "hold": 0,
+                "cold_ns": 141016100,
+                "enqueue_ns": 32594700,
+                "median_ns": 83045250,
+                "connections": 3
+              },
+              "paired_ns": -1073850,
+              "faster": 8,
+              "pct": -4.635628123132152,
+              "pass": true,
+              "delta": [
+                -702700,
+                -1013800,
+                -298910000,
+                115410000,
+                144809800,
+                -13533100,
+                20544200,
+                -8239500,
+                -3079900,
+                3380400,
+                -17095500,
+                -1133900
+              ],
+              "raw": {
+                "label": "settlement",
+                "setup": 381202100,
+                "samples": {
+                  "baseline": [
+                    [
+                      45303000,
+                      139368500,
+                      5,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      29524100,
+                      71627600,
+                      5,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      30866300,
+                      75210200,
+                      5,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      25271000,
+                      365707300,
+                      5,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      57504700,
+                      134522000,
+                      5,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      27651600,
+                      77292500,
+                      5,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      31616100,
+                      92600900,
+                      5,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      30222400,
+                      80492300,
+                      5,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      27576500,
+                      89693800,
+                      5,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      57886500,
+                      84470300,
+                      5,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      26453800,
+                      81255800,
+                      5,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      34825600,
+                      102128000,
+                      5,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      33811000,
+                      106096900,
+                      5,
+                      "COMPLETED",
+                      true,
+                      0
+                    ]
+                  ],
+                  "candidate": [
+                    [
+                      52547500,
+                      141016100,
+                      3,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      24443400,
+                      70924900,
+                      3,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      25538000,
+                      74196400,
+                      3,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      25574500,
+                      66797300,
+                      3,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      54614800,
+                      249932000,
+                      3,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      119329700,
+                      222102300,
+                      3,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      33760300,
+                      79067800,
+                      3,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      50518600,
+                      101036500,
+                      3,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      44091300,
+                      81454300,
+                      3,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      27356800,
+                      81390400,
+                      3,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      31914700,
+                      84636200,
+                      3,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      25782300,
+                      85032500,
+                      3,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      33274700,
+                      104963000,
+                      3,
+                      "COMPLETED",
+                      true,
+                      0
+                    ]
+                  ]
+                }
+              }
+            },
+            {
+              "env": "windows-2022",
+              "id": 160487244379,
+              "label": "cart",
+              "baseline": {
+                "success": 13,
+                "failed": 0,
+                "hold": 0,
+                "cold_ns": 48452700,
+                "enqueue_ns": 27327550,
+                "median_ns": 56799500,
+                "connections": 4
+              },
+              "candidate": {
+                "success": 13,
+                "failed": 0,
+                "hold": 0,
+                "cold_ns": 61772900,
+                "enqueue_ns": 28469150,
+                "median_ns": 55096700,
+                "connections": 2
+              },
+              "paired_ns": -2084600,
+              "faster": 8,
+              "pct": -2.9979137140291767,
+              "pass": true,
+              "delta": [
+                9171500,
+                -8447300,
+                -2663700,
+                -4303500,
+                -5106400,
+                265300,
+                -51660200,
+                218400,
+                445900,
+                -795800,
+                -10229600,
+                -1505500
+              ],
+              "raw": {
+                "label": "cart",
+                "setup": 84512900,
+                "samples": {
+                  "baseline": [
+                    [
+                      40387600,
+                      48452700,
+                      4,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      25611900,
+                      53181900,
+                      4,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      22969500,
+                      65377600,
+                      4,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      25365400,
+                      51935800,
+                      4,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      37673300,
+                      58218900,
+                      4,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      30516900,
+                      54122800,
+                      4,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      25478200,
+                      54975000,
+                      4,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      72075800,
+                      106613300,
+                      4,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      34160400,
+                      50743200,
+                      4,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      26382600,
+                      56062900,
+                      4,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      33382700,
+                      58210100,
+                      4,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      28272500,
+                      64504000,
+                      4,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      26225900,
+                      57536100,
+                      4,
+                      "COMPLETED",
+                      true,
+                      0
+                    ]
+                  ],
+                  "candidate": [
+                    [
+                      51452300,
+                      61772900,
+                      2,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      41594700,
+                      62353400,
+                      2,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      24526200,
+                      56930300,
+                      2,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      22907300,
+                      49272100,
+                      2,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      33531900,
+                      53915400,
+                      2,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      27251100,
+                      49016400,
+                      2,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      57322000,
+                      55240300,
+                      2,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      29687200,
+                      54953100,
+                      2,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      44502600,
+                      50961600,
+                      2,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      26150000,
+                      56508800,
+                      2,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      26495800,
+                      57414300,
+                      2,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      24454700,
+                      54274400,
+                      2,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      34068900,
+                      56030600,
+                      2,
+                      "COMPLETED",
+                      true,
+                      0
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": 160487244752,
+          "runner": "ubuntu-24.04",
+          "passed": 290,
+          "skipped": 31,
+          "seconds": 81.017,
+          "packaged": {
+            "settlement": [
+              "COMPLETED",
+              "HOLD"
+            ],
+            "cart": [
+              "COMPLETED",
+              "HOLD"
+            ]
+          },
+          "stats": [
+            {
+              "env": "ubuntu-24.04",
+              "id": 160487244752,
+              "label": "settlement",
+              "baseline": {
+                "success": 13,
+                "failed": 0,
+                "hold": 0,
+                "cold_ns": 7551203,
+                "enqueue_ns": 1123928.5,
+                "median_ns": 5040003.5,
+                "connections": 5
+              },
+              "candidate": {
+                "success": 13,
+                "failed": 0,
+                "hold": 0,
+                "cold_ns": 7085289,
+                "enqueue_ns": 1122991,
+                "median_ns": 4568489,
+                "connections": 3
+              },
+              "paired_ns": -475761,
+              "faster": 12,
+              "pct": -9.355439931738141,
+              "pass": true,
+              "delta": [
+                -408115,
+                -908711,
+                -680497,
+                -399365,
+                -442625,
+                -841321,
+                -491118,
+                -460404,
+                -390042,
+                -215210,
+                -1214858,
+                -1215894
+              ],
+              "raw": {
+                "label": "settlement",
+                "setup": 5060362,
+                "samples": {
+                  "baseline": [
+                    [
+                      1501726,
+                      7551203,
+                      5,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      1105566,
+                      4990274,
+                      5,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      1110816,
+                      5463530,
+                      5,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      1136387,
+                      5005332,
+                      5,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      1358373,
+                      5073159,
+                      5,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      1159567,
+                      4896667,
+                      5,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      1148089,
+                      5480289,
+                      5,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      1088983,
+                      4878898,
+                      5,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      1111470,
+                      5006848,
+                      5,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      1304981,
+                      4902977,
+                      5,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      1534819,
+                      5337239,
+                      5,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      1086058,
+                      5824038,
+                      5,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      1071140,
+                      5818273,
+                      5,
+                      "COMPLETED",
+                      true,
+                      0
+                    ]
+                  ],
+                  "candidate": [
+                    [
+                      1525155,
+                      7085289,
+                      3,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      1096234,
+                      4582159,
+                      3,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      1199041,
+                      4554819,
+                      3,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      1126492,
+                      4324835,
+                      3,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      1295468,
+                      4673794,
+                      3,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      1186703,
+                      4454042,
+                      3,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      1161283,
+                      4638968,
+                      3,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      1119490,
+                      4387780,
+                      3,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      1104083,
+                      4546444,
+                      3,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      1211675,
+                      4512935,
+                      3,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      1066053,
+                      5122029,
+                      3,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      1085854,
+                      4609180,
+                      3,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      1090167,
+                      4602379,
+                      3,
+                      "COMPLETED",
+                      true,
+                      0
+                    ]
+                  ]
+                }
+              }
+            },
+            {
+              "env": "ubuntu-24.04",
+              "id": 160487244752,
+              "label": "cart",
+              "baseline": {
+                "success": 13,
+                "failed": 0,
+                "hold": 0,
+                "cold_ns": 3821755,
+                "enqueue_ns": 1110201.5,
+                "median_ns": 3904337.5,
+                "connections": 4
+              },
+              "candidate": {
+                "success": 13,
+                "failed": 0,
+                "hold": 0,
+                "cold_ns": 3281796,
+                "enqueue_ns": 1109083,
+                "median_ns": 3360738.5,
+                "connections": 2
+              },
+              "paired_ns": -524861,
+              "faster": 12,
+              "pct": -13.922951076847223,
+              "pass": true,
+              "delta": [
+                -442092,
+                -350395,
+                -541507,
+                -596324,
+                -576802,
+                -478144,
+                -465703,
+                -521703,
+                -528019,
+                -568441,
+                -466458,
+                -732339
+              ],
+              "raw": {
+                "label": "cart",
+                "setup": 6454261,
+                "samples": {
+                  "baseline": [
+                    [
+                      2373056,
+                      3821755,
+                      4,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      1114598,
+                      3785452,
+                      4,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      1104307,
+                      3952414,
+                      4,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      1136383,
+                      3802506,
+                      4,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      1386698,
+                      4011311,
+                      4,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      1077904,
+                      4107323,
+                      4,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      1105805,
+                      3856261,
+                      4,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      1122652,
+                      4049418,
+                      4,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      1098805,
+                      3850991,
+                      4,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      1436171,
+                      3853767,
+                      4,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      1119252,
+                      3979447,
+                      4,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      1084423,
+                      3766068,
+                      4,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      1064508,
+                      3953557,
+                      4,
+                      "COMPLETED",
+                      true,
+                      0
+                    ]
+                  ],
+                  "candidate": [
+                    [
+                      1494985,
+                      3281796,
+                      2,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      1185154,
+                      3343360,
+                      2,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      1081104,
+                      3602019,
+                      2,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      1130737,
+                      3260999,
+                      2,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      1356010,
+                      3414987,
+                      2,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      1116759,
+                      3530521,
+                      2,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      1099744,
+                      3378117,
+                      2,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      1101407,
+                      3583715,
+                      2,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      1084455,
+                      3329288,
+                      2,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      1401465,
+                      3325748,
+                      2,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      1147677,
+                      3411006,
+                      2,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      1081346,
+                      3299610,
+                      2,
+                      "COMPLETED",
+                      true,
+                      0
+                    ],
+                    [
+                      1084820,
+                      3221218,
+                      2,
+                      "COMPLETED",
+                      true,
+                      0
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
