@@ -1,3 +1,9 @@
+## 2026-12-26 09:46 KST · 네 분야 회귀 시험과 표 저장
+
+[연구용 ZIP](packaging/AXI-a03d73b.zip) · [실행 방법](packaging/OFFLINE.md) · [수정 전후](reports/51872671384/summary.md)
+
+소스 a03d73bd836da0e6863b0d9dd5cf17004d874878, 보관 bd7498605a53ac8ff5b2e320833e1dc2781791d0. Windows 91건 통과, Linux 85건 통과·6건 생략. Python 3.11 필요. 합성 규칙 시험이며 모델 성능, Windows 11, GTX 1050 Ti, 장시간 운전, 비공개 평가, 독립 검수는 미실시다.
+
 ## 2026-12-26 09:39 KST · 버전별 비용과 단계 복원
 
 [비용 조회 ZIP](packaging/AXI-d63cde5.zip) · [사용법](packaging/OFFLINE.md) · [실험 보고서](reports/51871972310/summary.md)
