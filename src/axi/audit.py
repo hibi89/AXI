@@ -173,7 +173,8 @@ def audit(db, root):
                     resolve(blob, sidecar, versions[ref])
             except (OSError, ValueError, TypeError, KeyError, RecursionError):
                 issue("package_invalid", sub.name)
-    return {"checker": "repository-audit.v1", "tasks": tasks, "versions": len(versions),
+    sizes = pipeline_sizes(db, tables, issue)
+    return {"pipeline_storage": sizes, "checker": "repository-audit.v1", "tasks": tasks, "versions": len(versions),
             "data": len(data), "packages": package_count, "issues": issues,
             "status": "HOLD" if issues else "CLEAN" if tasks else "UNASSESSED"}
 
@@ -260,7 +261,7 @@ def impact(node, version, after=0, limit=50):
 
 
 def pipeline_impact(db, item, task, trace, old, replacement, artifact):
-    from .graph import pipeline_order, pipeline_bind
+    from .graph import pipeline_order, pipeline_bind, load_value
     from .task import require, validate
     from .expression import Program, check
     from .transform import compatible
@@ -301,7 +302,7 @@ def pipeline_impact(db, item, task, trace, old, replacement, artifact):
             row = db.execute("SELECT value FROM pipeline_values WHERE run=? AND name=? AND signature=?",
                              (item["run_id"], name, entry["signature"])).fetchone()
             require(row, "missing branch")
-            value = check(parse(row[0]))
+            value = load_value(db, row[0])
             require(digest(value) == entry["output"], "branch integrity")
         else:
             item["outcome"] = "RECHECK_FAILED"
@@ -315,3 +316,40 @@ def pipeline_impact(db, item, task, trace, old, replacement, artifact):
                 changed.append(name)
         values[name] = value
     item.update(changed=changed, outcome="SAME" if digest({"value": values["finish"]}) == artifact else "CHANGED")
+
+
+def pipeline_sizes(db, tables, issue):
+    """Report JSON payload bytes separately from indexes, task inputs and WAL."""
+    from .graph import POOL_PREFIX, load_value
+    info = dict(values=0, references=0, shared_objects=0, logical_bytes=0, stored_bytes=0)
+    if "pipeline_values" not in tables:
+        return info
+    count, inline = db.execute("""
+        SELECT count(*),coalesce(sum(length(CAST(value AS BLOB))),0)
+        FROM pipeline_values WHERE substr(value,1,8) != ?
+    """, (POOL_PREFIX,)).fetchone()
+    info.update(values=count, logical_bytes=inline, stored_bytes=inline)
+    if "pipeline_pool" in tables:
+        for key, size in db.execute("SELECT checksum,length(CAST(payload AS BLOB)) FROM pipeline_pool"):
+            info["shared_objects"] += 1
+            info["stored_bytes"] += size
+            try:
+                load_value(db, POOL_PREFIX + key)
+            except (ValueError, TypeError, RecursionError):
+                issue("pipeline_payload_corrupt", "pipeline_pool")
+                info["logical_bytes"] = None
+    for raw, count in db.execute("""SELECT value,count(*) FROM pipeline_values
+                                    WHERE substr(value,1,8)=? GROUP BY value""", (POOL_PREFIX,)):
+        info["stored_bytes"] += count * len(raw.encode())
+        info["values"] += count
+        info["references"] += count
+        row = None
+        if "pipeline_pool" in tables:
+            row = db.execute("SELECT length(CAST(payload AS BLOB)) FROM pipeline_pool WHERE checksum=?",
+                             (raw[len(POOL_PREFIX):],)).fetchone()
+        if not row:
+            issue("pipeline_payload_missing", "pipeline_values")
+            info["logical_bytes"] = None
+        elif info["logical_bytes"] is not None:
+            info["logical_bytes"] += count * row[0]
+    return info

@@ -322,6 +322,72 @@ automatic(sys.argv[1])
         self.assertEqual(desk.queue.set(run, "state"), "COMPLETED")
         self.assertTrue(desk.buttons["실행"].instate(["!disabled"]))
 
+    def test_shared_payload(self):
+        from axi.audit import inspect_store, impact
+        from axi.task import canonical
+        from axi.graph import load_value
+        # One sorted intermediate recurs across separate executions.
+        cases = [[{"prices":[n,0]}, [0,n]] for n in range(1,5)]
+        self.add("sort", "Sort ascending", "sorted(prices)", {"prices":"input.prices"}, cases)
+        self.steps["goods"]["args"]["prices"] = "step.sort"
+        self.spec["constraints"]["budget"] = 4
+        data = list(range(1400,1000,-1))
+        self.spec["case"]["inputs"]["prices"] = data
+        self.check_run(sum(data)+8, set())
+        for _ in range(3):
+            self.check_run(sum(data)+8, set(self.steps))
+        info = inspect_store()["pipeline_storage"]
+        self.assertEqual((info["values"],info["references"],info["shared_objects"]), (16,4,1))
+        self.assertLess(info["stored_bytes"], info["logical_bytes"])
+        with ledger() as db:
+            self.assertEqual(load_value(db, canonical(data)), data)
+            self.assertEqual(load_value(db, canonical("@sha256:example")), "@sha256:example")
+        self.add("fee", "Double distance", "distance+distance", {"distance":"input.distance"},
+                 [[{"distance":n}, 2*n] for n in range(4)])
+        result = impact(self.fee, 1)
+        graphs = [x for x in result["items"] if x["route"] == "PIPELINE"]
+        self.assertEqual([x["outcome"] for x in graphs], ["SAME"]*4)
+        with ledger() as db:
+            db.execute("UPDATE pipeline_pool SET payload='[]'")
+        audit = inspect_store()
+        self.assertTrue(any(i["code"] == "pipeline_payload_corrupt" for i in audit["issues"]))
+        self.assertIsNone(audit["pipeline_storage"]["logical_bytes"])
+        with self.assertRaisesRegex(ValueError, "damaged pipeline payload"):
+            automatic(submit(self.spec))
+        with ledger() as db:
+            db.execute("DELETE FROM pipeline_pool")
+        audit = inspect_store()
+        self.assertTrue(any(i["code"] == "pipeline_payload_missing" for i in audit["issues"]))
+        with self.assertRaisesRegex(ValueError, "missing pipeline payload"):
+            automatic(submit(self.spec))
+
+    def test_page_allocation(self):
+        import sqlite3
+        from axi.graph import store_value
+        from axi.task import canonical
+        measurements = {}
+        for unique in (1, 128):
+            for method in ("inline", "shared"):
+                db = sqlite3.connect(":memory:")
+                try:
+                    db.execute("PRAGMA page_size=4096")
+                    db.execute("""CREATE TABLE pipeline_values(
+                        run TEXT,name TEXT,signature TEXT,value TEXT,PRIMARY KEY(run,name))""")
+                    db.execute("CREATE INDEX pipeline_lookup ON pipeline_values(signature)")
+                    for i in range(128):
+                        value = list(range(1000+i%unique,1400+i%unique))
+                        raw = canonical(value) if method == "inline" else store_value(db, value)
+                        db.execute("INSERT INTO pipeline_values VALUES(?,?,?,?)",
+                                   (f"{i:032x}", "sorted", digest(value), raw))
+                    db.commit()
+                    size = db.execute("PRAGMA page_size").fetchone()[0]
+                    pages = db.execute("PRAGMA page_count").fetchone()[0]
+                    measurements[method+str(unique)] = size*pages
+                finally:
+                    db.close()
+        self.assertLess(measurements["shared1"], measurements["inline1"])
+        print("POOL_BYTES", json.dumps(measurements), flush=True)
+
     def test_corruption(self):
         run = self.check_run(38, set())
         with ledger() as db:

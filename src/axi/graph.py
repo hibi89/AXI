@@ -379,7 +379,7 @@ def run_pipeline(task, run):
                 require(expected == signature, "checkpoint input changed")
                 value = check(parse(raw))
             elif row:
-                value = check(parse(row[1]))
+                value = load_value(db, row[1])
                 prior = parse(row[2])
                 require(prior["route"] == "PIPELINE" and any(
                     s["name"] == key and s["signature"] == signature and s["output"] == digest(value)
@@ -399,6 +399,39 @@ def run_pipeline(task, run):
                                               steps=trace, _pipeline_values=values)
 
 
+# Canonical JSON never starts with '@'. Older inline records remain readable.
+POOL_PREFIX = "@sha256:"
+
+
+def store_value(db, value):
+    raw = canonical(value)
+    if len(raw) < 1024:
+        return raw
+    checksum = digest(value)
+    db.execute("""CREATE TABLE IF NOT EXISTS pipeline_pool(
+        checksum TEXT PRIMARY KEY, payload TEXT NOT NULL) WITHOUT ROWID""")
+    db.execute("INSERT OR IGNORE INTO pipeline_pool VALUES(?,?)", (checksum, raw))
+    require(db.execute("SELECT payload FROM pipeline_pool WHERE checksum=?", (checksum,)).fetchone()
+            == (raw,), "pipeline payload conflict")
+    return POOL_PREFIX + checksum
+
+
+def load_value(db, raw):
+    from .expression import check
+    require(type(raw) is str and len(raw) <= 32768, "invalid intermediate")
+    if not raw.startswith(POOL_PREFIX):
+        return check(parse(raw))
+    key = raw[len(POOL_PREFIX):]
+    require(len(key) == 64 and db.execute(
+            "SELECT 1 FROM sqlite_master WHERE type='table' AND name='pipeline_pool'").fetchone(),
+            "missing pipeline pool")
+    row = db.execute("SELECT payload FROM pipeline_pool WHERE checksum=?", (key,)).fetchone()
+    require(row and type(row[0]) is str and len(row[0]) <= 32768, "missing pipeline payload")
+    value = check(parse(row[0]))
+    require(digest(value) == key, "damaged pipeline payload")
+    return value
+
+
 def commit_pipeline(db, run, task, steps, values):
     from .storage import RouteHold
     require([s["name"] for s in steps] == pipeline_order(task), "pipeline trace")
@@ -408,7 +441,7 @@ def commit_pipeline(db, run, task, steps, values):
             raise RouteHold("approval_changed")
         require(digest(values[name]) == step["output"], "pipeline result changed")
         db.execute("INSERT INTO pipeline_values VALUES(?,?,?,?)",
-                   (run, name, step["signature"], canonical(values[name])))
+                   (run, name, step["signature"], store_value(db, values[name])))
     db.execute("DELETE FROM pipeline_progress WHERE run=?", (run,))
 
 
