@@ -176,6 +176,27 @@ def propose(t, model, failure=None):
     return source, origin
 
 
+def preflight(task, body, hit):
+    """Check bounded execution, not semantic correctness. Do not publish the value."""
+    started = time.perf_counter_ns()
+    try:
+        if hit is not None:
+            value = hit[0]
+            steps = 0
+        else:
+            program = Program(body["plan"]["expression"])
+            value = {"value": program.run(task["case"])}
+            steps = program.limit - program.remaining
+        result = dict(status="PASS", result_digest=digest(value), instructions=steps)
+    except ERRORS as exc:
+        reason = ("input_arithmetic" if isinstance(exc, ArithmeticError) else
+                  "input_missing" if isinstance(exc, LookupError) else
+                  "input_type" if isinstance(exc, TypeError) else "expression_rejected")
+        result = dict(status="HOLD", reason=reason)
+    return dict(result, elapsed_ns=time.perf_counter_ns()-started, model_calls=0,
+                semantic_check=False)
+
+
 def retry_plan(body, seq, hit):
     if body is None:
         return None

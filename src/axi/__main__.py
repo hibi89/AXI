@@ -115,6 +115,9 @@ def main(argv=None):
     ctl = commands.add_parser("control")
     ctl.add_argument("action", choices=["pause", "resume", "cancel"])
     ctl.add_argument("run_id")
+    scan = commands.add_parser("scan-held")
+    scan.add_argument("--limit", type=int, default=10)
+    scan.add_argument("--before", type=int)
     retry = commands.add_parser("retry-held")
     retry.add_argument("run_id")
     retry.add_argument("--approve", metavar="EVIDENCE")
@@ -213,6 +216,11 @@ def main(argv=None):
                       else workspace_authority(expected=args.authority))
             print(json.dumps(result))
             return 0
+        if args.command == "scan-held":
+            from .storage import scan_held
+            result = scan_held(args.limit, args.before)
+            print(json.dumps(result))
+            return 0 if result["status"] == "OK" else 3
         if args.command == "retry-held":
             from .storage import retry_held
             result = retry_held(args.run_id, approve=args.approve)

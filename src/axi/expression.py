@@ -62,6 +62,8 @@ def check(value, depth=0, budget=None):
 
 
 class Program:
+    limit = 20000
+
     def __init__(self, text):
         require(type(text) is str and 1 <= len(text) <= 2048, "expression length")
         tree = ast.parse(text, mode="eval")
@@ -84,7 +86,7 @@ class Program:
 
     def run(self, inputs):
         require(type(inputs) is dict, "input type")
-        self.remaining = 20000
+        self.remaining = self.limit
         result = self.visit(self.root, check(inputs))
         require(len(canonical(result)) <= 32768, "result quota")
         return result

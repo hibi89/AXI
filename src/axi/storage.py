@@ -253,7 +253,7 @@ def _held_origin(db, source):
     return task, checksum, last[0], parse(last[2])
 
 
-def _retry_candidate(db, source, approve=None):
+def _retry_candidate(db, source, approve=None, checked=None):
     from .transform import _lookup, retry_plan
     task, checksum, seq, detail = _held_origin(db, source)
     original = _first_receipt(db, source)
@@ -285,25 +285,63 @@ def _retry_candidate(db, source, approve=None):
     if body is None:
         return dict(status="HOLD", reason="not_promoted")
     plan = retry_plan(body, activation, hit)
-    token = digest(["retry.v1", _binding(db), source, seq, checksum, previous, plan])
+    if checked is None:
+        from .transform import preflight
+        checked = preflight(task, body, hit)
+        if checked["status"] != "PASS":
+            return dict(status="HOLD", reason=checked["reason"], check=checked)
+    token = digest(["retry.v2", _binding(db), source, seq, checksum, previous, plan, checked["result_digest"]])
     if approve is None:
-        return dict(status="READY", source=source, plan=plan, evidence=token)
+        return dict(status="READY", source=source, plan=plan, check=checked, evidence=token)
     if approve != token:
         return dict(status="HOLD", reason="refresh_required")
-    run = _enqueue(db, task, retry_source=source, retry_seq=seq, retry_plan=plan, evidence=token)
-    return dict(status="QUEUED", source=source, run_id=run, plan=plan)
+    run = _enqueue(db, task, retry_source=source, retry_seq=seq, retry_plan=plan,
+                   retry_check=checked, evidence=token)
+    return dict(status="QUEUED", source=source, run_id=run, plan=plan, check=checked)
 
 
 def retry_held(source, *, approve=None):
+    from .audit import _inspect
     require(type(source) is str and len(source) == 32 and all(c in "0123456789abcdef" for c in source),
             "invalid run")
-    if approve is None:
-        from .audit import _inspect
-        return _inspect(lambda db, root: _retry_candidate(db, source))
-    require(type(approve) is str and len(approve) == 64, "retry evidence")
+    if approve is not None:
+        require(type(approve) is str and len(approve) == 64, "retry evidence")
+    # Evaluate only on a read snapshot. Recheck all mutable inputs and the
+    # operator's token in the short writer transaction, including competing retries.
+    candidate = _inspect(lambda db, root: _retry_candidate(db, source))
+    if approve is not None and candidate.get("issues") == [{"code": "invalid_store", "subject": "ledger"}]:
+        raise ValueError("invalid retry ledger")
+    if approve is None or candidate["status"] != "READY":
+        return candidate
+    if candidate["evidence"] != approve:
+        return dict(status="HOLD", reason="refresh_required")
     with ledger() as db:
         db.execute("BEGIN IMMEDIATE")
-        return _retry_candidate(db, source, approve)
+        return _retry_candidate(db, source, approve, candidate["check"])
+
+
+def scan_held(limit=10, before=None):
+    from .audit import _inspect, _run_id
+    require(type(limit) is int and 1 <= limit <= 25, "scan size")
+    require(before is None or type(before) is int and 0 < before < 2**63, "scan cursor")
+
+    def read_page(db, root):
+        rows = db.execute("""SELECT r.seq,r.id FROM receipts r
+                  WHERE r.state='HOLD' AND r.seq<? AND NOT EXISTS (
+                      SELECT 1 FROM receipts x WHERE x.id=r.id AND x.seq>r.seq)
+                  ORDER BY r.seq DESC LIMIT ?""",
+                  (before if before is not None else 2**63-1, limit+1)).fetchall()
+        items = []
+        for seq, source in rows[:limit]:
+            try:
+                require(_run_id(source), "invalid source")
+                candidate = _retry_candidate(db, source)
+            except (ValueError, OSError, TypeError, LookupError, AttributeError, RecursionError):
+                candidate = dict(status="HOLD", reason="record_mismatch")
+            items.append(dict(held_id=source if _run_id(source) else None, seq=seq, **candidate))
+        return dict(status="OK", items=items, ready=sum(x["status"] == "READY" for x in items),
+                    next_before=rows[limit-1][0] if len(rows)>limit else None)
+    return _inspect(read_page)
 
 
 def _retry_parent(db, origin, checksum):
@@ -518,6 +556,8 @@ def _claimed(db, run, solve, model, resume, lock, select_model):
             require(checked_spec(db, run)[1] == checksum, "submission changed during execution")
             if "retry_source" in retry:
                 _retry_parent(db, retry, checksum)
+                if "retry_check" in retry and digest(result) != retry["retry_check"]["result_digest"]:
+                    raise RouteHold("preflight_result_changed")
                 from .transform import _lookup, retry_plan
                 if retry_plan(*_lookup(db, task, True)) != retry["retry_plan"]:
                     raise RouteHold("retry_plan_changed")

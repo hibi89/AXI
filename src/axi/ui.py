@@ -453,7 +453,8 @@ class Desk:
             route = "확인된 결과 재사용" if plan["route"] == "L0" else "승인 계산식 실행"
             if not messagebox.askyesno("보류 작업 재접수",
                     f"{source[:8]} · {route} · 버전 {plan['version']}\n"
-                    "원본을 유지하고 같은 입력으로 새 대기 작업을 만들까요? 모델은 호출하지 않습니다.",
+                    "입력 검사를 통과했습니다. 정답 여부는 확인되지 않았습니다.\n"
+                "모델 호출 없이 같은 입력으로 새 대기 작업을 만들까요?",
                     parent=self.window, default="no"):
                 self.status.set("재접수 취소 · 원본 유지")
                 return
@@ -466,7 +467,11 @@ class Desk:
             else:
                 self.status.set("이미 연결된 작업이 있습니다. 선택된 작업의 상태를 확인하세요.")
         else:
-            reasons = {"not_promoted": "호환되는 승인 계산식이 없습니다.",
+            reasons = {"input_arithmetic": "현재 입력에서 산술 오류가 발생했습니다.",
+                       "input_missing": "계산식에 필요한 키나 항목이 없습니다.",
+                       "input_type": "계산식과 입력값의 자료형이 맞지 않습니다.",
+                       "expression_rejected": "계산식 또는 자원 한도를 확인하세요.",
+                       "not_promoted": "호환되는 승인 계산식이 없습니다.",
                        "missing_write_grant": "원본에 쓰기 권한이 없습니다.",
                        "use_original": "처음 보류된 원본을 선택하세요.",
                        "review_input": "입력과 보류 원인을 검토하세요.",
@@ -665,7 +670,7 @@ class ActivityPanel:
               "UNVERIFIED": "검수 필요", "QUEUED": "대기", "RUNNING": "실행 중", "PAUSED": "정지",
               "CANCEL_REQUESTED": "취소 요청", "PAUSE_REQUESTED": "정지 요청", "SUSPENDED": "정지 중",
               "EVALUATING": "평가 중", "PRECHECK": "사전 검사"}
-    reasons = {"retry_plan_changed": "재접수 승인 변경", "missing_write_grant": "쓰기 권한 없음", "no_approved_expression_or_model": "승인 계산식·모델 없음",
+    reasons = {"preflight_result_changed": "입력 검사와 결과 불일치", "retry_plan_changed": "재접수 승인 변경", "missing_write_grant": "쓰기 권한 없음", "no_approved_expression_or_model": "승인 계산식·모델 없음",
                "expired": "자료 만료", "disputed": "자료 충돌", "expired_and_disputed": "자료 만료 및 충돌",
                "settlement_conflict": "정산 금액 충돌", "record_mismatch": "명세·기록·결과물 확인 필요",
                "other": "원본 기록 확인", "unsupported_contract": "지원하지 않는 명세"}
