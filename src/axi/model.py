@@ -12,6 +12,10 @@ class ModelError(RuntimeError):
     pass
 
 
+class GenerationDeferred(ModelError):
+    """Local admission failed before a generation request was sent."""
+
+
 def _identity(name):
     if not isinstance(name, str):
         raise ModelError("local_id_required")
@@ -136,10 +140,10 @@ def _generation_slot():
         handle = create(None, False, False, r"Local\AXI.Ollama.Generation.11434.v1")
         code = ctypes.get_last_error()
         if not handle:
-            raise ModelError("model_slot_unavailable")
+            raise GenerationDeferred("model_slot_unavailable")
         try:
             if code == 183:  # ERROR_ALREADY_EXISTS
-                raise ModelError("model_busy")
+                raise GenerationDeferred("model_busy")
             yield
         finally:
             close(handle)
@@ -149,16 +153,16 @@ def _generation_slot():
         try:
             slot = socket.socket(socket.AF_UNIX, socket.SOCK_DGRAM)
         except OSError as exc:
-            raise ModelError("model_slot_unavailable") from exc
+            raise GenerationDeferred("model_slot_unavailable") from exc
         with slot:
             try:
                 slot.bind(f"\0axi.ollama.11434.v1.{os.getuid()}")
             except OSError as exc:
                 reason = "model_busy" if exc.errno == errno.EADDRINUSE else "model_slot_unavailable"
-                raise ModelError(reason) from exc
+                raise GenerationDeferred(reason) from exc
             yield
     else:
-        raise ModelError("model_slot_unavailable")
+        raise GenerationDeferred("model_slot_unavailable")
 
 
 def request(payload, timeout):

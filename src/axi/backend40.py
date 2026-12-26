@@ -12,7 +12,7 @@ from pathlib import Path
 
 from .bench import stamp, utc
 from .expression import FUNCTIONS, Program
-from .model import ModelError, Ollama, ModelSession
+from .model import GenerationDeferred, ModelError, Ollama, ModelSession
 from .node import bounded
 from .storage import safe_dir, publish
 from .task import canonical, digest, fields, parse, require
@@ -47,6 +47,8 @@ def solve(request, model, retries, context=None):
             fields(answer, "expression")
             candidate = Program(answer["expression"])
             return candidate, answer["expression"]
+        except GenerationDeferred:
+            raise
         except ERRORS:
             if attempt == retries:
                 raise
@@ -122,10 +124,14 @@ def measure(request, probes, mode, reference, model_name, arm, provider, entries
             arms.authorize(hit)
         if not result["errors"]:
             result["status"] = "PASS"
+    except GenerationDeferred as exc:
+        if not model or not model.history:
+            result["status"] = "NOT_RUN"
+        result["errors"].append(str(exc))
     except ERRORS as exc:
         result["errors"].append(str(exc) if isinstance(exc, ModelError) else type(exc).__name__)
     finally:
-        result["usage"] = model.history if model else None if result["status"] == "NOT_RUN" else []
+        result["usage"] = None if result["status"] == "NOT_RUN" else model.history if model else []
         result["cpu_ns"] = time.process_time_ns() - cpu
         result["wall_ns"] = time.perf_counter_ns() - started
         result["python_peak_bytes"] = tracemalloc.get_traced_memory()[1] if profile else None

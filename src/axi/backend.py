@@ -1,6 +1,6 @@
 """Backend settlement. Plans are declarative and cannot select tools or paths."""
 from .task import canonical, fields, label, require
-from .model import ModelError
+from .model import GenerationDeferred, ModelError
 
 KEYS = {"receipt": ["receipt"], "vendor_receipt": ["vendor", "receipt"]}
 
@@ -48,6 +48,8 @@ def candidate(case, model, retry=False, context=""):
         try:
             plan = model.generate(prompt)
             return plan, apply(case, plan)
+        except GenerationDeferred:
+            raise
         except (ModelError, ValueError):
             if not retry or attempt:
                 raise

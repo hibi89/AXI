@@ -1,7 +1,7 @@
 """Public smoke suite. Identity variants are never sold as independent tasks."""
 from .backend import apply, candidate, compile_plan
 from .evaluate import grade
-from .model import ModelError, Ollama, ModelSession
+from .model import GenerationDeferred, ModelError, Ollama, ModelSession
 from .storage import safe_dir, publish
 from .task import canonical, digest, require
 
@@ -80,6 +80,8 @@ def bench(arm, mode, model_name, source):
                     assessment = grade(case, value)
                     row.update(assessment, plan=plan, output=value,
                                status="PASS" if assessment["correct"] else "FAILED")
+            except GenerationDeferred as err:
+                row.update(reason=str(err), status="FAILED" if model and model.history else "NOT_RUN")
             except (ModelError, ValueError) as err:
                 row.update(reason=str(err) if isinstance(err, ModelError) else "invalid plan")
             finally:
