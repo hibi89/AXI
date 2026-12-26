@@ -195,3 +195,10 @@ class Review(unittest.TestCase):
     @unittest.skipUnless(sys.platform=="win32","Windows desktop")
     def test_notice_desktop(self):
         exercise(self,desktop=True)
+
+    def test_notice_cli_bundle(self):
+        exercise(self, ("AXI-daffce3.zip","2acf86985eb48f37f3d03db63c16941579d4fba3c19ff2a7e4a4879bfce3bf3d"))
+
+    @unittest.skipUnless(sys.platform=="win32","Windows desktop")
+    def test_notice_desktop_bundle(self):
+        exercise(self, ("AXI-daffce3.zip","2acf86985eb48f37f3d03db63c16941579d4fba3c19ff2a7e4a4879bfce3bf3d"), desktop=True)
