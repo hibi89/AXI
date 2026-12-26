@@ -1,3 +1,9 @@
+## 2026-12-26 17:54 KST · S05 · 서로 다른 AXI 프로세스의 동시 생성 요청 제한
+
+[실험 기록](reports/51923951224/summary.md) · [Actions](https://github.com/hibi89/AXI/actions/runs/51923951224) · [Python 3.11 ZIP](packaging/AXI-7177d3b.zip)
+
+소스 7177d3b8339c3e64befd4ed54aacc3ff12cd2cc9, 패키지와 시험 61a6e0468be59a413977520b374915a709d0d09f. windows-2022 378건 통과·1건 생략, ubuntu-24.04 343건 통과·36건 생략. 합성 서버에서 동시 생성 요청 최고치가 2건에서 1건으로 줄었다. 보류 후 재시도와 승인된 AXNODE의 독립 실행을 확인했다. 다음은 [생성 전 보류와 모델 오답의 구분](docs/offline/model-accounting-v1.md)이다. 실제 모델, GTX 1050 Ti, 망 분리 재부팅, USB 실기기, 독립 감사는 남아 있다. [최종 인수 작업표](docs/ACCEPTANCE_QUEUE.md)에 따라 2026-12-26 21:00 KST 중간점검 후에도 개발한다.
+
 ## 2026-12-26 17:42 KST · 최종 인수 준비
 
 [단계별 작업표와 재개 순서](docs/ACCEPTANCE_QUEUE.md)를 작성했다. 21:00 KST에 최신 원격 상태로 S01~S20과 G1~G7을 중간점검하고 증거·결함·잔여 작업을 갱신한 뒤 개발을 이어간다. 아래 소스와 시험 결과는 그대로 유지한다.

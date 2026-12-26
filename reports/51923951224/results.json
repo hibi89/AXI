@@ -1,0 +1,314 @@
+{
+  "h": "61a6e0468be59a413977520b374915a709d0d09f",
+  "run": 51923951224,
+  "src": "7177d3b8339c3e64befd4ed54aacc3ff12cd2cc9",
+  "zip": "0dbbcfca64772502f09324b77d8837936b612b334d142fe5434bf0d45275feb0",
+  "results": [
+    {
+      "id": 160536479395,
+      "runner": "ubuntu-24.04",
+      "passed": 341,
+      "skipped": 36,
+      "seconds": 139.613,
+      "pair": [
+        {
+          "archive": false,
+          "results": {
+            "baseline": {
+              "calls": 2,
+              "live": 0,
+              "peak": 2,
+              "second": [
+                "MODEL_DRAFT",
+                null,
+                1
+              ],
+              "retry": [
+                "MODEL_DRAFT",
+                null,
+                1
+              ]
+            },
+            "candidate": {
+              "calls": 1,
+              "live": 0,
+              "peak": 1,
+              "second": [
+                "HOLD",
+                "model_busy",
+                0
+              ],
+              "retry": [
+                "MODEL_DRAFT",
+                null,
+                1
+              ]
+            }
+          },
+          "oom": [
+            "HOLD",
+            "oom",
+            1
+          ],
+          "after_error": true,
+          "after_exit": true
+        }
+      ],
+      "nodes": []
+    },
+    {
+      "id": 160536479690,
+      "runner": "windows-2022",
+      "passed": 376,
+      "skipped": 1,
+      "seconds": 425.275,
+      "pair": [
+        {
+          "archive": false,
+          "results": {
+            "baseline": {
+              "calls": 2,
+              "live": 0,
+              "peak": 2,
+              "second": [
+                "MODEL_DRAFT",
+                null,
+                1
+              ],
+              "retry": [
+                "MODEL_DRAFT",
+                null,
+                1
+              ]
+            },
+            "candidate": {
+              "calls": 1,
+              "live": 0,
+              "peak": 1,
+              "second": [
+                "HOLD",
+                "model_busy",
+                0
+              ],
+              "retry": [
+                "MODEL_DRAFT",
+                null,
+                1
+              ]
+            }
+          },
+          "oom": [
+            "HOLD",
+            "oom",
+            1
+          ],
+          "after_error": true,
+          "after_exit": true
+        }
+      ],
+      "nodes": []
+    },
+    {
+      "id": 160537524571,
+      "runner": "windows-2022",
+      "passed": 378,
+      "skipped": 1,
+      "seconds": 338.468,
+      "pair": [
+        {
+          "archive": true,
+          "results": {
+            "baseline": {
+              "calls": 2,
+              "live": 0,
+              "peak": 2,
+              "second": [
+                "MODEL_DRAFT",
+                null,
+                1
+              ],
+              "retry": [
+                "MODEL_DRAFT",
+                null,
+                1
+              ]
+            },
+            "candidate": {
+              "calls": 1,
+              "live": 0,
+              "peak": 1,
+              "second": [
+                "HOLD",
+                "model_busy",
+                0
+              ],
+              "retry": [
+                "MODEL_DRAFT",
+                null,
+                1
+              ]
+            }
+          },
+          "oom": [
+            "HOLD",
+            "oom",
+            1
+          ],
+          "after_error": true,
+          "after_exit": true
+        },
+        {
+          "archive": false,
+          "results": {
+            "baseline": {
+              "calls": 2,
+              "live": 0,
+              "peak": 2,
+              "second": [
+                "MODEL_DRAFT",
+                null,
+                1
+              ],
+              "retry": [
+                "MODEL_DRAFT",
+                null,
+                1
+              ]
+            },
+            "candidate": {
+              "calls": 1,
+              "live": 0,
+              "peak": 1,
+              "second": [
+                "HOLD",
+                "model_busy",
+                0
+              ],
+              "retry": [
+                "MODEL_DRAFT",
+                null,
+                1
+              ]
+            }
+          },
+          "oom": [
+            "HOLD",
+            "oom",
+            1
+          ],
+          "after_error": true,
+          "after_exit": true
+        }
+      ],
+      "nodes": [
+        {
+          "route": "AXNODE",
+          "model_calls": 0,
+          "basic": "BASIC_ONLY",
+          "artifact": "02411707f58f589d11aca4ba77ff518230ee3a8640520e5b218b0fc4c7bd1c1f"
+        }
+      ]
+    },
+    {
+      "id": 160537524872,
+      "runner": "ubuntu-24.04",
+      "passed": 343,
+      "skipped": 36,
+      "seconds": 131.374,
+      "pair": [
+        {
+          "archive": true,
+          "results": {
+            "baseline": {
+              "calls": 2,
+              "live": 0,
+              "peak": 2,
+              "second": [
+                "MODEL_DRAFT",
+                null,
+                1
+              ],
+              "retry": [
+                "MODEL_DRAFT",
+                null,
+                1
+              ]
+            },
+            "candidate": {
+              "calls": 1,
+              "live": 0,
+              "peak": 1,
+              "second": [
+                "HOLD",
+                "model_busy",
+                0
+              ],
+              "retry": [
+                "MODEL_DRAFT",
+                null,
+                1
+              ]
+            }
+          },
+          "oom": [
+            "HOLD",
+            "oom",
+            1
+          ],
+          "after_error": true,
+          "after_exit": true
+        },
+        {
+          "archive": false,
+          "results": {
+            "baseline": {
+              "calls": 2,
+              "live": 0,
+              "peak": 2,
+              "second": [
+                "MODEL_DRAFT",
+                null,
+                1
+              ],
+              "retry": [
+                "MODEL_DRAFT",
+                null,
+                1
+              ]
+            },
+            "candidate": {
+              "calls": 1,
+              "live": 0,
+              "peak": 1,
+              "second": [
+                "HOLD",
+                "model_busy",
+                0
+              ],
+              "retry": [
+                "MODEL_DRAFT",
+                null,
+                1
+              ]
+            }
+          },
+          "oom": [
+            "HOLD",
+            "oom",
+            1
+          ],
+          "after_error": true,
+          "after_exit": true
+        }
+      ],
+      "nodes": [
+        {
+          "route": "AXNODE",
+          "model_calls": 0,
+          "basic": "BASIC_ONLY",
+          "artifact": "02411707f58f589d11aca4ba77ff518230ee3a8640520e5b218b0fc4c7bd1c1f"
+        }
+      ]
+    }
+  ]
+}
