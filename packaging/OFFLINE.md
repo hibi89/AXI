@@ -81,3 +81,9 @@ python -I axi.pyz node run $Package.file $Next.run_id
 - frontend.table은 JSON의 html 필드에 스크립트 없는 표를 반환한다.
 
 표 작업을 완료한 뒤 작업대의 **표 저장** 또는 `python -I axi.pyz export-table --run ID`를 사용하면 .axi/exports에 UTF-8 HTML 파일을 만든다. 표 내용 전체가 들어가므로 공유 전에 확인한다. 현재 렌더러로 재생성한 결과가 원래 기록과 다르면 저장을 거절한다.
+
+## 로컬 모델 준비 확인
+
+[Ollama 로컬 전용 설정](https://docs.ollama.com/faq#how-do-i-disable-ollamas-cloud-features)을 확인한다. 서버에 OLLAMA_NO_CLOUD=1을 적용하고 다시 시작한다. 완전한 단절 시험은 외부 네트워크도 차단한 환경에서 진행한다.
+
+`python -I axi.pyz doctor --model ID`는 루프백의 [설치 목록](https://docs.ollama.com/api/tags)에서 지정한 GGUF 항목만 확인한다. 태그 생략 시 latest를 사용한다. 다운로드나 추론은 하지 않는다. 종료 코드 3은 보류이며 목록 확인 성공도 추론 합격을 뜻하지 않는다. 실제 요청 전에도 항목을 확인하며 같은 어댑터의 재시도에서 다이제스트 등이 바뀌면 거절한다. 서버가 제공한 메타데이터에 의존하므로 서버의 외부 통신 차단이나 파일 무결성을 독립적으로 보증하지 않는다.

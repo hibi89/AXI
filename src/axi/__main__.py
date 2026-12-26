@@ -43,7 +43,7 @@ def main(argv=None):
     inspect = commands.add_parser("inspect-export")
     inspect.add_argument("file", type=Path)
     inspect.add_argument("--spec", type=Path)
-    commands.add_parser("doctor")
+    commands.add_parser("doctor").add_argument("--model")
     commands.add_parser("ui")
     commands.add_parser("audit")
     task = commands.add_parser("task")
@@ -139,6 +139,14 @@ def main(argv=None):
             db.close()
             result = dict(python=platform.python_version(), sqlite=sqlite3.sqlite_version,
                           system=platform.system(), offline=True, model="NOT_RUN")
+            if args.model:
+                from .model import local_model
+                try:
+                    result["inventory"] = local_model(args.model)
+                except ModelError as exc:
+                    result["hold"] = str(exc)
+                    print(json.dumps(result))
+                    return 3
         elif args.command == "bench":
             if args.suite == "backend40":
                 from .backend40 import run as run40

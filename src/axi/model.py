@@ -11,6 +11,44 @@ class ModelError(RuntimeError):
     pass
 
 
+def local_model(name, timeout=5):
+    """Inspect only loopback metadata. Never pull a model or send a prompt here."""
+    if (not isinstance(name, str) or not re.fullmatch(r"[A-Za-z0-9._/-]+(?::[A-Za-z0-9._-]+)?", name)
+            or len(name) > 128 or "cloud" in name.casefold()):
+        raise ModelError("local_id_required")
+    target = name if ":" in name else name + ":latest"
+    client = http.client.HTTPConnection("127.0.0.1", 11434, timeout=timeout)
+    try:
+        client.request("GET", "/api/tags")
+        reply = client.getresponse()
+        raw = reply.read(1048577)
+        if reply.status != 200 or len(raw) > 1048576:
+            raise ModelError("inventory_failed")
+        items = parse(raw)["models"]
+        require(type(items) is list and all(type(x) is dict for x in items), "inventory")
+        found = [x for x in items if x.get("name") == target]
+        if len(found) != 1:
+            raise ModelError("local_model_missing_or_ambiguous")
+        item = found[0]
+        details = item["details"]
+        if (item.get("model", target) != target or item.get("remote_host") or item.get("remote_model")
+                or type(details) is not dict or details.get("format") != "gguf"
+                or type(item.get("size")) is not int or item["size"] <= 0
+                or not re.fullmatch("[0-9a-f]{64}", item.get("digest", ""))):
+            raise ModelError("local_weights_unconfirmed")
+        quant = details.get("quantization_level")
+        require(isinstance(quant, str) and re.fullmatch("[A-Za-z0-9._-]{1,48}", quant), "quantization")
+        return dict(name=target, digest=item["digest"], size=item["size"], quantization=quant)
+    except TimeoutError as exc:
+        raise ModelError("timeout") from exc
+    except (OSError, http.client.HTTPException) as exc:
+        raise ModelError("unavailable") from exc
+    except (TypeError, KeyError, ValueError, RecursionError) as exc:
+        raise ModelError("invalid_inventory") from exc
+    finally:
+        client.close()
+
+
 def request(payload, timeout):
     client = http.client.HTTPConnection("127.0.0.1", 11434, timeout=timeout)
     try:
@@ -35,6 +73,7 @@ class Ollama:
     limit: int = 1
     timeout: float = 30
     transport: object = request
+    pinned: dict = field(default=None, init=False)
     history: list = field(default_factory=list, init=False)
 
     def __post_init__(self):
@@ -47,12 +86,23 @@ class Ollama:
             raise ModelError("budget")
         require(len(prompt.encode()) <= 32768, "prompt budget")
         entry = {"prompt_tokens": None, "eval_tokens": None, "status": "failed"}
-        self.history.append(entry)
         start = time.monotonic()
+        target = self.model
+        if self.transport is request:
+            current = local_model(target, min(5, self.timeout))
+            if self.pinned is not None and current != self.pinned:
+                raise ModelError("model_changed")
+            self.pinned = current
+            target = current["name"]
+            entry["weights"] = dict(current)
+        remaining = self.timeout - (time.monotonic() - start)
+        if remaining <= 0:
+            raise ModelError("timeout")
+        self.history.append(entry)
         try:
-            response = self.transport(dict(model=self.model, prompt=prompt, stream=False,
+            response = self.transport(dict(model=target, prompt=prompt, stream=False,
                                            format="json", options=dict(seed=42, temperature=0,
-                                                                       num_predict=256)), self.timeout)
+                                                                       num_predict=256)), remaining if self.transport is request else self.timeout)
             if time.monotonic() - start > self.timeout:
                 raise TimeoutError()
             if not isinstance(response, dict) or response.get("done") is not True or "error" in response:

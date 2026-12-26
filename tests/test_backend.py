@@ -59,16 +59,24 @@ class Backend(unittest.TestCase):
         with patch("axi.model.http.client.HTTPConnection") as conn:
             reply = conn.return_value.getresponse.return_value
             reply.status = 200
-            reply.read.return_value = json.dumps({"done": True, "response": json.dumps(self.plan)}).encode()
+            inventory = json.dumps({"models": [dict(name="fixture:latest", size=123,
+                digest="a"*64, details=dict(format="gguf", quantization_level="Q4"))]}).encode()
+            reply.read.side_effect = [inventory, json.dumps({"done": True, "response": json.dumps(self.plan)}).encode()]
             result, metrics = solve_settlement(self.task, Ollama("fixture"))
             self.assertEqual(result["total_cents"], 150)
             self.assertEqual(metrics["model_calls"], 1)
             self.assertIsNone(metrics["usage"][0]["eval_tokens"])
-            conn.assert_called_once_with("127.0.0.1", 11434, timeout=30)
+            self.assertEqual(conn.call_count, 2)
+            for call in conn.call_args_list:
+                self.assertEqual(call.args, ("127.0.0.1", 11434))
+                self.assertLessEqual(call.kwargs["timeout"], 30)
+            self.assertEqual(metrics["usage"][0]["weights"]["digest"], "a"*64)
+            reply.read.side_effect = None
             reply.status = 500
             reply.read.return_value = b"out of memory"
             with self.assertRaisesRegex(ModelError, "oom"):
-                Ollama("fixture").generate("case")
+                with patch("axi.model.local_model", return_value={"name": "fixture:latest"}):
+                    Ollama("fixture").generate("case")
 
     def test_malformed(self):
         for raw in ("bad", "[]", '{"key":1,"key":2}'):
