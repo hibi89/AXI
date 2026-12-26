@@ -1,0 +1,54 @@
+{
+  "run": 51899851116,
+  "source": "766b55e656acc51e003852ec158f3076fb52e3c9",
+  "commit": "a87d8e20e3159136cb5eacc937e735d5aaf8fce9",
+  "zip": "2426e811ea2a8de61e1b748a747c5a5af542db83d8428bca755a430beb3f4f0a",
+  "samples": [
+    {
+      "runner": "windows-2022",
+      "job": 160460543529,
+      "passed": 282,
+      "skipped": 0,
+      "seconds": 239.914,
+      "context": {
+        "first": 0,
+        "second": 1,
+        "isolated": 0,
+        "cleared": 0,
+        "stored_files": 0,
+        "protocol": "stub"
+      },
+      "packaged": {
+        "mock": true,
+        "requests": 4,
+        "held": 3,
+        "after_clear": 0,
+        "socket_events": 0,
+        "real_generation": "NOT_RUN"
+      }
+    },
+    {
+      "runner": "ubuntu-24.04",
+      "job": 160460544004,
+      "passed": 255,
+      "skipped": 27,
+      "seconds": 78.576,
+      "context": {
+        "first": 0,
+        "second": 1,
+        "isolated": 0,
+        "cleared": 0,
+        "stored_files": 0,
+        "protocol": "stub"
+      },
+      "packaged": {
+        "mock": true,
+        "requests": 4,
+        "held": 3,
+        "after_clear": 0,
+        "socket_events": 0,
+        "real_generation": "NOT_RUN"
+      }
+    }
+  ]
+}

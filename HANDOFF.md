@@ -1,3 +1,11 @@
+## 2026-12-26 14:02 KST · S05·S19·S20 · 로컬 대화와 세션별 기록 지우기
+
+[Windows용 Python 3.11 ZIP](packaging/AXI-766b55e.zip) · [사용법](packaging/OFFLINE.md) · [시험 기록](reports/51899851116/summary.md) · [자동 검사](https://github.com/hibi89/AXI/actions/runs/51899851116)
+
+소스 766b55e656acc51e003852ec158f3076fb52e3c9, ZIP과 시험 a87d8e20e3159136cb5eacc937e735d5aaf8fce9. windows-2022 282건 통과, ubuntu-24.04 255건 통과·27건 생략. 작업대에서 로컬 대화를 열거나 chat --model MODEL_ID를 사용한다. 사용자가 시작한 세션에서 최근 8쌍 이내를 길이 한도에 맞춰 전송한다. 실패한 질문과 답은 제외한다. 다른 세션과 문서 질문은 독립적이다. 두 환경에서 모의 요청의 문답 수는 첫 요청 0쌍, 두 번째 1쌍, 지운 뒤 0쌍이었다.
+
+다음은 설치된 로컬 모델이 후속 질문에 실제로 답할 수 있는지 별도로 점검하는 경로다. 실제 모델 생성과 한국어 대화 품질, 물리적 망 분리, 목표 GPU와 실물 USB 및 독립 검수는 미실시다. 아래는 이전 기록이다.
+
 ## 2026-12-26 13:53 KST · S18·S19·S20 · 문서 이동과 질문 근거 재확인
 
 [Windows용 Python 3.11 ZIP](packaging/AXI-69a696f.zip) · [사용법](packaging/OFFLINE.md) · [시험 기록](reports/51898898185/summary.md) · [자동 검사](https://github.com/hibi89/AXI/actions/runs/51898898185)
