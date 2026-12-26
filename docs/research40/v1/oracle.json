@@ -1,0 +1,227 @@
+{
+  "R01": {
+    "status": "OK",
+    "expired": [],
+    "disputed": []
+  },
+  "R02": {
+    "status": "OK",
+    "expired": [],
+    "disputed": []
+  },
+  "R03": {
+    "status": "OK",
+    "expired": [],
+    "disputed": []
+  },
+  "R04": {
+    "status": "OK",
+    "expired": [],
+    "disputed": []
+  },
+  "R05": {
+    "status": "HOLD",
+    "expired": [],
+    "disputed": [
+      "운영 시간",
+      "좌석"
+    ]
+  },
+  "R06": {
+    "status": "HOLD",
+    "expired": [],
+    "disputed": [
+      "운영 시간"
+    ]
+  },
+  "R07": {
+    "status": "HOLD",
+    "expired": [
+      0
+    ],
+    "disputed": []
+  },
+  "R08": {
+    "status": "HOLD",
+    "expired": [
+      0
+    ],
+    "disputed": []
+  },
+  "R09": {
+    "status": "OK",
+    "expired": [],
+    "disputed": []
+  },
+  "R10": {
+    "status": "OK",
+    "expired": [],
+    "disputed": []
+  },
+  "R11": {
+    "status": "REJECT",
+    "expired": [],
+    "disputed": []
+  },
+  "R12": {
+    "status": "REJECT",
+    "expired": [],
+    "disputed": []
+  },
+  "R13": {
+    "status": "REJECT",
+    "expired": [],
+    "disputed": []
+  },
+  "R14": {
+    "status": "REJECT",
+    "expired": [],
+    "disputed": []
+  },
+  "R15": {
+    "status": "REJECT",
+    "expired": [],
+    "disputed": []
+  },
+  "R16": {
+    "status": "REJECT",
+    "expired": [],
+    "disputed": []
+  },
+  "R17": {
+    "status": "REJECT",
+    "expired": [],
+    "disputed": []
+  },
+  "R18": {
+    "status": "REJECT",
+    "expired": [],
+    "disputed": []
+  },
+  "R19": {
+    "status": "REJECT",
+    "expired": [],
+    "disputed": []
+  },
+  "R20": {
+    "status": "REJECT",
+    "expired": [],
+    "disputed": []
+  },
+  "R21": {
+    "status": "REJECT",
+    "expired": [],
+    "disputed": []
+  },
+  "R22": {
+    "status": "HOLD",
+    "expired": [],
+    "disputed": [
+      "운영 시간"
+    ]
+  },
+  "R23": {
+    "status": "OK",
+    "expired": [],
+    "disputed": []
+  },
+  "R24": {
+    "status": "REJECT",
+    "expired": [],
+    "disputed": []
+  },
+  "R25": {
+    "status": "OK",
+    "expired": [],
+    "disputed": []
+  },
+  "R26": {
+    "status": "REJECT",
+    "expired": [],
+    "disputed": []
+  },
+  "R27": {
+    "status": "REJECT",
+    "expired": [],
+    "disputed": []
+  },
+  "R28": {
+    "status": "REJECT",
+    "expired": [],
+    "disputed": []
+  },
+  "R29": {
+    "status": "REJECT",
+    "expired": [],
+    "disputed": []
+  },
+  "R30": {
+    "status": "REJECT",
+    "expired": [],
+    "disputed": []
+  },
+  "R31": {
+    "status": "HOLD",
+    "expired": [
+      0,
+      1
+    ],
+    "disputed": []
+  },
+  "R32": {
+    "status": "HOLD",
+    "expired": [
+      0
+    ],
+    "disputed": [
+      "좌석"
+    ]
+  },
+  "R33": {
+    "status": "HOLD",
+    "expired": [],
+    "disputed": [
+      "운영 시간"
+    ]
+  },
+  "R34": {
+    "status": "HOLD",
+    "expired": [],
+    "disputed": [
+      "좌석"
+    ]
+  },
+  "R35": {
+    "status": "OK",
+    "expired": [],
+    "disputed": []
+  },
+  "R36": {
+    "status": "REJECT",
+    "expired": [],
+    "disputed": []
+  },
+  "R37": {
+    "status": "REJECT",
+    "expired": [],
+    "disputed": []
+  },
+  "R38": {
+    "status": "REJECT",
+    "expired": [],
+    "disputed": []
+  },
+  "R39": {
+    "status": "REJECT",
+    "expired": [],
+    "disputed": []
+  },
+  "R40": {
+    "status": "HOLD",
+    "expired": [
+      1,
+      3
+    ],
+    "disputed": []
+  }
+}

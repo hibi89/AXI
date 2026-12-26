@@ -1,3 +1,11 @@
+## 2026-12-26 11:40 KST · 최초 접수 기록 대조와 결과 누락 검사
+
+[Python 3.11 ZIP](packaging/AXI-9d525c2.zip) · [사용법](packaging/OFFLINE.md) · [실험 기록](reports/51884942547/summary.md) · [자동 검사](https://github.com/hibi89/AXI/actions/runs/51884942547)
+
+S02·S03·S11·S16·S18·S20. 소스 9d525c22056f11da5f8ef360d8dbe55ec5918d4f, 패키지와 시험 5c0f503c9a4ef7bd90f970595593712a6df4fa3e. ubuntu-24.04 182건 통과·15건 생략, windows-2022 197건 통과. 정상 정산 실행 후 다른 과제의 명세와 해시를 함께 교체했다. 바뀐 과제는 실행 전 거부됐고 audit에서 해당 과제만 submission_mismatch로 보고했다. 복원 도중 강제 종료 회귀 시험도 포함했다.
+
+다음은 S18 분야별 과제 확장이다. 먼저 날짜와 출처가 있는 오프라인 연구 과제의 개발·검증·분리 시험군을 고정한다. 실제 모델, 목표 GPU, 실물 USB와 독립 검수는 미확인이다. 아래는 이전 기록이다.
+
 ## 2026-12-26 11:36 KST · 복원 중 강제 종료와 재시도
 
 [Python 3.11 ZIP](packaging/AXI-db8f532.zip) · [사용법](packaging/OFFLINE.md) · [실험 기록](reports/51884488323/summary.md) · [자동 검사](https://github.com/hibi89/AXI/actions/runs/51884488323)
