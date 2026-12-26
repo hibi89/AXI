@@ -481,7 +481,10 @@ def _claimed(db, run, solve, model, resume, lock, select_model):
             cancelled = current_state(db, run) == "CANCEL_REQUESTED"
             target = "HOLD" if isinstance(exc, (PermissionError, NotImplementedError)) else "FAILED"
             detail = dict(reason=str(exc) if isinstance(exc, (ModelError, RouteHold)) else type(exc).__name__,
+                          attempt_ns=time.perf_counter_ns() - started,
                           usage=model.history if model else [])
+            if model is not None or select_model is not None:
+                detail["model_calls"] = len(detail["usage"])
             if isinstance(exc, RouteHold):
                 detail.update(selection="auto.v1", model_calls=len(detail["usage"]))
             if pipeline and (cancelled or target == "HOLD"):

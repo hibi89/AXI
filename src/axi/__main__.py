@@ -115,6 +115,10 @@ def main(argv=None):
     ctl = commands.add_parser("control")
     ctl.add_argument("action", choices=["pause", "resume", "cancel"])
     ctl.add_argument("run_id")
+    activity_parser = commands.add_parser("activity")
+    activity_parser.add_argument("--limit", type=int, default=50)
+    activity_parser.add_argument("--before", type=int)
+    activity_parser.add_argument("--snapshot", type=int)
     queue = commands.add_parser("queue")
     queue.add_argument("--limit", type=int, default=50)
     queue.add_argument("--before", type=int)
@@ -206,6 +210,11 @@ def main(argv=None):
                       else workspace_authority(expected=args.authority))
             print(json.dumps(result))
             return 0
+        if args.command == "activity":
+            from .audit import activity
+            result = activity(args.limit, before=args.before, snapshot=args.snapshot)
+            print(json.dumps(result))
+            return 0 if result["status"] == "OK" else 3
         if args.command == "queue":
             from .storage import ledger, queue_page
             with ledger() as db:

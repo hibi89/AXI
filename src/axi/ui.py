@@ -115,6 +115,7 @@ class Desk:
         bar_menu.add_cascade(label="계산식 연결", menu=self.pipeline_menu)
         bar_menu.add_command(label="업무 이벤트 추가", command=lambda: self.guard(self.follow_workflow))
         bar_menu.add_command(label="Python 검토", command=lambda: self.guard(self.queue_review))
+        bar_menu.add_command(label="실행 현황", command=lambda: self.guard(self.activity))
         window.configure(menu=bar_menu)
         self.guard(self.refresh)
 
@@ -441,6 +442,9 @@ class Desk:
         if path:
             self.show(Container(bounded(Path(path), MAX_SIZE)).entries)
 
+    def activity(self):
+        self.activity_panel = ActivityPanel(self)
+
     def compare(self):
         items = []
         for path in sorted(Path(".axi/runs").glob("*/summary.md")):
@@ -620,3 +624,118 @@ def start(*, restore=False):
         desk.status.set("복원 완료 · 새 권한 확인값을 별도 보관하세요.")
     window.mainloop()
     return 0
+
+
+class ActivityPanel:
+    labels = {"COMPLETED": "완료", "HOLD": "보류", "FAILED": "실패", "CANCELLED": "취소",
+              "UNVERIFIED": "검수 필요", "QUEUED": "대기", "RUNNING": "실행 중", "PAUSED": "정지",
+              "CANCEL_REQUESTED": "취소 요청", "PAUSE_REQUESTED": "정지 요청", "SUSPENDED": "정지 중",
+              "EVALUATING": "평가 중", "PRECHECK": "사전 검사"}
+    reasons = {"missing_write_grant": "쓰기 권한 없음", "no_approved_expression_or_model": "승인 계산식·모델 없음",
+               "expired": "자료 만료", "disputed": "자료 충돌", "expired_and_disputed": "자료 만료 및 충돌",
+               "settlement_conflict": "정산 금액 충돌", "record_mismatch": "명세·기록·결과물 확인 필요",
+               "other": "원본 기록 확인", "unsupported_contract": "지원하지 않는 명세"}
+
+    def __init__(self, desk):
+        self.desk = desk
+        self.win = tk.Toplevel(desk.window)
+        self.win.title("AXI   /   실행 현황")
+        self.win.geometry("1020x650")
+        self.win.minsize(780, 520)
+        top = tk.Frame(self.win, bg=INK, padx=18, pady=12)
+        top.pack(fill="x")
+        tk.Label(top, text="실행 현황", fg="white", bg=INK, font=("Segoe UI", 15, "bold")).pack(side="left")
+        self.page = tk.StringVar(self.win)
+        tk.Label(top, textvariable=self.page, bg=INK, fg="#82efcf").pack(side="right")
+        body = ttk.Frame(self.win, padding=12)
+        body.pack(fill="both", expand=True)
+        ttk.Label(body, text="현재 페이지의 분야별 집계   ·   시간은 측정된 마지막 시도의 중앙값   ·   — 미기록").pack(anchor="w")
+        self.summary = self.grid(body, [("분야", 180), ("전체", 56), ("완료", 56), ("보류", 56),
+                                        ("실패", 56), ("취소", 56), ("기타", 56), ("검수 필요", 84),
+                                        ("호출 수 (기록 건)", 124), ("ms (측정 건)", 120)], 5)
+        self.focus = tk.BooleanVar(self.win, value=False)
+        nav = ttk.Frame(body)
+        nav.pack(fill="x", pady=8)
+        ttk.Checkbutton(nav, text="보류·실패·검수 필요만", variable=self.focus, command=self.draw).pack(side="left")
+        for title, fn in [("새로고침", self.reset), ("이전", self.previous), ("다음", self.next),
+                          ("작업대에서 열기", self.open)]:
+            ttk.Button(nav, text=title, command=lambda action=fn: desk.guard(action)).pack(side="left", padx=3)
+        self.rows = self.grid(body, [("순번", 65), ("분야", 175), ("상태", 90), ("경로", 84), ("호출", 60),
+                                     ("ms", 96), ("사유", 250)], 7, expand=True)
+        self.rows.bind("<Double-1>", lambda _: desk.guard(self.open))
+        self.rows.bind("<Return>", lambda _: desk.guard(self.open))
+        self.reset()
+
+    @staticmethod
+    def grid(parent, headers, height, expand=False):
+        frame = ttk.Frame(parent)
+        frame.pack(fill="both", expand=expand)
+        columns = [name for name, _ in headers]
+        table = ttk.Treeview(frame, columns=columns, show="headings", height=height, selectmode="browse")
+        for name, size in headers:
+            table.heading(name, text=name)
+            table.column(name, minwidth=size, width=size, anchor="w")
+        for direction, side, fill, view in (("horizontal", "bottom", "x", table.xview),
+                                             ("vertical", "right", "y", table.yview)):
+            bar = ttk.Scrollbar(frame, orient=direction, command=view)
+            bar.pack(side=side, fill=fill)
+            table.configure(**{fill+"scrollcommand": bar.set})
+        table.pack(fill="both", expand=True)
+        return table
+
+    def reset(self):
+        self.load([None], None)
+
+    def previous(self):
+        if len(self.pages) > 1:
+            self.load(self.pages[:-1], self.data["snapshot"])
+
+    def next(self):
+        cursor = self.data["next_before"]
+        if cursor is not None:
+            self.load(self.pages + [cursor], self.data["snapshot"])
+
+    def load(self, pages, snapshot):
+        from .audit import activity
+        data = activity(before=pages[-1], snapshot=snapshot)
+        if data["status"] == "HOLD":
+            self.data = dict(groups=[], items=[], next_before=None, snapshot=0)
+            self.pages = [None]
+            self.draw()
+            self.page.set("자료 확인 불가 · 작업공간 검수 필요")
+            return
+        self.pages, self.data = pages, data
+        self.draw()
+
+    def draw(self):
+        def ms(value):
+            return "—" if value is None else f"{value / 1000000:,.2f}"
+        self.summary.delete(*self.summary.get_children())
+        self.rows.delete(*self.rows.get_children())
+        for group in self.data["groups"]:
+            states = group["states"]
+            counts = [states.get(key, 0) for key in ("COMPLETED", "HOLD", "FAILED", "CANCELLED")]
+            check = states.get("UNVERIFIED", 0)
+            calls = group["model_calls"]
+            self.summary.insert("", "end", values=(group["family"], group["total"], *counts,
+                    group["total"]-sum(counts)-check, check,
+                    f"{calls if calls is not None else '—'} ({group['known_calls']})",
+                    f"{ms(group['median_ns'])} ({group['timed']})"))
+        self.links = {}
+        for item in self.data["items"]:
+            state = item["state"]
+            if self.focus.get() and state not in ("HOLD", "FAILED", "UNVERIFIED"):
+                continue
+            reason = item["reason"]
+            iid = self.rows.insert("", "end", values=(item["seq"], item["family"], self.labels[state],
+                item["route"] or "—", "—" if item["model_calls"] is None else item["model_calls"],
+                ms(item["attempt_ns"]), self.reasons.get(reason, reason or "")))
+            self.links[iid] = item["run_id"]
+        self.page.set(f"{len(self.pages)}쪽   ·   {len(self.links)} / {len(self.data['items'])}건 표시"
+                      + ("   ·   마지막" if self.data["next_before"] is None else ""))
+
+    def open(self):
+        selected = self.rows.selection()
+        if selected and self.links[selected[0]]:
+            self.desk.refresh(self.links[selected[0]])
+            self.desk.window.lift()

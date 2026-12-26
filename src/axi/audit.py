@@ -357,3 +357,117 @@ def pipeline_sizes(db, tables, issue):
         elif info["logical_bytes"] is not None:
             info["logical_bytes"] += count * len(decode_payload(row[0]))
     return info
+
+
+# This view reports receipt outcomes, never inferred correctness. Only display
+# fixed labels. Raw task text, exception messages and artifact content stay local.
+_FAMILIES = ("backend.transform", "backend.settlement", "backend.pipeline",
+             "contract.audit", "qa.python", "frontend.table", "research.evidence", "workflow.events")
+_STATES = ("QUEUED", "PRECHECK", "RUNNING", "PAUSE_REQUESTED", "PAUSED", "SUSPENDED",
+           "CANCEL_REQUESTED", "EVALUATING", "HOLD", "FAILED", "CANCELLED", "COMPLETED")
+_REASONS = ("missing_write_grant", "no_approved_expression_or_model", "unsupported_contract",
+            "approval_changed", "confirmation_changed", "ValueError", "PermissionError",
+            "SyntaxError", "IndentationError", "TabError", "FileNotFoundError", "OSError",
+            "FileExistsError", "NotImplementedError", "TimeoutError", "timeout", "oom",
+            "unavailable", "fallback_unavailable", "local_model_missing_or_ambiguous", "model_pin_mismatch")
+
+
+def activity(limit=50, *, before=None, snapshot=None):
+    from .task import require
+    require(type(limit) is int and 1 <= limit <= 100, "activity page size")
+    for value in (before, snapshot):
+        require(value is None or type(value) is int and 0 <= value < 2**63, "activity cursor")
+    return _inspect(lambda db, root: _activity(db, root, limit, before, snapshot))
+
+
+def _activity(db, root, limit, before, snapshot):
+    from statistics import median
+    from .task import require
+    ceiling = db.execute("SELECT coalesce(max(seq),0) FROM receipts").fetchone()[0]
+    if snapshot is None:
+        snapshot = ceiling
+    if before is None:
+        before = snapshot
+    require(before <= snapshot <= ceiling, "activity cursor")
+    rows = db.execute("""
+        SELECT r.id,r.seq,r.state FROM receipts r WHERE r.seq<=?
+          AND r.seq=(SELECT max(x.seq) FROM receipts x WHERE x.id=r.id AND x.seq<=?)
+        ORDER BY r.seq DESC LIMIT ?
+    """, (before, snapshot, limit+1)).fetchall()
+    items = []
+    for run, seq, state in rows[:limit]:
+        try:
+            item = _activity_item(db, root, run, seq, state)
+        except (ValueError, OSError, KeyError, TypeError, RecursionError, AttributeError, IndexError):
+            item = dict(family="unverified", state="UNVERIFIED", reason="record_mismatch",
+                        route=None, model_calls=None, attempt_ns=None)
+        item.update(seq=seq, run_id=run if _run_id(run) else None)
+        items.append(item)
+    grouped = []
+    for family in sorted({item["family"] for item in items}):
+        group = [item for item in items if item["family"] == family]
+        counts = {s: sum(item["state"] == s for item in group)
+                  for s in sorted({item["state"] for item in group})}
+        calls = [i["model_calls"] for i in group if i["model_calls"] is not None]
+        times = sorted(i["attempt_ns"] for i in group if i["attempt_ns"] is not None)
+        grouped.append(dict(family=family, total=len(group), states=counts,
+                            known_calls=len(calls), model_calls=sum(calls) if calls else None,
+                            timed=len(times), median_ns=median(times) if times else None))
+    return dict(status="CHECK" if any(x["state"] == "UNVERIFIED" for x in items) else "OK",
+                snapshot=snapshot, next_before=rows[limit][1] if len(rows) > limit else None,
+                groups=grouped, items=items)
+
+
+def _run_id(value):
+    return type(value) is str and len(value) == 32 and all(c in "0123456789abcdef" for c in value)
+
+
+def _activity_item(db, root, run, seq, state):
+    from .storage import checked_spec, _directory, _file_info
+    from .task import require, canonical
+    require(_run_id(run) and state in _STATES, "receipt identity")
+    task, _ = checked_spec(db, run)
+    family = task["family"] if task["family"] in _FAMILIES else "other"
+    result = dict(family=family, state=state, reason=None, route=None, model_calls=None, attempt_ns=None)
+    if state not in ("COMPLETED", "HOLD", "FAILED", "CANCELLED"):
+        return result
+    detail = parse(db.execute("SELECT detail FROM receipts WHERE seq=?", (seq,)).fetchone()[0])
+    require(type(detail) is dict, "receipt detail")
+    metrics = detail
+    if "artifact" in detail or state == "COMPLETED":
+        key = detail["artifact"]
+        require(state in ("COMPLETED", "HOLD") and type(key) is str and len(key) == 64
+                and all(c in "0123456789abcdef" for c in key), "artifact")
+        previous = db.execute("SELECT state,detail FROM receipts WHERE id=? AND seq<? "
+                              "ORDER BY seq DESC LIMIT 1", (run, seq)).fetchone()
+        require(previous and previous[0] == "EVALUATING", "evaluation missing")
+        metrics = parse(previous[1])
+        require((metrics.get("decision") == "HOLD") == (state == "HOLD"), "decision")
+        _directory(root / "objects")
+        obj = root / "objects" / key
+        _file_info(obj)
+        raw = bounded(obj, 1048576)
+        value = parse(raw)
+        require(type(value) is dict and digest(value) == key and raw == canonical(value).encode(),
+                "artifact mismatch")
+        if state == "HOLD":
+            reason = "decision_hold"
+            if family == "research.evidence":
+                expired, disputed = bool(value.get("expired")), bool(value.get("disputed"))
+                reason = ("expired_and_disputed" if expired and disputed else "expired" if expired
+                          else "disputed" if disputed else reason)
+            elif family == "backend.settlement" and value.get("status") == "HOLD":
+                reason = "settlement_conflict"
+            result["reason"] = reason
+    elif state in ("HOLD", "FAILED"):
+        reason = detail.get("reason")
+        if type(reason) is str and reason.startswith("fallback_"):
+            reason = reason[9:] if reason[9:] in _REASONS else "fallback_unavailable"
+        result["reason"] = reason if reason in _REASONS else "other"
+    route = metrics.get("route")
+    result["route"] = route if route in ("L0", "L1", "L2", "L3", "L4", "L5", "AXNODE", "PIPELINE") else None
+    for field, source in (("model_calls", metrics), ("attempt_ns", detail)):
+        number = source.get(field)
+        require(number is None or type(number) is int and 0 <= number < 2**63, "receipt metric")
+        result[field] = number
+    return result
