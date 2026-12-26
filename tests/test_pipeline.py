@@ -61,6 +61,58 @@ class Pipeline(unittest.TestCase):
         self.assertEqual({s["name"] for s in info["steps"] if s["reused_run"]}, reused)
         return run
 
+    def switch_back(self, name):
+        old = self.steps[name]
+        inputs = {
+            "goods": ("Sum goods", "sum(prices)", [[{"prices":[n]}, n] for n in range(4)]),
+            "fee": ("Double distance", "distance*2", [[{"distance":n}, 2*n] for n in range(4)]),
+            "finish": ("Add goods and fee", "goods+fee", [[{"goods":n,"fee":1}, n+1] for n in range(4)]),
+        }
+        title, expression, cases = inputs[name]
+        key = self.add(name, title, expression, old["args"], cases)
+        self.assertEqual(key, old["node"])
+        self.assertGreater(self.steps[name]["version"], old["version"])
+        change(key, old["version"], "rollback", "return to original")
+        self.steps[name] = old
+
+    def assert_held_clean(self, run, end, reason):
+        self.assertEqual((end["state"], end["detail"]["reason"]), ("HOLD", reason))
+        self.assertFalse((Path(".axi/workspaces") / run / "out/result.json").exists())
+        with ledger() as db:
+            for table in ("pipeline_values", "pipeline_progress"):
+                self.assertIsNone(db.execute("SELECT 1 FROM "+table+" WHERE run=?", (run,)).fetchone())
+
+    def test_reactivation_lineage(self):
+        self.check_run(38, set())
+        self.check_run(38, set(self.steps))
+        for name, reused in (("goods", {"fee"}), ("fee", {"goods"}), ("finish", {"goods", "fee"})):
+            self.switch_back(name)
+            self.check_run(38, reused)
+            self.check_run(38, set(self.steps))
+            print("PIPELINE_SCOPE", json.dumps(dict(changed=name, reused=sorted(reused), repeat=3)), flush=True)
+
+    def test_reactivation_before_commit(self):
+        from axi.graph import run_pipeline
+        self.check_run(38, set())
+        def race(*args):
+            result = run_pipeline(*args)
+            self.switch_back("finish")
+            return result
+        run = submit(self.spec)
+        with patch("axi.graph.run_pipeline", race):
+            end = automatic(run)["events"][-1]
+        self.assert_held_clean(run, end, "approval_changed")
+        self.check_run(38, {"goods", "fee"})
+
+    def test_reactivation_after_exit(self):
+        from axi.graph import resume_pipeline
+        self.check_run(38, set())
+        run = self.crash()
+        self.switch_back("fee")
+        end = resume_pipeline(run)["events"][-1]
+        self.assert_held_clean(run, end, "pipeline_checkpoint_scope_changed")
+        self.check_run(38, {"goods"})
+
     def test_join(self):
         self.check_run(38, set())
         with patch("axi.expression.Program.run", side_effect=AssertionError("recomputed")):
