@@ -246,14 +246,16 @@ def matches(path, data):
             and info.st_size == len(data) and path.read_bytes() == data)
 
 
-def execute(run, solve, model=None, *, resume=False, lock=None):
+def execute(run, solve, model=None, *, resume=False, lock=None, select_model=None):
+    require(select_model is None or (model is None and not resume and lock is None),
+            "automatic routing cannot override a pinned execution")
     # Keep one connection for this attempt. Each block still commits independently.
     # No transaction is held during solver or model calls.
     with exclusive(run), ledger() as db:
-        return _claimed(db, run, solve, model, resume, lock)
+        return _claimed(db, run, solve, model, resume, lock, select_model)
 
 
-def _claimed(db, run, solve, model, resume, lock):
+def _claimed(db, run, solve, model, resume, lock, select_model):
     with db:
         db.execute("BEGIN IMMEDIATE")
         row = db.execute("SELECT spec,hash FROM tasks WHERE id=?", (run,)).fetchone()
@@ -279,13 +281,15 @@ def _claimed(db, run, solve, model, resume, lock):
         else:
             root.mkdir(mode=0o700)
         from .assets import authorize, materialize
+        if select_model is not None:
+            model = select_model(task["family"])
         if model is not None and task["input_refs"]:
             raise PermissionError("asset not approved for model input")
         with db:
             gate(db, run)
             prepared, asset_lock = materialize(db, task)
         before = time.perf_counter_ns()
-        result, metrics = solve(prepared)
+        result, metrics = solve(prepared, model) if select_model is not None else solve(prepared)
         metrics["solve_ns"] = time.perf_counter_ns() - before
         if asset_lock:
             metrics["asset_lock"] = asset_lock
@@ -330,7 +334,7 @@ def _claimed(db, run, solve, model, resume, lock):
             if isinstance(exc, RouteHold):
                 detail.update(selection="auto.v1", model_calls=len(detail["usage"]))
             record(db, run, "CANCELLED" if cancelled else target, detail)
-        if not cancelled and not isinstance(exc, RouteHold):
+        if not cancelled and not isinstance(exc, RouteHold) and not (select_model is not None and target == "HOLD"):
             raise
     return report(run)
 

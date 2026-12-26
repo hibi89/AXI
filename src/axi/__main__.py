@@ -31,16 +31,13 @@ def solve(task, model=None, supplied=None):
 
 def automatic(run_id, fallback=""):
     """Keep deterministic work independent of model inventory and availability."""
-    from .storage import ledger, RouteHold
+    from .storage import RouteHold
     from .backend import check_contract, apply, compile_plan
-    with ledger() as db:
-        row = db.execute("SELECT spec,hash FROM tasks WHERE id=?", (run_id,)).fetchone()
-        require(row and digest(parse(row[0])) == row[1], "unknown or changed task")
-        family = parse(row[0])["family"]
-    model = Ollama(fallback, limit=1) if fallback and family == "backend.transform" else None
+    def select(family):
+        return Ollama(fallback, limit=1) if fallback and family == "backend.transform" else None
 
-    def choose(task):
-        require(task["family"] == family, "task family changed")
+    def choose(task, model):
+        family = task["family"]
         if "scratch-write" not in task["approved_capabilities"]:
             raise RouteHold("missing_write_grant")
         if family == "backend.settlement":
@@ -62,7 +59,7 @@ def automatic(run_id, fallback=""):
         metrics.update(selection="auto.v1", selection_reason=reason)
         return value, metrics
 
-    return execute(run_id, choose, model)
+    return execute(run_id, choose, select_model=select)
 
 
 def main(argv=None):

@@ -40,8 +40,7 @@ class Automatic(unittest.TestCase):
             self.assertEqual(result[-2]["detail"]["asset_lock"]["version"], 1)
             withdraw("rates", 1)
             run = submit(task)
-            with self.assertRaises(PermissionError):
-                automatic(run, "absent")
+            self.assertEqual(automatic(run, "absent")["events"][-1]["state"], "HOLD")
             self.assertEqual(report(run)["events"][-1]["state"], "HOLD")
 
     def test_approved_first(self):
@@ -86,3 +85,43 @@ class Automatic(unittest.TestCase):
         held = automatic(submit(fixture("cart")))["events"][-1]
         self.assertEqual(held["state"], "HOLD")
         self.assertEqual(held["detail"]["reason"], "no_approved_expression_or_model")
+
+    def test_paired_public_routes(self):
+        import time
+        from axi.bench import cases
+        from axi.evaluate import grade
+        from axi.model import Ollama
+
+        def fixture_transport(payload, timeout):
+            case = json.loads(payload["prompt"].split("Input: ", 1)[1])
+            key = ["vendor", "receipt"] if case["identity"] == "vendor_receipt" else ["receipt"]
+            plan = dict(key=key, duplicate="once", conflict="hold")
+            return dict(done=True, response=json.dumps(plan))
+
+        rows = []
+        with patch("axi.model.http.client.HTTPConnection", side_effect=AssertionError("network")):
+            for index, (split, number, case) in enumerate(cases()):
+                task = dict(fixture("settlement"), case=case)
+                row = dict(split=split, number=number)
+                for mode in (("auto", "fixture") if index % 2 else ("fixture", "auto")):
+                    run = submit(task)
+                    start = time.perf_counter_ns()
+                    if mode == "auto":
+                        trace = automatic(run, "absent")["events"]
+                    else:
+                        model = Ollama("fixture", transport=fixture_transport)
+                        trace = execute(run, lambda t: solve(t, model), model)["events"]
+                    elapsed = time.perf_counter_ns() - start
+                    metrics, last = trace[-2:]
+                    calls = metrics["detail"]["model_calls"]
+                    self.assertEqual(calls, int(mode == "fixture"))
+                    key = last["detail"]["artifact"]
+                    result = json.loads((Path(".axi/objects") / key).read_bytes())
+                    self.assertTrue(grade(case, result)["correct"])
+                    self.assertEqual(last["state"], "HOLD" if result["status"] == "HOLD" else "COMPLETED")
+                    row[mode] = [elapsed, calls, key]
+                    row["status"] = last["state"]
+                self.assertEqual(row["auto"][2], row["fixture"][2])
+                rows.append(row)
+                print("AUTO_ROUTE", json.dumps(row), flush=True)
+        self.assertEqual(len(rows), 40)
