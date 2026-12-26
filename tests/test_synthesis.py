@@ -265,8 +265,9 @@ class ConsecutiveRepair(RepairWorkspace):
             before = workspace_authority()
             for invalid in (None, failed[::-1], failed[:-1], CHAIN["refresh"],
                             failed[:-1]+[[failed[-1][0], 999]]):
-                with self.assertRaises(ValueError):
-                    repair(*args, failed_checks=invalid)
+                held = repair(*args, failed_checks=invalid)
+                reason = "failed_checks_required" if invalid is None else "failed_checks_mismatch"
+                self.assertEqual(held, dict(status="HOLD", reason=reason))
             proposal = repair(*args, failed_checks=failed)
             self.assertEqual(proposal["status"], "PROPOSED", proposal)
             self.assertEqual(workspace_authority(), before)
@@ -274,8 +275,9 @@ class ConsecutiveRepair(RepairWorkspace):
             calls += proposal["model_calls"]
             probes.append(dict(n=proposal["total"], candidates=len(proposal["candidates"]),
                                eligible=proposal["eligible"], ns=proposal["search_ns"]))
-            with self.assertRaises(ValueError):
-                repair(*args, failed_checks=failed[::-1], approve=proposal["evidence"])
+            stale = repair(*args, failed_checks=failed[::-1], approve=proposal["evidence"])
+            self.assertEqual(stale, dict(status="HOLD", reason="failed_checks_mismatch"))
+            self.assertEqual(workspace_authority(), before)
             saved = repair(*args, failed_checks=failed, approve=proposal["evidence"])
             self.assertEqual(saved["version"], version+1)
             draft = (node, version+1)

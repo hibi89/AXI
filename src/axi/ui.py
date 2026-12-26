@@ -618,7 +618,12 @@ class ExperienceManager:
                 proposal = repair(*args, **evidence)
                 self.display(proposal)
                 if proposal["status"] != "PROPOSED":
-                    self.status.set("후보 보류 · " + proposal.get("reason", "원본과 반례 확인 필요"))
+                    reason = proposal.get("reason", "원본과 반례 확인 필요")
+                    reasons = {"failed_checks_required": "격리 당시 재검증 묶음을 선택하세요.",
+                               "failed_checks_mismatch": "재검증 파일의 내용과 순서를 확인하세요.",
+                               "unexpected_failed_checks": "개별 실행의 정답 파일을 선택하세요.",
+                               "repair_suite_limit": "두 묶음 합계가 48쌍을 넘었습니다."}
+                    self.status.set("후보 보류 · " + reasons.get(reason, reason))
                     return
                 if not messagebox.askyesno("수정 초안 저장",
                         f"조건을 통과한 후보 1개 · {proposal['total']}건 대조\n"

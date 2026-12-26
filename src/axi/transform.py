@@ -547,6 +547,10 @@ def _mutations(expression):
                 yield name, ast.unparse(tree)
 
 
+class _RepairInputError(Exception):
+    """Expected caller error, separate from a damaged ledger."""
+
+
 def _repair_context(db, node, version, original, corrections, failed_checks):
     from .storage import _binding
     body = read(db, node, version)
@@ -571,15 +575,18 @@ def _repair_context(db, node, version, original, corrections, failed_checks):
                      "AND action='quarantined' ORDER BY seq DESC LIMIT 1", (node, version)).fetchone()
     failure = parse(raw[0])
     if failure.get("action") == "revalidate":
-        require(not corrections and type(failed_checks) is list and 3 <= len(failed_checks) <= 45,
-                "supply the failed revalidation suite")
+        if corrections or type(failed_checks) is not list:
+            raise _RepairInputError("failed_checks_required")
+        if len(failed_checks) + len(original) > 48:
+            raise _RepairInputError("repair_suite_limit")
         require(failure["checker"] == EVALUATOR and failure["version_digest"] == digest(body)
-                and failure["original_digest"] == evidence["suite_digest"]
-                and failure["suite_digest"] == digest(failed_checks)
-                and failure["n"] == len(failed_checks), "failed revalidation mismatch")
+                and failure["original_digest"] == evidence["suite_digest"], "revalidation history")
+        if failure["suite_digest"] != digest(failed_checks) or failure["n"] != len(failed_checks):
+            raise _RepairInputError("failed_checks_mismatch")
         cases = original + failed_checks
     else:
-        require(failed_checks is None, "no failed revalidation")
+        if failed_checks is not None:
+            raise _RepairInputError("unexpected_failed_checks")
         cases = corrected_probes(db, body, original, corrections)
     require(len(cases) <= 48, "repair suite limit")
     pairs = {digest(x): digest([x,y]) for x,y in cases}
@@ -632,12 +639,22 @@ def _search_repairs(db, node, version, original, corrections, failed_checks):
 def repair(node, version, original, corrections=(), *, failed_checks=None, approve=None):
     from .audit import _inspect
     started = time.perf_counter_ns()
-    proposal = _inspect(lambda db, root: _search_repairs(db, node, version, original, corrections, failed_checks))
+    def preview(db, root):
+        try:
+            return _search_repairs(db, node, version, original, corrections, failed_checks)
+        except _RepairInputError as exc:
+            return dict(status="HOLD", reason=str(exc))
+
+    proposal = _inspect(preview)
     if approve is None or proposal["status"] != "PROPOSED":
         return proposal
     require(proposal["evidence"] == approve, "proposal changed")
     with registry() as db:
-        old, _, _, _, pairs, excluded, stamp = _repair_context(db, node, version, original, corrections, failed_checks)
+        try:
+            old, _, _, _, pairs, excluded, stamp = _repair_context(
+                db, node, version, original, corrections, failed_checks)
+        except _RepairInputError as exc:
+            raise ValueError("repair state changed") from exc
         text = proposal["expression"]
         require(digest([stamp, text]) == approve, "repair state changed")
         number = db.execute("SELECT max(version)+1 FROM versions WHERE node=?", (node,)).fetchone()[0]
