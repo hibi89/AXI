@@ -103,7 +103,7 @@ run("settlement")
             def cli(*args,code=0):
                 return invoke(DRIVER,*args,code=code)
             self.assertEqual(cli("report","--run",pending)["events"][-1]["state"],"RUNNING")
-            cli("experience","promote",key,"2","--reason","changed")
+            cli("experience","rollback",key,"2","--reason","changed")
             cli("experience","rollback",key,"1","--reason","restored")
             held = cli("node","run",path,pending,"--resume",code=3)
             self.assertEqual(held,{"status":"HOLD","reason":"node_activation_changed"})
