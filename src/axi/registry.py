@@ -197,26 +197,46 @@ def _rank(query,body,status):
     return None
 
 
-def search(term):
+def _search(term, *, compact):
+    """Read the latest action and body together. Keep sparse selections small."""
     query = _fold(term)
     with registry() as db:
-        rows = db.execute("SELECT node,version FROM versions ORDER BY node,version").fetchall()
+        rows = db.execute("""
+            WITH latest AS (
+                SELECT node, version, max(seq) AS seq
+                FROM changes GROUP BY node, version
+            )
+            SELECT v.node,v.version,v.body,v.hash,c.action
+            FROM versions AS v
+            LEFT JOIN latest AS l ON l.node=v.node AND l.version=v.version
+            LEFT JOIN changes AS c ON c.seq=l.seq
+            ORDER BY v.node,v.version""")
         results = []
-        for node, version in rows:
-            body = read(db, node, version)
-            status = state(db, node, version)
+        for node, version, raw, checksum, status in rows:
+            body = parse(raw)
+            require(digest(body) == checksum, "version digest")
+            require(body["node"] == node and type(body["version"]) is int
+                    and body["version"] == version, "version identity")
+            require(status is not None, "no state")
             rank = _rank(query,body,status)
-            if rank is not None:
-                results.append((rank,dict(body, status=status, sha256=digest(body))))
-        return [item for _,item in sorted(results,key=lambda row:row[0])]
+            if rank is None:
+                continue
+            if compact:
+                body = {key:body[key] for key in ("node","name","version","family")}
+            results.append((rank,dict(body, status=status, sha256=checksum)))
+        results.sort(key=lambda row: row[0])
+        return [item for _,item in results]
+
+
+def search(term):
+    return _search(term, compact=False)
 
 
 def discover(term):
     """A choice list only. No authority to invoke or activate any candidate."""
-    hits = search(term)
+    hits = _search(term, compact=True)
     status = "CHOOSE" if len(hits)>1 else "FOUND" if hits else "NO_MATCH"
-    return dict(status=status, count=len(hits), candidates=[
-        {k:r[k] for k in ("node","name","version","family","status","sha256")} for r in hits])
+    return dict(status=status, count=len(hits), candidates=hits)
 
 
 def assess(node, version, checksum, task):
