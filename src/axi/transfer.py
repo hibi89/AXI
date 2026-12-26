@@ -170,7 +170,9 @@ def export_table(run):
     with ledger() as db:
         raw, expected = db.execute("SELECT spec,hash FROM tasks WHERE id=?", (run,)).fetchone()
     spec = validate(parse(raw))
-    require(spec["family"] in ("frontend.table", "qa.python") and digest(spec) == expected ==
+    allowed = (spec["family"] == "frontend.table" or
+               (spec["family"] == "qa.python" and spec["evaluator_version"] == "qa.python.v2"))
+    require(allowed and digest(spec) == expected ==
             events[0]["detail"]["task_digest"], "table contract")
     result, _ = solve_domain(spec)
     key = digest(result)
