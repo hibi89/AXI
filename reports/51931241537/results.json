@@ -1,0 +1,104 @@
+{
+ "zip": "2acf86985eb48f37f3d03db63c16941579d4fba3c19ff2a7e4a4879bfce3bf3d",
+ "results": [
+  {
+   "stage": "portable",
+   "head": "e85e6c3f55d3f1a618f48ffce3e35e52922ff0e3",
+   "run_id": 51931049907,
+   "samples": [
+    {
+     "id": 160559922222,
+     "runner": "ubuntu-24.04",
+     "count": 415,
+     "passed": 370,
+     "seconds": 157.165,
+     "skipped": 45,
+     "failures": [],
+     "archive": "2acf86985eb48f37f3d03db63c16941579d4fba3c19ff2a7e4a4879bfce3bf3d",
+     "folder": [],
+     "prelaunch": []
+    },
+    {
+     "id": 160559922512,
+     "runner": "windows-2022",
+     "count": 415,
+     "passed": 414,
+     "seconds": 498.495,
+     "skipped": 1,
+     "failures": [],
+     "archive": "2acf86985eb48f37f3d03db63c16941579d4fba3c19ff2a7e4a4879bfce3bf3d",
+     "folder": [
+      {
+       "status": "VERIFIED",
+       "inventory": "4a7d8fed891df11891428af242c04488fbca3ffdcb4a33ba2f203c7d56486ba4",
+       "files": 1642,
+       "bundle": "2acf86985eb48f37f3d03db63c16941579d4fba3c19ff2a7e4a4879bfce3bf3d",
+       "python": "3.11.9",
+       "modules": 158,
+       "basic": 5,
+       "desktop": "PASS",
+       "database": "PASS",
+       "model_calls": 0,
+       "tamper_holds": 4,
+       "bytes": 36813798
+      }
+     ],
+     "prelaunch": []
+    }
+   ]
+  },
+  {
+   "stage": "power",
+   "head": "81d77dbcaefef66d6a40830451d6c45d7f36408d",
+   "run_id": 51931241537,
+   "samples": [
+    {
+     "id": 160560525002,
+     "runner": "windows-2022",
+     "count": 416,
+     "passed": 415,
+     "seconds": 412.159,
+     "skipped": 1,
+     "failures": [],
+     "archive": "2acf86985eb48f37f3d03db63c16941579d4fba3c19ff2a7e4a4879bfce3bf3d",
+     "folder": [
+      {
+       "status": "VERIFIED",
+       "inventory": "4a7d8fed891df11891428af242c04488fbca3ffdcb4a33ba2f203c7d56486ba4",
+       "files": 1642,
+       "bundle": "2acf86985eb48f37f3d03db63c16941579d4fba3c19ff2a7e4a4879bfce3bf3d",
+       "python": "3.11.9",
+       "modules": 158,
+       "powershell": 1642,
+       "basic": 5,
+       "desktop": "PASS",
+       "database": "PASS",
+       "model_calls": 0,
+       "tamper_holds": 4,
+       "bytes": 36813798
+      }
+     ],
+     "prelaunch": [
+      {
+       "holds": 8,
+       "junctions": 2,
+       "kept": true
+      }
+     ]
+    },
+    {
+     "id": 160560525168,
+     "runner": "ubuntu-24.04",
+     "count": 416,
+     "passed": 370,
+     "seconds": 175.69,
+     "skipped": 46,
+     "failures": [],
+     "archive": "2acf86985eb48f37f3d03db63c16941579d4fba3c19ff2a7e4a4879bfce3bf3d",
+     "folder": [],
+     "prelaunch": []
+    }
+   ]
+  }
+ ]
+}

@@ -1,3 +1,9 @@
+## 2026-12-26 19:04 KST · Windows 휴대 폴더 이동과 실행 전 대조
+
+[실험 결과](reports/51931241537/summary.md) · [Actions](https://github.com/hibi89/AXI/actions/runs/51931241537) · [사용법](docs/offline/PORTABLE.md) · [일반 Python ZIP](packaging/AXI-daffce3.zip)
+
+최종 시험 81d77dbcaefef66d6a40830451d6c45d7f36408d. windows-2022 415건 통과·1건 생략, ubuntu-24.04 370건 통과·46건 생략. 표준 Windows 실행기에서 Python 3.11.9 및 Tk를 넣은 개인용 폴더를 만들어 이동했다. 실행 전 PowerShell로 파일 1642개를 대조하고 이동한 폴더에서 기본 다섯 과제와 SQLite, Tk를 확인했다. 일반 ZIP에는 런타임이 없다. 실제 USB·별도 PC·재부팅·모델·GPU 및 [최종 인수](docs/ACCEPTANCE_QUEUE.md)는 별도다.
+
 ## 2026-12-26 19:01 KST · 오프라인 사본의 재검증 실패 대조
 
 [실험 기록](reports/51930991262/summary.md) · [Actions](https://github.com/hibi89/AXI/actions/runs/51930991262) · [Python 3.11 ZIP](packaging/AXI-daffce3.zip)
