@@ -1,3 +1,9 @@
+## 2026-12-26 18:24 KST · AX ZERO 방식으로 찾은 계산식을 AXNODE로 옮겨 실행
+
+[실험 기록](reports/51927033111/summary.md) · [Actions](https://github.com/hibi89/AXI/actions/runs/51927033111) · [Python 3.11 ZIP](packaging/AXI-7f1c6e3.zip)
+
+소스 7f1c6e3b0f0326db5d274ed36a952918c2c65d78, 패키지와 시험 2e58151b81facd1915de6629c6b4af202f6af060. windows-2022 390건 통과·1건 생략, ubuntu-24.04 355건 통과·36건 생략. experience induce가 제한된 계산식 12개를 대조한다. 세 훈련 예제로 후보를 찾고 네 검증 예제와 별도 승격을 거친 뒤 각 실행기에서 새 장바구니 12개를 세 경로로 검증했다. 첫 실행 비용 중복도 수정했다. 다음은 [작업대 자원 점검](docs/offline/resources-v1.md)이다. 실모델, 실제 GTX 1050 Ti, 물리적 망 분리와 USB, 독립 감사는 미확인이다. [인수 작업표](docs/ACCEPTANCE_QUEUE.md)를 기준으로 2026-12-26 21:00 KST 중간점검 후에도 개발한다.
+
 ## 2026-12-26 18:03 KST · S05·S07·S17 · 모델을 호출하지 못한 과제의 집계 수정
 
 [실험 기록](reports/51924940884/summary.md) · [Actions](https://github.com/hibi89/AXI/actions/runs/51924940884) · [Python 3.11 ZIP](packaging/AXI-2a1d8fc.zip)
