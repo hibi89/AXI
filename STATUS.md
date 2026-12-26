@@ -1,3 +1,11 @@
+## 2026-12-26 11:19 KST · 장기 실행 기록과 중간값 저장
+
+[Python 3.11 ZIP](packaging/AXI-7cdffd2.zip) · [사용법](packaging/OFFLINE.md) · [측정 결과](reports/51882645540/summary.md) · [자동 검사](https://github.com/hibi89/AXI/actions/runs/51882645540)
+
+S03·S14·S19·S20. 소스 7cdffd2b9597d44996adf4a59041a7f261571e40, 보관 3e1f51a297517057cbf60e0e8352dce159cc5319. Windows Server 2022 181건 통과, Ubuntu 24.04 167건 통과·14건 생략. 작업대와 queue 명령은 한 번에 50건씩 조회한다. audit의 pipeline_storage에서 연결 계산의 중간값 크기와 공유 개수를 확인할 수 있다. 이전 인라인 기록은 그대로 읽는다.
+
+다음은 장기 누적된 저장소를 외부 원본 목록과 대조해 사본 이동 전후의 누락·손상을 점검하는 시험이다. 실제 모델과 목표 GPU, 실물 이동 장치, 장시간 운전 및 독립 검수는 미확인이다. 아래는 이전 기록이다.
+
 ## 2026-12-26 11:08 KST · 강제 종료된 연결 작업 복구
 
 [Python 3.11 ZIP](packaging/AXI-7d29308.zip) · [복구 명령과 작업대](packaging/OFFLINE.md) · [강제 종료 실험](reports/51881524055/summary.md) · [GitHub Actions](https://github.com/hibi89/AXI/actions/runs/51881524055)

@@ -1,0 +1,122 @@
+[
+  {
+    "job": 160405390808,
+    "platform": "check (ubuntu-24.04)",
+    "before": 160404251930,
+    "old": {
+      "inline1": 561152,
+      "shared1": 73728,
+      "inline128": 561152,
+      "shared128": 671744
+    },
+    "pairs": [
+      {
+        "page": 1034288,
+        "old": 22846119
+      },
+      {
+        "old": 22921830,
+        "page": 1078611
+      },
+      {
+        "page": 1008302,
+        "old": 22667827
+      },
+      {
+        "old": 22363494,
+        "page": 1100332
+      },
+      {
+        "page": 995134,
+        "old": 22424815
+      },
+      {
+        "old": 22459115,
+        "page": 1070297
+      },
+      {
+        "page": 1006138,
+        "old": 22461803
+      },
+      {
+        "old": 22494247,
+        "page": 1070115
+      }
+    ],
+    "storage": {
+      "inline1": 561152,
+      "shared1": 73728,
+      "packed1": 73728,
+      "inline128": 561152,
+      "shared128": 610304,
+      "packed128": 192512
+    },
+    "pkg": {
+      "values": 3,
+      "references": 3,
+      "shared_objects": 1,
+      "logical_bytes": 6003,
+      "stored_bytes": 860
+    }
+  },
+  {
+    "job": 160405391139,
+    "platform": "check (windows-2022)",
+    "before": 160404252356,
+    "old": {
+      "inline1": 561152,
+      "shared1": 73728,
+      "inline128": 561152,
+      "shared128": 671744
+    },
+    "pairs": [
+      {
+        "page": 1159300,
+        "old": 26735300
+      },
+      {
+        "old": 26432700,
+        "page": 1332300
+      },
+      {
+        "page": 1298400,
+        "old": 26184300
+      },
+      {
+        "old": 26307400,
+        "page": 1301600
+      },
+      {
+        "page": 1162600,
+        "old": 26179200
+      },
+      {
+        "old": 26307800,
+        "page": 1298000
+      },
+      {
+        "page": 1252700,
+        "old": 26109600
+      },
+      {
+        "old": 25873700,
+        "page": 1275600
+      }
+    ],
+    "storage": {
+      "inline1": 561152,
+      "shared1": 73728,
+      "packed1": 73728,
+      "inline128": 561152,
+      "shared128": 610304,
+      "packed128": 192512
+    },
+    "pkg": {
+      "values": 3,
+      "references": 3,
+      "shared_objects": 1,
+      "logical_bytes": 6003,
+      "stored_bytes": 860
+    }
+  }
+]
