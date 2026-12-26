@@ -771,7 +771,7 @@ def _verify_db(db, expected):
             db.execute("PRAGMA foreign_key_check").fetchone() is None, "ledger damaged")
 
 
-def snapshot_create():
+def _snapshot_manifest(folder, *, compare_only=False):
     from contextlib import closing
     root = Path(".axi")
     _directory(root)
@@ -781,7 +781,6 @@ def snapshot_create():
         item = root / (path.name + suffix)
         if os.path.lexists(item):
             _file_info(item)
-    folder = Path("AXI-backup-" + uuid.uuid4().hex)
     data = folder / "data"
     uri = path.resolve().as_uri()
     with closing(sqlite3.connect(uri+"?mode=rw", uri=True, timeout=2)) as guard:
@@ -790,7 +789,7 @@ def snapshot_create():
         authority = _authority(guard, _binding(guard))
         folder.mkdir(mode=0o700)
         data.mkdir(mode=0o700)
-        before = _tree(root, data, workspace=True)
+        before = _tree(root, None if compare_only else data, workspace=True)
         dest = data / path.name
         with closing(sqlite3.connect(uri+"?mode=ro", uri=True)) as source, \
                 closing(sqlite3.connect(dest)) as out:
@@ -799,8 +798,27 @@ def snapshot_create():
             _verify_db(out, authority)
         require(before == _tree(root, workspace=True), "source changed during backup")
         before["files"][path.name] = _copy_checked(dest)
-        require(before == _tree(data), "snapshot copy mismatch")
-    manifest = dict(format="axi-snapshot-v1", authority=authority, **before)
+        if not compare_only:
+            require(before == _tree(data), "snapshot copy mismatch")
+    return dict(format="axi-snapshot-v1", authority=authority, **before)
+
+
+def departure_check(evidence, authority):
+    """Compare the original workspace to a separately retained outbound receipt."""
+    from tempfile import TemporaryDirectory
+    with TemporaryDirectory(prefix="AXI-compare-", dir=".") as scratch:
+        manifest = _snapshot_manifest(Path(scratch) / "probe", compare_only=True)
+        if manifest["authority"] != authority:
+            raise RestoreHold("departure_authority_mismatch")
+        if digest(manifest) != evidence:
+            raise RestoreHold("departure_contents_mismatch")
+        return dict(status="UNCHANGED", files=len(manifest["files"]))
+
+
+def snapshot_create():
+    folder = Path("AXI-backup-" + uuid.uuid4().hex)
+    manifest = _snapshot_manifest(folder)
+    authority = manifest["authority"]
     raw = canonical(manifest).encode()
     require(len(raw) <= 16 << 20, "snapshot inventory size")
     with (folder / "inventory.json").open("xb") as stream:
@@ -808,7 +826,7 @@ def snapshot_create():
         stream.flush()
         os.fsync(stream.fileno())
     return dict(status="CREATED", folder=str(folder), evidence=digest(manifest), authority=authority,
-                files=len(before["files"]), bytes=sum(row[0] for row in before["files"].values()))
+                files=len(manifest["files"]), bytes=sum(row[0] for row in manifest["files"].values()))
 
 
 def snapshot_check(folder, evidence, authority, *, restore=False):

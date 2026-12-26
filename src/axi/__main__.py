@@ -119,6 +119,9 @@ def main(argv=None):
     commands = cli.add_subparsers(dest="command", required=True)
     snapshots = commands.add_parser("snapshot").add_subparsers(dest="snapshot_action", required=True)
     snapshots.add_parser("create")
+    departure = snapshots.add_parser("departure-check")
+    departure.add_argument("--evidence", required=True)
+    departure.add_argument("--authority", required=True)
     for action in ("verify", "restore"):
         operation = snapshots.add_parser(action)
         operation.add_argument("folder", type=Path)
@@ -300,11 +303,15 @@ def main(argv=None):
             print(json.dumps(result, ensure_ascii=not sys.stdout.isatty()))
             return 3 if result["status"] == "HOLD" else 0
         if args.command == "snapshot":
-            from .storage import snapshot_create, snapshot_check
+            from .storage import snapshot_create, snapshot_check, departure_check
             try:
-                result = (snapshot_create() if args.snapshot_action == "create" else
-                          snapshot_check(args.folder, args.evidence, args.authority,
-                                         restore=args.snapshot_action == "restore"))
+                if args.snapshot_action == "create":
+                    result = snapshot_create()
+                elif args.snapshot_action == "departure-check":
+                    result = departure_check(args.evidence, args.authority)
+                else:
+                    result = snapshot_check(args.folder, args.evidence, args.authority,
+                                            restore=args.snapshot_action == "restore")
             except (ValueError, OSError, sqlite3.Error, RecursionError, KeyError, TypeError) as exc:
                 print(json.dumps(dict(status="HOLD", reason=str(exc) if isinstance(exc, RestoreHold)
                                       else "snapshot_check_failed")))

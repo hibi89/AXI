@@ -10,7 +10,7 @@ from unittest.mock import patch
 
 from axi.__main__ import main
 from axi.registry import extract, verify, change
-from axi.storage import (RestoreHold, report, snapshot_create, snapshot_check, submit,
+from axi.storage import (RestoreHold, report, departure_check, snapshot_create, snapshot_check, submit,
                          workspace_authority, execute)
 from axi.backend import solve_settlement
 
@@ -36,6 +36,47 @@ class Snapshots(unittest.TestCase):
     def make(self):
         proof = snapshot_create()
         return self.source/proof["folder"], proof["evidence"], proof["authority"]
+
+    def test_departure_receipt(self):
+        _, evidence, authority = self.make()
+        folders = set(Path.cwd().iterdir())
+        for _ in range(2):
+            self.assertEqual(departure_check(evidence, authority)["status"], "UNCHANGED")
+        with self.assertRaisesRegex(RestoreHold, "departure_contents_mismatch"):
+            departure_check("0"*64, authority)
+        with self.assertRaisesRegex(RestoreHold, "departure_authority_mismatch"):
+            departure_check(evidence, "0"*64)
+        self.assertEqual(folders, set(Path.cwd().iterdir()))
+        change(self.name, 1, "revoke", "synthetic")
+        with self.assertRaisesRegex(RestoreHold, "departure_authority_mismatch"):
+            departure_check(evidence, authority)
+
+    def test_departure_wal(self):
+        with contextlib.closing(sqlite3.connect(".axi/store.sqlite")) as reader:
+            reader.execute("BEGIN")
+            reader.execute("SELECT count(*) FROM tasks").fetchone()
+            _, evidence, authority = self.make()
+            self.assertEqual(departure_check(evidence, authority)["status"], "UNCHANGED")
+            submit(self.spec)
+            self.assertGreater(Path(".axi/store.sqlite-wal").stat().st_size, 0)
+            self.assertEqual(workspace_authority()["authority"], authority)
+            with self.assertRaisesRegex(RestoreHold, "departure_contents_mismatch"):
+                departure_check(evidence, authority)
+
+    def test_departure_file(self):
+        extra = Path(".axi/note.txt")
+        extra.write_bytes(b"before")
+        _, evidence, authority = self.make()
+        extra.write_bytes(b"during")
+        with self.assertRaisesRegex(RestoreHold, "departure_contents_mismatch"):
+            departure_check(evidence, authority)
+        extra.unlink()
+        with self.assertRaisesRegex(RestoreHold, "departure_contents_mismatch"):
+            departure_check(evidence, authority)
+        with patch("axi.storage._verify_db", side_effect=ValueError("stop")):
+            with self.assertRaisesRegex(ValueError, "stop"):
+                departure_check(evidence, authority)
+        self.assertFalse(list(Path(".").glob("AXI-compare-*")))
 
     def test_wal_copy(self):
         with contextlib.closing(sqlite3.connect(".axi/store.sqlite")) as reader:
