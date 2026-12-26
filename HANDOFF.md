@@ -1,3 +1,11 @@
+## 2026-12-26 10:03 KST · 이동한 작업공간의 권한 확인
+
+[연구용 ZIP](packaging/AXI-755c1fe.zip) · [사용법](packaging/OFFLINE.md) · [복원 절차](docs/COLD_RESTORE.md) · [검증 기록](reports/51874551724/summary.md)
+
+소스 755c1fe879e7fd09f2a634e7de938afaeef532cd, 보관 d8cc818b4f7af3c3735d184931d9393c4731f459. Windows Server 2022 113건 통과. Ubuntu 24.04 104건 통과·9건 생략. Python 3.11이 필요하다. 기존 원장 사용자는 신뢰하는 원본에서만 작업공간 메뉴의 구버전 원본 등록을 수행한다. 사본은 별도 보관한 최신 확인값과 사용자 승인이 필요하다. 옛 확인값과 해당 시점의 사본만으로는 이후 철회를 감지할 수 없다.
+
+다음은 입력 크기별 비용 비교와 모델 호출 절감의 검증이다. 실모델·목표 GPU·장시간 운전·미지 과제·독립 검수는 미완료다. 아래는 이전 기록이다.
+
 ## 2026-12-26 09:57 KST · 모델 고정과 복원
 
 [연구용 ZIP](packaging/AXI-43c37f8.zip) · [기본 사용법](packaging/OFFLINE.md) · [복원 절차](docs/COLD_RESTORE.md) · [검증 보고서](reports/51873967880/summary.md)
