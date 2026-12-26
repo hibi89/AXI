@@ -331,7 +331,7 @@ def induce(task, examples, approve=None):
         if key in pairs:
             return dict(status="HOLD", reason="duplicate_example")
         pairs[key] = digest(pair)
-    if digest(task["case"]) not in pairs or len({y for _, y in examples}) < 2:
+    if digest(task["case"]) not in pairs:
         return dict(status="HOLD", reason="insufficient_examples")
     names = {kind: name for name, kind in schema.items()}
     number = names["int"]
@@ -341,10 +341,21 @@ def induce(task, examples, approve=None):
         candidates.extend([base, f"{base}+{number}", f"{base}-{number}",
                            f"max(0,{base}-{number})", f"{base}*{number}", f"min({base},{number})"])
     matches = [expr for expr in candidates if not score(Program(expr), examples)[1]]
+    if len({y for _, y in examples}) < 2:
+        # One repeated answer cannot justify promotion, even with a single match.
+        hold = dict(status="HOLD", reason="insufficient_examples",
+                    candidates=len(candidates), matches=len(matches), model_calls=0)
+        if matches and len(examples) < 32:
+            for items, value in (([2,3],4),([1],2)):
+                case = {names["list"]:items, names["int"]:value}
+                if digest(case) not in pairs:
+                    hold["next_input"] = case
+                    break
+        return hold
     if len(matches) != 1:
         hold = dict(status="HOLD", reason="ambiguous_rule" if matches else "no_matching_rule",
                     candidates=len(candidates), matches=len(matches), model_calls=0)
-        if matches:
+        if matches and len(examples) < 32:
             example = _separating_input(names, matches, pairs)
             if example is not None:
                 hold["next_input"] = example

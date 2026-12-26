@@ -1312,7 +1312,10 @@ class RuleLesson:
             self.feedback.set(f"예제 {n}개 · {result['candidates']}개 식 중 1개 일치 · 별도 검증 필요\n" + result["plan"]["expression"])
         elif result.get("next_input"):
             self.fill(result["next_input"])
-            self.feedback.set(f"예제 {n}개 · 후보 {result['matches']}개 · 위 입력의 정답을 확인해 추가하세요.")
+            if result["reason"] == "insufficient_examples":
+                self.feedback.set(f"예제 {n}개의 정답이 모두 같습니다. 위 입력의 정답을 따로 확인하세요.")
+            else:
+                self.feedback.set(f"예제 {n}개 · 후보 {result['matches']}개 · 위 입력의 정답을 확인해 추가하세요.")
         else:
             self.feedback.set(f"예제 {n}개 · 식을 확정할 수 없습니다. 입력과 정답을 점검하세요.")
 
