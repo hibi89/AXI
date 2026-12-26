@@ -1430,11 +1430,11 @@ class PinReview:
 
 class LessonCheck:
     def __init__(self, manager):
-        from .transform import lesson_challenge
+        from .transform import review_challenge
         self.manager = manager
         item = manager.item
         self.ref = item["node"], item["version"], item["sha256"]
-        data = self.data = lesson_challenge(*self.ref)
+        data = self.data = review_challenge(*self.ref)
         win = self.win = tk.Toplevel(manager.win)
         win.title(f"AXI   /   별도 검증   ·   v{item['version']}")
         win.minsize(640, 420)
@@ -1463,18 +1463,34 @@ class LessonCheck:
             entry = ttk.Entry(frame, width=22)
             entry.grid(row=8,column=i,sticky="ew",padx=(0,4))
             self.boundary.append(entry)
+        self.repeat = []
+        if data["reask"]:
+            from tkinter.scrolledtext import ScrolledText
+            ttk.Label(frame, text="이전에 틀린 입력입니다. 과거 답을 쓰지 않고 새로 확인합니다.").grid(
+                row=9, column=0, columnspan=3, sticky="w", pady=(8, 0))
+            box = ScrolledText(frame, height=5, width=60, wrap="word")
+            box.grid(row=10, column=0, columnspan=3, sticky="nsew")
+            frame.rowconfigure(10, weight=1)
+            for i, case in enumerate(data["reask"], 1):
+                box.insert("end", f"{i}. {data['items']} = {case[data['items']]}    "
+                           f"{data['scalar']} = {case[data['scalar']]}\n정답  ")
+                field = ttk.Entry(box, width=30)
+                self.repeat.append(field)
+                box.window_create("end", window=field)
+                box.insert("end", "\n")
+            box.configure(state="disabled")
         saved = len(data.get("pinned", []))
         self.feedback = tk.StringVar(master=win, value=(f"고정 반례 {saved}건 포함 · " if saved else "") +
                                      "불일치하면 초안을 격리합니다. 통과해도 승격은 별도입니다.")
-        ttk.Label(frame,textvariable=self.feedback,wraplength=560).grid(row=9,column=0,columnspan=3,
+        ttk.Label(frame,textvariable=self.feedback,wraplength=560).grid(row=11,column=0,columnspan=3,
                                                                         sticky="w",pady=10)
         self.button = ttk.Button(frame,text="정답 저장 및 검증",command=self.submit)
-        self.button.grid(row=10,column=2,sticky="e")
+        self.button.grid(row=12,column=2,sticky="e")
         self.fields[0].focus_set()
 
     def submit(self):
         from .transform import check_lesson
-        original = [x.get() for x in self.fields + self.boundary]
+        original = [x.get() for x in self.fields + self.boundary + self.repeat]
         try:
             answers = [RuleLesson.integer(x, signed=True) for x in original[:4]]
             require(len(set(answers)) >= 2, "distinct answers")
@@ -1482,7 +1498,7 @@ class LessonCheck:
             self.feedback.set("네 칸 모두 정수를 입력하세요. 서로 다른 정답이 두 개 이상 필요합니다.")
             return
         extra = None
-        raw, number, target = (v.strip() for v in original[4:])
+        raw, number, target = (v.strip() for v in original[4:7])
         if raw or number or target:
             try:
                 require(len(raw) <= 16384 and raw.count(",") < 512, "list limit")
@@ -1493,15 +1509,20 @@ class LessonCheck:
             except ValueError:
                 self.feedback.set("추가 사례는 새로운 목록과 정수, 정답을 모두 적거나 세 칸 모두 비우세요.")
                 return
-        if not messagebox.askyesno("별도 검증", f"입력과 정답 {(5 if extra else 4)+len(self.data.get('pinned', []))}건을 .axi/checks에 저장하고 확인합니다. "
+        try:
+            reanswers = [RuleLesson.integer(v, signed=True) for v in original[7:]]
+        except ValueError:
+            self.feedback.set("이전에 틀린 입력의 정답도 빠짐없이 정수로 입력하세요.")
+            return
+        if not messagebox.askyesno("별도 검증", f"입력과 정답 {(5 if extra else 4)+len(self.data.get('pinned', []))+len(reanswers)}건을 .axi/checks에 저장하고 확인합니다. "
                                    "한 건이라도 다르면 이 초안을 격리합니다. 계속할까요?",
                                    parent=self.win, default="no"):
             return
-        if original != [x.get() for x in self.fields + self.boundary]:
+        if original != [x.get() for x in self.fields + self.boundary + self.repeat]:
             self.feedback.set("답이 변경됐습니다. 다시 확인하세요.")
             return
         try:
-            result = check_lesson(*self.ref, self.data, answers, extra=extra)
+            result = check_lesson(*self.ref, self.data, answers, extra=extra, reanswers=reanswers)
         except Exception:
             self.feedback.set("검증 보류 · 훈련 입력 중복, 초안 상태와 저장 위치를 확인하세요.")
             return
@@ -1687,8 +1708,8 @@ class ExperienceManager:
             if action == "challenge":
                 try:
                     self.challenge = LessonCheck(self)
-                except ValueError:
-                    self.status.set("초안 확인 · 고정 파일을 확인하거나 반례를 포함한 파일로 검증하세요.")
+                except (ValueError, OSError):
+                    self.status.set("검증 보류 · 훈련 중복, 이전 검증 파일과 고정한 반례를 확인하세요.")
                 return
             if action == "repair":
                 from .transform import repair

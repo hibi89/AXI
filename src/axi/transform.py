@@ -591,7 +591,50 @@ def lesson_challenge(node, version, checksum):
         return _lesson_challenge(db, node, version, checksum)[0]
 
 
-def check_lesson(node, version, checksum, challenge, answers, *, extra=None):
+def _reask(db, body, data):
+    """Recover only inputs. Old answers do not authorize a new validation."""
+    from .storage import _binding
+    node = body["node"]
+    used = {digest(x) for x in data["cases"]}
+    used.update(digest(x) for x, _ in data.get("pinned", ()))
+    extra = []
+    events = []
+    rows = db.execute("SELECT version,seq,evidence FROM changes WHERE node=? "
+                      "AND action='quarantined' ORDER BY seq DESC LIMIT 65", (node,)).fetchall()
+    require(len(rows) <= 64, "review history by file")
+    for version, seq, raw in rows:
+        event = parse(raw)
+        if (event.get("action") is not None or event.get("checker") != EVALUATOR
+                or not event.get("errors")):
+            continue
+        prior = read(db, node, version)
+        if "induction" not in prior:
+            continue
+        require(event["version_digest"] == digest(prior), "rejected version changed")
+        suite = _lesson_file(event["suite_digest"])
+        require(len(suite) == event["n"] and 3 <= len(suite) <= 64, "unexpected check count")
+        events.append(seq)
+        for index, _ in event["errors"]:
+            require(type(index) is int and 0 <= index < len(suite), "unknown failure")
+            case = suite[index][0]
+            key = digest(case)
+            if key in used:
+                continue
+            require(key not in body["induction"]["pairs"], "rejected input used in training")
+            require(_example_scope(body["binding"]["schema"], case), "incompatible input")
+            extra.append(case)
+            used.add(key)
+            require(len(extra) <= 16, "review failed inputs by file")
+    return dict(data, reask=extra, review=digest(["reask.v1", _binding(db), events, digest(body)]))
+
+
+def review_challenge(node, version, checksum):
+    with registry() as db:
+        data, body = _lesson_challenge(db, node, version, checksum)
+        return _reask(db, body, data)
+
+
+def check_lesson(node, version, checksum, challenge, answers, *, extra=None, reanswers=None):
     """Use only operator answers for the pinned draft. Preserve the checks for later review."""
     from pathlib import Path
     from .storage import safe_dir, publish
@@ -602,6 +645,11 @@ def check_lesson(node, version, checksum, challenge, answers, *, extra=None):
             len(set(answers)) >= 2, "need distinct integer answers")
     with registry() as db:
         actual, body = _lesson_challenge(db, node, version, checksum)
+        if reanswers is not None:
+            actual = _reask(db, body, actual)
+            require(type(reanswers) is list and len(reanswers) == len(actual["reask"])
+                    and all(type(x) is int and x.bit_length() <= 96 for x in reanswers),
+                    "answer every repeated question")
         require(digest(actual) == digest(challenge), "questions changed")
         probes = [[case,y] for case,y in zip(actual["cases"], answers)]
         if extra is not None:
@@ -613,6 +661,8 @@ def check_lesson(node, version, checksum, challenge, answers, *, extra=None):
             require(case not in actual["cases"] and digest(case) not in body["induction"]["pairs"],
                     "boundary input must be independent")
             probes.append([case, answer])
+        if reanswers is not None:
+            probes.extend([[case, y] for case, y in zip(actual["reask"], reanswers)])
         pinned = actual.get("pinned", [])
         require(not extra or all(extra[0] != x for x, _ in pinned), "duplicate pinned check")
         probes.extend(pinned)
