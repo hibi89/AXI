@@ -44,3 +44,6 @@ def check(case, archive=None):
 class CheckUI(unittest.TestCase):
     def test_check_source(self):
         check(self)
+
+    def test_check_archive(self):
+        check(self, ("AXI-59cc7a2.zip","1b914cd3401efb42000ac0fb3c3e113e8f8dcd3cb074498e6611bb15c3c1c7d9"))
