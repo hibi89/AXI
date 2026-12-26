@@ -1,3 +1,9 @@
+## 2026-12-26 19:01 KST · 오프라인 사본의 재검증 실패 대조
+
+[실험 기록](reports/51930991262/summary.md) · [Actions](https://github.com/hibi89/AXI/actions/runs/51930991262) · [Python 3.11 ZIP](packaging/AXI-daffce3.zip)
+
+소스 daffce3027c23aedfed3122cc5c9544de8d8e5ea, 패키지 2413417cbede490ab7c89e1c2b778c24f45ef89f. windows-2022 413건 통과·1건 생략, ubuntu-24.04 370건 통과·44건 생략. 재검증에서 격리된 계산 규칙의 경고 파일을 저장하고 다른 사본에서 같은 오류를 재현한 뒤 현지 승인으로 격리한다. 승인하지 않은 제3의 사본은 그대로다. 다음은 [휴대 폴더의 원래 경로 의존성 시험](docs/offline/portable-folder-v1.md) 및 [21시 인수 항목 점검](docs/ACCEPTANCE_QUEUE.md)이다.
+
 ## 2026-12-26 18:49 KST · 예제로 가르치기·별도 정답 입력·AXNODE 이동 후 재검증
 
 [시험 결과](reports/51929794160/summary.md) · [Actions](https://github.com/hibi89/AXI/actions/runs/51929794160) · [Python 3.11 연구용 ZIP](packaging/AXI-59cc7a2.zip)

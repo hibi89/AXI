@@ -1,0 +1,202 @@
+{
+ "zip": "2acf86985eb48f37f3d03db63c16941579d4fba3c19ff2a7e4a4879bfce3bf3d",
+ "results": [
+  {
+   "stage": "소스",
+   "head": "daffce3027c23aedfed3122cc5c9544de8d8e5ea",
+   "run_id": 51930773884,
+   "samples": [
+    {
+     "job": 160559038817,
+     "runner": "windows-2022",
+     "count": 411,
+     "passed": 410,
+     "seconds": 282.718,
+     "skipped": 1,
+     "archive": "2acf86985eb48f37f3d03db63c16941579d4fba3c19ff2a7e4a4879bfce3bf3d",
+     "review": [
+      {
+       "archive": false,
+       "desktop": false,
+       "failed_rows": [
+        3
+       ],
+       "conflicts": 1,
+       "source": "HOLD",
+       "peer": "HOLD",
+       "other": "MATCH"
+      },
+      {
+       "archive": false,
+       "desktop": true,
+       "failed_rows": [
+        3
+       ],
+       "conflicts": 1,
+       "source": "HOLD",
+       "peer": "HOLD",
+       "other": "MATCH"
+      }
+     ],
+     "resources": []
+    },
+    {
+     "job": 160559038958,
+     "runner": "ubuntu-24.04",
+     "count": 411,
+     "passed": 368,
+     "seconds": 100.817,
+     "skipped": 43,
+     "archive": "2acf86985eb48f37f3d03db63c16941579d4fba3c19ff2a7e4a4879bfce3bf3d",
+     "review": [
+      {
+       "archive": false,
+       "desktop": false,
+       "failed_rows": [
+        3
+       ],
+       "conflicts": 1,
+       "source": "HOLD",
+       "peer": "HOLD",
+       "other": "MATCH"
+      }
+     ],
+     "resources": []
+    }
+   ]
+  },
+  {
+   "stage": "ZIP",
+   "head": "2413417cbede490ab7c89e1c2b778c24f45ef89f",
+   "run_id": 51930991262,
+   "samples": [
+    {
+     "job": 160559734367,
+     "runner": "windows-2022",
+     "count": 414,
+     "passed": 413,
+     "seconds": 419.888,
+     "skipped": 1,
+     "archive": "2acf86985eb48f37f3d03db63c16941579d4fba3c19ff2a7e4a4879bfce3bf3d",
+     "review": [
+      {
+       "archive": false,
+       "desktop": false,
+       "failed_rows": [
+        3
+       ],
+       "conflicts": 1,
+       "source": "HOLD",
+       "peer": "HOLD",
+       "other": "MATCH"
+      },
+      {
+       "archive": true,
+       "desktop": false,
+       "failed_rows": [
+        3
+       ],
+       "conflicts": 1,
+       "source": "HOLD",
+       "peer": "HOLD",
+       "other": "MATCH"
+      },
+      {
+       "archive": false,
+       "desktop": true,
+       "failed_rows": [
+        3
+       ],
+       "conflicts": 1,
+       "source": "HOLD",
+       "peer": "HOLD",
+       "other": "MATCH"
+      },
+      {
+       "archive": true,
+       "desktop": true,
+       "failed_rows": [
+        3
+       ],
+       "conflicts": 1,
+       "source": "HOLD",
+       "peer": "HOLD",
+       "other": "MATCH"
+      }
+     ],
+     "resources": [
+      {
+       "host_ram": {
+        "status": "MEASURED",
+        "total_bytes": 17174360064,
+        "available_bytes": 14583246848
+       },
+       "workspace_disk": {
+        "status": "MEASURED",
+        "total_bytes": 274284392448,
+        "available_bytes": 85378846720
+       },
+       "vram": {
+        "status": "UNMEASURED",
+        "total_bytes": null,
+        "available_bytes": null
+       }
+      }
+     ]
+    },
+    {
+     "job": 160559734644,
+     "runner": "ubuntu-24.04",
+     "count": 414,
+     "passed": 370,
+     "seconds": 129.212,
+     "skipped": 44,
+     "archive": "2acf86985eb48f37f3d03db63c16941579d4fba3c19ff2a7e4a4879bfce3bf3d",
+     "review": [
+      {
+       "archive": false,
+       "desktop": false,
+       "failed_rows": [
+        3
+       ],
+       "conflicts": 1,
+       "source": "HOLD",
+       "peer": "HOLD",
+       "other": "MATCH"
+      },
+      {
+       "archive": true,
+       "desktop": false,
+       "failed_rows": [
+        3
+       ],
+       "conflicts": 1,
+       "source": "HOLD",
+       "peer": "HOLD",
+       "other": "MATCH"
+      }
+     ],
+     "resources": [
+      {
+       "host_ram": {
+        "status": "MEASURED",
+        "total_bytes": 16759283712,
+        "available_bytes": 15755223040
+       },
+       "workspace_disk": {
+        "status": "MEASURED",
+        "total_bytes": 154894188544,
+        "available_bytes": 91055194112
+       },
+       "vram": {
+        "status": "UNMEASURED",
+        "total_bytes": null,
+        "available_bytes": null
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
