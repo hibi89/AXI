@@ -120,6 +120,9 @@ def main(argv=None):
     queue.add_argument("--before", type=int)
     queue.add_argument("--snapshot", type=int)
     commands.add_parser("report").add_argument("--run", dest="run_id", required=True)
+    review = commands.add_parser("review-python")
+    review.add_argument("file", type=Path)
+    review.add_argument("--synthetic", action="store_true", required=True)
     follow = commands.add_parser("append-workflow")
     follow.add_argument("run_id")
     follow.add_argument("file", type=Path)
@@ -207,6 +210,10 @@ def main(argv=None):
             from .storage import ledger, queue_page
             with ledger() as db:
                 print(json.dumps(queue_page(db, args.before, args.snapshot, args.limit)))
+            return 0
+        if args.command == "review-python":
+            from .domains import submit_review
+            print(json.dumps(dict(run_id=submit_review(args.file), status="QUEUED")))
             return 0
         if args.command == "append-workflow":
             from .node import bounded

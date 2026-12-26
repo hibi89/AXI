@@ -114,6 +114,7 @@ class Desk:
         self.pipeline_menu.add_command(label="중단된 연결 작업 복구", command=lambda: self.guard(self.recover_pipeline))
         bar_menu.add_cascade(label="계산식 연결", menu=self.pipeline_menu)
         bar_menu.add_command(label="업무 이벤트 추가", command=lambda: self.guard(self.follow_workflow))
+        bar_menu.add_command(label="Python 검토", command=lambda: self.guard(self.queue_review))
         window.configure(menu=bar_menu)
         self.guard(self.refresh)
 
@@ -316,6 +317,16 @@ class Desk:
                          "EXISTING": "같은 묶음이 이미 접수됐습니다.",
                          "UNCHANGED": "이미 반영된 이벤트입니다.",
                          "CONFLICT": "다른 후속 작업이 있습니다. 선택된 작업과 상태를 확인하세요."}[result["status"]])
+
+    def queue_review(self):
+        from .domains import submit_review
+        path = filedialog.askopenfilename(parent=self.window, title="합성 Python 예제 선택",
+                                          filetypes=[("Python", "*.py")])
+        if path and messagebox.askyesno("Python 정적 검토",
+                "입력 원문이 작업 기록과 백업에 남습니다. 비밀 정보 없는 합성 예제인가요?",
+                parent=self.window, default="no"):
+            self.refresh(submit_review(Path(path)))
+            self.status.set("검토 접수 · 실행 후 표 저장으로 검토 내용을 확인하세요.")
 
     def open_task(self):
         path = filedialog.askopenfilename(filetypes=[("TaskSpec", "*.json")])

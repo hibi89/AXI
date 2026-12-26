@@ -170,13 +170,25 @@ def export_table(run):
     with ledger() as db:
         raw, expected = db.execute("SELECT spec,hash FROM tasks WHERE id=?", (run,)).fetchone()
     spec = validate(parse(raw))
-    require(spec["family"] == "frontend.table" and digest(spec) == expected ==
+    require(spec["family"] in ("frontend.table", "qa.python") and digest(spec) == expected ==
             events[0]["detail"]["task_digest"], "table contract")
     result, _ = solve_domain(spec)
     key = digest(result)
     require(events[-1]["detail"].get("artifact") == key and
             bounded(Path(".axi/objects") / key, 1048576) == canonical(result).encode(),
             "table changed")
+    if spec["family"] == "qa.python":
+        from .domains import table
+        guidance = {"bare-except": "처리할 예외 종류를 구체적으로 지정하세요.",
+                    "mutable-default": "기본값을 None으로 두고 함수 안에서 새 객체를 만드세요.",
+                    "assert-tuple": "조건식과 실패 메시지를 분리하세요.",
+                    "duplicate-key": "같은 키의 앞선 값이 사라지는지 확인하세요.",
+                    "identity-literal": "값 비교가 목적이면 == 또는 != 를 사용하세요."}
+        rows = [{"줄": issue["line"], "규칙": issue["rule"], "검토 사항": guidance[issue["rule"]]}
+                for issue in result["findings"]]
+        require(len(rows) <= 200, "review table limit")
+        result = table(dict(heading=f'Python 정적 검토 · {len(result["rules"])}개 규칙 · {len(rows)}건 · 코드 실행 없음',
+                            columns=["줄", "규칙", "검토 사항"], rows=rows))
     content = result["html"].encode("utf-8")
     folder = safe_dir(Path(".axi/exports"))
     filename = uuid.uuid4().hex + ".html"

@@ -18,13 +18,17 @@ def table(data):
         label(col)
     require(len(set(columns)) == len(columns), "duplicate keys")
     require(type(data["rows"]) is list and len(data["rows"]) <= 200, "row count")
-    title = html.escape(data["heading"])
-    cells = "".join('<th scope="col">' + html.escape(c) + "</th>" for c in columns)
+    def escaped(value):
+        require("\x00" not in value, "NUL in table")
+        value.encode("utf-8")
+        return html.escape(value)
+    title = escaped(data["heading"])
+    cells = "".join('<th scope="col">' + escaped(c) + "</th>" for c in columns)
     rows = []
     for row in data["rows"]:
         require(type(row) is dict and set(row) == set(columns)
                 and all(type(v) in (str, int) for v in row.values()), "row schema")
-        rows.append("<tr>" + "".join("<td>" + html.escape(str(row[c])) + "</td>"
+        rows.append("<tr>" + "".join("<td>" + escaped(str(row[c])) + "</td>"
                                      for c in columns) + "</tr>")
     document = ('<!doctype html><html lang="ko"><meta charset="utf-8">'
                 '<meta name="viewport" content="width=device-width,initial-scale=1">'
@@ -90,7 +94,41 @@ def mutable_literal(expr):
     return False
 
 
-def review(data):
+def _literal(node):
+    if isinstance(node, ast.Constant):
+        return node.value
+    if (isinstance(node, ast.UnaryOp) and isinstance(node.op, (ast.UAdd, ast.USub))
+            and isinstance(node.operand, ast.Constant) and type(node.operand.value) in (int, float, complex)):
+        return -node.operand.value if isinstance(node.op, ast.USub) else node.operand.value
+    return _DYNAMIC
+
+
+_DYNAMIC = object()
+
+
+def _additional(node):
+    if isinstance(node, ast.Assert) and isinstance(node.test, ast.Tuple):
+        if any(not isinstance(e, ast.Starred) for e in node.test.elts):
+            yield "assert-tuple", node.lineno
+    elif isinstance(node, ast.Dict):
+        seen = set()
+        for key in node.keys:
+            value = _literal(key)
+            if value is _DYNAMIC:
+                continue
+            if value in seen:
+                yield "duplicate-key", key.lineno
+            seen.add(value)
+    elif isinstance(node, ast.Compare):
+        left = node.left
+        for op, right in zip(node.ops, node.comparators):
+            if isinstance(op, (ast.Is, ast.IsNot)) and any(
+                    type(_literal(side)) in (str, bytes, int, float, complex) for side in (left, right)):
+                yield "identity-literal", left.lineno
+            left = right
+
+
+def review(data, *, extended=False):
     fields(data, "source")
     source = data["source"]
     label(source)
@@ -104,7 +142,29 @@ def review(data):
             for value in node.args.defaults + node.args.kw_defaults:
                 if mutable_literal(value):
                     findings.append({"line": value.lineno, "rule": "mutable-default"})
-    return {"findings": findings, "executed": False, "rules": ["bare-except", "mutable-default"]}
+        if extended:
+            findings.extend(dict(line=line, rule=rule) for rule, line in _additional(node))
+    rules = ["bare-except", "mutable-default"]
+    if extended:
+        rules.extend(["assert-tuple", "duplicate-key", "identity-literal"])
+        findings.sort(key=lambda item: item["line"])
+    return {"findings": findings, "executed": False, "rules": rules}
+
+
+def submit_review(path):
+    from .node import bounded
+    from .storage import submit
+    source = bounded(path, 48003).decode("utf-8-sig")
+    label(source)
+    require(len(source) <= 12000, "source limit")
+    version = "qa.python.v2"
+    return submit(dict(task_id="review", family="qa.python", objective=version,
+                       requirements=[dict(id="R1", text=version, weight=100, critical=True,
+                                          acceptance_ref=version)], input_refs=[],
+                       constraints=dict(offline=True, budget=2, allowed_paths=["out/result.json"]),
+                       output_schema=dict(path="out/result.json", type="object"),
+                       environment_fingerprint="cpu", risk_class="synthetic", evaluator_version=version,
+                       approved_capabilities=["scratch-write"], case=dict(source=source)))
 
 
 def workflow(data):
@@ -130,10 +190,12 @@ def workflow(data):
 
 def solve_domain(task):
     family = task["family"]
-    version = family + ".v1"
+    extended = family == "qa.python" and task["evaluator_version"] == "qa.python.v2"
+    version = family + (".v2" if extended else ".v1")
     require(not task["input_refs"] and task["objective"] == task["evaluator_version"] == version
             and task["requirements"] == [dict(id="R1", text=version, weight=100, critical=True,
                                               acceptance_ref=version)], "unsupported contract")
-    result = dict(zip(DOMAINS, (table, evidence, review, workflow)))[family](task["case"])
+    result = (review(task["case"], extended=True) if extended else
+              dict(zip(DOMAINS, (table, evidence, review, workflow)))[family](task["case"]))
     return result, {"route": "L1", "tool": version, "model_calls": 0,
                     "decision": result.get("status", "OK")}
