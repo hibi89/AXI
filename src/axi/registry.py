@@ -172,6 +172,8 @@ def _lookup_terms(body,status):
         tags.update(schema.values())
         if "induction" in body:
             tags.update(("axzero","예제",body["induction"]["grammar"]))
+            if "band" in body["induction"]:
+                tags.update(("구간", "차감", "band"))
             if "ceiling" in body["induction"]:
                 tags.update(("상한","ceiling"))
     return aliases, {_fold(v) for v in tags}

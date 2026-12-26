@@ -322,7 +322,39 @@ def _cap_coverage(expression, ceiling, examples):
     return len({v for v in values if v < ceiling}) >= 2 and max(values) > ceiling
 
 
-def induce(task, examples, approve=None, *, ceiling=None):
+def _band_rules(names, band):
+    low, high, amount = band
+    total = f"sum({names['list']})"
+    delta = f"({amount} if {low}<={total}<={high} else 0)"
+    choices = {}
+    for base in (total, f"{total}-{names['int']}"):
+        choices[f"{base}-{delta}"] = base
+        if base == total and amount <= low:
+            continue
+        choices[f"max(0,{base}-{delta})"] = f"max(0,{base})"
+    return choices
+
+
+def _band_covered(schema, expression, band, pairs, *, boundaries=False):
+    names = {v:k for k,v in schema.items()}
+    base = _band_rules(names, band).get(expression)
+    if not base:
+        return False
+    ordinary = Program(base)
+    low, high, _ = band
+    totals = set()
+    changed = outside = False
+    for case, y in pairs:
+        n = sum(case[names["list"]])
+        totals.add(n)
+        if low <= n <= high:
+            changed |= ordinary.run(case) != y
+        else:
+            outside = True
+    return changed and outside and (not boundaries or {low-1,low,high,high+1} <= totals)
+
+
+def induce(task, examples, approve=None, *, ceiling=None, band=None):
     """Find a unique program in a fixed grammar. Only a matching receipt may create a draft."""
     from .task import validate
     from .storage import submit, execute
@@ -357,6 +389,12 @@ def induce(task, examples, approve=None, *, ceiling=None):
         base = f"{fn}({names['list']})"
         candidates.extend([base, f"{base}+{number}", f"{base}-{number}",
                            f"max(0,{base}-{number})", f"{base}*{number}", f"min({base},{number})"])
+    if band is not None:
+        if (ceiling is not None or type(band) is not list or len(band) != 3
+                or not all(type(n) is int and 0 < n < 2**63 for n in band)
+                or not band[0] < band[1] or band[2] >= band[1]):
+            return dict(status="HOLD", reason="invalid_band", model_calls=0)
+        candidates = list(_band_rules(names, band))
     if ceiling is not None:
         if type(ceiling) is not int or not 2 <= ceiling < 2**63:
             return dict(status="HOLD", reason="invalid_ceiling", model_calls=0)
@@ -382,8 +420,13 @@ def induce(task, examples, approve=None, *, ceiling=None):
     if ceiling is not None and not _cap_coverage(matches[0], ceiling, examples):
         return dict(status="HOLD", reason="ceiling_coverage", candidates=len(candidates),
                     matches=1, model_calls=0)
+    if band is not None and not _band_covered(schema, matches[0], band, examples):
+        return dict(status="HOLD", reason="band_coverage", candidates=len(candidates),
+                    matches=1, model_calls=0)
     plan = dict(expression=matches[0])
     provenance = dict(grammar="nonnegative-list.v1", pairs=pairs, candidates=len(candidates))
+    if band is not None:
+        provenance.update(grammar="discount-band.v1", band=band)
     if ceiling is not None:
         provenance.update(grammar="capped-sum.v1", ceiling=ceiling)
     receipt = digest([task, plan, provenance])
@@ -572,6 +615,9 @@ def _lesson_challenge(db, node, version, checksum):
     if ceiling is not None:
         groups = (lambda i: ([0]*i, 0), lambda i: ([0]*i, 1),
                   lambda i: ([ceiling-1]+[0]*i, 0), lambda i: ([ceiling+1]+[0]*i, 0))
+    if "band" in body["induction"]:
+        low, high, _ = body["induction"]["band"]
+        groups = tuple(lambda i, n=n: ([n]+[0]*i, low if n == low-1 else 0) for n in (low-1, low, high, high+1))
     for make in groups:
         for i in range(len(used)+1):
             values, number = make(i)
@@ -721,6 +767,10 @@ def verify(db, body, probes, *, started=None):
     program = (_RepairCheck if synthesized else Program)(body["plan"]["expression"])
     count, errors = score(program, probes)
     ceiling = body.get("induction", {}).get("ceiling")
+    band = body.get("induction", {}).get("band")
+    if band is not None and not errors:
+        require(_band_covered(body["binding"]["schema"], body["plan"]["expression"], band, probes,
+                              boundaries=True), "band coverage required")
     if ceiling is not None and not errors:
         require(_cap_coverage(body["plan"]["expression"], ceiling, probes), "ceiling coverage required")
     if synthesized and not errors and program.pending:
@@ -1050,6 +1100,8 @@ def _search_repairs(db, node, version, original, corrections, failed_checks):
     start = time.perf_counter_ns()
     body, source, output, cases, pairs, excluded, stamp = _repair_context(
         db, node, version, original, corrections, failed_checks)
+    if "band" in body.get("induction", {}):
+        return dict(status="HOLD", reason="reteach_band", model_calls=0)
     expression = body["plan"]["expression"]
     baseline = Program(expression)
     require(digest({"value": baseline.run(source)}) == output, "source not reproducible")

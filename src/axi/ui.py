@@ -1239,7 +1239,10 @@ class RuleLesson:
         ttk.Label(limits, text="결과 상한 (선택)").pack(side="left")
         self.ceiling = tk.StringVar(master=win)
         ttk.Entry(limits, textvariable=self.ceiling, width=21).pack(side="left", padx=8)
-        ttk.Label(limits, text="합계 기반 규칙에만 적용 · 제한이 없으면 비워 두세요.").pack(side="left")
+        ttk.Label(limits, text="또는 합계 구간 차감 (시작,끝,차감액)").pack(side="left")
+        self.band = tk.StringVar(master=win)
+        ttk.Entry(limits, textvariable=self.band, width=24).pack(side="left", padx=6)
+        self.band.trace_add("write", self.invalidate)
         grid = ttk.Frame(main)
         grid.pack(fill="both", expand=True, pady=9)
         self.table = ttk.Treeview(grid, columns=("items","scalar","answer"), show="headings", height=5)
@@ -1322,6 +1325,13 @@ class RuleLesson:
             self.undo_button.state(["disabled"])
         self.feedback.set("마지막 예제를 취소했습니다. 정답을 확인해 다시 추가하세요.")
 
+    def discount_band(self):
+        text = self.band.get().strip()
+        if not text:
+            return None
+        require(text.count(",") == 2, "band format")
+        return [self.integer(v) for v in text.split(",")]
+
     def evaluate(self):
         from .transform import induce
         self.fill(None)
@@ -1334,11 +1344,20 @@ class RuleLesson:
         except ValueError:
             self.feedback.set("상한은 2 이상 9223372036854775807 이하의 정수로 입력하세요.")
             return
-        result = induce(self.task, self.examples, ceiling=ceiling)
+        try:
+            band = self.discount_band()
+        except ValueError:
+            self.feedback.set("합계 구간은 시작,끝,차감액 순서로 적으세요. 예시 100,200,5")
+            return
+        result = induce(self.task, self.examples, ceiling=ceiling, band=band)
         if result["status"] == "PROPOSED":
             self.proposal = result
             self.save_button.state(["!disabled"])
             self.feedback.set(f"예제 {n}개 · {result['candidates']}개 식 중 1개 일치 · 별도 검증 필요\n" + result["plan"]["expression"])
+        elif result.get("reason") == "invalid_band":
+            self.feedback.set("상한과 구간 중 하나만 적으세요. 구간 시작과 차감액은 0보다 크고 끝보다 작아야 합니다.")
+        elif result.get("reason") == "band_coverage":
+            self.feedback.set("구간 밖 사례와 구간 안에서 차감 효과가 보이는 사례가 모두 필요합니다.")
         elif result.get("reason") == "ceiling_coverage":
             self.feedback.set("상한 미만의 다른 결과 두 개와 계산 결과가 상한을 초과하는 사례를 넣으세요.")
         elif result.get("reason") == "invalid_ceiling":
@@ -1370,7 +1389,8 @@ class RuleLesson:
             self.feedback.set("명세가 바뀌었습니다. 창을 닫고 다시 시작하세요.")
             return
         ceiling = self.integer(self.ceiling.get()) if self.ceiling.get().strip() else None
-        result = induce(self.task, self.examples, approve=proposal["evidence"], ceiling=ceiling)
+        result = induce(self.task, self.examples, approve=proposal["evidence"], ceiling=ceiling,
+                        band=self.discount_band())
         if result["status"] != "DRAFT":
             return
         self.win.destroy()
