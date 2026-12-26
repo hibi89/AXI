@@ -901,6 +901,56 @@ def _transfer_folder(path):
     return absolute.resolve(strict=True)
 
 
+
+def _comparison_state(folder, evidence, authority, stage):
+    """Inspect only a private, verified copy of the ledger. Never open a backup in SQLite."""
+    from contextlib import closing
+    tree = _verified_snapshot(folder, evidence, authority)
+    files = dict(tree["files"])
+    if _copy_checked(folder/"data"/"store.sqlite", stage) != files.pop("store.sqlite"):
+        raise RestoreHold("snapshot_contents_changed")
+    uri = stage.resolve().as_uri()+"?mode=ro&immutable=1"
+    with closing(sqlite3.connect(uri, uri=True)) as db:
+        db.execute("PRAGMA trusted_schema=OFF")
+        db.execute("PRAGMA query_only=ON")
+        _verify_db(db, authority)
+        lineage = _binding(db)[0]
+        tasks = {}
+        for key, spec, checksum in db.execute("SELECT id,spec,hash FROM tasks"):
+            tasks[key] = hashlib.sha256(canonical([spec, checksum]).encode())
+        for key, state, detail, at in db.execute("SELECT id,state,detail,at FROM receipts ORDER BY seq"):
+            tasks[key].update(canonical([state, detail, at]).encode())
+        tables = {r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+        active = set(db.execute("SELECT node,version FROM active")) if "active" in tables else set()
+        revoked = (set(db.execute("SELECT node,version FROM changes WHERE action='revoked'"))
+                   if "changes" in tables else set())
+    return lineage, {k: h.digest() for k, h in tasks.items()}, files, active, revoked
+
+
+def _differences(left, right):
+    return dict(left_only=len(left.keys()-right.keys()), right_only=len(right.keys()-left.keys()),
+                changed=sum(left[key] != right[key] for key in left.keys() & right.keys()))
+
+
+def snapshot_compare(left, right):
+    """Describe two independently verified inventories without selecting a winner."""
+    from tempfile import TemporaryDirectory
+    refs = [(_transfer_folder(Path(folder)), evidence, authority)
+            for folder, evidence, authority in (left, right)]
+    with TemporaryDirectory(prefix="AXI-review-") as tmp:
+        a, b = [_comparison_state(*ref, Path(tmp)/str(i)) for i, ref in enumerate(refs)]
+        for ref in refs:
+            _verified_snapshot(*ref)
+    if a[0] != b[0]:
+        raise RestoreHold("unrelated_workspaces")
+    result = dict(tasks=_differences(a[1], b[1]), files=_differences(a[2], b[2]),
+                  active_only=dict(left=len(a[3]-b[3]), right=len(b[3]-a[3])),
+                  active_but_revoked_elsewhere=dict(left=len(a[3] & b[4]), right=len(b[3] & a[4])))
+    if left[1] == right[1]:
+        return dict(status="IDENTICAL", **result)
+    return dict(status="HOLD", reason="different_snapshots", **result)
+
+
 def snapshot_copy(folder, destination, evidence, authority):
     """Copy a verified snapshot into a new directory. Never reuse partial output."""
     import shutil

@@ -119,6 +119,9 @@ def main(argv=None):
     commands = cli.add_subparsers(dest="command", required=True)
     snapshots = commands.add_parser("snapshot").add_subparsers(dest="snapshot_action", required=True)
     snapshots.add_parser("create")
+    compare = snapshots.add_parser("compare")
+    for side in ("left", "right"):
+        compare.add_argument("--"+side, nargs=3, required=True, metavar=("FOLDER", "EVIDENCE", "AUTHORITY"))
     departure = snapshots.add_parser("departure-check")
     departure.add_argument("--evidence", required=True)
     departure.add_argument("--authority", required=True)
@@ -313,6 +316,9 @@ def main(argv=None):
             try:
                 if args.snapshot_action == "create":
                     result = snapshot_create()
+                elif args.snapshot_action == "compare":
+                    from .storage import snapshot_compare
+                    result = snapshot_compare(args.left, args.right)
                 elif args.snapshot_action == "copy":
                     result = snapshot_copy(args.folder, args.destination, args.evidence, args.authority)
                 elif args.snapshot_action == "departure-check":
@@ -325,7 +331,7 @@ def main(argv=None):
                                       else "snapshot_check_failed")))
                 return 3
             print(json.dumps(result))
-            return 0
+            return 3 if result["status"] == "HOLD" else 0
         if args.command in ("authority", "restore"):
             result = (workspace_authority(enroll=args.enroll_existing) if args.command == "authority"
                       else workspace_authority(expected=args.authority))
