@@ -1,0 +1,1525 @@
+{
+ "zip": "083920ce83a5a514378a47d428643a3a3487d3b7f4e3e6d07fa21876103a8482",
+ "results": [
+  {
+   "key": "gpu",
+   "head": "2784488b835273e6f07f2929aea4b36aefc966c3",
+   "run_id": 51932653798,
+   "samples": [
+    {
+     "id": 160564973870,
+     "runner": "windows-2022",
+     "archive": "fb5bfbb7a0f9c9b30c0d29e6c0b38a6db3a4581f5aefdcfa50f7160795b5ff31",
+     "last_test": "test_window (test_node_preflight.NodeCheck.test_window)",
+     "observed_failures": [
+      "test_restore_menu (test_authority.WorkspaceAuthority.test_restore_menu)"
+     ],
+     "tests": null,
+     "seconds": null,
+     "passed": null,
+     "skipped": null,
+     "gpu": [
+      {
+       "archive": false,
+       "host": {
+        "status": "UNMEASURED",
+        "devices": [],
+        "reason": "tool_missing"
+       },
+       "synthetic": {
+        "status": "MEASURED",
+        "total_bytes": 4294967296,
+        "available_bytes": 3221225472
+       },
+       "invalid": 14,
+       "errors": 3,
+       "devices": 2,
+       "desktop": true
+      }
+     ],
+     "native": [],
+     "earlier": [],
+     "basic": [],
+     "conclusion": "cancelled"
+    },
+    {
+     "id": 160564974161,
+     "runner": "ubuntu-24.04",
+     "archive": "fb5bfbb7a0f9c9b30c0d29e6c0b38a6db3a4581f5aefdcfa50f7160795b5ff31",
+     "last_test": "test_cart_transfer (test_zero_cart.OfflineReuse.test_cart_transfer)",
+     "observed_failures": [],
+     "tests": 417,
+     "seconds": 174.372,
+     "passed": 371,
+     "skipped": 46,
+     "gpu": [
+      {
+       "archive": false,
+       "host": {
+        "status": "UNMEASURED",
+        "devices": [],
+        "reason": "tool_missing"
+       },
+       "synthetic": {
+        "status": "MEASURED",
+        "total_bytes": 4294967296,
+        "available_bytes": 3221225472
+       },
+       "invalid": 14,
+       "errors": 3,
+       "devices": 2,
+       "desktop": false
+      }
+     ],
+     "native": [],
+     "earlier": [],
+     "basic": [],
+     "conclusion": "success"
+    }
+   ]
+  },
+  {
+   "key": "adaptive",
+   "head": "34c727b8f549211ea40d9e49e5104e7392639383",
+   "run_id": 51932990641,
+   "samples": [
+    {
+     "id": 160566033177,
+     "runner": "ubuntu-24.04",
+     "archive": "8e9209ee9e06af9798a5a3a8642c2f8355d28ead07e43593729da1830798ab39",
+     "last_test": "test_cart_transfer (test_zero_cart.OfflineReuse.test_cart_transfer)",
+     "observed_failures": [],
+     "tests": 419,
+     "seconds": 154.62,
+     "passed": 372,
+     "skipped": 47,
+     "gpu": [
+      {
+       "archive": false,
+       "host": {
+        "status": "UNMEASURED",
+        "devices": [],
+        "reason": "tool_missing"
+       },
+       "synthetic": {
+        "status": "MEASURED",
+        "total_bytes": 4294967296,
+        "available_bytes": 3221225472
+       },
+       "invalid": 14,
+       "errors": 3,
+       "devices": 2,
+       "desktop": false
+      }
+     ],
+     "native": [],
+     "earlier": [
+      {
+       "archive": false,
+       "cases": 72,
+       "answers": 48,
+       "correct": 72,
+       "path_sha256": "45043c224d595478bc72cd42d770cc60a451153777ff2f9b6a5d78881a52987f"
+      }
+     ],
+     "basic": [],
+     "conclusion": "success"
+    },
+    {
+     "id": 160566033437,
+     "runner": "windows-2022",
+     "archive": "8e9209ee9e06af9798a5a3a8642c2f8355d28ead07e43593729da1830798ab39",
+     "last_test": "test_window (test_node_preflight.NodeCheck.test_window)",
+     "observed_failures": [
+      "test_restore_menu (test_authority.WorkspaceAuthority.test_restore_menu)"
+     ],
+     "tests": null,
+     "seconds": null,
+     "passed": null,
+     "skipped": null,
+     "gpu": [
+      {
+       "archive": false,
+       "host": {
+        "status": "UNMEASURED",
+        "devices": [],
+        "reason": "tool_missing"
+       },
+       "synthetic": {
+        "status": "MEASURED",
+        "total_bytes": 4294967296,
+        "available_bytes": 3221225472
+       },
+       "invalid": 14,
+       "errors": 3,
+       "devices": 2,
+       "desktop": true
+      }
+     ],
+     "native": [],
+     "earlier": [],
+     "basic": [],
+     "conclusion": "cancelled"
+    }
+   ]
+  },
+  {
+   "key": "adaptivePkg",
+   "head": "8442a66d35e6cdc3202fd61e18004e4cf7d0c412",
+   "run_id": 51933330414,
+   "samples": [
+    {
+     "id": 160567121568,
+     "runner": "windows-2022",
+     "archive": "8e9209ee9e06af9798a5a3a8642c2f8355d28ead07e43593729da1830798ab39",
+     "last_test": "test_window (test_node_preflight.NodeCheck.test_window)",
+     "observed_failures": [
+      "test_restore_menu (test_authority.WorkspaceAuthority.test_restore_menu)"
+     ],
+     "tests": null,
+     "seconds": null,
+     "passed": null,
+     "skipped": null,
+     "gpu": [
+      {
+       "archive": true,
+       "host": {
+        "status": "UNMEASURED",
+        "devices": [],
+        "reason": "tool_missing"
+       },
+       "synthetic": {
+        "status": "MEASURED",
+        "total_bytes": 4294967296,
+        "available_bytes": 3221225472
+       },
+       "invalid": 14,
+       "errors": 3,
+       "devices": 2,
+       "desktop": true
+      },
+      {
+       "archive": false,
+       "host": {
+        "status": "UNMEASURED",
+        "devices": [],
+        "reason": "tool_missing"
+       },
+       "synthetic": {
+        "status": "MEASURED",
+        "total_bytes": 4294967296,
+        "available_bytes": 3221225472
+       },
+       "invalid": 14,
+       "errors": 3,
+       "devices": 2,
+       "desktop": true
+      }
+     ],
+     "native": [],
+     "earlier": [],
+     "basic": [],
+     "conclusion": "cancelled"
+    },
+    {
+     "id": 160567121877,
+     "runner": "ubuntu-24.04",
+     "archive": "8e9209ee9e06af9798a5a3a8642c2f8355d28ead07e43593729da1830798ab39",
+     "last_test": "test_cart_transfer (test_zero_cart.OfflineReuse.test_cart_transfer)",
+     "observed_failures": [],
+     "tests": 423,
+     "seconds": 134.825,
+     "passed": 375,
+     "skipped": 48,
+     "gpu": [
+      {
+       "archive": true,
+       "host": {
+        "status": "UNMEASURED",
+        "devices": [],
+        "reason": "tool_missing"
+       },
+       "synthetic": {
+        "status": "MEASURED",
+        "total_bytes": 4294967296,
+        "available_bytes": 3221225472
+       },
+       "invalid": 14,
+       "errors": 3,
+       "devices": 2,
+       "desktop": false
+      },
+      {
+       "archive": false,
+       "host": {
+        "status": "UNMEASURED",
+        "devices": [],
+        "reason": "tool_missing"
+       },
+       "synthetic": {
+        "status": "MEASURED",
+        "total_bytes": 4294967296,
+        "available_bytes": 3221225472
+       },
+       "invalid": 14,
+       "errors": 3,
+       "devices": 2,
+       "desktop": false
+      }
+     ],
+     "native": [],
+     "earlier": [
+      {
+       "archive": false,
+       "cases": 72,
+       "answers": 48,
+       "correct": 72,
+       "path_sha256": "45043c224d595478bc72cd42d770cc60a451153777ff2f9b6a5d78881a52987f"
+      },
+      {
+       "archive": true,
+       "cases": 72,
+       "answers": 48,
+       "correct": 72,
+       "path_sha256": "45043c224d595478bc72cd42d770cc60a451153777ff2f9b6a5d78881a52987f"
+      }
+     ],
+     "basic": [],
+     "conclusion": "success"
+    }
+   ]
+  },
+  {
+   "key": "diverse",
+   "head": "8a94dc417c8d79d873f706f1f37e40ff8364c4f0",
+   "run_id": 51933737687,
+   "samples": [
+    {
+     "id": 160568419668,
+     "runner": "windows-2022",
+     "archive": "809bafcb52ab93e11f7e46f00eec11c0a91aedead5f1956003b702b2d5390b8d",
+     "last_test": "test_window (test_node_preflight.NodeCheck.test_window)",
+     "observed_failures": [
+      "test_restore_menu (test_authority.WorkspaceAuthority.test_restore_menu)"
+     ],
+     "tests": null,
+     "seconds": null,
+     "passed": null,
+     "skipped": null,
+     "gpu": [
+      {
+       "archive": true,
+       "host": {
+        "status": "UNMEASURED",
+        "devices": [],
+        "reason": "tool_missing"
+       },
+       "synthetic": {
+        "status": "MEASURED",
+        "total_bytes": 4294967296,
+        "available_bytes": 3221225472
+       },
+       "invalid": 14,
+       "errors": 3,
+       "devices": 2,
+       "desktop": true
+      },
+      {
+       "archive": false,
+       "host": {
+        "status": "UNMEASURED",
+        "devices": [],
+        "reason": "tool_missing"
+       },
+       "synthetic": {
+        "status": "MEASURED",
+        "total_bytes": 4294967296,
+        "available_bytes": 3221225472
+       },
+       "invalid": 14,
+       "errors": 3,
+       "devices": 2,
+       "desktop": true
+      }
+     ],
+     "native": [
+      {
+       "split": "base",
+       "counts": [
+        27,
+        43,
+        2,
+        0,
+        0
+       ],
+       "cost": 47,
+       "digest": "569b91dba84e40655778ffb00e0fae81e99fddddb15c8768c214086b0fe5f934",
+       "archive": false
+      },
+      {
+       "split": "previous",
+       "counts": [
+        137,
+        143,
+        8,
+        0,
+        0
+       ],
+       "cost": 159,
+       "digest": "1b49b8251e46c0aff0e376fb5d938f6c1a679f95d60e39e8ed6ba4d82bd6cb9d",
+       "archive": false
+      },
+      {
+       "split": "fresh",
+       "counts": [
+        145,
+        141,
+        2,
+        0,
+        0
+       ],
+       "cost": 145,
+       "digest": "86bff422b400c9b3970bee0eb8c26c3ad1c44e6e36502ea93c4283a4fa47b911",
+       "archive": false
+      }
+     ],
+     "earlier": [],
+     "basic": [],
+     "conclusion": "cancelled"
+    },
+    {
+     "id": 160568419971,
+     "runner": "ubuntu-24.04",
+     "archive": "809bafcb52ab93e11f7e46f00eec11c0a91aedead5f1956003b702b2d5390b8d",
+     "last_test": "test_cart_transfer (test_zero_cart.OfflineReuse.test_cart_transfer)",
+     "observed_failures": [],
+     "tests": 424,
+     "seconds": 121.68,
+     "passed": 376,
+     "skipped": 48,
+     "gpu": [
+      {
+       "archive": true,
+       "host": {
+        "status": "UNMEASURED",
+        "devices": [],
+        "reason": "tool_missing"
+       },
+       "synthetic": {
+        "status": "MEASURED",
+        "total_bytes": 4294967296,
+        "available_bytes": 3221225472
+       },
+       "invalid": 14,
+       "errors": 3,
+       "devices": 2,
+       "desktop": false
+      },
+      {
+       "archive": false,
+       "host": {
+        "status": "UNMEASURED",
+        "devices": [],
+        "reason": "tool_missing"
+       },
+       "synthetic": {
+        "status": "MEASURED",
+        "total_bytes": 4294967296,
+        "available_bytes": 3221225472
+       },
+       "invalid": 14,
+       "errors": 3,
+       "devices": 2,
+       "desktop": false
+      }
+     ],
+     "native": [
+      {
+       "split": "base",
+       "counts": [
+        27,
+        43,
+        2,
+        0,
+        0
+       ],
+       "cost": 47,
+       "digest": "569b91dba84e40655778ffb00e0fae81e99fddddb15c8768c214086b0fe5f934",
+       "archive": false
+      },
+      {
+       "split": "previous",
+       "counts": [
+        137,
+        143,
+        8,
+        0,
+        0
+       ],
+       "cost": 159,
+       "digest": "1b49b8251e46c0aff0e376fb5d938f6c1a679f95d60e39e8ed6ba4d82bd6cb9d",
+       "archive": false
+      },
+      {
+       "split": "fresh",
+       "counts": [
+        145,
+        141,
+        2,
+        0,
+        0
+       ],
+       "cost": 145,
+       "digest": "86bff422b400c9b3970bee0eb8c26c3ad1c44e6e36502ea93c4283a4fa47b911",
+       "archive": false
+      }
+     ],
+     "earlier": [
+      {
+       "archive": false,
+       "cases": 72,
+       "answers": 47,
+       "correct": 72,
+       "path_sha256": "d8c8f72312213eecf944eec772e47c0fb022e4ed8797c760cf483ff861d70b04"
+      },
+      {
+       "archive": true,
+       "cases": 72,
+       "answers": 48,
+       "correct": 72,
+       "path_sha256": "45043c224d595478bc72cd42d770cc60a451153777ff2f9b6a5d78881a52987f"
+      }
+     ],
+     "basic": [],
+     "conclusion": "success"
+    }
+   ]
+  },
+  {
+   "key": "diversePkg",
+   "head": "2f500b609b9b535de30b920bde20f6de7bfc3177",
+   "run_id": 51934038655,
+   "samples": [
+    {
+     "id": 160569361777,
+     "runner": "windows-2022",
+     "archive": "809bafcb52ab93e11f7e46f00eec11c0a91aedead5f1956003b702b2d5390b8d",
+     "last_test": "test_window (test_node_preflight.NodeCheck.test_window)",
+     "observed_failures": [
+      "test_restore_menu (test_authority.WorkspaceAuthority.test_restore_menu)"
+     ],
+     "tests": null,
+     "seconds": null,
+     "passed": null,
+     "skipped": null,
+     "gpu": [
+      {
+       "archive": true,
+       "host": {
+        "status": "UNMEASURED",
+        "devices": [],
+        "reason": "tool_missing"
+       },
+       "synthetic": {
+        "status": "MEASURED",
+        "total_bytes": 4294967296,
+        "available_bytes": 3221225472
+       },
+       "invalid": 14,
+       "errors": 3,
+       "devices": 2,
+       "desktop": true
+      },
+      {
+       "archive": false,
+       "host": {
+        "status": "UNMEASURED",
+        "devices": [],
+        "reason": "tool_missing"
+       },
+       "synthetic": {
+        "status": "MEASURED",
+        "total_bytes": 4294967296,
+        "available_bytes": 3221225472
+       },
+       "invalid": 14,
+       "errors": 3,
+       "devices": 2,
+       "desktop": true
+      }
+     ],
+     "native": [
+      {
+       "split": "base",
+       "counts": [
+        27,
+        43,
+        2,
+        0,
+        0
+       ],
+       "cost": 47,
+       "digest": "569b91dba84e40655778ffb00e0fae81e99fddddb15c8768c214086b0fe5f934",
+       "archive": true
+      },
+      {
+       "split": "previous",
+       "counts": [
+        137,
+        143,
+        8,
+        0,
+        0
+       ],
+       "cost": 159,
+       "digest": "1b49b8251e46c0aff0e376fb5d938f6c1a679f95d60e39e8ed6ba4d82bd6cb9d",
+       "archive": true
+      },
+      {
+       "split": "fresh",
+       "counts": [
+        145,
+        141,
+        2,
+        0,
+        0
+       ],
+       "cost": 145,
+       "digest": "86bff422b400c9b3970bee0eb8c26c3ad1c44e6e36502ea93c4283a4fa47b911",
+       "archive": true
+      },
+      {
+       "split": "base",
+       "counts": [
+        27,
+        43,
+        2,
+        0,
+        0
+       ],
+       "cost": 47,
+       "digest": "569b91dba84e40655778ffb00e0fae81e99fddddb15c8768c214086b0fe5f934",
+       "archive": false
+      },
+      {
+       "split": "previous",
+       "counts": [
+        137,
+        143,
+        8,
+        0,
+        0
+       ],
+       "cost": 159,
+       "digest": "1b49b8251e46c0aff0e376fb5d938f6c1a679f95d60e39e8ed6ba4d82bd6cb9d",
+       "archive": false
+      },
+      {
+       "split": "fresh",
+       "counts": [
+        145,
+        141,
+        2,
+        0,
+        0
+       ],
+       "cost": 145,
+       "digest": "86bff422b400c9b3970bee0eb8c26c3ad1c44e6e36502ea93c4283a4fa47b911",
+       "archive": false
+      }
+     ],
+     "earlier": [],
+     "basic": [],
+     "conclusion": "cancelled"
+    },
+    {
+     "id": 160569362052,
+     "runner": "ubuntu-24.04",
+     "archive": "809bafcb52ab93e11f7e46f00eec11c0a91aedead5f1956003b702b2d5390b8d",
+     "last_test": "test_cart_transfer (test_zero_cart.OfflineReuse.test_cart_transfer)",
+     "observed_failures": [],
+     "tests": 427,
+     "seconds": 173.091,
+     "passed": 378,
+     "skipped": 49,
+     "gpu": [
+      {
+       "archive": true,
+       "host": {
+        "status": "UNMEASURED",
+        "devices": [],
+        "reason": "tool_missing"
+       },
+       "synthetic": {
+        "status": "MEASURED",
+        "total_bytes": 4294967296,
+        "available_bytes": 3221225472
+       },
+       "invalid": 14,
+       "errors": 3,
+       "devices": 2,
+       "desktop": false
+      },
+      {
+       "archive": false,
+       "host": {
+        "status": "UNMEASURED",
+        "devices": [],
+        "reason": "tool_missing"
+       },
+       "synthetic": {
+        "status": "MEASURED",
+        "total_bytes": 4294967296,
+        "available_bytes": 3221225472
+       },
+       "invalid": 14,
+       "errors": 3,
+       "devices": 2,
+       "desktop": false
+      }
+     ],
+     "native": [
+      {
+       "split": "base",
+       "counts": [
+        27,
+        43,
+        2,
+        0,
+        0
+       ],
+       "cost": 47,
+       "digest": "569b91dba84e40655778ffb00e0fae81e99fddddb15c8768c214086b0fe5f934",
+       "archive": true
+      },
+      {
+       "split": "previous",
+       "counts": [
+        137,
+        143,
+        8,
+        0,
+        0
+       ],
+       "cost": 159,
+       "digest": "1b49b8251e46c0aff0e376fb5d938f6c1a679f95d60e39e8ed6ba4d82bd6cb9d",
+       "archive": true
+      },
+      {
+       "split": "fresh",
+       "counts": [
+        145,
+        141,
+        2,
+        0,
+        0
+       ],
+       "cost": 145,
+       "digest": "86bff422b400c9b3970bee0eb8c26c3ad1c44e6e36502ea93c4283a4fa47b911",
+       "archive": true
+      },
+      {
+       "split": "base",
+       "counts": [
+        27,
+        43,
+        2,
+        0,
+        0
+       ],
+       "cost": 47,
+       "digest": "569b91dba84e40655778ffb00e0fae81e99fddddb15c8768c214086b0fe5f934",
+       "archive": false
+      },
+      {
+       "split": "previous",
+       "counts": [
+        137,
+        143,
+        8,
+        0,
+        0
+       ],
+       "cost": 159,
+       "digest": "1b49b8251e46c0aff0e376fb5d938f6c1a679f95d60e39e8ed6ba4d82bd6cb9d",
+       "archive": false
+      },
+      {
+       "split": "fresh",
+       "counts": [
+        145,
+        141,
+        2,
+        0,
+        0
+       ],
+       "cost": 145,
+       "digest": "86bff422b400c9b3970bee0eb8c26c3ad1c44e6e36502ea93c4283a4fa47b911",
+       "archive": false
+      }
+     ],
+     "earlier": [
+      {
+       "archive": false,
+       "cases": 72,
+       "answers": 47,
+       "correct": 72,
+       "path_sha256": "d8c8f72312213eecf944eec772e47c0fb022e4ed8797c760cf483ff861d70b04"
+      },
+      {
+       "archive": true,
+       "cases": 72,
+       "answers": 48,
+       "correct": 72,
+       "path_sha256": "45043c224d595478bc72cd42d770cc60a451153777ff2f9b6a5d78881a52987f"
+      }
+     ],
+     "basic": [],
+     "conclusion": "success"
+    }
+   ]
+  },
+  {
+   "key": "menu",
+   "head": "caa863ffdcd17ecfb1da6c7877e3b3e192443cba",
+   "run_id": 51934274195,
+   "samples": [
+    {
+     "id": 160570132619,
+     "runner": "ubuntu-24.04",
+     "archive": "083920ce83a5a514378a47d428643a3a3487d3b7f4e3e6d07fa21876103a8482",
+     "last_test": "test_cart_transfer (test_zero_cart.OfflineReuse.test_cart_transfer)",
+     "observed_failures": [],
+     "tests": 427,
+     "seconds": 182.888,
+     "passed": 378,
+     "skipped": 49,
+     "gpu": [
+      {
+       "archive": true,
+       "host": {
+        "status": "UNMEASURED",
+        "devices": [],
+        "reason": "tool_missing"
+       },
+       "synthetic": {
+        "status": "MEASURED",
+        "total_bytes": 4294967296,
+        "available_bytes": 3221225472
+       },
+       "invalid": 14,
+       "errors": 3,
+       "devices": 2,
+       "desktop": false
+      },
+      {
+       "archive": false,
+       "host": {
+        "status": "UNMEASURED",
+        "devices": [],
+        "reason": "tool_missing"
+       },
+       "synthetic": {
+        "status": "MEASURED",
+        "total_bytes": 4294967296,
+        "available_bytes": 3221225472
+       },
+       "invalid": 14,
+       "errors": 3,
+       "devices": 2,
+       "desktop": false
+      }
+     ],
+     "native": [
+      {
+       "split": "base",
+       "counts": [
+        27,
+        43,
+        2,
+        0,
+        0
+       ],
+       "cost": 47,
+       "digest": "569b91dba84e40655778ffb00e0fae81e99fddddb15c8768c214086b0fe5f934",
+       "archive": true
+      },
+      {
+       "split": "previous",
+       "counts": [
+        137,
+        143,
+        8,
+        0,
+        0
+       ],
+       "cost": 159,
+       "digest": "1b49b8251e46c0aff0e376fb5d938f6c1a679f95d60e39e8ed6ba4d82bd6cb9d",
+       "archive": true
+      },
+      {
+       "split": "fresh",
+       "counts": [
+        145,
+        141,
+        2,
+        0,
+        0
+       ],
+       "cost": 145,
+       "digest": "86bff422b400c9b3970bee0eb8c26c3ad1c44e6e36502ea93c4283a4fa47b911",
+       "archive": true
+      },
+      {
+       "split": "base",
+       "counts": [
+        27,
+        43,
+        2,
+        0,
+        0
+       ],
+       "cost": 47,
+       "digest": "569b91dba84e40655778ffb00e0fae81e99fddddb15c8768c214086b0fe5f934",
+       "archive": false
+      },
+      {
+       "split": "previous",
+       "counts": [
+        137,
+        143,
+        8,
+        0,
+        0
+       ],
+       "cost": 159,
+       "digest": "1b49b8251e46c0aff0e376fb5d938f6c1a679f95d60e39e8ed6ba4d82bd6cb9d",
+       "archive": false
+      },
+      {
+       "split": "fresh",
+       "counts": [
+        145,
+        141,
+        2,
+        0,
+        0
+       ],
+       "cost": 145,
+       "digest": "86bff422b400c9b3970bee0eb8c26c3ad1c44e6e36502ea93c4283a4fa47b911",
+       "archive": false
+      }
+     ],
+     "earlier": [
+      {
+       "archive": false,
+       "cases": 72,
+       "answers": 47,
+       "correct": 72,
+       "path_sha256": "d8c8f72312213eecf944eec772e47c0fb022e4ed8797c760cf483ff861d70b04"
+      },
+      {
+       "archive": true,
+       "cases": 72,
+       "answers": 48,
+       "correct": 72,
+       "path_sha256": "45043c224d595478bc72cd42d770cc60a451153777ff2f9b6a5d78881a52987f"
+      }
+     ],
+     "basic": [],
+     "conclusion": "success"
+    },
+    {
+     "id": 160570132898,
+     "runner": "windows-2022",
+     "archive": "083920ce83a5a514378a47d428643a3a3487d3b7f4e3e6d07fa21876103a8482",
+     "last_test": "test_cart_transfer (test_zero_cart.OfflineReuse.test_cart_transfer)",
+     "observed_failures": [],
+     "tests": 427,
+     "seconds": 563.523,
+     "passed": 426,
+     "skipped": 1,
+     "gpu": [
+      {
+       "archive": true,
+       "host": {
+        "status": "UNMEASURED",
+        "devices": [],
+        "reason": "tool_missing"
+       },
+       "synthetic": {
+        "status": "MEASURED",
+        "total_bytes": 4294967296,
+        "available_bytes": 3221225472
+       },
+       "invalid": 14,
+       "errors": 3,
+       "devices": 2,
+       "desktop": true
+      },
+      {
+       "archive": false,
+       "host": {
+        "status": "UNMEASURED",
+        "devices": [],
+        "reason": "tool_missing"
+       },
+       "synthetic": {
+        "status": "MEASURED",
+        "total_bytes": 4294967296,
+        "available_bytes": 3221225472
+       },
+       "invalid": 14,
+       "errors": 3,
+       "devices": 2,
+       "desktop": true
+      }
+     ],
+     "native": [
+      {
+       "split": "base",
+       "counts": [
+        27,
+        43,
+        2,
+        0,
+        0
+       ],
+       "cost": 47,
+       "digest": "569b91dba84e40655778ffb00e0fae81e99fddddb15c8768c214086b0fe5f934",
+       "archive": true
+      },
+      {
+       "split": "previous",
+       "counts": [
+        137,
+        143,
+        8,
+        0,
+        0
+       ],
+       "cost": 159,
+       "digest": "1b49b8251e46c0aff0e376fb5d938f6c1a679f95d60e39e8ed6ba4d82bd6cb9d",
+       "archive": true
+      },
+      {
+       "split": "fresh",
+       "counts": [
+        145,
+        141,
+        2,
+        0,
+        0
+       ],
+       "cost": 145,
+       "digest": "86bff422b400c9b3970bee0eb8c26c3ad1c44e6e36502ea93c4283a4fa47b911",
+       "archive": true
+      },
+      {
+       "split": "base",
+       "counts": [
+        27,
+        43,
+        2,
+        0,
+        0
+       ],
+       "cost": 47,
+       "digest": "569b91dba84e40655778ffb00e0fae81e99fddddb15c8768c214086b0fe5f934",
+       "archive": false
+      },
+      {
+       "split": "previous",
+       "counts": [
+        137,
+        143,
+        8,
+        0,
+        0
+       ],
+       "cost": 159,
+       "digest": "1b49b8251e46c0aff0e376fb5d938f6c1a679f95d60e39e8ed6ba4d82bd6cb9d",
+       "archive": false
+      },
+      {
+       "split": "fresh",
+       "counts": [
+        145,
+        141,
+        2,
+        0,
+        0
+       ],
+       "cost": 145,
+       "digest": "86bff422b400c9b3970bee0eb8c26c3ad1c44e6e36502ea93c4283a4fa47b911",
+       "archive": false
+      }
+     ],
+     "earlier": [
+      {
+       "archive": false,
+       "cases": 72,
+       "answers": 47,
+       "correct": 72,
+       "path_sha256": "d8c8f72312213eecf944eec772e47c0fb022e4ed8797c760cf483ff861d70b04"
+      },
+      {
+       "archive": true,
+       "cases": 72,
+       "answers": 48,
+       "correct": 72,
+       "path_sha256": "45043c224d595478bc72cd42d770cc60a451153777ff2f9b6a5d78881a52987f"
+      }
+     ],
+     "basic": [],
+     "conclusion": "success"
+    }
+   ]
+  },
+  {
+   "key": "menuPkg",
+   "head": "7ffd0bfc6c7f9aa67c08a383f7482a492dfeeef9",
+   "run_id": 51934682003,
+   "samples": [
+    {
+     "id": 160571441944,
+     "runner": "ubuntu-24.04",
+     "archive": "083920ce83a5a514378a47d428643a3a3487d3b7f4e3e6d07fa21876103a8482",
+     "last_test": "test_cart_transfer (test_zero_cart.OfflineReuse.test_cart_transfer)",
+     "observed_failures": [],
+     "tests": 431,
+     "seconds": 176.454,
+     "passed": 381,
+     "skipped": 50,
+     "gpu": [
+      {
+       "archive": true,
+       "host": {
+        "status": "UNMEASURED",
+        "devices": [],
+        "reason": "tool_missing"
+       },
+       "synthetic": {
+        "status": "MEASURED",
+        "total_bytes": 4294967296,
+        "available_bytes": 3221225472
+       },
+       "invalid": 14,
+       "errors": 3,
+       "devices": 2,
+       "desktop": false
+      },
+      {
+       "archive": false,
+       "host": {
+        "status": "UNMEASURED",
+        "devices": [],
+        "reason": "tool_missing"
+       },
+       "synthetic": {
+        "status": "MEASURED",
+        "total_bytes": 4294967296,
+        "available_bytes": 3221225472
+       },
+       "invalid": 14,
+       "errors": 3,
+       "devices": 2,
+       "desktop": false
+      },
+      {
+       "archive": true,
+       "host": {
+        "status": "UNMEASURED",
+        "devices": [],
+        "reason": "tool_missing"
+       },
+       "synthetic": {
+        "status": "MEASURED",
+        "total_bytes": 4294967296,
+        "available_bytes": 3221225472
+       },
+       "invalid": 14,
+       "errors": 3,
+       "devices": 2,
+       "desktop": false
+      }
+     ],
+     "native": [
+      {
+       "split": "base",
+       "counts": [
+        27,
+        43,
+        2,
+        0,
+        0
+       ],
+       "cost": 47,
+       "digest": "569b91dba84e40655778ffb00e0fae81e99fddddb15c8768c214086b0fe5f934",
+       "archive": true
+      },
+      {
+       "split": "previous",
+       "counts": [
+        137,
+        143,
+        8,
+        0,
+        0
+       ],
+       "cost": 159,
+       "digest": "1b49b8251e46c0aff0e376fb5d938f6c1a679f95d60e39e8ed6ba4d82bd6cb9d",
+       "archive": true
+      },
+      {
+       "split": "fresh",
+       "counts": [
+        145,
+        141,
+        2,
+        0,
+        0
+       ],
+       "cost": 145,
+       "digest": "86bff422b400c9b3970bee0eb8c26c3ad1c44e6e36502ea93c4283a4fa47b911",
+       "archive": true
+      },
+      {
+       "split": "base",
+       "counts": [
+        27,
+        43,
+        2,
+        0,
+        0
+       ],
+       "cost": 47,
+       "digest": "569b91dba84e40655778ffb00e0fae81e99fddddb15c8768c214086b0fe5f934",
+       "archive": true
+      },
+      {
+       "split": "previous",
+       "counts": [
+        137,
+        143,
+        8,
+        0,
+        0
+       ],
+       "cost": 159,
+       "digest": "1b49b8251e46c0aff0e376fb5d938f6c1a679f95d60e39e8ed6ba4d82bd6cb9d",
+       "archive": true
+      },
+      {
+       "split": "fresh",
+       "counts": [
+        145,
+        141,
+        2,
+        0,
+        0
+       ],
+       "cost": 145,
+       "digest": "86bff422b400c9b3970bee0eb8c26c3ad1c44e6e36502ea93c4283a4fa47b911",
+       "archive": true
+      },
+      {
+       "split": "base",
+       "counts": [
+        27,
+        43,
+        2,
+        0,
+        0
+       ],
+       "cost": 47,
+       "digest": "569b91dba84e40655778ffb00e0fae81e99fddddb15c8768c214086b0fe5f934",
+       "archive": false
+      },
+      {
+       "split": "previous",
+       "counts": [
+        137,
+        143,
+        8,
+        0,
+        0
+       ],
+       "cost": 159,
+       "digest": "1b49b8251e46c0aff0e376fb5d938f6c1a679f95d60e39e8ed6ba4d82bd6cb9d",
+       "archive": false
+      },
+      {
+       "split": "fresh",
+       "counts": [
+        145,
+        141,
+        2,
+        0,
+        0
+       ],
+       "cost": 145,
+       "digest": "86bff422b400c9b3970bee0eb8c26c3ad1c44e6e36502ea93c4283a4fa47b911",
+       "archive": false
+      }
+     ],
+     "earlier": [
+      {
+       "archive": false,
+       "cases": 72,
+       "answers": 47,
+       "correct": 72,
+       "path_sha256": "d8c8f72312213eecf944eec772e47c0fb022e4ed8797c760cf483ff861d70b04"
+      },
+      {
+       "archive": true,
+       "cases": 72,
+       "answers": 48,
+       "correct": 72,
+       "path_sha256": "45043c224d595478bc72cd42d770cc60a451153777ff2f9b6a5d78881a52987f"
+      }
+     ],
+     "basic": [
+      {
+       "host_ram": {
+        "status": "MEASURED",
+        "total_bytes": 16760320000,
+        "available_bytes": 15802388480
+       },
+       "workspace_disk": {
+        "status": "MEASURED",
+        "total_bytes": 154894188544,
+        "available_bytes": 91053129728
+       },
+       "vram": {
+        "status": "UNMEASURED",
+        "total_bytes": null,
+        "available_bytes": null
+       }
+      }
+     ],
+     "conclusion": "success"
+    },
+    {
+     "id": 160571441963,
+     "runner": "windows-2022",
+     "archive": "083920ce83a5a514378a47d428643a3a3487d3b7f4e3e6d07fa21876103a8482",
+     "last_test": "test_cart_transfer (test_zero_cart.OfflineReuse.test_cart_transfer)",
+     "observed_failures": [],
+     "tests": 431,
+     "seconds": 381.485,
+     "passed": 430,
+     "skipped": 1,
+     "gpu": [
+      {
+       "archive": true,
+       "host": {
+        "status": "UNMEASURED",
+        "devices": [],
+        "reason": "tool_missing"
+       },
+       "synthetic": {
+        "status": "MEASURED",
+        "total_bytes": 4294967296,
+        "available_bytes": 3221225472
+       },
+       "invalid": 14,
+       "errors": 3,
+       "devices": 2,
+       "desktop": true
+      },
+      {
+       "archive": false,
+       "host": {
+        "status": "UNMEASURED",
+        "devices": [],
+        "reason": "tool_missing"
+       },
+       "synthetic": {
+        "status": "MEASURED",
+        "total_bytes": 4294967296,
+        "available_bytes": 3221225472
+       },
+       "invalid": 14,
+       "errors": 3,
+       "devices": 2,
+       "desktop": true
+      },
+      {
+       "archive": true,
+       "host": {
+        "status": "UNMEASURED",
+        "devices": [],
+        "reason": "tool_missing"
+       },
+       "synthetic": {
+        "status": "MEASURED",
+        "total_bytes": 4294967296,
+        "available_bytes": 3221225472
+       },
+       "invalid": 14,
+       "errors": 3,
+       "devices": 2,
+       "desktop": true
+      }
+     ],
+     "native": [
+      {
+       "split": "base",
+       "counts": [
+        27,
+        43,
+        2,
+        0,
+        0
+       ],
+       "cost": 47,
+       "digest": "569b91dba84e40655778ffb00e0fae81e99fddddb15c8768c214086b0fe5f934",
+       "archive": true
+      },
+      {
+       "split": "previous",
+       "counts": [
+        137,
+        143,
+        8,
+        0,
+        0
+       ],
+       "cost": 159,
+       "digest": "1b49b8251e46c0aff0e376fb5d938f6c1a679f95d60e39e8ed6ba4d82bd6cb9d",
+       "archive": true
+      },
+      {
+       "split": "fresh",
+       "counts": [
+        145,
+        141,
+        2,
+        0,
+        0
+       ],
+       "cost": 145,
+       "digest": "86bff422b400c9b3970bee0eb8c26c3ad1c44e6e36502ea93c4283a4fa47b911",
+       "archive": true
+      },
+      {
+       "split": "base",
+       "counts": [
+        27,
+        43,
+        2,
+        0,
+        0
+       ],
+       "cost": 47,
+       "digest": "569b91dba84e40655778ffb00e0fae81e99fddddb15c8768c214086b0fe5f934",
+       "archive": true
+      },
+      {
+       "split": "previous",
+       "counts": [
+        137,
+        143,
+        8,
+        0,
+        0
+       ],
+       "cost": 159,
+       "digest": "1b49b8251e46c0aff0e376fb5d938f6c1a679f95d60e39e8ed6ba4d82bd6cb9d",
+       "archive": true
+      },
+      {
+       "split": "fresh",
+       "counts": [
+        145,
+        141,
+        2,
+        0,
+        0
+       ],
+       "cost": 145,
+       "digest": "86bff422b400c9b3970bee0eb8c26c3ad1c44e6e36502ea93c4283a4fa47b911",
+       "archive": true
+      },
+      {
+       "split": "base",
+       "counts": [
+        27,
+        43,
+        2,
+        0,
+        0
+       ],
+       "cost": 47,
+       "digest": "569b91dba84e40655778ffb00e0fae81e99fddddb15c8768c214086b0fe5f934",
+       "archive": false
+      },
+      {
+       "split": "previous",
+       "counts": [
+        137,
+        143,
+        8,
+        0,
+        0
+       ],
+       "cost": 159,
+       "digest": "1b49b8251e46c0aff0e376fb5d938f6c1a679f95d60e39e8ed6ba4d82bd6cb9d",
+       "archive": false
+      },
+      {
+       "split": "fresh",
+       "counts": [
+        145,
+        141,
+        2,
+        0,
+        0
+       ],
+       "cost": 145,
+       "digest": "86bff422b400c9b3970bee0eb8c26c3ad1c44e6e36502ea93c4283a4fa47b911",
+       "archive": false
+      }
+     ],
+     "earlier": [
+      {
+       "archive": false,
+       "cases": 72,
+       "answers": 47,
+       "correct": 72,
+       "path_sha256": "d8c8f72312213eecf944eec772e47c0fb022e4ed8797c760cf483ff861d70b04"
+      },
+      {
+       "archive": true,
+       "cases": 72,
+       "answers": 48,
+       "correct": 72,
+       "path_sha256": "45043c224d595478bc72cd42d770cc60a451153777ff2f9b6a5d78881a52987f"
+      }
+     ],
+     "basic": [
+      {
+       "host_ram": {
+        "status": "MEASURED",
+        "total_bytes": 17174360064,
+        "available_bytes": 14505816064
+       },
+       "workspace_disk": {
+        "status": "MEASURED",
+        "total_bytes": 274284392448,
+        "available_bytes": 82253582336
+       },
+       "vram": {
+        "status": "UNMEASURED",
+        "total_bytes": null,
+        "available_bytes": null
+       }
+      }
+     ],
+     "conclusion": "success"
+    }
+   ]
+  }
+ ]
+}

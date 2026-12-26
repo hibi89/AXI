@@ -1,3 +1,9 @@
+## 2026-12-26 19:37 KST · AX ZERO 질문 선택과 Windows 메뉴 수정
+
+[최종 보고서](reports/51934682003/summary.md) · [Actions](https://github.com/hibi89/AXI/actions/runs/51934682003) · [Python 3.11 ZIP](packaging/AXI-caa863f.zip) · [검증 한계](reports/51933354829/summary.md)
+
+소스 caa863ffdcd17ecfb1da6c7877e3b3e192443cba, 패키지와 시험 7ffd0bfc6c7f9aa67c08a383f7482a492dfeeef9. ubuntu-24.04 381건 통과·50건 생략, windows-2022 430건 통과·1건 생략. 새 입력에서 같은 답을 반복하지 않을 질문을 먼저 제시한다. 문법 안의 마지막 288조건은 모두 확정했다. 문법 밖 예외 13조건에서는 기존 네 건 검증으로 10조건의 오답을 놓쳤다. 다음은 적용 범위와 예외 검증, [21시 인수 대조](docs/ACCEPTANCE_QUEUE.md)다. 기본 점검은 GPU를 조회하지 않는다.
+
 ## 2026-12-26 19:07 KST · Windows 2022 → 2025 → 2022 클라우드 사본 검증
 
 [기록](reports/51932305015/summary.md) · [Actions](https://github.com/hibi89/AXI/actions/runs/51932305015) · [휴대 폴더](docs/offline/PORTABLE.md)
