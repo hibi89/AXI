@@ -1,0 +1,835 @@
+[
+  {
+    "id": "boundary_1",
+    "broken": "1 if amount < credit else 0",
+    "source": {
+      "amount": 4,
+      "credit": 0
+    },
+    "original": [
+      [
+        {
+          "amount": -2,
+          "credit": 1
+        },
+        1
+      ],
+      [
+        {
+          "amount": 3,
+          "credit": 1
+        },
+        0
+      ],
+      [
+        {
+          "amount": 9,
+          "credit": 1
+        },
+        0
+      ]
+    ],
+    "counter": [
+      {
+        "amount": 2,
+        "credit": 2
+      },
+      1
+    ],
+    "fresh": [
+      [
+        {
+          "amount": 0,
+          "credit": 0
+        },
+        1
+      ],
+      [
+        {
+          "amount": 5,
+          "credit": 7
+        },
+        1
+      ],
+      [
+        {
+          "amount": 2,
+          "credit": -5
+        },
+        0
+      ]
+    ],
+    "unseen": [
+      [
+        {
+          "amount": -8,
+          "credit": -8
+        },
+        1
+      ],
+      [
+        {
+          "amount": 9,
+          "credit": 9
+        },
+        1
+      ],
+      [
+        {
+          "amount": 1,
+          "credit": 1
+        },
+        1
+      ],
+      [
+        {
+          "amount": 3,
+          "credit": 5
+        },
+        1
+      ],
+      [
+        {
+          "amount": 5,
+          "credit": 3
+        },
+        0
+      ]
+    ]
+  },
+  {
+    "id": "boundary_2",
+    "broken": "1 if amount > credit else 0",
+    "source": {
+      "amount": 4,
+      "credit": 0
+    },
+    "original": [
+      [
+        {
+          "amount": -2,
+          "credit": 1
+        },
+        0
+      ],
+      [
+        {
+          "amount": 3,
+          "credit": 1
+        },
+        1
+      ],
+      [
+        {
+          "amount": 9,
+          "credit": 1
+        },
+        1
+      ]
+    ],
+    "counter": [
+      {
+        "amount": 2,
+        "credit": 2
+      },
+      1
+    ],
+    "fresh": [
+      [
+        {
+          "amount": 0,
+          "credit": 0
+        },
+        1
+      ],
+      [
+        {
+          "amount": 5,
+          "credit": 7
+        },
+        0
+      ],
+      [
+        {
+          "amount": 2,
+          "credit": -5
+        },
+        1
+      ]
+    ],
+    "unseen": [
+      [
+        {
+          "amount": -8,
+          "credit": -8
+        },
+        1
+      ],
+      [
+        {
+          "amount": 9,
+          "credit": 9
+        },
+        1
+      ],
+      [
+        {
+          "amount": 1,
+          "credit": 1
+        },
+        1
+      ],
+      [
+        {
+          "amount": 3,
+          "credit": 5
+        },
+        0
+      ],
+      [
+        {
+          "amount": 5,
+          "credit": 3
+        },
+        1
+      ]
+    ]
+  },
+  {
+    "id": "boundary_3",
+    "broken": "1 if amount <= credit else 0",
+    "source": {
+      "amount": 4,
+      "credit": 0
+    },
+    "original": [
+      [
+        {
+          "amount": -2,
+          "credit": 1
+        },
+        1
+      ],
+      [
+        {
+          "amount": 3,
+          "credit": 1
+        },
+        0
+      ],
+      [
+        {
+          "amount": 9,
+          "credit": 1
+        },
+        0
+      ]
+    ],
+    "counter": [
+      {
+        "amount": 2,
+        "credit": 2
+      },
+      0
+    ],
+    "fresh": [
+      [
+        {
+          "amount": 0,
+          "credit": 0
+        },
+        0
+      ],
+      [
+        {
+          "amount": 5,
+          "credit": 7
+        },
+        1
+      ],
+      [
+        {
+          "amount": 2,
+          "credit": -5
+        },
+        0
+      ]
+    ],
+    "unseen": [
+      [
+        {
+          "amount": -8,
+          "credit": -8
+        },
+        0
+      ],
+      [
+        {
+          "amount": 9,
+          "credit": 9
+        },
+        0
+      ],
+      [
+        {
+          "amount": 1,
+          "credit": 1
+        },
+        0
+      ],
+      [
+        {
+          "amount": 3,
+          "credit": 5
+        },
+        1
+      ],
+      [
+        {
+          "amount": 5,
+          "credit": 3
+        },
+        0
+      ]
+    ]
+  },
+  {
+    "id": "boundary_4",
+    "broken": "1 if amount >= credit else 0",
+    "source": {
+      "amount": 4,
+      "credit": 0
+    },
+    "original": [
+      [
+        {
+          "amount": -2,
+          "credit": 1
+        },
+        0
+      ],
+      [
+        {
+          "amount": 3,
+          "credit": 1
+        },
+        1
+      ],
+      [
+        {
+          "amount": 9,
+          "credit": 1
+        },
+        1
+      ]
+    ],
+    "counter": [
+      {
+        "amount": 2,
+        "credit": 2
+      },
+      0
+    ],
+    "fresh": [
+      [
+        {
+          "amount": 0,
+          "credit": 0
+        },
+        0
+      ],
+      [
+        {
+          "amount": 5,
+          "credit": 7
+        },
+        0
+      ],
+      [
+        {
+          "amount": 2,
+          "credit": -5
+        },
+        1
+      ]
+    ],
+    "unseen": [
+      [
+        {
+          "amount": -8,
+          "credit": -8
+        },
+        0
+      ],
+      [
+        {
+          "amount": 9,
+          "credit": 9
+        },
+        0
+      ],
+      [
+        {
+          "amount": 1,
+          "credit": 1
+        },
+        0
+      ],
+      [
+        {
+          "amount": 3,
+          "credit": 5
+        },
+        0
+      ],
+      [
+        {
+          "amount": 5,
+          "credit": 3
+        },
+        1
+      ]
+    ]
+  },
+  {
+    "id": "min",
+    "broken": "min(amount, credit)",
+    "source": {
+      "amount": 4,
+      "credit": 4
+    },
+    "original": [
+      [
+        {
+          "amount": -2,
+          "credit": -2
+        },
+        -2
+      ],
+      [
+        {
+          "amount": 3,
+          "credit": 3
+        },
+        3
+      ],
+      [
+        {
+          "amount": 9,
+          "credit": 9
+        },
+        9
+      ]
+    ],
+    "counter": [
+      {
+        "amount": 2,
+        "credit": 1
+      },
+      2
+    ],
+    "fresh": [
+      [
+        {
+          "amount": 0,
+          "credit": 0
+        },
+        0
+      ],
+      [
+        {
+          "amount": 5,
+          "credit": 7
+        },
+        7
+      ],
+      [
+        {
+          "amount": 2,
+          "credit": -5
+        },
+        2
+      ]
+    ],
+    "unseen": [
+      [
+        {
+          "amount": -8,
+          "credit": 3
+        },
+        3
+      ],
+      [
+        {
+          "amount": 9,
+          "credit": -9
+        },
+        9
+      ],
+      [
+        {
+          "amount": 1,
+          "credit": 1
+        },
+        1
+      ],
+      [
+        {
+          "amount": 3,
+          "credit": 5
+        },
+        5
+      ],
+      [
+        {
+          "amount": 5,
+          "credit": 3
+        },
+        5
+      ]
+    ]
+  },
+  {
+    "id": "max",
+    "broken": "max(amount, credit)",
+    "source": {
+      "amount": 4,
+      "credit": 4
+    },
+    "original": [
+      [
+        {
+          "amount": -2,
+          "credit": -2
+        },
+        -2
+      ],
+      [
+        {
+          "amount": 3,
+          "credit": 3
+        },
+        3
+      ],
+      [
+        {
+          "amount": 9,
+          "credit": 9
+        },
+        9
+      ]
+    ],
+    "counter": [
+      {
+        "amount": 2,
+        "credit": 1
+      },
+      1
+    ],
+    "fresh": [
+      [
+        {
+          "amount": 0,
+          "credit": 0
+        },
+        0
+      ],
+      [
+        {
+          "amount": 5,
+          "credit": 7
+        },
+        5
+      ],
+      [
+        {
+          "amount": 2,
+          "credit": -5
+        },
+        -5
+      ]
+    ],
+    "unseen": [
+      [
+        {
+          "amount": -8,
+          "credit": 3
+        },
+        -8
+      ],
+      [
+        {
+          "amount": 9,
+          "credit": -9
+        },
+        -9
+      ],
+      [
+        {
+          "amount": 1,
+          "credit": 1
+        },
+        1
+      ],
+      [
+        {
+          "amount": 3,
+          "credit": 5
+        },
+        3
+      ],
+      [
+        {
+          "amount": 5,
+          "credit": 3
+        },
+        3
+      ]
+    ]
+  },
+  {
+    "id": "limit_32",
+    "broken": "amount + 0 + 0 + 0 + 0 + 0 + 0 + 0 + credit",
+    "source": {
+      "amount": 40,
+      "credit": 0
+    },
+    "original": [
+      [
+        {
+          "amount": 1,
+          "credit": 0
+        },
+        1
+      ],
+      [
+        {
+          "amount": 2,
+          "credit": 0
+        },
+        2
+      ],
+      [
+        {
+          "amount": 3,
+          "credit": 0
+        },
+        3
+      ]
+    ],
+    "counter": [
+      {
+        "amount": 15,
+        "credit": 2
+      },
+      13
+    ],
+    "fresh": [
+      [
+        {
+          "amount": 3,
+          "credit": 1
+        },
+        2
+      ],
+      [
+        {
+          "amount": 2,
+          "credit": 4
+        },
+        -2
+      ],
+      [
+        {
+          "amount": 23,
+          "credit": 10
+        },
+        13
+      ]
+    ],
+    "unseen": [
+      [
+        {
+          "amount": 22,
+          "credit": 3
+        },
+        19
+      ],
+      [
+        {
+          "amount": 13,
+          "credit": 4
+        },
+        9
+      ],
+      [
+        {
+          "amount": 5,
+          "credit": -2
+        },
+        7
+      ]
+    ]
+  },
+  {
+    "id": "limit_36",
+    "broken": "amount + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + credit",
+    "source": {
+      "amount": 40,
+      "credit": 0
+    },
+    "original": [
+      [
+        {
+          "amount": 1,
+          "credit": 0
+        },
+        1
+      ],
+      [
+        {
+          "amount": 2,
+          "credit": 0
+        },
+        2
+      ],
+      [
+        {
+          "amount": 3,
+          "credit": 0
+        },
+        3
+      ]
+    ],
+    "counter": [
+      {
+        "amount": 15,
+        "credit": 2
+      },
+      13
+    ],
+    "fresh": [
+      [
+        {
+          "amount": 3,
+          "credit": 1
+        },
+        2
+      ],
+      [
+        {
+          "amount": 2,
+          "credit": 4
+        },
+        -2
+      ],
+      [
+        {
+          "amount": 23,
+          "credit": 10
+        },
+        13
+      ]
+    ],
+    "unseen": [
+      [
+        {
+          "amount": 22,
+          "credit": 3
+        },
+        19
+      ],
+      [
+        {
+          "amount": 13,
+          "credit": 4
+        },
+        9
+      ],
+      [
+        {
+          "amount": 5,
+          "credit": -2
+        },
+        7
+      ]
+    ]
+  },
+  {
+    "id": "two_faults",
+    "broken": "amount + credit if amount >= 0 else amount + credit",
+    "source": {
+      "amount": 40,
+      "credit": 0
+    },
+    "original": [
+      [
+        {
+          "amount": 1,
+          "credit": 0
+        },
+        1
+      ],
+      [
+        {
+          "amount": 2,
+          "credit": 0
+        },
+        2
+      ],
+      [
+        {
+          "amount": 3,
+          "credit": 0
+        },
+        3
+      ]
+    ],
+    "counter": [
+      {
+        "amount": 15,
+        "credit": 2
+      },
+      13
+    ],
+    "fresh": [
+      [
+        {
+          "amount": 3,
+          "credit": 1
+        },
+        2
+      ],
+      [
+        {
+          "amount": 2,
+          "credit": 4
+        },
+        -2
+      ],
+      [
+        {
+          "amount": -23,
+          "credit": 10
+        },
+        -33
+      ]
+    ],
+    "unseen": [
+      [
+        {
+          "amount": -5,
+          "credit": 2
+        },
+        -7
+      ],
+      [
+        {
+          "amount": -6,
+          "credit": 9
+        },
+        -15
+      ]
+    ]
+  }
+]
