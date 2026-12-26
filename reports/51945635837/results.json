@@ -1,0 +1,2364 @@
+{
+ "head": "a6826e9d65f1e98c5b65f1eaf60cc39532112d0f",
+ "jobs": [
+  [
+   "compare (ubuntu-24.04)",
+   160605859429
+  ],
+  [
+   "compare (windows-2022)",
+   160605859814
+  ]
+ ],
+ "run": 51945635837,
+ "rows": [
+  {
+   "truncated": "blocked",
+   "missing": "blocked",
+   "inactive": "blocked",
+   "origin": "MATCH",
+   "kind": "cap",
+   "edge": 50000,
+   "given": {
+    "ceiling": 50000
+   },
+   "initial": "quarantined",
+   "state": "validated",
+   "trained": 4,
+   "verified": 5,
+   "checks": [
+    {
+     "x": {
+      "prices": [
+       1,
+       50000
+      ],
+      "discount": 2
+     },
+     "expected": 49999,
+     "value": 49999,
+     "route": "L2",
+     "calls": 0,
+     "package": 49999,
+     "restored": 49999
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       50001
+      ],
+      "discount": 2
+     },
+     "expected": 50000,
+     "value": 50000,
+     "route": "L2",
+     "calls": 0,
+     "package": 50000,
+     "restored": 50000
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       50002
+      ],
+      "discount": 2
+     },
+     "expected": 50000,
+     "value": 50000,
+     "route": "L2",
+     "calls": 0,
+     "package": 50000,
+     "restored": 50000
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       50011
+      ],
+      "discount": 2
+     },
+     "expected": 50000,
+     "value": 50000,
+     "route": "L2",
+     "calls": 0,
+     "package": 50000,
+     "restored": 50000
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       4
+      ],
+      "discount": 7
+     },
+     "expected": 0,
+     "value": 0,
+     "route": "L2",
+     "calls": 0,
+     "package": 0,
+     "restored": 0
+    }
+   ]
+  },
+  {
+   "truncated": "blocked",
+   "missing": "blocked",
+   "inactive": "blocked",
+   "origin": "MATCH",
+   "kind": "cap",
+   "edge": 7771,
+   "given": {
+    "ceiling": 7771
+   },
+   "initial": "quarantined",
+   "state": "validated",
+   "trained": 4,
+   "verified": 5,
+   "checks": [
+    {
+     "x": {
+      "prices": [
+       1,
+       7771
+      ],
+      "discount": 2
+     },
+     "expected": 7770,
+     "value": 7770,
+     "route": "L2",
+     "calls": 0,
+     "package": 7770,
+     "restored": 7770
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       7772
+      ],
+      "discount": 2
+     },
+     "expected": 7771,
+     "value": 7771,
+     "route": "L2",
+     "calls": 0,
+     "package": 7771,
+     "restored": 7771
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       7773
+      ],
+      "discount": 2
+     },
+     "expected": 7771,
+     "value": 7771,
+     "route": "L2",
+     "calls": 0,
+     "package": 7771,
+     "restored": 7771
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       7782
+      ],
+      "discount": 2
+     },
+     "expected": 7771,
+     "value": 7771,
+     "route": "L2",
+     "calls": 0,
+     "package": 7771,
+     "restored": 7771
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       4
+      ],
+      "discount": 7
+     },
+     "expected": 0,
+     "value": 0,
+     "route": "L2",
+     "calls": 0,
+     "package": 0,
+     "restored": 0
+    }
+   ]
+  },
+  {
+   "truncated": "blocked",
+   "missing": "blocked",
+   "inactive": "blocked",
+   "origin": "MATCH",
+   "kind": "cap",
+   "edge": 87265,
+   "given": {
+    "ceiling": 87265
+   },
+   "initial": "quarantined",
+   "state": "validated",
+   "trained": 4,
+   "verified": 5,
+   "checks": [
+    {
+     "x": {
+      "prices": [
+       1,
+       87265
+      ],
+      "discount": 2
+     },
+     "expected": 87264,
+     "value": 87264,
+     "route": "L2",
+     "calls": 0,
+     "package": 87264,
+     "restored": 87264
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       87266
+      ],
+      "discount": 2
+     },
+     "expected": 87265,
+     "value": 87265,
+     "route": "L2",
+     "calls": 0,
+     "package": 87265,
+     "restored": 87265
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       87267
+      ],
+      "discount": 2
+     },
+     "expected": 87265,
+     "value": 87265,
+     "route": "L2",
+     "calls": 0,
+     "package": 87265,
+     "restored": 87265
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       87276
+      ],
+      "discount": 2
+     },
+     "expected": 87265,
+     "value": 87265,
+     "route": "L2",
+     "calls": 0,
+     "package": 87265,
+     "restored": 87265
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       4
+      ],
+      "discount": 7
+     },
+     "expected": 0,
+     "value": 0,
+     "route": "L2",
+     "calls": 0,
+     "package": 0,
+     "restored": 0
+    }
+   ]
+  },
+  {
+   "truncated": "blocked",
+   "missing": "blocked",
+   "inactive": "blocked",
+   "origin": "MATCH",
+   "kind": "cap",
+   "edge": 86336,
+   "given": {
+    "ceiling": 86336
+   },
+   "initial": "quarantined",
+   "state": "validated",
+   "trained": 4,
+   "verified": 5,
+   "checks": [
+    {
+     "x": {
+      "prices": [
+       1,
+       86336
+      ],
+      "discount": 2
+     },
+     "expected": 86335,
+     "value": 86335,
+     "route": "L2",
+     "calls": 0,
+     "package": 86335,
+     "restored": 86335
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       86337
+      ],
+      "discount": 2
+     },
+     "expected": 86336,
+     "value": 86336,
+     "route": "L2",
+     "calls": 0,
+     "package": 86336,
+     "restored": 86336
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       86338
+      ],
+      "discount": 2
+     },
+     "expected": 86336,
+     "value": 86336,
+     "route": "L2",
+     "calls": 0,
+     "package": 86336,
+     "restored": 86336
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       86347
+      ],
+      "discount": 2
+     },
+     "expected": 86336,
+     "value": 86336,
+     "route": "L2",
+     "calls": 0,
+     "package": 86336,
+     "restored": 86336
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       4
+      ],
+      "discount": 7
+     },
+     "expected": 0,
+     "value": 0,
+     "route": "L2",
+     "calls": 0,
+     "package": 0,
+     "restored": 0
+    }
+   ]
+  },
+  {
+   "truncated": "blocked",
+   "missing": "blocked",
+   "inactive": "blocked",
+   "origin": "MATCH",
+   "kind": "cap",
+   "edge": 99879,
+   "given": {
+    "ceiling": 99879
+   },
+   "initial": "quarantined",
+   "state": "validated",
+   "trained": 4,
+   "verified": 5,
+   "checks": [
+    {
+     "x": {
+      "prices": [
+       1,
+       99879
+      ],
+      "discount": 2
+     },
+     "expected": 99878,
+     "value": 99878,
+     "route": "L2",
+     "calls": 0,
+     "package": 99878,
+     "restored": 99878
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       99880
+      ],
+      "discount": 2
+     },
+     "expected": 99879,
+     "value": 99879,
+     "route": "L2",
+     "calls": 0,
+     "package": 99879,
+     "restored": 99879
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       99881
+      ],
+      "discount": 2
+     },
+     "expected": 99879,
+     "value": 99879,
+     "route": "L2",
+     "calls": 0,
+     "package": 99879,
+     "restored": 99879
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       99890
+      ],
+      "discount": 2
+     },
+     "expected": 99879,
+     "value": 99879,
+     "route": "L2",
+     "calls": 0,
+     "package": 99879,
+     "restored": 99879
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       4
+      ],
+      "discount": 7
+     },
+     "expected": 0,
+     "value": 0,
+     "route": "L2",
+     "calls": 0,
+     "package": 0,
+     "restored": 0
+    }
+   ]
+  },
+  {
+   "truncated": "blocked",
+   "missing": "blocked",
+   "inactive": "blocked",
+   "origin": "MATCH",
+   "kind": "cap",
+   "edge": 66261,
+   "given": {
+    "ceiling": 66261
+   },
+   "initial": "quarantined",
+   "state": "validated",
+   "trained": 4,
+   "verified": 5,
+   "checks": [
+    {
+     "x": {
+      "prices": [
+       1,
+       66261
+      ],
+      "discount": 2
+     },
+     "expected": 66260,
+     "value": 66260,
+     "route": "L2",
+     "calls": 0,
+     "package": 66260,
+     "restored": 66260
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       66262
+      ],
+      "discount": 2
+     },
+     "expected": 66261,
+     "value": 66261,
+     "route": "L2",
+     "calls": 0,
+     "package": 66261,
+     "restored": 66261
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       66263
+      ],
+      "discount": 2
+     },
+     "expected": 66261,
+     "value": 66261,
+     "route": "L2",
+     "calls": 0,
+     "package": 66261,
+     "restored": 66261
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       66272
+      ],
+      "discount": 2
+     },
+     "expected": 66261,
+     "value": 66261,
+     "route": "L2",
+     "calls": 0,
+     "package": 66261,
+     "restored": 66261
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       4
+      ],
+      "discount": 7
+     },
+     "expected": 0,
+     "value": 0,
+     "route": "L2",
+     "calls": 0,
+     "package": 0,
+     "restored": 0
+    }
+   ]
+  },
+  {
+   "truncated": "blocked",
+   "missing": "blocked",
+   "inactive": "blocked",
+   "origin": "MATCH",
+   "kind": "cap",
+   "edge": 49428,
+   "given": {
+    "ceiling": 49428
+   },
+   "initial": "quarantined",
+   "state": "validated",
+   "trained": 4,
+   "verified": 5,
+   "checks": [
+    {
+     "x": {
+      "prices": [
+       1,
+       49428
+      ],
+      "discount": 2
+     },
+     "expected": 49427,
+     "value": 49427,
+     "route": "L2",
+     "calls": 0,
+     "package": 49427,
+     "restored": 49427
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       49429
+      ],
+      "discount": 2
+     },
+     "expected": 49428,
+     "value": 49428,
+     "route": "L2",
+     "calls": 0,
+     "package": 49428,
+     "restored": 49428
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       49430
+      ],
+      "discount": 2
+     },
+     "expected": 49428,
+     "value": 49428,
+     "route": "L2",
+     "calls": 0,
+     "package": 49428,
+     "restored": 49428
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       49439
+      ],
+      "discount": 2
+     },
+     "expected": 49428,
+     "value": 49428,
+     "route": "L2",
+     "calls": 0,
+     "package": 49428,
+     "restored": 49428
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       4
+      ],
+      "discount": 7
+     },
+     "expected": 0,
+     "value": 0,
+     "route": "L2",
+     "calls": 0,
+     "package": 0,
+     "restored": 0
+    }
+   ]
+  },
+  {
+   "truncated": "blocked",
+   "missing": "blocked",
+   "inactive": "blocked",
+   "origin": "MATCH",
+   "kind": "cap",
+   "edge": 73208,
+   "given": {
+    "ceiling": 73208
+   },
+   "initial": "quarantined",
+   "state": "validated",
+   "trained": 4,
+   "verified": 5,
+   "checks": [
+    {
+     "x": {
+      "prices": [
+       1,
+       73208
+      ],
+      "discount": 2
+     },
+     "expected": 73207,
+     "value": 73207,
+     "route": "L2",
+     "calls": 0,
+     "package": 73207,
+     "restored": 73207
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       73209
+      ],
+      "discount": 2
+     },
+     "expected": 73208,
+     "value": 73208,
+     "route": "L2",
+     "calls": 0,
+     "package": 73208,
+     "restored": 73208
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       73210
+      ],
+      "discount": 2
+     },
+     "expected": 73208,
+     "value": 73208,
+     "route": "L2",
+     "calls": 0,
+     "package": 73208,
+     "restored": 73208
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       73219
+      ],
+      "discount": 2
+     },
+     "expected": 73208,
+     "value": 73208,
+     "route": "L2",
+     "calls": 0,
+     "package": 73208,
+     "restored": 73208
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       4
+      ],
+      "discount": 7
+     },
+     "expected": 0,
+     "value": 0,
+     "route": "L2",
+     "calls": 0,
+     "package": 0,
+     "restored": 0
+    }
+   ]
+  },
+  {
+   "truncated": "blocked",
+   "missing": "blocked",
+   "inactive": "blocked",
+   "origin": "MATCH",
+   "kind": "cap",
+   "edge": 77284,
+   "given": {
+    "ceiling": 77284
+   },
+   "initial": "quarantined",
+   "state": "validated",
+   "trained": 4,
+   "verified": 5,
+   "checks": [
+    {
+     "x": {
+      "prices": [
+       1,
+       77284
+      ],
+      "discount": 2
+     },
+     "expected": 77283,
+     "value": 77283,
+     "route": "L2",
+     "calls": 0,
+     "package": 77283,
+     "restored": 77283
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       77285
+      ],
+      "discount": 2
+     },
+     "expected": 77284,
+     "value": 77284,
+     "route": "L2",
+     "calls": 0,
+     "package": 77284,
+     "restored": 77284
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       77286
+      ],
+      "discount": 2
+     },
+     "expected": 77284,
+     "value": 77284,
+     "route": "L2",
+     "calls": 0,
+     "package": 77284,
+     "restored": 77284
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       77295
+      ],
+      "discount": 2
+     },
+     "expected": 77284,
+     "value": 77284,
+     "route": "L2",
+     "calls": 0,
+     "package": 77284,
+     "restored": 77284
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       4
+      ],
+      "discount": 7
+     },
+     "expected": 0,
+     "value": 0,
+     "route": "L2",
+     "calls": 0,
+     "package": 0,
+     "restored": 0
+    }
+   ]
+  },
+  {
+   "truncated": "blocked",
+   "missing": "blocked",
+   "inactive": "blocked",
+   "origin": "MATCH",
+   "kind": "cap",
+   "edge": 50340,
+   "given": {
+    "ceiling": 50340
+   },
+   "initial": "quarantined",
+   "state": "validated",
+   "trained": 4,
+   "verified": 5,
+   "checks": [
+    {
+     "x": {
+      "prices": [
+       1,
+       50340
+      ],
+      "discount": 2
+     },
+     "expected": 50339,
+     "value": 50339,
+     "route": "L2",
+     "calls": 0,
+     "package": 50339,
+     "restored": 50339
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       50341
+      ],
+      "discount": 2
+     },
+     "expected": 50340,
+     "value": 50340,
+     "route": "L2",
+     "calls": 0,
+     "package": 50340,
+     "restored": 50340
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       50342
+      ],
+      "discount": 2
+     },
+     "expected": 50340,
+     "value": 50340,
+     "route": "L2",
+     "calls": 0,
+     "package": 50340,
+     "restored": 50340
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       50351
+      ],
+      "discount": 2
+     },
+     "expected": 50340,
+     "value": 50340,
+     "route": "L2",
+     "calls": 0,
+     "package": 50340,
+     "restored": 50340
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       4
+      ],
+      "discount": 7
+     },
+     "expected": 0,
+     "value": 0,
+     "route": "L2",
+     "calls": 0,
+     "package": 0,
+     "restored": 0
+    }
+   ]
+  },
+  {
+   "truncated": "blocked",
+   "missing": "blocked",
+   "inactive": "blocked",
+   "origin": "MATCH",
+   "kind": "cap",
+   "edge": 22184,
+   "given": {
+    "ceiling": 22184
+   },
+   "initial": "quarantined",
+   "state": "validated",
+   "trained": 4,
+   "verified": 5,
+   "checks": [
+    {
+     "x": {
+      "prices": [
+       1,
+       22184
+      ],
+      "discount": 2
+     },
+     "expected": 22183,
+     "value": 22183,
+     "route": "L2",
+     "calls": 0,
+     "package": 22183,
+     "restored": 22183
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       22185
+      ],
+      "discount": 2
+     },
+     "expected": 22184,
+     "value": 22184,
+     "route": "L2",
+     "calls": 0,
+     "package": 22184,
+     "restored": 22184
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       22186
+      ],
+      "discount": 2
+     },
+     "expected": 22184,
+     "value": 22184,
+     "route": "L2",
+     "calls": 0,
+     "package": 22184,
+     "restored": 22184
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       22195
+      ],
+      "discount": 2
+     },
+     "expected": 22184,
+     "value": 22184,
+     "route": "L2",
+     "calls": 0,
+     "package": 22184,
+     "restored": 22184
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       4
+      ],
+      "discount": 7
+     },
+     "expected": 0,
+     "value": 0,
+     "route": "L2",
+     "calls": 0,
+     "package": 0,
+     "restored": 0
+    }
+   ]
+  },
+  {
+   "truncated": "blocked",
+   "missing": "blocked",
+   "inactive": "blocked",
+   "origin": "MATCH",
+   "kind": "cap",
+   "edge": 20223,
+   "given": {
+    "ceiling": 20223
+   },
+   "initial": "quarantined",
+   "state": "validated",
+   "trained": 4,
+   "verified": 5,
+   "checks": [
+    {
+     "x": {
+      "prices": [
+       1,
+       20223
+      ],
+      "discount": 2
+     },
+     "expected": 20222,
+     "value": 20222,
+     "route": "L2",
+     "calls": 0,
+     "package": 20222,
+     "restored": 20222
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       20224
+      ],
+      "discount": 2
+     },
+     "expected": 20223,
+     "value": 20223,
+     "route": "L2",
+     "calls": 0,
+     "package": 20223,
+     "restored": 20223
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       20225
+      ],
+      "discount": 2
+     },
+     "expected": 20223,
+     "value": 20223,
+     "route": "L2",
+     "calls": 0,
+     "package": 20223,
+     "restored": 20223
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       20234
+      ],
+      "discount": 2
+     },
+     "expected": 20223,
+     "value": 20223,
+     "route": "L2",
+     "calls": 0,
+     "package": 20223,
+     "restored": 20223
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       4
+      ],
+      "discount": 7
+     },
+     "expected": 0,
+     "value": 0,
+     "route": "L2",
+     "calls": 0,
+     "package": 0,
+     "restored": 0
+    }
+   ]
+  },
+  {
+   "truncated": "blocked",
+   "missing": "blocked",
+   "inactive": "blocked",
+   "origin": "MATCH",
+   "kind": "cap",
+   "edge": 42258,
+   "given": {
+    "ceiling": 42258
+   },
+   "initial": "quarantined",
+   "state": "validated",
+   "trained": 4,
+   "verified": 5,
+   "checks": [
+    {
+     "x": {
+      "prices": [
+       1,
+       42258
+      ],
+      "discount": 2
+     },
+     "expected": 42257,
+     "value": 42257,
+     "route": "L2",
+     "calls": 0,
+     "package": 42257,
+     "restored": 42257
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       42259
+      ],
+      "discount": 2
+     },
+     "expected": 42258,
+     "value": 42258,
+     "route": "L2",
+     "calls": 0,
+     "package": 42258,
+     "restored": 42258
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       42260
+      ],
+      "discount": 2
+     },
+     "expected": 42258,
+     "value": 42258,
+     "route": "L2",
+     "calls": 0,
+     "package": 42258,
+     "restored": 42258
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       42269
+      ],
+      "discount": 2
+     },
+     "expected": 42258,
+     "value": 42258,
+     "route": "L2",
+     "calls": 0,
+     "package": 42258,
+     "restored": 42258
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       4
+      ],
+      "discount": 7
+     },
+     "expected": 0,
+     "value": 0,
+     "route": "L2",
+     "calls": 0,
+     "package": 0,
+     "restored": 0
+    }
+   ]
+  },
+  {
+   "truncated": "blocked",
+   "missing": "blocked",
+   "inactive": "blocked",
+   "origin": "MATCH",
+   "kind": "interval",
+   "edge": 4448,
+   "given": {
+    "band": [
+     4448,
+     4498,
+     1
+    ]
+   },
+   "initial": "quarantined",
+   "state": "validated",
+   "trained": 4,
+   "verified": 5,
+   "checks": [
+    {
+     "x": {
+      "prices": [
+       1,
+       4446
+      ],
+      "discount": 2
+     },
+     "expected": 4445,
+     "value": 4445,
+     "route": "L2",
+     "calls": 0,
+     "package": 4445,
+     "restored": 4445
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       4447
+      ],
+      "discount": 2
+     },
+     "expected": 4445,
+     "value": 4445,
+     "route": "L2",
+     "calls": 0,
+     "package": 4445,
+     "restored": 4445
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       4459
+      ],
+      "discount": 2
+     },
+     "expected": 4457,
+     "value": 4457,
+     "route": "L2",
+     "calls": 0,
+     "package": 4457,
+     "restored": 4457
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       4497
+      ],
+      "discount": 2
+     },
+     "expected": 4495,
+     "value": 4495,
+     "route": "L2",
+     "calls": 0,
+     "package": 4495,
+     "restored": 4495
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       4498
+      ],
+      "discount": 2
+     },
+     "expected": 4497,
+     "value": 4497,
+     "route": "L2",
+     "calls": 0,
+     "package": 4497,
+     "restored": 4497
+    }
+   ]
+  },
+  {
+   "truncated": "blocked",
+   "missing": "blocked",
+   "inactive": "blocked",
+   "origin": "MATCH",
+   "kind": "interval",
+   "edge": 51449,
+   "given": {
+    "band": [
+     51449,
+     51499,
+     1
+    ]
+   },
+   "initial": "quarantined",
+   "state": "validated",
+   "trained": 4,
+   "verified": 5,
+   "checks": [
+    {
+     "x": {
+      "prices": [
+       1,
+       51447
+      ],
+      "discount": 2
+     },
+     "expected": 51446,
+     "value": 51446,
+     "route": "L2",
+     "calls": 0,
+     "package": 51446,
+     "restored": 51446
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       51448
+      ],
+      "discount": 2
+     },
+     "expected": 51446,
+     "value": 51446,
+     "route": "L2",
+     "calls": 0,
+     "package": 51446,
+     "restored": 51446
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       51460
+      ],
+      "discount": 2
+     },
+     "expected": 51458,
+     "value": 51458,
+     "route": "L2",
+     "calls": 0,
+     "package": 51458,
+     "restored": 51458
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       51498
+      ],
+      "discount": 2
+     },
+     "expected": 51496,
+     "value": 51496,
+     "route": "L2",
+     "calls": 0,
+     "package": 51496,
+     "restored": 51496
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       51499
+      ],
+      "discount": 2
+     },
+     "expected": 51498,
+     "value": 51498,
+     "route": "L2",
+     "calls": 0,
+     "package": 51498,
+     "restored": 51498
+    }
+   ]
+  },
+  {
+   "truncated": "blocked",
+   "missing": "blocked",
+   "inactive": "blocked",
+   "origin": "MATCH",
+   "kind": "interval",
+   "edge": 1314,
+   "given": {
+    "band": [
+     1314,
+     1364,
+     1
+    ]
+   },
+   "initial": "quarantined",
+   "state": "validated",
+   "trained": 4,
+   "verified": 5,
+   "checks": [
+    {
+     "x": {
+      "prices": [
+       1,
+       1312
+      ],
+      "discount": 2
+     },
+     "expected": 1311,
+     "value": 1311,
+     "route": "L2",
+     "calls": 0,
+     "package": 1311,
+     "restored": 1311
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       1313
+      ],
+      "discount": 2
+     },
+     "expected": 1311,
+     "value": 1311,
+     "route": "L2",
+     "calls": 0,
+     "package": 1311,
+     "restored": 1311
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       1325
+      ],
+      "discount": 2
+     },
+     "expected": 1323,
+     "value": 1323,
+     "route": "L2",
+     "calls": 0,
+     "package": 1323,
+     "restored": 1323
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       1363
+      ],
+      "discount": 2
+     },
+     "expected": 1361,
+     "value": 1361,
+     "route": "L2",
+     "calls": 0,
+     "package": 1361,
+     "restored": 1361
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       1364
+      ],
+      "discount": 2
+     },
+     "expected": 1363,
+     "value": 1363,
+     "route": "L2",
+     "calls": 0,
+     "package": 1363,
+     "restored": 1363
+    }
+   ]
+  },
+  {
+   "truncated": "blocked",
+   "missing": "blocked",
+   "inactive": "blocked",
+   "origin": "MATCH",
+   "kind": "interval",
+   "edge": 25828,
+   "given": {
+    "band": [
+     25828,
+     25878,
+     1
+    ]
+   },
+   "initial": "quarantined",
+   "state": "validated",
+   "trained": 4,
+   "verified": 5,
+   "checks": [
+    {
+     "x": {
+      "prices": [
+       1,
+       25826
+      ],
+      "discount": 2
+     },
+     "expected": 25825,
+     "value": 25825,
+     "route": "L2",
+     "calls": 0,
+     "package": 25825,
+     "restored": 25825
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       25827
+      ],
+      "discount": 2
+     },
+     "expected": 25825,
+     "value": 25825,
+     "route": "L2",
+     "calls": 0,
+     "package": 25825,
+     "restored": 25825
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       25839
+      ],
+      "discount": 2
+     },
+     "expected": 25837,
+     "value": 25837,
+     "route": "L2",
+     "calls": 0,
+     "package": 25837,
+     "restored": 25837
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       25877
+      ],
+      "discount": 2
+     },
+     "expected": 25875,
+     "value": 25875,
+     "route": "L2",
+     "calls": 0,
+     "package": 25875,
+     "restored": 25875
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       25878
+      ],
+      "discount": 2
+     },
+     "expected": 25877,
+     "value": 25877,
+     "route": "L2",
+     "calls": 0,
+     "package": 25877,
+     "restored": 25877
+    }
+   ]
+  },
+  {
+   "truncated": "blocked",
+   "missing": "blocked",
+   "inactive": "blocked",
+   "origin": "MATCH",
+   "kind": "interval",
+   "edge": 97867,
+   "given": {
+    "band": [
+     97867,
+     97917,
+     1
+    ]
+   },
+   "initial": "quarantined",
+   "state": "validated",
+   "trained": 4,
+   "verified": 5,
+   "checks": [
+    {
+     "x": {
+      "prices": [
+       1,
+       97865
+      ],
+      "discount": 2
+     },
+     "expected": 97864,
+     "value": 97864,
+     "route": "L2",
+     "calls": 0,
+     "package": 97864,
+     "restored": 97864
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       97866
+      ],
+      "discount": 2
+     },
+     "expected": 97864,
+     "value": 97864,
+     "route": "L2",
+     "calls": 0,
+     "package": 97864,
+     "restored": 97864
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       97878
+      ],
+      "discount": 2
+     },
+     "expected": 97876,
+     "value": 97876,
+     "route": "L2",
+     "calls": 0,
+     "package": 97876,
+     "restored": 97876
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       97916
+      ],
+      "discount": 2
+     },
+     "expected": 97914,
+     "value": 97914,
+     "route": "L2",
+     "calls": 0,
+     "package": 97914,
+     "restored": 97914
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       97917
+      ],
+      "discount": 2
+     },
+     "expected": 97916,
+     "value": 97916,
+     "route": "L2",
+     "calls": 0,
+     "package": 97916,
+     "restored": 97916
+    }
+   ]
+  },
+  {
+   "truncated": "blocked",
+   "missing": "blocked",
+   "inactive": "blocked",
+   "origin": "MATCH",
+   "kind": "interval",
+   "edge": 20812,
+   "given": {
+    "band": [
+     20812,
+     20862,
+     1
+    ]
+   },
+   "initial": "quarantined",
+   "state": "validated",
+   "trained": 4,
+   "verified": 5,
+   "checks": [
+    {
+     "x": {
+      "prices": [
+       1,
+       20810
+      ],
+      "discount": 2
+     },
+     "expected": 20809,
+     "value": 20809,
+     "route": "L2",
+     "calls": 0,
+     "package": 20809,
+     "restored": 20809
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       20811
+      ],
+      "discount": 2
+     },
+     "expected": 20809,
+     "value": 20809,
+     "route": "L2",
+     "calls": 0,
+     "package": 20809,
+     "restored": 20809
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       20823
+      ],
+      "discount": 2
+     },
+     "expected": 20821,
+     "value": 20821,
+     "route": "L2",
+     "calls": 0,
+     "package": 20821,
+     "restored": 20821
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       20861
+      ],
+      "discount": 2
+     },
+     "expected": 20859,
+     "value": 20859,
+     "route": "L2",
+     "calls": 0,
+     "package": 20859,
+     "restored": 20859
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       20862
+      ],
+      "discount": 2
+     },
+     "expected": 20861,
+     "value": 20861,
+     "route": "L2",
+     "calls": 0,
+     "package": 20861,
+     "restored": 20861
+    }
+   ]
+  },
+  {
+   "truncated": "blocked",
+   "missing": "blocked",
+   "inactive": "blocked",
+   "origin": "MATCH",
+   "kind": "interval",
+   "edge": 27573,
+   "given": {
+    "band": [
+     27573,
+     27623,
+     1
+    ]
+   },
+   "initial": "quarantined",
+   "state": "validated",
+   "trained": 4,
+   "verified": 5,
+   "checks": [
+    {
+     "x": {
+      "prices": [
+       1,
+       27571
+      ],
+      "discount": 2
+     },
+     "expected": 27570,
+     "value": 27570,
+     "route": "L2",
+     "calls": 0,
+     "package": 27570,
+     "restored": 27570
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       27572
+      ],
+      "discount": 2
+     },
+     "expected": 27570,
+     "value": 27570,
+     "route": "L2",
+     "calls": 0,
+     "package": 27570,
+     "restored": 27570
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       27584
+      ],
+      "discount": 2
+     },
+     "expected": 27582,
+     "value": 27582,
+     "route": "L2",
+     "calls": 0,
+     "package": 27582,
+     "restored": 27582
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       27622
+      ],
+      "discount": 2
+     },
+     "expected": 27620,
+     "value": 27620,
+     "route": "L2",
+     "calls": 0,
+     "package": 27620,
+     "restored": 27620
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       27623
+      ],
+      "discount": 2
+     },
+     "expected": 27622,
+     "value": 27622,
+     "route": "L2",
+     "calls": 0,
+     "package": 27622,
+     "restored": 27622
+    }
+   ]
+  },
+  {
+   "truncated": "blocked",
+   "missing": "blocked",
+   "inactive": "blocked",
+   "origin": "MATCH",
+   "kind": "interval",
+   "edge": 96073,
+   "given": {
+    "band": [
+     96073,
+     96123,
+     1
+    ]
+   },
+   "initial": "quarantined",
+   "state": "validated",
+   "trained": 4,
+   "verified": 5,
+   "checks": [
+    {
+     "x": {
+      "prices": [
+       1,
+       96071
+      ],
+      "discount": 2
+     },
+     "expected": 96070,
+     "value": 96070,
+     "route": "L2",
+     "calls": 0,
+     "package": 96070,
+     "restored": 96070
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       96072
+      ],
+      "discount": 2
+     },
+     "expected": 96070,
+     "value": 96070,
+     "route": "L2",
+     "calls": 0,
+     "package": 96070,
+     "restored": 96070
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       96084
+      ],
+      "discount": 2
+     },
+     "expected": 96082,
+     "value": 96082,
+     "route": "L2",
+     "calls": 0,
+     "package": 96082,
+     "restored": 96082
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       96122
+      ],
+      "discount": 2
+     },
+     "expected": 96120,
+     "value": 96120,
+     "route": "L2",
+     "calls": 0,
+     "package": 96120,
+     "restored": 96120
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       96123
+      ],
+      "discount": 2
+     },
+     "expected": 96122,
+     "value": 96122,
+     "route": "L2",
+     "calls": 0,
+     "package": 96122,
+     "restored": 96122
+    }
+   ]
+  },
+  {
+   "truncated": "blocked",
+   "missing": "blocked",
+   "inactive": "blocked",
+   "origin": "MATCH",
+   "kind": "interval",
+   "edge": 47220,
+   "given": {
+    "band": [
+     47220,
+     47270,
+     1
+    ]
+   },
+   "initial": "quarantined",
+   "state": "validated",
+   "trained": 4,
+   "verified": 5,
+   "checks": [
+    {
+     "x": {
+      "prices": [
+       1,
+       47218
+      ],
+      "discount": 2
+     },
+     "expected": 47217,
+     "value": 47217,
+     "route": "L2",
+     "calls": 0,
+     "package": 47217,
+     "restored": 47217
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       47219
+      ],
+      "discount": 2
+     },
+     "expected": 47217,
+     "value": 47217,
+     "route": "L2",
+     "calls": 0,
+     "package": 47217,
+     "restored": 47217
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       47231
+      ],
+      "discount": 2
+     },
+     "expected": 47229,
+     "value": 47229,
+     "route": "L2",
+     "calls": 0,
+     "package": 47229,
+     "restored": 47229
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       47269
+      ],
+      "discount": 2
+     },
+     "expected": 47267,
+     "value": 47267,
+     "route": "L2",
+     "calls": 0,
+     "package": 47267,
+     "restored": 47267
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       47270
+      ],
+      "discount": 2
+     },
+     "expected": 47269,
+     "value": 47269,
+     "route": "L2",
+     "calls": 0,
+     "package": 47269,
+     "restored": 47269
+    }
+   ]
+  },
+  {
+   "truncated": "blocked",
+   "missing": "blocked",
+   "inactive": "blocked",
+   "origin": "MATCH",
+   "kind": "interval",
+   "edge": 60737,
+   "given": {
+    "band": [
+     60737,
+     60787,
+     1
+    ]
+   },
+   "initial": "quarantined",
+   "state": "validated",
+   "trained": 4,
+   "verified": 5,
+   "checks": [
+    {
+     "x": {
+      "prices": [
+       1,
+       60735
+      ],
+      "discount": 2
+     },
+     "expected": 60734,
+     "value": 60734,
+     "route": "L2",
+     "calls": 0,
+     "package": 60734,
+     "restored": 60734
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       60736
+      ],
+      "discount": 2
+     },
+     "expected": 60734,
+     "value": 60734,
+     "route": "L2",
+     "calls": 0,
+     "package": 60734,
+     "restored": 60734
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       60748
+      ],
+      "discount": 2
+     },
+     "expected": 60746,
+     "value": 60746,
+     "route": "L2",
+     "calls": 0,
+     "package": 60746,
+     "restored": 60746
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       60786
+      ],
+      "discount": 2
+     },
+     "expected": 60784,
+     "value": 60784,
+     "route": "L2",
+     "calls": 0,
+     "package": 60784,
+     "restored": 60784
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       60787
+      ],
+      "discount": 2
+     },
+     "expected": 60786,
+     "value": 60786,
+     "route": "L2",
+     "calls": 0,
+     "package": 60786,
+     "restored": 60786
+    }
+   ]
+  },
+  {
+   "truncated": "blocked",
+   "missing": "blocked",
+   "inactive": "blocked",
+   "origin": "MATCH",
+   "kind": "interval",
+   "edge": 64314,
+   "given": {
+    "band": [
+     64314,
+     64364,
+     1
+    ]
+   },
+   "initial": "quarantined",
+   "state": "validated",
+   "trained": 4,
+   "verified": 5,
+   "checks": [
+    {
+     "x": {
+      "prices": [
+       1,
+       64312
+      ],
+      "discount": 2
+     },
+     "expected": 64311,
+     "value": 64311,
+     "route": "L2",
+     "calls": 0,
+     "package": 64311,
+     "restored": 64311
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       64313
+      ],
+      "discount": 2
+     },
+     "expected": 64311,
+     "value": 64311,
+     "route": "L2",
+     "calls": 0,
+     "package": 64311,
+     "restored": 64311
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       64325
+      ],
+      "discount": 2
+     },
+     "expected": 64323,
+     "value": 64323,
+     "route": "L2",
+     "calls": 0,
+     "package": 64323,
+     "restored": 64323
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       64363
+      ],
+      "discount": 2
+     },
+     "expected": 64361,
+     "value": 64361,
+     "route": "L2",
+     "calls": 0,
+     "package": 64361,
+     "restored": 64361
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       64364
+      ],
+      "discount": 2
+     },
+     "expected": 64363,
+     "value": 64363,
+     "route": "L2",
+     "calls": 0,
+     "package": 64363,
+     "restored": 64363
+    }
+   ]
+  },
+  {
+   "truncated": "blocked",
+   "missing": "blocked",
+   "inactive": "blocked",
+   "origin": "MATCH",
+   "kind": "interval",
+   "edge": 30815,
+   "given": {
+    "band": [
+     30815,
+     30865,
+     1
+    ]
+   },
+   "initial": "quarantined",
+   "state": "validated",
+   "trained": 4,
+   "verified": 5,
+   "checks": [
+    {
+     "x": {
+      "prices": [
+       1,
+       30813
+      ],
+      "discount": 2
+     },
+     "expected": 30812,
+     "value": 30812,
+     "route": "L2",
+     "calls": 0,
+     "package": 30812,
+     "restored": 30812
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       30814
+      ],
+      "discount": 2
+     },
+     "expected": 30812,
+     "value": 30812,
+     "route": "L2",
+     "calls": 0,
+     "package": 30812,
+     "restored": 30812
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       30826
+      ],
+      "discount": 2
+     },
+     "expected": 30824,
+     "value": 30824,
+     "route": "L2",
+     "calls": 0,
+     "package": 30824,
+     "restored": 30824
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       30864
+      ],
+      "discount": 2
+     },
+     "expected": 30862,
+     "value": 30862,
+     "route": "L2",
+     "calls": 0,
+     "package": 30862,
+     "restored": 30862
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       30865
+      ],
+      "discount": 2
+     },
+     "expected": 30864,
+     "value": 30864,
+     "route": "L2",
+     "calls": 0,
+     "package": 30864,
+     "restored": 30864
+    }
+   ]
+  }
+ ]
+}
