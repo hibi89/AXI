@@ -82,6 +82,8 @@ if desktop:
          patch.object(ui.messagebox,"showinfo") as show:
         desk = ui.Desk(window)
         window.update()
+        if sys.argv[2]=="current":
+            assert desk.transfer_menu.entrycget(6,"label")=="AXNODE 승인 대조"
         assert not observe.called
         def request():
             desk.transfer_menu.invoke("GPU 메모리 점검")
@@ -118,7 +120,8 @@ def exercise(case,archive=None):
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
         target = unpack(case,root,*archive) if archive else ROOT/"src"
-        proc = subprocess.run([sys.executable,"-I","-X","utf8","-c",DRIVER,str(target)],
+        proc = subprocess.run([sys.executable,"-I","-X","utf8","-c",DRIVER,str(target),
+                             "current" if not archive or archive[0]=="AXI-caa863f.zip" else "prior"],
                               cwd=root,capture_output=True,timeout=60)
         case.assertEqual(proc.returncode,0,proc.stderr[-850:])
         print("GPU_OBSERVATION",json.dumps(dict(archive=bool(archive),**json.loads(proc.stdout))),flush=True)

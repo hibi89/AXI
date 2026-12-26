@@ -62,3 +62,15 @@ class NativeQuestions(unittest.TestCase):
     def test_diverse_window(self):
         from test_question_cost import screen
         screen(self,("AXI-8a94dc4.zip","809bafcb52ab93e11f7e46f00eec11c0a91aedead5f1956003b702b2d5390b8d"))
+
+    def test_menu_bundle(self):
+        exercise(self,("AXI-caa863f.zip","083920ce83a5a514378a47d428643a3a3487d3b7f4e3e6d07fa21876103a8482"))
+
+    @unittest.skipUnless(sys.platform=="win32","Windows desktop")
+    def test_fixed_menu_window(self):
+        from test_question_cost import screen
+        screen(self,("AXI-caa863f.zip","083920ce83a5a514378a47d428643a3a3487d3b7f4e3e6d07fa21876103a8482"))
+
+    def test_fixed_menu_gpu(self):
+        from test_gpu_observation import exercise as gpu
+        gpu(self,("AXI-caa863f.zip","083920ce83a5a514378a47d428643a3a3487d3b7f4e3e6d07fa21876103a8482"))

@@ -100,17 +100,18 @@ class WorkspaceAuthority(unittest.TestCase):
         window = desktop_window(self, tk)
         desk = Desk(window)
         self.assertIn("복원", desk.status.get())
+        self.assertEqual(desk.transfer_menu.entrycget(1,"label"),"사본 복원 승인")
         with patch("axi.ui.simpledialog.askstring", return_value=self.key), \
                 patch("axi.ui.messagebox.askyesno", return_value=False):
-            desk.transfer_menu.invoke(1)
+            desk.transfer_menu.invoke("사본 복원 승인")
         self.assertFalse(desk.queue.get_children())
         with patch("axi.ui.simpledialog.askstring", return_value="0"*64), \
                 patch("axi.ui.messagebox.askyesno", return_value=True):
-            desk.transfer_menu.invoke(1)
+            desk.transfer_menu.invoke("사본 복원 승인")
         self.assertIn("일치하지", desk.status.get())
         with patch("axi.ui.simpledialog.askstring", return_value=self.key), \
                 patch("axi.ui.messagebox.askyesno", return_value=True):
-            desk.transfer_menu.invoke(1)
+            desk.transfer_menu.invoke("사본 복원 승인")
         self.assertIn(self.run_id, desk.queue.get_children())
-        desk.transfer_menu.invoke(0)
+        desk.transfer_menu.invoke("권한 확인값 표시")
         self.assertIn(workspace_authority()["authority"], desk.view.get("1.0", "end"))
