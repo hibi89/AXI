@@ -1,3 +1,9 @@
+## 2026-12-26 17:41 KST · 작업공간 메뉴에서 두 백업의 승인 충돌 확인
+
+[측정 기록](reports/51922627280/summary.md) · [Actions](https://github.com/hibi89/AXI/actions/runs/51922627280) · [Python 3.11 ZIP](packaging/AXI-ac705e8.zip)
+
+소스 ac705e8d5d1c1464a6b40550c6b9ce0bc35ef595, 패키지와 시험 1eb1d66130ebbaedbf16daf065c19bfe94024701. ubuntu-24.04 338건 통과·36건 생략, windows-2022 373건 통과·1건 생략. Windows에서 작업공간 → 두 백업 비교를 호출했다. 소스와 압축본의 9가지 상태가 일치했다. 다음은 [다중 프로세스의 모델 요청 동시성 대조](docs/offline/model-concurrency-v1.md)다. 실제 모델, GTX 1050 Ti, 망 분리 재부팅, USB 실기기, 독립 감사는 남아 있다.
+
 ## 2026-12-26 17:30 KST · 두 오프라인 백업에서 독립된 작업과 철회 충돌 찾기
 
 [측정 기록](reports/51921281062/summary.md) · [Actions](https://github.com/hibi89/AXI/actions/runs/51921281062) · [Python 3.11 ZIP](packaging/AXI-df42144.zip)

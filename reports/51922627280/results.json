@@ -1,0 +1,448 @@
+{
+  "h": "1eb1d66130ebbaedbf16daf065c19bfe94024701",
+  "run": 51922627280,
+  "src": "ac705e8d5d1c1464a6b40550c6b9ce0bc35ef595",
+  "zip": "3a0d96e810f2bbe50466677949582066ad616f373ed9d4bb09280f039a2dcb28",
+  "results": [
+    {
+      "id": 160532313249,
+      "runner": "windows-2022",
+      "passed": 372,
+      "skipped": 1,
+      "seconds": 360.816,
+      "desk": [
+        {
+          "source": true,
+          "states": [
+            "백업 일치",
+            "비교 취소",
+            "보류   ·   같은 폴더를 두 번 선택했습니다. 서로 다른 두 백업을 선택하세요.",
+            "백업 차이 · 검토 필요",
+            "승인 충돌 · 실행 보류",
+            "승인 충돌 · 실행 보류",
+            "보류   ·   권한이 일치하지 않습니다. 최신 원본과 철회 내역을 확인하세요.",
+            "보류   ·   백업 파일이 누락되거나 변경되었습니다.",
+            "백업 일치"
+          ],
+          "tk": "8.6.12",
+          "cases": 9
+        }
+      ],
+      "cli": [
+        {
+          "processes": 28,
+          "same": "IDENTICAL",
+          "file_delta": {
+            "left_only": 1,
+            "right_only": 1,
+            "changed": 1
+          },
+          "forward": {
+            "status": "HOLD",
+            "reason": "different_snapshots",
+            "tasks": {
+              "left_only": 1,
+              "right_only": 1,
+              "changed": 1
+            },
+            "files": {
+              "left_only": 3,
+              "right_only": 1,
+              "changed": 1
+            },
+            "active_only": {
+              "left": 1,
+              "right": 0
+            },
+            "active_but_revoked_elsewhere": {
+              "left": 1,
+              "right": 0
+            }
+          },
+          "reverse": {
+            "left": 0,
+            "right": 1
+          }
+        },
+        {
+          "processes": 28,
+          "same": "IDENTICAL",
+          "file_delta": {
+            "left_only": 1,
+            "right_only": 1,
+            "changed": 1
+          },
+          "forward": {
+            "status": "HOLD",
+            "reason": "different_snapshots",
+            "tasks": {
+              "left_only": 1,
+              "right_only": 1,
+              "changed": 1
+            },
+            "files": {
+              "left_only": 3,
+              "right_only": 1,
+              "changed": 1
+            },
+            "active_only": {
+              "left": 1,
+              "right": 0
+            },
+            "active_but_revoked_elsewhere": {
+              "left": 1,
+              "right": 0
+            }
+          },
+          "reverse": {
+            "left": 0,
+            "right": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": 160532313414,
+      "runner": "ubuntu-24.04",
+      "passed": 337,
+      "skipped": 36,
+      "seconds": 134.7,
+      "desk": [],
+      "cli": [
+        {
+          "processes": 28,
+          "same": "IDENTICAL",
+          "file_delta": {
+            "left_only": 1,
+            "right_only": 1,
+            "changed": 1
+          },
+          "forward": {
+            "status": "HOLD",
+            "reason": "different_snapshots",
+            "tasks": {
+              "left_only": 1,
+              "right_only": 1,
+              "changed": 1
+            },
+            "files": {
+              "left_only": 3,
+              "right_only": 1,
+              "changed": 1
+            },
+            "active_only": {
+              "left": 1,
+              "right": 0
+            },
+            "active_but_revoked_elsewhere": {
+              "left": 1,
+              "right": 0
+            }
+          },
+          "reverse": {
+            "left": 0,
+            "right": 1
+          }
+        },
+        {
+          "processes": 28,
+          "same": "IDENTICAL",
+          "file_delta": {
+            "left_only": 1,
+            "right_only": 1,
+            "changed": 1
+          },
+          "forward": {
+            "status": "HOLD",
+            "reason": "different_snapshots",
+            "tasks": {
+              "left_only": 1,
+              "right_only": 1,
+              "changed": 1
+            },
+            "files": {
+              "left_only": 3,
+              "right_only": 1,
+              "changed": 1
+            },
+            "active_only": {
+              "left": 1,
+              "right": 0
+            },
+            "active_but_revoked_elsewhere": {
+              "left": 1,
+              "right": 0
+            }
+          },
+          "reverse": {
+            "left": 0,
+            "right": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": 160533248423,
+      "runner": "ubuntu-24.04",
+      "passed": 338,
+      "skipped": 36,
+      "seconds": 145.774,
+      "desk": [],
+      "cli": [
+        {
+          "processes": 28,
+          "same": "IDENTICAL",
+          "file_delta": {
+            "left_only": 1,
+            "right_only": 1,
+            "changed": 1
+          },
+          "forward": {
+            "status": "HOLD",
+            "reason": "different_snapshots",
+            "tasks": {
+              "left_only": 1,
+              "right_only": 1,
+              "changed": 1
+            },
+            "files": {
+              "left_only": 3,
+              "right_only": 1,
+              "changed": 1
+            },
+            "active_only": {
+              "left": 1,
+              "right": 0
+            },
+            "active_but_revoked_elsewhere": {
+              "left": 1,
+              "right": 0
+            }
+          },
+          "reverse": {
+            "left": 0,
+            "right": 1
+          }
+        },
+        {
+          "processes": 28,
+          "same": "IDENTICAL",
+          "file_delta": {
+            "left_only": 1,
+            "right_only": 1,
+            "changed": 1
+          },
+          "forward": {
+            "status": "HOLD",
+            "reason": "different_snapshots",
+            "tasks": {
+              "left_only": 1,
+              "right_only": 1,
+              "changed": 1
+            },
+            "files": {
+              "left_only": 3,
+              "right_only": 1,
+              "changed": 1
+            },
+            "active_only": {
+              "left": 1,
+              "right": 0
+            },
+            "active_but_revoked_elsewhere": {
+              "left": 1,
+              "right": 0
+            }
+          },
+          "reverse": {
+            "left": 0,
+            "right": 1
+          }
+        },
+        {
+          "processes": 28,
+          "same": "IDENTICAL",
+          "file_delta": {
+            "left_only": 1,
+            "right_only": 1,
+            "changed": 1
+          },
+          "forward": {
+            "status": "HOLD",
+            "reason": "different_snapshots",
+            "tasks": {
+              "left_only": 1,
+              "right_only": 1,
+              "changed": 1
+            },
+            "files": {
+              "left_only": 3,
+              "right_only": 1,
+              "changed": 1
+            },
+            "active_only": {
+              "left": 1,
+              "right": 0
+            },
+            "active_but_revoked_elsewhere": {
+              "left": 1,
+              "right": 0
+            }
+          },
+          "reverse": {
+            "left": 0,
+            "right": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": 160533248706,
+      "runner": "windows-2022",
+      "passed": 373,
+      "skipped": 1,
+      "seconds": 308.386,
+      "desk": [
+        {
+          "source": false,
+          "states": [
+            "백업 일치",
+            "비교 취소",
+            "보류   ·   같은 폴더를 두 번 선택했습니다. 서로 다른 두 백업을 선택하세요.",
+            "백업 차이 · 검토 필요",
+            "승인 충돌 · 실행 보류",
+            "승인 충돌 · 실행 보류",
+            "보류   ·   권한이 일치하지 않습니다. 최신 원본과 철회 내역을 확인하세요.",
+            "보류   ·   백업 파일이 누락되거나 변경되었습니다.",
+            "백업 일치"
+          ],
+          "tk": "8.6.12",
+          "cases": 9
+        },
+        {
+          "source": true,
+          "states": [
+            "백업 일치",
+            "비교 취소",
+            "보류   ·   같은 폴더를 두 번 선택했습니다. 서로 다른 두 백업을 선택하세요.",
+            "백업 차이 · 검토 필요",
+            "승인 충돌 · 실행 보류",
+            "승인 충돌 · 실행 보류",
+            "보류   ·   권한이 일치하지 않습니다. 최신 원본과 철회 내역을 확인하세요.",
+            "보류   ·   백업 파일이 누락되거나 변경되었습니다.",
+            "백업 일치"
+          ],
+          "tk": "8.6.12",
+          "cases": 9
+        }
+      ],
+      "cli": [
+        {
+          "processes": 28,
+          "same": "IDENTICAL",
+          "file_delta": {
+            "left_only": 1,
+            "right_only": 1,
+            "changed": 1
+          },
+          "forward": {
+            "status": "HOLD",
+            "reason": "different_snapshots",
+            "tasks": {
+              "left_only": 1,
+              "right_only": 1,
+              "changed": 1
+            },
+            "files": {
+              "left_only": 3,
+              "right_only": 1,
+              "changed": 1
+            },
+            "active_only": {
+              "left": 1,
+              "right": 0
+            },
+            "active_but_revoked_elsewhere": {
+              "left": 1,
+              "right": 0
+            }
+          },
+          "reverse": {
+            "left": 0,
+            "right": 1
+          }
+        },
+        {
+          "processes": 28,
+          "same": "IDENTICAL",
+          "file_delta": {
+            "left_only": 1,
+            "right_only": 1,
+            "changed": 1
+          },
+          "forward": {
+            "status": "HOLD",
+            "reason": "different_snapshots",
+            "tasks": {
+              "left_only": 1,
+              "right_only": 1,
+              "changed": 1
+            },
+            "files": {
+              "left_only": 3,
+              "right_only": 1,
+              "changed": 1
+            },
+            "active_only": {
+              "left": 1,
+              "right": 0
+            },
+            "active_but_revoked_elsewhere": {
+              "left": 1,
+              "right": 0
+            }
+          },
+          "reverse": {
+            "left": 0,
+            "right": 1
+          }
+        },
+        {
+          "processes": 28,
+          "same": "IDENTICAL",
+          "file_delta": {
+            "left_only": 1,
+            "right_only": 1,
+            "changed": 1
+          },
+          "forward": {
+            "status": "HOLD",
+            "reason": "different_snapshots",
+            "tasks": {
+              "left_only": 1,
+              "right_only": 1,
+              "changed": 1
+            },
+            "files": {
+              "left_only": 3,
+              "right_only": 1,
+              "changed": 1
+            },
+            "active_only": {
+              "left": 1,
+              "right": 0
+            },
+            "active_but_revoked_elsewhere": {
+              "left": 1,
+              "right": 0
+            }
+          },
+          "reverse": {
+            "left": 0,
+            "right": 1
+          }
+        }
+      ]
+    }
+  ]
+}
