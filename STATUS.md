@@ -1,3 +1,11 @@
+## 2026-12-26 11:08 KST · 강제 종료된 연결 작업 복구
+
+[Python 3.11 ZIP](packaging/AXI-7d29308.zip) · [복구 명령과 작업대](packaging/OFFLINE.md) · [강제 종료 실험](reports/51881524055/summary.md) · [GitHub Actions](https://github.com/hibi89/AXI/actions/runs/51881524055)
+
+S03·S14·S19·S20. 소스 7d293081178f13bb02abb72a3a3aa8fc55268f26, ZIP 보관 3762f81258663e6aabc9c364f12a2cf3c9b7996e, 최종 시험 7a119cebaae02927e238a924feb624922420201f. Windows Server 2022 174건 통과, Ubuntu 24.04 161건 통과·13건 생략. 작업대의 계산식 연결 → 중단된 연결 작업 복구 또는 run ID --resume-pipeline으로 진행 상태를 대조한다. 이 버전으로 시작한 순수 연결 작업에 한정한다.
+
+사본의 권한을 다시 대조하고 중단된 연결 작업을 복원했다. 다음은 실행 기록의 장기 누적에 따른 조회 비용과 저장 공간 관리 시험이다. 물리적 기기 이동, 실제 모델, 목표 GPU, 장시간 운전 및 독립 검수는 미검증이다. 아래는 이전 기록이다.
+
 ## 2026-12-26 10:59 KST · 승인된 계산식 연결과 영향 추적
 
 [Python 3.11 연구용 ZIP](packaging/AXI-67d19b5.zip) · [실행 예제](packaging/OFFLINE.md) · [측정과 결함 기록](reports/51880548935/summary.md) · [자동 검사](https://github.com/hibi89/AXI/actions/runs/51880548935)
