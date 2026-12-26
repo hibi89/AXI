@@ -803,3 +803,18 @@ python -I axi.pyz ask --text stock.csv --text copy.tsv --question "품목=건전
 ```
 
 같은 구조의 표에서 같은 번호와 같은 내용은 한 번만 센다. 반드시 사본 간에 같은 행을 뜻하는 번호를 사용한다. 01과 1은 다른 번호다. 조건 밖의 행이라도 번호가 비거나 동일 번호의 내용이 다르면 합계를 보류한다. 고유 번호 2만 개까지 가능하다. 일치 행의 단위가 같아야 하고 수량은 ASCII 0 또는 0으로 시작하지 않는 최대 12자리 양의 정수다. 서로 다른 단위는 조건으로 좁혀 각각 확인한다. 원문 예시는 첫 5개다. 확인값을 대조하려면 두 옵션과 파일 선택 순서도 유지한다.
+
+## ZIP에서 Windows 휴대 폴더 만들기
+
+구성 파일과 실행 환경을 개인용으로 준비하는 기능이다. 최초 준비용 Windows 컴퓨터에는 신뢰하는 깨끗한 정식 CPython 3.11과 Tcl/Tk가 필요하다. 수정된 표준 라이브러리나 개인 파일이 섞인 Python은 사용하지 않는다. 모델·개인 작업·추가 패키지는 복사하지 않는다. 만든 실행 환경의 재배포 권한을 확인하지 않았다.
+
+1. 신뢰하는 경로에서 연구용 ZIP과 **해당 버전의 원본 SHA-256**을 확보한다. 압축을 풀기 전에 Windows PowerShell의 `Get-FileHash -Algorithm SHA256 -LiteralPath .\AXI.zip` 결과와 먼저 대조한다. 일치하는 ZIP을 새 폴더에 푼다.
+2. 압축을 푼 폴더에서 아래 명령을 실행한다. ZIP 파일 경로와 소문자 확인값, 새 폴더 경로를 실제 값으로 바꾼다. 폴더가 이미 있으면 중단한다. 생성이 끊겼다면 기존 폴더에 덮어쓰지 않는다.
+3. VERIFIED 결과의 inventory와 원래 ZIP에서 따로 꺼낸 verify-portable.ps1을 휴대 폴더와 분리해 신뢰하는 위치에 보관한다. 옮긴 후 실행하기 전에 해당 도구로 확인한다. 목록 확인은 프로그램과 실행 환경을 대상으로 하며 .axi의 개인 작업은 별도 백업·복원 대상이다.
+
+```powershell
+python -I -B .\portable.py "D:\AXI-Travel" --archive "C:\Trusted\AXI.zip" --sha256 ZIP_SHA256
+& "C:\Trusted\verify-portable.ps1" -Folder "D:\AXI-Travel" -Inventory INVENTORY_SHA256
+```
+
+정책상 스크립트가 차단되거나 확인이 실패하면 실행하지 않는다. 검증을 통과하면 Check.cmd를 직접 실행하고, 기본 확인 후 AXI.cmd로 작업대를 연다. Pocket은 app 폴더에 있다. 실제 USB, 별도 기기, 재부팅과 모델 이동은 별도의 확인이 필요하다.

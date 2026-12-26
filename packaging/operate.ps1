@@ -17,11 +17,11 @@ function Get-AxiHash([string]$FileName) {
 }
 $Manifest = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'manifest.json') -Raw | ConvertFrom-Json
 $Names = @($Manifest.PSObject.Properties | ForEach-Object { $_.Name })
-foreach ($Required in @('axi.pyz','operate.ps1','OFFLINE.md','AXI-Pocket.html')) {
+foreach ($Required in @('axi.pyz','operate.ps1','OFFLINE.md','AXI-Pocket.html','portable.py','verify-portable.ps1')) {
     if ($Names -cnotcontains $Required) { throw 'Required member missing' }
 }
 foreach ($Entry in $Manifest.PSObject.Properties) {
-    if ($Entry.Name -cnotmatch '^(AXI-Pocket\.html|axi\.pyz|operate\.ps1|OFFLINE\.md|benchmarks/backend40/(requests\.json|oracle\.json|reference\.json|README\.md)|fixtures/[A-Za-z0-9_.-]+\.json)\z') { throw 'Unexpected member' }
+    if ($Entry.Name -cnotmatch '^(portable\.py|verify-portable\.ps1|AXI-Pocket\.html|axi\.pyz|operate\.ps1|OFFLINE\.md|benchmarks/backend40/(requests\.json|oracle\.json|reference\.json|README\.md)|fixtures/[A-Za-z0-9_.-]+\.json)\z') { throw 'Unexpected member' }
     if ($Entry.Value -isnot [string] -or $Entry.Value -cnotmatch '^[0-9a-f]{64}\z') { throw 'Invalid checksum' }
     $Actual = Get-AxiHash (Join-Path $PSScriptRoot $Entry.Name)
     if ($Actual -ne $Entry.Value) { throw 'Checksum mismatch' }

@@ -106,12 +106,51 @@ def verify(root, expected):
                 bundle=contents["bundle"], python=contents["python"])
 
 
-def build(root):
+def private_bundle(archive, expected):
+    """Use only a separately pinned AXI release, never files beside an unpacked program."""
+    import re
+    require(type(expected) is str and re.fullmatch(r"[0-9a-f]{64}", expected), "provide ZIP SHA-256")
+    regular(archive)
+    with archive.open("rb") as stream:
+        raw = stream.read(16*1024*1024+1)
+    require(len(raw) <= 16*1024*1024 and sha(raw) == expected, "archive mismatch")
+    with zipfile.ZipFile(io.BytesIO(raw)) as z:
+        items = z.infolist()
+        required = {"axi.pyz","AXI-Pocket.html","OFFLINE.md","operate.ps1","manifest.json",
+                    "portable.py","verify-portable.ps1"}
+        names = z.namelist()
+        require(len(names) <= 512 and len({n.casefold() for n in names}) == len(names)
+                and required <= set(names), "missing or repeated member")
+        for item in items:
+            name = item.filename
+            require(item.compress_type == zipfile.ZIP_STORED and item.file_size == item.compress_size
+                    and not item.flag_bits and item.file_size <= len(raw), "unsupported encoding")
+            require(name in required or re.fullmatch(
+                r"fixtures/[A-Za-z0-9_-][A-Za-z0-9_.-]*\.json|benchmarks/backend40/(?:requests\.json|oracle\.json|reference\.json|README\.md)", name),
+                "unknown member")
+            require(not Path(name).is_reserved(), "reserved member")
+        require(sum(x.file_size for x in items) <= len(raw), "size mismatch")
+        manifest = json.loads(z.read("manifest.json"))
+        require(type(manifest) is dict and set(manifest) == set(names)-{"manifest.json"},
+                "manifest mismatch")
+        for name, checksum in manifest.items():
+            require(sha(z.read(name)) == checksum, "file mismatch")
+        require(z.read("portable.py") == Path(__file__).read_bytes().replace(b"\r\n", b"\n"),
+                "use the matching builder")
+    return raw
+
+
+def build(root, *, archive=None, expected=None):
     require(sys.platform == "win32" and sys.version_info[:2] == (3,11)
             and sys.flags.isolated and sys.prefix == sys.base_prefix, "use clean Windows CPython 3.11 -I")
     base = Path(sys.base_prefix).resolve()
     require(not root.resolve().is_relative_to(base), "choose a folder outside Python")
-    bundle = runpy.run_path(str(Path(__file__).with_name("build.py")))["build"]()
+    if archive is not None:
+        bundle = private_bundle(archive, expected)
+    else:
+        require(expected is None and not Path(__file__).with_name("manifest.json").exists()
+                and not Path(__file__).with_name("axi.pyz").exists(), "provide the pinned ZIP")
+        bundle = runpy.run_path(str(Path(__file__).with_name("build.py")))["build"]()
     root.mkdir(mode=0o700)
     index = {}
     def put(name, data):
@@ -141,10 +180,16 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("folder",type=Path)
     parser.add_argument("--verify",metavar="INVENTORY_SHA256")
+    parser.add_argument("--archive", type=Path)
+    parser.add_argument("--sha256", metavar="ZIP_SHA256")
     args = parser.parse_args()
     try:
-        result = verify(args.folder,args.verify) if args.verify is not None else build(args.folder)
-    except (ValueError,OSError,KeyError,TypeError,zipfile.BadZipFile) as exc:
+        if args.verify is not None:
+            require(args.archive is None and args.sha256 is None, "verification only")
+            result = verify(args.folder,args.verify)
+        else:
+            result = build(args.folder,archive=args.archive,expected=args.sha256)
+    except (ValueError,OSError,KeyError,TypeError,RecursionError,RuntimeError,zipfile.BadZipFile) as exc:
         print(json.dumps(dict(status="HOLD",error=type(exc).__name__)))
         sys.exit(3)
     print(json.dumps(result))
