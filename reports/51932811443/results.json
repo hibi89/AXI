@@ -1,0 +1,5076 @@
+{
+ "run": 51932811443,
+ "src": "897156061f32affb88ddee24c018600c46db8f41",
+ "jobs": [
+  160565459376,
+  160565459776
+ ],
+ "rows": [
+  {
+   "A": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 1,
+      "prices": [
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   "B": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   "C": {
+    "answers": 2,
+    "cost": 2,
+    "final": "ambiguous_rule",
+    "initial": "ambiguous_rule",
+    "outcome": "hold",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     },
+     {
+      "discount": 5,
+      "prices": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     }
+    ]
+   },
+   "D": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 1,
+      "prices": [
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   "mode": 0,
+   "rule": 0,
+   "seed": "41740e255460fb97c3b10f3f71642c9adf14e394ce0f199483fa2a0fdb57f9e8"
+  },
+  {
+   "A": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 1,
+      "prices": [
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   "B": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   "C": {
+    "answers": 2,
+    "cost": 2,
+    "final": "ambiguous_rule",
+    "initial": "ambiguous_rule",
+    "outcome": "hold",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     },
+     {
+      "discount": 5,
+      "prices": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     }
+    ]
+   },
+   "D": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 1,
+      "prices": [
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   "mode": 0,
+   "rule": 1,
+   "seed": "2a63f8673ecb5912b96a31663e32444c75d9071596e38a521806f61b0eecb028"
+  },
+  {
+   "A": {
+    "answers": 2,
+    "cost": 2,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       2,
+       3
+      ]
+     },
+     {
+      "discount": 2,
+      "prices": [
+       1
+      ]
+     }
+    ]
+   },
+   "B": {
+    "answers": 2,
+    "cost": 2,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       2,
+       3
+      ]
+     },
+     {
+      "discount": 2,
+      "prices": [
+       1
+      ]
+     }
+    ]
+   },
+   "C": {
+    "answers": 2,
+    "cost": 2,
+    "final": "ambiguous_rule",
+    "initial": "ambiguous_rule",
+    "outcome": "hold",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     },
+     {
+      "discount": 5,
+      "prices": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     }
+    ]
+   },
+   "D": {
+    "answers": 2,
+    "cost": 2,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       2,
+       3
+      ]
+     },
+     {
+      "discount": 2,
+      "prices": [
+       1
+      ]
+     }
+    ]
+   },
+   "mode": 0,
+   "rule": 2,
+   "seed": "9f8e7e1407c84b0474ee8a4a02a9b1543402a4c1d1f6cb08cc9125b06c3d7d05"
+  },
+  {
+   "A": {
+    "answers": 2,
+    "cost": 2,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       2,
+       3
+      ]
+     },
+     {
+      "discount": 2,
+      "prices": [
+       1
+      ]
+     }
+    ]
+   },
+   "B": {
+    "answers": 2,
+    "cost": 2,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       2,
+       3
+      ]
+     },
+     {
+      "discount": 2,
+      "prices": [
+       1
+      ]
+     }
+    ]
+   },
+   "C": {
+    "answers": 2,
+    "cost": 2,
+    "final": "ambiguous_rule",
+    "initial": "ambiguous_rule",
+    "outcome": "hold",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     },
+     {
+      "discount": 5,
+      "prices": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     }
+    ]
+   },
+   "D": {
+    "answers": 2,
+    "cost": 2,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       2,
+       3
+      ]
+     },
+     {
+      "discount": 2,
+      "prices": [
+       1
+      ]
+     }
+    ]
+   },
+   "mode": 0,
+   "rule": 3,
+   "seed": "9f8e7e1407c84b0474ee8a4a02a9b1543402a4c1d1f6cb08cc9125b06c3d7d05"
+  },
+  {
+   "A": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 1,
+      "prices": [
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   "B": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   "C": {
+    "answers": 2,
+    "cost": 2,
+    "final": "ambiguous_rule",
+    "initial": "ambiguous_rule",
+    "outcome": "hold",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     },
+     {
+      "discount": 5,
+      "prices": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     }
+    ]
+   },
+   "D": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 1,
+      "prices": [
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   "mode": 0,
+   "rule": 4,
+   "seed": "0a9d7ac54a0b15020be81be4e57ad9dc691efa2f1d09301f3b68b64fd14927d0"
+  },
+  {
+   "A": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   "B": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   "C": {
+    "answers": 2,
+    "cost": 2,
+    "final": "ambiguous_rule",
+    "initial": "ambiguous_rule",
+    "outcome": "hold",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     },
+     {
+      "discount": 5,
+      "prices": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     }
+    ]
+   },
+   "D": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   "mode": 0,
+   "rule": 5,
+   "seed": "81f038fdd43dcd9588c3074c6a88a3fbc3310db0e63461652a685dc098072087"
+  },
+  {
+   "A": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 1,
+      "prices": [
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   "B": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   "C": {
+    "answers": 2,
+    "cost": 2,
+    "final": "ambiguous_rule",
+    "initial": "ambiguous_rule",
+    "outcome": "hold",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     },
+     {
+      "discount": 5,
+      "prices": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     }
+    ]
+   },
+   "D": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 1,
+      "prices": [
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   "mode": 0,
+   "rule": 6,
+   "seed": "41740e255460fb97c3b10f3f71642c9adf14e394ce0f199483fa2a0fdb57f9e8"
+  },
+  {
+   "A": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 1,
+      "prices": [
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   "B": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   "C": {
+    "answers": 2,
+    "cost": 2,
+    "final": "ambiguous_rule",
+    "initial": "ambiguous_rule",
+    "outcome": "hold",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     },
+     {
+      "discount": 5,
+      "prices": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     }
+    ]
+   },
+   "D": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 1,
+      "prices": [
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   "mode": 0,
+   "rule": 7,
+   "seed": "2a63f8673ecb5912b96a31663e32444c75d9071596e38a521806f61b0eecb028"
+  },
+  {
+   "A": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   "B": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   "C": {
+    "answers": 2,
+    "cost": 2,
+    "final": "ambiguous_rule",
+    "initial": "ambiguous_rule",
+    "outcome": "hold",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     },
+     {
+      "discount": 5,
+      "prices": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     }
+    ]
+   },
+   "D": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   "mode": 0,
+   "rule": 8,
+   "seed": "9f8e7e1407c84b0474ee8a4a02a9b1543402a4c1d1f6cb08cc9125b06c3d7d05"
+  },
+  {
+   "A": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   "B": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   "C": {
+    "answers": 2,
+    "cost": 2,
+    "final": "ambiguous_rule",
+    "initial": "ambiguous_rule",
+    "outcome": "hold",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     },
+     {
+      "discount": 5,
+      "prices": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     }
+    ]
+   },
+   "D": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   "mode": 0,
+   "rule": 9,
+   "seed": "9f8e7e1407c84b0474ee8a4a02a9b1543402a4c1d1f6cb08cc9125b06c3d7d05"
+  },
+  {
+   "A": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 1,
+      "prices": [
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   "B": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   "C": {
+    "answers": 2,
+    "cost": 2,
+    "final": "ambiguous_rule",
+    "initial": "ambiguous_rule",
+    "outcome": "hold",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     },
+     {
+      "discount": 5,
+      "prices": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     }
+    ]
+   },
+   "D": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 1,
+      "prices": [
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   "mode": 0,
+   "rule": 10,
+   "seed": "0a9d7ac54a0b15020be81be4e57ad9dc691efa2f1d09301f3b68b64fd14927d0"
+  },
+  {
+   "A": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   "B": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   "C": {
+    "answers": 2,
+    "cost": 2,
+    "final": "ambiguous_rule",
+    "initial": "ambiguous_rule",
+    "outcome": "hold",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     },
+     {
+      "discount": 5,
+      "prices": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     }
+    ]
+   },
+   "D": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   "mode": 0,
+   "rule": 11,
+   "seed": "81f038fdd43dcd9588c3074c6a88a3fbc3310db0e63461652a685dc098072087"
+  },
+  {
+   "A": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "B": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "C": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "D": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "mode": 1,
+   "rule": 0,
+   "seed": "e506747fbcf2d470bf11db51fe58eaed34b314b2aaad0b347735378fb24e46a9"
+  },
+  {
+   "A": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "B": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "C": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "D": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "mode": 1,
+   "rule": 1,
+   "seed": "6df2ce9da95d2e9568c1fb64f519dbf74a5988370a6cfec77953bf3d161f87f1"
+  },
+  {
+   "A": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 2,
+      "prices": [
+       1
+      ]
+     }
+    ]
+   },
+   "B": {
+    "answers": 2,
+    "cost": 2,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       2,
+       3
+      ]
+     },
+     {
+      "discount": 2,
+      "prices": [
+       1
+      ]
+     }
+    ]
+   },
+   "C": {
+    "answers": 2,
+    "cost": 2,
+    "final": "ambiguous_rule",
+    "initial": "ambiguous_rule",
+    "outcome": "hold",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     },
+     {
+      "discount": 5,
+      "prices": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     }
+    ]
+   },
+   "D": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 2,
+      "prices": [
+       1
+      ]
+     }
+    ]
+   },
+   "mode": 1,
+   "rule": 2,
+   "seed": "9f1232e0c83f3c2cfd0bafdc64b35237334bcdb916ed45b9158559d1f39d0f0e"
+  },
+  {
+   "A": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 2,
+      "prices": [
+       1
+      ]
+     }
+    ]
+   },
+   "B": {
+    "answers": 2,
+    "cost": 2,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       2,
+       3
+      ]
+     },
+     {
+      "discount": 2,
+      "prices": [
+       1
+      ]
+     }
+    ]
+   },
+   "C": {
+    "answers": 2,
+    "cost": 2,
+    "final": "ambiguous_rule",
+    "initial": "ambiguous_rule",
+    "outcome": "hold",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     },
+     {
+      "discount": 5,
+      "prices": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     }
+    ]
+   },
+   "D": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 2,
+      "prices": [
+       1
+      ]
+     }
+    ]
+   },
+   "mode": 1,
+   "rule": 3,
+   "seed": "9f1232e0c83f3c2cfd0bafdc64b35237334bcdb916ed45b9158559d1f39d0f0e"
+  },
+  {
+   "A": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "B": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "C": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "D": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "mode": 1,
+   "rule": 4,
+   "seed": "1d91040bb0d7e759cb7738a98b8b67b515b14bf59e6a5b86f0038c15018095cf"
+  },
+  {
+   "A": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   "B": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   "C": {
+    "answers": 2,
+    "cost": 2,
+    "final": "ambiguous_rule",
+    "initial": "ambiguous_rule",
+    "outcome": "hold",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     },
+     {
+      "discount": 5,
+      "prices": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     }
+    ]
+   },
+   "D": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   "mode": 1,
+   "rule": 5,
+   "seed": "85b1f4774ae144987d108d6817edeced27a596b2bd79b465f2abeb9c3f9d22fe"
+  },
+  {
+   "A": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "B": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "C": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "D": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "mode": 1,
+   "rule": 6,
+   "seed": "a441e47fd247a2189e37e34a6e085fbba4597d029c4accecadab62dc8506e07b"
+  },
+  {
+   "A": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "B": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "C": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "D": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "mode": 1,
+   "rule": 7,
+   "seed": "9c323988572923c2453c3138ec90dc2814d70938882b7b43e3539993435faee3"
+  },
+  {
+   "A": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 2,
+      "prices": [
+       1
+      ]
+     }
+    ]
+   },
+   "B": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   "C": {
+    "answers": 2,
+    "cost": 2,
+    "final": "ambiguous_rule",
+    "initial": "ambiguous_rule",
+    "outcome": "hold",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     },
+     {
+      "discount": 5,
+      "prices": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     }
+    ]
+   },
+   "D": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 2,
+      "prices": [
+       1
+      ]
+     }
+    ]
+   },
+   "mode": 1,
+   "rule": 8,
+   "seed": "5c711cbc187602fff6a4df559ef58b7dd54bb5236dfbe88247078003ed9dc73b"
+  },
+  {
+   "A": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 2,
+      "prices": [
+       1
+      ]
+     }
+    ]
+   },
+   "B": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   "C": {
+    "answers": 2,
+    "cost": 2,
+    "final": "ambiguous_rule",
+    "initial": "ambiguous_rule",
+    "outcome": "hold",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     },
+     {
+      "discount": 5,
+      "prices": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     }
+    ]
+   },
+   "D": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 2,
+      "prices": [
+       1
+      ]
+     }
+    ]
+   },
+   "mode": 1,
+   "rule": 9,
+   "seed": "5c711cbc187602fff6a4df559ef58b7dd54bb5236dfbe88247078003ed9dc73b"
+  },
+  {
+   "A": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "B": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "C": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "D": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "mode": 1,
+   "rule": 10,
+   "seed": "e00f068ce992c8f03fe63b3456da11831bdfc77fffbaa3f7ebc660990a01a1a0"
+  },
+  {
+   "A": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   "B": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   "C": {
+    "answers": 2,
+    "cost": 2,
+    "final": "ambiguous_rule",
+    "initial": "ambiguous_rule",
+    "outcome": "hold",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     },
+     {
+      "discount": 5,
+      "prices": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     }
+    ]
+   },
+   "D": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   "mode": 1,
+   "rule": 11,
+   "seed": "85b1f4774ae144987d108d6817edeced27a596b2bd79b465f2abeb9c3f9d22fe"
+  },
+  {
+   "A": {
+    "answers": 0,
+    "cost": 2,
+    "final": "insufficient_examples",
+    "initial": "insufficient_examples",
+    "outcome": "hold",
+    "queries": []
+   },
+   "B": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "insufficient_examples",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   "C": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "insufficient_examples",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     }
+    ]
+   },
+   "D": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "insufficient_examples",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   "mode": 2,
+   "rule": 0,
+   "seed": "f1a78036b7cf98143716b9e928faaf7ca047b0411f1ddf232a913aaa36a35892"
+  },
+  {
+   "A": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 1,
+      "prices": [
+       1
+      ]
+     }
+    ]
+   },
+   "B": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   "C": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     }
+    ]
+   },
+   "D": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 1,
+      "prices": [
+       1
+      ]
+     }
+    ]
+   },
+   "mode": 2,
+   "rule": 1,
+   "seed": "81dabfd43f62816510b55a740b6f91ca0034942fa94fc76540f96f6ab080a420"
+  },
+  {
+   "A": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "B": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "C": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "D": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "mode": 2,
+   "rule": 2,
+   "seed": "89a788604c8b12550e6756ac67a82250dc283090f8cccb7874db35d04d2dbbc6"
+  },
+  {
+   "A": {
+    "answers": 0,
+    "cost": 2,
+    "final": "insufficient_examples",
+    "initial": "insufficient_examples",
+    "outcome": "hold",
+    "queries": []
+   },
+   "B": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "insufficient_examples",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   "C": {
+    "answers": 2,
+    "cost": 2,
+    "final": "PROPOSED",
+    "initial": "insufficient_examples",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     },
+     {
+      "discount": 5,
+      "prices": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     }
+    ]
+   },
+   "D": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "insufficient_examples",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   "mode": 2,
+   "rule": 3,
+   "seed": "f1a78036b7cf98143716b9e928faaf7ca047b0411f1ddf232a913aaa36a35892"
+  },
+  {
+   "A": {
+    "answers": 0,
+    "cost": 2,
+    "final": "insufficient_examples",
+    "initial": "insufficient_examples",
+    "outcome": "hold",
+    "queries": []
+   },
+   "B": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "insufficient_examples",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   "C": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "insufficient_examples",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     }
+    ]
+   },
+   "D": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "insufficient_examples",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   "mode": 2,
+   "rule": 4,
+   "seed": "f1a78036b7cf98143716b9e928faaf7ca047b0411f1ddf232a913aaa36a35892"
+  },
+  {
+   "A": {
+    "answers": 0,
+    "cost": 2,
+    "final": "insufficient_examples",
+    "initial": "insufficient_examples",
+    "outcome": "hold",
+    "queries": []
+   },
+   "B": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "insufficient_examples",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   "C": {
+    "answers": 2,
+    "cost": 2,
+    "final": "PROPOSED",
+    "initial": "insufficient_examples",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     },
+     {
+      "discount": 5,
+      "prices": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     }
+    ]
+   },
+   "D": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "insufficient_examples",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   "mode": 2,
+   "rule": 5,
+   "seed": "f1a78036b7cf98143716b9e928faaf7ca047b0411f1ddf232a913aaa36a35892"
+  },
+  {
+   "A": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "B": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "C": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "D": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "mode": 2,
+   "rule": 6,
+   "seed": "259c901e5276a63f6f4f12617c83b504807301b3a9c95db171a36c455eea0555"
+  },
+  {
+   "A": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "B": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "C": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "D": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "mode": 2,
+   "rule": 7,
+   "seed": "1bddd290ebb9bdcef2bde9442b431e1c05f505bb403b07c4661df556971a053c"
+  },
+  {
+   "A": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 2,
+      "prices": [
+       1
+      ]
+     }
+    ]
+   },
+   "B": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   "C": {
+    "answers": 2,
+    "cost": 2,
+    "final": "ambiguous_rule",
+    "initial": "ambiguous_rule",
+    "outcome": "hold",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     },
+     {
+      "discount": 5,
+      "prices": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     }
+    ]
+   },
+   "D": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 2,
+      "prices": [
+       1
+      ]
+     }
+    ]
+   },
+   "mode": 2,
+   "rule": 8,
+   "seed": "da59a8b1af9915690dbfa9f94524df3acdbe7854df7ac41ea05ae899f72e3a38"
+  },
+  {
+   "A": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 2,
+      "prices": [
+       1
+      ]
+     }
+    ]
+   },
+   "B": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   "C": {
+    "answers": 2,
+    "cost": 2,
+    "final": "ambiguous_rule",
+    "initial": "ambiguous_rule",
+    "outcome": "hold",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     },
+     {
+      "discount": 5,
+      "prices": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     }
+    ]
+   },
+   "D": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 2,
+      "prices": [
+       1
+      ]
+     }
+    ]
+   },
+   "mode": 2,
+   "rule": 9,
+   "seed": "da59a8b1af9915690dbfa9f94524df3acdbe7854df7ac41ea05ae899f72e3a38"
+  },
+  {
+   "A": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "B": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "C": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "D": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "mode": 2,
+   "rule": 10,
+   "seed": "713e5a8c8ae28a83526b6288d75e4254b083c15854a493166ffc7a5b8a650156"
+  },
+  {
+   "A": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 1,
+      "prices": [
+       1
+      ]
+     }
+    ]
+   },
+   "B": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   "C": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     }
+    ]
+   },
+   "D": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 1,
+      "prices": [
+       1
+      ]
+     }
+    ]
+   },
+   "mode": 2,
+   "rule": 11,
+   "seed": "81dabfd43f62816510b55a740b6f91ca0034942fa94fc76540f96f6ab080a420"
+  },
+  {
+   "A": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "B": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "C": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "D": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "mode": 3,
+   "rule": 0,
+   "seed": "1f32f80018dd918399708d41f1475d038d6f559c6a23ac9c675c5c2303e36c4a"
+  },
+  {
+   "A": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "B": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "C": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "D": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "mode": 3,
+   "rule": 1,
+   "seed": "368a3da1a02f9d91e8bdd08b5feaed38cd0043bda34f8e0c49b38fb4c9c2ac4b"
+  },
+  {
+   "A": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 2,
+      "prices": [
+       1
+      ]
+     }
+    ]
+   },
+   "B": {
+    "answers": 2,
+    "cost": 2,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       2,
+       3
+      ]
+     },
+     {
+      "discount": 2,
+      "prices": [
+       1
+      ]
+     }
+    ]
+   },
+   "C": {
+    "answers": 2,
+    "cost": 2,
+    "final": "ambiguous_rule",
+    "initial": "ambiguous_rule",
+    "outcome": "hold",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     },
+     {
+      "discount": 5,
+      "prices": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     }
+    ]
+   },
+   "D": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 2,
+      "prices": [
+       1
+      ]
+     }
+    ]
+   },
+   "mode": 3,
+   "rule": 2,
+   "seed": "2bc37ef88de9ea739199bd0264e3823750ed9e704a5e07a0eb0e7d55bd679bd7"
+  },
+  {
+   "A": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 2,
+      "prices": [
+       1
+      ]
+     }
+    ]
+   },
+   "B": {
+    "answers": 2,
+    "cost": 2,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       2,
+       3
+      ]
+     },
+     {
+      "discount": 2,
+      "prices": [
+       1
+      ]
+     }
+    ]
+   },
+   "C": {
+    "answers": 2,
+    "cost": 2,
+    "final": "ambiguous_rule",
+    "initial": "ambiguous_rule",
+    "outcome": "hold",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     },
+     {
+      "discount": 5,
+      "prices": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     }
+    ]
+   },
+   "D": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 2,
+      "prices": [
+       1
+      ]
+     }
+    ]
+   },
+   "mode": 3,
+   "rule": 3,
+   "seed": "2bc37ef88de9ea739199bd0264e3823750ed9e704a5e07a0eb0e7d55bd679bd7"
+  },
+  {
+   "A": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "B": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "C": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "D": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "mode": 3,
+   "rule": 4,
+   "seed": "5d9e6bf9f42eb5b61bb51a91093f5967d575738f8f490dcede6e57a382bb059f"
+  },
+  {
+   "A": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   "B": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   "C": {
+    "answers": 2,
+    "cost": 2,
+    "final": "ambiguous_rule",
+    "initial": "ambiguous_rule",
+    "outcome": "hold",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     },
+     {
+      "discount": 5,
+      "prices": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     }
+    ]
+   },
+   "D": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   "mode": 3,
+   "rule": 5,
+   "seed": "f6da75f32253617b0b78c3a6d4650b1129203874368cc97956366e2a676dc39b"
+  },
+  {
+   "A": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "B": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "C": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "D": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "mode": 3,
+   "rule": 6,
+   "seed": "1320e16b3e0fd27802e0461c5e9d4dbec60b544304247860eb189ab4c369c733"
+  },
+  {
+   "A": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "B": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "C": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "D": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "mode": 3,
+   "rule": 7,
+   "seed": "61565ff3b5289873ef01619c215b0078d2fc07cea63d97430b2cfbad49197598"
+  },
+  {
+   "A": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 2,
+      "prices": [
+       1
+      ]
+     }
+    ]
+   },
+   "B": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   "C": {
+    "answers": 2,
+    "cost": 2,
+    "final": "ambiguous_rule",
+    "initial": "ambiguous_rule",
+    "outcome": "hold",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     },
+     {
+      "discount": 5,
+      "prices": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     }
+    ]
+   },
+   "D": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 2,
+      "prices": [
+       1
+      ]
+     }
+    ]
+   },
+   "mode": 3,
+   "rule": 8,
+   "seed": "52df6c19af7677b865b5c1ab796814aa20a837ddd407056a67b264e2576a0c5d"
+  },
+  {
+   "A": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 2,
+      "prices": [
+       1
+      ]
+     }
+    ]
+   },
+   "B": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   "C": {
+    "answers": 2,
+    "cost": 2,
+    "final": "ambiguous_rule",
+    "initial": "ambiguous_rule",
+    "outcome": "hold",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     },
+     {
+      "discount": 5,
+      "prices": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     }
+    ]
+   },
+   "D": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 2,
+      "prices": [
+       1
+      ]
+     }
+    ]
+   },
+   "mode": 3,
+   "rule": 9,
+   "seed": "52df6c19af7677b865b5c1ab796814aa20a837ddd407056a67b264e2576a0c5d"
+  },
+  {
+   "A": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "B": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "C": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "D": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "mode": 3,
+   "rule": 10,
+   "seed": "986cfd95bee058f88ce41ad2ace34b1043ec30c9d8e0999b0f631b6dac4f0be5"
+  },
+  {
+   "A": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   "B": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   "C": {
+    "answers": 2,
+    "cost": 2,
+    "final": "ambiguous_rule",
+    "initial": "ambiguous_rule",
+    "outcome": "hold",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     },
+     {
+      "discount": 5,
+      "prices": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     }
+    ]
+   },
+   "D": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   "mode": 3,
+   "rule": 11,
+   "seed": "f6da75f32253617b0b78c3a6d4650b1129203874368cc97956366e2a676dc39b"
+  },
+  {
+   "A": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "B": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "C": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "D": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "mode": 4,
+   "rule": 0,
+   "seed": "39cdb8d6b3bd39f1aeed5a7ec6d2dc9db1aeda0a04fffaf80d6e4ca84a77a4e5"
+  },
+  {
+   "A": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "B": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "C": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "D": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "mode": 4,
+   "rule": 1,
+   "seed": "673fa481f644d8f7259a56662bda9c8ca1544083898c76a496233a475378c533"
+  },
+  {
+   "A": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 2,
+      "prices": [
+       1
+      ]
+     }
+    ]
+   },
+   "B": {
+    "answers": 2,
+    "cost": 2,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       2,
+       3
+      ]
+     },
+     {
+      "discount": 2,
+      "prices": [
+       1
+      ]
+     }
+    ]
+   },
+   "C": {
+    "answers": 2,
+    "cost": 2,
+    "final": "ambiguous_rule",
+    "initial": "ambiguous_rule",
+    "outcome": "hold",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     },
+     {
+      "discount": 5,
+      "prices": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     }
+    ]
+   },
+   "D": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 2,
+      "prices": [
+       1
+      ]
+     }
+    ]
+   },
+   "mode": 4,
+   "rule": 2,
+   "seed": "00272c32b8e78c79845aead8c877c333449df2171dcd0de5fa8b477312e84d4d"
+  },
+  {
+   "A": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 2,
+      "prices": [
+       1
+      ]
+     }
+    ]
+   },
+   "B": {
+    "answers": 2,
+    "cost": 2,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       2,
+       3
+      ]
+     },
+     {
+      "discount": 2,
+      "prices": [
+       1
+      ]
+     }
+    ]
+   },
+   "C": {
+    "answers": 2,
+    "cost": 2,
+    "final": "ambiguous_rule",
+    "initial": "ambiguous_rule",
+    "outcome": "hold",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     },
+     {
+      "discount": 5,
+      "prices": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     }
+    ]
+   },
+   "D": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 2,
+      "prices": [
+       1
+      ]
+     }
+    ]
+   },
+   "mode": 4,
+   "rule": 3,
+   "seed": "00272c32b8e78c79845aead8c877c333449df2171dcd0de5fa8b477312e84d4d"
+  },
+  {
+   "A": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "B": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "C": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "D": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "mode": 4,
+   "rule": 4,
+   "seed": "3f0ee49bfe3b0263f25bfa8633c5127325e8f53a3a0d45e826852bcd8a9ff472"
+  },
+  {
+   "A": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   "B": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   "C": {
+    "answers": 2,
+    "cost": 2,
+    "final": "ambiguous_rule",
+    "initial": "ambiguous_rule",
+    "outcome": "hold",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     },
+     {
+      "discount": 5,
+      "prices": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     }
+    ]
+   },
+   "D": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   "mode": 4,
+   "rule": 5,
+   "seed": "48edf9070a8583cabb03f297c02daba66e6dc77151d13251b2590274a4d9ddd1"
+  },
+  {
+   "A": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "B": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "C": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "D": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "mode": 4,
+   "rule": 6,
+   "seed": "4e9b859f13983ec1bc02246dd50251e1895039b770e74740aa793ef6f5cf5d4c"
+  },
+  {
+   "A": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "B": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "C": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "D": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "mode": 4,
+   "rule": 7,
+   "seed": "5dd2896a2479f356a6222eebc4d6012ae492186541433063bb6a1275d795a62e"
+  },
+  {
+   "A": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 2,
+      "prices": [
+       1
+      ]
+     }
+    ]
+   },
+   "B": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   "C": {
+    "answers": 2,
+    "cost": 2,
+    "final": "ambiguous_rule",
+    "initial": "ambiguous_rule",
+    "outcome": "hold",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     },
+     {
+      "discount": 5,
+      "prices": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     }
+    ]
+   },
+   "D": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 2,
+      "prices": [
+       1
+      ]
+     }
+    ]
+   },
+   "mode": 4,
+   "rule": 8,
+   "seed": "2edee4a6970155b26cff47f5f7e7dc0da090fca53883d4b63f9fc136d4eac34f"
+  },
+  {
+   "A": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 2,
+      "prices": [
+       1
+      ]
+     }
+    ]
+   },
+   "B": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   "C": {
+    "answers": 2,
+    "cost": 2,
+    "final": "ambiguous_rule",
+    "initial": "ambiguous_rule",
+    "outcome": "hold",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     },
+     {
+      "discount": 5,
+      "prices": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     }
+    ]
+   },
+   "D": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 2,
+      "prices": [
+       1
+      ]
+     }
+    ]
+   },
+   "mode": 4,
+   "rule": 9,
+   "seed": "2edee4a6970155b26cff47f5f7e7dc0da090fca53883d4b63f9fc136d4eac34f"
+  },
+  {
+   "A": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "B": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "C": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "D": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "mode": 4,
+   "rule": 10,
+   "seed": "47587839c71435e774bde4f779ad0949818c1d89f28c64b4e8ffcb0ef65f7077"
+  },
+  {
+   "A": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   "B": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   "C": {
+    "answers": 2,
+    "cost": 2,
+    "final": "ambiguous_rule",
+    "initial": "ambiguous_rule",
+    "outcome": "hold",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     },
+     {
+      "discount": 5,
+      "prices": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     }
+    ]
+   },
+   "D": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   "mode": 4,
+   "rule": 11,
+   "seed": "48edf9070a8583cabb03f297c02daba66e6dc77151d13251b2590274a4d9ddd1"
+  },
+  {
+   "A": {
+    "answers": 0,
+    "cost": 2,
+    "final": "insufficient_examples",
+    "initial": "insufficient_examples",
+    "outcome": "hold",
+    "queries": []
+   },
+   "B": {
+    "answers": 2,
+    "cost": 2,
+    "final": "PROPOSED",
+    "initial": "insufficient_examples",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       2,
+       3
+      ]
+     },
+     {
+      "discount": 2,
+      "prices": [
+       1
+      ]
+     }
+    ]
+   },
+   "C": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "insufficient_examples",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     }
+    ]
+   },
+   "D": {
+    "answers": 2,
+    "cost": 2,
+    "final": "PROPOSED",
+    "initial": "insufficient_examples",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       2,
+       3
+      ]
+     },
+     {
+      "discount": 2,
+      "prices": [
+       1
+      ]
+     }
+    ]
+   },
+   "mode": 5,
+   "rule": 0,
+   "seed": "ddef515100c40fe86736683fac39e4c0462eceeb87dd064e6c17f867dae8f50b"
+  },
+  {
+   "A": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "B": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "C": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "D": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "mode": 5,
+   "rule": 1,
+   "seed": "bc84279420a021217d7bdaec28089802343d27e2f13ce3e3ac357c0245b7b452"
+  },
+  {
+   "A": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 2,
+      "prices": [
+       1
+      ]
+     }
+    ]
+   },
+   "B": {
+    "answers": 2,
+    "cost": 2,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       2,
+       3
+      ]
+     },
+     {
+      "discount": 2,
+      "prices": [
+       1
+      ]
+     }
+    ]
+   },
+   "C": {
+    "answers": 2,
+    "cost": 2,
+    "final": "ambiguous_rule",
+    "initial": "ambiguous_rule",
+    "outcome": "hold",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     },
+     {
+      "discount": 5,
+      "prices": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     }
+    ]
+   },
+   "D": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 2,
+      "prices": [
+       1
+      ]
+     }
+    ]
+   },
+   "mode": 5,
+   "rule": 2,
+   "seed": "363644e0ffa30e743b4690c8b1272d89b3d1314fab273f8cb5b3ded86ec648a8"
+  },
+  {
+   "A": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 2,
+      "prices": [
+       1
+      ]
+     }
+    ]
+   },
+   "B": {
+    "answers": 2,
+    "cost": 2,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       2,
+       3
+      ]
+     },
+     {
+      "discount": 2,
+      "prices": [
+       1
+      ]
+     }
+    ]
+   },
+   "C": {
+    "answers": 2,
+    "cost": 2,
+    "final": "ambiguous_rule",
+    "initial": "ambiguous_rule",
+    "outcome": "hold",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     },
+     {
+      "discount": 5,
+      "prices": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     }
+    ]
+   },
+   "D": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 2,
+      "prices": [
+       1
+      ]
+     }
+    ]
+   },
+   "mode": 5,
+   "rule": 3,
+   "seed": "363644e0ffa30e743b4690c8b1272d89b3d1314fab273f8cb5b3ded86ec648a8"
+  },
+  {
+   "A": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "B": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "C": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "D": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "mode": 5,
+   "rule": 4,
+   "seed": "f9e137aa21d1212c33c9299ad538a7e5229139f2be6cd2e22fe37b528aaefde8"
+  },
+  {
+   "A": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   "B": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   "C": {
+    "answers": 2,
+    "cost": 2,
+    "final": "ambiguous_rule",
+    "initial": "ambiguous_rule",
+    "outcome": "hold",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     },
+     {
+      "discount": 5,
+      "prices": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     }
+    ]
+   },
+   "D": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   "mode": 5,
+   "rule": 5,
+   "seed": "2baf24b1274b0c90b3fa3fd0d25fa152195485bb608ffac9dc4ee9c739629a2d"
+  },
+  {
+   "A": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "B": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "C": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "D": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "mode": 5,
+   "rule": 6,
+   "seed": "31ee86bc84365b697834ada434960fed40cd52909c24e36162556a0ea4f83be8"
+  },
+  {
+   "A": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "B": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "C": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "D": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "mode": 5,
+   "rule": 7,
+   "seed": "2c5c2e7495df733aa9514e69ef41c2453076cb01d25657389fdfdf72eb82e8e2"
+  },
+  {
+   "A": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 2,
+      "prices": [
+       1
+      ]
+     }
+    ]
+   },
+   "B": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   "C": {
+    "answers": 2,
+    "cost": 2,
+    "final": "ambiguous_rule",
+    "initial": "ambiguous_rule",
+    "outcome": "hold",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     },
+     {
+      "discount": 5,
+      "prices": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     }
+    ]
+   },
+   "D": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 2,
+      "prices": [
+       1
+      ]
+     }
+    ]
+   },
+   "mode": 5,
+   "rule": 8,
+   "seed": "5177fe778dba6f6262ff1106820253972458326fc60e291692146f63e8079a1d"
+  },
+  {
+   "A": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 2,
+      "prices": [
+       1
+      ]
+     }
+    ]
+   },
+   "B": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   "C": {
+    "answers": 2,
+    "cost": 2,
+    "final": "ambiguous_rule",
+    "initial": "ambiguous_rule",
+    "outcome": "hold",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     },
+     {
+      "discount": 5,
+      "prices": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     }
+    ]
+   },
+   "D": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 2,
+      "prices": [
+       1
+      ]
+     }
+    ]
+   },
+   "mode": 5,
+   "rule": 9,
+   "seed": "5177fe778dba6f6262ff1106820253972458326fc60e291692146f63e8079a1d"
+  },
+  {
+   "A": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "B": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "C": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "D": {
+    "answers": 0,
+    "cost": 0,
+    "final": "PROPOSED",
+    "initial": "PROPOSED",
+    "outcome": "correct",
+    "queries": []
+   },
+   "mode": 5,
+   "rule": 10,
+   "seed": "8dbd9360287ffddce56372b61653219a36917fbc4792c30042d0fd86173b09ec"
+  },
+  {
+   "A": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   "B": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   "C": {
+    "answers": 2,
+    "cost": 2,
+    "final": "ambiguous_rule",
+    "initial": "ambiguous_rule",
+    "outcome": "hold",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     },
+     {
+      "discount": 5,
+      "prices": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     }
+    ]
+   },
+   "D": {
+    "answers": 1,
+    "cost": 1,
+    "final": "PROPOSED",
+    "initial": "ambiguous_rule",
+    "outcome": "correct",
+    "queries": [
+     {
+      "discount": 4,
+      "prices": [
+       2,
+       3
+      ]
+     }
+    ]
+   },
+   "mode": 5,
+   "rule": 11,
+   "seed": "2baf24b1274b0c90b3fa3fd0d25fa152195485bb608ffac9dc4ee9c739629a2d"
+  }
+ ],
+ "totals": [
+  {
+   "arm": "A",
+   "n": 72,
+   "correct": [
+    27,
+    65,
+    67
+   ],
+   "wrong": 0,
+   "hold": 5,
+   "answers": 42,
+   "cost": 52
+  },
+  {
+   "arm": "B",
+   "n": 72,
+   "correct": [
+    27,
+    61,
+    72
+   ],
+   "wrong": 0,
+   "hold": 0,
+   "answers": 56,
+   "cost": 56
+  },
+  {
+   "arm": "C",
+   "n": 72,
+   "correct": [
+    27,
+    32,
+    34
+   ],
+   "wrong": 0,
+   "hold": 38,
+   "answers": 85,
+   "cost": 85
+  },
+  {
+   "arm": "D",
+   "n": 72,
+   "correct": [
+    27,
+    69,
+    72
+   ],
+   "wrong": 0,
+   "hold": 0,
+   "answers": 48,
+   "cost": 48
+  }
+ ],
+ "pairs": {
+  "AB": [
+   8,
+   59,
+   5
+  ],
+  "AC": [
+   38,
+   29,
+   5
+  ],
+  "AD": [
+   0,
+   67,
+   5
+  ],
+  "BA": [
+   5,
+   59,
+   8
+  ],
+  "BC": [
+   40,
+   31,
+   1
+  ],
+  "BD": [
+   0,
+   64,
+   8
+  ],
+  "CA": [
+   5,
+   29,
+   38
+  ],
+  "CB": [
+   1,
+   31,
+   40
+  ],
+  "CD": [
+   1,
+   31,
+   40
+  ],
+  "DA": [
+   5,
+   67,
+   0
+  ],
+  "DB": [
+   8,
+   64,
+   0
+  ],
+  "DC": [
+   40,
+   31,
+   1
+  ]
+ }
+}
