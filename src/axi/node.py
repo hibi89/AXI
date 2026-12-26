@@ -38,7 +38,7 @@ def pack(sectors):
 
 
 class Container:
-    def __init__(self, data):
+    def __init__(self, data, *, inspection=False):
         require(type(data) is bytes and HEADER.size <= len(data) <= MAX_SIZE, "file size")
         magic, major, minor, count, offset, size, expected = HEADER.unpack_from(data)
         require(magic == MAGIC and (major, minor) == VERSION and 1 <= count <= 64, "header")
@@ -51,6 +51,10 @@ class Container:
         self.loaded = []
         ids = set()
         spans = []
+        # Only read-only views accept composed Hangul syllables. Both alphabets
+        # are NFC-stable, with no combining marks or decomposed jamo allowed.
+        pattern = (r"[A-Za-z가-힣][A-Za-z가-힣0-9_-]*" if inspection
+                   else r"[A-Za-z][A-Za-z0-9_-]*")
         pos = 0
         for _ in range(count):
             require(pos + ENTRY.size <= size, "entry truncated")
@@ -59,7 +63,7 @@ class Container:
             require(1 <= width <= 80 and pos + width <= size, "name bounds")
             name = index[pos:pos + width].decode("utf8")
             pos += width
-            require(re.fullmatch(r"[A-Za-z][A-Za-z0-9_-]{0,79}", name)
+            require(re.fullmatch(pattern, name)
                     and name not in self.entries and uid not in ids, "name or id")
             require(kind in (1, 2, 3) and not flags and not reserved, "unsupported flags")
             require(HEADER.size <= start and 0 < length <= MAX_SECTOR and start + length <= offset,
@@ -295,7 +299,7 @@ def operate(args):
     if args.op == "preflight":
         return preflight(args.file)
     data = bounded(args.file, MAX_SIZE)
-    container = Container(data)
+    container = Container(data, inspection=args.op in ("inspect", "validate"))
     if args.op == "inspect":
         return {"entries": container.entries, "payloads_verified": False}
     if args.op == "validate":

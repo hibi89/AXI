@@ -992,7 +992,7 @@ class Desk:
     def inspect(self):
         path = filedialog.askopenfilename(filetypes=[("AXNODE", "*.axnode")])
         if path:
-            self.show(Container(bounded(Path(path), MAX_SIZE)).entries)
+            self.show(Container(bounded(Path(path), MAX_SIZE), inspection=True).entries)
 
     def retry_held(self):
         from .storage import retry_held
