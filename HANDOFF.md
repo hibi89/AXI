@@ -1,3 +1,11 @@
+## 2026-12-26 · 작업 제어와 경험 관리
+
+[현재 연구용 ZIP](packaging/AXI-40b3507.zip) · [실행 명령](packaging/OFFLINE.md). 마지막 보관 소스 40b3507137fd2671267d88e7fa8c9f44a8348388. 실험과 검증 한계는 STATUS.md를 따른다.
+
+작업대에서 fixtures/cart.json을 열고 계산식 실행에서 fixtures/cart-expression.json을 선택한다. 완료 후 초안 추출 → 경험 관리 → 검증에서 fixtures/cart-validation.json을 선택한다. 결과와 계산식을 확인한 사용자만 승격한다. 새 작업에서 노드 실행을 사용한다. 모델 ID 입력은 별도 선택이다. 처리 중 일시정지는 협력 방식이며 모델 호출이 이미 시작됐다면 반환을 기다린다.
+
+다음은 작업 이력·결과 내보내기와 다른 작업공간 복원, 분야별 확장 시험 및 실모델·장치 검증이다. 아래 과거 ZIP과 실행 이력은 비교용으로 남긴다.
+
 ## 백엔드 40개 공개 과제와 그래프 재사용 · 613f82d
 
 [최신 연구용 ZIP](packaging/AXI-613f82d.zip)을 새 디렉터리에 풀고 해당 위치에서 `python -I axi.pyz bench run --suite backend40 --arm B0 --mode deterministic --source 613f82decb694f86cb133613af4005469ee69fe3`을 실행한다. 기본 CLI·작업대는 [설치 안내](packaging/OFFLINE.md)를 따른다. 아래 과거 버전 예제의 명령도 이 ZIP에서 지원한다. 정산과 Backend40의 점수 및 데이터는 별개다.
