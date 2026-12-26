@@ -1,3 +1,11 @@
+## 2026-12-26 12:14 KST · S03·S18·S19·S20 · 분야별 실행 현황과 보류 사유
+
+[Windows용 Python 3.11 ZIP](packaging/AXI-d3faab2.zip) · [사용법](packaging/OFFLINE.md) · [시험 기록](reports/51888455513/summary.md) · [자동 검사](https://github.com/hibi89/AXI/actions/runs/51888455513)
+
+소스 d3faab2344ef327a4df4d61331e61cf66938c067, ZIP과 시험 3ffe8e28764a57570ec8e087990718613b592101. ubuntu-24.04 197건 통과·19건 생략, windows-2022 216건 통과. 작업대의 실행 현황과 CLI activity에서 페이지별 분야 집계와 개별 작업 상태를 확인한다. 검증할 수 없는 작업은 완료 집계와 분리한다. 완료 건수로 정답률을 추정하지 않는다.
+
+다음은 모델을 사용할 수 없는 환경에서도 보류된 작업의 조건을 다시 확인하고 사용자가 선택한 작업만 재접수하는 경로다. 실제 모델, 비공개 문제 일반화, 목표 GPU, 물리 USB, 시각 검수와 독립 검수는 미확인이다. 아래는 이전 기록이다.
+
 ## 2026-12-26 12:05 KST · S18·S19·S20 · 표 출력과 Python 정적 검토 비교
 
 [Windows용 Python 3.11 ZIP](packaging/AXI-8e89a86.zip) · [사용법](packaging/OFFLINE.md) · [실험 기록](reports/51887530092/summary.md) · [자동 검사](https://github.com/hibi89/AXI/actions/runs/51887530092)

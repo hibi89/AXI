@@ -1,0 +1,68 @@
+{
+  "run": 51888455513,
+  "source": "d3faab2344ef327a4df4d61331e61cf66938c067",
+  "commit": "3ffe8e28764a57570ec8e087990718613b592101",
+  "zip": "6d74ab8188a05e3a27d91becb2ca04ed7d8d51d7287ff99d65c384ce024ac7e4",
+  "samples": [
+    {
+      "runner": "ubuntu-24.04",
+      "job": 160424022959,
+      "passed": 197,
+      "skipped": 19,
+      "seconds": 53.282,
+      "reasons": [
+        null,
+        "missing_write_grant",
+        "disputed",
+        "ValueError",
+        null
+      ],
+      "packaged": {
+        "families": 4,
+        "states": [
+          "COMPLETED",
+          "HOLD",
+          "HOLD",
+          "COMPLETED"
+        ],
+        "after": [
+          "COMPLETED",
+          "HOLD",
+          "HOLD",
+          "UNVERIFIED"
+        ],
+        "exit": 3
+      }
+    },
+    {
+      "runner": "windows-2022",
+      "job": 160424023142,
+      "passed": 216,
+      "skipped": 0,
+      "seconds": 183.206,
+      "reasons": [
+        null,
+        "missing_write_grant",
+        "disputed",
+        "ValueError",
+        null
+      ],
+      "packaged": {
+        "families": 4,
+        "states": [
+          "COMPLETED",
+          "HOLD",
+          "HOLD",
+          "COMPLETED"
+        ],
+        "after": [
+          "COMPLETED",
+          "HOLD",
+          "HOLD",
+          "UNVERIFIED"
+        ],
+        "exit": 3
+      }
+    }
+  ]
+}
