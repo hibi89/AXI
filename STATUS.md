@@ -1,3 +1,9 @@
+## 2026-12-26 09:57 KST · 모델 고정과 복원
+
+[연구용 ZIP](packaging/AXI-43c37f8.zip) · [기본 사용법](packaging/OFFLINE.md) · [복원 절차](docs/COLD_RESTORE.md) · [검증 보고서](reports/51873967880/summary.md)
+
+소스 43c37f86c496e849adb5394abf8620ea4f52d54b, 보관 0cd6c018be10fdef7c77265598620ba9e4b89229, 회귀 시험 70534c9cdfbac43bbb7ad80edf5a460e834e3bed. Windows Server 2022 106건 통과, Ubuntu 24.04 99건 통과·7건 생략. Python 3.11 필요. 실제 모델 추론, 목표 장치, 외부망 차단 후 재부팅, 장시간 운전, USB와 다른 기기에서의 복원, 독립 검수는 미실시다.
+
 ## 2026-12-26 09:49 KST · 설치 모델 확인과 오프라인 분야 도구
 
 [연구용 ZIP](packaging/AXI-deb8a0c.zip) · [실행 방법](packaging/OFFLINE.md) · [모델 검사와 S01–S20 검증 범위](reports/51873074595/summary.md)
