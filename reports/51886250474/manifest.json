@@ -1,0 +1,58 @@
+{
+  "run": 51886250474,
+  "sha": "617b8a6f9f2cac388dd017ead2521a6a1a5ea3d9",
+  "freeze": "e912a800ed9127c84eeb1471f9fe287839355d5b",
+  "source": "08937950ee243db667ff8e74a863c93396358add",
+  "zip_sha256": "95c78cdc0c7a8c9cd102b475c4913d11f32fba975fc806ff42dedc37846d0556",
+  "python": "3.11",
+  "mode": "CLOUD_CPU_SYNTHETIC",
+  "model": null,
+  "order": "W01..W40",
+  "repetitions": 1,
+  "scorer": "workflow40.v1",
+  "newline": "LF",
+  "cases_sha256": "54d67d9f74e35e56be3f44435b2ff4229202f955fa1040f5009ac81e82df216c",
+  "oracle_sha256": "3e294dd88094c78fc5451a3c0a8aa8ed677880394b74930870cf5d7ecdd480e2",
+  "platforms": [
+    {
+      "runner": "ubuntu-24.04",
+      "job": 160417007938,
+      "tests": 204,
+      "skipped": 16,
+      "workflow_zip": {
+        "result": {
+          "applied": 6,
+          "duplicates": 3,
+          "states": {
+            "A": "done",
+            "B": "done"
+          }
+        },
+        "replay": "EXISTING",
+        "conflict": 3,
+        "restore": "BOUND",
+        "audit": "CLEAN"
+      }
+    },
+    {
+      "runner": "windows-2022",
+      "job": 160417008211,
+      "tests": 204,
+      "skipped": 0,
+      "workflow_zip": {
+        "result": {
+          "applied": 6,
+          "duplicates": 3,
+          "states": {
+            "A": "done",
+            "B": "done"
+          }
+        },
+        "replay": "EXISTING",
+        "conflict": 3,
+        "restore": "BOUND",
+        "audit": "CLEAN"
+      }
+    }
+  ]
+}

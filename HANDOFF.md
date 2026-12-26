@@ -1,3 +1,11 @@
+## 2026-12-26 11:52 KST · S18·S19·S20 · 후속 업무 접수와 주문 이벤트 처리 40건
+
+[Windows용 Python 3.11 ZIP](packaging/AXI-0893795.zip) · [시험 기준](docs/workflow40/v1/README.md) · [실험 결과](reports/51886250474/summary.md) · [자동 검사](https://github.com/hibi89/AXI/actions/runs/51886250474)
+
+시험 코드 617b8a6f9f2cac388dd017ead2521a6a1a5ea3d9. ubuntu-24.04 188건 통과·16건 생략, windows-2022 204건 통과. append-workflow와 작업대의 업무 이벤트 추가로 완료된 기록에 후속 묶음을 접수할 수 있다. 동일한 묶음은 기존 작업을 가리키며 서로 다른 묶음은 한 번에 하나만 접수된다. 두 환경에서 각각 정상 16건과 잘못된 입력 24건이 기대와 일치했다. 새 ZIP 복원 후 같은 묶음을 다시 보냈을 때 기존 작업을 찾았다.
+
+다음은 S18의 표 출력과 코드 검토 분야에서 입력별 기준을 고정하고 회귀 시험을 확장하는 일이다. 누적 명세는 65,536바이트까지다. 실제 외부 주문, 모델, 목표 GPU, 실물 USB와 독립 검수는 미검증이다. 아래는 이전 기록이다.
+
 ## 2026-12-26 11:44 KST · S18 · 오프라인 출처 자료 판정 40건
 
 [Windows용 Python 3.11 ZIP](packaging/AXI-9d525c2.zip) · [시험 기준](docs/research40/v1/README.md) · [실험 결과](reports/51885339595/summary.md) · [자동 검사](https://github.com/hibi89/AXI/actions/runs/51885339595)
