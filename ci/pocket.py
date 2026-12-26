@@ -223,7 +223,7 @@ def browser(folder,sample):
             request("/goog/cdp/execute",{"cmd":"Emulation.setDeviceMetricsOverride",
                     "params":dict(width=width,height=760,deviceScaleFactor=1,mobile=width<500)})
             row=request("/execute/async",{"args":[sample],"script":r"""
-const done=arguments[0];
+const done=arguments[arguments.length-1];
 (async()=>{
   const need=(condition,label)=>{if(!condition) throw Error(label)};
   const testWidth=()=>need(document.documentElement.scrollWidth<=innerWidth,"overflow "+innerWidth);

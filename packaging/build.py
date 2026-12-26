@@ -28,7 +28,7 @@ def build():
     sources = {"axi/" + f.name: read(f) for f in (ROOT / "src/axi").glob("*.py")}
     sources["__main__.py"] = b"from axi.__main__ import main\nraise SystemExit(main())\n"
     files = {"axi.pyz": archive(sources)}
-    for name in ["operate.ps1", "OFFLINE.md"]:
+    for name in ["operate.ps1", "OFFLINE.md", "AXI-Pocket.html"]:
         files[name] = read(ROOT / "packaging" / name)
     for item in (ROOT / "fixtures").glob("*.json"):
         files["fixtures/" + item.name] = read(item)
