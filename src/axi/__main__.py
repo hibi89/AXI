@@ -101,6 +101,7 @@ def main(argv=None):
     commands.add_parser("offline-check").add_argument("--model", default="")
     ask = commands.add_parser("ask")
     ask.add_argument("--question")
+    ask.add_argument("--recheck", metavar="INPUT_RECEIPT")
     ask.add_argument("--text", type=Path, action="append", default=[])
     ask.add_argument("--model", default="")
     commands.add_parser("doctor").add_argument("--model")
@@ -225,7 +226,7 @@ def main(argv=None):
         if args.command == "ask":
             from .model import offline_ask
             question = args.question if args.question is not None else sys.stdin.readline(2049)
-            result = offline_ask(question, args.text, args.model)
+            result = offline_ask(question.rstrip("\r\n"), args.text, args.model, recheck=args.recheck)
             print(json.dumps(result, ensure_ascii=not sys.stdout.isatty()))
             return 3 if result["status"] == "HOLD" else 0
         if args.command == "snapshot":

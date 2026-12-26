@@ -45,6 +45,13 @@ class OfflineQuestions:
         self.question = tk.Text(box, height=4, wrap="word", font=("Segoe UI", 11))
         self.question.pack(fill="x")
         self.question.focus_set()
+        proof = ttk.Frame(box)
+        proof.pack(fill="x", pady=(8, 0))
+        ttk.Label(proof, text="문서 확인값").pack(side="left")
+        self.receipt = ttk.Entry(proof, font=("Consolas", 10))
+        self.receipt.pack(side="left", fill="x", expand=True, padx=6)
+        self.recheck = ttk.Button(proof, text="근거 재확인", command=self.verify_sources)
+        self.recheck.pack(side="right")
         controls = ttk.Frame(box)
         self.ask = ttk.Button(controls, text="질문하기", command=self.send)
         controls.pack(fill="x", pady=8)
@@ -84,6 +91,15 @@ class OfflineQuestions:
             return
         self.start(offline_ask, question, self.files, model)
 
+    def verify_sources(self):
+        from .model import offline_ask
+        question = self.question.get("1.0", "end-1c").strip()
+        proof = self.receipt.get().strip()
+        if not question or len(question) > 2048 or len(self.files) > 8:
+            self.show("질문은 1~2048자, 문서는 최대 8개입니다.")
+            return
+        self.start(offline_ask, question, self.files, recheck=proof)
+
     def diagnose(self):
         from .model import offline_check
         model = self.model.get().strip()
@@ -93,18 +109,20 @@ class OfflineQuestions:
             return
         self.start(offline_check, model)
 
-    def start(self, operation, *args):
+    def start(self, operation, *args, **kwargs):
         self.show("처리 중…")
-        for w in (self.ask, self.check, self.choose, self.clear, self.question, self.model):
+        for w in (self.ask, self.check, self.choose, self.clear, self.question, self.model,
+                  self.receipt, self.recheck):
             w.configure(state="disabled")
-        self.pending = self.desk.worker.submit(operation, *args)
+        self.pending = self.desk.worker.submit(operation, *args, **kwargs)
         self.win.after(80, self.poll)
 
     def poll(self):
         if not self.pending.done():
             self.win.after(80, self.poll)
             return
-        for w in (self.ask, self.check, self.choose, self.clear, self.question, self.model):
+        for w in (self.ask, self.check, self.choose, self.clear, self.question, self.model,
+                  self.receipt, self.recheck):
             w.configure(state="normal")
         try:
             data = self.pending.result()
@@ -124,13 +142,24 @@ class OfflineQuestions:
             lines.append("이 점검으로 기기의 외부망 차단 여부는 확인할 수 없습니다.")
             self.show("\n".join(lines))
             return
-        hints = {"conflicting_values": "서로 다른 값이 있습니다. 원문을 대조하세요.",
+        hints = {"inputs_changed": "질문, 파일 내용 또는 순서가 달라졌습니다. 새 조회는 질문하기를 누르세요.",
+                 "invalid_receipt": "이전 문서 확인값 64자를 붙여 넣으세요.",
+                 "documents_required": "재확인할 문서를 이전 순서대로 선택하세요.",
+                 "documents_unavailable": "파일을 읽지 못했습니다. 문서 위치와 크기를 확인하세요.",
+                 "conflicting_values": "서로 다른 값이 있습니다. 원문을 대조하세요.",
                  "key_not_found": "조건이 일치하는 항목이 없습니다. 번호와 항목 이름을 확인하세요.",
                  "invalid_record": "일치 항목이 비어 있거나 한 줄에 표시할 수 없습니다.",
                  "mixed_document": "일반 문장과 항목이 섞여 있어 일치한 원문만 표시합니다.",
                  "no_matching_text": "일치하는 원문이 없습니다. 검색어를 바꿔 보세요.",
                  "local_model_or_text_required": "문서를 선택하거나 설치한 로컬 모델 ID를 입력하세요."}
         lines = []
+        if data.get("input_receipt"):
+            self.receipt.delete(0, "end")
+            self.receipt.insert(0, data["input_receipt"])
+            if data["rechecked"]:
+                lines.append("질문과 문서 내용 일치 · 모델 호출 없이 다시 조회했습니다.")
+            else:
+                lines.append("다음 조회 전에 확인값을 별도로 보관하세요. 답변의 진위를 보증하지 않습니다.")
         if data.get("reason"):
             lines.append(hints.get(data["reason"], "모델 답변 보류 · " + data["reason"]))
         if data.get("more_values"):

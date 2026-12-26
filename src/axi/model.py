@@ -261,22 +261,53 @@ class _Records:
         return dict(status="LOCAL_VALUE", answer=next(iter(self.values)), sources=[1], **common)
 
 
-def offline_ask(question, documents=(), model=""):
-    """One ephemeral question. Never use the ledger, fetch a URL or run the answer."""
+def offline_ask(question, documents=(), model="", *, recheck=None):
+    """Bind the question and ordered document bytes to a portable, local receipt."""
+    import hashlib
     from pathlib import Path
-    import heapq
-    import json
     from .node import bounded
+    from .task import digest
+
+    def hold(reason):
+        return dict(status="HOLD", reason=reason, excerpts=[], model_calls=0)
+
+    if recheck is not None:
+        if type(recheck) is not str or not re.fullmatch(r"[0-9a-f]{64}", recheck):
+            return hold("invalid_receipt")
+        if not documents:
+            return hold("documents_required")
     require(type(question) is str and 0 < len(question.strip()) <= 2048
             and len(documents) <= 8, "question or document limit")
+    sources = []
+    try:
+        for filename in documents:
+            path = Path(filename)
+            require(not str(path).startswith(("\\\\", "//")) and path.suffix.lower() in (".txt", ".md"),
+                    "select a local text file")
+            sources.append((path, bounded(path, 512 * 1024)))
+    except (OSError, ValueError):
+        if recheck is not None:
+            return hold("documents_unavailable")
+        raise
+    receipt = digest(["offline-inputs.v1", question, [hashlib.sha256(raw).hexdigest()
+                                                    for _, raw in sources]])
+    if recheck is not None and recheck != receipt:
+        return hold("inputs_changed")
+    result = _answer(question, sources, "" if recheck is not None else model)
+    if sources:
+        result.update(input_receipt=receipt, rechecked=recheck is not None)
+    return result
+
+
+def _answer(question, sources, model):
+    """Use only the bytes read for the receipt. A recheck never requests generation."""
+    import heapq
+    import json
     records = _Records(question)
     terms = _topics(question)
     matches = []
-    for index, filename in enumerate(documents):
-        path = Path(filename)
-        require(not str(path).startswith(("\\\\", "//")) and path.suffix.lower() in (".txt", ".md"),
-                "select a local text file")
-        data = bounded(path, 512 * 1024).decode("utf-8-sig")
+    for index, (path, content) in enumerate(sources):
+        data = content.decode("utf-8-sig")
         require("\x00" not in data, "text only")
         for line, raw in enumerate(data.splitlines(), 1):
             records.add(raw, index, path, line)
@@ -290,10 +321,10 @@ def offline_ask(question, documents=(), model=""):
     direct = records.result()
     if direct is not None:
         return direct
-    excerpts = [dict(id=i, file=Path(documents[j]).name, line=line, column=start+1, text=part)
+    excerpts = [dict(id=i, file=sources[j][0].name, line=line, column=start+1, text=part)
                 for i, (_, j, line, start, part) in enumerate(sorted(matches)[:5], 1)]
     result = dict(status="EXCERPTS" if excerpts else "HOLD", excerpts=excerpts, model_calls=0)
-    if documents and not excerpts:
+    if sources and not excerpts:
         return dict(result, reason="no_matching_text")
     if not model:
         return result if excerpts else dict(result, reason="local_model_or_text_required")
