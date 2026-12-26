@@ -1,3 +1,11 @@
+## 2026-12-26 11:29 KST · 중단된 작업의 백업과 새 폴더 복원
+
+[Python 3.11 ZIP](packaging/AXI-0b1b5c1.zip) · [사용법](packaging/OFFLINE.md) · [실험 기록](reports/51883761980/summary.md) · [자동 검사](https://github.com/hibi89/AXI/actions/runs/51883761980)
+
+S03·S14·S19·S20. 소스 0b1b5c1b24efef67c9a18c7a7bea6bde5ec94a0d, 패키지와 시험 16469d94aa6d9f8863894a36fbc087ef43427591. windows-2022 188건 통과, ubuntu-24.04 173건 통과·15건 생략. 합성 계산 도중 프로세스를 종료하고 백업했다. 추가 파일이 있는 사본은 거부했고 원래 내용으로 복원한 뒤 저장된 첫 단계를 불러와 결과 22를 얻었다.
+
+다음 시험은 복원 과정 자체가 중단됐을 때의 재시도와 잔여 파일 처리다. 실제 USB와 다른 기기 간 이동, 모델 성능, 목표 GPU 및 독립 검수는 미확인이다. 아래는 이전 기록이다.
+
 ## 2026-12-26 11:19 KST · 장기 실행 기록과 중간값 저장
 
 [Python 3.11 ZIP](packaging/AXI-7cdffd2.zip) · [사용법](packaging/OFFLINE.md) · [측정 결과](reports/51882645540/summary.md) · [자동 검사](https://github.com/hibi89/AXI/actions/runs/51882645540)
