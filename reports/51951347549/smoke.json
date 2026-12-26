@@ -1,0 +1,154 @@
+{
+  "commit": "74589a88711af6d044e15fc5c626fc0338e4218f",
+  "archive": "AXI-ebd2a12.zip",
+  "jobs": [
+    {
+      "job": 160623721629,
+      "name": "smoke (ubuntu-24.04)",
+      "rows": [
+        {
+          "phase": 0,
+          "elapsed": 0.15,
+          "ms": [
+            52.831,
+            10.176
+          ],
+          "bytes": 56859,
+          "files": 16,
+          "state": "EVALUATING",
+          "file": false,
+          "completed": 1,
+          "cycles": 2,
+          "audit": "CLEAN"
+        },
+        {
+          "phase": 1,
+          "elapsed": 0.092,
+          "ms": [
+            14.874,
+            10.5
+          ],
+          "bytes": 74790,
+          "files": 25,
+          "state": "EVALUATING",
+          "file": true,
+          "completed": 1,
+          "cycles": 2,
+          "audit": "CLEAN"
+        },
+        {
+          "phase": 2,
+          "elapsed": 0.11,
+          "ms": [
+            13.482,
+            11.777
+          ],
+          "bytes": 80433,
+          "files": 34,
+          "state": "EVALUATING",
+          "file": true,
+          "completed": 1,
+          "cycles": 2,
+          "audit": "CLEAN"
+        },
+        {
+          "phase": 3,
+          "elapsed": 0.126,
+          "ms": [
+            12.599,
+            10.64
+          ],
+          "bytes": 94268,
+          "files": 43,
+          "state": "EVALUATING",
+          "file": true,
+          "completed": 1,
+          "cycles": 2,
+          "audit": "CLEAN"
+        }
+      ],
+      "ends": [
+        {
+          "restores": 4,
+          "revoked": true,
+          "audit": "HOLD",
+          "reason": "revoked_dependency"
+        }
+      ]
+    },
+    {
+      "job": 160623722099,
+      "name": "smoke (windows-2022)",
+      "rows": [
+        {
+          "phase": 0,
+          "elapsed": 0.781,
+          "ms": [
+            172,
+            109
+          ],
+          "bytes": 56859,
+          "files": 16,
+          "state": "EVALUATING",
+          "file": false,
+          "completed": 1,
+          "cycles": 2,
+          "audit": "CLEAN"
+        },
+        {
+          "phase": 1,
+          "elapsed": 0.953,
+          "ms": [
+            125,
+            140
+          ],
+          "bytes": 74790,
+          "files": 25,
+          "state": "EVALUATING",
+          "file": true,
+          "completed": 1,
+          "cycles": 2,
+          "audit": "CLEAN"
+        },
+        {
+          "phase": 2,
+          "elapsed": 1.141,
+          "ms": [
+            125,
+            125
+          ],
+          "bytes": 80433,
+          "files": 34,
+          "state": "EVALUATING",
+          "file": true,
+          "completed": 1,
+          "cycles": 2,
+          "audit": "CLEAN"
+        },
+        {
+          "phase": 3,
+          "elapsed": 1.391,
+          "ms": [
+            141,
+            125
+          ],
+          "bytes": 94268,
+          "files": 43,
+          "state": "EVALUATING",
+          "file": true,
+          "completed": 1,
+          "cycles": 2,
+          "audit": "CLEAN"
+        }
+      ],
+      "ends": [
+        {
+          "restores": 4,
+          "revoked": true,
+          "audit": "HOLD",
+          "reason": "revoked_dependency"
+        }
+      ]
+    }
+  ]
+}

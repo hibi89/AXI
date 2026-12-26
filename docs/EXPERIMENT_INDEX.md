@@ -2,7 +2,7 @@
 
 2026년 12월 25~26일 · [중단 지점](RESUME.md) · [남은 일과 완료 조건](NEXT_STEPS.md) · [당시 진척 원문](../STATUS.md)
 
-각 시각은 한국 시간 기준 기록 시각이다. 같은 시험을 여러 운영체제에서 반복하거나 기존 검사를 다시 실행한 수가 포함되므로 행별 건수를 합산하지 않는다. 아래 73개 기록은 진척 문서의 시각별 대표 보고서다. 추가 비교와 실패 이력은 별도로 연결했다. 코드와 패키지는 보고서 안의 커밋을 따른다.
+각 시각은 한국 시간 기준 기록 시각이다. 같은 시험을 여러 운영체제에서 반복하거나 기존 검사를 다시 실행한 수가 포함되므로 행별 건수를 합산하지 않는다. 아래 88개 기록은 진척 문서의 시각별 대표 보고서다. 추가 비교와 실패 이력은 별도로 연결했다. 코드와 패키지는 보고서 안의 커밋을 따른다.
 
 ## 먼저 볼 실패와 수정
 
@@ -13,12 +13,29 @@
 |메뉴 변경으로 복원·승인 검사가 다른 항목 실행|[실패와 재검사](../reports/51934682003/summary.md)에 취소 실행도 보존했다.|
 |예시만으로 잘못된 식을 확정|[질문 비용](../reports/51932811443/summary.md) → [새 입력과 숨은 상한](../reports/51933354829/summary.md) → [같은 답 반복 개선](../reports/51933588249/summary.md). 12개 후보 식에 한정한다.|
 |사용자가 아는 예외를 놓침|[추가 입력 비교](../reports/51934784762/summary.md)에서 27개를 격리했다. [알려진 상한 비교](../reports/51937094464/summary.md)는 별도 56과제다.|
-|격리 후 같은 오답 규칙 재등록|[재현 기록](../reports/51938330662/summary.md). 마지막 소스의 수정 범위와 남은 시험은 [인계](RESUME.md)에 구분한다.|
+|격리 후 같은 오답 규칙 재등록|[재현 기록](../reports/51938330662/summary.md). [반례 고정](../reports/51940508262/summary.md) 후 같은 실패 25개를 격리했다. 정답 복구는 별도 작업이다.|
+|Windows 설치 파일 누락|AXI-3c7ee2b.zip과 AXI-c47f5c1.zip은 제외한다. [수정과 재검사](../reports/51948591874/summary.md)를 확인한다.|
+|환경·출력 변경 시 사전 판정 불일치|[기존 ZIP 비교](https://github.com/hibi89/AXI/actions/runs/51954565150)와 [정산 재계산 규약](EXECUTION_SCOPE_V1.md)을 구분한다.|
 
 ## 시각별 보고서
 
 |월일 시각|실험과 구현|실행 번호|
 |---|---|---|
+|12-26 저녁|[강제 종료 네 지점과 사본 복구 · 단기 시험](../reports/51951347549/summary.md)|[51951347549](https://github.com/hibi89/AXI/actions/runs/51951347549)|
+|12-26 저녁|[ZIP에서 Windows 휴대 폴더 만들기](../reports/51953550425/summary.md)|[51953550425](https://github.com/hibi89/AXI/actions/runs/51953550425)|
+|12-26 저녁|[오프라인 재고 중복 제거와 합계](../reports/51952858411/summary.md)|[51952858411](https://github.com/hibi89/AXI/actions/runs/51952858411)|
+|12-26 저녁|[경험 목록 질의 비용](../reports/51951971799/summary.md)|[51951971799](https://github.com/hibi89/AXI/actions/runs/51951971799)|
+|12-26 저녁|[짧은 대화 문맥과 생략 범위](../reports/51950987890/summary.md)|[51950987890](https://github.com/hibi89/AXI/actions/runs/51950987890)|
+|12-26 저녁|[표 조회 메모리 사용량](../reports/51950215042/summary.md)|[51950215042](https://github.com/hibi89/AXI/actions/runs/51950215042)|
+|12-26 저녁|[Windows 90분 단절 모의 운전](../reports/51940976138/summary.md)|[51940976138](https://github.com/hibi89/AXI/actions/runs/51940976138)|
+|12-26 저녁|[Python 흐름 검토](../reports/51949634088/summary.md)|[51949634088](https://github.com/hibi89/AXI/actions/runs/51949634088)|
+|12-26 저녁|[Windows 설치 수정과 통합 재검사](../reports/51948591874/summary.md)|[51948591874](https://github.com/hibi89/AXI/actions/runs/51948591874)|
+|12-26 저녁|[예제로 상한 탐색 및 설치 실패](../reports/51948028864/summary.md)|[51948028864](https://github.com/hibi89/AXI/actions/runs/51948028864)|
+|12-26 저녁|[Pocket AXNODE 열람과 브라우저 화면](../reports/51946956869/summary.md)|[51946956869](https://github.com/hibi89/AXI/actions/runs/51946956869)|
+|12-26 저녁|[Pocket 표 조회와 PC 대조](../reports/51946365966/summary.md)|[51946365966](https://github.com/hibi89/AXI/actions/runs/51946365966)|
+|12-26 저녁|[재교육한 AXNODE의 복원과 승인 범위](../reports/51945635837/summary.md)|[51945635837](https://github.com/hibi89/AXI/actions/runs/51945635837)|
+|12-26 저녁|[상한과 구간 재교육 25개](../reports/51945500777/summary.md)|[51945500777](https://github.com/hibi89/AXI/actions/runs/51945500777)|
+|12-26 저녁|[과거 오답 재질문과 잘못된 답 대조](../reports/51944221382/summary.md)|[51944221382](https://github.com/hibi89/AXI/actions/runs/51944221382)|
 |12-26 저녁|[오프라인 CSV·TSV 원문과 충돌 확인](../reports/51943696686/summary.md)|[51943696686](https://github.com/hibi89/AXI/actions/runs/51943696686)|
 |12-26 저녁|[경험과 작업 명세의 사전 대조](../reports/51942731429/summary.md)|[51942731429](https://github.com/hibi89/AXI/actions/runs/51942731429)|
 |12-26 저녁|[한영 경험 검색과 버전 선택](../reports/51941830114/summary.md)|[51941830114](https://github.com/hibi89/AXI/actions/runs/51941830114)|
