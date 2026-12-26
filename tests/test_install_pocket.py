@@ -57,3 +57,6 @@ def verify(case, archive=None):
 class InstallPocket(unittest.TestCase):
     def test_install_with_pocket(self):
         verify(self)
+
+    def test_install_actual_zip(self):
+        verify(self,("AXI-4872bbd.zip","865a3c17bb074e51cb4528315601aa58d8e6e13edd78c22aa86ec706e7068842"))
