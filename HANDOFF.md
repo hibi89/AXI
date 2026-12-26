@@ -1,3 +1,9 @@
+## 2026-12-26 17:17 KST · 오프라인 복원 두 번에 걸친 정산 실행과 승인 철회
+
+[통합 시험](reports/51919916075/summary.md) · [Actions](https://github.com/hibi89/AXI/actions/runs/51919916075) · [연구용 ZIP](packaging/AXI-2bec5e5.zip)
+
+e868c6e175a62b63848ed47e39befd608e1c42a2 · ubuntu-24.04 335건 통과·36건 생략, windows-2022 370건 통과·1건 생략. 첫 복원 뒤 정산 결과를 재현했다. 철회 뒤 새로 만든 백업은 이전 권한 확인값으로 복원되지 않았고 정상 복원 후에도 철회 상태를 유지했다. 다음 검증 대상은 서비스가 끊긴 동안 별개로 작업한 두 사본의 차이다. 실제 로컬 모델과 GPU, 망 분리 재부팅, USB 실기기, 독립 검수는 미확인이다.
+
 ## 2026-12-26 17:09 KST · S12·S13·S17·S20 · 승인 대조와 실행의 파일 읽기 비용
 
 [Python 3.11 ZIP](packaging/AXI-2bec5e5.zip) · [측정 결과](reports/51919247026/summary.md) · [Actions](https://github.com/hibi89/AXI/actions/runs/51919247026)
