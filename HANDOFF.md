@@ -1,3 +1,11 @@
+## 2026-12-26 10:08 KST · 입력 규모별 정산 비용과 체크포인트 복사
+
+[연구용 ZIP](packaging/AXI-494f34e.zip) · [사용법](packaging/OFFLINE.md) · [복원](docs/COLD_RESTORE.md) · [비교 실험과 원시 기록](reports/51875056182/summary.md)
+
+소스 494f34e6fac469fe8ec625a037e4e27de3c301d2, 보관 28a60b53fa757f917e53161b3c87ef53431e3e54. Windows Server 2022 117건 통과. Ubuntu 24.04 108건 통과·9건 생략. Python 3.11 필요. 승인된 동일 그래프 전체를 재사용할 때만 저장을 묶는다. 합성 정산 3·50·500행 모두 직접 계산 중앙값이 더 짧았다. 실제 모델 호출 절감과 목표 하드웨어 성능은 미검증이다.
+
+이전 버전 원장과 사본 이동은 복원 절차를 먼저 확인한다. 다음은 자동 경로 선택과 명시적 모델 호출을 구분하고, 모델이 없는 상황에서 결정적 작업을 계속하는지 검증하는 것이다. 아래는 이전 기록이다.
+
 ## 2026-12-26 10:03 KST · 이동한 작업공간의 권한 확인
 
 [연구용 ZIP](packaging/AXI-755c1fe.zip) · [사용법](packaging/OFFLINE.md) · [복원 절차](docs/COLD_RESTORE.md) · [검증 기록](reports/51874551724/summary.md)
