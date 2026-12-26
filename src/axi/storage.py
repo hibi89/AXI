@@ -265,6 +265,15 @@ def _claimed(db, run, solve, model, resume, lock, select_model):
         require(digest(task) == row[1], "task changed")
         state = db.execute("SELECT state FROM receipts WHERE id=? ORDER BY seq DESC LIMIT 1",
                            (run,)).fetchone()[0]
+        pipeline = task["family"] == "backend.pipeline"
+        if pipeline:
+            queued = db.execute("SELECT detail FROM receipts WHERE id=? AND state='QUEUED' ORDER BY seq LIMIT 1",
+                                (run,)).fetchone()
+            require(queued and parse(queued[0]).get("task_digest") == row[1], "pipeline task changed")
+            require(lock == ({"kind": "pipeline-resume.v1"} if resume else None), "pipeline mode")
+            lock = {"kind": "pipeline-resume.v1", "task": row[1]}
+        elif resume:
+            require(lock != {"kind": "pipeline-resume.v1"}, "not a pipeline")
         if resume:
             require(lock and state in ("RUNNING", "FAILED", "EVALUATING"), "not recoverable")
             original = db.execute("SELECT detail FROM receipts WHERE id=? AND state='RUNNING' "
@@ -273,7 +282,10 @@ def _claimed(db, run, solve, model, resume, lock, select_model):
         else:
             require(state == "QUEUED", "run already claimed")
         record(db, run, "PRECHECK", {"policy": "synthetic-v1"})
-        record(db, run, "RUNNING", {"package": digest(lock) if lock else None})
+        running = {"package": digest(lock) if lock else None}
+        if pipeline:
+            running["recovery"] = resume
+        record(db, run, "RUNNING", running)
     started = time.perf_counter_ns()
     try:
         root = safe_dir(Path(".axi/workspaces")) / run
@@ -347,6 +359,8 @@ def _claimed(db, run, solve, model, resume, lock, select_model):
                           usage=model.history if model else [])
             if isinstance(exc, RouteHold):
                 detail.update(selection="auto.v1", model_calls=len(detail["usage"]))
+            if pipeline and (cancelled or target == "HOLD"):
+                clear_pipeline(db, run)
             record(db, run, "CANCELLED" if cancelled else target, detail)
         if not cancelled and not isinstance(exc, RouteHold) and not (select_model is not None and target == "HOLD"):
             raise
@@ -373,6 +387,11 @@ def current_state(db, run):
     return row[0]
 
 
+def clear_pipeline(db, run):
+    if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='pipeline_progress'").fetchone():
+        db.execute("DELETE FROM pipeline_progress WHERE run=?", (run,))
+
+
 def control(run, action):
     transitions = {
         "pause": {"QUEUED": "PAUSED", "RUNNING": "PAUSE_REQUESTED"},
@@ -397,6 +416,7 @@ def control(run, action):
                 db.execute("BEGIN IMMEDIATE")
                 target = current_state(db, run)
                 if target == "CANCEL_REQUESTED":
+                    clear_pipeline(db, run)
                     record(db, run, "CANCELLED", {"reason": "worker no longer holds lock"})
                     target = "CANCELLED"
         except (BlockingIOError, PermissionError):

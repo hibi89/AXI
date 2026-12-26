@@ -287,6 +287,45 @@ def pipeline_bind(db, task, name):
         raise RouteHold("pipeline_dependency_unavailable") from exc
 
 
+def _pipeline_progress(db, run, task, order, bindings):
+    from .storage import RouteHold
+    db.execute("""CREATE TABLE IF NOT EXISTS pipeline_progress(
+        run TEXT REFERENCES tasks(id), position INTEGER, name TEXT, signature TEXT,
+        value TEXT, origin TEXT, checksum TEXT, PRIMARY KEY(run,position))""")
+    seal = digest(["pipeline-progress.v1", run, task, [bindings[k][1] for k in order]])
+    rows = db.execute("""SELECT position,name,signature,value,origin,checksum FROM pipeline_progress
+                         WHERE run=? ORDER BY position LIMIT 34""", (run,)).fetchall()
+    if not rows:
+        db.execute("INSERT INTO pipeline_progress VALUES(?,-1,'',?,'',NULL,?)",
+                   (run, seal, digest([run, seal])))
+        return seal, {}
+    if rows[0] != (-1, "", seal, "", None, digest([run, seal])):
+        raise RouteHold("pipeline_checkpoint_scope_changed")
+    require(len(rows) <= len(order)+1, "extra checkpoints")
+    restored = {}
+    for index, (pos, key, sig, raw, origin, checksum) in enumerate(rows[1:]):
+        require(pos == index and key == order[index] and type(raw) is str and len(raw) <= 32768
+                and checksum == digest([seal, pos, key, sig, raw, origin]), "corrupt pipeline checkpoint")
+        restored[key] = (sig, raw, origin)
+    return seal, restored
+
+
+def _save_stage(db, run, seal, index, key, signature, value, origin):
+    raw = canonical(value)
+    require(len(raw) <= 32768, "pipeline value quota")
+    with db:
+        gate(db, run)
+        db.execute("INSERT INTO pipeline_progress VALUES(?,?,?,?,?,?,?)",
+                   (run, index, key, signature, raw, origin,
+                    digest([seal, index, key, signature, raw, origin])))
+
+
+def resume_pipeline(run):
+    from .storage import execute
+    return execute(run, lambda task: run_pipeline(task, run), resume=True,
+                   lock={"kind": "pipeline-resume.v1"})
+
+
 def run_pipeline(task, run):
     from .expression import Program, check
     from .registry import registry
@@ -306,6 +345,7 @@ def run_pipeline(task, run):
             PRIMARY KEY(run,name))""")
         db.execute("CREATE INDEX IF NOT EXISTS pipeline_lookup ON pipeline_values(signature)")
         db.execute("CREATE INDEX IF NOT EXISTS receipt_by_run ON receipts(id,state)")
+        seal, saved = _pipeline_progress(db, run, task, order, bindings)
         db.commit()
         for key in order:
             spec = case["steps"][key]
@@ -327,13 +367,18 @@ def run_pipeline(task, run):
                 gate(db, run)
                 if pipeline_bind(db, task, key)[1] != seq:
                     raise RouteHold("approval_changed")
-                row = db.execute("""
+                row = None if key in saved else db.execute("""
                     SELECT v.run,v.value,r.detail FROM pipeline_values v
                     JOIN receipts r ON r.id=v.run AND r.state='EVALUATING'
                     WHERE v.signature=? AND v.name=? AND EXISTS (
                         SELECT 1 FROM receipts c WHERE c.id=v.run AND c.state='COMPLETED')
                     ORDER BY v.rowid DESC LIMIT 1""", (signature, key)).fetchone()
-            if row:
+            origin = row[0] if row else None
+            if key in saved:
+                expected, raw, origin = saved[key]
+                require(expected == signature, "checkpoint input changed")
+                value = check(parse(raw))
+            elif row:
                 value = check(parse(row[1]))
                 prior = parse(row[2])
                 require(prior["route"] == "PIPELINE" and any(
@@ -344,10 +389,12 @@ def run_pipeline(task, run):
                     value = Program(body["plan"]["expression"]).run(args)
                 except ERRORS as exc:
                     raise RouteHold("pipeline_step_failed") from exc
+            if key not in saved:
+                _save_stage(db, run, seal, len(trace), key, signature, value, origin)
             values[key] = value
             trace.append(dict(name=key, node=spec["node"], version=spec["version"], digest=spec["sha256"],
                               activation=seq, signature=signature, output=digest(value),
-                              reused_run=row[0] if row else None))
+                              reused_run=origin, restored=key in saved))
     return {"value": values["finish"]}, dict(route="PIPELINE", model_calls=0, usage=[],
                                               steps=trace, _pipeline_values=values)
 
@@ -362,6 +409,7 @@ def commit_pipeline(db, run, task, steps, values):
         require(digest(values[name]) == step["output"], "pipeline result changed")
         db.execute("INSERT INTO pipeline_values VALUES(?,?,?,?)",
                    (run, name, step["signature"], canonical(values[name])))
+    db.execute("DELETE FROM pipeline_progress WHERE run=?", (run,))
 
 
 def prepare_pipeline(path, refresh=False):

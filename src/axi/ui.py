@@ -97,6 +97,7 @@ class Desk:
         self.pipeline_menu.add_command(label="연결 명세 준비", command=lambda: self.guard(self.prepare))
         self.pipeline_menu.add_command(label="활성 버전으로 새 사본 준비",
                                        command=lambda: self.guard(lambda: self.prepare(True)))
+        self.pipeline_menu.add_command(label="중단된 연결 작업 복구", command=lambda: self.guard(self.recover_pipeline))
         bar_menu.add_cascade(label="계산식 연결", menu=self.pipeline_menu)
         window.configure(menu=bar_menu)
         self.guard(self.refresh)
@@ -214,6 +215,11 @@ class Desk:
     def experiences(self):
         self.manager = ExperienceManager(self)
 
+    def recover_pipeline(self):
+        from .graph import resume_pipeline
+        run = self.selected()
+        self.launch(run, lambda: resume_pipeline(run))
+
     def prepare(self, refresh=False):
         from .graph import prepare_pipeline
         from .task import digest
@@ -298,7 +304,9 @@ class Desk:
             events = handle.result()["events"]
             final = events[-1]
             reason = final["detail"].get("reason") or events[-2]["detail"].get("selection_reason")
-            labels = {"confirmed_result": "확인한 결과 재사용", "settlement_rule": "정산 규칙", "local_rule": "로컬 규칙",
+            labels = {"pipeline_checkpoint_scope_changed": "복구 보류 · 단계의 승인 기록이 변경됐습니다",
+                      "pipeline_dependency_unavailable": "복구 보류 · 연결된 버전의 승인을 확인하세요",
+                      "confirmed_result": "확인한 결과 재사용", "settlement_rule": "정산 규칙", "local_rule": "로컬 규칙",
                       "approved_pipeline": "승인된 계산식 연결", "approved_expression": "승인된 계산식", "repair_candidate": "대체 후보 · 검증 필요",
                       "new_candidate": "신규 후보 · 검증 필요", "fallback_unavailable": "모델 서버 연결 불가",
                       "no_approved_expression_or_model": "승인된 계산식 또는 모델이 필요합니다"}

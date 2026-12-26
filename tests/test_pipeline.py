@@ -196,6 +196,105 @@ class Pipeline(unittest.TestCase):
             pairs.append(sample)
         print("PIPELINE_NS", json.dumps(pairs), flush=True)
 
+    def crash(self, point="step"):
+        import subprocess
+        import sys
+        from axi.storage import report
+        run = submit(self.spec)
+        code = """
+import os, sys
+from axi import graph, storage
+from axi.__main__ import automatic
+point = sys.argv[2]
+if point == "step":
+    save = graph._save_stage
+    def stop(*args):
+        save(*args)
+        if args[3] == 0:
+            os._exit(61)
+    graph._save_stage = stop
+else:
+    publish = storage.Broker.execute
+    def stop(*args):
+        publish(*args)
+        os._exit(62)
+    storage.Broker.execute = stop
+automatic(sys.argv[1])
+"""
+        child = subprocess.run([sys.executable, "-I", "-c", code, run, point], timeout=30)
+        self.assertEqual(child.returncode, 61 if point == "step" else 62)
+        self.assertEqual(report(run)["events"][-1]["state"], "RUNNING" if point == "step" else "EVALUATING")
+        return run
+
+    def test_resume_partial(self):
+        from axi.expression import Program
+        from axi.graph import resume_pipeline
+        from axi.storage import exclusive
+        run = self.crash()
+        with exclusive(run), self.assertRaises(OSError):
+            resume_pipeline(run)
+        calls = []
+        original = Program.run
+        def track(program, args):
+            calls.append(sorted(args))
+            return original(program, args)
+        with patch.object(Program, "run", track):
+            events = resume_pipeline(run)["events"]
+        self.assertEqual(calls, [["prices"], ["fee", "goods"]])
+        steps = events[-2]["detail"]["steps"]
+        self.assertEqual([s["restored"] for s in steps], [True, False, False])
+        self.assertEqual(events[-1]["detail"]["artifact"], digest({"value":38}))
+        with self.assertRaises(ValueError):
+            resume_pipeline(run)
+        with ledger() as db:
+            self.assertEqual(db.execute("SELECT count(*) FROM pipeline_progress WHERE run=?", (run,)).fetchone(), (0,))
+        print("PIPELINE_RECOVERY", json.dumps(dict(checkpoint=steps[0]["name"], calls=calls,
+                                                 restored=sum(s["restored"] for s in steps))), flush=True)
+
+    def test_resume_published(self):
+        from axi.graph import resume_pipeline
+        run = self.crash("output")
+        output = Path(".axi/workspaces") / run / "out/result.json"
+        original = output.read_bytes()
+        output.write_bytes(b"{}")
+        with self.assertRaisesRegex(ValueError, "output mismatch"):
+            resume_pipeline(run)
+        self.assertEqual(output.read_bytes(), b"{}")
+        output.write_bytes(original)
+        with patch("axi.expression.Program.run", side_effect=AssertionError("recomputed")):
+            events = resume_pipeline(run)["events"]
+        self.assertEqual(events[-1]["state"], "COMPLETED")
+        self.assertEqual(sum(s["restored"] for s in events[-2]["detail"]["steps"]), 3)
+        self.assertEqual(sum(e["state"] == "COMPLETED" for e in events), 1)
+
+    def test_resume_changed_authority(self):
+        from axi.graph import resume_pipeline
+        from axi.transform import revalidate
+        run = self.crash()
+        baseline = [[{"distance":n}, 2*n] for n in range(1,4)]
+        fresh = [[{"distance":n}, 2*n] for n in range(4,7)]
+        revalidate(self.fee, 1, baseline, fresh)
+        final = resume_pipeline(run)["events"][-1]
+        self.assertEqual((final["state"], final["detail"]["reason"]),
+                         ("HOLD", "pipeline_checkpoint_scope_changed"))
+        self.assertFalse((Path(".axi/workspaces") / run / "out/result.json").exists())
+
+    def test_resume_damage_and_cancel(self):
+        from axi.graph import resume_pipeline
+        from axi.storage import control
+        run = self.crash()
+        with ledger() as db:
+            db.execute("UPDATE pipeline_progress SET value='100' WHERE run=? AND position=0", (run,))
+        with self.assertRaisesRegex(ValueError, "corrupt pipeline checkpoint"):
+            resume_pipeline(run)
+        run = self.crash()
+        self.assertEqual(control(run, "cancel")["state"], "CANCELLED")
+        with self.assertRaises(ValueError):
+            resume_pipeline(run)
+        with ledger() as db:
+            self.assertFalse(db.execute("SELECT 1 FROM pipeline_progress WHERE run=?", (run,)).fetchone())
+        self.check_run(38, set())
+
     def test_corruption(self):
         run = self.check_run(38, set())
         with ledger() as db:

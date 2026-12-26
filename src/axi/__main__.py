@@ -98,6 +98,7 @@ def main(argv=None):
     run = commands.add_parser("run")
     run.add_argument("run_id")
     method = run.add_mutually_exclusive_group()
+    method.add_argument("--resume-pipeline", action="store_true")
     method.add_argument("--auto", nargs="?", const="", metavar="FALLBACK_MODEL",
                         help="prefer local rules or approved transforms, optionally allow one model call")
     method.add_argument("--program", type=Path)
@@ -321,6 +322,11 @@ def main(argv=None):
                 spec["input_refs"] = [reference(chosen[0], spec["case"]["identity"])]
             result = {"run_id": submit(spec)}
         elif args.command == "run":
+            if args.resume_pipeline:
+                from .graph import resume_pipeline
+                result = resume_pipeline(args.run_id)
+                print(json.dumps(result))
+                return 0 if result["events"][-1]["state"] == "COMPLETED" else 3
             if args.auto is not None:
                 result = automatic(args.run_id, args.auto)
                 print(json.dumps(result))
