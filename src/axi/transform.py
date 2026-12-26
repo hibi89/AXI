@@ -310,14 +310,18 @@ def _separating_input(names, matches, known, repeated=None):
     return best
 
 
-def _cap_coverage(expression, ceiling, examples):
+def _before_cap(expression, ceiling):
     """Check actual pre-limit values. A result equal to the limit alone is insufficient."""
     import ast
     root = Program(expression).root
     require(isinstance(root, ast.Call) and root.func.id == "min" and len(root.args) == 2
             and isinstance(root.args[0], ast.Constant) and root.args[0].value == ceiling,
             "ceiling not preserved")
-    base = Program(ast.unparse(root.args[1]))
+    return Program(ast.unparse(root.args[1]))
+
+
+def _cap_coverage(expression, ceiling, examples):
+    base = _before_cap(expression, ceiling)
     values = [base.run(x) for x, _ in examples]
     return len({v for v in values if v < ceiling}) >= 2 and max(values) > ceiling
 
@@ -354,7 +358,7 @@ def _band_covered(schema, expression, band, pairs, *, boundaries=False):
     return changed and outside and (not boundaries or {low-1,low,high,high+1} <= totals)
 
 
-def induce(task, examples, approve=None, *, ceiling=None, band=None):
+def induce(task, examples, approve=None, *, ceiling=None, band=None, infer_ceiling=False):
     """Find a unique program in a fixed grammar. Only a matching receipt may create a draft."""
     from .task import validate
     from .storage import submit, execute
@@ -389,6 +393,13 @@ def induce(task, examples, approve=None, *, ceiling=None, band=None):
         base = f"{fn}({names['list']})"
         candidates.extend([base, f"{base}+{number}", f"{base}-{number}",
                            f"max(0,{base}-{number})", f"{base}*{number}", f"min({base},{number})"])
+    if type(infer_ceiling) is not bool or (infer_ceiling and (band is not None or ceiling is not None)):
+        return dict(status="HOLD", reason="conflicting_search", model_calls=0)
+    if infer_ceiling:
+        # A clipped maximum is the only finite cap identifiable from these observations.
+        ceiling = max(y for _, y in examples)
+        if not 2 <= ceiling < 2**63:
+            return dict(status="HOLD", reason="no_cap_evidence", model_calls=0)
     if band is not None:
         if (ceiling is not None or type(band) is not list or len(band) != 3
                 or not all(type(n) is int and 0 < n < 2**63 for n in band)
@@ -420,6 +431,21 @@ def induce(task, examples, approve=None, *, ceiling=None, band=None):
     if ceiling is not None and not _cap_coverage(matches[0], ceiling, examples):
         return dict(status="HOLD", reason="ceiling_coverage", candidates=len(candidates),
                     matches=1, model_calls=0)
+    if infer_ceiling:
+        ordinary = _before_cap(matches[0], ceiling)
+        raw_values = {ordinary.run(x) for x, _ in examples}
+        overflow = {v for v in raw_values if v > ceiling}
+        if len(overflow) < 2:
+            hold = dict(status="HOLD", reason="probe_ceiling", model_calls=0,
+                        matches=1, candidates=len(candidates))
+            if len(examples) < 32:
+                for delta in range(3, 3+len(examples)+1):
+                    total = ceiling+delta
+                    probe = {names["list"]:[total], number:0}
+                    if total not in raw_values and digest(probe) not in pairs:
+                        hold["next_input"] = probe
+                        break
+            return hold
     if band is not None and not _band_covered(schema, matches[0], band, examples):
         return dict(status="HOLD", reason="band_coverage", candidates=len(candidates),
                     matches=1, model_calls=0)
@@ -429,9 +455,13 @@ def induce(task, examples, approve=None, *, ceiling=None, band=None):
         provenance.update(grammar="discount-band.v1", band=band)
     if ceiling is not None:
         provenance.update(grammar="capped-sum.v1", ceiling=ceiling)
+    if infer_ceiling:
+        provenance["inferred"] = True
     receipt = digest([task, plan, provenance])
     summary = dict(plan=plan, evidence=receipt, node=node, examples=len(pairs),
                    grammar=provenance["grammar"], candidates=len(candidates), model_calls=0)
+    if infer_ceiling:
+        summary["inferred_ceiling"] = ceiling
     if approve is None:
         return dict(summary, status="PROPOSED")
     if approve != receipt:
