@@ -480,6 +480,8 @@ class Desk:
         self.questions.pack(side="left", padx=16)
         self.chat_button = ttk.Button(top, text="로컬 대화", command=lambda: LocalChat(self))
         self.chat_button.pack(side="left")
+        self.gpu_job = None
+        self.gpu_epoch = 0
         self.resources = tk.StringVar()
         tk.Label(window, textvariable=self.resources, bg="#e1e8eb", fg=INK, anchor="w",
                  padx=20, pady=5).pack(fill="x")
@@ -544,7 +546,7 @@ class Desk:
         bar_menu = tk.Menu(window)
         self.research_base = None
         self.transfer_menu = tk.Menu(bar_menu, tearoff=False)
-        for label, method in [("권한 확인값 표시", self.authority), ("사본 복원 승인", self.restore),
+        for label, method in [("GPU 메모리 점검", self.check_gpu), ("권한 확인값 표시", self.authority), ("사본 복원 승인", self.restore),
                               ("구버전 원본 등록", self.enroll), ("백업 만들기", self.backup),
                               ("백업 대조", self.verify_backup),
                               ("백업 복사", self.copy_backup),
@@ -785,8 +787,50 @@ class Desk:
         require(self.queue.selection(), "select task")
         return self.queue.selection()[0]
 
+    def check_gpu(self):
+        from .diagnostic import gpu_observation,resource_snapshot
+        if self.gpu_job is not None or self.pending is not None:
+            self.status.set("진행 중인 점검이나 작업이 끝난 뒤 다시 시도하세요.")
+            return
+        self.resources.set(resource_caption(resource_snapshot()))
+        self.status.set("GPU 메모리 점검 중 · 최대 5초")
+        self.gpu_job = self.worker.submit(gpu_observation)
+        self.window.after(50,self._gpu_done,self.gpu_epoch)
+
+    def _gpu_done(self,epoch):
+        from .diagnostic import gpu_resources,resource_snapshot
+        job = self.gpu_job
+        if not job.done():
+            self.window.after(50,self._gpu_done,epoch)
+            return
+        self.gpu_job = None
+        if epoch != self.gpu_epoch:
+            return
+        try:
+            observation = job.result()
+        except Exception:
+            observation = dict(status="UNMEASURED",devices=[],reason="query_failed")
+        self.resources.set(resource_caption(gpu_resources(resource_snapshot(),observation)))
+        devices = observation["devices"]
+        if not devices:
+            reason = {"tool_missing":"점검 도구 없음","timeout":"응답 시간 초과",
+                      "invalid_output":"측정값 확인 필요"}.get(observation["reason"],"조회 실패")
+            self.status.set("VRAM 미측정 · "+reason)
+            return
+        self.status.set(f"GPU {len(devices)}대 측정 · 방금 조회한 값입니다.")
+        lines = ["여유 / 사용 / 전체 (MiB) · 모델 배치 여부는 미확인"]
+        for n,dev in enumerate(devices,1):
+            lines.append(f"{n}. {dev['name']}   ·   {dev['driver']}\n"
+                         f"{dev['free_mib']} / {dev['used_mib']} / {dev['total_mib']}")
+        if len(devices)>1:
+            lines.append("여러 장치의 메모리는 합산하지 않습니다.")
+        messagebox.showinfo("GPU 메모리", "\n\n".join(lines),parent=self.window)
+
     def refresh(self, select=None):
         from .diagnostic import resource_snapshot
+        self.gpu_epoch = getattr(self,"gpu_epoch",0)+1
+        if getattr(self,"gpu_job",None) is not None:
+            self.status.set("새로고침 · 이전 GPU 점검은 표시하지 않습니다.")
         self.resources.set(resource_caption(resource_snapshot()))
         self.pages = [None]
         self.snapshot = None

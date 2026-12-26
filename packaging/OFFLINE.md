@@ -669,3 +669,15 @@ python -I axi.pyz experience review-notice NODE VERSION --notice notice.json --o
 ```
 
 두 번째 명령이 MISMATCH와 종료 코드 3을 반환할 때만 정답과 실패 행을 검토하세요. 격리를 승인하려면 같은 명령에 --approve와 해당 사본에서 받은 evidence 값을 추가합니다. HOLD 상태에서는 승인하지 않습니다. 경고 파일에 적힌 명령이나 식을 실행하지 않습니다.
+
+## GPU 메모리 점검
+
+작업공간 → GPU 메모리 점검 또는 아래 명령은 사용자가 요청한 시점에만 시스템 경로의 nvidia-smi를 실행한다. 기본 doctor는 이 도구를 실행하지 않는다.
+
+```powershell
+python -I axi.pyz doctor --gpu
+```
+
+Windows에서는 시스템 디렉터리, Linux에서는 /usr/bin만 사용한다. 도구가 다른 곳에 있거나 드라이버와 통신할 수 없거나 5초를 넘기거나 출력이 잘못되면 미측정으로 표시한다. 한 장일 때는 홈의 가용량에 도구가 보고한 free 값을 사용한다. 여러 장이면 각 장치의 free, used, total을 각각 MiB로 표시하고 요약값은 미측정으로 둔다. 새로고침하면 이전 관측을 지운다.
+
+[장치 메모리 항목](https://docs.nvidia.com/deploy/nvidia-smi/index.html)의 수치는 조회한 시점의 값이다. 모델을 실제로 올릴 수 있는지, 어느 장치에 얼마나 배치됐는지, 장시간 추론이 가능한지는 별도로 확인해야 한다.

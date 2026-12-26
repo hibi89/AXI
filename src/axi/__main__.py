@@ -159,7 +159,9 @@ def main(argv=None):
     ask.add_argument("--recheck", metavar="INPUT_RECEIPT")
     ask.add_argument("--text", type=Path, action="append", default=[])
     ask.add_argument("--model", default="")
-    commands.add_parser("doctor").add_argument("--model")
+    doctor = commands.add_parser("doctor")
+    doctor.add_argument("--model")
+    doctor.add_argument("--gpu", action="store_true")
     commands.add_parser("ui").add_argument("--restore-snapshot", action="store_true")
     commands.add_parser("audit")
     task = commands.add_parser("task")
@@ -442,6 +444,10 @@ def main(argv=None):
             result = dict(python=platform.python_version(), sqlite=sqlite3.sqlite_version,
                           system={"win32": "Windows", "linux": "Linux", "darwin": "Darwin"}.get(sys.platform, sys.platform),
                           offline=True, model="NOT_RUN", resources=resource_snapshot())
+            if args.gpu:
+                from .diagnostic import gpu_observation, gpu_resources
+                result["gpu"] = gpu_observation()
+                result["resources"] = gpu_resources(result["resources"],result["gpu"])
             if args.model:
                 from .model import local_model
                 try:

@@ -100,28 +100,75 @@ def peak_bytes():
     return counters.peak
 
 
-def gpu_snapshot():
+def _gpu_tool():
     if os.name == "nt":
         path = ctypes.create_unicode_buffer(32768)
         count = ctypes.windll.kernel32.GetSystemDirectoryW(path, len(path))
-        if not 0 < count < len(path):
-            return None
-        tool = Path(path.value) / "nvidia-smi.exe"
-    else:
-        tool = Path("/usr/bin/nvidia-smi")
-    if not tool.is_file():
-        return None
+        if 0 < count < len(path):
+            return Path(path.value) / "nvidia-smi.exe"
+    elif sys.platform == "linux":
+        return Path("/usr/bin/nvidia-smi")
+    return None
+
+
+def _gpu_rows(raw):
+    import csv
+    import io
+    if len(raw) > 32768:
+        raise ValueError("GPU output limit")
+    rows = []
+    for row in csv.reader(io.StringIO(raw.decode("utf-8")),strict=True,skipinitialspace=True):
+        if len(row) != 5 or len(rows) >= 64:
+            raise ValueError("GPU row count")
+        name, driver, *values = [v.strip(" ") for v in row]
+        if (not 1 <= len(name) <= 128 or not name.isprintable() or name.upper() in ("N/A","[N/A]")
+                or not re.fullmatch(r"[0-9]{1,6}(?:\.[0-9]{1,6}){1,4}",driver)
+                or not all(re.fullmatch(r"[0-9]{1,9}",v) for v in values)):
+            raise ValueError("GPU fields")
+        total,used,free = map(int, values)
+        if not (total > 0 and used+free <= total):
+            raise ValueError("GPU counters")
+        rows.append(dict(name=name,driver=driver,total_mib=total,used_mib=used,free_mib=free))
+    if not rows:
+        raise ValueError("GPU not reported")
+    return rows
+
+
+def gpu_observation():
+    """One explicit observation per request. Never search the workspace or PATH."""
+    import csv
+    missing = dict(status="UNMEASURED",devices=[])
     try:
-        raw = subprocess.check_output([str(tool), "--query-gpu=name,driver_version,memory.total,memory.used",
-                                       "--format=csv,noheader,nounits"], timeout=5,
-                                      stderr=subprocess.DEVNULL).decode("utf-8")
-        readings = []
-        for line in raw.splitlines():
-            name, driver, total, used = [s.strip() for s in line.split(",")]
-            readings.append(dict(name=name, driver=driver, total_mib=int(total), used_mib=int(used)))
-        return readings or None
-    except (ValueError, OSError, subprocess.SubprocessError):
-        return None
+        tool = _gpu_tool()
+        if not tool or not tool.is_file():
+            return dict(missing,reason="tool_missing")
+        raw = subprocess.check_output(
+            [str(tool),"--query-gpu=name,driver_version,memory.total,memory.used,memory.free",
+             "--format=csv,noheader,nounits"], cwd=tool.parent, timeout=5,
+            creationflags=getattr(subprocess,"CREATE_NO_WINDOW",0),
+            stdin=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    except subprocess.TimeoutExpired:
+        return dict(missing,reason="timeout")
+    except (OSError,ValueError,subprocess.SubprocessError,ctypes.ArgumentError):
+        return dict(missing,reason="query_failed")
+    try:
+        return dict(status="MEASURED",devices=_gpu_rows(raw))
+    except (ValueError,csv.Error):
+        return dict(missing,reason="invalid_output")
+
+
+def gpu_snapshot():
+    readings = gpu_observation()["devices"]
+    return [{k:v for k,v in row.items() if k != "free_mib"} for row in readings] or None
+
+
+def gpu_resources(resources, observation):
+    """Keep the summary unassigned when there is more than one device."""
+    vram = dict(status="UNMEASURED",total_bytes=None,available_bytes=None)
+    if observation["status"] == "MEASURED" and len(observation["devices"]) == 1:
+        row = observation["devices"][0]
+        vram = dict(status="MEASURED",total_bytes=row["total_mib"] << 20,available_bytes=row["free_mib"] << 20)
+    return dict(resources,vram=vram)
 
 
 def synthetic():
