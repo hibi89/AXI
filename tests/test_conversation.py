@@ -126,8 +126,15 @@ class Chat(unittest.TestCase):
             return "모름"
         self.answer = change
         switched = conversation_check("local")
-        self.assertEqual((switched["reason"], switched["model_calls"]), ("model_pin_mismatch", 1))
+        self.assertEqual((switched["reason"], switched["model_calls"]), ("model_changed", 1))
         self.assertFalse(switched["rows"][0]["identity_verified"])
+        self.assertEqual(switched["correct"], 0)
+        # The preflight pin is checked before sending any content.
+        before = len(self.sent)
+        stale = conversation_check("local@sha256:" + "a"*64)
+        self.assertEqual((stale["reason"], stale["model_calls"]), ("model_pin_mismatch", 0))
+        self.assertEqual(len(self.sent), before)
+        self.assertTrue(all(r["status"] == "NOT_RUN" for r in stale["rows"]))
         print("CHAT_PROBE", json.dumps(dict(stub=True, interrupted=interrupted["model_calls"],
               incomplete=incomplete["model_calls"], changed=switched["model_calls"])), flush=True)
 
