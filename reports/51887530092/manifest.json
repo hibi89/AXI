@@ -1,0 +1,155 @@
+{
+  "run": 51887530092,
+  "freeze": "b4e4b60a4bd7b7023628a58016b2a25ad94a38ba",
+  "source": "8e89a86ea42d024aec3943b41e05cf53af650575",
+  "sha": "426638392a374e30b07b7711b63eb9fee6358d7d",
+  "bundle_commit": "3caf0ebacf97cba07b18f9fcc24928b90e337904",
+  "zip": "9238f3f6250064ae94ac1e6ace779a066ba59cba4e0a7aeecd537d38c98dc51f",
+  "python": "3.11",
+  "mode": "CLOUD_CPU_SYNTHETIC",
+  "model": null,
+  "order": "T01..40, Q01..40 paired v1 then v2",
+  "repetitions": 1,
+  "scorer": "domain80.v1",
+  "newline": "LF",
+  "input": "1f72d2c3c3bc87228d1109d00ff654c411299d2f78855a4f8a4d321e8638dcc3",
+  "oracle": "d0b643266bf8b1401e52e908e0677179cdc54641499882584d3c0b2b88d0eb70",
+  "platforms": [
+    {
+      "runner": "windows-2022",
+      "job": 160421046215,
+      "tests": 210,
+      "skipped": 0,
+      "agg": {
+        "table": {
+          "passed": 40,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "median": "93.37",
+          "p95": "149.90",
+          "total": "3941.71",
+          "miss": []
+        },
+        "v1": {
+          "passed": 24,
+          "tp": 12,
+          "fp": 0,
+          "fn": 20,
+          "median": "85.92",
+          "p95": "133.51",
+          "total": "3654.10",
+          "miss": [
+            "Q09",
+            "Q11",
+            "Q14",
+            "Q17",
+            "Q18",
+            "Q23",
+            "Q24",
+            "Q25",
+            "Q27",
+            "Q28",
+            "Q30",
+            "Q33",
+            "Q34",
+            "Q35",
+            "Q37",
+            "Q40"
+          ]
+        },
+        "v2": {
+          "passed": 40,
+          "tp": 32,
+          "fp": 0,
+          "fn": 0,
+          "median": "86.27",
+          "p95": "134.10",
+          "total": "3726.23",
+          "miss": []
+        }
+      },
+      "sample": {
+        "rules": [
+          "mutable-default",
+          "assert-tuple",
+          "bare-except",
+          "duplicate-key",
+          "identity-literal"
+        ],
+        "rows": 5,
+        "source_effect": false,
+        "audit": "CLEAN",
+        "html": "db425ed185039cf21e298276b1a70931655b5e6e720ca7530c1d61f3e8deb167"
+      }
+    },
+    {
+      "runner": "ubuntu-24.04",
+      "job": 160421046407,
+      "tests": 210,
+      "skipped": 18,
+      "agg": {
+        "table": {
+          "passed": 40,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "median": "12.41",
+          "p95": "24.13",
+          "total": "567.78",
+          "miss": []
+        },
+        "v1": {
+          "passed": 24,
+          "tp": 12,
+          "fp": 0,
+          "fn": 20,
+          "median": "8.86",
+          "p95": "52.50",
+          "total": "631.44",
+          "miss": [
+            "Q09",
+            "Q11",
+            "Q14",
+            "Q17",
+            "Q18",
+            "Q23",
+            "Q24",
+            "Q25",
+            "Q27",
+            "Q28",
+            "Q30",
+            "Q33",
+            "Q34",
+            "Q35",
+            "Q37",
+            "Q40"
+          ]
+        },
+        "v2": {
+          "passed": 40,
+          "tp": 32,
+          "fp": 0,
+          "fn": 0,
+          "median": "8.87",
+          "p95": "33.76",
+          "total": "496.15",
+          "miss": []
+        }
+      },
+      "sample": {
+        "rules": [
+          "mutable-default",
+          "assert-tuple",
+          "bare-except",
+          "duplicate-key",
+          "identity-literal"
+        ],
+        "rows": 5,
+        "source_effect": false,
+        "audit": "CLEAN",
+        "html": "db425ed185039cf21e298276b1a70931655b5e6e720ca7530c1d61f3e8deb167"
+      }
+    }
+  ]
+}

@@ -1,3 +1,11 @@
+## 2026-12-26 12:05 KST · S18·S19·S20 · 표 출력과 Python 정적 검토 비교
+
+[Windows용 Python 3.11 ZIP](packaging/AXI-8e89a86.zip) · [사용법](packaging/OFFLINE.md) · [실험 기록](reports/51887530092/summary.md) · [자동 검사](https://github.com/hibi89/AXI/actions/runs/51887530092)
+
+소스 8e89a86ea42d024aec3943b41e05cf53af650575, ZIP 3caf0ebacf97cba07b18f9fcc24928b90e337904, 최종 시험 426638392a374e30b07b7711b63eb9fee6358d7d. windows-2022 210건 통과, ubuntu-24.04 192건 통과·18건 생략. 공개 표 40건과 Python v2 검토 40건이 양쪽에서 모두 기대와 일치했다. 동일 입력에서 기존 두 규칙은 지적 32개 중 12개, 새 다섯 규칙은 32개를 찾아냈다. 일반 코드 검토 정확도는 미확인이다.
+
+다음은 서로 다른 분야의 결과를 작업대에서 비교하고 실패와 보류를 구분해 점검하는 기능이다. 실제 모델 비교, 비공개 미지 시험, 목표 GPU와 물리 USB, 시각·독립 검수는 미확인이다. 아래는 이전 기록이다.
+
 ## 2026-12-26 11:52 KST · S18·S19·S20 · 후속 업무 접수와 주문 이벤트 처리 40건
 
 [Windows용 Python 3.11 ZIP](packaging/AXI-0893795.zip) · [시험 기준](docs/workflow40/v1/README.md) · [실험 결과](reports/51886250474/summary.md) · [자동 검사](https://github.com/hibi89/AXI/actions/runs/51886250474)
