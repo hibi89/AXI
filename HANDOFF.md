@@ -1,3 +1,11 @@
+## 2026-12-26 10:59 KST · 승인된 계산식 연결과 영향 추적
+
+[Python 3.11 연구용 ZIP](packaging/AXI-67d19b5.zip) · [실행 예제](packaging/OFFLINE.md) · [측정과 결함 기록](reports/51880548935/summary.md) · [자동 검사](https://github.com/hibi89/AXI/actions/runs/51880548935)
+
+S11·S14·S16·S17·S18·S19·S20. 소스 67d19b52f6a03b40b30c3618920b0625412c26cc, ZIP 보관 847eec82769c53bab8b557b716982bb217196665. Windows Server 2022에서 168건 통과, Ubuntu 24.04에서 156건 통과·12건 생략. 작업대의 계산식 연결 메뉴와 prepare-pipeline 명령으로 활성 변환의 버전을 고정한 새 명세를 만든다. 완료한 단계의 중간값을 이력과 대조하며 이전 버전의 영향 확인은 연결된 하위 단계까지 비교한다.
+
+다음은 연결 작업이 중단될 때 승인과 진행 상태를 다시 확인한 뒤 안전하게 이어가는 시험이다. 실제 모델과 목표 GPU, 물리적 USB와 휴대폰 연동, 장시간 운전 및 독립 검수는 미검증이다. 아래는 이전 기록이다.
+
 ## 2026-12-26 10:49 KST · 경험 재검증과 이전 결과 추적
 
 [Python 3.11 연구용 ZIP](packaging/AXI-1cda05a.zip) · [사용법](packaging/OFFLINE.md) · [반례 실험](reports/51879569619/summary.md) · [자동 검사](https://github.com/hibi89/AXI/actions/runs/51879569619)
