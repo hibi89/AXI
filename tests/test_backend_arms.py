@@ -64,6 +64,14 @@ class ArmTests(unittest.TestCase):
         self.assertEqual(summary["groups"]["B5"]["calls"], 39)
         self.assertIsNone(summary["groups"]["B0"]["eval_tokens"])
 
+        pairs = summary["paired_vs_B0"]
+        for arm, data in pairs.items():
+            self.assertEqual((data["observed"], data["both_pass"], data["both_failed"]), (40, 1, 39))
+            self.assertEqual((data["gained"], data["lost"]), (0, 0))
+            self.assertEqual(data["savings"]["calls"], 0 if arm in ("B1", "B2") else 1/40)
+            self.assertIsNone(data["savings"]["eval_tokens"])
+        print("PAIRED_FIXTURE", json.dumps(pairs), flush=True)
+
     def test_pinned_revoke(self):
         change(self.node, 1, "revoke", "test")
         result = bench.measure(self.req, [({"stock": 8, "units": 2}, 6)], "replay", {}, None,
