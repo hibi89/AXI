@@ -552,7 +552,8 @@ class Desk:
                               ("연구 근거 재검토", self.review_research),
                               ("연구 비교 기준 지정", self.pin_research),
                               ("선택한 연구와 비교", self.compare_research),
-                              ("두 백업 비교", self.compare_backups)]:
+                              ("두 백업 비교", self.compare_backups),
+                              ("규칙 가르치기", self.teach)]:
             self.transfer_menu.add_command(label=label, command=lambda fn=method: self.guard(fn))
         bar_menu.add_cascade(label="작업공간", menu=self.transfer_menu)
         self.review_menu = tk.Menu(bar_menu, tearoff=False)
@@ -851,6 +852,16 @@ class Desk:
         self.show(body)
         self.status.set("초안 저장   ·   경험 관리에서 검증한 뒤 승격할 수 있습니다.")
 
+    def teach(self):
+        require(self.pending is None, "active worker")
+        path = filedialog.askopenfilename(parent=self.window, title="계산 규칙을 가르칠 합성 명세 선택",
+                                           filetypes=[("TaskSpec", "*.json")])
+        if path:
+            try:
+                self.lesson = RuleLesson(self, path)
+            except (KeyError, TypeError, ValueError, OSError, RecursionError):
+                self.status.set("명세를 확인하세요. 정수 목록 하나와 정수 한 개를 받는 합성 변환이 필요합니다.")
+
     def experiences(self):
         self.manager = ExperienceManager(self)
 
@@ -1104,6 +1115,193 @@ class Desk:
             if summary.startswith(("# Paired diagnostics", "# Backend40 public diagnostics")):
                 items.append(parse(summary.split("\n\n", 1)[1]))
         self.show(items)
+
+
+class RuleLesson:
+    """Collect operator labels in memory. Only an approved proposal creates a draft."""
+    def __init__(self, desk, path):
+        from .task import validate
+        from .transform import contract, _example_scope
+        self.desk = desk
+        self.path = Path(path)
+        self.original = bounded(self.path, 65536)
+        self.task = validate(parse(self.original))
+        _, binding = contract(self.task)
+        schema = binding["schema"]
+        require(_example_scope(schema, self.task["case"]) and
+                self.task["approved_capabilities"] == ["scratch-write"], "unsupported lesson")
+        names = {kind: name for name, kind in schema.items()}
+        self.items, self.scalar = names["list"], names["int"]
+        self.examples = []
+        self.proposal = None
+        win = self.win = tk.Toplevel(desk.window)
+        win.title("AXI   /   규칙 가르치기")
+        win.geometry("840x600")
+        win.minsize(760, 570)
+        win.configure(bg=PAPER)
+        head = tk.Frame(win, bg=INK, padx=18, pady=12)
+        head.pack(fill="x")
+        tk.Label(head, text="규칙 가르치기", fg="white", bg=INK,
+                 font=("Segoe UI", 15, "bold")).pack(side="left")
+        tk.Label(head, text="로컬 계산   ·   합성 예제", fg="#82efcf", bg=INK).pack(side="right")
+        main = ttk.Frame(win, padding=16)
+        main.pack(fill="both", expand=True)
+        description = ttk.Frame(main)
+        description.pack(fill="x")
+        self.goal = tk.Text(description, height=3, wrap="word", borderwidth=0, padx=8, pady=4)
+        self.goal.insert("end", self.task["objective"])
+        self.goal.configure(state="disabled")
+        goal_scroll = ttk.Scrollbar(description, orient="vertical", command=self.goal.yview)
+        self.goal.configure(yscrollcommand=goal_scroll.set)
+        goal_scroll.pack(side="right", fill="y")
+        self.goal.pack(fill="x")
+        ttk.Label(main, text="입력은 0 이상의 정수입니다. 목록은 쉼표로 구분하고 빈 목록은 []로 입력하세요.").pack(
+            anchor="w", pady=(10, 4))
+        fields = ttk.Frame(main)
+        fields.pack(fill="x")
+        self.inputs = []
+        columns = (self.items, self.scalar, "정답")
+        for i, name in enumerate(columns):
+            fields.columnconfigure(i, weight=3 if i == 0 else 1)
+            ttk.Label(fields, text=name, width=14, anchor="w").grid(row=0, column=i, sticky="ew")
+            value = tk.StringVar(master=win)
+            value.trace_add("write", self.invalidate)
+            self.inputs.append(value)
+            entry = ttk.Entry(fields, textvariable=value, width=18 if not i else 10)
+            entry.grid(row=1, column=i, sticky="ew", padx=(0, 6))
+            if i == 2:
+                self.answer = entry
+        self.add_button = ttk.Button(fields, text="예제 추가", command=lambda: desk.guard(self.add))
+        self.add_button.grid(row=1, column=3)
+        grid = ttk.Frame(main)
+        grid.pack(fill="both", expand=True, pady=9)
+        self.table = ttk.Treeview(grid, columns=("items","scalar","answer"), show="headings", height=5)
+        for col, label, width in zip(("items","scalar","answer"), columns, (345,155,155)):
+            self.table.column(col, width=width)
+            self.table.heading(col, text=label)
+        scroll = ttk.Scrollbar(grid, orient="vertical", command=self.table.yview)
+        self.table.configure(yscrollcommand=scroll.set)
+        scroll.pack(side="right", fill="y")
+        self.table.pack(fill="both", expand=True)
+        foot = ttk.Frame(main)
+        foot.pack(side="bottom", fill="x")
+        self.undo_button = ttk.Button(foot, text="마지막 예제 취소", command=lambda: desk.guard(self.undo))
+        self.undo_button.pack(side="left")
+        self.save_button = ttk.Button(foot, text="초안 저장", command=lambda: desk.guard(self.save))
+        self.save_button.pack(side="right")
+        self.feedback = tk.StringVar(master=win)
+        self.notice = tk.Label(main, textvariable=self.feedback, justify="left", anchor="w", wraplength=686,
+                               padx=10, pady=6, bg="#e3f3ed", fg=INK)
+        self.notice.pack(side="bottom", fill="x", pady=(0,10))
+        self.fill(self.task["case"])
+        self.undo_button.state(["disabled"])
+        self.feedback.set("첫 입력은 명세에서 가져왔습니다. 정답을 확인한 뒤 서로 다른 예제를 3개 이상 추가하세요.")
+
+    def invalidate(self, *_):
+        self.proposal = None
+        self.save_button.state(["disabled"])
+        self.feedback.set("편집한 값을 예제에 추가해야 다시 비교합니다.")
+
+    def fill(self, case):
+        values = [", ".join(map(str, case[self.items])) or "[]", str(case[self.scalar]), ""] if case else [""]*3
+        for field, value in zip(self.inputs, values):
+            field.set(value)
+        if case:
+            self.answer.focus_set()
+
+    @staticmethod
+    def integer(text, *, signed=False):
+        import re
+        text = text.strip()
+        require(re.fullmatch(r"-?[0-9]{1,29}" if signed else r"[0-9]{1,29}", text), "integer")
+        number = int(text)
+        require(number.bit_length() <= 96, "integer range")
+        return number
+
+    def add(self):
+        self.invalidate()
+        if len(self.examples) >= 32:
+            self.feedback.set("예제는 최대 32개입니다. 마지막 예제를 취소하고 다시 입력하세요.")
+            return
+        raw, scalar, answer = (x.get().strip() for x in self.inputs)
+        try:
+            require(len(raw) <= 16384 and raw.count(",") < 512, "list limit")
+            items = [] if raw == "[]" else [self.integer(v) for v in raw.split(",")]
+            case = {self.items:items, self.scalar:self.integer(scalar)}
+            expected = self.integer(answer, signed=True)
+        except ValueError:
+            self.feedback.set("입력 형식을 확인하세요. 목록은 최대 512개이고 정답은 정수입니다.")
+            return
+        if not self.examples and case != self.task["case"]:
+            self.feedback.set("첫 예제는 명세의 입력과 같아야 합니다.")
+            return
+        if any(pair[0] == case for pair in self.examples):
+            self.feedback.set("이미 추가한 입력입니다. 잘못된 예제는 마지막 항목부터 취소하세요.")
+            return
+        self.examples.append([case, expected])
+        row = self.table.insert("", "end", values=(raw, scalar, answer))
+        self.table.see(row)
+        self.undo_button.state(["!disabled"])
+        self.evaluate()
+
+    def undo(self):
+        if not self.examples:
+            return
+        case, _ = self.examples.pop()
+        self.table.delete(self.table.get_children()[-1])
+        self.fill(case)
+        if not self.examples:
+            self.undo_button.state(["disabled"])
+        self.feedback.set("마지막 예제를 취소했습니다. 정답을 확인해 다시 추가하세요.")
+
+    def evaluate(self):
+        from .transform import induce
+        self.fill(None)
+        n = len(self.examples)
+        if n < 3:
+            self.feedback.set(f"예제 {n}개 · 다른 입력과 정답을 {3-n}개 이상 더 추가하세요.")
+            return
+        result = induce(self.task, self.examples)
+        if result["status"] == "PROPOSED":
+            self.proposal = result
+            self.save_button.state(["!disabled"])
+            self.feedback.set(f"예제 {n}개 · {result['candidates']}개 식 중 1개 일치 · 별도 검증 필요\n" + result["plan"]["expression"])
+        elif result.get("next_input"):
+            self.fill(result["next_input"])
+            self.feedback.set(f"예제 {n}개 · 후보 {result['matches']}개 · 위 입력의 정답을 확인해 추가하세요.")
+        else:
+            self.feedback.set(f"예제 {n}개 · 식을 확정할 수 없습니다. 입력과 정답을 점검하세요.")
+
+    def save(self):
+        from .transform import induce
+        proposal = self.proposal
+        if not proposal or self.desk.pending is not None:
+            self.feedback.set("입력과 진행 중인 작업을 확인하세요.")
+            return
+        if not messagebox.askyesno("규칙 초안 저장", proposal["plan"]["expression"] +
+                "\n명세의 합성 입력을 실행하고 결과와 규칙을 저장합니다. 검증과 승격은 별도입니다.",
+                parent=self.win, default="no"):
+            return
+        if self.proposal is not proposal or self.desk.pending is not None:
+            return
+        self.invalidate()
+        self.feedback.set("저장 보류 · 원본 명세와 입력을 확인하세요.")
+        if bounded(self.path, 65536) != self.original:
+            self.feedback.set("명세가 바뀌었습니다. 창을 닫고 다시 시작하세요.")
+            return
+        result = induce(self.task, self.examples, approve=proposal["evidence"])
+        if result["status"] != "DRAFT":
+            return
+        self.win.destroy()
+        desk = self.desk
+        desk.term.delete(0, "end")
+        desk.term.insert(0, result["node"])
+        desk.refresh(result["source_run"])
+        desk.experiences()
+        manager = desk.manager
+        record = next(x for x in manager.items if x["node"] == result["node"] and x["version"] == result["version"])
+        manager.reload(record["sha256"])
+        desk.status.set("초안을 저장했습니다. 훈련에 쓰지 않은 별도 자료로 검증하세요.")
 
 
 class ExperienceManager:
