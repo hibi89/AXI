@@ -89,3 +89,10 @@ class ReviewFlow(unittest.TestCase):
     @unittest.skipUnless(sys.platform=="win32","Windows desktop")
     def test_flow_window(self):
         exercise(self,mode="window")
+
+    def test_flow_package(self):
+        exercise(self,("AXI-1106d49.zip","7be7623712c53e1e86ccec5029f1cc9ffbdb556f3924a67f9b3dd38dbab64e14"))
+
+    @unittest.skipUnless(sys.platform=="win32","Windows desktop")
+    def test_flow_package_window(self):
+        exercise(self,("AXI-1106d49.zip","7be7623712c53e1e86ccec5029f1cc9ffbdb556f3924a67f9b3dd38dbab64e14"),mode="window")
