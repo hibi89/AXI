@@ -1,0 +1,143 @@
+{
+  "W01": {
+    "states": {},
+    "applied": 0,
+    "duplicates": 0
+  },
+  "W02": {
+    "states": {
+      "A": "open"
+    },
+    "applied": 1,
+    "duplicates": 0
+  },
+  "W03": {
+    "states": {
+      "A": "approved"
+    },
+    "applied": 2,
+    "duplicates": 0
+  },
+  "W04": {
+    "states": {
+      "A": "done"
+    },
+    "applied": 3,
+    "duplicates": 0
+  },
+  "W05": {
+    "states": {
+      "A": "cancelled"
+    },
+    "applied": 2,
+    "duplicates": 0
+  },
+  "W06": null,
+  "W07": null,
+  "W08": null,
+  "W09": null,
+  "W10": null,
+  "W11": {
+    "states": {
+      "A": "open"
+    },
+    "applied": 1,
+    "duplicates": 1
+  },
+  "W12": null,
+  "W13": null,
+  "W14": null,
+  "W15": null,
+  "W16": {
+    "states": {
+      "A": "cancelled"
+    },
+    "applied": 2,
+    "duplicates": 1
+  },
+  "W17": null,
+  "W18": null,
+  "W19": null,
+  "W20": {
+    "states": {
+      "A": "cancelled",
+      "B": "done"
+    },
+    "applied": 5,
+    "duplicates": 0
+  },
+  "W21": null,
+  "W22": null,
+  "W23": null,
+  "W24": null,
+  "W25": null,
+  "W26": null,
+  "W27": null,
+  "W28": {
+    "states": {
+      "서울": "approved"
+    },
+    "applied": 2,
+    "duplicates": 0
+  },
+  "W29": {
+    "states": {
+      "A": "approved",
+      "a": "open"
+    },
+    "applied": 3,
+    "duplicates": 0
+  },
+  "W30": {
+    "states": {
+      "__proto__": "open",
+      "constructor": "open"
+    },
+    "applied": 2,
+    "duplicates": 0
+  },
+  "W31": {
+    "states": {
+      "A": "done"
+    },
+    "applied": 3,
+    "duplicates": 3
+  },
+  "W32": {
+    "states": {
+      "A": "cancelled"
+    },
+    "applied": 2,
+    "duplicates": 1
+  },
+  "W33": null,
+  "W34": null,
+  "W35": {
+    "states": {
+      "A": "cancelled",
+      "B": "approved",
+      "C": "done",
+      "D": "open"
+    },
+    "applied": 8,
+    "duplicates": 1
+  },
+  "W36": null,
+  "W37": null,
+  "W38": {
+    "states": {
+      "A": "done",
+      "B": "done"
+    },
+    "applied": 6,
+    "duplicates": 3
+  },
+  "W39": null,
+  "W40": {
+    "states": {
+      "A": "done"
+    },
+    "applied": 3,
+    "duplicates": 237
+  }
+}
