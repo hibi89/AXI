@@ -548,60 +548,143 @@ def verify(db, body, probes, *, started=None):
     return dict(state=result, **evidence)
 
 
+def _assess_revalidation(db, node, version, original, probes):
+    body = read(db, node, version)
+    require(body["family"] == FAMILY and body["evaluator"] == EVALUATOR
+            and body["policy"] == POLICY, "incompatible transform")
+    seq = activation(db, body)
+    row = db.execute("SELECT evidence FROM changes WHERE node=? AND version=? AND action='validated'",
+                     (node, version)).fetchone()
+    require(row, "missing validation history")
+    baseline = parse(row[0])
+    require(baseline["version_digest"] == digest(body) and baseline["checker"] == EVALUATOR
+            and baseline["suite_digest"] == digest(original), "original suite mismatch")
+    require(type(probes) is list and 3 <= len(probes) <= 64, "provide 3..64 new validation pairs")
+    spec, _ = checked_spec(db, body["source_run"])
+    seen = {digest(spec["case"]), *(digest(pair[0]) for pair in original)}
+    seen.update(body.get("synthesis", {}).get("excluded", []))
+    seen.update(body.get("induction", {}).get("pairs", {}))
+    for (raw,) in db.execute("SELECT evidence FROM changes WHERE node=? AND version=? AND action='promoted'",
+                             (node, version)):
+        seen.update(parse(raw).get("new_inputs", []))
+    additions = []
+    for pair in probes:
+        require(type(pair) is list and len(pair) == 2, "pair format")
+        inputs, expected = pair
+        check(inputs)
+        check(expected)
+        key = digest(inputs)
+        require("induction" not in body or (_example_scope(body["binding"]["schema"], inputs)
+                and type(expected) is int), "outside example scope")
+        require(compatible(body["binding"]["schema"], inputs) and key not in seen,
+                "provide unseen compatible inputs")
+        additions.append(key)
+        seen.add(key)
+    require(len({digest(pair[1]) for pair in probes}) >= 2, "no discriminating target")
+    program = Program(body["plan"]["expression"])
+    previous, old_errors = score(program, original)
+    passed, errors = score(program, probes)
+    ok = previous == len(original) and passed == len(probes)
+    result = "promoted" if ok else "quarantined"
+    evidence = dict(action="revalidate", checker=EVALUATOR, previous_activation=seq,
+                    version_digest=digest(body), original_digest=digest(original),
+                    original_passed=previous, original_n=len(original), original_errors=old_errors,
+                    suite_digest=digest(probes), new_inputs=additions,
+                    passed=passed, n=len(probes), errors=errors)
+    if not ok:
+        evidence["regressions"] = {digest(suite[i][0]): digest(suite[i])
+                                   for suite, failures in ((original, old_errors), (probes, errors))
+                                   for i, _ in failures}
+    return result, evidence
+
+
+def _record_revalidation(db, node, version, result, evidence, started):
+    if result == "quarantined":
+        db.execute("DELETE FROM active WHERE node=? AND version=?", (node, version))
+    # A successful recheck also starts a new activation, expiring earlier result approvals.
+    timed_event(db, node, version, result, evidence, started=started)
+    return dict(state=result, **evidence)
+
+
 def revalidate(node, version, original, probes):
     """Retest a live transform. Only fingerprints and outcomes enter its history."""
     started = time.perf_counter_ns()
     with registry() as db:
+        result, evidence = _assess_revalidation(db, node, version, original, probes)
+        return _record_revalidation(db, node, version, result, evidence, started)
+
+
+def _notice(node, version, event):
+    require(event.get("action") == "revalidate" and event.get("regressions")
+            and event["checker"] == EVALUATOR, "no failed revalidation")
+    return dict(format="axi-recheck-notice.v1", node=node, version=version,
+                body=event["version_digest"], original=event["original_digest"],
+                suite=event["suite_digest"], conflicts=digest(event["regressions"]))
+
+
+def export_notice(node, version):
+    """Export only a fingerprint of failed checks, with no authority or input data."""
+    from pathlib import Path
+    from .storage import publish, safe_dir
+    from .node import bounded
+    with registry() as db:
         body = read(db, node, version)
-        require(body["family"] == FAMILY and body["evaluator"] == EVALUATOR
-                and body["policy"] == POLICY, "incompatible transform")
-        seq = activation(db, body)
-        row = db.execute("SELECT evidence FROM changes WHERE node=? AND version=? AND action='validated'",
+        require(state(db, node, version) == "quarantined", "not quarantined")
+        row = db.execute("SELECT evidence FROM changes WHERE node=? AND version=? ORDER BY seq DESC LIMIT 1",
                          (node, version)).fetchone()
-        require(row, "missing validation history")
-        baseline = parse(row[0])
-        require(baseline["version_digest"] == digest(body) and baseline["checker"] == EVALUATOR
-                and baseline["suite_digest"] == digest(original), "original suite mismatch")
-        require(type(probes) is list and 3 <= len(probes) <= 64, "provide 3..64 new validation pairs")
-        spec, _ = checked_spec(db, body["source_run"])
-        seen = {digest(spec["case"]), *(digest(pair[0]) for pair in original)}
-        seen.update(body.get("synthesis", {}).get("excluded", []))
-        seen.update(body.get("induction", {}).get("pairs", {}))
-        for (raw,) in db.execute("SELECT evidence FROM changes WHERE node=? AND version=? AND action='promoted'",
-                                 (node, version)):
-            seen.update(parse(raw).get("new_inputs", []))
-        additions = []
-        for pair in probes:
-            require(type(pair) is list and len(pair) == 2, "pair format")
-            inputs, expected = pair
-            check(inputs)
-            check(expected)
-            key = digest(inputs)
-            require("induction" not in body or (_example_scope(body["binding"]["schema"], inputs)
-                    and type(expected) is int), "outside example scope")
-            require(compatible(body["binding"]["schema"], inputs) and key not in seen,
-                    "provide unseen compatible inputs")
-            additions.append(key)
-            seen.add(key)
-        require(len({digest(pair[1]) for pair in probes}) >= 2, "no discriminating target")
-        program = Program(body["plan"]["expression"])
-        previous, old_errors = score(program, original)
-        passed, errors = score(program, probes)
-        ok = previous == len(original) and passed == len(probes)
-        result = "promoted" if ok else "quarantined"
-        evidence = dict(action="revalidate", checker=EVALUATOR, previous_activation=seq,
-                        version_digest=digest(body), original_digest=digest(original),
-                        original_passed=previous, original_n=len(original), original_errors=old_errors,
-                        suite_digest=digest(probes), new_inputs=additions,
-                        passed=passed, n=len(probes), errors=errors)
-        if not ok:
-            evidence["regressions"] = {digest(suite[i][0]): digest(suite[i])
-                                       for suite, failures in ((original, old_errors), (probes, errors))
-                                       for i, _ in failures}
-            db.execute("DELETE FROM active WHERE node=? AND version=?", (node, version))
-        # A successful recheck also starts a new activation, expiring earlier result approvals.
-        timed_event(db, node, version, result, evidence, started=started)
-        return dict(state=result, **evidence)
+        notice = _notice(node, version, parse(row[0]))
+        require(digest(body) == notice["body"], "wrong body")
+        folder = safe_dir(safe_dir(Path(".axi"))/"notices")
+        file = folder / (digest(notice)+".json")
+        data = canonical(notice).encode()
+        try:
+            publish(folder, file.name, data)
+        except FileExistsError:
+            pass
+        require(bounded(file, 4096) == data, "notice conflict")
+        return dict(status="EXPORTED", file=str(file), sha256=digest(notice))
+
+
+def apply_notice(node, version, notice, original, probes, *, approve=None):
+    """Recreate failures without trusting the sender or executing imported code."""
+    from .storage import _binding
+    from .audit import _inspect
+    started = time.perf_counter_ns()
+
+    def compare(db):
+        fields(notice, "format node version body original suite conflicts")
+        require(notice["format"] == "axi-recheck-notice.v1" and notice["node"] == node
+                and type(notice["version"]) is int and notice["version"] == version
+                and notice["original"] == digest(original) and notice["suite"] == digest(probes)
+                and notice["body"] == digest(read(db, node, version)), "notice mismatch")
+        require(state(db, node, version) == "promoted", "no active version")
+        result, evidence = _assess_revalidation(db, node, version, original, probes)
+        require(result == "quarantined" and digest(_notice(node, version, evidence)) == digest(notice),
+                "failure not reproduced")
+        receipt = digest(["notice-review.v1", _binding(db), notice, evidence])
+        return evidence, receipt
+
+    def preview(db, root):
+        try:
+            evidence, receipt = compare(db)
+        except (ValueError, PermissionError, KeyError, TypeError):
+            return dict(status="HOLD", reason="notice_not_reproduced")
+        return dict(status="MISMATCH", node=node, version=version, evidence=receipt,
+                    failed_rows=[i+1 for i,_ in evidence["errors"]],
+                    original_failed_rows=[i+1 for i,_ in evidence["original_errors"]],
+                    conflicts=len(evidence["regressions"]), notice_digest=digest(notice))
+
+    if approve is None:
+        return _inspect(preview)
+    require(type(approve) is str and len(approve) == 64, "review receipt required")
+    checked = _inspect(preview)
+    require(checked.get("status") == "MISMATCH" and checked.get("evidence") == approve, "refresh review")
+    with registry() as db:
+        evidence, receipt = compare(db)
+        require(receipt == approve, "refresh review")
+        evidence["reviewed_notice"] = digest(notice)
+        _record_revalidation(db, node, version, "quarantined", evidence, started)
+        return dict(status="QUARANTINED", node=node, version=version, conflicts=len(evidence["regressions"]))
 
 
 def _counterexample(db, root, run, expected):

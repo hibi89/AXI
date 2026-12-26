@@ -1387,6 +1387,12 @@ class ExperienceManager:
         self.buttons["repair"].pack(side="left", padx=5)
         self.buttons["challenge"] = ttk.Button(top, text="정답 입력", command=lambda: self.handle("challenge"))
         self.buttons["challenge"].pack(side="left")
+        notices = ttk.Frame(self.win, padding=(10, 0, 10, 5))
+        notices.pack(fill="x")
+        for action, title in (("notice_out", "실패 경고 저장"), ("notice_in", "사본 경고 대조")):
+            self.buttons[action] = ttk.Button(notices,text=title,command=lambda op=action: self.handle(op))
+            self.buttons[action].pack(side="left",padx=4)
+        ttk.Label(notices,text="재검증에서 틀린 계산 규칙만 대조합니다.").pack(side="left",padx=8)
         bar = ttk.Frame(self.win, padding=10)
         bar.pack(side="bottom", fill="x")
         for action, label in (("verify", "검증"), ("revalidate", "재검증"), ("impact", "영향 확인"), ("promote", "승격"), ("rollback", "이전판 복귀"),
@@ -1431,7 +1437,10 @@ class ExperienceManager:
         self.impact_after = 0
         self.buttons["impact"].configure(text="영향 확인")
         for action, button in self.buttons.items():
-            states = {"challenge": ["draft"] if self.item and "induction" in self.item else [],
+            calculation = self.item and self.item["family"] == "backend.transform"
+            states = {"notice_out": ["quarantined"] if calculation else [],
+                      "notice_in": ["promoted"] if calculation else [],
+                      "challenge": ["draft"] if self.item and "induction" in self.item else [],
                       "repair": ["quarantined"] if self.item and self.item["family"] == "backend.transform" else [],
                       "impact": ["retired", "quarantined", "revoked"]
                       if self.item and self.item["family"] == "backend.transform" else [],
@@ -1453,6 +1462,41 @@ class ExperienceManager:
             return
         name, version = self.item["node"], self.item["version"]
         try:
+            if action == "notice_out":
+                from .transform import export_notice
+                try:
+                    result = export_notice(name, version)
+                except ValueError:
+                    self.status.set("재검증 실패로 격리된 버전을 확인하세요.")
+                    return
+                messagebox.showinfo("실패 경고 파일", result["file"], parent=self.win)
+                return
+            if action == "notice_in":
+                from .transform import apply_notice
+                paths = []
+                for title in ("사본에서 저장한 경고 JSON", "최초 검증 자료 JSON", "별도로 확인한 추가 정답 JSON"):
+                    file = filedialog.askopenfilename(parent=self.win, title=title, filetypes=[("JSON", "*.json")])
+                    if not file:
+                        return
+                    paths.append(Path(file))
+
+                def inputs():
+                    return [parse(bounded(p, limit)) for p,limit in zip(paths,(4096,65536,65536))]
+
+                preview = apply_notice(name, version, *inputs())
+                if preview["status"] != "MISMATCH":
+                    self.status.set("실패 재현 보류 · 버전과 검증 자료를 확인하세요.")
+                    return
+                prompt = (f"{name}  v{version}\n최초 자료 오류 행 {preview['original_failed_rows']}  "
+                          f"추가 자료 오류 행 {preview['failed_rows']}\n"
+                          "이 경고는 발신자를 인증하지 않습니다. 정답을 별도로 확인했나요? "
+                          "확인하면 이 사본의 버전을 격리하고 반례를 등록합니다.")
+                if not messagebox.askyesno("사본 경고 대조", prompt, parent=self.win, default="no"):
+                    return
+                result = apply_notice(name, version, *inputs(), approve=preview["evidence"])
+                self.reload(self.item["sha256"])
+                self.status.set(f"격리 · 반례 {result['conflicts']}건")
+                return
             if action == "challenge":
                 try:
                     self.challenge = LessonCheck(self)

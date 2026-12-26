@@ -234,6 +234,14 @@ def main(argv=None):
     repair_cmd.add_argument("--correction", nargs=2, action="append", default=[], metavar=("RUN", "ANSWER"))
     repair_cmd.add_argument("--failed-checks", type=Path)
     repair_cmd.add_argument("--approve", metavar="EVIDENCE")
+    for action in ("export-notice", "review-notice"):
+        notice_cmd = exp.add_parser(action)
+        notice_cmd.add_argument("node")
+        notice_cmd.add_argument("version", type=int)
+        if action == "review-notice":
+            for option in ("notice", "original", "checks"):
+                notice_cmd.add_argument("--"+option, type=Path, required=True)
+            notice_cmd.add_argument("--approve", metavar="EVIDENCE")
     dispute = exp.add_parser("counterexample")
     dispute.add_argument("run_id")
     dispute.add_argument("--expected", type=Path, required=True)
@@ -496,6 +504,17 @@ def main(argv=None):
                                 if args.failed_checks else None, approve=args.approve)
                 print(json.dumps(result))
                 return 3 if result["status"] == "HOLD" else 0
+            if args.op in ("export-notice", "review-notice"):
+                from .transform import export_notice, apply_notice
+                from .node import bounded
+                if args.op == "export-notice":
+                    result = export_notice(args.node, args.version)
+                else:
+                    result = apply_notice(args.node, args.version, parse(bounded(args.notice, 4096)),
+                                          parse(bounded(args.original, 65536)), parse(bounded(args.checks, 65536)),
+                                          approve=args.approve)
+                print(json.dumps(result))
+                return 0 if result["status"] in ("EXPORTED","QUARANTINED") else 3
             if args.op == "counterexample":
                 from .transform import counterexample
                 from .node import bounded
