@@ -140,14 +140,28 @@ class Program:
             return v(n.value)[idx]
         if isinstance(n, (ast.ListComp, ast.DictComp)):
             output = [] if isinstance(n, ast.ListComp) else {}
+            # Values are immutable to the expression language. Account for each addition
+            # at its nested depth, then visit() still checks the complete final result.
+            budget = [4095]  # check() charges one unit for the root container.
+            charges = {}
             def walk(level, scope):
                 if level == len(n.generators):
                     if type(output) is list:
-                        output.append(self.visit(n.elt, scope))
+                        item = self.visit(n.elt, scope)
+                        require(len(output) < 512, "collection limit")
+                        check(item, 1, budget)
+                        output.append(item)
                     else:
                         key = self.visit(n.key, scope)
-                        output[key] = self.visit(n.value, scope)
-                    check(output)
+                        value = self.visit(n.value, scope)
+                        require(type(key) is str and len(key) <= 256, "JSON key")
+                        require(key in output or len(output) < 512, "collection limit")
+                        budget[0] += charges.get(key, 0)
+                        before = budget[0]
+                        budget[0] -= len(key)
+                        check(value, 1, budget)
+                        charges[key] = before - budget[0]
+                        output[key] = value
                     return
                 gen = n.generators[level]
                 for item in self.visit(gen.iter, scope):
