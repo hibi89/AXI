@@ -1,0 +1,302 @@
+[
+  {
+    "id": 1,
+    "source": "def sample(x):\n return 1\n x=2\n",
+    "want": [
+      [
+        3,
+        "unreachable-next"
+      ]
+    ]
+  },
+  {
+    "id": 2,
+    "source": "def sample(x):\n if x:\n  return 1\n  x=2\n",
+    "want": [
+      [
+        4,
+        "unreachable-next"
+      ]
+    ]
+  },
+  {
+    "id": 3,
+    "source": "def sample(x):\n while x:\n  return 2\n  break\n",
+    "want": [
+      [
+        4,
+        "unreachable-next"
+      ]
+    ]
+  },
+  {
+    "id": 4,
+    "source": "def sample(x):\n return 0; x=2\n",
+    "want": [
+      [
+        2,
+        "unreachable-next"
+      ]
+    ]
+  },
+  {
+    "id": 5,
+    "source": "def sample(x):\n try:\n  x=2\n  return x\n  x=1\n except Exception:\n  pass\n",
+    "want": [
+      [
+        5,
+        "unreachable-next"
+      ]
+    ]
+  },
+  {
+    "id": 6,
+    "source": "def sample(x):\n raise ValueError()\n x=1\n",
+    "want": [
+      [
+        3,
+        "unreachable-next"
+      ]
+    ]
+  },
+  {
+    "id": 7,
+    "source": "def sample(x):\n if x:\n  raise TypeError\n  return 1\n",
+    "want": [
+      [
+        4,
+        "unreachable-next"
+      ]
+    ]
+  },
+  {
+    "id": 8,
+    "source": "def sample(x):\n try:\n  x()\n except Exception:\n  raise\n  x=0\n",
+    "want": [
+      [
+        6,
+        "unreachable-next"
+      ]
+    ]
+  },
+  {
+    "id": 9,
+    "source": "def sample(x):\n while x:\n  break\n  x=2\n",
+    "want": [
+      [
+        4,
+        "unreachable-next"
+      ]
+    ]
+  },
+  {
+    "id": 10,
+    "source": "def sample(x):\n for y in x:\n  continue\n  print(y)\n",
+    "want": [
+      [
+        4,
+        "unreachable-next"
+      ]
+    ]
+  },
+  {
+    "id": 11,
+    "source": "def sample(x):\n for y in x:\n  if y:\n   continue\n   x=1\n",
+    "want": [
+      [
+        5,
+        "unreachable-next"
+      ]
+    ]
+  },
+  {
+    "id": 12,
+    "source": "def sample(x):\n while x:\n  if x>1:\n   break\n   x=0\n",
+    "want": [
+      [
+        5,
+        "unreachable-next"
+      ]
+    ]
+  },
+  {
+    "id": 13,
+    "source": "def sample(x):\n try:\n  return 1\n finally:\n  return 2\n",
+    "want": [
+      [
+        5,
+        "finally-exit"
+      ]
+    ]
+  },
+  {
+    "id": 14,
+    "source": "def sample(x):\n try:\n  return 1\n finally:\n  if x:\n   return 2\n",
+    "want": [
+      [
+        6,
+        "finally-exit"
+      ]
+    ]
+  },
+  {
+    "id": 15,
+    "source": "def sample(x):\n try:\n  raise ValueError\n finally:\n  return\n",
+    "want": [
+      [
+        5,
+        "finally-exit"
+      ]
+    ]
+  },
+  {
+    "id": 16,
+    "source": "def sample(x):\n try:\n  x()\n finally:\n  for y in x:\n   return y\n",
+    "want": [
+      [
+        6,
+        "finally-exit"
+      ]
+    ]
+  },
+  {
+    "id": 17,
+    "source": "def sample(x):\n for i in x:\n  try:\n   x()\n  finally:\n   break\n",
+    "want": [
+      [
+        6,
+        "finally-exit"
+      ]
+    ]
+  },
+  {
+    "id": 18,
+    "source": "def sample(x):\n while x:\n  try:\n   x()\n  finally:\n   continue\n",
+    "want": [
+      [
+        6,
+        "finally-exit"
+      ]
+    ]
+  },
+  {
+    "id": 19,
+    "source": "def sample(x):\n try:\n  x()\n except Exception:\n  pass\n finally:\n  return 2\n",
+    "want": [
+      [
+        7,
+        "finally-exit"
+      ]
+    ]
+  },
+  {
+    "id": 20,
+    "source": "def sample(x):\n try:\n  x()\n finally:\n  try:\n   x()\n  except ValueError:\n   return 0\n",
+    "want": [
+      [
+        8,
+        "finally-exit"
+      ]
+    ]
+  },
+  {
+    "id": 21,
+    "source": "def sample(x):\n return 1\n",
+    "want": []
+  },
+  {
+    "id": 22,
+    "source": "def sample(x):\n if x:\n  return 1\n return 2\n",
+    "want": []
+  },
+  {
+    "id": 23,
+    "source": "def sample(x):\n if x:\n  raise ValueError\n x=2\n",
+    "want": []
+  },
+  {
+    "id": 24,
+    "source": "def sample(x):\n for i in x:\n  break\n return i\n",
+    "want": []
+  },
+  {
+    "id": 25,
+    "source": "def sample(x):\n for y in x:\n  continue\n print(x)\n",
+    "want": []
+  },
+  {
+    "id": 26,
+    "source": "def sample(x):\n try:\n  return 1\n finally:\n  x()\n",
+    "want": []
+  },
+  {
+    "id": 27,
+    "source": "def sample(x):\n try:\n  raise TypeError\n except ValueError:\n  return 1\n",
+    "want": []
+  },
+  {
+    "id": 28,
+    "source": "def sample(x):\n try:\n  x()\n finally:\n  def inner():\n   return 3\n",
+    "want": []
+  },
+  {
+    "id": 29,
+    "source": "def sample(x):\n try:\n  x()\n finally:\n  for i in x:\n   break\n",
+    "want": []
+  },
+  {
+    "id": 30,
+    "source": "def sample(x):\n try:\n  x()\n finally:\n  while x:\n   continue\n",
+    "want": []
+  },
+  {
+    "id": 31,
+    "source": "def sample(x):\n try:\n  x()\n finally:\n  if x:\n   raise ValueError\n",
+    "want": []
+  },
+  {
+    "id": 32,
+    "source": "def sample(x):\n try:\n  x()\n finally:\n  class A:\n   def g(self):\n    return 1\n",
+    "want": []
+  },
+  {
+    "id": 33,
+    "source": "def sample(x):\n try:\n  return 1\n finally:\n  x=2\n return 3\n",
+    "want": []
+  },
+  {
+    "id": 34,
+    "source": "def sample(x):\n if x:\n  return 2\n else:\n  return 1\n",
+    "want": []
+  },
+  {
+    "id": 35,
+    "source": "def sample(x):\n yield 1\n x=2\n",
+    "want": []
+  },
+  {
+    "id": 36,
+    "source": "def sample(x):\n assert x, 'empty'\n",
+    "want": []
+  },
+  {
+    "id": 37,
+    "source": "def sample(x):\n for i in x:\n  if not i:\n   continue\n  x=1\n",
+    "want": []
+  },
+  {
+    "id": 38,
+    "source": "def sample(x):\n try:\n  x()\n except Exception:\n  raise\n finally:\n  x=2\n",
+    "want": []
+  },
+  {
+    "id": 39,
+    "source": "def sample(x):\n match x:\n  case 1:\n   return 2\n  case _:\n   return 3\n",
+    "want": []
+  },
+  {
+    "id": 40,
+    "source": "def sample(x):\n return (lambda: x)()\n",
+    "want": []
+  }
+]
