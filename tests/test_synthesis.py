@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 EXAMPLES = json.loads((ROOT / "docs/repair/v1/examples.json").read_bytes())
 
 
-class Synthesis(unittest.TestCase):
+class RepairWorkspace(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
@@ -41,6 +41,8 @@ class Synthesis(unittest.TestCase):
         self.task, self.node = task, node
         self.args = node, 1, case["original"], [(run, expected)]
 
+
+class Synthesis(RepairWorkspace):
     def compare(self, case):
         self.quarantine(case)
         before = workspace_authority()
@@ -115,3 +117,65 @@ class Synthesis(unittest.TestCase):
             self.assertEqual(len(search(self.node)), 1)
             manager.buttons["repair"].invoke()
         self.assertEqual(search(self.node)[-1]["status"], "draft")
+
+
+STRESS = json.loads((ROOT / "docs/repair/v2/examples.json").read_bytes())
+
+
+class RepairLimits(RepairWorkspace):
+    def exercise(self, case):
+        self.quarantine(case)
+        before = workspace_authority()
+        proposal = repair(*self.args)
+        self.assertEqual(before, workspace_authority())
+        stats = dict(problem=case["id"], candidates=len(proposal["candidates"]),
+                     eligible=proposal["eligible"], ns=proposal["search_ns"],
+                     status=proposal["status"], calls=proposal["model_calls"])
+        if case["id"] == "limit_36":
+            self.assertEqual((proposal["status"], proposal["reason"]), ("HOLD", "limit"))
+            self.assertEqual((stats["candidates"], stats["eligible"]), (32, 1))
+            self.assertEqual(repair(*self.args, approve="0"*64)["status"], "HOLD")
+            self.assertEqual(before, workspace_authority())
+            self.assertEqual(len(search(self.node)), 1)
+            return stats
+        self.assertEqual(proposal["status"], "PROPOSED", proposal)
+        if case["id"] == "limit_32":
+            self.assertEqual(stats["candidates"], 32)
+        draft = repair(*self.args, approve=proposal["evidence"])
+        self.assertEqual(draft["version"], 2)
+        checked = verify(self.node, 2, case["original"] + [case["counter"]] + case["fresh"])
+        stats.update(validation=checked["state"], passed=checked["passed"], n=checked["n"])
+        if case["id"] == "two_faults":
+            self.assertEqual((checked["state"], checked["passed"]), ("quarantined", 6))
+            with self.assertRaises(ValueError):
+                change(self.node, 2, "promote", "partial")
+            self.assertEqual(automatic(submit(dict(self.task, case=case["unseen"][0][0])))["events"][-1]["state"], "HOLD")
+            return stats
+        self.assertEqual(checked["state"], "validated")
+        change(self.node, 2, "promote", "synthetic")
+        old = new = lost = 0
+        for inputs, target in case["unseen"]:
+            baseline = digest(Program(case["broken"]).run(inputs)) == digest(target)
+            events = automatic(submit(dict(self.task, case=inputs)))["events"]
+            self.assertEqual(events[-1]["state"], "COMPLETED")
+            correct = events[-1]["detail"]["artifact"] == digest({"value":target})
+            old += baseline
+            new += correct
+            lost += baseline and not correct
+            stats["calls"] += events[-2]["detail"]["model_calls"]
+        stats.update(baseline=old, corrected=new, total=len(case["unseen"]), lost=lost)
+        return stats
+
+
+def make_probe(case):
+    def test(self):
+        stats = self.exercise(case)
+        print("REPAIR_LIMIT", json.dumps(stats), flush=True)
+        self.assertEqual(stats["calls"], 0)
+        if "total" in stats:
+            self.assertEqual((stats["corrected"], stats["lost"]), (stats["total"], 0))
+    return test
+
+
+for index, example in enumerate(STRESS):
+    setattr(RepairLimits, f"test_{index:02}_{example['id']}", make_probe(example))
