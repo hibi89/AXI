@@ -1,5 +1,6 @@
 """Immutable settlement experiences, independent evidence and transactional activation."""
 from contextlib import contextmanager
+from time import perf_counter_ns
 
 from .backend import apply
 from .evaluate import grade
@@ -28,7 +29,9 @@ def registry():
         yield db
 
 
-def event(db, node, version, action, evidence):
+def event(db, node, version, action, evidence, *, started=None):
+    if started is not None:
+        evidence = dict(evidence, operation_ns=perf_counter_ns() - started)
     db.execute("INSERT INTO changes(node,version,action,evidence) VALUES(?,?,?,?)",
                (node, version, action, canonical(evidence)))
 
@@ -50,6 +53,7 @@ def state(db, node, version):
 
 
 def extract(run, strategy="split.v1"):
+    started = perf_counter_ns()
     require(strategy in ("split.v1", "compact.v2"), "unknown strategy")
     trace = report(run)["events"]
     require(trace[-1]["state"] == "COMPLETED" and trace[-2]["state"] == "EVALUATING", "no success")
@@ -60,7 +64,7 @@ def extract(run, strategy="split.v1"):
         if spec["family"] == "backend.transform":
             from .transform import draft
             require(strategy == "split.v1", "invalid strategy for transformation")
-            return draft(db, spec, trace, run)
+            return draft(db, spec, trace, run, started=started)
         plan = trace[-2]["detail"]["plan"]
         from .assets import materialize
         prepared, asset_lock = materialize(db, spec)
@@ -77,17 +81,18 @@ def extract(run, strategy="split.v1"):
                     identity=case["identity"], conflict="hold", evaluator="settlement.v1",
                     policy="synthetic-v1", plan=plan, source_run=run, effect="pure")
         db.execute("INSERT INTO versions VALUES(?,?,?,?)", (node, version, canonical(body), digest(body)))
-        event(db, node, version, "draft", {"trace": digest(trace)})
+        event(db, node, version, "draft", {"trace": digest(trace)}, started=started)
         return body
 
 
 def verify(node, version, probes=None):
+    started = perf_counter_ns()
     with registry() as db:
         body = read(db, node, version)
         require(state(db, node, version) == "draft", "not draft")
         if body["family"] == "backend.transform":
             from .transform import verify as validate_transform
-            return validate_transform(db, body, probes)
+            return validate_transform(db, body, probes, started=started)
         require(probes is None, "unexpected checks")
         from .graph import evaluate
         checks = []
@@ -105,11 +110,12 @@ def verify(node, version, probes=None):
         else:
             checks.append(False)
         action = "validated" if all(checks) else "quarantined"
-        event(db, node, version, action, dict(checks=checks, checker="settlement-exact.v1"))
+        event(db, node, version, action, dict(checks=checks, checker="settlement-exact.v1"), started=started)
         return {"state": action, "checks": checks}
 
 
 def change(node, version, action, reason):
+    started = perf_counter_ns()
     label(reason)
     with registry() as db:
         read(db, node, version)
@@ -129,7 +135,7 @@ def change(node, version, action, reason):
                        (node, version))
             target = "promoted"
         event(db, node, version, target, dict(reason_digest=digest(reason), previous=previous,
-                                              action=action, authority="local-operator"))
+                                              action=action, authority="local-operator"), started=started)
         return {"node": node, "version": version, "state": target, "previous": previous}
 
 
@@ -202,5 +208,30 @@ def details(node, version):
             for key, value in row.items():
                 totals[key] = None if value is None or totals[key] is None else totals[key] + value
         costs["use_totals"] = totals
+        costs["lifecycle"] = lifecycle(body, events, costs)
         return dict(version=dict(body, status=state(db, node, version), sha256=checksum),
                     costs=costs, events=events)
+
+
+def lifecycle(body, events, costs):
+    """Account only for covered intervals. Retirement belongs to the replacing action."""
+    actions = [e for e in reversed(events) if e["action"] != "retired"]
+    spans = [e["evidence"].get("operation_ns") for e in actions]
+    source = (costs["source"] or {}).get("attempt_ns")
+    uses = costs["use_totals"]["attempt_ns"]
+
+    def measured(parts):
+        return sum(parts) if parts and all(type(v) is int and v >= 0 for v in parts) else None
+
+    setup = None
+    for i, item in enumerate(actions):
+        if item["action"] == "promoted":
+            if [e["action"] for e in actions[:i]] == ["draft", "validated"]:
+                setup = measured([source, *spans[:i+1]])
+            break
+    registry_ns = measured(spans)
+    return dict(source_run=body["source_run"], version_bytes=len(canonical(body).encode()),
+                registry_ns=registry_ns, first_activation_ns=setup,
+                accounted_ns=measured([source, registry_ns, uses]),
+                missing_operations=sum(v is None for v in spans),
+                scope="source and finished uses to receipt boundary plus pre-event registry work")

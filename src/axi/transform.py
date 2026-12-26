@@ -225,7 +225,7 @@ def run(t, model=None, supplied=None, approved=None, *, automatic=False):
     return {"value": value}, metrics
 
 
-def draft(db, t, trace, run_id):
+def draft(db, t, trace, run_id, *, started=None):
     node, binding = contract(t)
     receipt = trace[-2]["detail"]
     require(receipt["route"] in ("L1", "L3") and receipt["binding"] == digest(binding),
@@ -241,11 +241,11 @@ def draft(db, t, trace, run_id):
     if "recovery" in receipt:
         body["recovery"] = receipt["recovery"]
     db.execute("INSERT INTO versions VALUES(?,?,?,?)", (node, version, canonical(body), digest(body)))
-    event(db, node, version, "draft", {"trace": digest(trace)})
+    event(db, node, version, "draft", {"trace": digest(trace)}, started=started)
     return body
 
 
-def verify(db, body, probes):
+def verify(db, body, probes, *, started=None):
     require(type(probes) is list and 3 <= len(probes) <= 64, "provide 3..64 validation pairs")
     source_spec = parse(db.execute("SELECT spec FROM tasks WHERE id=?", (body["source_run"],)).fetchone()[0])
     source_key = digest(source_spec["case"])
@@ -269,5 +269,5 @@ def verify(db, body, probes):
     result = "validated" if count == len(probes) else "quarantined"
     evidence = dict(checker=EVALUATOR, passed=count, n=len(probes), errors=errors,
                     suite_digest=digest(probes), version_digest=digest(body))
-    event(db, body["node"], body["version"], result, evidence)
+    event(db, body["node"], body["version"], result, evidence, started=started)
     return dict(state=result, **evidence)
