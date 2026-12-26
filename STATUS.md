@@ -1,3 +1,9 @@
+## 2026-12-26 21:45 KST · Windows 설치 수정과 Pocket 및 상한 탐색 통합
+
+[검증 ZIP](packaging/AXI-4872bbd.zip) · [검사와 한계](reports/51948591874/summary.md)
+
+소스 4872bbda618667ab5b590b3f52351dfb98f883a6, 패키지 87b39a2f831763845a7ba3f8e3856fab87b4ec2a. ubuntu-24.04 417건 통과·70건 생략, windows-2022 486건 통과·1건 생략. Windows에서 HTML 포함 ZIP 설치를 복구했다. 기존 두 후보는 사용하지 않는다.
+
 ## 2026-12-26 21:32 KST · Windows 설치 차단 확인
 
 [마지막 확인한 설치본](packaging/AXI-0cb76c4.zip) · [Pocket 브라우저 검사](reports/51946956869/summary.md) · [상한 탐색](reports/51948028864/summary.md)
