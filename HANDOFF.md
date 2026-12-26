@@ -1,3 +1,9 @@
+## 2026-12-26 16:59 KST · S12·S13·S17·S19·S20 · AXNODE 목차와 본문의 분할 읽기
+
+[Python 3.11 ZIP](packaging/AXI-2e673f8.zip) · [메모리·시간 측정](reports/51918028459/summary.md) · [Actions](https://github.com/hibi89/AXI/actions/runs/51918028459)
+
+소스 2e673f8a53772c28b17c09c228e9a6095c16d27e, 패키지 및 시험 2b0f1e1e8925b43796a16f892c0471b021c42146. ubuntu-24.04 330건 통과·36건 생략, windows-2022 365건 통과·1건 생략. 33,554,875바이트 합성 파일에서 목차 조회는 441바이트를 읽고 전체 검증은 최대 256 KiB씩 한 번 읽었다. 다음은 [상한과 실제 파일 크기에 따른 할당 시험](docs/offline/bounded-read-v1.md)이다. 실모델과 GTX 1050 Ti, 물리적 단절과 USB 인수, 독립 감사는 남아 있다.
+
 ## 2026-12-26 16:47 KST · S12·S13·S19·S20 · AXNODE 한글 섹터 목차와 본문 해시 대조
 
 [Python 3.11 ZIP](packaging/AXI-3fd86dc.zip) · [한글 검사 예제](docs/offline/examples/hangul.axnode) · [대조 결과](reports/51916805001/summary.md) · [Actions](https://github.com/hibi89/AXI/actions/runs/51916805001)
