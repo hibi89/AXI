@@ -1,0 +1,48 @@
+{
+  "run": 51891330085,
+  "source": "02386f49dc6376028ab8697faea50e9fd7f37bef",
+  "commit": "f2842b8dadf6d1386633ece1a26f42d09ba05b67",
+  "zip": "98fc2fd6164026560b6cf1e4881401d934e50594d8729bbd71fc7d20cfbb3fc2",
+  "samples": [
+    {
+      "runner": "windows-2022",
+      "job": 160433219680,
+      "passed": 235,
+      "skipped": 0,
+      "seconds": 223.013,
+      "correction": {
+        "baseline": 0,
+        "corrected": 8,
+        "checks": 5,
+        "fresh": 3
+      },
+      "packaged": {
+        "initial": 0,
+        "quarantine": "QUARANTINED",
+        "checks": 5,
+        "corrected": 41,
+        "preserved": true
+      }
+    },
+    {
+      "runner": "ubuntu-24.04",
+      "job": 160433219840,
+      "passed": 214,
+      "skipped": 21,
+      "seconds": 50.228,
+      "correction": {
+        "baseline": 0,
+        "corrected": 8,
+        "checks": 5,
+        "fresh": 3
+      },
+      "packaged": {
+        "initial": 0,
+        "quarantine": "QUARANTINED",
+        "checks": 5,
+        "corrected": 41,
+        "preserved": true
+      }
+    }
+  ]
+}

@@ -1,3 +1,11 @@
+## 2026-12-26 12:41 KST · S09·S11·S16·S19·S20 · 완료된 오답의 격리와 수정본 검증
+
+[Windows용 Python 3.11 ZIP](packaging/AXI-02386f4.zip) · [사용법](packaging/OFFLINE.md) · [시험 기록](reports/51891330085/summary.md) · [자동 검사](https://github.com/hibi89/AXI/actions/runs/51891330085)
+
+소스 02386f49dc6376028ab8697faea50e9fd7f37bef, ZIP과 시험 f2842b8dadf6d1386633ece1a26f42d09ba05b67. windows-2022 235건 통과, ubuntu-24.04 214건 통과·21건 생략. 완료된 자동 계산 또는 확인된 재사용 결과를 독립 정답과 대조한다. 오답을 재현한 뒤 사용자가 승인하면 해당 버전을 격리한다. 이후 후보는 그 반례를 포함한 검증을 통과해야 한다. 별도 정답 파일과 실행 ID를 보관해야 하며 입력·정답 원문을 격리 이력에 복사하지 않는다.
+
+다음은 반례를 바탕으로 기존 후보 중 회귀 검사를 통과할 가능성이 있는 계산식을 비교하는 기능이다. 이번 수정식은 시험에서 제공했다. 자동 수정 생성, 실제 모델 성능, 목표 GPU, 물리 USB와 독립 검수는 미확인이다. 아래는 이전 기록이다.
+
 ## 2026-12-26 12:32 KST · S11·S16·S17·S20 · 재접수 전 입력 검사
 
 [Windows용 Python 3.11 ZIP](packaging/AXI-62578c8.zip) · [사용법](packaging/OFFLINE.md) · [진단 결과](reports/51890351980/summary.md) · [자동 검사](https://github.com/hibi89/AXI/actions/runs/51890351980)
