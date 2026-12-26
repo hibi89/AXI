@@ -1218,6 +1218,12 @@ class RuleLesson:
                 self.answer = entry
         self.add_button = ttk.Button(fields, text="예제 추가", command=lambda: desk.guard(self.add))
         self.add_button.grid(row=1, column=3)
+        limits = ttk.Frame(main)
+        limits.pack(fill="x", pady=(8,0))
+        ttk.Label(limits, text="결과 상한 (선택)").pack(side="left")
+        self.ceiling = tk.StringVar(master=win)
+        ttk.Entry(limits, textvariable=self.ceiling, width=21).pack(side="left", padx=8)
+        ttk.Label(limits, text="합계 기반 규칙에만 적용 · 제한이 없으면 비워 두세요.").pack(side="left")
         grid = ttk.Frame(main)
         grid.pack(fill="both", expand=True, pady=9)
         self.table = ttk.Treeview(grid, columns=("items","scalar","answer"), show="headings", height=5)
@@ -1238,6 +1244,7 @@ class RuleLesson:
         self.notice = tk.Label(main, textvariable=self.feedback, justify="left", anchor="w", wraplength=686,
                                padx=10, pady=6, bg="#e3f3ed", fg=INK)
         self.notice.pack(side="bottom", fill="x", pady=(0,10))
+        self.ceiling.trace_add("write", self.invalidate)
         self.fill(self.task["case"])
         self.undo_button.state(["disabled"])
         self.feedback.set("첫 입력은 명세에서 가져왔습니다. 정답을 확인한 뒤 서로 다른 예제를 3개 이상 추가하세요.")
@@ -1306,11 +1313,20 @@ class RuleLesson:
         if n < 3:
             self.feedback.set(f"예제 {n}개 · 다른 입력과 정답을 {3-n}개 이상 더 추가하세요.")
             return
-        result = induce(self.task, self.examples)
+        try:
+            ceiling = self.integer(self.ceiling.get()) if self.ceiling.get().strip() else None
+        except ValueError:
+            self.feedback.set("상한은 2 이상 9223372036854775807 이하의 정수로 입력하세요.")
+            return
+        result = induce(self.task, self.examples, ceiling=ceiling)
         if result["status"] == "PROPOSED":
             self.proposal = result
             self.save_button.state(["!disabled"])
             self.feedback.set(f"예제 {n}개 · {result['candidates']}개 식 중 1개 일치 · 별도 검증 필요\n" + result["plan"]["expression"])
+        elif result.get("reason") == "ceiling_coverage":
+            self.feedback.set("상한 미만의 다른 결과 두 개와 계산 결과가 상한을 초과하는 사례를 넣으세요.")
+        elif result.get("reason") == "invalid_ceiling":
+            self.feedback.set("상한은 2 이상 9223372036854775807 이하의 정수로 입력하세요.")
         elif result.get("next_input"):
             self.fill(result["next_input"])
             if result["reason"] == "insufficient_examples":
@@ -1337,7 +1353,8 @@ class RuleLesson:
         if bounded(self.path, 65536) != self.original:
             self.feedback.set("명세가 바뀌었습니다. 창을 닫고 다시 시작하세요.")
             return
-        result = induce(self.task, self.examples, approve=proposal["evidence"])
+        ceiling = self.integer(self.ceiling.get()) if self.ceiling.get().strip() else None
+        result = induce(self.task, self.examples, approve=proposal["evidence"], ceiling=ceiling)
         if result["status"] != "DRAFT":
             return
         self.win.destroy()

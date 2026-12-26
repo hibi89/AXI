@@ -310,7 +310,19 @@ def _separating_input(names, matches, known, repeated=None):
     return best
 
 
-def induce(task, examples, approve=None):
+def _cap_coverage(expression, ceiling, examples):
+    """Check actual pre-limit values. A result equal to the limit alone is insufficient."""
+    import ast
+    root = Program(expression).root
+    require(isinstance(root, ast.Call) and root.func.id == "min" and len(root.args) == 2
+            and isinstance(root.args[0], ast.Constant) and root.args[0].value == ceiling,
+            "ceiling not preserved")
+    base = Program(ast.unparse(root.args[1]))
+    values = [base.run(x) for x, _ in examples]
+    return len({v for v in values if v < ceiling}) >= 2 and max(values) > ceiling
+
+
+def induce(task, examples, approve=None, *, ceiling=None):
     """Find a unique program in a fixed grammar. Only a matching receipt may create a draft."""
     from .task import validate
     from .storage import submit, execute
@@ -345,6 +357,10 @@ def induce(task, examples, approve=None):
         base = f"{fn}({names['list']})"
         candidates.extend([base, f"{base}+{number}", f"{base}-{number}",
                            f"max(0,{base}-{number})", f"{base}*{number}", f"min({base},{number})"])
+    if ceiling is not None:
+        if type(ceiling) is not int or not 2 <= ceiling < 2**63:
+            return dict(status="HOLD", reason="invalid_ceiling", model_calls=0)
+        candidates = [f"min({ceiling},{expr})" for expr in candidates[:4]]
     matches = [expr for expr in candidates if not score(Program(expr), examples)[1]]
     if len({y for _, y in examples}) < 2:
         # One repeated answer cannot justify promotion, even with a single match.
@@ -363,8 +379,13 @@ def induce(task, examples, approve=None):
             if example is not None:
                 hold["next_input"] = example
         return hold
+    if ceiling is not None and not _cap_coverage(matches[0], ceiling, examples):
+        return dict(status="HOLD", reason="ceiling_coverage", candidates=len(candidates),
+                    matches=1, model_calls=0)
     plan = dict(expression=matches[0])
     provenance = dict(grammar="nonnegative-list.v1", pairs=pairs, candidates=len(candidates))
+    if ceiling is not None:
+        provenance.update(grammar="capped-sum.v1", ceiling=ceiling)
     receipt = digest([task, plan, provenance])
     summary = dict(plan=plan, evidence=receipt, node=node, examples=len(pairs),
                    grammar=provenance["grammar"], candidates=len(candidates), model_calls=0)
@@ -468,8 +489,13 @@ def _lesson_challenge(db, node, version, checksum):
     require(3 <= len(used) <= 32, "unexpected training size")
     cases = []
     # More distinct choices per group than the maximum number of training pairs.
-    for make in (lambda i: ([], 7+i), lambda i: ([0, 4+i], 0),
-                 lambda i: ([1, 0, 2], 8+i), lambda i: ([81+i, 39], 5)):
+    ceiling = body["induction"].get("ceiling")
+    groups = (lambda i: ([], 7+i), lambda i: ([0, 4+i], 0),
+              lambda i: ([1, 0, 2], 8+i), lambda i: ([81+i, 39], 5))
+    if ceiling is not None:
+        groups = (lambda i: ([0]*i, 0), lambda i: ([0]*i, 1),
+                  lambda i: ([ceiling-1]+[0]*i, 0), lambda i: ([ceiling+1]+[0]*i, 0))
+    for make in groups:
         for i in range(33):
             values, number = make(i)
             case = {items:values, scalar:number}
@@ -561,6 +587,9 @@ def verify(db, body, probes, *, started=None):
     synthesized = "synthesis" in body
     program = (_RepairCheck if synthesized else Program)(body["plan"]["expression"])
     count, errors = score(program, probes)
+    ceiling = body.get("induction", {}).get("ceiling")
+    if ceiling is not None and not errors:
+        require(_cap_coverage(body["plan"]["expression"], ceiling, probes), "ceiling coverage required")
     if synthesized and not errors and program.pending:
         raise CoverageHold(len(program.pending), program.arms)
     result = "validated" if count == len(probes) else "quarantined"
@@ -904,6 +933,9 @@ def _search_repairs(db, node, version, original, corrections, failed_checks):
         tested.append(item)
         try:
             candidate = Program(proposal)
+            ceiling = body.get("induction", {}).get("ceiling")
+            if ceiling is not None and not _cap_coverage(proposal, ceiling, cases):
+                continue
             item["source_match"] = digest({"value": candidate.run(source)}) == output
             item["passed"], failed = score(candidate, cases)
             if item["source_match"] and not failed:

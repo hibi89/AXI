@@ -224,6 +224,7 @@ def main(argv=None):
     induce_cmd.add_argument("--spec", type=Path, required=True)
     induce_cmd.add_argument("--examples", type=Path, required=True)
     induce_cmd.add_argument("--approve", metavar="EVIDENCE")
+    induce_cmd.add_argument("--ceiling", type=int, help="known upper limit for sum-based results")
     retest = exp.add_parser("revalidate")
     retest.add_argument("node")
     retest.add_argument("version", type=int)
@@ -497,7 +498,7 @@ def main(argv=None):
                 from .transform import induce
                 from .node import bounded
                 result = induce(parse(bounded(args.spec, 65536)), parse(bounded(args.examples, 65536)),
-                                approve=args.approve)
+                                approve=args.approve, ceiling=args.ceiling)
                 print(json.dumps(result))
                 return 3 if result["status"] == "HOLD" else 0
             if args.op == "repair":
