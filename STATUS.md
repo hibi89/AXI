@@ -1,3 +1,11 @@
+## 2026-12-26 14:38 KST · S05·S19·S20 · 단절 대비 통합 점검
+
+[Windows용 Python 3.11 ZIP](packaging/AXI-1c5f2cf.zip) · [사용법](docs/offline/READINESS.md) · [시험 기록](reports/51903438361/summary.md) · [자동 검사](https://github.com/hibi89/AXI/actions/runs/51903438361)
+
+소스 1c5f2cf734ded83b45212923b8c7f7a4bb9fb1d5, ZIP과 시험 6fd543ded554a3ba525e426ce3d3dc33a0ec7a5a. ubuntu-24.04 268건 통과·29건 생략, windows-2022 297건 통과. 로컬 대화 창의 통합 점검 또는 kit-check에서 기본 작업과 화면, SQLite, 모델 응답을 구분한다. 모델을 지정하면 같은 확인값으로 최대 일곱 번 생성한다. 모의 환경에서 출처 오답과 대조 실패는 보류했고 두 시험 사이 모델이 바뀌면 두 요청에서 멈췄다.
+
+실제 로컬 모델, 목표 GPU, 물리적 외부망 차단과 재부팅, USB 실기기, 독립 검수는 미완료다. 다음은 다른 폴더로 옮긴 뒤 오프라인 작업과 복원 절차를 재검증하는 [휴대성 시험](docs/offline/carry-v1.md)이다. 아래는 이전 기록이다.
+
 ## 2026-12-26 14:27 KST · S05·S19·S20 · 설치된 로컬 모델 조회 및 선택
 
 [Windows용 Python 3.11 ZIP](packaging/AXI-2499ce2.zip) · [사용법](docs/offline/READINESS.md) · [시험 기록](reports/51902524088/summary.md) · [자동 검사](https://github.com/hibi89/AXI/actions/runs/51902524088)

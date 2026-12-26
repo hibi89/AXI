@@ -1,8 +1,18 @@
 # 통신이 끊기기 전 확인할 것
 
-[연구용 ZIP](../../packaging/AXI-2499ce2.zip)과 [현재 인수 조건](ACCEPTANCE.md) · [모델 조회 시험](../../reports/51902524088/summary.md) · [대화 점검 시험](../../reports/51901574236/summary.md) · [대화 시험](../../reports/51899851116/summary.md) · [문서 재확인 시험](../../reports/51898898185/summary.md) · [항목 검색 시험](../../reports/51897613969/summary.md) · [단절 점검 시험](../../reports/51896547495/summary.md)
+[연구용 ZIP](../../packaging/AXI-1c5f2cf.zip)과 [현재 인수 조건](ACCEPTANCE.md) · [통합 점검 시험](../../reports/51903438361/summary.md) · [모델 조회 시험](../../reports/51902524088/summary.md) · [대화 점검 시험](../../reports/51901574236/summary.md) · [대화 시험](../../reports/51899851116/summary.md) · [문서 재확인 시험](../../reports/51898898185/summary.md) · [항목 검색 시험](../../reports/51897613969/summary.md) · [단절 점검 시험](../../reports/51896547495/summary.md)
 
 현재 패키지는 Windows용 Python 3.11과 tkinter가 준비된 PC에서 사용한다. ZIP에 Python, Ollama, 모델 파일은 포함하지 않는다. 모델을 사용하지 않는 계산과 검색은 모델 서버가 없어도 실행할 수 있다.
+
+## 통합 점검부터 실행한다
+
+압축을 푼 폴더에서 `python -I axi.pyz kit-check`로 시작한다. 기본 작업 5개를 검사하고 모델 서버에는 연결하지 않는다. 모델을 설치했다면 아래 3절에서 확인한 pin을 사용해 `python -I axi.pyz kit-check --model MODEL_ID`를 실행한다. 작업대의 로컬 대화에서도 모델을 고르고 통합 점검을 누를 수 있다.
+
+- BASIC_ONLY는 모델 없이 기본 작업을 통과한 상태다. 화면이 없으면 명령줄에서 사용할 수 있다.
+- PROBES_PASS는 지정한 모델로 일반 계산, 출처를 포함한 문서 답변, 대조 질문 및 두 가지 대화를 통과한 상태다. 모델을 지정한 경우에만 표시된다.
+- HOLD이면 reason과 rows에서 중단 원인을 확인한다. NOT_RUN은 해당 질문을 실행하지 못했다는 뜻이다. 기본 작업 결과는 basic과 checks에서 별도 확인한다.
+
+통합 점검은 최대 7번 생성한다. 실제 망 분리, 재부팅, 복원은 아래 절차로 따로 확인한다. [통합 점검 조건](kit-v1.md)을 참고한다.
 
 ## 1. 연결 없이 쓸 파일을 준비한다
 

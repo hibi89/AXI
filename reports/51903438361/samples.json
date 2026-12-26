@@ -1,0 +1,160 @@
+{
+  "run": 51903438361,
+  "source": "1c5f2cf734ded83b45212923b8c7f7a4bb9fb1d5",
+  "commit": "6fd543ded554a3ba525e426ce3d3dc33a0ec7a5a",
+  "zip": "2aeae9fa41a13845974bcf67fb289972e8770ea513b30ae165567648e7b71f7a",
+  "samples": [
+    {
+      "runner": "ubuntu-24.04",
+      "job": 160472001509,
+      "passed": 268,
+      "skipped": 29,
+      "seconds": 82.529,
+      "gui": false,
+      "packaged": {
+        "runtime": {
+          "python": "3.11.18",
+          "sqlite": "3.45.1",
+          "database": "PASS",
+          "desktop": "NO_LOCAL_DISPLAY"
+        },
+        "results": {
+          "basic": [
+            "BASIC_ONLY",
+            0,
+            0,
+            0,
+            "NOT_RUN",
+            null
+          ],
+          "ok": [
+            "PROBES_PASS",
+            7,
+            2,
+            4,
+            "PASS",
+            null
+          ],
+          "absent": [
+            "HOLD",
+            0,
+            0,
+            0,
+            "NOT_RUN",
+            "unavailable"
+          ],
+          "wrong": [
+            "HOLD",
+            7,
+            1,
+            4,
+            "PASS",
+            "answer_or_source_mismatch"
+          ],
+          "switch": [
+            "HOLD",
+            2,
+            2,
+            0,
+            "NOT_RUN",
+            "model_pin_mismatch"
+          ],
+          "drop": [
+            "HOLD",
+            5,
+            2,
+            1,
+            "PASS",
+            "unavailable"
+          ],
+          "blind": [
+            "HOLD",
+            7,
+            2,
+            4,
+            "MISS",
+            "control_inconclusive"
+          ]
+        },
+        "stub": true,
+        "real_model": "NOT_RUN"
+      }
+    },
+    {
+      "runner": "windows-2022",
+      "job": 160472001658,
+      "passed": 297,
+      "skipped": 0,
+      "seconds": 306.93,
+      "gui": true,
+      "packaged": {
+        "runtime": {
+          "python": "3.11.9",
+          "sqlite": "3.45.1",
+          "database": "PASS",
+          "desktop": "PASS"
+        },
+        "results": {
+          "basic": [
+            "BASIC_ONLY",
+            0,
+            0,
+            0,
+            "NOT_RUN",
+            null
+          ],
+          "ok": [
+            "PROBES_PASS",
+            7,
+            2,
+            4,
+            "PASS",
+            null
+          ],
+          "absent": [
+            "HOLD",
+            0,
+            0,
+            0,
+            "NOT_RUN",
+            "unavailable"
+          ],
+          "wrong": [
+            "HOLD",
+            7,
+            1,
+            4,
+            "PASS",
+            "answer_or_source_mismatch"
+          ],
+          "switch": [
+            "HOLD",
+            2,
+            2,
+            0,
+            "NOT_RUN",
+            "model_pin_mismatch"
+          ],
+          "drop": [
+            "HOLD",
+            5,
+            2,
+            1,
+            "PASS",
+            "unavailable"
+          ],
+          "blind": [
+            "HOLD",
+            7,
+            2,
+            4,
+            "MISS",
+            "control_inconclusive"
+          ]
+        },
+        "stub": true,
+        "real_model": "NOT_RUN"
+      }
+    }
+  ]
+}
