@@ -12,6 +12,8 @@ from axi.model import offline_ask
 
 def wire(data, mode):
     body = json.dumps(data).encode()
+    if mode == "broken":
+        return wire(data, "chunked")[:-5]
     if mode == "chunked":
         return (b"HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n"
                 + b"%x\r\n" % len(body) + body + b"\r\n0\r\n\r\n")
@@ -65,13 +67,13 @@ class InterruptedAnswer(unittest.TestCase):
                 self.assertEqual(check, dict(self.base, rechecked=True))
         print("MODEL_DROP", json.dumps(dict(stage=stage, mode=mode, docs=docs, requests=len(requests),
               status=result["status"], reason=result.get("reason"), calls=result["model_calls"])), flush=True)
-        expected = stage if mode in ("short", "cut") else 3
+        expected = stage if mode in ("short", "cut", "broken") else 3
         self.assertEqual(requests, [("GET","/api/tags"), ("POST","/api/generate"), ("GET","/api/tags")][:expected])
         self.assertEqual(result["model_calls"], int(expected >= 2))
         return result
 
     def test_partial(self):
-        for stage, mode in [(1,"short"), (2,"short"), (3,"short"), (2,"cut")]:
+        for stage, mode in [(1,"short"), (2,"short"), (3,"short"), (2,"cut"), (2,"broken")]:
             with self.subTest(stage=stage, mode=mode):
                 result = self.probe(stage, mode)
                 self.assertEqual(result["status"], "EXCERPTS")

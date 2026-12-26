@@ -65,6 +65,8 @@ python -I axi.pyz ask --text first.txt --text second.txt --question "회의실 1
 python -I axi.pyz ask --text first.txt --text second.txt --question "회의실 1 예약 시간" --recheck INPUT_RECEIPT
 ```
 
+모델 응답이 예고한 길이보다 짧거나 청크 전송 중 끊기면 truncated_response가 표시된다. EXCERPTS이면 모델 답변 없이 원문과 파일명, 줄 번호를 확인할 수 있다. 자료가 없으면 HOLD로 보류한다. 아래 확인값으로 재조회할 때는 모델을 호출하지 않는다.
+
 INPUT_RECEIPT 자리에 첫 결과의 input_receipt를 넣는다. 파일 내용 전체와 순서, 질문이 같으면 rechecked가 true다. 위치나 파일명은 달라도 된다. 줄바꿈과 UTF-8 서명 변경도 내용 변경에 해당한다. 누락, 불일치, 읽기 오류는 보류하고 이전 확인값을 유지한다. 새 결과가 필요하면 의도한 변경인지 먼저 확인하고 --recheck를 빼서 새로 조회한다.
 
 확인값은 입력을 대조하는 용도다. 소유자, 작성자, 이전 답의 진위나 변경 이력을 인증하지 않는다. 짧은 질문과 자료는 추측할 수 있으므로 확인값도 공개하지 않는다. AXI는 질문과 문서 사본을 원장에 남기지 않는다. 파일과 확인값은 별도로 백업한다.

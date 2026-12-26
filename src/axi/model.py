@@ -26,12 +26,26 @@ def _identity(name):
     return target, expected
 
 
+def _read_response(reply):
+    # A bounded HTTPResponse.read may return early at EOF without raising.
+    # Snapshot the length before read mutates it. Chunked and close-delimited
+    # bodies have no declared length and use the parser's own framing.
+    expected = getattr(reply, "length", None)
+    try:
+        raw = reply.read(1048577)
+    except http.client.IncompleteRead as exc:
+        raise ModelError("truncated_response") from exc
+    if type(expected) is int and len(raw) <= 1048576 and len(raw) < expected:
+        raise ModelError("truncated_response")
+    return raw
+
+
 def _inventory(timeout):
     client = http.client.HTTPConnection("127.0.0.1", 11434, timeout=timeout)
     try:
         client.request("GET", "/api/tags")
         reply = client.getresponse()
-        raw = reply.read(1048577)
+        raw = _read_response(reply)
         if len(raw) > 1048576:
             raise ModelError("inventory_too_large")
         if reply.status != 200:
@@ -107,7 +121,7 @@ def request(payload, timeout):
         client.request("POST", "/api/generate", canonical(payload).encode(),
                        {"Content-Type": "application/json"})
         reply = client.getresponse()
-        raw = reply.read(1048577)
+        raw = _read_response(reply)
         if len(raw) > 1048576:
             raise ModelError("oversize")
         if reply.status != 200:
