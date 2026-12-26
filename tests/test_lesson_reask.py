@@ -152,3 +152,10 @@ class AskAgain(unittest.TestCase):
     @unittest.skipUnless(sys.platform=="win32","Windows desktop")
     def test_again_window(self):
         exercise(self,mode="window")
+
+    def test_again_package(self):
+        exercise(self,("AXI-e3be818.zip","bcbd0b83d50fd2a125cc82817efe40d0e187b6d35bee24e2f96dfd0052d1d390"))
+
+    @unittest.skipUnless(sys.platform=="win32","Windows desktop")
+    def test_again_package_window(self):
+        exercise(self,("AXI-e3be818.zip","bcbd0b83d50fd2a125cc82817efe40d0e187b6d35bee24e2f96dfd0052d1d390"),mode="window")
