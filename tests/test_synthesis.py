@@ -200,6 +200,10 @@ class BranchTrial(RepairWorkspace):
         before = workspace_authority()
         with self.assertRaisesRegex(ValueError, "untested conditional arms: 1/2"):
             verify(self.node, 2, positive)
+        from axi.transform import CoverageHold
+        with self.assertRaises(CoverageHold) as held:
+            verify(self.node, 2, positive)
+        self.assertEqual((held.exception.missing, held.exception.total), (1, 2))
         self.assertEqual(before, workspace_authority())
         self.assertEqual(search(self.node)[-1]["status"], "draft")
         with self.assertRaises(ValueError):

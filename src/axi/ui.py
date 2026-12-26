@@ -597,6 +597,7 @@ class ExperienceManager:
 
     def handle(self, action):
         from .registry import verify, change
+        from .transform import CoverageHold
         from .node import write_package
         if not self.item:
             return
@@ -675,11 +676,10 @@ class ExperienceManager:
                                 else "불일치 · 버전 격리 및 자동 사용 중단")
             if action == "export":
                 messagebox.showinfo("노드 내보내기", result["file"], parent=self.win)
+        except CoverageHold as exc:
+            self.status.set(f"검증 보류 · 미실행 분기 {exc.missing}/{exc.total}개 · 양쪽 경로를 확인할 입력을 추가하세요.")
         except Exception as exc:
-            if action == "verify" and isinstance(exc, ValueError) and str(exc).startswith("untested conditional arms:"):
-                self.status.set("검증 보류 · 조건식의 양쪽 결과를 모두 실행할 입력을 추가하세요.")
-            else:
-                self.status.set("처리 보류   ·   " + type(exc).__name__)
+            self.status.set("처리 보류   ·   " + type(exc).__name__)
 
 
 def backup_dialog(window, *, restore=False):

@@ -308,6 +308,13 @@ def require_regressions(db, node, version):
                 "new counterexamples require a newly verified draft")
 
 
+class CoverageHold(ValueError):
+    """Incomplete evidence. Retain the draft and return only coverage counts."""
+    def __init__(self, missing, total):
+        self.missing, self.total = missing, total
+        super().__init__(f"untested conditional arms: {missing}/{total}")
+
+
 class _RepairCheck(Program):
     """Record actual visits to conditional arms during the ordinary scoring pass."""
     def __init__(self, text):
@@ -359,10 +366,8 @@ def verify(db, body, probes, *, started=None):
     synthesized = "synthesis" in body
     program = (_RepairCheck if synthesized else Program)(body["plan"]["expression"])
     count, errors = score(program, probes)
-    if synthesized and not errors:
-        require(not program.pending,
-                f"untested conditional arms: {len(program.pending)}/{program.arms} · "
-                "실행되지 않은 조건 분기가 있습니다. 각 분기를 실행할 검증 입력을 추가하세요.")
+    if synthesized and not errors and program.pending:
+        raise CoverageHold(len(program.pending), program.arms)
     result = "validated" if count == len(probes) else "quarantined"
     evidence = dict(checker=EVALUATOR, passed=count, n=len(probes), errors=errors,
                     suite_digest=digest(probes), version_digest=digest(body), regressions=matched)
