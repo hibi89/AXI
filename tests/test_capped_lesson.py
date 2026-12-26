@@ -123,3 +123,38 @@ class CappedLesson(unittest.TestCase):
     @unittest.skipUnless(sys.platform=="win32","Windows desktop")
     def test_cap_window(self):
         exercise(self,mode="window")
+
+    def test_zip_ceiling(self):
+        exercise(self,("AXI-314404f.zip","81cd3a865ac2d109753982e7dd254170aae4299273c340a5c77472319883e632"))
+
+    @unittest.skipUnless(sys.platform=="win32","Windows desktop")
+    def test_zip_ceiling_tk(self):
+        exercise(self,("AXI-314404f.zip","81cd3a865ac2d109753982e7dd254170aae4299273c340a5c77472319883e632"),mode="window")
+
+    def test_zip_ceiling_cli(self):
+        import json
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            target = unpack(self,root,"AXI-314404f.zip","81cd3a865ac2d109753982e7dd254170aae4299273c340a5c77472319883e632")
+            spec = json.loads((root/"fixtures/cart.json").read_bytes())
+            examples = [[dict(prices=xs,discount=k),y] for xs,k,y in
+                        [([12,8],3,17),([1],4,0),([9,5,1],3,12),([50011],3,50000)]]
+            spec["case"] = examples[0][0]
+            spec["objective"] = spec["requirements"][0]["text"] = "Synthetic net after discount capped at 50000"
+            (root/"lesson.json").write_text(json.dumps(spec),encoding="utf8")
+            (root/"pairs.json").write_text(json.dumps(examples),encoding="utf8")
+
+            def call(code,*args):
+                p = subprocess.run([sys.executable,"-I",str(target),"experience","induce",
+                                    "--spec","lesson.json","--examples","pairs.json",*args],
+                                   cwd=root,capture_output=True,timeout=20)
+                self.assertEqual(p.returncode,code,p.stderr[-600:])
+                return json.loads(p.stdout)
+
+            self.assertEqual(call(3)["status"],"HOLD")
+            proposal = call(0,"--ceiling","50000")
+            self.assertEqual(proposal["status"],"PROPOSED")
+            proof = proposal["evidence"]
+            self.assertEqual(call(3,"--ceiling","49999","--approve",proof)["status"],"HOLD")
+            result = call(0,"--ceiling","50000","--approve",proof)
+            self.assertEqual((result["status"],result["version"]),("DRAFT",1))
