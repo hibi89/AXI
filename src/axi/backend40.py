@@ -199,6 +199,8 @@ def run(root, mode, model_name, arm, source, repeats=3, seed=42, provider=Ollama
                    model_identity_verified=bool(session.weights and not session.hold and len(measured) == len(rows)))
     if arm_label:
         summary["groups"] = {k: group_stats([r for r in rows if r["arm"] == k]) for k in choices}
+    if mode == "model" and arm == "compare":
+        summary["paired_vs_B0"] = {k: paired_costs(rows, k) for k in choices if k != "B0"}
     publish(directory, "summary.md", ("# Backend40 public diagnostics\n\n" + canonical(summary)).encode())
     return summary
 
@@ -215,3 +217,43 @@ def group_stats(rows):
         values = [c[field] for c in calls]
         result[field] = sum(values) if measured and None not in values else None
     return result
+
+
+def paired_costs(rows, arm):
+    """Public exact-match diagnostics. Failed attempts remain in both costs."""
+    indexed = {"B0": {}, arm: {}}
+    for row in rows:
+        if row["arm"] in indexed:
+            group = indexed[row["arm"]]
+            key = (row["split"], row["id"], row["rep"])
+            require(key not in group, "duplicate pair")
+            group[key] = row
+    base, trial = indexed["B0"], indexed[arm]
+    require(base.keys() == trial.keys() and base, "unmatched pair")
+    pairs = [(a, trial[k]) for k, a in base.items()
+             if "NOT_RUN" not in (a["status"], trial[k]["status"])]
+    out = dict(planned=len(base), observed=len(pairs), missing=len(base)-len(pairs),
+               both_pass=0, gained=0, lost=0, both_failed=0, fewer_calls_slower=0,
+               median_delta_ns=None, savings=None)
+    for a, b in pairs:
+        outcome = {(True, True): "both_pass", (False, True): "gained",
+                   (True, False): "lost", (False, False): "both_failed"}
+        out[outcome[a["status"] == "PASS", b["status"] == "PASS"]] += 1
+        if len(b["usage"]) < len(a["usage"]) and b["wall_ns"] > a["wall_ns"]:
+            out["fewer_calls_slower"] += 1
+    if out["missing"]:
+        return out
+    out["median_delta_ns"] = statistics.median(b["wall_ns"]-a["wall_ns"] for a, b in pairs)
+    out["savings"] = {}
+    for field in ("wall_ns", "calls", "prompt_tokens", "eval_tokens"):
+        def total(group):
+            if field == "wall_ns":
+                return sum(r["wall_ns"] for r in group.values())
+            calls = [c for r in group.values() for c in r["usage"]]
+            if field == "calls":
+                return len(calls)
+            counts = [c[field] for c in calls]
+            return None if None in counts else sum(counts)
+        before, after = total(base), total(trial)
+        out["savings"][field] = (None if not before or after is None else (before-after)/before)
+    return out

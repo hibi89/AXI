@@ -78,6 +78,9 @@ class Session(unittest.TestCase):
         self.assertIsNone(rows[0]["candidate_hash"])
         self.assertFalse(rows[0]["usage"][0]["identity_verified"])
         self.assertEqual(result["counts"]["NOT_RUN"], 239)
+        for comparison in result["paired_vs_B0"].values():
+            self.assertEqual(comparison["missing"], 40)
+            self.assertIsNone(comparison["savings"])
 
     def test_pin_disagreement_prevents_all_generations(self):
         with patch("axi.model.http.client.HTTPConnection") as connection:
@@ -113,4 +116,9 @@ class Session(unittest.TestCase):
         self.assertGreater(summary["counts"]["FAILED"], 0)
         self.assertEqual(summary["counts"]["NOT_RUN"], 0)
         self.assertEqual(len(summary["groups"]), 6)
+        self.assertEqual(len(summary["paired_vs_B0"]), 5)
+        for comparison in summary["paired_vs_B0"].values():
+            self.assertEqual(comparison["observed"], 40)
+            self.assertEqual(comparison["savings"]["calls"], 0)
+            self.assertIsNone(comparison["savings"]["eval_tokens"])
         self.assertTrue(all(r["usage"][0]["weights"] == ITEM for r in self.results(summary)))
