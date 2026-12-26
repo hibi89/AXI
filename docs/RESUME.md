@@ -7,7 +7,7 @@
 dev/axi-v1에서 개발을 멈췄다. windows-2022 513건 통과·1건 생략, ubuntu-24.04 437건 통과·77건 생략. [20시 10분 인계](RESUME_2010.md)와 [21시 점검](REVIEW_2100.md)은 당시 기준이다.
 
 1. 최신 원격 HEAD와 [인계](../HANDOFF.md), [지침](../AGENTS.md), [설계](FINAL_BLUEPRINT.md), [클라우드 절차](CLOUD_RUNBOOK.md)를 확인한다. 사용자 PC에서 개발하거나 시험하지 않는다.
-2. 기존 [복구 실행](https://github.com/hibi89/AXI/actions/runs/51951347549)을 확인하고 R4부터 진행한다. 소스와 패키지의 검사 생략 항목을 구분한다.
+2. [이전 ZIP의 60분 복구 시험](../reports/51951347549/endurance.md)을 확인했다. 다음 개발은 R4 통합 후보와 [공개 시험](FIRST_MISSION.md)으로 시작한다. 소스와 패키지의 검사 생략 항목을 구분한다.
 3. SHA-256은 `8c49dce09eac00e8ca8883f1894513a7f79ea14dc1238b50cada80f13b664b25`다. 실행 안내와 해시를 대조한다. 이전 [휴대 폴더 기준본](../reports/51953550425/summary.md)은 실행 판정 수정 전이다. 이전 환경을 복원할 때 원본과 작업 폴더를 분리한다.
 
 ## 연구용 ZIP을 다시 확인하는 방법

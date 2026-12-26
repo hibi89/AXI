@@ -1,0 +1,20 @@
+{
+  "run": 51951347549,
+  "job": 160623877135,
+  "source": "74589a88711af6d044e15fc5c626fc0338e4218f",
+  "zip": "AXI-ebd2a12.zip",
+  "sha256": "82efdd734348220091c6c27d321aa46a657011004448afcc577ab0c6d2bee643",
+  "stats": {
+    "cycles": 64,
+    "median_ms": 79,
+    "p95_ms": 109,
+    "max_ms": 172
+  },
+  "measurement_log": [
+    "2026-12-26T13:16:50.3491359Z CHAIN_ROW {\"phase\": 0, \"elapsed\": 901.141, \"ms\": [109.0, 78.0, 94.0, 94.0, 94.0, 78.0, 78.0, 78.0, 78.0, 62.0, 78.0, 78.0, 78.0, 93.0, 94.0, 78.0], \"bytes\": 104214, \"files\": 53, \"state\": \"EVALUATING\", \"file\": false, \"completed\": 1, \"cycles\": 16, \"audit\": \"CLEAN\"}",
+    "2026-12-26T13:31:53.5616062Z CHAIN_ROW {\"phase\": 1, \"elapsed\": 901.969, \"ms\": [94.0, 94.0, 78.0, 62.0, 109.0, 78.0, 78.0, 93.0, 78.0, 78.0, 78.0, 78.0, 78.0, 78.0, 93.0, 94.0], \"bytes\": 162124, \"files\": 104, \"state\": \"EVALUATING\", \"file\": true, \"completed\": 1, \"cycles\": 16, \"audit\": \"CLEAN\"}",
+    "2026-12-26T13:46:58.0312697Z CHAIN_ROW {\"phase\": 2, \"elapsed\": 902.875, \"ms\": [94.0, 94.0, 79.0, 78.0, 79.0, 94.0, 78.0, 94.0, 78.0, 94.0, 78.0, 94.0, 62.0, 79.0, 94.0, 94.0], \"bytes\": 220033, \"files\": 155, \"state\": \"EVALUATING\", \"file\": true, \"completed\": 1, \"cycles\": 16, \"audit\": \"CLEAN\"}",
+    "2026-12-26T14:02:04.2494999Z CHAIN_ROW {\"phase\": 3, \"elapsed\": 904.063, \"ms\": [109.0, 78.0, 93.0, 125.0, 94.0, 78.0, 78.0, 78.0, 125.0, 78.0, 93.0, 94.0, 78.0, 172.0, 93.0, 94.0], \"bytes\": 277942, \"files\": 206, \"state\": \"EVALUATING\", \"file\": true, \"completed\": 1, \"cycles\": 16, \"audit\": \"CLEAN\"}",
+    "2026-12-26T14:02:06.4086252Z CHAIN_FINAL {\"restores\": 4, \"revoked\": true, \"audit\": \"HOLD\", \"reason\": \"revoked_dependency\"}"
+  ]
+}

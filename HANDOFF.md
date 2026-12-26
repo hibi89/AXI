@@ -1,3 +1,9 @@
+## 2026-12-26 23:03 KST · 기존 Windows 복구 시험 최종 확인
+
+[60분 복구 결과](reports/51951347549/endurance.md) · [완성 설계도](docs/ULTIMATE_BLUEPRINT.md) · [첫 통합 시험](docs/FIRST_MISSION.md)
+
+기존 AXI-ebd2a12.zip의 네 지점 강제 종료·복원과 64주기 검사를 확인했다. 최종 철회 후 예상한 경고 1건과 보류를 확인했다. 이 결과를 AXI-c2ad53a.zip이나 목표 장치에 적용하지 않는다. 다음 개발은 R4 증거 통합과 공개 8개 입력의 두 실행 경로 비교부터 진행한다.
+
 ## 2026-12-26 23:00 KST · 최종 목적물 설계와 첫 통합 시험
 
 [완성 설계도](docs/ULTIMATE_BLUEPRINT.md) · [첫 통합 시험](docs/FIRST_MISSION.md) · [공개 사례 8건](docs/settlement_cases.v1.json) · [개발 순서](docs/NEXT_STEPS.md)

@@ -22,7 +22,7 @@
 |월일 시각|실험과 구현|실행 번호|
 |---|---|---|
 |12-26 저녁|[사전 판정과 실제 실행 일치](../reports/51955560403/summary.md)|[51955560403](https://github.com/hibi89/AXI/actions/runs/51955560403)|
-|12-26 저녁|[강제 종료 네 지점과 사본 복구 · 단기 시험](../reports/51951347549/summary.md)|[51951347549](https://github.com/hibi89/AXI/actions/runs/51951347549)|
+|12-26 저녁|[강제 종료 네 지점 · 단기](../reports/51951347549/summary.md) · [60분 복구](../reports/51951347549/endurance.md)|[51951347549](https://github.com/hibi89/AXI/actions/runs/51951347549)|
 |12-26 저녁|[ZIP에서 Windows 휴대 폴더 만들기](../reports/51953550425/summary.md)|[51953550425](https://github.com/hibi89/AXI/actions/runs/51953550425)|
 |12-26 저녁|[오프라인 재고 중복 제거와 합계](../reports/51952858411/summary.md)|[51952858411](https://github.com/hibi89/AXI/actions/runs/51952858411)|
 |12-26 저녁|[경험 목록 질의 비용](../reports/51951971799/summary.md)|[51951971799](https://github.com/hibi89/AXI/actions/runs/51951971799)|
