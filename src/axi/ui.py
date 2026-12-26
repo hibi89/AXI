@@ -18,6 +18,110 @@ TEAL = "#00655b"
 
 
 
+
+class LocalChat:
+    def __init__(self, desk):
+        from tkinter.scrolledtext import ScrolledText
+        self.desk = desk
+        self.chat = self.pending = self.timer = None
+        win = self.win = tk.Toplevel(desk.window)
+        win.title("AXI   /   로컬 대화")
+        win.geometry("760x620")
+        win.minsize(580, 460)
+        win.bind("<Destroy>", self.destroyed)
+        panel = ttk.Frame(win, padding=16)
+        panel.pack(fill="both", expand=True)
+        ttk.Label(panel, text="로컬 대화", font=("Segoe UI", 16, "bold")).pack(anchor="w")
+        ttk.Label(panel, text="최근 문답 최대 8쌍을 이 PC의 Ollama로 보냅니다. AXI는 대화를 파일로 저장하지 않습니다.",
+                  wraplength=530).pack(anchor="w", pady=6)
+        header = ttk.Frame(panel)
+        header.pack(fill="x", pady=5)
+        ttk.Label(header, text="설치한 모델 ID").pack(side="left")
+        self.model = ttk.Entry(header)
+        self.model.pack(side="left", fill="x", expand=True, padx=8)
+        self.reset = ttk.Button(header, text="대화 지우기", command=self.clear)
+        self.reset.pack(side="right")
+        self.status = tk.StringVar(value="외부 연결이 없는 로컬 모델인지 확인한 뒤 시작하세요.")
+        ttk.Label(panel, textvariable=self.status, wraplength=530).pack(side="bottom", anchor="w", pady=4)
+        row = ttk.Frame(panel)
+        row.pack(side="bottom", fill="x", pady=(8, 0))
+        self.send_button = ttk.Button(row, text="보내기", command=self.send)
+        self.send_button.pack(side="right", padx=(6, 0))
+        self.question = tk.Text(row, height=3, wrap="word", font=("Segoe UI", 11))
+        self.question.pack(fill="x", expand=True)
+        self.question.bind("<Control-Return>", self.send)
+        self.out = ScrolledText(panel, wrap="word", state="disabled", font=("Segoe UI", 11), padx=12, pady=8)
+        self.out.pack(fill="both", expand=True)
+        self.out.tag_configure("speaker", foreground=TEAL, font=("Segoe UI", 10, "bold"))
+        self.model.focus_set()
+
+    def destroyed(self, event):
+        if event.widget != self.win:
+            return
+        if self.timer is not None:
+            self.win.after_cancel(self.timer)
+            self.timer = None
+        if self.chat:
+            self.chat.clear(close=True)
+        if self.pending:
+            self.pending.cancel()
+
+    def clear(self):
+        if self.chat:
+            self.chat.clear(close=True)
+        self.chat = None
+        self.model.configure(state="normal")
+        self.question.delete("1.0", "end")
+        self.out.configure(state="normal")
+        self.out.delete("1.0", "end")
+        self.out.configure(state="disabled")
+        self.status.set("새 대화입니다. 이전 문답은 다음 요청에 포함되지 않습니다.")
+
+    def send(self, event=None):
+        from .model import Conversation
+        question = self.question.get("1.0", "end-1c").strip()
+        model = self.model.get().strip()
+        if self.pending or not model or not 0 < len(question) <= 2048:
+            self.status.set("모델 ID와 1~2048자의 질문을 입력하세요.")
+            return "break"
+        if not self.chat:
+            if not messagebox.askyesno("로컬 대화 시작",
+                    "현재 질문과 이 창의 최근 문답을 로컬 Ollama에 보냅니다. 서버는 별도로 기록할 수 있습니다. "
+                    "대화를 시작할까요?", parent=self.win, default="no"):
+                return "break"
+            self.chat = Conversation(model)
+            self.model.configure(state="disabled")
+        self.status.set("답변을 기다리고 있습니다.")
+        for w in (self.send_button, self.reset, self.question):
+            w.configure(state="disabled")
+        self.pending = self.desk.worker.submit(self.chat.send, question)
+        self.timer = self.win.after(80, self.poll)
+        return "break"
+
+    def poll(self):
+        self.timer = None
+        if not self.pending.done():
+            self.timer = self.win.after(80, self.poll)
+            return
+        pending, self.pending = self.pending, None
+        for w in (self.send_button, self.reset, self.question):
+            w.configure(state="normal")
+        result = pending.result()
+        if result["status"] != "MODEL_DRAFT":
+            self.status.set("보류 · " + result["reason"] + " · 실패한 문답은 제외했습니다. 모델을 바꾸려면 대화를 지우세요.")
+            return
+        question = self.question.get("1.0", "end-1c").strip()
+        self.question.delete("1.0", "end")
+        self.out.configure(state="normal")
+        for name, text in (("나", question), ("AXI · 모델 초안", result["answer"])):
+            self.out.insert("end", name+"\n", "speaker")
+            self.out.insert("end", text+"\n\n", ())
+        self.out.configure(state="disabled")
+        self.out.see("end")
+        self.status.set(f"이전 문답 {result['prior_pairs']}쌍 전달 · 오래된 문답 {result['omitted']}쌍 제외 · Ctrl+Enter 전송")
+        self.question.focus_set()
+
+
 class OfflineQuestions:
     def __init__(self, desk):
         self.desk = desk
@@ -201,6 +305,8 @@ class Desk:
         tk.Label(top, text="●   로컬 실행   ·   합성 데이터", fg="#82efcf", bg=INK).pack(side="right")
         self.questions = ttk.Button(top, text="오프라인 질문", command=lambda: OfflineQuestions(self))
         self.questions.pack(side="left", padx=16)
+        self.chat_button = ttk.Button(top, text="로컬 대화", command=lambda: LocalChat(self))
+        self.chat_button.pack(side="left")
         self.status = tk.StringVar(value="작업 명세 JSON을 열어 검토한 후 실행하세요.")
         tk.Label(window, textvariable=self.status, anchor="w", bg=PAPER, fg=TEAL, padx=20,
                  pady=10).pack(side="bottom", fill="x")

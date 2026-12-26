@@ -71,6 +71,49 @@ def automatic(run_id, fallback=""):
     return execute(run_id, choose, select_model=select)
 
 
+
+def chat_loop(model):
+    from .model import Conversation
+    chat = Conversation(model)
+    interactive = sys.stdin.isatty() and sys.stdout.isatty()
+    held = False
+    try:
+        if interactive:
+            print("로컬 대화 · 한 줄씩 입력하세요. /clear 대화 지우기 · /exit 종료")
+        while True:
+            if interactive:
+                print("나 > ", end="", flush=True)
+            line = sys.stdin.readline(2050)
+            if not line:
+                break
+            if len(line) == 2050 and not line.endswith("\n"):
+                while line and not line.endswith("\n"):
+                    line = sys.stdin.readline(2050)
+                result = dict(status="HOLD", reason="question_limit")
+            else:
+                question = line.rstrip("\r\n")
+                if question == "/exit":
+                    break
+                if question == "/clear":
+                    chat.clear()
+                    result = dict(status="CLEARED")
+                else:
+                    result = chat.send(question)
+            held |= result["status"] == "HOLD"
+            if interactive:
+                if result.get("omitted"):
+                    print(f"이전 문답 {result['omitted']}쌍 제외")
+                print("AXI 초안 > " + result["answer"] if "answer" in result else
+                      "보류 · " + result["reason"] if "reason" in result else "대화를 지웠습니다.")
+            else:
+                print(json.dumps(result), flush=True)
+    except KeyboardInterrupt:
+        return 130
+    finally:
+        chat.clear(close=True)
+    return 3 if held else 0
+
+
 def main(argv=None):
     cli = argparse.ArgumentParser(prog="axi")
     commands = cli.add_subparsers(dest="command", required=True)
@@ -98,6 +141,7 @@ def main(argv=None):
     inspect = commands.add_parser("inspect-export")
     inspect.add_argument("file", type=Path)
     inspect.add_argument("--spec", type=Path)
+    commands.add_parser("chat").add_argument("--model", required=True)
     commands.add_parser("offline-check").add_argument("--model", default="")
     ask = commands.add_parser("ask")
     ask.add_argument("--question")
@@ -218,6 +262,8 @@ def main(argv=None):
     revoke.add_argument("version", type=int)
     args = cli.parse_args(argv)
     try:
+        if args.command == "chat":
+            return chat_loop(args.model)
         if args.command == "offline-check":
             from .model import offline_check
             result = offline_check(args.model)
