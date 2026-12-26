@@ -1,3 +1,11 @@
+## 2026-12-26 09:49 KST · 설치 모델 확인과 오프라인 분야 도구
+
+[연구용 ZIP](packaging/AXI-deb8a0c.zip) · [실행 방법](packaging/OFFLINE.md) · [모델 검사와 S01–S20 검증 범위](reports/51873074595/summary.md)
+
+소스 deb8a0caf8df6ee3937b8dd0abad23c5a3d5d41f, 보관 0c1b4e5aa02076402974739aea50e7be0c9b5f62. Python 3.11 필요. 모델 설치 목록과 재시도 시점의 동일성을 확인한다. 로컬 서버에서 제공한 메타데이터에 의존한다. 모델 추론과 목표 하드웨어 성능은 미검증이다.
+
+먼저 `python -I axi.pyz doctor --model ID`로 준비 상태를 확인한다. 모델 미설치 시 내려받지 않는다. 다음 연구는 실행 간 모델 고정과 실패 복구, 입력 규모에 따른 비용 비교다. 아래는 과거 상태다.
+
 ## 2026-12-26 09:46 KST · 네 분야 회귀 시험과 표 저장
 
 [연구용 ZIP](packaging/AXI-a03d73b.zip) · [실행 방법](packaging/OFFLINE.md) · [수정 전후](reports/51872671384/summary.md)

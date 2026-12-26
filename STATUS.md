@@ -1,3 +1,11 @@
+## 2026-12-26 09:49 KST · 설치 모델 확인과 오프라인 분야 도구
+
+[연구용 ZIP](packaging/AXI-deb8a0c.zip) · [실행 방법](packaging/OFFLINE.md) · [모델 검사와 S01–S20 검증 범위](reports/51873074595/summary.md)
+
+소스 deb8a0caf8df6ee3937b8dd0abad23c5a3d5d41f, 보관 0c1b4e5aa02076402974739aea50e7be0c9b5f62. Python 3.11 필요. 모델 설치 목록과 재시도 시점의 동일성을 확인한다. 로컬 서버에서 제공한 메타데이터에 의존한다. 모델 추론과 목표 하드웨어 성능은 미검증이다.
+
+[Windows Server 2022](https://github.com/hibi89/AXI/actions/runs/51873074595/job/160374623500) 97건 통과. [Ubuntu 24.04](https://github.com/hibi89/AXI/actions/runs/51873074595/job/160374623865) 91건 통과, 데스크톱 4건과 PowerShell 2건 생략. 두 환경 모두 실제 서버 확인은 unavailable, 추론은 NOT_RUN이었다. 임시 모의 서버 시험은 양쪽에서 통과했다.
+
 ## 2026-12-26 09:46 KST · 네 분야 회귀 시험과 표 저장
 
 [연구용 ZIP](packaging/AXI-a03d73b.zip) · [실행 방법](packaging/OFFLINE.md) · [수정 전후](reports/51872671384/summary.md)
