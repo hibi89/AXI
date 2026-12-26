@@ -45,6 +45,8 @@ class WorkspaceAuthority(unittest.TestCase):
         self.assertEqual(self.cli("authority")["authority"], self.key)
         os.chdir(self.copy)
         self.assertEqual(self.cli("authority", code=3)["reason"], "workspace_moved")
+        audit = self.cli("audit", code=3)
+        self.assertEqual(audit["issues"][0]["code"], "workspace_moved")
         self.cli("restore", "--authority", self.key, code=2)
         self.cli("restore", "--authority", "0"*64, "--approve", code=3)
         self.cli("authority", "--enroll-existing", code=3)
@@ -88,3 +90,27 @@ class WorkspaceAuthority(unittest.TestCase):
             report(self.run_id)
         self.assertEqual(workspace_authority(enroll=True)["generation"], 1)
         self.assertEqual(report(self.run_id), self.original)
+
+    @unittest.skipUnless(os.name == "nt" or os.environ.get("DISPLAY"), "requires desktop")
+    def test_restore_menu(self):
+        from unittest.mock import patch
+        from axi.ui import Desk, tk
+        os.chdir(self.copy)
+        window = tk.Tk()
+        self.addCleanup(window.destroy)
+        desk = Desk(window)
+        self.assertIn("복원", desk.status.get())
+        with patch("axi.ui.simpledialog.askstring", return_value=self.key), \
+                patch("axi.ui.messagebox.askyesno", return_value=False):
+            desk.transfer_menu.invoke(1)
+        self.assertFalse(desk.queue.get_children())
+        with patch("axi.ui.simpledialog.askstring", return_value="0"*64), \
+                patch("axi.ui.messagebox.askyesno", return_value=True):
+            desk.transfer_menu.invoke(1)
+        self.assertIn("일치하지", desk.status.get())
+        with patch("axi.ui.simpledialog.askstring", return_value=self.key), \
+                patch("axi.ui.messagebox.askyesno", return_value=True):
+            desk.transfer_menu.invoke(1)
+        self.assertIn(self.run_id, desk.queue.get_children())
+        desk.transfer_menu.invoke(0)
+        self.assertIn(workspace_authority()["authority"], desk.view.get("1.0", "end"))

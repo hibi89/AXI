@@ -66,6 +66,8 @@ def local_version(ref):
     try:
         db.execute("PRAGMA query_only=ON")
         db.execute("BEGIN")
+        from .storage import check_workspace
+        check_workspace(db)
         table = "assets" if asset else "versions"
         if not db.execute("SELECT name FROM sqlite_master WHERE type='table' AND name=?", (table,)).fetchone():
             return None

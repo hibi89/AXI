@@ -9,7 +9,7 @@ from tkinter import filedialog, ttk, messagebox, simpledialog
 from .__main__ import solve
 from .node import Container, MAX_SIZE, bounded
 from .registry import search
-from .storage import execute, ledger, report, submit, control
+from .storage import execute, ledger, report, submit, control, RestoreHold, workspace_authority
 from .task import parse, require
 
 INK = "#131b29"
@@ -81,12 +81,52 @@ class Desk:
                              ("노드 검사", self.inspect), ("실험 비교", self.compare), ("기록 내보내기", self.export_run)]:
             self.buttons[name] = ttk.Button(tools, text=name, command=lambda f=action: self.guard(f))
             self.buttons[name].pack(side="left", padx=3)
-        self.refresh()
+        bar_menu = tk.Menu(window)
+        self.transfer_menu = tk.Menu(bar_menu, tearoff=False)
+        for label, method in [("권한 확인값 표시", self.authority), ("사본 복원 승인", self.restore),
+                              ("구버전 원본 등록", self.enroll)]:
+            self.transfer_menu.add_command(label=label, command=lambda fn=method: self.guard(fn))
+        bar_menu.add_cascade(label="작업공간", menu=self.transfer_menu)
+        window.configure(menu=bar_menu)
+        self.guard(self.refresh)
+
+    def authority(self):
+        require(self.pending is None, "active worker")
+        self.show(workspace_authority())
+        self.status.set("최신 확인값을 백업과 별도로 보관하세요. 권한 변경 후에는 새 값을 확인하세요.")
+
+    def restore(self):
+        require(self.pending is None, "active worker")
+        value = simpledialog.askstring("사본 복원", "신뢰하는 원본에서 별도로 보관한 최신 권한 확인값을 입력하세요.",
+                                       parent=self.window)
+        if value and messagebox.askyesno("사본 복원 승인",
+                "파일 해시와 최신 승인·철회 내역을 확인했나요? 이 위치에서 작업을 허용합니다.",
+                parent=self.window, default="no"):
+            result = workspace_authority(expected=value.strip())
+            self.refresh()
+            self.show(result)
+            self.status.set("복원 완료   ·   새 확인값을 별도로 보관하세요.")
+
+    def enroll(self):
+        require(self.pending is None, "active worker")
+        if messagebox.askyesno("구버전 원본 등록",
+                "현재 폴더가 신뢰하는 구버전 원본이고 권한이 최신인가요? 백업 사본에서는 등록하지 마세요.",
+                parent=self.window, default="no"):
+            result = workspace_authority(enroll=True)
+            self.refresh()
+            self.show(result)
+            self.status.set("원본 등록 완료   ·   확인값을 별도로 보관하세요.")
 
     def guard(self, action):
         try:
             action()
-
+        except RestoreHold as exc:
+            reasons = {"legacy_enrollment_required": "작업공간 메뉴에서 신뢰하는 구버전 원본만 등록하세요.",
+                       "workspace_moved": "작업공간 메뉴에서 최신 확인값으로 사본 복원을 승인하세요.",
+                       "authority_mismatch": "권한이 일치하지 않습니다. 최신 원본과 철회 내역을 확인하세요.",
+                       "already_bound": "이미 승인된 작업공간입니다.",
+                       "already_enrolled": "이미 등록된 원장입니다. 사본은 복원 승인이 필요합니다."}
+            self.status.set("보류   ·   " + reasons.get(str(exc), "작업공간 확인이 필요합니다."))
         except Exception as exc:
             self.status.set("처리 보류   ·   " + type(exc).__name__ + "   ·   상태와 입력을 확인하세요.")
 

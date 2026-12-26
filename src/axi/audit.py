@@ -7,7 +7,7 @@ from .assets import today, PATTERN
 from .backend import KEYS
 from .graph import graph, schedule
 from .task import digest, parse
-from .storage import matches
+from .storage import matches, check_workspace, RestoreHold
 from .node import Container, bounded, MAX_SIZE, resolve
 
 
@@ -26,7 +26,10 @@ def inspect_store():
         db.execute("PRAGMA query_only=ON")
         db.execute("BEGIN")
         try:
+            check_workspace(db)
             return audit(db, root)
+        except RestoreHold as exc:
+            return {"status": "HOLD", "issues": [{"code": str(exc), "subject": "ledger"}]}
         except (TypeError, KeyError, RecursionError, ValueError, sqlite3.DatabaseError):
             return {"status": "HOLD", "issues": [{"code": "invalid_store", "subject": "ledger"}]}
     finally:

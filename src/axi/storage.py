@@ -148,14 +148,18 @@ def _authority(db, binding):
     return h.hexdigest()
 
 
+def check_workspace(db):
+    binding = _binding(db)
+    if not binding:
+        raise RestoreHold("legacy_enrollment_required")
+    if binding[1] != _location():
+        raise RestoreHold("workspace_moved")
+
+
 @contextmanager
 def ledger():
     with _store() as db:
-        binding = _binding(db)
-        if not binding:
-            raise RestoreHold("legacy_enrollment_required")
-        if binding[1] != _location():
-            raise RestoreHold("workspace_moved")
+        check_workspace(db)
         yield db
 
 
