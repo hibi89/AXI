@@ -20,6 +20,25 @@ Windows 11 Pro, GTX 1050 Ti 4GB, RAM 16GB, Python 3.11, 로컬 Ollama Qwen3-4B-I
 - [구현·검증 큐](docs/IMPLEMENTATION_PLAN.md) — 기능 단위, 의존성, 인수시험
 - [AGENTS](AGENTS.md) · [HANDOFF](HANDOFF.md) · [STATUS](STATUS.md)
 
-## 상태
+## 개발 브랜치의 현재 상태
+
+Python 3.11 기반 연구용 실행본이 있다. [최신 검증 기록](STATUS.md)에서 사용 중인 ZIP과 소스 버전을 대조할 수 있다. 실험은 공개 가능한 합성 입력으로 진행했다. 독립 검수, 실제 로컬 모델 비교, GTX 1050 Ti 4GB 환경의 인수 시험은 남아 있다.
+
+### 오프라인으로 처음 실행하기
+
+1. [실행 안내](packaging/OFFLINE.md)에 따라 해당 버전 압축본의 SHA-256을 확인하고 새 폴더에 푼다. Windows 작업대는 Python 3.11의 tkinter가 필요하다.
+2. 압축을 푼 폴더에서 `python -I axi.pyz doctor`와 `python -I axi.pyz ui`를 실행한다.
+3. **자동 선택**을 켜고 모델 ID를 비워 둔다. **명세 열기**로 `fixtures/settlement.json`을 선택한 뒤 **실행**과 **결과**를 누른다. 중복 제거 후 합계는 150이다.
+4. `fixtures/frontend.table.json`을 실행하면 **표 저장**으로 HTML을 내보낼 수 있다. `fixtures/research.evidence.json`은 출처 간 주장이 달라 보류되는 예제다.
+
+기존 작업공간은 [원장 이동과 복원 절차](docs/COLD_RESTORE.md)를 먼저 확인한다. 처음 등록할 때 원본과 백업을 구별해야 한다. 새 모델 후보는 별도 검증과 사용자 승격이 필요하다.
+
+### 연구 기록
+
+- [정산 실행 비용과 입력 규모](reports/51875056182/summary.md)
+- [자동 선택과 명시적 모델 경로](reports/51875724721/summary.md)
+- [승인 변경과 백업 복원](reports/51874551724/summary.md)
+
+## 최초 설계 시점의 상태
 2026-12-25 KST. P0 설계 v1.1 기준선. AXI 신규 구현 0/20 SWU, 제품 검증 0건, 실기기 및 모델 비교 NOT_RUN. GPT-6.3 Astra급은 연구 목표, 실증된 능력 아님. 개인 연구 전용, 유료 API·공개 배포·타 저장소 변경은 범위 밖.
 

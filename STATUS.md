@@ -1,3 +1,11 @@
+## 2026-12-26 10:14 KST · 자동 실행 경로
+
+[연구용 ZIP](packaging/AXI-20e2fd5.zip) · [사용법](packaging/OFFLINE.md) · [이전 원장과 사본 복원](docs/COLD_RESTORE.md) · [경로 비교와 원시 기록](reports/51875724721/summary.md)
+
+소스 20e2fd5e2b8ed6e5c7e0026b5dcd48e4dacc8674, 보관 3ef8d873e046631772fa0944b22396c5995ddcca. 작업대 기본 실행과 CLI의 run ID --auto는 정산 규칙 또는 승인된 계산식을 우선한다. 공개 정산 40건은 자동 실행에서 생성 요청 0회로 모의 어댑터와 같은 결과를 냈다. 실제 모델 성능과 비용 절감은 미검증이다.
+
+Windows Server 2022 123건 통과. Ubuntu 24.04 114건 통과·9건 생략. 실제 로컬 모델과 목표 GPU, 장시간 운전, 비공개 미지 과제 및 독립 검수는 미실시다.
+
 ## 2026-12-26 10:08 KST · 입력 규모별 정산 비용과 체크포인트 복사
 
 [연구용 ZIP](packaging/AXI-494f34e.zip) · [사용법](packaging/OFFLINE.md) · [복원](docs/COLD_RESTORE.md) · [비교 실험과 원시 기록](reports/51875056182/summary.md)
