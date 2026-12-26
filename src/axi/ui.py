@@ -311,9 +311,17 @@ class OfflineQuestions:
         self.model.pack(side="left", expand=True, fill="x")
         self.names = tk.StringVar(value="선택한 문서 없음")
         ttk.Label(box, textvariable=self.names, wraplength=550).pack(anchor="w", pady=6)
-        self.question = tk.Text(box, height=4, wrap="word", font=("Segoe UI", 11))
+        self.question = tk.Text(box, height=3, wrap="word", font=("Segoe UI", 11))
         self.question.pack(fill="x")
         self.question.focus_set()
+        stock = ttk.Frame(box)
+        stock.pack(fill="x", pady=(6,0))
+        ttk.Label(stock, text="수량 합산 시에만   고유 번호 열").pack(side="left")
+        self.key_col = ttk.Entry(stock, width=12)
+        self.key_col.pack(side="left", padx=6)
+        ttk.Label(stock, text="단위 열").pack(side="left")
+        self.unit_col = ttk.Entry(stock, width=12)
+        self.unit_col.pack(side="left", padx=6)
         proof = ttk.Frame(box)
         proof.pack(fill="x", pady=(8, 0))
         ttk.Label(proof, text="문서 확인값").pack(side="left")
@@ -336,6 +344,9 @@ class OfflineQuestions:
             self.show("문서는 최대 8개입니다. 이전 선택을 유지합니다.")
             return
         self.files = tuple(files)
+        if not self.files:
+            for field in (self.key_col, self.unit_col):
+                field.delete(0,"end")
         labels = [f"문서 {n} · {Path(f).name}" for n, f in enumerate(self.files, 1)]
         self.names.set("   ".join(labels) or "선택한 문서 없음")
         if self.has_table():
@@ -358,6 +369,12 @@ class OfflineQuestions:
         self.out.insert("end", text)
         self.out.configure(state="disabled")
 
+    def stock_fields(self):
+        values = self.key_col.get().strip(), self.unit_col.get().strip()
+        if not any(values):
+            return {}
+        return dict(total_by=values[0], unit_column=values[1])
+
     def send(self):
         from .model import offline_ask
         question = self.question.get("1.0", "end-1c").strip()
@@ -365,13 +382,13 @@ class OfflineQuestions:
         if not question or len(question) > 2048 or len(self.files) > 8:
             self.show("질문은 1~2048자, 문서는 최대 8개입니다.")
             return
-        if self.has_table():
+        if self.has_table() or self.stock_fields():
             model = ""
         if model and not messagebox.askyesno("이 PC의 모델 사용",
                 "질문과 일치하는 발췌를 이 PC의 Ollama에 보냅니다. 로컬 전용 설정을 확인했나요?",
                 parent=self.win, default="no"):
             return
-        self.start(offline_ask, question, self.files, model)
+        self.start(offline_ask, question, self.files, model, **self.stock_fields())
 
     def verify_sources(self):
         from .model import offline_ask
@@ -380,7 +397,7 @@ class OfflineQuestions:
         if not question or len(question) > 2048 or len(self.files) > 8:
             self.show("질문은 1~2048자, 문서는 최대 8개입니다.")
             return
-        self.start(offline_ask, question, self.files, recheck=proof)
+        self.start(offline_ask, question, self.files, recheck=proof, **self.stock_fields())
 
     def diagnose(self):
         from .model import offline_check
@@ -394,7 +411,7 @@ class OfflineQuestions:
     def start(self, operation, *args, **kwargs):
         self.show("처리 중…")
         for w in (self.ask, self.check, self.choose, self.add, self.clear, self.question, self.model,
-                  self.receipt, self.recheck):
+                  self.receipt, self.recheck, self.key_col, self.unit_col):
             w.configure(state="disabled")
         self.pending = self.desk.worker.submit(operation, *args, **kwargs)
         self.win.after(80, self.poll)
@@ -404,7 +421,7 @@ class OfflineQuestions:
             self.win.after(80, self.poll)
             return
         for w in (self.ask, self.check, self.choose, self.add, self.clear, self.question, self.model,
-                  self.receipt, self.recheck):
+                  self.receipt, self.recheck, self.key_col, self.unit_col):
             w.configure(state="normal")
         try:
             data = self.pending.result()
@@ -424,7 +441,14 @@ class OfflineQuestions:
             lines.append("이 점검으로 기기의 외부망 차단 여부는 확인할 수 없습니다.")
             self.show("\n".join(lines))
             return
-        hints = {**_model_wait, "mixed_sources": "표와 일반 문서를 따로 선택하세요.",
+        hints = {**_model_wait,
+                 "stock_columns": "합산하려면 같은 구조의 표에서 고유 번호·단위·수량을 서로 다른 열로 지정하세요. 일반 조회는 두 칸을 비우세요.",
+                 "stock_identity": "빈 번호나 양끝에 공백이 있는 번호가 있습니다.",
+                 "stock_changed": "같은 번호의 행 내용이 다릅니다. 사본과 원본을 대조하세요.",
+                 "stock_unit": "일치한 행의 단위가 비었거나 서로 다릅니다. 단위 조건을 추가하세요.",
+                 "stock_quantity": "수량은 0 또는 0으로 시작하지 않는 12자리 이내 정수여야 합니다.",
+                 "stock_limit": "고유 번호가 2만 개를 넘었습니다.",
+                 "mixed_sources": "표와 일반 문서를 따로 선택하세요.",
                  "table_query": "표 질문 예시   품목=손전등 & 창고=동쪽 -> 수량",
                  "table_columns": "모든 표에 필요한 열이 있는지 확인하세요.",
                  "table_format": "표 형식 오류 · UTF-8, 고유한 열 이름, 각 행의 열 수와 길이를 확인하세요.",
@@ -453,7 +477,10 @@ class OfflineQuestions:
             lines.append(f"일치한 행 {data['matches']}개 · 서로 다른 값마다 첫 행 표시")
         if data.get("more_values"):
             lines.append("서로 다른 값 중 처음 5개만 표시합니다.")
-        if data["status"] == "LOCAL_VALUE":
+        if data["status"] == "LOCAL_TOTAL":
+            lines.extend([f"합계  {data['total']} {data['unit']}  ·  모델 호출 없음",
+                          f"고유 행 {data['unique']}개 · 중복 제외 {data['duplicates']}개 · 처음 5건까지 원문 표시"])
+        elif data["status"] == "LOCAL_VALUE":
             lines.extend(["문서에 적힌 값 · 모델 호출 없음", data["answer"]])
         elif data.get("answer"):
             lines.extend(["모델 초안 · 내용을 직접 확인하세요.", data["answer"]])

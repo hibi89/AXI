@@ -161,6 +161,8 @@ def main(argv=None):
     ask.add_argument("--recheck", metavar="INPUT_RECEIPT")
     ask.add_argument("--text", type=Path, action="append", default=[])
     ask.add_argument("--model", default="")
+    ask.add_argument("--total-by", metavar="ID_COLUMN")
+    ask.add_argument("--unit-column", metavar="UNIT_COLUMN")
     doctor = commands.add_parser("doctor")
     doctor.add_argument("--model")
     doctor.add_argument("--gpu", action="store_true")
@@ -341,7 +343,8 @@ def main(argv=None):
         if args.command == "ask":
             from .model import offline_ask
             question = args.question if args.question is not None else sys.stdin.readline(2049)
-            result = offline_ask(question.rstrip("\r\n"), args.text, args.model, recheck=args.recheck)
+            result = offline_ask(question.rstrip("\r\n"), args.text, args.model, recheck=args.recheck,
+                                 total_by=args.total_by, unit_column=args.unit_column)
             print(json.dumps(result, ensure_ascii=not sys.stdout.isatty()))
             return 3 if result["status"] == "HOLD" else 0
         if args.command == "snapshot":

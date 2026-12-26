@@ -383,7 +383,7 @@ class _Records:
         return dict(status="LOCAL_VALUE", answer=next(iter(self.values)), sources=[1], **common)
 
 
-def offline_ask(question, documents=(), model="", *, recheck=None):
+def offline_ask(question, documents=(), model="", *, recheck=None, total_by=None, unit_column=None):
     """Bind the question and ordered document bytes to a portable, local receipt."""
     import hashlib
     from pathlib import Path
@@ -400,6 +400,11 @@ def offline_ask(question, documents=(), model="", *, recheck=None):
             return hold("documents_required")
     require(type(question) is str and 0 < len(question.strip()) <= 2048
             and len(documents) <= 8, "question or document limit")
+    stock = total_by is not None or unit_column is not None
+    if stock and (not documents or any(type(k) is not str or not 0 < len(k) <= 480
+                                      or k.strip() != k or not k.isprintable()
+                                      for k in (total_by, unit_column))):
+        return hold("stock_columns")
     sources = []
     try:
         for filename in documents:
@@ -418,16 +423,72 @@ def offline_ask(question, documents=(), model="", *, recheck=None):
     else:
         receipt = digest(["offline-inputs.v1", question, [hashlib.sha256(raw).hexdigest()
                                                         for _, raw in sources]])
+    if stock:
+        if not table:
+            return hold("mixed_sources")
+        receipt = digest(["stock-total.v1", total_by, unit_column, receipt])
     if recheck is not None and recheck != receipt:
         return hold("inputs_changed")
-    result = (_table_answer(question, sources) if table else
+    result = (_table_answer(question, sources, total_by, unit_column) if table else
               _answer(question, sources, "" if recheck is not None else model))
     if sources:
         result.update(input_receipt=receipt, rechecked=recheck is not None)
     return result
 
 
-def _table_answer(question, sources):
+class _Stock:
+    """An optional, explicit inventory count. Never interpret cells as expressions."""
+
+    def __init__(self, identity, unit, target):
+        self.identity, self.unit, self.target = identity, unit, target
+        self.schema = None
+        self.keys = {}
+        self.total = self.count = self.duplicates = 0
+        self.label = None
+        self.refs = []
+
+    def bind(self, header):
+        fields = {self.identity, self.unit, self.target}
+        if len(fields) != 3 or not fields <= set(header):
+            return "stock_columns"
+        if self.schema is not None and self.schema != set(header):
+            return "stock_columns"
+        self.schema = set(header)
+        self.key_col, self.unit_col, self.qty_col = (
+            header.index(k) for k in (self.identity, self.unit, self.target))
+        self.order = sorted(range(len(header)), key=header.__getitem__)
+
+    def add(self, row, selected, index, path, line, raw, header_text):
+        from .task import digest
+        key = row[self.key_col]
+        if not key or key.strip() != key:
+            return "stock_identity"
+        signature = digest([row[i] for i in self.order])
+        if key in self.keys:
+            if self.keys[key] != signature:
+                return "stock_changed"
+            if selected:
+                self.duplicates += 1
+            return
+        if len(self.keys) >= 20000:
+            return "stock_limit"
+        self.keys[key] = signature
+        if not selected:
+            return
+        unit, amount = row[self.unit_col], row[self.qty_col]
+        if not unit or unit.strip() != unit or (self.label is not None and unit != self.label):
+            return "stock_unit"
+        if not re.fullmatch(r"0|[1-9][0-9]{0,11}", amount):
+            return "stock_quantity"
+        self.label = unit
+        self.total += int(amount)
+        self.count += 1
+        if len(self.refs) < 5:
+            self.refs.append(dict(id=len(self.refs)+1, document=index, file=path.name,
+                                  line=line, column=1, text=raw, header=header_text))
+
+
+def _table_answer(question, sources, total_by=None, unit_column=None):
     """Exact lookup over a restricted UTF-8 CSV/TSV subset, without generation."""
     import csv
     import io
@@ -451,6 +512,7 @@ def _table_answer(question, sources):
     if not target or "&" in target or "=" in target or len(filters) > 8:
         return hold("table_query")
 
+    stock = _Stock(total_by, unit_column, target) if total_by is not None else None
     refs, seen, count = [], set(), 0
     try:
         for index, (path, content) in enumerate(sources, 1):
@@ -475,12 +537,22 @@ def _table_answer(question, sources):
                     header, header_text = row, raw
                     if target not in header or not filters.keys() <= set(header):
                         return hold("table_columns")
+                    if stock:
+                        error = stock.bind(header)
+                        if error:
+                            return hold(error)
                     checks = [(header.index(k), v) for k, v in filters.items()]
                     first, wanted = checks.pop()
                     output = header.index(target)
                     continue
                 if len(row) != len(header):
                     return hold("table_format")
+                if stock:
+                    selected = row[first] == wanted and all(row[i] == v for i,v in checks)
+                    error = stock.add(row, selected, index, path, line, raw, header_text)
+                    if error:
+                        return hold(error)
+                    continue
                 if row[first] != wanted or (checks and any(row[i] != v for i, v in checks)):
                     continue
                 answer = row[output]
@@ -496,6 +568,9 @@ def _table_answer(question, sources):
                                          line=line, column=1, text=raw, header=header_text))
     except (UnicodeError, csv.Error):
         return hold("table_format")
+    if stock and stock.count:
+        return dict(status="LOCAL_TOTAL", model_calls=0, total=stock.total, unit=stock.label,
+                    unique=stock.count, duplicates=stock.duplicates, excerpts=stock.refs)
     if not count:
         return hold("key_not_found")
     common = dict(excerpts=refs, matches=count, model_calls=0, more_values=len(seen) > 5)
