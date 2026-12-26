@@ -1,3 +1,9 @@
+## 2026-12-26 16:01 KST · S18·S19·S20 · 동명 문서의 인용과 선택 순서
+
+[Python 3.11 ZIP](packaging/AXI-fd66b97.zip) · [이전 ZIP과 비교](reports/51912129029/summary.md) · [Actions](https://github.com/hibi89/AXI/actions/runs/51912129029)
+
+소스 fd66b970ef92870e2f72c9f619ea797fbd28f96f, 패키지 및 시험 66f71afefd37d597b7b765045a44d7909dd4c53f. ubuntu-24.04 305건 통과·32건 생략, windows-2022 336건 통과·1건 생략. 여러 문서에서 일반 문장을 찾을 때 발췌 번호와 문서 선택 순번을 구별한다. 작업대에서 다른 폴더의 문서를 이어 붙일 수 있다. 다음 검사는 [버전과 적용 조건이 있는 오프라인 연구 자료](docs/offline/research-scope-v2.md)다. 실제 모델, 물리적 망 분리, GTX 1050 Ti와 USB 실기기 검사는 남아 있다.
+
 ## 2026-12-26 15:52 KST · S12·S16·S20 · 로컬 모델 전송 중단과 원문 유지
 
 [Python 3.11 ZIP](packaging/AXI-ccfabab.zip) · [결함 및 재시험](reports/51911194685/summary.md) · [Actions](https://github.com/hibi89/AXI/actions/runs/51911194685)

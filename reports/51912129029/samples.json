@@ -1,0 +1,123 @@
+{
+  "source": "fd66b970ef92870e2f72c9f619ea797fbd28f96f",
+  "commit": "66f71afefd37d597b7b765045a44d7909dd4c53f",
+  "zip": "8812313b9bbee97330816785a508ac995ef65d9afe138b511e74516984e0921c",
+  "samples": {
+    "source": [
+      {
+        "id": 160498969271,
+        "runner": "windows-2022",
+        "tests": 336,
+        "seconds": 357.118,
+        "skipped": 1,
+        "passed": 335,
+        "mapping": [
+          {
+            "rank": [
+              2,
+              1
+            ],
+            "cited": 2,
+            "reversed": "inputs_changed",
+            "rechecked": true
+          }
+        ],
+        "packaged": [],
+        "desktop": true,
+        "sameZip": true,
+        "hosted": true
+      },
+      {
+        "id": 160498969404,
+        "runner": "ubuntu-24.04",
+        "tests": 336,
+        "seconds": 87.163,
+        "skipped": 32,
+        "passed": 304,
+        "mapping": [
+          {
+            "rank": [
+              2,
+              1
+            ],
+            "cited": 2,
+            "reversed": "inputs_changed",
+            "rechecked": true
+          }
+        ],
+        "packaged": [],
+        "desktop": false,
+        "sameZip": true,
+        "hosted": true
+      }
+    ],
+    "bundle": [
+      {
+        "id": 160499611548,
+        "runner": "ubuntu-24.04",
+        "tests": 337,
+        "seconds": 130.807,
+        "skipped": 32,
+        "passed": 305,
+        "mapping": [
+          {
+            "rank": [
+              2,
+              1
+            ],
+            "cited": 2,
+            "reversed": "inputs_changed",
+            "rechecked": true
+          }
+        ],
+        "packaged": [
+          {
+            "locations": [
+              1,
+              2
+            ],
+            "receipt": true,
+            "reversed": "inputs_changed",
+            "processes": 5
+          }
+        ],
+        "desktop": false,
+        "sameZip": true,
+        "hosted": true
+      },
+      {
+        "id": 160499611789,
+        "runner": "windows-2022",
+        "tests": 337,
+        "seconds": 315.469,
+        "skipped": 1,
+        "passed": 336,
+        "mapping": [
+          {
+            "rank": [
+              2,
+              1
+            ],
+            "cited": 2,
+            "reversed": "inputs_changed",
+            "rechecked": true
+          }
+        ],
+        "packaged": [
+          {
+            "locations": [
+              1,
+              2
+            ],
+            "receipt": true,
+            "reversed": "inputs_changed",
+            "processes": 5
+          }
+        ],
+        "desktop": true,
+        "sameZip": true,
+        "hosted": true
+      }
+    ]
+  }
+}
