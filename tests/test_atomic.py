@@ -81,3 +81,30 @@ class Atomic(unittest.TestCase):
                 db.execute("DROP TRIGGER stop_copy")
             retry = operate(Namespace(file=package, run_id=run, op="run", resume=True))
             self.assertEqual(retry["events"][-1]["detail"]["artifact"], expected)
+
+    def test_atomic_corruption_and_partial_change(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.addCleanup(os.chdir, Path.cwd())
+        os.chdir(tmp.name)
+        task = synthetic()
+        source = submit(task)
+        execute(source, solve_settlement)
+        node = extract(source, "compact.v2")["node"]
+        verify(node, 1)
+        change(node, 1, "promote", "integrity test")
+        package = Path(write_package(node)["file"])
+        def run():
+            return operate(Namespace(file=package, run_id=submit(task), op="run"))
+        original = run()["run_id"]
+        with ledger() as db:
+            db.execute("UPDATE checkpoints SET value='[123]' WHERE run=? AND name='single'", (original,))
+        with self.assertRaisesRegex(ValueError, "corrupt previous checkpoint"):
+            run()
+        task["case"]["rows"][-1]["cents"] = 75
+        changed = run()
+        self.assertEqual(changed["events"][-1]["detail"]["artifact"],
+                         digest(dict(status="OK", count=2, total_cents=175)))
+        steps = changed["events"][-2]["detail"]["steps"]
+        self.assertFalse(any(s.get("atomic_copy") for s in steps))
+        self.assertEqual([s["name"] for s in steps if s["reused_run"]], ["key"])
