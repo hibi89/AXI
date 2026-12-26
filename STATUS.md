@@ -1,3 +1,9 @@
+## 2026-12-26 21:57 KST · 정적 검토에서 제어 흐름 두 규칙 추가
+
+[검증 ZIP](packaging/AXI-1106d49.zip) · [검사와 한계](reports/51949634088/summary.md)
+
+소스 1106d495958c769f8f99328a13e802b757b5a70c, 패키지 4ac65c5030a9d52166a2e5d6dbea859996ceed7c. windows-2022 491건 통과·1건 생략, ubuntu-24.04 420건 통과·72건 생략. 기존 검토는 유지하고 선택형 흐름 검토에서 40개 합성 예제의 줄과 규칙을 대조했다.
+
 ## 2026-12-26 21:45 KST · Windows 설치 수정과 Pocket 및 상한 탐색 통합
 
 [검증 ZIP](packaging/AXI-4872bbd.zip) · [검사와 한계](reports/51948591874/summary.md)

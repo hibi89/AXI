@@ -1,0 +1,658 @@
+{
+ "zip": "7be7623712c53e1e86ccec5029f1cc9ffbdb556f3924a67f9b3dd38dbab64e14",
+ "results": [
+  {
+   "head": "1106d495958c769f8f99328a13e802b757b5a70c",
+   "run": 51949151213,
+   "id": 160616906525,
+   "runner": "windows-2022",
+   "n": 489,
+   "passed": 488,
+   "skipped": 1,
+   "seconds": 350.313,
+   "omitted": [
+    "test_link (test_snapshot_copy.Copy.test_link) ... skipped 'symlink creation privileges vary'"
+   ]
+  },
+  {
+   "head": "1106d495958c769f8f99328a13e802b757b5a70c",
+   "run": 51949151213,
+   "id": 160616906723,
+   "runner": "ubuntu-24.04",
+   "n": 489,
+   "passed": 418,
+   "skipped": 71,
+   "seconds": 128.386,
+   "omitted": [
+    "test_desk (test_activity.Activity.test_desk) ... skipped 'requires desktop'",
+    "test_restore_menu (test_authority.WorkspaceAuthority.test_restore_menu) ... skipped 'requires desktop'",
+    "test_archive_window (test_boundary_lesson.BoundaryLesson.test_archive_window) ... skipped 'Windows desktop'",
+    "test_optional_window (test_boundary_lesson.BoundaryLesson.test_optional_window) ... skipped 'Windows desktop'",
+    "test_install (test_bundle.Bundle.test_install) ... skipped 'PowerShell 5.1 only'",
+    "test_cap_window (test_capped_lesson.CappedLesson.test_cap_window) ... skipped 'Windows desktop'",
+    "test_zip_ceiling_tk (test_capped_lesson.CappedLesson.test_zip_ceiling_tk) ... skipped 'Windows desktop'",
+    "test_check_archive (test_check_ui.CheckUI.test_check_archive) ... skipped 'Windows desktop'",
+    "test_check_source (test_check_ui.CheckUI.test_check_source) ... skipped 'Windows desktop'",
+    "test_window (test_conversation.Chat.test_window) ... skipped 'requires desktop'",
+    "test_feedback_ui (test_counterexample.Feedback.test_feedback_ui) ... skipped 'requires desktop'",
+    "test_cart_lifecycle (test_desk.DeskTests.test_cart_lifecycle) ... skipped 'requires desktop'",
+    "test_native_flow (test_desk.DeskTests.test_native_flow) ... skipped 'requires desktop'",
+    "test_native_inflight_cancel (test_desk.DeskTests.test_native_inflight_cancel) ... skipped 'requires desktop'",
+    "test_save_table (test_desk.DeskTests.test_save_table) ... skipped 'requires desktop'",
+    "test_band_package_window (test_discount_band.BandRule.test_band_package_window) ... skipped 'Windows desktop'",
+    "test_band_window (test_discount_band.BandRule.test_band_window) ... skipped 'Windows desktop'",
+    "test_window_add (test_document_ordinal.Ordinal.test_window_add) ... skipped 'requires desktop'",
+    "test_hangul_window (test_envelope_wire.Envelope.test_hangul_window) ... skipped 'requires desktop'",
+    "test_exact_menu (test_exact.Exact.test_exact_menu) ... skipped 'requires desktop'",
+    "test_archive_choice (test_experience_lookup.Discovery.test_archive_choice) ... skipped 'Windows desktop'",
+    "test_explicit_choice (test_experience_lookup.Discovery.test_explicit_choice) ... skipped 'Windows desktop'",
+    "test_desk_follow (test_follow_workflow.FollowWorkflow.test_desk_follow) ... skipped 'requires desktop'",
+    "test_refresh (test_host_resources.Resources.test_refresh) ... skipped 'Windows desktop'",
+    "test_guess_package_window (test_inferred_cap.InferredCap.test_guess_package_window) ... skipped 'Windows desktop'",
+    "test_guess_window (test_inferred_cap.InferredCap.test_guess_window) ... skipped 'Windows desktop'",
+    "test_install_actual_zip (test_install_pocket.InstallPocket.test_install_actual_zip) ... skipped 'Windows PowerShell'",
+    "test_install_with_pocket (test_install_pocket.InstallPocket.test_install_with_pocket) ... skipped 'Windows PowerShell'",
+    "test_picker (test_inventory_picker.Inventory.test_picker) ... skipped 'requires desktop'",
+    "test_again_package_window (test_lesson_reask.AskAgain.test_again_package_window) ... skipped 'Windows desktop'",
+    "test_again_window (test_lesson_reask.AskAgain.test_again_window) ... skipped 'Windows desktop'",
+    "test_lesson_archive (test_lesson_ui.Lesson.test_lesson_archive) ... skipped 'Windows desktop'",
+    "test_lesson_source (test_lesson_ui.Lesson.test_lesson_source) ... skipped 'Windows desktop'",
+    "test_table_package_window (test_local_table.LocalTable.test_table_package_window) ... skipped 'Windows desktop'",
+    "test_table_window (test_local_table.LocalTable.test_table_window) ... skipped 'Windows desktop'",
+    "test_render (test_lookup.RecordLookup.test_render) ... skipped 'requires desktop'",
+    "test_diverse_window (test_native_questions.NativeQuestions.test_diverse_window) ... skipped 'Windows desktop'",
+    "test_fixed_menu_window (test_native_questions.NativeQuestions.test_fixed_menu_window) ... skipped 'Windows desktop'",
+    "test_window (test_node_preflight.NodeCheck.test_window) ... skipped 'requires desktop'",
+    "test_notice_desktop (test_notice.Review.test_notice_desktop) ... skipped 'Windows desktop'",
+    "test_notice_desktop_bundle (test_notice.Review.test_notice_desktop_bundle) ... skipped 'Windows desktop'",
+    "test_window (test_offline_ask.OfflineAsk.test_window) ... skipped 'requires desktop'",
+    "test_window (test_offline_kit.Kit.test_window) ... skipped 'requires desktop'",
+    "test_pipeline_menu (test_pipeline.Pipeline.test_pipeline_menu) ... skipped 'requires desktop'",
+    "test_resume_menu (test_pipeline.Pipeline.test_resume_menu) ... skipped 'requires desktop'",
+    "test_moved_runtime (test_portable_folder.PersonalFolder.test_moved_runtime) ... skipped 'Windows private runtime'",
+    "test_power_before_python (test_portable_powershell.BeforeLaunch.test_power_before_python) ... skipped 'Windows PowerShell'",
+    "test_constant_answer_tk (test_question_cost.Followup.test_constant_answer_tk) ... skipped 'Windows desktop'",
+    "test_followup_tk_bundle (test_question_cost.Followup.test_followup_tk_bundle) ... skipped 'Windows desktop'",
+    "test_navigation (test_queue.Queue.test_navigation) ... skipped 'requires desktop'",
+    "test_window_receipt (test_recheck.Recheck.test_window_receipt) ... skipped 'requires desktop'",
+    "test_pin_rejected_window (test_rejected_lesson.PinnedCase.test_pin_rejected_window) ... skipped 'Windows desktop'",
+    "test_zip_pin_tk (test_rejected_lesson.PinnedCase.test_zip_pin_tk) ... skipped 'Windows desktop'",
+    "test_compare_window (test_research_comparison.ResearchComparison.test_compare_window) ... skipped 'requires desktop'",
+    "test_retry_ui (test_retry_held.RetryHeld.test_retry_ui) ... skipped 'requires desktop'",
+    "test_manager (test_revalidate.Retest.test_manager) ... skipped 'requires desktop'",
+    "test_flow_window (test_review_flow.ReviewFlow.test_flow_window) ... skipped 'Windows desktop'",
+    "test_review_menu (test_review_research.ReviewResearch.test_review_menu) ... skipped 'requires desktop'",
+    "test_desktop (test_review_ui.ReviewFlow.test_desktop) ... skipped 'requires desktop'",
+    "test_desktop_lifetime (test_review_ui.ReviewFlow.test_desktop_lifetime) ... skipped 'requires desktop'",
+    "test_snapshot_ui (test_snapshot.Snapshots.test_snapshot_ui) ... skipped 'requires desktop'",
+    "test_window (test_snapshot_copy.Copy.test_window) ... skipped 'requires desktop'",
+    "test_assess_package_window (test_spec_assessment.SpecAssessment.test_assess_package_window) ... skipped 'Windows desktop'",
+    "test_assessment_window (test_spec_assessment.SpecAssessment.test_assessment_window) ... skipped 'Windows desktop'",
+    "test_workbench_reads (test_stream_read.StreamRead.test_workbench_reads) ... skipped 'requires desktop'",
+    "test_fixed_lesson (test_strict_bundle.StrictDoctor.test_fixed_lesson) ... skipped 'Windows desktop'",
+    "test_failed_suite_ui (test_synthesis.ConsecutiveRepair.test_failed_suite_ui) ... skipped 'requires desktop'",
+    "test_repair_ui (test_synthesis.Synthesis.test_repair_ui) ... skipped 'requires desktop'",
+    "test_roundtrip (test_upgrade.Upgrade.test_roundtrip) ... skipped 'Windows PowerShell upgrade'",
+    "test_session_upgrade (test_upgrade.Upgrade.test_session_upgrade) ... skipped 'Windows PowerShell upgrade'",
+    "test_transfer_upgrade (test_upgrade.Upgrade.test_transfer_upgrade) ... skipped 'Windows PowerShell upgrade'"
+   ]
+  },
+  {
+   "head": "4ac65c5030a9d52166a2e5d6dbea859996ceed7c",
+   "run": 51949634088,
+   "id": 160618416850,
+   "runner": "windows-2022",
+   "n": 492,
+   "passed": 491,
+   "skipped": 1,
+   "seconds": 591.106,
+   "omitted": [
+    "test_link (test_snapshot_copy.Copy.test_link) ... skipped 'symlink creation privileges vary'"
+   ]
+  },
+  {
+   "head": "4ac65c5030a9d52166a2e5d6dbea859996ceed7c",
+   "run": 51949634088,
+   "id": 160618417073,
+   "runner": "ubuntu-24.04",
+   "n": 492,
+   "passed": 420,
+   "skipped": 72,
+   "seconds": 131.916,
+   "omitted": [
+    "test_desk (test_activity.Activity.test_desk) ... skipped 'requires desktop'",
+    "test_restore_menu (test_authority.WorkspaceAuthority.test_restore_menu) ... skipped 'requires desktop'",
+    "test_archive_window (test_boundary_lesson.BoundaryLesson.test_archive_window) ... skipped 'Windows desktop'",
+    "test_optional_window (test_boundary_lesson.BoundaryLesson.test_optional_window) ... skipped 'Windows desktop'",
+    "test_install (test_bundle.Bundle.test_install) ... skipped 'PowerShell 5.1 only'",
+    "test_cap_window (test_capped_lesson.CappedLesson.test_cap_window) ... skipped 'Windows desktop'",
+    "test_zip_ceiling_tk (test_capped_lesson.CappedLesson.test_zip_ceiling_tk) ... skipped 'Windows desktop'",
+    "test_check_archive (test_check_ui.CheckUI.test_check_archive) ... skipped 'Windows desktop'",
+    "test_check_source (test_check_ui.CheckUI.test_check_source) ... skipped 'Windows desktop'",
+    "test_window (test_conversation.Chat.test_window) ... skipped 'requires desktop'",
+    "test_feedback_ui (test_counterexample.Feedback.test_feedback_ui) ... skipped 'requires desktop'",
+    "test_cart_lifecycle (test_desk.DeskTests.test_cart_lifecycle) ... skipped 'requires desktop'",
+    "test_native_flow (test_desk.DeskTests.test_native_flow) ... skipped 'requires desktop'",
+    "test_native_inflight_cancel (test_desk.DeskTests.test_native_inflight_cancel) ... skipped 'requires desktop'",
+    "test_save_table (test_desk.DeskTests.test_save_table) ... skipped 'requires desktop'",
+    "test_band_package_window (test_discount_band.BandRule.test_band_package_window) ... skipped 'Windows desktop'",
+    "test_band_window (test_discount_band.BandRule.test_band_window) ... skipped 'Windows desktop'",
+    "test_window_add (test_document_ordinal.Ordinal.test_window_add) ... skipped 'requires desktop'",
+    "test_hangul_window (test_envelope_wire.Envelope.test_hangul_window) ... skipped 'requires desktop'",
+    "test_exact_menu (test_exact.Exact.test_exact_menu) ... skipped 'requires desktop'",
+    "test_archive_choice (test_experience_lookup.Discovery.test_archive_choice) ... skipped 'Windows desktop'",
+    "test_explicit_choice (test_experience_lookup.Discovery.test_explicit_choice) ... skipped 'Windows desktop'",
+    "test_desk_follow (test_follow_workflow.FollowWorkflow.test_desk_follow) ... skipped 'requires desktop'",
+    "test_refresh (test_host_resources.Resources.test_refresh) ... skipped 'Windows desktop'",
+    "test_guess_package_window (test_inferred_cap.InferredCap.test_guess_package_window) ... skipped 'Windows desktop'",
+    "test_guess_window (test_inferred_cap.InferredCap.test_guess_window) ... skipped 'Windows desktop'",
+    "test_install_actual_zip (test_install_pocket.InstallPocket.test_install_actual_zip) ... skipped 'Windows PowerShell'",
+    "test_install_with_pocket (test_install_pocket.InstallPocket.test_install_with_pocket) ... skipped 'Windows PowerShell'",
+    "test_picker (test_inventory_picker.Inventory.test_picker) ... skipped 'requires desktop'",
+    "test_again_package_window (test_lesson_reask.AskAgain.test_again_package_window) ... skipped 'Windows desktop'",
+    "test_again_window (test_lesson_reask.AskAgain.test_again_window) ... skipped 'Windows desktop'",
+    "test_lesson_archive (test_lesson_ui.Lesson.test_lesson_archive) ... skipped 'Windows desktop'",
+    "test_lesson_source (test_lesson_ui.Lesson.test_lesson_source) ... skipped 'Windows desktop'",
+    "test_table_package_window (test_local_table.LocalTable.test_table_package_window) ... skipped 'Windows desktop'",
+    "test_table_window (test_local_table.LocalTable.test_table_window) ... skipped 'Windows desktop'",
+    "test_render (test_lookup.RecordLookup.test_render) ... skipped 'requires desktop'",
+    "test_diverse_window (test_native_questions.NativeQuestions.test_diverse_window) ... skipped 'Windows desktop'",
+    "test_fixed_menu_window (test_native_questions.NativeQuestions.test_fixed_menu_window) ... skipped 'Windows desktop'",
+    "test_window (test_node_preflight.NodeCheck.test_window) ... skipped 'requires desktop'",
+    "test_notice_desktop (test_notice.Review.test_notice_desktop) ... skipped 'Windows desktop'",
+    "test_notice_desktop_bundle (test_notice.Review.test_notice_desktop_bundle) ... skipped 'Windows desktop'",
+    "test_window (test_offline_ask.OfflineAsk.test_window) ... skipped 'requires desktop'",
+    "test_window (test_offline_kit.Kit.test_window) ... skipped 'requires desktop'",
+    "test_pipeline_menu (test_pipeline.Pipeline.test_pipeline_menu) ... skipped 'requires desktop'",
+    "test_resume_menu (test_pipeline.Pipeline.test_resume_menu) ... skipped 'requires desktop'",
+    "test_moved_runtime (test_portable_folder.PersonalFolder.test_moved_runtime) ... skipped 'Windows private runtime'",
+    "test_power_before_python (test_portable_powershell.BeforeLaunch.test_power_before_python) ... skipped 'Windows PowerShell'",
+    "test_constant_answer_tk (test_question_cost.Followup.test_constant_answer_tk) ... skipped 'Windows desktop'",
+    "test_followup_tk_bundle (test_question_cost.Followup.test_followup_tk_bundle) ... skipped 'Windows desktop'",
+    "test_navigation (test_queue.Queue.test_navigation) ... skipped 'requires desktop'",
+    "test_window_receipt (test_recheck.Recheck.test_window_receipt) ... skipped 'requires desktop'",
+    "test_pin_rejected_window (test_rejected_lesson.PinnedCase.test_pin_rejected_window) ... skipped 'Windows desktop'",
+    "test_zip_pin_tk (test_rejected_lesson.PinnedCase.test_zip_pin_tk) ... skipped 'Windows desktop'",
+    "test_compare_window (test_research_comparison.ResearchComparison.test_compare_window) ... skipped 'requires desktop'",
+    "test_retry_ui (test_retry_held.RetryHeld.test_retry_ui) ... skipped 'requires desktop'",
+    "test_manager (test_revalidate.Retest.test_manager) ... skipped 'requires desktop'",
+    "test_flow_package_window (test_review_flow.ReviewFlow.test_flow_package_window) ... skipped 'Windows desktop'",
+    "test_flow_window (test_review_flow.ReviewFlow.test_flow_window) ... skipped 'Windows desktop'",
+    "test_review_menu (test_review_research.ReviewResearch.test_review_menu) ... skipped 'requires desktop'",
+    "test_desktop (test_review_ui.ReviewFlow.test_desktop) ... skipped 'requires desktop'",
+    "test_desktop_lifetime (test_review_ui.ReviewFlow.test_desktop_lifetime) ... skipped 'requires desktop'",
+    "test_snapshot_ui (test_snapshot.Snapshots.test_snapshot_ui) ... skipped 'requires desktop'",
+    "test_window (test_snapshot_copy.Copy.test_window) ... skipped 'requires desktop'",
+    "test_assess_package_window (test_spec_assessment.SpecAssessment.test_assess_package_window) ... skipped 'Windows desktop'",
+    "test_assessment_window (test_spec_assessment.SpecAssessment.test_assessment_window) ... skipped 'Windows desktop'",
+    "test_workbench_reads (test_stream_read.StreamRead.test_workbench_reads) ... skipped 'requires desktop'",
+    "test_fixed_lesson (test_strict_bundle.StrictDoctor.test_fixed_lesson) ... skipped 'Windows desktop'",
+    "test_failed_suite_ui (test_synthesis.ConsecutiveRepair.test_failed_suite_ui) ... skipped 'requires desktop'",
+    "test_repair_ui (test_synthesis.Synthesis.test_repair_ui) ... skipped 'requires desktop'",
+    "test_roundtrip (test_upgrade.Upgrade.test_roundtrip) ... skipped 'Windows PowerShell upgrade'",
+    "test_session_upgrade (test_upgrade.Upgrade.test_session_upgrade) ... skipped 'Windows PowerShell upgrade'",
+    "test_transfer_upgrade (test_upgrade.Upgrade.test_transfer_upgrade) ... skipped 'Windows PowerShell upgrade'"
+   ]
+  }
+ ],
+ "study": {
+  "head": "4329ab966bb2c492f79224536f0c19c1a9ba0d04",
+  "jobs": [
+   [
+    "compare (windows-2022)",
+    160618451400
+   ],
+   [
+    "compare (ubuntu-24.04)",
+    160618451485
+   ]
+  ],
+  "cases": "9075e6372a5cdfb01f4795b3a11be9ae50d20c1362e9d1cb42423f9efb95edc3",
+  "rows": [
+   {
+    "case": 1,
+    "want": [
+     [
+      3,
+      "unreachable-next"
+     ]
+    ],
+    "v2": [],
+    "v3": [
+     [
+      3,
+      "unreachable-next"
+     ]
+    ]
+   },
+   {
+    "case": 2,
+    "want": [
+     [
+      4,
+      "unreachable-next"
+     ]
+    ],
+    "v2": [],
+    "v3": [
+     [
+      4,
+      "unreachable-next"
+     ]
+    ]
+   },
+   {
+    "case": 3,
+    "want": [
+     [
+      4,
+      "unreachable-next"
+     ]
+    ],
+    "v2": [],
+    "v3": [
+     [
+      4,
+      "unreachable-next"
+     ]
+    ]
+   },
+   {
+    "case": 4,
+    "want": [
+     [
+      2,
+      "unreachable-next"
+     ]
+    ],
+    "v2": [],
+    "v3": [
+     [
+      2,
+      "unreachable-next"
+     ]
+    ]
+   },
+   {
+    "case": 5,
+    "want": [
+     [
+      5,
+      "unreachable-next"
+     ]
+    ],
+    "v2": [],
+    "v3": [
+     [
+      5,
+      "unreachable-next"
+     ]
+    ]
+   },
+   {
+    "case": 6,
+    "want": [
+     [
+      3,
+      "unreachable-next"
+     ]
+    ],
+    "v2": [],
+    "v3": [
+     [
+      3,
+      "unreachable-next"
+     ]
+    ]
+   },
+   {
+    "case": 7,
+    "want": [
+     [
+      4,
+      "unreachable-next"
+     ]
+    ],
+    "v2": [],
+    "v3": [
+     [
+      4,
+      "unreachable-next"
+     ]
+    ]
+   },
+   {
+    "case": 8,
+    "want": [
+     [
+      6,
+      "unreachable-next"
+     ]
+    ],
+    "v2": [],
+    "v3": [
+     [
+      6,
+      "unreachable-next"
+     ]
+    ]
+   },
+   {
+    "case": 9,
+    "want": [
+     [
+      4,
+      "unreachable-next"
+     ]
+    ],
+    "v2": [],
+    "v3": [
+     [
+      4,
+      "unreachable-next"
+     ]
+    ]
+   },
+   {
+    "case": 10,
+    "want": [
+     [
+      4,
+      "unreachable-next"
+     ]
+    ],
+    "v2": [],
+    "v3": [
+     [
+      4,
+      "unreachable-next"
+     ]
+    ]
+   },
+   {
+    "case": 11,
+    "want": [
+     [
+      5,
+      "unreachable-next"
+     ]
+    ],
+    "v2": [],
+    "v3": [
+     [
+      5,
+      "unreachable-next"
+     ]
+    ]
+   },
+   {
+    "case": 12,
+    "want": [
+     [
+      5,
+      "unreachable-next"
+     ]
+    ],
+    "v2": [],
+    "v3": [
+     [
+      5,
+      "unreachable-next"
+     ]
+    ]
+   },
+   {
+    "case": 13,
+    "want": [
+     [
+      5,
+      "finally-exit"
+     ]
+    ],
+    "v2": [],
+    "v3": [
+     [
+      5,
+      "finally-exit"
+     ]
+    ]
+   },
+   {
+    "case": 14,
+    "want": [
+     [
+      6,
+      "finally-exit"
+     ]
+    ],
+    "v2": [],
+    "v3": [
+     [
+      6,
+      "finally-exit"
+     ]
+    ]
+   },
+   {
+    "case": 15,
+    "want": [
+     [
+      5,
+      "finally-exit"
+     ]
+    ],
+    "v2": [],
+    "v3": [
+     [
+      5,
+      "finally-exit"
+     ]
+    ]
+   },
+   {
+    "case": 16,
+    "want": [
+     [
+      6,
+      "finally-exit"
+     ]
+    ],
+    "v2": [],
+    "v3": [
+     [
+      6,
+      "finally-exit"
+     ]
+    ]
+   },
+   {
+    "case": 17,
+    "want": [
+     [
+      6,
+      "finally-exit"
+     ]
+    ],
+    "v2": [],
+    "v3": [
+     [
+      6,
+      "finally-exit"
+     ]
+    ]
+   },
+   {
+    "case": 18,
+    "want": [
+     [
+      6,
+      "finally-exit"
+     ]
+    ],
+    "v2": [],
+    "v3": [
+     [
+      6,
+      "finally-exit"
+     ]
+    ]
+   },
+   {
+    "case": 19,
+    "want": [
+     [
+      7,
+      "finally-exit"
+     ]
+    ],
+    "v2": [],
+    "v3": [
+     [
+      7,
+      "finally-exit"
+     ]
+    ]
+   },
+   {
+    "case": 20,
+    "want": [
+     [
+      8,
+      "finally-exit"
+     ]
+    ],
+    "v2": [],
+    "v3": [
+     [
+      8,
+      "finally-exit"
+     ]
+    ]
+   },
+   {
+    "case": 21,
+    "want": [],
+    "v2": [],
+    "v3": []
+   },
+   {
+    "case": 22,
+    "want": [],
+    "v2": [],
+    "v3": []
+   },
+   {
+    "case": 23,
+    "want": [],
+    "v2": [],
+    "v3": []
+   },
+   {
+    "case": 24,
+    "want": [],
+    "v2": [],
+    "v3": []
+   },
+   {
+    "case": 25,
+    "want": [],
+    "v2": [],
+    "v3": []
+   },
+   {
+    "case": 26,
+    "want": [],
+    "v2": [],
+    "v3": []
+   },
+   {
+    "case": 27,
+    "want": [],
+    "v2": [],
+    "v3": []
+   },
+   {
+    "case": 28,
+    "want": [],
+    "v2": [],
+    "v3": []
+   },
+   {
+    "case": 29,
+    "want": [],
+    "v2": [],
+    "v3": []
+   },
+   {
+    "case": 30,
+    "want": [],
+    "v2": [],
+    "v3": []
+   },
+   {
+    "case": 31,
+    "want": [],
+    "v2": [],
+    "v3": []
+   },
+   {
+    "case": 32,
+    "want": [],
+    "v2": [],
+    "v3": []
+   },
+   {
+    "case": 33,
+    "want": [],
+    "v2": [],
+    "v3": []
+   },
+   {
+    "case": 34,
+    "want": [],
+    "v2": [],
+    "v3": []
+   },
+   {
+    "case": 35,
+    "want": [],
+    "v2": [],
+    "v3": []
+   },
+   {
+    "case": 36,
+    "want": [],
+    "v2": [],
+    "v3": []
+   },
+   {
+    "case": 37,
+    "want": [],
+    "v2": [],
+    "v3": []
+   },
+   {
+    "case": 38,
+    "want": [],
+    "v2": [],
+    "v3": []
+   },
+   {
+    "case": 39,
+    "want": [],
+    "v2": [],
+    "v3": []
+   },
+   {
+    "case": 40,
+    "want": [],
+    "v2": [],
+    "v3": []
+   }
+  ],
+  "score": [
+   20,
+   40
+  ]
+ }
+}
