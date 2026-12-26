@@ -1,0 +1,67 @@
+name: AXI Windows synthetic transfer
+on:
+  push:
+    branches: [dev/axi-v1]
+    paths: ['ci/relay*.py', '.github/workflows/relay.yml']
+permissions:
+  contents: read
+jobs:
+  send:
+    if: github.event.repository.private == false
+    runs-on: windows-2022
+    timeout-minutes: 6
+    outputs:
+      payload: ${{ steps.trial.outputs.payload }}
+      fingerprint: ${{ steps.trial.outputs.fingerprint }}
+      proof: ${{ steps.trial.outputs.proof }}
+      reference: ${{ steps.trial.outputs.reference }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11.9'
+      - id: trial
+        run: python -I -B ci/relay.py send
+  receive:
+    if: github.event.repository.private == false
+    runs-on: windows-2025
+    timeout-minutes: 6
+    needs: send
+    outputs:
+      warning: ${{ steps.trial.outputs.warning }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11.9'
+      - id: trial
+        env:
+          AXI_PAYLOAD: ${{ needs.send.outputs.payload }}
+          AXI_FINGERPRINT: ${{ needs.send.outputs.fingerprint }}
+          AXI_PROOF: ${{ needs.send.outputs.proof }}
+          AXI_REFERENCE: ${{ needs.send.outputs.reference }}
+        run: python -I -B ci/relay.py receive
+  review:
+    if: github.event.repository.private == false
+    runs-on: windows-2022
+    timeout-minutes: 6
+    needs: [send, receive]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11.9'
+      - id: trial
+        env:
+          AXI_PAYLOAD: ${{ needs.send.outputs.payload }}
+          AXI_FINGERPRINT: ${{ needs.send.outputs.fingerprint }}
+          AXI_PROOF: ${{ needs.send.outputs.proof }}
+          AXI_REFERENCE: ${{ needs.send.outputs.reference }}
+          AXI_WARNING: ${{ needs.receive.outputs.warning }}
+        run: python -I -B ci/relay.py review
