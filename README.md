@@ -12,6 +12,8 @@ Windows 11 Pro, GTX 1050 Ti 4GB, RAM 16GB, Python 3.11, 로컬 Ollama Qwen3-4B-I
 
 ## 완성까지의 경로
 
+**[다음 한 건](docs/backlog/LOG.md) · [409개 세부 작업과 선행 관계](docs/backlog/README.md)**
+
 **[최종 목적물 설계도](docs/ULTIMATE_BLUEPRINT.md) · [첫 통합 시험과 합격 조건](docs/FIRST_MISSION.md)**
 
 첫 목표는 한 문장으로 맡긴 입고 프로그램의 결함을 재현하고, 수정·검증·승인·복귀까지 마친 뒤 검증된 절차를 다른 프로젝트에 적용하는 것이다. [공개 시험 자료](docs/settlement_cases.v1.json)는 개발용 예제다.

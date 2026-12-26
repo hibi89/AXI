@@ -1,5 +1,7 @@
 # AXI 재개 후 최종 인수까지
 
+**[다음 한 건](backlog/LOG.md) · [409개 세부 작업과 선행 관계](backlog/README.md)**
+
 [현재 상태와 실행본](RESUME.md) · [실험 색인](EXPERIMENT_INDEX.md) · [원래 단계와 의존성](IMPLEMENTATION_PLAN.md) · [기존 점검표](ACCEPTANCE_QUEUE.md) · [실험 기준](EXPERIMENT_PROTOCOL.md)
 
 이 문서는 다음 개발을 위한 작업 순서다. 2026-12-26 저녁에 개발을 정리한 시점의 계획이며 자동 실행 지시가 아니다. 새로 개발을 요청받으면 원격 dev/axi-v1의 HEAD부터 확인한다. 기존 사용자 PC 사용 금지와 무과금 범위를 유지한다. 허가된 실제 모델이나 장치가 없으면 해당 측정만 NOT_RUN으로 두고 나머지를 진행한다.

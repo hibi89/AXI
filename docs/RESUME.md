@@ -1,5 +1,7 @@
 # AXI 개발 재개 · 2026-12-26 22:50 KST
 
+**[다음 한 건](backlog/LOG.md) · [409개 세부 작업과 선행 관계](backlog/README.md)**
+
 **[최종 목적물 설계도](ULTIMATE_BLUEPRINT.md) · [첫 개발 과제와 시험 자료](FIRST_MISSION.md)**
 
 [마감 기록](CLOSE_2026-12-26.md) · [연구용 AXI-c2ad53a.zip](../packaging/AXI-c2ad53a.zip) · [검사와 한계](../reports/51955560403/summary.md) · [다음 작업](NEXT_STEPS.md) · [실험 목록](EXPERIMENT_INDEX.md)
