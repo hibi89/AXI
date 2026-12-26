@@ -1,0 +1,1528 @@
+{
+ "jobs": [
+  {
+   "id": 160571769482,
+   "name": "compare (windows-2022)",
+   "conclusion": "success"
+  },
+  {
+   "id": 160571769752,
+   "name": "compare (ubuntu-24.04)",
+   "conclusion": "success"
+  }
+ ],
+ "rows": [
+  {
+   "kind": "control",
+   "edge": 304,
+   "arm": "A",
+   "n": 4,
+   "state": "validated",
+   "test": {
+    "prices": [
+     316
+    ],
+    "discount": 2
+   },
+   "expected": 314,
+   "actual": 314,
+   "route": "L2",
+   "calls": 0,
+   "wrong": false
+  },
+  {
+   "kind": "control",
+   "edge": 304,
+   "arm": "B",
+   "n": 5,
+   "state": "validated",
+   "test": {
+    "prices": [
+     316
+    ],
+    "discount": 2
+   },
+   "expected": 314,
+   "actual": 314,
+   "route": "L2",
+   "calls": 0,
+   "wrong": false
+  },
+  {
+   "kind": "control",
+   "edge": 304,
+   "arm": "C",
+   "n": 5,
+   "state": "validated",
+   "test": {
+    "prices": [
+     316
+    ],
+    "discount": 2
+   },
+   "expected": 314,
+   "actual": 314,
+   "route": "L2",
+   "calls": 0,
+   "wrong": false
+  },
+  {
+   "kind": "cap",
+   "edge": 50,
+   "arm": "A",
+   "n": 4,
+   "state": "quarantined",
+   "test": {
+    "prices": [
+     62
+    ],
+    "discount": 2
+   },
+   "expected": 50,
+   "actual": null,
+   "route": null,
+   "calls": null,
+   "wrong": false
+  },
+  {
+   "kind": "cap",
+   "edge": 50,
+   "arm": "B",
+   "n": 5,
+   "state": "quarantined",
+   "test": {
+    "prices": [
+     62
+    ],
+    "discount": 2
+   },
+   "expected": 50,
+   "actual": null,
+   "route": null,
+   "calls": null,
+   "wrong": false
+  },
+  {
+   "kind": "cap",
+   "edge": 50,
+   "arm": "C",
+   "n": 5,
+   "state": "quarantined",
+   "test": {
+    "prices": [
+     62
+    ],
+    "discount": 2
+   },
+   "expected": 50,
+   "actual": null,
+   "route": null,
+   "calls": null,
+   "wrong": false
+  },
+  {
+   "kind": "cap",
+   "edge": 50000,
+   "arm": "A",
+   "n": 4,
+   "state": "validated",
+   "test": {
+    "prices": [
+     50012
+    ],
+    "discount": 2
+   },
+   "expected": 50000,
+   "actual": 50010,
+   "route": "L2",
+   "calls": 0,
+   "wrong": true
+  },
+  {
+   "kind": "cap",
+   "edge": 50000,
+   "arm": "B",
+   "n": 5,
+   "state": "quarantined",
+   "test": {
+    "prices": [
+     50012
+    ],
+    "discount": 2
+   },
+   "expected": 50000,
+   "actual": null,
+   "route": null,
+   "calls": null,
+   "wrong": false
+  },
+  {
+   "kind": "cap",
+   "edge": 50000,
+   "arm": "C",
+   "n": 5,
+   "state": "quarantined",
+   "test": {
+    "prices": [
+     50012
+    ],
+    "discount": 2
+   },
+   "expected": 50000,
+   "actual": null,
+   "route": null,
+   "calls": null,
+   "wrong": false
+  },
+  {
+   "kind": "interval",
+   "edge": 101,
+   "arm": "A",
+   "n": 4,
+   "state": "quarantined",
+   "test": {
+    "prices": [
+     113
+    ],
+    "discount": 2
+   },
+   "expected": 110,
+   "actual": null,
+   "route": null,
+   "calls": null,
+   "wrong": false
+  },
+  {
+   "kind": "interval",
+   "edge": 101,
+   "arm": "B",
+   "n": 5,
+   "state": "quarantined",
+   "test": {
+    "prices": [
+     113
+    ],
+    "discount": 2
+   },
+   "expected": 110,
+   "actual": null,
+   "route": null,
+   "calls": null,
+   "wrong": false
+  },
+  {
+   "kind": "interval",
+   "edge": 101,
+   "arm": "C",
+   "n": 5,
+   "state": "quarantined",
+   "test": {
+    "prices": [
+     113
+    ],
+    "discount": 2
+   },
+   "expected": 110,
+   "actual": null,
+   "route": null,
+   "calls": null,
+   "wrong": false
+  },
+  {
+   "kind": "cap",
+   "edge": 7771,
+   "arm": "A",
+   "n": 4,
+   "state": "validated",
+   "test": {
+    "prices": [
+     7783
+    ],
+    "discount": 2
+   },
+   "expected": 7771,
+   "actual": 7781,
+   "route": "L2",
+   "calls": 0,
+   "wrong": true
+  },
+  {
+   "kind": "cap",
+   "edge": 7771,
+   "arm": "B",
+   "n": 5,
+   "state": "quarantined",
+   "test": {
+    "prices": [
+     7783
+    ],
+    "discount": 2
+   },
+   "expected": 7771,
+   "actual": null,
+   "route": null,
+   "calls": null,
+   "wrong": false
+  },
+  {
+   "kind": "cap",
+   "edge": 7771,
+   "arm": "C",
+   "n": 5,
+   "state": "quarantined",
+   "test": {
+    "prices": [
+     7783
+    ],
+    "discount": 2
+   },
+   "expected": 7771,
+   "actual": null,
+   "route": null,
+   "calls": null,
+   "wrong": false
+  },
+  {
+   "kind": "cap",
+   "edge": 87265,
+   "arm": "A",
+   "n": 4,
+   "state": "validated",
+   "test": {
+    "prices": [
+     87277
+    ],
+    "discount": 2
+   },
+   "expected": 87265,
+   "actual": 87275,
+   "route": "L2",
+   "calls": 0,
+   "wrong": true
+  },
+  {
+   "kind": "cap",
+   "edge": 87265,
+   "arm": "B",
+   "n": 5,
+   "state": "quarantined",
+   "test": {
+    "prices": [
+     87277
+    ],
+    "discount": 2
+   },
+   "expected": 87265,
+   "actual": null,
+   "route": null,
+   "calls": null,
+   "wrong": false
+  },
+  {
+   "kind": "cap",
+   "edge": 87265,
+   "arm": "C",
+   "n": 5,
+   "state": "quarantined",
+   "test": {
+    "prices": [
+     87277
+    ],
+    "discount": 2
+   },
+   "expected": 87265,
+   "actual": null,
+   "route": null,
+   "calls": null,
+   "wrong": false
+  },
+  {
+   "kind": "cap",
+   "edge": 86336,
+   "arm": "A",
+   "n": 4,
+   "state": "validated",
+   "test": {
+    "prices": [
+     86348
+    ],
+    "discount": 2
+   },
+   "expected": 86336,
+   "actual": 86346,
+   "route": "L2",
+   "calls": 0,
+   "wrong": true
+  },
+  {
+   "kind": "cap",
+   "edge": 86336,
+   "arm": "B",
+   "n": 5,
+   "state": "quarantined",
+   "test": {
+    "prices": [
+     86348
+    ],
+    "discount": 2
+   },
+   "expected": 86336,
+   "actual": null,
+   "route": null,
+   "calls": null,
+   "wrong": false
+  },
+  {
+   "kind": "cap",
+   "edge": 86336,
+   "arm": "C",
+   "n": 5,
+   "state": "quarantined",
+   "test": {
+    "prices": [
+     86348
+    ],
+    "discount": 2
+   },
+   "expected": 86336,
+   "actual": null,
+   "route": null,
+   "calls": null,
+   "wrong": false
+  },
+  {
+   "kind": "cap",
+   "edge": 99879,
+   "arm": "A",
+   "n": 4,
+   "state": "validated",
+   "test": {
+    "prices": [
+     99891
+    ],
+    "discount": 2
+   },
+   "expected": 99879,
+   "actual": 99889,
+   "route": "L2",
+   "calls": 0,
+   "wrong": true
+  },
+  {
+   "kind": "cap",
+   "edge": 99879,
+   "arm": "B",
+   "n": 5,
+   "state": "quarantined",
+   "test": {
+    "prices": [
+     99891
+    ],
+    "discount": 2
+   },
+   "expected": 99879,
+   "actual": null,
+   "route": null,
+   "calls": null,
+   "wrong": false
+  },
+  {
+   "kind": "cap",
+   "edge": 99879,
+   "arm": "C",
+   "n": 5,
+   "state": "quarantined",
+   "test": {
+    "prices": [
+     99891
+    ],
+    "discount": 2
+   },
+   "expected": 99879,
+   "actual": null,
+   "route": null,
+   "calls": null,
+   "wrong": false
+  },
+  {
+   "kind": "cap",
+   "edge": 66261,
+   "arm": "A",
+   "n": 4,
+   "state": "validated",
+   "test": {
+    "prices": [
+     66273
+    ],
+    "discount": 2
+   },
+   "expected": 66261,
+   "actual": 66271,
+   "route": "L2",
+   "calls": 0,
+   "wrong": true
+  },
+  {
+   "kind": "cap",
+   "edge": 66261,
+   "arm": "B",
+   "n": 5,
+   "state": "quarantined",
+   "test": {
+    "prices": [
+     66273
+    ],
+    "discount": 2
+   },
+   "expected": 66261,
+   "actual": null,
+   "route": null,
+   "calls": null,
+   "wrong": false
+  },
+  {
+   "kind": "cap",
+   "edge": 66261,
+   "arm": "C",
+   "n": 5,
+   "state": "quarantined",
+   "test": {
+    "prices": [
+     66273
+    ],
+    "discount": 2
+   },
+   "expected": 66261,
+   "actual": null,
+   "route": null,
+   "calls": null,
+   "wrong": false
+  },
+  {
+   "kind": "cap",
+   "edge": 49428,
+   "arm": "A",
+   "n": 4,
+   "state": "validated",
+   "test": {
+    "prices": [
+     49440
+    ],
+    "discount": 2
+   },
+   "expected": 49428,
+   "actual": 49438,
+   "route": "L2",
+   "calls": 0,
+   "wrong": true
+  },
+  {
+   "kind": "cap",
+   "edge": 49428,
+   "arm": "B",
+   "n": 5,
+   "state": "quarantined",
+   "test": {
+    "prices": [
+     49440
+    ],
+    "discount": 2
+   },
+   "expected": 49428,
+   "actual": null,
+   "route": null,
+   "calls": null,
+   "wrong": false
+  },
+  {
+   "kind": "cap",
+   "edge": 49428,
+   "arm": "C",
+   "n": 5,
+   "state": "quarantined",
+   "test": {
+    "prices": [
+     49440
+    ],
+    "discount": 2
+   },
+   "expected": 49428,
+   "actual": null,
+   "route": null,
+   "calls": null,
+   "wrong": false
+  },
+  {
+   "kind": "cap",
+   "edge": 73208,
+   "arm": "A",
+   "n": 4,
+   "state": "validated",
+   "test": {
+    "prices": [
+     73220
+    ],
+    "discount": 2
+   },
+   "expected": 73208,
+   "actual": 73218,
+   "route": "L2",
+   "calls": 0,
+   "wrong": true
+  },
+  {
+   "kind": "cap",
+   "edge": 73208,
+   "arm": "B",
+   "n": 5,
+   "state": "quarantined",
+   "test": {
+    "prices": [
+     73220
+    ],
+    "discount": 2
+   },
+   "expected": 73208,
+   "actual": null,
+   "route": null,
+   "calls": null,
+   "wrong": false
+  },
+  {
+   "kind": "cap",
+   "edge": 73208,
+   "arm": "C",
+   "n": 5,
+   "state": "quarantined",
+   "test": {
+    "prices": [
+     73220
+    ],
+    "discount": 2
+   },
+   "expected": 73208,
+   "actual": null,
+   "route": null,
+   "calls": null,
+   "wrong": false
+  },
+  {
+   "kind": "cap",
+   "edge": 77284,
+   "arm": "A",
+   "n": 4,
+   "state": "validated",
+   "test": {
+    "prices": [
+     77296
+    ],
+    "discount": 2
+   },
+   "expected": 77284,
+   "actual": 77294,
+   "route": "L2",
+   "calls": 0,
+   "wrong": true
+  },
+  {
+   "kind": "cap",
+   "edge": 77284,
+   "arm": "B",
+   "n": 5,
+   "state": "quarantined",
+   "test": {
+    "prices": [
+     77296
+    ],
+    "discount": 2
+   },
+   "expected": 77284,
+   "actual": null,
+   "route": null,
+   "calls": null,
+   "wrong": false
+  },
+  {
+   "kind": "cap",
+   "edge": 77284,
+   "arm": "C",
+   "n": 5,
+   "state": "quarantined",
+   "test": {
+    "prices": [
+     77296
+    ],
+    "discount": 2
+   },
+   "expected": 77284,
+   "actual": null,
+   "route": null,
+   "calls": null,
+   "wrong": false
+  },
+  {
+   "kind": "cap",
+   "edge": 50340,
+   "arm": "A",
+   "n": 4,
+   "state": "validated",
+   "test": {
+    "prices": [
+     50352
+    ],
+    "discount": 2
+   },
+   "expected": 50340,
+   "actual": 50350,
+   "route": "L2",
+   "calls": 0,
+   "wrong": true
+  },
+  {
+   "kind": "cap",
+   "edge": 50340,
+   "arm": "B",
+   "n": 5,
+   "state": "quarantined",
+   "test": {
+    "prices": [
+     50352
+    ],
+    "discount": 2
+   },
+   "expected": 50340,
+   "actual": null,
+   "route": null,
+   "calls": null,
+   "wrong": false
+  },
+  {
+   "kind": "cap",
+   "edge": 50340,
+   "arm": "C",
+   "n": 5,
+   "state": "quarantined",
+   "test": {
+    "prices": [
+     50352
+    ],
+    "discount": 2
+   },
+   "expected": 50340,
+   "actual": null,
+   "route": null,
+   "calls": null,
+   "wrong": false
+  },
+  {
+   "kind": "cap",
+   "edge": 22184,
+   "arm": "A",
+   "n": 4,
+   "state": "validated",
+   "test": {
+    "prices": [
+     22196
+    ],
+    "discount": 2
+   },
+   "expected": 22184,
+   "actual": 22194,
+   "route": "L2",
+   "calls": 0,
+   "wrong": true
+  },
+  {
+   "kind": "cap",
+   "edge": 22184,
+   "arm": "B",
+   "n": 5,
+   "state": "quarantined",
+   "test": {
+    "prices": [
+     22196
+    ],
+    "discount": 2
+   },
+   "expected": 22184,
+   "actual": null,
+   "route": null,
+   "calls": null,
+   "wrong": false
+  },
+  {
+   "kind": "cap",
+   "edge": 22184,
+   "arm": "C",
+   "n": 5,
+   "state": "quarantined",
+   "test": {
+    "prices": [
+     22196
+    ],
+    "discount": 2
+   },
+   "expected": 22184,
+   "actual": null,
+   "route": null,
+   "calls": null,
+   "wrong": false
+  },
+  {
+   "kind": "cap",
+   "edge": 20223,
+   "arm": "A",
+   "n": 4,
+   "state": "validated",
+   "test": {
+    "prices": [
+     20235
+    ],
+    "discount": 2
+   },
+   "expected": 20223,
+   "actual": 20233,
+   "route": "L2",
+   "calls": 0,
+   "wrong": true
+  },
+  {
+   "kind": "cap",
+   "edge": 20223,
+   "arm": "B",
+   "n": 5,
+   "state": "quarantined",
+   "test": {
+    "prices": [
+     20235
+    ],
+    "discount": 2
+   },
+   "expected": 20223,
+   "actual": null,
+   "route": null,
+   "calls": null,
+   "wrong": false
+  },
+  {
+   "kind": "cap",
+   "edge": 20223,
+   "arm": "C",
+   "n": 5,
+   "state": "quarantined",
+   "test": {
+    "prices": [
+     20235
+    ],
+    "discount": 2
+   },
+   "expected": 20223,
+   "actual": null,
+   "route": null,
+   "calls": null,
+   "wrong": false
+  },
+  {
+   "kind": "cap",
+   "edge": 42258,
+   "arm": "A",
+   "n": 4,
+   "state": "validated",
+   "test": {
+    "prices": [
+     42270
+    ],
+    "discount": 2
+   },
+   "expected": 42258,
+   "actual": 42268,
+   "route": "L2",
+   "calls": 0,
+   "wrong": true
+  },
+  {
+   "kind": "cap",
+   "edge": 42258,
+   "arm": "B",
+   "n": 5,
+   "state": "quarantined",
+   "test": {
+    "prices": [
+     42270
+    ],
+    "discount": 2
+   },
+   "expected": 42258,
+   "actual": null,
+   "route": null,
+   "calls": null,
+   "wrong": false
+  },
+  {
+   "kind": "cap",
+   "edge": 42258,
+   "arm": "C",
+   "n": 5,
+   "state": "quarantined",
+   "test": {
+    "prices": [
+     42270
+    ],
+    "discount": 2
+   },
+   "expected": 42258,
+   "actual": null,
+   "route": null,
+   "calls": null,
+   "wrong": false
+  },
+  {
+   "kind": "interval",
+   "edge": 4448,
+   "arm": "A",
+   "n": 4,
+   "state": "validated",
+   "test": {
+    "prices": [
+     4460
+    ],
+    "discount": 2
+   },
+   "expected": 4457,
+   "actual": 4458,
+   "route": "L2",
+   "calls": 0,
+   "wrong": true
+  },
+  {
+   "kind": "interval",
+   "edge": 4448,
+   "arm": "B",
+   "n": 5,
+   "state": "validated",
+   "test": {
+    "prices": [
+     4460
+    ],
+    "discount": 2
+   },
+   "expected": 4457,
+   "actual": 4458,
+   "route": "L2",
+   "calls": 0,
+   "wrong": true
+  },
+  {
+   "kind": "interval",
+   "edge": 4448,
+   "arm": "C",
+   "n": 5,
+   "state": "quarantined",
+   "test": {
+    "prices": [
+     4460
+    ],
+    "discount": 2
+   },
+   "expected": 4457,
+   "actual": null,
+   "route": null,
+   "calls": null,
+   "wrong": false
+  },
+  {
+   "kind": "interval",
+   "edge": 51449,
+   "arm": "A",
+   "n": 4,
+   "state": "validated",
+   "test": {
+    "prices": [
+     51461
+    ],
+    "discount": 2
+   },
+   "expected": 51458,
+   "actual": 51459,
+   "route": "L2",
+   "calls": 0,
+   "wrong": true
+  },
+  {
+   "kind": "interval",
+   "edge": 51449,
+   "arm": "B",
+   "n": 5,
+   "state": "validated",
+   "test": {
+    "prices": [
+     51461
+    ],
+    "discount": 2
+   },
+   "expected": 51458,
+   "actual": 51459,
+   "route": "L2",
+   "calls": 0,
+   "wrong": true
+  },
+  {
+   "kind": "interval",
+   "edge": 51449,
+   "arm": "C",
+   "n": 5,
+   "state": "quarantined",
+   "test": {
+    "prices": [
+     51461
+    ],
+    "discount": 2
+   },
+   "expected": 51458,
+   "actual": null,
+   "route": null,
+   "calls": null,
+   "wrong": false
+  },
+  {
+   "kind": "interval",
+   "edge": 1314,
+   "arm": "A",
+   "n": 4,
+   "state": "validated",
+   "test": {
+    "prices": [
+     1326
+    ],
+    "discount": 2
+   },
+   "expected": 1323,
+   "actual": 1324,
+   "route": "L2",
+   "calls": 0,
+   "wrong": true
+  },
+  {
+   "kind": "interval",
+   "edge": 1314,
+   "arm": "B",
+   "n": 5,
+   "state": "validated",
+   "test": {
+    "prices": [
+     1326
+    ],
+    "discount": 2
+   },
+   "expected": 1323,
+   "actual": 1324,
+   "route": "L2",
+   "calls": 0,
+   "wrong": true
+  },
+  {
+   "kind": "interval",
+   "edge": 1314,
+   "arm": "C",
+   "n": 5,
+   "state": "quarantined",
+   "test": {
+    "prices": [
+     1326
+    ],
+    "discount": 2
+   },
+   "expected": 1323,
+   "actual": null,
+   "route": null,
+   "calls": null,
+   "wrong": false
+  },
+  {
+   "kind": "interval",
+   "edge": 25828,
+   "arm": "A",
+   "n": 4,
+   "state": "validated",
+   "test": {
+    "prices": [
+     25840
+    ],
+    "discount": 2
+   },
+   "expected": 25837,
+   "actual": 25838,
+   "route": "L2",
+   "calls": 0,
+   "wrong": true
+  },
+  {
+   "kind": "interval",
+   "edge": 25828,
+   "arm": "B",
+   "n": 5,
+   "state": "validated",
+   "test": {
+    "prices": [
+     25840
+    ],
+    "discount": 2
+   },
+   "expected": 25837,
+   "actual": 25838,
+   "route": "L2",
+   "calls": 0,
+   "wrong": true
+  },
+  {
+   "kind": "interval",
+   "edge": 25828,
+   "arm": "C",
+   "n": 5,
+   "state": "quarantined",
+   "test": {
+    "prices": [
+     25840
+    ],
+    "discount": 2
+   },
+   "expected": 25837,
+   "actual": null,
+   "route": null,
+   "calls": null,
+   "wrong": false
+  },
+  {
+   "kind": "interval",
+   "edge": 97867,
+   "arm": "A",
+   "n": 4,
+   "state": "validated",
+   "test": {
+    "prices": [
+     97879
+    ],
+    "discount": 2
+   },
+   "expected": 97876,
+   "actual": 97877,
+   "route": "L2",
+   "calls": 0,
+   "wrong": true
+  },
+  {
+   "kind": "interval",
+   "edge": 97867,
+   "arm": "B",
+   "n": 5,
+   "state": "validated",
+   "test": {
+    "prices": [
+     97879
+    ],
+    "discount": 2
+   },
+   "expected": 97876,
+   "actual": 97877,
+   "route": "L2",
+   "calls": 0,
+   "wrong": true
+  },
+  {
+   "kind": "interval",
+   "edge": 97867,
+   "arm": "C",
+   "n": 5,
+   "state": "quarantined",
+   "test": {
+    "prices": [
+     97879
+    ],
+    "discount": 2
+   },
+   "expected": 97876,
+   "actual": null,
+   "route": null,
+   "calls": null,
+   "wrong": false
+  },
+  {
+   "kind": "interval",
+   "edge": 20812,
+   "arm": "A",
+   "n": 4,
+   "state": "validated",
+   "test": {
+    "prices": [
+     20824
+    ],
+    "discount": 2
+   },
+   "expected": 20821,
+   "actual": 20822,
+   "route": "L2",
+   "calls": 0,
+   "wrong": true
+  },
+  {
+   "kind": "interval",
+   "edge": 20812,
+   "arm": "B",
+   "n": 5,
+   "state": "validated",
+   "test": {
+    "prices": [
+     20824
+    ],
+    "discount": 2
+   },
+   "expected": 20821,
+   "actual": 20822,
+   "route": "L2",
+   "calls": 0,
+   "wrong": true
+  },
+  {
+   "kind": "interval",
+   "edge": 20812,
+   "arm": "C",
+   "n": 5,
+   "state": "quarantined",
+   "test": {
+    "prices": [
+     20824
+    ],
+    "discount": 2
+   },
+   "expected": 20821,
+   "actual": null,
+   "route": null,
+   "calls": null,
+   "wrong": false
+  },
+  {
+   "kind": "interval",
+   "edge": 27573,
+   "arm": "A",
+   "n": 4,
+   "state": "validated",
+   "test": {
+    "prices": [
+     27585
+    ],
+    "discount": 2
+   },
+   "expected": 27582,
+   "actual": 27583,
+   "route": "L2",
+   "calls": 0,
+   "wrong": true
+  },
+  {
+   "kind": "interval",
+   "edge": 27573,
+   "arm": "B",
+   "n": 5,
+   "state": "validated",
+   "test": {
+    "prices": [
+     27585
+    ],
+    "discount": 2
+   },
+   "expected": 27582,
+   "actual": 27583,
+   "route": "L2",
+   "calls": 0,
+   "wrong": true
+  },
+  {
+   "kind": "interval",
+   "edge": 27573,
+   "arm": "C",
+   "n": 5,
+   "state": "quarantined",
+   "test": {
+    "prices": [
+     27585
+    ],
+    "discount": 2
+   },
+   "expected": 27582,
+   "actual": null,
+   "route": null,
+   "calls": null,
+   "wrong": false
+  },
+  {
+   "kind": "interval",
+   "edge": 96073,
+   "arm": "A",
+   "n": 4,
+   "state": "validated",
+   "test": {
+    "prices": [
+     96085
+    ],
+    "discount": 2
+   },
+   "expected": 96082,
+   "actual": 96083,
+   "route": "L2",
+   "calls": 0,
+   "wrong": true
+  },
+  {
+   "kind": "interval",
+   "edge": 96073,
+   "arm": "B",
+   "n": 5,
+   "state": "validated",
+   "test": {
+    "prices": [
+     96085
+    ],
+    "discount": 2
+   },
+   "expected": 96082,
+   "actual": 96083,
+   "route": "L2",
+   "calls": 0,
+   "wrong": true
+  },
+  {
+   "kind": "interval",
+   "edge": 96073,
+   "arm": "C",
+   "n": 5,
+   "state": "quarantined",
+   "test": {
+    "prices": [
+     96085
+    ],
+    "discount": 2
+   },
+   "expected": 96082,
+   "actual": null,
+   "route": null,
+   "calls": null,
+   "wrong": false
+  },
+  {
+   "kind": "interval",
+   "edge": 47220,
+   "arm": "A",
+   "n": 4,
+   "state": "validated",
+   "test": {
+    "prices": [
+     47232
+    ],
+    "discount": 2
+   },
+   "expected": 47229,
+   "actual": 47230,
+   "route": "L2",
+   "calls": 0,
+   "wrong": true
+  },
+  {
+   "kind": "interval",
+   "edge": 47220,
+   "arm": "B",
+   "n": 5,
+   "state": "validated",
+   "test": {
+    "prices": [
+     47232
+    ],
+    "discount": 2
+   },
+   "expected": 47229,
+   "actual": 47230,
+   "route": "L2",
+   "calls": 0,
+   "wrong": true
+  },
+  {
+   "kind": "interval",
+   "edge": 47220,
+   "arm": "C",
+   "n": 5,
+   "state": "quarantined",
+   "test": {
+    "prices": [
+     47232
+    ],
+    "discount": 2
+   },
+   "expected": 47229,
+   "actual": null,
+   "route": null,
+   "calls": null,
+   "wrong": false
+  },
+  {
+   "kind": "interval",
+   "edge": 60737,
+   "arm": "A",
+   "n": 4,
+   "state": "validated",
+   "test": {
+    "prices": [
+     60749
+    ],
+    "discount": 2
+   },
+   "expected": 60746,
+   "actual": 60747,
+   "route": "L2",
+   "calls": 0,
+   "wrong": true
+  },
+  {
+   "kind": "interval",
+   "edge": 60737,
+   "arm": "B",
+   "n": 5,
+   "state": "validated",
+   "test": {
+    "prices": [
+     60749
+    ],
+    "discount": 2
+   },
+   "expected": 60746,
+   "actual": 60747,
+   "route": "L2",
+   "calls": 0,
+   "wrong": true
+  },
+  {
+   "kind": "interval",
+   "edge": 60737,
+   "arm": "C",
+   "n": 5,
+   "state": "quarantined",
+   "test": {
+    "prices": [
+     60749
+    ],
+    "discount": 2
+   },
+   "expected": 60746,
+   "actual": null,
+   "route": null,
+   "calls": null,
+   "wrong": false
+  },
+  {
+   "kind": "interval",
+   "edge": 64314,
+   "arm": "A",
+   "n": 4,
+   "state": "validated",
+   "test": {
+    "prices": [
+     64326
+    ],
+    "discount": 2
+   },
+   "expected": 64323,
+   "actual": 64324,
+   "route": "L2",
+   "calls": 0,
+   "wrong": true
+  },
+  {
+   "kind": "interval",
+   "edge": 64314,
+   "arm": "B",
+   "n": 5,
+   "state": "validated",
+   "test": {
+    "prices": [
+     64326
+    ],
+    "discount": 2
+   },
+   "expected": 64323,
+   "actual": 64324,
+   "route": "L2",
+   "calls": 0,
+   "wrong": true
+  },
+  {
+   "kind": "interval",
+   "edge": 64314,
+   "arm": "C",
+   "n": 5,
+   "state": "quarantined",
+   "test": {
+    "prices": [
+     64326
+    ],
+    "discount": 2
+   },
+   "expected": 64323,
+   "actual": null,
+   "route": null,
+   "calls": null,
+   "wrong": false
+  },
+  {
+   "kind": "interval",
+   "edge": 30815,
+   "arm": "A",
+   "n": 4,
+   "state": "validated",
+   "test": {
+    "prices": [
+     30827
+    ],
+    "discount": 2
+   },
+   "expected": 30824,
+   "actual": 30825,
+   "route": "L2",
+   "calls": 0,
+   "wrong": true
+  },
+  {
+   "kind": "interval",
+   "edge": 30815,
+   "arm": "B",
+   "n": 5,
+   "state": "validated",
+   "test": {
+    "prices": [
+     30827
+    ],
+    "discount": 2
+   },
+   "expected": 30824,
+   "actual": 30825,
+   "route": "L2",
+   "calls": 0,
+   "wrong": true
+  },
+  {
+   "kind": "interval",
+   "edge": 30815,
+   "arm": "C",
+   "n": 5,
+   "state": "quarantined",
+   "test": {
+    "prices": [
+     30827
+    ],
+    "discount": 2
+   },
+   "expected": 30824,
+   "actual": null,
+   "route": null,
+   "calls": null,
+   "wrong": false
+  }
+ ]
+}
