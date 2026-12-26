@@ -117,3 +117,10 @@ class BandRule(unittest.TestCase):
     @unittest.skipUnless(sys.platform=="win32","Windows desktop")
     def test_band_window(self):
         exercise(self,mode="window")
+
+    def test_band_package(self):
+        exercise(self,("AXI-0cb76c4.zip","d83c00bd5b06e602baea0cd723b038d60e430af134094682327473738d403c71"))
+
+    @unittest.skipUnless(sys.platform=="win32","Windows desktop")
+    def test_band_package_window(self):
+        exercise(self,("AXI-0cb76c4.zip","d83c00bd5b06e602baea0cd723b038d60e430af134094682327473738d403c71"),mode="window")
