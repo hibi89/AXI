@@ -243,7 +243,7 @@ def source_mismatch(db, body, task):
     """Share source contract checks between preflight and execution."""
     from .storage import checked_spec
     source, _ = checked_spec(db, body["source_run"])
-    if task["environment_fingerprint"] != source["environment_fingerprint"]:
+    if task["family"] != "backend.settlement" and task["environment_fingerprint"] != source["environment_fingerprint"]:
         return "environment_changed"
     if task["output_schema"] != source["output_schema"]:
         return "output_changed"
@@ -314,7 +314,10 @@ def assess(node, version, checksum, task):
             route = "L1"
         else:
             return hold("unsupported_family")
-        return dict(status="COMPATIBLE", node=node, version=version, sha256=checksum, activation=epoch,
+        from .storage import checked_spec
+        source, _ = checked_spec(db, body["source_run"])
+        environment = "same" if source["environment_fingerprint"] == task["environment_fingerprint"] else "changed"
+        return dict(status="COMPATIBLE", environment=environment, node=node, version=version, sha256=checksum, activation=epoch,
                     task_digest=digest(task), dependency=dependency, auto_route=route,
                     execution="NOT_RUN", semantic_check=False, model_calls=0)
 

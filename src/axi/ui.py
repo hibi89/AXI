@@ -1757,7 +1757,8 @@ class ExperienceManager:
                 report = assess(name,version,sha,parse(bounded(Path(file),65536)))
                 self.display(report)
                 if report["status"]=="COMPATIBLE":
-                    self.status.set(f"조건 일치 · 자동 경로 {report['auto_route']} · 미실행")
+                    match = "환경 변경 · 이전 환경의 값 제외" if report.get("environment")=="changed" else "조건 일치"
+                    self.status.set(f"{match} · 자동 경로 {report['auto_route']} · 미실행")
                 else:
                     reasons = {"not_active":"승격 상태 확인", "invalid_spec":"명세 형식 확인",
                                "family_changed":"업무 종류 다름","selection_changed":"선택 변경",

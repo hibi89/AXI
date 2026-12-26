@@ -39,12 +39,18 @@ def run(task,key,kind):
             last=trace[-1]
             output=Path(".axi/workspaces",rid,t["output_schema"]["path"])
             route=trace[-2]["detail"].get("route")
-            row=dict(kind=kind,variant=variant,mode=mode,status=last["state"],
+            steps=trace[-2]["detail"].get("steps",[])
+            row=dict(environment=assessment.get("environment"),steps=len(steps),
+                    reused=sum(bool(x["reused_run"]) for x in steps),kind=kind,variant=variant,mode=mode,status=last["state"],
                     selection=last["detail"].get("selection"),reason=last["detail"].get("reason"),route=route,
                     reported=assessment.get("reason","compatible"),published=output.exists())
             print("MATCH_ROW",json.dumps(row),flush=True)
             if sys.argv[2]=="fixed":
-                if variant=="same":
+                if variant=="environment" and kind=="settlement":
+                    assert row["reported"]=="compatible" and row["environment"]=="changed"
+                    assert row["published"] and row["status"]=="COMPLETED" and route=="AXNODE"
+                    assert row["steps"] and not row["reused"]
+                elif variant=="same":
                     assert row["reported"]=="compatible" and row["status"]=="COMPLETED"
                     assert row["published"] and route==("AXNODE" if mode=="file" else "L2")
                 else:
