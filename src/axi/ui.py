@@ -1,13 +1,15 @@
 """Offline Windows workbench. Operator actions only, no web listener."""
 import json
+from concurrent.futures import ThreadPoolExecutor
+from argparse import Namespace
 import tkinter as tk
 from pathlib import Path
-from tkinter import filedialog, ttk
+from tkinter import filedialog, ttk, messagebox
 
 from .__main__ import solve
 from .node import Container, MAX_SIZE, bounded
 from .registry import search
-from .storage import execute, ledger, report, submit, transition
+from .storage import execute, ledger, report, submit, control
 from .task import parse, require
 
 INK = "#131b29"
@@ -18,9 +20,12 @@ TEAL = "#00655b"
 class Desk:
     def __init__(self, window):
         self.window = window
+        self.worker = ThreadPoolExecutor(max_workers=1)
+        self.pending = self.active = None
+        window.protocol("WM_DELETE_WINDOW", self.close)
         window.title("AXI   /   Local Research")
-        window.geometry("1050x670")
-        window.minsize(760, 520)
+        window.geometry("1120x720")
+        window.minsize(920, 570)
         window.configure(bg=PAPER)
         style = ttk.Style()
         style.theme_use("clam")
@@ -32,7 +37,7 @@ class Desk:
         top.pack(fill="x")
         tk.Label(top, text="A×I    /    연구 작업대", fg="white", bg=INK,
                  font=("Segoe UI", 16, "bold")).pack(side="left")
-        tk.Label(top, text="●   오프라인   ·   합성 데이터", fg="#82efcf", bg=INK).pack(side="right")
+        tk.Label(top, text="●   로컬 실행   ·   합성 데이터", fg="#82efcf", bg=INK).pack(side="right")
         self.status = tk.StringVar(value="작업 명세 JSON을 열어 검토한 후 실행하세요.")
         tk.Label(window, textvariable=self.status, anchor="w", bg=PAPER, fg=TEAL, padx=20,
                  pady=10).pack(side="bottom", fill="x")
@@ -40,20 +45,29 @@ class Desk:
         bar.pack(fill="x")
         self.buttons = {}
         for name, action in [("명세 열기", self.open_task), ("실행", self.run),
-                             ("대기 보류", lambda: self.change("PAUSED")),
-                             ("대기 복귀", lambda: self.change("QUEUED")),
-                             ("취소", lambda: self.change("CANCELLED")),
+                             ("일시정지", lambda: self.change("pause")),
+                             ("계속", lambda: self.change("resume")),
+                             ("취소", lambda: self.change("cancel")),
                              ("결과", self.result), ("새로고침", self.refresh)]:
             button = ttk.Button(bar, text=name, command=lambda f=action: self.guard(f))
             button.pack(side="left", padx=3)
             self.buttons[name] = button
+        options = tk.Frame(window, bg=PAPER, padx=18, pady=4)
+        options.pack(fill="x")
+        tk.Label(options, text="로컬 모델 ID  ·  비우면 모델 호출 없음", bg=PAPER).pack(side="left")
+        self.model = ttk.Entry(options, width=22)
+        self.model.pack(side="left", padx=8)
+        for name, action in [("노드 실행", self.node_run), ("노드 복구", lambda: self.node_run(True)),
+                             ("저장소 검수", self.audit)]:
+            self.buttons[name] = ttk.Button(options, text=name, command=lambda f=action: self.guard(f))
+            self.buttons[name].pack(side="left", padx=3)
         split = ttk.Panedwindow(window, orient="horizontal")
         split.pack(fill="both", expand=True, padx=18)
         self.queue = ttk.Treeview(split, columns=("family", "state"), show="headings", selectmode="browse")
         self.queue.heading("family", text="작업")
         self.queue.heading("state", text="상태")
         self.queue.column("family", width=195)
-        self.queue.column("state", width=118)
+        self.queue.column("state", width=165)
         self.queue.bind("<<TreeviewSelect>>", lambda _: self.guard(self.detail) if self.queue.selection() else None)
         split.add(self.queue, weight=2)
         self.view = tk.Text(split, bg="white", fg=INK, padx=18, pady=14, wrap="word",
@@ -71,7 +85,7 @@ class Desk:
     def guard(self, action):
         try:
             action()
-            self.status.set("완료   ·   실행 이력과 결과를 확인하세요.")
+
         except Exception as exc:
             self.status.set("처리 보류   ·   " + type(exc).__name__ + "   ·   상태와 입력을 확인하세요.")
 
@@ -109,15 +123,64 @@ class Desk:
 
     def change(self, state):
         run = self.selected()
-        transition(run, state)
+        control(run, state)
         self.refresh(run)
 
+    def launch(self, run, callback):
+        require(self.pending is None, "active worker")
+        self.active = run
+        self.pending = self.worker.submit(callback)
+        for label in ("실행", "노드 실행", "노드 복구"):
+            self.buttons[label].state(["disabled"])
+        self.status.set("실행 시작   ·   " + run[:8])
+        self.window.after(50, self.poll)
+
     def run(self):
+        from .model import Ollama
         run = self.selected()
-        try:
-            execute(run, solve)
-        finally:
-            self.refresh(run)
+        name = self.model.get().strip()
+        model = Ollama(name) if name else None
+        self.launch(run, lambda: execute(run, lambda task: solve(task, model), model))
+
+    def node_run(self, resume=False):
+        from .node import operate
+        run = self.selected()
+        path = filedialog.askopenfilename(filetypes=[("AXNODE", "*.axnode")])
+        if path:
+            self.launch(run, lambda: operate(Namespace(file=Path(path), op="run",
+                                                     run_id=run, resume=resume)))
+
+    def audit(self):
+        from .audit import inspect_store
+        self.show(inspect_store())
+
+    def poll(self):
+        if not self.pending.done():
+            try:
+                state = report(self.active)["events"][-1]["state"]
+                self.status.set(f"{self.active[:8]}   ·   {state}   ·   일시정지와 취소는 단계 경계에서 적용됩니다.")
+                if self.queue.exists(self.active):
+                    self.queue.set(self.active, "state", state)
+            except Exception as exc:
+                self.status.set("상태 조회 대기   ·   " + type(exc).__name__)
+            self.window.after(200, self.poll)
+            return
+        handle, run = self.pending, self.active
+        self.pending = self.active = None
+        for label in ("실행", "노드 실행", "노드 복구"):
+            self.buttons[label].state(["!disabled"])
+        self.refresh(run)
+        if handle.exception():
+            self.status.set("실행 중단   ·   " + type(handle.exception()).__name__)
+        else:
+            self.status.set(handle.result()["events"][-1]["state"])
+
+    def close(self):
+        if self.pending:
+            messagebox.showinfo("AXI", "실행 중인 작업을 취소하거나 완료한 뒤 종료하세요.")
+            return
+        self.worker.shutdown(wait=False)
+        self.window.destroy()
 
     def result(self):
         from .task import digest
@@ -137,7 +200,7 @@ class Desk:
         items = []
         for path in sorted(Path(".axi/runs").glob("*/summary.md")):
             summary = bounded(path, 1048576).decode()
-            if summary.startswith("# Paired diagnostics"):
+            if summary.startswith(("# Paired diagnostics", "# Backend40 public diagnostics")):
                 items.append(parse(summary.split("\n\n", 1)[1]))
         self.show(items)
 
