@@ -40,6 +40,39 @@ class Exact(unittest.TestCase):
     def confirm(self):
         review_result(self.first, self.value, self.until)
 
+    def test_lookup_cost(self):
+        import time
+        from axi.transform import lookup
+        samples = []
+        for expected in ("L2", "L0"):
+            if expected == "L0":
+                self.confirm()
+            for rep in range(8):
+                pair = {"route": expected}
+                for method in (("fresh", "shared") if rep % 2 else ("shared", "fresh")):
+                    connections = []
+
+                    def select(task, *, automatic, connection):
+                        self.assertIsNotNone(connection)
+                        connections.append(connection)
+                        result = lookup(task, automatic=automatic,
+                                        connection=connection if method == "shared" else None)
+                        self.assertFalse(connection.in_transaction)
+                        return result
+
+                    run_id = submit(self.task)
+                    with patch("axi.transform.lookup", select):
+                        start = time.perf_counter_ns()
+                        events = automatic(run_id)["events"]
+                        elapsed = time.perf_counter_ns() - start
+                    self.assertEqual(len(connections), 1)
+                    self.assertEqual(events[-2]["detail"]["route"], expected)
+                    self.assertEqual(events[-1]["detail"]["artifact"], digest(self.value))
+                    self.assertEqual(events[-1]["state"], "COMPLETED")
+                    pair[method] = [elapsed, events[-2]["detail"]["solve_ns"]]
+                samples.append(pair)
+        print("AXI_LOOKUP_NS", json.dumps(samples), flush=True)
+
     def test_verified_repeat(self):
         before = workspace_authority()["authority"]
         self.confirm()

@@ -290,7 +290,7 @@ def _claimed(db, run, solve, model, resume, lock, select_model):
             gate(db, run)
             prepared, asset_lock = materialize(db, task)
         before = time.perf_counter_ns()
-        result, metrics = solve(prepared, model) if select_model is not None else solve(prepared)
+        result, metrics = solve(prepared, model, db) if select_model is not None else solve(prepared)
         metrics["solve_ns"] = time.perf_counter_ns() - before
         if asset_lock:
             metrics["asset_lock"] = asset_lock

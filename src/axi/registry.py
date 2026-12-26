@@ -29,9 +29,13 @@ def registry():
         yield db
 
 
-def event(db, node, version, action, evidence, *, started=None):
+def timed_event(db, node, version, action, evidence, *, started):
     if started is not None:
         evidence = dict(evidence, operation_ns=perf_counter_ns() - started)
+    event(db, node, version, action, evidence)
+
+
+def event(db, node, version, action, evidence):
     db.execute("INSERT INTO changes(node,version,action,evidence) VALUES(?,?,?,?)",
                (node, version, action, canonical(evidence)))
 
@@ -81,7 +85,7 @@ def extract(run, strategy="split.v1"):
                     identity=case["identity"], conflict="hold", evaluator="settlement.v1",
                     policy="synthetic-v1", plan=plan, source_run=run, effect="pure")
         db.execute("INSERT INTO versions VALUES(?,?,?,?)", (node, version, canonical(body), digest(body)))
-        event(db, node, version, "draft", {"trace": digest(trace)}, started=started)
+        timed_event(db, node, version, "draft", {"trace": digest(trace)}, started=started)
         return body
 
 
@@ -110,7 +114,7 @@ def verify(node, version, probes=None):
         else:
             checks.append(False)
         action = "validated" if all(checks) else "quarantined"
-        event(db, node, version, action, dict(checks=checks, checker="settlement-exact.v1"), started=started)
+        timed_event(db, node, version, action, dict(checks=checks, checker="settlement-exact.v1"), started=started)
         return {"state": action, "checks": checks}
 
 
@@ -134,7 +138,7 @@ def change(node, version, action, reason):
             db.execute("INSERT INTO active VALUES(?,?) ON CONFLICT(node) DO UPDATE SET version=excluded.version",
                        (node, version))
             target = "promoted"
-        event(db, node, version, target, dict(reason_digest=digest(reason), previous=previous,
+        timed_event(db, node, version, target, dict(reason_digest=digest(reason), previous=previous,
                                               action=action, authority="local-operator"), started=started)
         return {"node": node, "version": version, "state": target, "previous": previous}
 

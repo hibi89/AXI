@@ -36,7 +36,7 @@ def automatic(run_id, fallback=""):
     def select(family):
         return Ollama(fallback, limit=1) if fallback and family == "backend.transform" else None
 
-    def choose(task, model):
+    def choose(task, model, connection):
         family = task["family"]
         if "scratch-write" not in task["approved_capabilities"]:
             raise RouteHold("missing_write_grant")
@@ -50,7 +50,7 @@ def automatic(run_id, fallback=""):
             try:
                 if family == "backend.transform":
                     from .transform import run
-                    value, metrics = run(task, model, automatic=True)
+                    value, metrics = run(task, model, automatic=True, connection=connection)
                 else:
                     value, metrics = solve(task, model)
             except NotImplementedError as exc:

@@ -5,7 +5,7 @@ import time
 
 from .backend40 import ERRORS, score, solve
 from .expression import Program, check, FUNCTIONS
-from .registry import event, read, registry, state
+from .registry import timed_event, read, registry, state
 from .task import canonical, digest, fields, parse, require
 
 FAMILY = "backend.transform"
@@ -137,19 +137,32 @@ def confirmed(db, t, body, seq):
     return result, dict(review=review, source=previous, through=through, artifact=checksum)
 
 
-def lookup(t, *, automatic=False):
-    node, binding = contract(t)
-    with registry() as db:
-        row = db.execute("SELECT version FROM active WHERE node=?", (node,)).fetchone()
-        if not row:
+def lookup(t, *, automatic=False, connection=None):
+    if connection is None:
+        with registry() as db:
+            return _lookup(db, t, automatic)
+    from .storage import check_workspace
+    require(not connection.in_transaction, "unexpected transaction")
+    with connection:
+        connection.execute("BEGIN")
+        check_workspace(connection)
+        if not connection.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='active'").fetchone():
             return (None, None, None) if automatic else None
-        body = read(db, node, row[0])
-        require(body["binding"] == binding and state(db, node, row[0]) == "promoted",
-                "inactive transform")
-        if automatic:
-            seq = activation(db, body)
-            return body, seq, confirmed(db, t, body, seq)
-        return body
+        return _lookup(connection, t, automatic)
+
+
+def _lookup(db, t, automatic):
+    node, binding = contract(t)
+    row = db.execute("SELECT version FROM active WHERE node=?", (node,)).fetchone()
+    if not row:
+        return (None, None, None) if automatic else None
+    body = read(db, node, row[0])
+    require(body["binding"] == binding and state(db, node, row[0]) == "promoted",
+            "inactive transform")
+    if automatic:
+        seq = activation(db, body)
+        return body, seq, confirmed(db, t, body, seq)
+    return body
 
 
 def propose(t, model, failure=None):
@@ -164,14 +177,14 @@ def propose(t, model, failure=None):
     return source, origin
 
 
-def run(t, model=None, supplied=None, approved=None, *, automatic=False):
+def run(t, model=None, supplied=None, approved=None, *, automatic=False, connection=None):
     node, binding = contract(t)
     start = time.perf_counter_ns()
     body = approved
     seq = None
     if automatic:
         require(approved is None and supplied is None, "explicit override")
-        body, seq, hit = lookup(t, automatic=True)
+        body, seq, hit = lookup(t, automatic=True, connection=connection)
         if hit is not None:
             result, proof = hit
             return result, dict(route="L0", model_calls=0, usage=[], node=node, version=body["version"],
@@ -241,7 +254,7 @@ def draft(db, t, trace, run_id, *, started=None):
     if "recovery" in receipt:
         body["recovery"] = receipt["recovery"]
     db.execute("INSERT INTO versions VALUES(?,?,?,?)", (node, version, canonical(body), digest(body)))
-    event(db, node, version, "draft", {"trace": digest(trace)}, started=started)
+    timed_event(db, node, version, "draft", {"trace": digest(trace)}, started=started)
     return body
 
 
@@ -269,5 +282,5 @@ def verify(db, body, probes, *, started=None):
     result = "validated" if count == len(probes) else "quarantined"
     evidence = dict(checker=EVALUATOR, passed=count, n=len(probes), errors=errors,
                     suite_digest=digest(probes), version_digest=digest(body))
-    event(db, body["node"], body["version"], result, evidence, started=started)
+    timed_event(db, body["node"], body["version"], result, evidence, started=started)
     return dict(state=result, **evidence)
