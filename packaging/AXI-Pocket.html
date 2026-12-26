@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>AXI Pocket · 오프라인 표 조회</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f5f2;color:#142e29;font:16px/1.6 system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:740px;margin:auto;padding:22px clamp(14px,4vw,32px) 52px}
+header,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{padding-bottom:16px;border-bottom:1px solid #bed0c8}
+.logo{font:800 21px/1 system-ui;letter-spacing:.05em}
+.logo span{color:#04785d}
+.tag{font-size:13px;color:#145e49;display:flex;align-items:center;gap:7px}
+.tag:before{content:"";background:#07805f;width:9px;height:9px;border-radius:50%}
+h1{font-size:clamp(26px,5vw,38px);letter-spacing:-.04em;margin:24px 0 3px}
+p{margin:4px 0 12px}
+.sub,small,li,summary{color:#445e56;font-size:14px}
+section{background:white;border:1px solid #cfddd5;border-radius:18px;margin-top:18px;padding:clamp(14px,4vw,26px)}
+label,.label{display:block;font-size:15px;font-weight:700;margin:0 0 8px}
+button,input,textarea{font:inherit;min-height:46px;border:1px solid #99b3a8;border-radius:10px;color:inherit;padding:10px 12px;background:#fff;max-width:100%}
+input,textarea{width:100%;min-width:0;margin:0 0 6px}
+textarea{resize:vertical;display:block}
+button,summary{cursor:pointer;font-weight:650}
+button:hover{box-shadow:inset 0 0 0 2px #0a8767}
+:focus-visible{outline:3px solid #4b85db;outline-offset:2px}
+.primary{background:#095d49;color:white;border:0;flex:1 0 auto}
+#pick{display:block;max-width:100%;border:1px dashed #659b8a;background:#f3fbf7;border-radius:12px;padding:14px;font-size:14px}
+#pick::file-selector-button{background:#fff;border:1px solid #99b3a8;border-radius:8px;padding:9px 12px;margin-right:8px;font-weight:600}
+#list{margin:0;padding-left:22px}
+#list li{white-space:pre-wrap}
+hr{border:0;border-top:1px solid #dce6df;margin:19px 0}
+code,pre,#receipt{font:14px/1.6 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-all}
+pre{padding:12px;border-left:3px solid #3c8a75;background:#f1f6f3}
+summary{padding:10px 0}
+#submit{margin-top:12px}
+h2{font-size:20px;margin:0 0 10px}
+#value{font-size:26px;font-weight:700;color:#075944;white-space:pre-wrap}
+#result[data-state=HOLD]{border-color:#b3843b}
+#result[data-state=HOLD] h2{color:#865400}
+footer{margin-top:19px;color:#4b6259;font-size:13px}
+[hidden]{display:none!important}
+</style>
+<main>
+<header><div class="logo">A<span>×</span>I &nbsp;Pocket</div><span class="tag">기기 내 조회</span></header>
+<h1>저장한 표에서 값 찾기</h1>
+<p class="sub">사용자가 선택한 표만 읽습니다. 계정, 모델, 인터넷 연결이 필요 없습니다.</p>
+<section aria-label="조회 조건">
+<label for="pick">1 &nbsp; 표 선택</label>
+<input type="file" id="pick" accept=".csv,.tsv" multiple>
+<small>UTF-8 CSV · TSV &nbsp; / &nbsp; 최대 8개, 파일당 512 KiB</small>
+<ol id="list"></ol>
+<hr>
+<label for="q">2 &nbsp; 조건과 찾을 열</label>
+<textarea id="q" rows="2" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" placeholder="품목=손전등 &amp; 창고=동쪽 -> 수량"></textarea>
+<small>표의 열 이름과 값을 정확히 쓰세요. 조건은 &amp;로 연결합니다.</small>
+<details id="proof"><summary>PC에서 받은 확인값으로 다시 조회</summary>
+<label for="pin">이전 입력 확인값 64자</label>
+<input id="pin" type="text" autocomplete="off" autocapitalize="off" spellcheck="false">
+<small>값을 입력하면 질문과 파일 종류·순서·내용이 같을 때만 조회합니다. 새 조회는 이 칸을 비우세요.</small></details>
+<div class="row" id="submit"><button id="clear" type="button">모두 지우기</button><button id="ask" type="button" class="primary">표 조회</button></div>
+</section>
+<div role="status" aria-live="polite" id="note"></div>
+<section id="result" aria-label="조회 결과" hidden>
+<h2 id="headline"></h2>
+<div id="value"></div>
+<div id="explain"></div>
+<div id="quotes"></div>
+<div id="proofout" hidden><hr><label for="receipt">입력 확인값</label>
+<textarea id="receipt" rows="3" readonly spellcheck="false"></textarea>
+<small>질문과 파일의 동일성만 확인합니다. 자료가 정확하거나 최신이라는 보장은 없습니다.</small></div>
+</section>
+<footer>읽기 전용 연구판 · 기기에 실제 저장된 파일을 선택하세요. 민감한 자료는 공유 기기에서 열지 마세요. 사용을 마치면 모두 지우고 창을 닫으세요. 브라우저나 키보드의 기록까지 지우지는 못합니다.</footer>
+</main>
+<script>
+"use strict";
+const hold = reason => ({status:"HOLD",reason,excerpts:[],model_calls:0});
+const printable = text => text.length>0 && !/[\p{C}\p{Z}]/u.test(text.replaceAll(" ",""));
+const lengthOf = text => Array.from(text).length;
+const suffix = f => f.name.slice(f.name.lastIndexOf(".")).toLowerCase();
+const canonical = data => JSON.stringify(data).replace(/[\u007f-\uffff]/g, c =>
+  "\\u"+c.charCodeAt(0).toString(16).padStart(4,"0"));
+async function sha256(bytes) {
+  const hash=await crypto.subtle.digest("SHA-256",bytes);
+  return Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,"0")).join("");
+}
+function cells(line,sep) {
+  const row=[];
+  let p=0;
+  while(true){
+    let value="";
+    if(line[p]==='"'){
+      p++;
+      while(true){
+        const end=line.indexOf('"',p);
+        if(end<0) throw Error("incomplete cell");
+        value+=line.slice(p,end);
+        p=end+1;
+        if(line[p]!=='"') break;
+        value+='"';
+        p++;
+      }
+      if(p<line.length && line[p]!==sep) throw Error("after quote");
+    }else{
+      while(p<line.length && line[p]!==sep) value+=line[p++];
+    }
+    row.push(value);
+    if(p>=line.length) return row;
+    p++;
+  }
+}
+function lookup(question,files,bytes) {
+  const parts=question.split("->");
+  if(parts.length!==2 || !printable(question)) return hold("table_query");
+  const target=parts[1].trim();
+  const filters=new Map();
+  for(const term of parts[0].split("&")){
+    const pair=term.split("=").map(x=>x.trim());
+    if(pair.length!==2 || !pair[0] || !pair[1] || filters.has(pair[0])) return hold("table_query");
+    filters.set(...pair);
+  }
+  if(!target || /[&=]/.test(target) || filters.size>8) return hold("table_query");
+  const excerpts=[],values=new Set();
+  let matches=0;
+  try {
+    for(let i=0;i<files.length;i++){
+      const file=files[i],sep=suffix(file)===".csv"?",":"\t";
+      const lines=new TextDecoder("utf-8",{fatal:true}).decode(bytes[i]).split(/\r\n?|\n/);
+      if(lines.at(-1)==="") lines.pop();
+      if(!lines.length) return hold("table_format");
+      let header,checks,output;
+      for(let j=0;j<lines.length;j++){
+        const raw=lines[j];
+        if(raw.length>960 || lengthOf(raw)>480 || !printable(raw.replaceAll(sep,""))) return hold("table_format");
+        const row=cells(raw,sep);
+        if(j===0){
+          header=row;
+          if(row.length>64 || new Set(row).size!==row.length || row.some(s=>!s||s!==s.trim()))
+            return hold("table_format");
+          checks=Array.from(filters,([key,value])=>[row.indexOf(key),value]);
+          output=row.indexOf(target);
+          if(output<0 || checks.some(([k])=>k<0)) return hold("table_columns");
+          continue;
+        }
+        if(row.length!==header.length) return hold("table_format");
+        if(checks.some(([k,v])=>row[k]!==v)) continue;
+        const answer=row[output];
+        if(!answer || answer!==answer.trim()) return hold("invalid_record");
+        matches++;
+        if(!values.has(answer) && excerpts.length<5)
+          excerpts.push({id:excerpts.length+1,document:i+1,file:file.name,line:j+1,column:1,text:raw,header:lines[0]});
+        values.add(answer);
+      }
+    }
+  } catch {return hold("table_format")}
+  if(!matches) return hold("key_not_found");
+  const info={excerpts,matches,model_calls:0,more_values:values.size>5};
+  if(values.size!==1) return {...info,status:"HOLD",reason:"conflicting_values"};
+  return {...info,status:"LOCAL_VALUE",answer:values.values().next().value,sources:[1]};
+}
+async function query(question,files,pin=""){
+  if(pin && !/^[0-9a-f]{64}$/.test(pin)) return hold("invalid_receipt");
+  if(!files.length || files.length>8 || files.some(f=>![".csv",".tsv"].includes(suffix(f))
+      || f.name.lastIndexOf(".")<1 || f.size>524288)) return hold("file_limit");
+  if(!question.trim() || lengthOf(question)>2048) return hold("table_query");
+  const bytes=[];
+  for(const file of files){
+    const b=await file.arrayBuffer();
+    if(b.byteLength!==file.size || b.byteLength>524288) return hold("file_limit");
+    bytes.push(b);
+  }
+  let receipt;
+  if(globalThis.crypto?.subtle){
+    const hashes=await Promise.all(bytes.map(sha256));
+    const records=files.map((f,i)=>[suffix(f),hashes[i]]);
+    const raw=canonical(["offline-table.v1",question,records]);
+    receipt=await sha256(new TextEncoder().encode(raw));
+  }
+  if(pin && !receipt) return hold("crypto_required");
+  if(pin && receipt!==pin) return hold("inputs_changed");
+  const result=lookup(question,files,bytes);
+  if(receipt) Object.assign(result,{input_receipt:receipt,rechecked:!!pin});
+  return result;
+}
+const el=id=>document.getElementById(id);
+const messages={
+  table_query:"조건과 찾을 열을 확인하세요. 예시   코드=01 -> 수량",
+  table_format:"표의 UTF-8 인코딩, 헤더, 열 수, 빈 줄과 길이를 확인하세요.",
+  table_columns:"선택한 모든 표에 필요한 열이 있어야 합니다.",
+  invalid_record:"일치한 값이 비었거나 앞뒤에 공백이 있습니다.",
+  conflicting_values:"값이 서로 다릅니다. 원문을 대조하세요.",
+  key_not_found:"조건에 맞는 행이 없습니다.",
+  invalid_receipt:"이전 확인값 64자를 정확히 입력하세요.",
+  file_limit:"512 KiB 이하 CSV 또는 TSV 파일을 1~8개 선택하세요.",
+  crypto_required:"이 브라우저에서는 입력 확인값을 대조할 수 없습니다.",
+  inputs_changed:"파일 종류·내용·순서 또는 질문이 달라졌습니다.",
+  read_error:"파일을 읽지 못했습니다. 기기에 저장된 원본과 브라우저 지원 여부를 확인하세요."
+};
+let generation=0;
+function reset(){
+  generation++;
+  el("ask").disabled=false;
+  el("result").hidden=true;
+  el("proofout").hidden=true;
+  el("receipt").value="";
+  for(const name of ["note","headline","value","explain","quotes"]) el(name).replaceChildren();
+}
+function clearAll(){
+  reset();
+  for(const name of ["pick","q","pin"]) el(name).value="";
+  el("list").replaceChildren();
+  el("proof").open=false;
+}
+function render(row){
+  el("result").dataset.state=row.status;
+  el("headline").textContent=row.status==="HOLD"?"조회 보류":"표에 기록된 값";
+  el("value").textContent=row.answer??"";
+  const details=[];
+  if(row.reason) details.push(messages[row.reason]);
+  if(row.matches) details.push("일치 "+row.matches+"행 · 값마다 첫 행을 표시합니다.");
+  if(row.more_values) details.push("서로 다른 값 가운데 처음 5개만 표시합니다.");
+  if(row.rechecked) details.push("이전 입력과 일치합니다.");
+  if(row.input_receipt){
+    el("receipt").value=row.input_receipt;
+    el("proofout").hidden=false;
+  }else if(row.answer) details.push("이 브라우저는 확인값을 제공하지 않습니다.");
+  el("explain").textContent=details.join(" ");
+  for(const ref of row.excerpts){
+    const label=document.createElement("p"),code=document.createElement("pre");
+    label.textContent="문서 "+ref.document+" · "+ref.line+"행 · "+ref.file;
+    code.textContent=ref.header+"\n"+ref.text;
+    el("quotes").append(label,code);
+  }
+  el("result").hidden=false;
+  el("note").textContent=el("headline").textContent+" · 아래에서 결과를 확인하세요.";
+}
+el("clear").onclick=clearAll;
+el("pick").onchange=()=>{
+  reset();
+  el("list").replaceChildren();
+  for(const file of Array.from(el("pick").files).slice(0,8)){
+    const item=document.createElement("li");
+    item.textContent=file.name;
+    el("list").append(item);
+  }
+  if(el("pick").files.length>8) el("note").textContent=messages.file_limit;
+};
+for(const name of ["q","pin"]) el(name).oninput=reset;
+el("ask").onclick=async()=>{
+  reset();
+  const token=generation;
+  el("ask").disabled=true;
+  el("note").textContent="표를 확인하는 중입니다.";
+  let row;
+  try {
+    row=await query(el("q").value.trim(),Array.from(el("pick").files),el("pin").value.trim());
+  } catch {row=hold("read_error")}
+  if(token!==generation) return;
+  el("ask").disabled=false;
+  render(row);
+};
+window.addEventListener("pagehide",clearAll);
+clearAll();
+</script>
+</html>
