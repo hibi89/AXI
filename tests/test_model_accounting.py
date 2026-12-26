@@ -107,3 +107,6 @@ class Accounting(unittest.TestCase):
                             self.assertIsNone(row["usage"])
                 self.assertEqual(b["groups"]["B1"]["calls"], 40 if started else None)
                 self.assertEqual(a["attempted_calls"], a["denominator"] if started else 0)
+
+    def test_account_archive(self):
+        exercise(self, ("AXI-2a1d8fc.zip", "61663bd9ffafb26c72197f38fdf4e98fe6d4376ccd6f0ca85fd9f29b1855762e"))
