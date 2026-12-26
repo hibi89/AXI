@@ -1,3 +1,11 @@
+## 2026-12-26 14:48 KST · S05·S19·S20 · 오프라인 복원과 왕복 이동 전 원본 변경 검사
+
+[Windows용 Python 3.11 ZIP](packaging/AXI-6ce4908.zip) · [절차](docs/offline/READINESS.md) · [시험 기록](reports/51904548130/summary.md) · [자동 검사](https://github.com/hibi89/AXI/actions/runs/51904548130)
+
+소스 6ce4908bdeb32dcfe69904531b60000f41afcb1f, ZIP과 시험 d4995a5eda682cd7ad887597ca699fbf6d692f87. ubuntu-24.04 273건 통과·29건 생략, windows-2022 302건 통과. snapshot departure-check는 출발 때 별도 보관한 evidence와 authority를 원래 폴더에서 대조한다. 새 작업 접수로 원장만 바뀌어도 보류한다. 기존 폴더를 보존하고 새 위치에서 복귀 작업 기록을 확인했다. 공개 합성 자료로 같은 실행기의 폴더 이동을 시험했다.
+
+실제 USB와 복수 PC, 암호화 저장, 스마트폰, 로컬 모델과 목표 GPU, 망 분리 재부팅 및 독립 검수는 미검증이다. 다음은 이동 중 복사가 끊겼을 때 마지막 검증본을 보존하고 다시 복사하는 시험이다. 아래는 이전 기록이다.
+
 ## 2026-12-26 14:38 KST · S05·S19·S20 · 단절 대비 통합 점검
 
 [Windows용 Python 3.11 ZIP](packaging/AXI-1c5f2cf.zip) · [사용법](docs/offline/READINESS.md) · [시험 기록](reports/51903438361/summary.md) · [자동 검사](https://github.com/hibi89/AXI/actions/runs/51903438361)

@@ -1,6 +1,6 @@
 # 통신이 끊기기 전 확인할 것
 
-[연구용 ZIP](../../packaging/AXI-1c5f2cf.zip)과 [현재 인수 조건](ACCEPTANCE.md) · [통합 점검 시험](../../reports/51903438361/summary.md) · [모델 조회 시험](../../reports/51902524088/summary.md) · [대화 점검 시험](../../reports/51901574236/summary.md) · [대화 시험](../../reports/51899851116/summary.md) · [문서 재확인 시험](../../reports/51898898185/summary.md) · [항목 검색 시험](../../reports/51897613969/summary.md) · [단절 점검 시험](../../reports/51896547495/summary.md)
+[연구용 ZIP](../../packaging/AXI-6ce4908.zip)과 [현재 인수 조건](ACCEPTANCE.md) · [왕복 시험](../../reports/51904548130/summary.md) · [통합 점검 시험](../../reports/51903438361/summary.md) · [모델 조회 시험](../../reports/51902524088/summary.md) · [대화 점검 시험](../../reports/51901574236/summary.md) · [대화 시험](../../reports/51899851116/summary.md) · [문서 재확인 시험](../../reports/51898898185/summary.md) · [항목 검색 시험](../../reports/51897613969/summary.md) · [단절 점검 시험](../../reports/51896547495/summary.md)
 
 현재 패키지는 Windows용 Python 3.11과 tkinter가 준비된 PC에서 사용한다. ZIP에 Python, Ollama, 모델 파일은 포함하지 않는다. 모델을 사용하지 않는 계산과 검색은 모델 서버가 없어도 실행할 수 있다.
 
@@ -79,5 +79,11 @@ python -I axi.pyz chat-check --model MODEL_ID
 대화 종료는 창 닫기 또는 /exit다. 생성 서버가 없거나 모델을 사용할 수 없으면 이 단계는 미확인으로 두고 문서 검색과 기본 작업을 독립적으로 확인한다. 서버가 중단됐을 때 다른 서버로 자동 전환하지 않는다.
 
 ## 5. 복원 가능성을 확인한다
+
+- 출발 직전 작업을 멈추고 snapshot create로 백업한다. evidence와 authority는 매체와 분리해 보관한다. 새 위치에서 백업의 확인값을 대조하고 빈 폴더에 승인 복원한다. 원본은 그대로 보관한다.
+- 복귀 직전 이동한 위치에서 새 스냅샷과 그 확인값을 따로 준비한다. 원래 작업공간에서는 출발할 때 보관한 두 값으로 `python -I axi.pyz snapshot departure-check --evidence VALUE --authority VALUE`를 실행한다.
+- HOLD가 나오면 양쪽 작업을 보존하고 차이를 검토한다. UNCHANGED여도 복귀 백업은 독립적으로 검증한다. 출처와 최신 상태를 확인한 복귀본은 새 빈 폴더에 복원한다. 이 명령이 버전 선택이나 병합을 대신하지 않는다.
+- 스냅샷은 암호화되지 않는다. 이 단계는 합성 자료로만 시험한다. 실제 USB 분리나 분실, 다른 PC에 남는 사본은 별도로 검증해야 한다.
+
 
 [오프라인 사용법](../../packaging/OFFLINE.md)의 snapshot verify와 restore를 별도의 빈 폴더에서 수행한다. 기존 작업공간을 삭제하지 않는다. 복원 후 새 권한 확인값을 분리 보관한다. 원래 작업과 복원본에서 동일한 외부 효과를 두 번 수행하지 않는다.

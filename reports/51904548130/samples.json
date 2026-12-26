@@ -1,0 +1,72 @@
+{
+  "run": 51904548130,
+  "source": "6ce4908bdeb32dcfe69904531b60000f41afcb1f",
+  "commit": "d4995a5eda682cd7ad887597ca699fbf6d692f87",
+  "zip": "59577cce895586d27f11154aa7587a2693911e23a55711d6ccb88ca71395ff27",
+  "samples": [
+    {
+      "runner": "ubuntu-24.04",
+      "job": 160475527288,
+      "passed": 273,
+      "skipped": 29,
+      "seconds": 90.153,
+      "moved": {
+        "files": 7,
+        "restore_ns": 162243036,
+        "basic_passes": 2,
+        "restored": "BOUND",
+        "changed": "inputs_changed",
+        "tamper": "snapshot_contents_changed",
+        "physical_usb": "NOT_RUN"
+      },
+      "packaged": {
+        "out_ns": 159103796,
+        "back_ns": 165186375,
+        "compare_ns": [
+          160916562,
+          161542925
+        ],
+        "generations": [
+          2,
+          3
+        ],
+        "conflict": "departure_contents_mismatch",
+        "existing": "workspace_exists",
+        "report_equal": true,
+        "physical_usb": "NOT_RUN"
+      }
+    },
+    {
+      "runner": "windows-2022",
+      "job": 160475527522,
+      "passed": 302,
+      "skipped": 0,
+      "seconds": 240.183,
+      "moved": {
+        "files": 7,
+        "restore_ns": 201452000,
+        "basic_passes": 2,
+        "restored": "BOUND",
+        "changed": "inputs_changed",
+        "tamper": "snapshot_contents_changed",
+        "physical_usb": "NOT_RUN"
+      },
+      "packaged": {
+        "out_ns": 171947500,
+        "back_ns": 190617500,
+        "compare_ns": [
+          178120800,
+          192286200
+        ],
+        "generations": [
+          2,
+          3
+        ],
+        "conflict": "departure_contents_mismatch",
+        "existing": "workspace_exists",
+        "report_equal": true,
+        "physical_usb": "NOT_RUN"
+      }
+    }
+  ]
+}
