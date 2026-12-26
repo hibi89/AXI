@@ -70,3 +70,18 @@ class Session(unittest.TestCase):
         self.assertEqual(summary["counts"]["NOT_RUN"], 240)
         self.assertEqual(summary["hold"], "unavailable")
         self.assertTrue(all(r["usage"] is None for r in self.results(summary)))
+
+    def test_stable_across_arms(self):
+        with patch("axi.model.local_model", return_value=ITEM) as check, \
+                patch("axi.model.http.client.HTTPConnection") as connection:
+            reply = connection.return_value.getresponse.return_value
+            reply.status = 200
+            reply.read.return_value = json.dumps(dict(done=True, response=json.dumps(dict(expression="1")))).encode()
+            summary = run(ROOT, "model", "fake", "compare", "test", repeats=1)
+        self.assertEqual(check.call_count, 241)
+        self.assertEqual(summary["model_calls"], 240)
+        self.assertTrue(summary["model_identity_verified"])
+        self.assertGreater(summary["counts"]["FAILED"], 0)
+        self.assertEqual(summary["counts"]["NOT_RUN"], 0)
+        self.assertEqual(len(summary["groups"]), 6)
+        self.assertTrue(all(r["usage"][0]["weights"] == ITEM for r in self.results(summary)))

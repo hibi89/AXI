@@ -22,6 +22,13 @@ class Upgrade(unittest.TestCase):
 
     @unittest.skipUnless(os.name == "nt", "Windows PowerShell upgrade")
     def test_roundtrip(self):
+        self.exercise("d8f60e0", "7831e67")
+
+    @unittest.skipUnless(os.name == "nt", "Windows PowerShell upgrade")
+    def test_session_upgrade(self):
+        self.exercise("deb8a0c", "43c37f8", check_damage=True)
+
+    def exercise(self, first, second, check_damage=False):
         with tempfile.TemporaryDirectory() as tmp:
             base = Path(tmp)
             home = base / "AXI"
@@ -39,16 +46,38 @@ class Upgrade(unittest.TestCase):
                 sha = (home / "active.txt").read_text()
                 return json.loads(subprocess.check_output(
                     [os.sys.executable, "-I", home / (sha + ".pyz"), *args], cwd=home, timeout=30))
-            original = install("d8f60e0")
+            original = install(first)
             task = original / "fixtures" / "settlement.json"
             run = cli("task", "submit", "--spec", task)["run_id"]
             before = cli("run", run)
             old = (home / "active.txt").read_text()
-            current = install("7831e67")
+            current = install(second)
             self.assertNotEqual((home / "active.txt").read_text(), old)
             self.assertEqual(before, cli("report", "--run", run))
             self.assertIn(b"AXI_DEMO_OK", invoke(current, "Demo"))
+            if check_damage:
+                active = (home / "active.txt").read_text()
+                invoke(current, "Install")
+                self.assertEqual((home / "previous.txt").read_text(), old)
+                prior = home / (old + ".pyz")
+                original_bytes = prior.read_bytes()
+                prior.write_bytes(b"damaged fixture")
+                try:
+                    with self.assertRaises(subprocess.CalledProcessError):
+                        subprocess.run(["powershell.exe", "-NoProfile", "-NonInteractive", "-File",
+                                        "operate.ps1", "Rollback", "-HomeDir", home], cwd=current,
+                                       capture_output=True, check=True, timeout=45)
+                    self.assertEqual((home / "active.txt").read_text(), active)
+                    self.assertEqual(before, cli("report", "--run", run))
+                finally:
+                    prior.write_bytes(original_bytes)
             invoke(current, "Rollback")
             self.assertEqual((home / "active.txt").read_text(), old)
             self.assertEqual(before, cli("report", "--run", run))
             self.assertIn(b"AXI_DEMO_OK", invoke(original, "Demo"))
+            if check_damage:
+                invoke(original, "Uninstall")
+                self.assertFalse((home / "active.txt").exists())
+                self.assertTrue((home / ".axi/store.sqlite").is_file())
+                invoke(current, "Install")
+                self.assertEqual(before, cli("report", "--run", run))
