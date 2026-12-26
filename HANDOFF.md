@@ -1,3 +1,9 @@
+## 2026-12-26 18:49 KST · 예제로 가르치기·별도 정답 입력·AXNODE 이동 후 재검증
+
+[시험 결과](reports/51929794160/summary.md) · [Actions](https://github.com/hibi89/AXI/actions/runs/51929794160) · [Python 3.11 연구용 ZIP](packaging/AXI-59cc7a2.zip)
+
+소스 59cc7a2e89d19ab93910f64364fb0892c743c9a6, 패키지 2d916a09ddb45b5fa0c5b88cfdbbdd48f7920b88, 최종 시험 03191f3227fe18f3dd30f3d0b43388c1ac6ab306. ubuntu-24.04 367건 통과·42건 생략, windows-2022 408건 통과·1건 생략. 작업공간 → 규칙 가르치기에서 합성 예제를 입력하고 제안을 승인하면 초안이 선택된다. 경험 관리 → 정답 입력에서 검증한 JSON은 .axi/checks에 남는다. 파일 검증과 별도 승격 후 AXNODE로 내보낸 시험에서 새 두 입력의 결과 0과 27을 확인했다. 별도 정답 입력으로 검증한 사본의 복원과 재검증도 확인했다. 계산식 12종에 대한 구분 질문과 고정 예제 추가를 비교했다. 기본 점검에 RAM과 디스크가 추가됐고 Windows에서 호스트 이름 조회로 막히던 문제를 수정했다. VRAM과 대상 장치 인수는 미측정이다. [남은 검증](docs/ACCEPTANCE_QUEUE.md)을 21시 중간점검에서 대조한다.
+
 ## 2026-12-26 18:24 KST · AX ZERO 방식으로 찾은 계산식을 AXNODE로 옮겨 실행
 
 [실험 기록](reports/51927033111/summary.md) · [Actions](https://github.com/hibi89/AXI/actions/runs/51927033111) · [Python 3.11 ZIP](packaging/AXI-7f1c6e3.zip)
