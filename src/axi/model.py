@@ -97,6 +97,7 @@ class Ollama:
             self.pinned = current
             target = current["name"]
             entry["weights"] = dict(current)
+            entry["identity_verified"] = False
         remaining = self.timeout - (time.monotonic() - start)
         if remaining <= 0:
             raise ModelError("timeout")
@@ -114,10 +115,28 @@ class Ollama:
                     count = response[src]
                     require(type(count) is int and count >= 0, "usage")
                     entry[dst] = count
+            if self.transport is request:
+                # The last generation in a run must be checked too.
+                if response.get("model") != target:
+                    raise ModelError("response_model_mismatch")
+                remaining = self.timeout - (time.monotonic() - start)
+                if remaining <= 0:
+                    raise TimeoutError()
+                current = (self.session.check(target, min(5, remaining)) if self.session
+                           else local_model(target, min(5, remaining)))
+                if current != self.pinned:
+                    raise ModelError("model_changed")
+                if time.monotonic() - start > self.timeout:
+                    raise TimeoutError()
+                entry["identity_verified"] = True
             result = parse(response["response"])
             require(isinstance(result, dict), "model output")
             entry["status"] = "ok"
             return result
+        except ModelError as exc:
+            if self.session and entry.get("identity_verified") is False:
+                self.session.hold = str(exc)
+            raise
         except TimeoutError as exc:
             raise ModelError("timeout") from exc
         except (OSError, http.client.HTTPException) as exc:
@@ -125,6 +144,8 @@ class Ollama:
         except (KeyError, ValueError, TypeError, RecursionError) as exc:
             raise ModelError("malformed") from exc
         finally:
+            if self.session and entry.get("identity_verified") is False and not self.session.hold:
+                self.session.hold = "identity_unconfirmed"
             entry["elapsed_ms"] = round((time.monotonic() - start) * 1000, 3)
 
 

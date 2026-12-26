@@ -33,7 +33,7 @@ class Wire(unittest.TestCase):
             def do_POST(self):
                 body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
                 requests.append(("POST", self.path, body["model"], body["stream"]))
-                self.send_data(dict(done=True, response=json.dumps(plan), eval_count=4, prompt_eval_count=10))
+                self.send_data(dict(model=body["model"], done=True, response=json.dumps(plan), eval_count=4, prompt_eval_count=10))
 
             def log_message(self, *args):
                 pass
@@ -55,6 +55,7 @@ class Wire(unittest.TestCase):
                 Ollama("absent").generate("do not send")
             value, metrics = solve_settlement(synthetic(), Ollama("probe"))
         self.assertEqual(requests, [("GET", "/api/tags"), ("GET", "/api/tags"),
-                                    ("POST", "/api/generate", "probe:latest", False)])
+                                    ("POST", "/api/generate", "probe:latest", False), ("GET", "/api/tags")])
+        self.assertTrue(metrics["usage"][0]["identity_verified"])
         self.assertEqual(value["total_cents"], 150)
         self.assertEqual(metrics["usage"][0]["eval_tokens"], 4)

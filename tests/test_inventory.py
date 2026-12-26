@@ -40,14 +40,30 @@ class Inventory(unittest.TestCase):
         self.client.request.assert_not_called()
 
     def test_changed_model(self):
-        self.reply.read.side_effect = [self.inventory(self.item), b'{"done":true,"response":"{}"}',
+        self.reply.read.side_effect = [self.inventory(self.item), b'{"done":true,"model":"demo:latest","response":"{}"}',
+                                       self.inventory(self.item),
                                        self.inventory(dict(self.item, digest="2"*64))]
         model = Ollama("demo", limit=2)
         model.generate("first")
         with self.assertRaisesRegex(ModelError, "model_changed"):
             model.generate("second")
         self.assertEqual(len(model.history), 1)
-        self.assertEqual([x.args[0] for x in self.client.request.call_args_list], ["GET", "POST", "GET"])
+        self.assertEqual([x.args[0] for x in self.client.request.call_args_list], ["GET", "POST", "GET", "GET"])
+
+    def test_final_reply(self):
+        for name in ("demo:latest", "other", None):
+            data = dict(done=True, response='{"value":123}', eval_count=4)
+            if name:
+                data["model"] = name
+            self.reply.read.side_effect = [self.inventory(self.item), json.dumps(data).encode(),
+                                           self.inventory(dict(self.item, digest="2"*64))]
+            model = Ollama("demo")
+            reason = "model_changed" if name == "demo:latest" else "response_model_mismatch"
+            with self.assertRaisesRegex(ModelError, reason):
+                model.generate("only")
+            self.assertEqual(model.history[0]["status"], "failed")
+            self.assertEqual(model.history[0]["eval_tokens"], 4)
+            self.assertFalse(model.history[0]["identity_verified"])
 
     def test_diagnostic(self):
         for items, code in (([], 3), ([self.item], 0)):

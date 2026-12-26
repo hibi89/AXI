@@ -29,13 +29,13 @@ class Session(unittest.TestCase):
         return [json.loads(line) for line in (folder / "results.jsonl").read_bytes().splitlines()]
 
     def test_backend_change(self):
-        with patch("axi.model.local_model", side_effect=[ITEM, ITEM, dict(ITEM, digest="2"*64)]) as check, \
+        with patch("axi.model.local_model", side_effect=[ITEM, ITEM, ITEM, dict(ITEM, digest="2"*64)]) as check, \
                 patch("axi.model.http.client.HTTPConnection") as connection:
             reply = connection.return_value.getresponse.return_value
             reply.status = 200
-            reply.read.return_value = json.dumps(dict(done=True, response=json.dumps(dict(expression="1")))).encode()
+            reply.read.return_value = json.dumps(dict(model="fake:latest", done=True, response=json.dumps(dict(expression="1")))).encode()
             result = run(ROOT, "model", "fake", "compare", "test", repeats=2)
-            self.assertEqual(check.call_count, 3)
+            self.assertEqual(check.call_count, 4)
             self.assertEqual(connection.return_value.request.call_count, 1)
         rows = self.results(result)
         self.assertEqual(len(rows), 480)
@@ -50,17 +50,34 @@ class Session(unittest.TestCase):
     def test_settlement_change(self):
         for runner in (lambda: bench("B0", "model", "fake", "test"),
                        lambda: compare("model", "fake", "test", repetitions=1)):
-            with patch("axi.model.local_model", side_effect=[ITEM, ITEM, dict(ITEM, size=1025)]), \
+            with patch("axi.model.local_model", side_effect=[ITEM, ITEM, ITEM, dict(ITEM, size=1025)]), \
                     patch("axi.model.http.client.HTTPConnection") as connection:
                 reply = connection.return_value.getresponse.return_value
                 reply.status = 200
-                reply.read.return_value = json.dumps(dict(done=True, response=json.dumps(PLAN))).encode()
+                reply.read.return_value = json.dumps(dict(model="fake:latest", done=True, response=json.dumps(PLAN))).encode()
                 result = runner()
             rows = self.results(result)
             self.assertEqual(result["attempted_calls"], 1)
             self.assertEqual(rows[1]["status"], "FAILED")
             self.assertTrue(all(r["status"] == "NOT_RUN" for r in rows[2:]))
             self.assertFalse(result["model_identity_verified"])
+
+    def test_change_during_generation(self):
+        with patch("axi.model.local_model", side_effect=[ITEM, ITEM, dict(ITEM, size=1025)]), \
+                patch("axi.model.http.client.HTTPConnection") as connection:
+            reply = connection.return_value.getresponse.return_value
+            reply.status = 200
+            reply.read.return_value = json.dumps(dict(model="fake:latest", done=True,
+                                                      response='{"expression":"1"}')).encode()
+            result = run(ROOT, "model", "fake", "compare", "test", repeats=1)
+        rows = self.results(result)
+        self.assertEqual(result["hold"], "model_changed")
+        self.assertEqual(result["model_calls"], 1)
+        self.assertFalse(result["model_identity_verified"])
+        self.assertEqual(rows[0]["status"], "FAILED")
+        self.assertIsNone(rows[0]["candidate_hash"])
+        self.assertFalse(rows[0]["usage"][0]["identity_verified"])
+        self.assertEqual(result["counts"]["NOT_RUN"], 239)
 
     def test_unavailable(self):
         with patch("axi.model.local_model", side_effect=ModelError("unavailable")) as check:
@@ -76,9 +93,9 @@ class Session(unittest.TestCase):
                 patch("axi.model.http.client.HTTPConnection") as connection:
             reply = connection.return_value.getresponse.return_value
             reply.status = 200
-            reply.read.return_value = json.dumps(dict(done=True, response=json.dumps(dict(expression="1")))).encode()
+            reply.read.return_value = json.dumps(dict(model="fake:latest", done=True, response=json.dumps(dict(expression="1")))).encode()
             summary = run(ROOT, "model", "fake", "compare", "test", repeats=1)
-        self.assertEqual(check.call_count, 241)
+        self.assertEqual(check.call_count, 481)
         self.assertEqual(summary["model_calls"], 240)
         self.assertTrue(summary["model_identity_verified"])
         self.assertGreater(summary["counts"]["FAILED"], 0)
