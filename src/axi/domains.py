@@ -57,6 +57,17 @@ def source_identity(url):
     return (host, 443 if port is None else port, uri.path or "/", uri.query)
 
 
+def _validate_source(item, today, seen):
+    for val in item.values():
+        label(val)
+    identity = source_identity(item["url"])
+    require(identity not in seen, "duplicate document")
+    seen.add(identity)
+    published, checked, expires = [date.fromisoformat(item[k]) for k in ("published", "checked", "expires")]
+    require(published <= checked <= today and checked <= expires, "source dates")
+    return expires
+
+
 def evidence(data):
     fields(data, "as_of sources")
     label(data["as_of"])
@@ -67,13 +78,7 @@ def evidence(data):
     seen = set()
     for item in data["sources"]:
         fields(item, "url published checked expires subject value")
-        for val in item.values():
-            label(val)
-        identity = source_identity(item["url"])
-        require(identity not in seen, "duplicate document")
-        seen.add(identity)
-        published, checked, expires = [date.fromisoformat(item[k]) for k in ("published", "checked", "expires")]
-        require(published <= checked <= today and checked <= expires, "source dates")
+        expires = _validate_source(item, today, seen)
         if expires < today:
             expired.append(item["url"])
         else:
@@ -81,6 +86,49 @@ def evidence(data):
     disputes = sorted(k for k, values in claims.items() if len(values) > 1)
     return {"status": "HOLD" if disputes or expired or not claims else "OK",
             "claims": claims, "expired": expired, "disputed": disputes, "online_verified": False}
+
+
+def scoped_evidence(data):
+    """Evaluate a local proposal. No retrieval, execution or promotion."""
+    from .task import digest
+    keys = ("subject", "target_version", "environment")
+    fields(data, "as_of subject target_version environment current sources")
+    for key in (*keys, "as_of", "current"):
+        label(data[key])
+    today = date.fromisoformat(data["as_of"])
+    require(type(data["sources"]) is list, "sources")
+    seen, applicable, excluded, expired = set(), [], [], []
+    for item in data["sources"]:
+        fields(item, "url published checked expires subject value source_version target_version environment")
+        # Exclusion is not a way to bypass validation of a supplied document.
+        until = _validate_source(item, today, seen)
+        mismatches = [k for k in keys if item[k] != data[k]]
+        if mismatches:
+            excluded.append(dict(source=item, reasons=mismatches))
+        elif until < today:
+            expired.append(item)
+        else:
+            applicable.append(item)
+    applicable.sort(key=lambda item: item["url"])
+    expired.sort(key=lambda item: item["url"])
+    excluded.sort(key=lambda row: row["source"]["url"])
+    values = {item["value"] for item in applicable}
+    reasons = []
+    if not applicable and not expired:
+        reasons.append("no_applicable_source")
+    if expired:
+        reasons.append("expired_source")
+    if len(values) > 1:
+        reasons.append("conflicting_values")
+    result = dict(as_of=data["as_of"], target={k: data[k] for k in keys},
+                  current=data["current"], input_digest=digest(data),
+                  applicable=applicable, expired=expired, excluded=excluded,
+                  online_verified=False, reasons=reasons)
+    if reasons:
+        return dict(result, status="HOLD")
+    value, = values
+    return dict(result, status="OK", recommendation="KEEP" if value == data["current"]
+                else "REVIEW_CHANGE", value=value)
 
 
 def mutable_literal(expr):
@@ -191,11 +239,13 @@ def workflow(data):
 def solve_domain(task):
     family = task["family"]
     extended = family == "qa.python" and task["evaluator_version"] == "qa.python.v2"
-    version = family + (".v2" if extended else ".v1")
+    scoped = family == "research.evidence" and task["evaluator_version"] == "research.evidence.v2"
+    version = family + (".v2" if extended or scoped else ".v1")
     require(not task["input_refs"] and task["objective"] == task["evaluator_version"] == version
             and task["requirements"] == [dict(id="R1", text=version, weight=100, critical=True,
                                               acceptance_ref=version)], "unsupported contract")
-    result = (review(task["case"], extended=True) if extended else
+    result = (scoped_evidence(task["case"]) if scoped else
+              review(task["case"], extended=True) if extended else
               dict(zip(DOMAINS, (table, evidence, review, workflow)))[family](task["case"]))
     return result, {"route": "L1", "tool": version, "model_calls": 0,
                     "decision": result.get("status", "OK")}

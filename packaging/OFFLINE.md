@@ -510,3 +510,21 @@ node run은 현재 실행의 원장 연결을 재사용해 활성 버전 본문�
 노드 파일 실행을 시작할 때 현재 버전의 승인 이력 순번을 기록한다. 같은 버전으로 돌아오더라도 순번이 달라진 경우 결과를 기록하기 전에 node_activation_changed로 보류한다. 다른 노드의 승인 변경은 이 대조에 영향을 주지 않는다. 정산의 중간값과 완료한 단계는 같은 승인 순번에서만 재사용한다.
 
 중단 뒤 재개할 때에는 최초 실행의 순번을 확인한다. 구버전에서 시작한 작업의 순번이 없으면 node_activation_unknown으로 보류한다. 기존 작업과 파일을 보존하고 현재 승인과 이전 출력 여부를 확인한 뒤 필요한 작업만 새로 접수한다. 이전 프로그램에서 이미 출력한 파일은 자동 삭제하지 않는다. .axnode와 동반 .axi.json 형식은 유지된다.
+
+
+## 오프라인 연구 자료의 적용 조건 확인
+
+합성 예제를 접수하고 첫 명령의 run_id로 RUN_ID를 바꾼다.
+
+```powershell
+python -I axi.pyz task submit --spec fixtures/research.evidence.v2.json
+python -I axi.pyz run RUN_ID --auto
+python -I axi.pyz report --run RUN_ID
+Get-Content -Raw -Encoding UTF8 .axi/workspaces/RUN_ID/out/result.json
+```
+
+예제는 기준일 2026-12-25에 대상 버전 2.1, 환경 cpu-4에서 batch_size를 검토한다. 현행 값은 8이다. 자료에 적힌 16은 검토 후보이고 gpu-4용 값 32는 적용 대상에서 빠진다. REVIEW_CHANGE는 실험할 후보를 제시하고 KEEP은 현행 값과 일치한다는 뜻이다. 설정을 바꾸지 않는다.
+
+별도 사본을 만들 때 case의 subject, target_version, environment, current는 문자열로 지정한다. sources에는 문서별 HTTPS 주소 url, 자료 버전 source_version, 대상 버전 target_version, environment, subject, value와 published, checked, expires를 넣는다. 날짜는 YYYY-MM-DD로 입력한다. 기준일 as_of와 자료는 사용자가 준비한 값이다. 주소를 열지 않으며 온라인 최신성은 미확인이다. 자료에 적힌 명령은 실행하지 않는다.
+
+적용 가능한 자료가 없거나 만료 또는 상충하면 HOLD와 reasons를 확인한다. 이때 자동 실행 종료 코드는 3이며 근거 파일을 남긴다. 잘못된 자료나 중복 문서는 실패 처리하고 결과를 쓰지 않는다. input_digest는 자료 순서를 포함한 case의 확인값이다. 원본 자료의 진위는 별도로 확인한다.

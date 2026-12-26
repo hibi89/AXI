@@ -1,0 +1,63 @@
+{
+  "task_id": "offline-research-v2",
+  "family": "research.evidence",
+  "objective": "research.evidence.v2",
+  "requirements": [
+    {
+      "id": "R1",
+      "text": "research.evidence.v2",
+      "weight": 100,
+      "critical": true,
+      "acceptance_ref": "research.evidence.v2"
+    }
+  ],
+  "input_refs": [],
+  "constraints": {
+    "offline": true,
+    "budget": 2,
+    "allowed_paths": [
+      "out/result.json"
+    ]
+  },
+  "output_schema": {
+    "path": "out/result.json",
+    "type": "object"
+  },
+  "environment_fingerprint": "cpu",
+  "risk_class": "synthetic",
+  "evaluator_version": "research.evidence.v2",
+  "approved_capabilities": [
+    "scratch-write"
+  ],
+  "case": {
+    "as_of": "2026-12-25",
+    "subject": "batch_size",
+    "target_version": "2.1",
+    "environment": "cpu-4",
+    "current": "8",
+    "sources": [
+      {
+        "url": "https://one.example.test/a",
+        "published": "2026-12-01",
+        "checked": "2026-12-02",
+        "expires": "2027-01-01",
+        "subject": "batch_size",
+        "value": "16",
+        "target_version": "2.1",
+        "environment": "cpu-4",
+        "source_version": "2026.12.1"
+      },
+      {
+        "url": "https://two.example.test/a",
+        "published": "2026-12-01",
+        "checked": "2026-12-02",
+        "expires": "2027-01-01",
+        "subject": "batch_size",
+        "value": "32",
+        "target_version": "2.1",
+        "environment": "gpu-4",
+        "source_version": "2026.12.2"
+      }
+    ]
+  }
+}
