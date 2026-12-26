@@ -1369,6 +1369,49 @@ class RuleLesson:
         desk.status.set("초안을 저장했습니다. 훈련에 쓰지 않은 별도 자료로 검증하세요.")
 
 
+class PinReview:
+    def __init__(self, manager, ref, preview):
+        self.manager, self.ref, self.proof = manager, ref, preview["evidence"]
+        win = self.win = tk.Toplevel(manager.win)
+        win.title(f"AXI   /   반례 고정   ·   v{ref[1]}")
+        win.transient(manager.win)
+        frame = ttk.Frame(win, padding=16)
+        frame.pack(fill="both", expand=True)
+        ttk.Label(frame, text=f"{ref[0]}   ·   {len(preview['pairs'])}건", wraplength=570).pack(anchor="w")
+        ttk.Label(frame, text="아래 정답이 정확한지 확인하세요. 고정하면 같은 업무의 이후 버전과 이전 버전 복귀에 "
+                  "이 검사가 필요합니다. 취소할 수 없으므로 오타가 있으면 닫으세요.",
+                  wraplength=570).pack(anchor="w", pady=8)
+        bar = ttk.Frame(frame)
+        bar.pack(side="bottom", fill="x", pady=(10,0))
+        self.button = ttk.Button(bar, text="확인한 반례 고정", command=self.confirm)
+        self.button.pack(side="right")
+        cancel = ttk.Button(bar, text="닫기", command=win.destroy)
+        cancel.pack(side="right", padx=8)
+        view = tk.Text(frame, width=72, height=13, wrap="word")
+        scroll = ttk.Scrollbar(frame, orient="vertical", command=view.yview)
+        view.configure(yscrollcommand=scroll.set)
+        scroll.pack(side="right", fill="y")
+        view.pack(fill="both", expand=True)
+        view.insert("end", json.dumps(preview["pairs"], indent=2, ensure_ascii=False))
+        view.configure(state="disabled")
+        win.bind("<Escape>", lambda _: win.destroy())
+        cancel.focus_set()
+
+    def confirm(self):
+        from .transform import pin_rejected
+        manager = self.manager
+        try:
+            require(manager.item and manager.item["sha256"] == self.ref[2], "selection changed")
+            result = pin_rejected(*self.ref, approve=self.proof)
+        except (ValueError, OSError):
+            manager.status.set("고정 보류 · 선택이나 확인 자료가 바뀌었습니다.")
+        else:
+            manager.reload(self.ref[2])
+            manager.status.set(f"반례 {result['count']}건 고정 · 검증 파일을 보관하세요.")
+        finally:
+            self.win.destroy()
+
+
 class LessonCheck:
     def __init__(self, manager):
         from .transform import lesson_challenge
@@ -1404,7 +1447,9 @@ class LessonCheck:
             entry = ttk.Entry(frame, width=22)
             entry.grid(row=8,column=i,sticky="ew",padx=(0,4))
             self.boundary.append(entry)
-        self.feedback = tk.StringVar(master=win, value="불일치하면 초안을 격리합니다. 통과해도 승격은 별도입니다.")
+        saved = len(data.get("pinned", []))
+        self.feedback = tk.StringVar(master=win, value=(f"고정 반례 {saved}건 포함 · " if saved else "") +
+                                     "불일치하면 초안을 격리합니다. 통과해도 승격은 별도입니다.")
         ttk.Label(frame,textvariable=self.feedback,wraplength=560).grid(row=9,column=0,columnspan=3,
                                                                         sticky="w",pady=10)
         self.button = ttk.Button(frame,text="정답 저장 및 검증",command=self.submit)
@@ -1432,7 +1477,7 @@ class LessonCheck:
             except ValueError:
                 self.feedback.set("추가 사례는 새로운 목록과 정수, 정답을 모두 적거나 세 칸 모두 비우세요.")
                 return
-        if not messagebox.askyesno("별도 검증", f"입력과 정답 {5 if extra else 4}건을 .axi/checks에 저장하고 확인합니다. "
+        if not messagebox.askyesno("별도 검증", f"입력과 정답 {(5 if extra else 4)+len(self.data.get('pinned', []))}건을 .axi/checks에 저장하고 확인합니다. "
                                    "한 건이라도 다르면 이 초안을 격리합니다. 계속할까요?",
                                    parent=self.win, default="no"):
             return
@@ -1473,10 +1518,11 @@ class ExperienceManager:
         self.buttons["challenge"].pack(side="left")
         notices = ttk.Frame(self.win, padding=(10, 0, 10, 5))
         notices.pack(fill="x")
-        for action, title in (("notice_out", "실패 경고 저장"), ("notice_in", "사본 경고 대조")):
+        for action, title in (("notice_out", "실패 경고 저장"), ("notice_in", "사본 경고 대조"),
+                              ("pin", "반례 고정")):
             self.buttons[action] = ttk.Button(notices,text=title,command=lambda op=action: self.handle(op))
             self.buttons[action].pack(side="left",padx=4)
-        ttk.Label(notices,text="재검증에서 틀린 계산 규칙만 대조합니다.").pack(side="left",padx=8)
+        ttk.Label(notices,text="반례 고정은 첫 검증에서 격리된 예제 규칙에 적용합니다.").pack(side="left",padx=8)
         bar = ttk.Frame(self.win, padding=10)
         bar.pack(side="bottom", fill="x")
         for action, label in (("verify", "검증"), ("revalidate", "재검증"), ("impact", "영향 확인"), ("promote", "승격"), ("rollback", "이전판 복귀"),
@@ -1524,6 +1570,7 @@ class ExperienceManager:
             calculation = self.item and self.item["family"] == "backend.transform"
             states = {"notice_out": ["quarantined"] if calculation else [],
                       "notice_in": ["promoted"] if calculation else [],
+                      "pin": ["quarantined"] if self.item and "induction" in self.item else [],
                       "challenge": ["draft"] if self.item and "induction" in self.item else [],
                       "repair": ["quarantined"] if self.item and self.item["family"] == "backend.transform" else [],
                       "impact": ["retired", "quarantined", "revoked"]
@@ -1581,11 +1628,22 @@ class ExperienceManager:
                 self.reload(self.item["sha256"])
                 self.status.set(f"격리 · 반례 {result['conflicts']}건")
                 return
+            if action == "pin":
+                from .transform import pin_rejected
+                ref = name, version, self.item["sha256"]
+                try:
+                    preview = pin_rejected(*ref)
+                except (ValueError, OSError):
+                    self.status.set("고정 보류 · 활성 버전, 첫 검증 파일과 기존 반례를 확인하세요.")
+                    return
+                self.display({"필수 검증으로 고정할 입력과 정답":preview["pairs"]})
+                self.pin_window = PinReview(self, ref, preview)
+                return
             if action == "challenge":
                 try:
                     self.challenge = LessonCheck(self)
                 except ValueError:
-                    self.status.set("초안 확인 · 기존 반례는 파일로 검증하세요.")
+                    self.status.set("초안 확인 · 고정 파일을 확인하거나 반례를 포함한 파일로 검증하세요.")
                 return
             if action == "repair":
                 from .transform import repair

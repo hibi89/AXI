@@ -476,19 +476,96 @@ class _RepairCheck(Program):
         return super().visit(node, env)
 
 
+def _lesson_file(checksum):
+    from pathlib import Path
+    from .storage import _directory, _file_info
+    from .node import bounded
+    require(type(checksum) is str and re.fullmatch("[a-f0-9]{64}", checksum), "invalid check reference")
+    folder = Path(".axi") / "checks"
+    _directory(folder.parent)
+    _directory(folder)
+    path = folder / (checksum + ".json")
+    _file_info(path)
+    pairs = parse(bounded(path, 65536))
+    require(type(pairs) is list and digest(pairs) == checksum, "check file changed")
+    return pairs
+
+
+def pin_rejected(node, version, checksum, *, approve=None):
+    """Only an operator can turn an incorrect draft answer into a mandatory future check."""
+    from .storage import _binding
+    started = time.perf_counter_ns()
+    with registry() as db:
+        body = read(db, node, version)
+        require("induction" in body and digest(body) == checksum and
+                state(db, node, version) == "quarantined", "rejected lesson required")
+        require(not db.execute("SELECT 1 FROM active WHERE node=?", (node,)).fetchone(),
+                "revalidate the active rule instead")
+        seq, raw = db.execute("SELECT seq,evidence FROM changes WHERE node=? AND version=? "
+                              "ORDER BY seq DESC LIMIT 1", (node, version)).fetchone()
+        event = parse(raw)
+        require(event.get("action") is None and event.get("checker") == EVALUATOR
+                and event.get("version_digest") == checksum and event.get("errors")
+                and not db.execute("SELECT 1 FROM changes WHERE node=? AND version=? AND action='validated'",
+                                   (node, version)).fetchone(), "initial check failure required")
+        suite = _lesson_file(event["suite_digest"])
+        require(len(suite) == event["n"] and 3 <= len(suite) <= 64, "unexpected check count")
+        passed, errors = score(Program(body["plan"]["expression"]), suite)
+        require(passed == event["passed"] and errors == event["errors"], "failure changed")
+        required = regressions(db, node)
+        additions = []
+        for i, _ in errors:
+            pair = suite[i]
+            key = digest(pair[0])
+            if key in required:
+                require(required[key] == digest(pair), "conflicting answer")
+            else:
+                additions.append(pair)
+        require(additions and len(required)+len(additions) <= 32, "no new checks or file review required")
+        last = db.execute("SELECT max(seq) FROM changes WHERE node=?", (node,)).fetchone()[0]
+        proof = digest(["pin-lesson.v1", _binding(db), node, version, checksum, last, seq, event, additions])
+        if approve is None:
+            return dict(status="PROPOSED", pairs=additions, evidence=proof)
+        require(approve == proof, "review changed")
+        evidence = dict(action="pin-lesson.v1", source=seq, suite_digest=event["suite_digest"],
+                        version_digest=checksum, proof=proof,
+                        regressions={digest(x):digest([x,y]) for x,y in additions})
+        timed_event(db, node, version, "quarantined", evidence, started=started)
+        return dict(status="PINNED", count=len(additions))
+
+
+def _pinned_cases(db, node):
+    required = regressions(db, node)
+    if not required:
+        return []
+    found = {}
+    for (raw,) in db.execute("SELECT evidence FROM changes WHERE node=? AND action='quarantined' "
+                             "ORDER BY seq", (node,)):
+        event = parse(raw)
+        if event.get("action") != "pin-lesson.v1":
+            continue
+        for pair in _lesson_file(event["suite_digest"]):
+            key = digest(pair[0])
+            if event["regressions"].get(key) == digest(pair):
+                found[key] = pair
+    require({k:digest(v) for k,v in found.items()} == required, "include prior counterexamples via file")
+    return list(found.values())
+
+
 def _lesson_challenge(db, node, version, checksum):
     body = read(db, node, version)
     require(digest(body) == checksum and state(db, node, version) == "draft" and "induction" in body,
             "draft changed")
-    require(not regressions(db, node), "include prior counterexamples via file")
+    pinned = _pinned_cases(db, node)
     task, _ = checked_spec(db, body["source_run"])
     require(contract(task) == (node, body["binding"]), "source changed")
     fields_by_type = {v:k for k,v in body["binding"]["schema"].items()}
     items, scalar = fields_by_type["list"], fields_by_type["int"]
     used = set(body["induction"]["pairs"])
     require(3 <= len(used) <= 32, "unexpected training size")
+    used.update(digest(x) for x, _ in pinned)
     cases = []
-    # More distinct choices per group than the maximum number of training pairs.
+    # Skip both training cases and previously confirmed counterexamples.
     ceiling = body["induction"].get("ceiling")
     groups = (lambda i: ([], 7+i), lambda i: ([0, 4+i], 0),
               lambda i: ([1, 0, 2], 8+i), lambda i: ([81+i, 39], 5))
@@ -496,14 +573,17 @@ def _lesson_challenge(db, node, version, checksum):
         groups = (lambda i: ([0]*i, 0), lambda i: ([0]*i, 1),
                   lambda i: ([ceiling-1]+[0]*i, 0), lambda i: ([ceiling+1]+[0]*i, 0))
     for make in groups:
-        for i in range(33):
+        for i in range(len(used)+1):
             values, number = make(i)
             case = {items:values, scalar:number}
             if digest(case) not in used:
                 cases.append(case)
                 break
     require(len(cases) == 4, "no fresh inputs")
-    return dict(objective=task["objective"], items=items, scalar=scalar, cases=cases), body
+    data = dict(objective=task["objective"], items=items, scalar=scalar, cases=cases)
+    if pinned:
+        data["pinned"] = pinned
+    return data, body
 
 
 def lesson_challenge(node, version, checksum):
@@ -533,6 +613,9 @@ def check_lesson(node, version, checksum, challenge, answers, *, extra=None):
             require(case not in actual["cases"] and digest(case) not in body["induction"]["pairs"],
                     "boundary input must be independent")
             probes.append([case, answer])
+        pinned = actual.get("pinned", [])
+        require(not extra or all(extra[0] != x for x, _ in pinned), "duplicate pinned check")
+        probes.extend(pinned)
         raw = canonical(probes).encode()
         require(len(raw) <= 65536, "validation file too large")
         folder = safe_dir(safe_dir(Path(".axi")) / "checks")
