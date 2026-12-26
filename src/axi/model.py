@@ -378,7 +378,8 @@ def _answer(question, sources, model):
     direct = records.result()
     if direct is not None:
         return direct
-    excerpts = [dict(id=i, file=sources[j][0].name, line=line, column=start+1, text=part)
+    excerpts = [dict(id=i, file=sources[j][0].name, line=line, column=start+1, text=part,
+                     **({"document": j+1} if len(sources) > 1 else {}))
                 for i, (_, j, line, start, part) in enumerate(sorted(matches)[:5], 1)]
     result = dict(status="EXCERPTS" if excerpts else "HOLD", excerpts=excerpts, model_calls=0)
     if sources and not excerpts:

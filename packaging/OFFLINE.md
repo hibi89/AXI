@@ -65,6 +65,10 @@ python -I axi.pyz ask --text first.txt --text second.txt --question "회의실 1
 python -I axi.pyz ask --text first.txt --text second.txt --question "회의실 1 예약 시간" --recheck INPUT_RECEIPT
 ```
 
+서로 다른 폴더에서 문서를 고를 때는 문서 선택으로 시작하고 문서 추가로 이어 붙인다. 총 8개까지 선택할 수 있다. 문서 선택은 목록을 교체한다. 선택이 바뀌면 이전 답변은 지우고 재확인용 확인값은 유지한다.
+
+여러 문서를 검색하면 [1] 문서 2는 첫 번째 발췌가 두 번째로 선택한 문서에서 나왔다는 뜻이다. JSON의 id는 발췌 번호, document는 선택 순번이며 둘 다 1부터 센다. 모델의 sources는 발췌 번호다. 파일명이 같아도 선택 순번과 행·열로 원문을 확인할 수 있다.
+
 모델 응답이 예고한 길이보다 짧거나 청크 전송 중 끊기면 truncated_response가 표시된다. EXCERPTS이면 모델 답변 없이 원문과 파일명, 줄 번호를 확인할 수 있다. 자료가 없으면 HOLD로 보류한다. 아래 확인값으로 재조회할 때는 모델을 호출하지 않는다.
 
 INPUT_RECEIPT 자리에 첫 결과의 input_receipt를 넣는다. 파일 내용 전체와 순서, 질문이 같으면 rechecked가 true다. 위치나 파일명은 달라도 된다. 줄바꿈과 UTF-8 서명 변경도 내용 변경에 해당한다. 누락, 불일치, 읽기 오류는 보류하고 이전 확인값을 유지한다. 새 결과가 필요하면 의도한 변경인지 먼저 확인하고 --recheck를 빼서 새로 조회한다.

@@ -283,6 +283,8 @@ class OfflineQuestions:
         row.pack(fill="x")
         self.choose = ttk.Button(row, text="문서 선택", command=self.select)
         self.choose.pack(side="left")
+        self.add = ttk.Button(row, text="문서 추가", command=lambda: self.select(append=True))
+        self.add.pack(side="left", padx=(4,0))
         self.clear = ttk.Button(row, text="선택 해제", command=lambda: self.attach(()))
         self.clear.pack(side="left", padx=4)
         ttk.Label(row, text="로컬 Ollama 모델 ID").pack(side="left", padx=6)
@@ -311,14 +313,19 @@ class OfflineQuestions:
         self.out.pack(fill="both", expand=True)
 
     def attach(self, files):
-        self.files = files
-        self.names.set(" · ".join(Path(f).name for f in files) or "선택한 문서 없음")
+        if len(files) > 8:
+            self.show("문서는 최대 8개입니다. 이전 선택을 유지합니다.")
+            return
+        self.files = tuple(files)
+        labels = [f"문서 {n} · {Path(f).name}" for n, f in enumerate(self.files, 1)]
+        self.names.set("   ".join(labels) or "선택한 문서 없음")
+        self.show("")
 
-    def select(self):
+    def select(self, append=False):
         paths = filedialog.askopenfilenames(parent=self.win, title="미리 준비한 로컬 문서 선택",
                                              filetypes=[("UTF-8", "*.txt *.md")])
         if paths:
-            self.attach(paths)
+            self.attach(self.files + tuple(paths) if append else paths)
 
     def show(self, text):
         self.out.configure(state="normal")
@@ -359,7 +366,7 @@ class OfflineQuestions:
 
     def start(self, operation, *args, **kwargs):
         self.show("처리 중…")
-        for w in (self.ask, self.check, self.choose, self.clear, self.question, self.model,
+        for w in (self.ask, self.check, self.choose, self.add, self.clear, self.question, self.model,
                   self.receipt, self.recheck):
             w.configure(state="disabled")
         self.pending = self.desk.worker.submit(operation, *args, **kwargs)
@@ -369,7 +376,7 @@ class OfflineQuestions:
         if not self.pending.done():
             self.win.after(80, self.poll)
             return
-        for w in (self.ask, self.check, self.choose, self.clear, self.question, self.model,
+        for w in (self.ask, self.check, self.choose, self.add, self.clear, self.question, self.model,
                   self.receipt, self.recheck):
             w.configure(state="normal")
         try:
@@ -397,6 +404,7 @@ class OfflineQuestions:
                  "conflicting_values": "서로 다른 값이 있습니다. 원문을 대조하세요.",
                  "key_not_found": "조건이 일치하는 항목이 없습니다. 번호와 항목 이름을 확인하세요.",
                  "invalid_record": "일치 항목이 비어 있거나 한 줄에 표시할 수 없습니다.",
+                 "truncated_response": "로컬 모델의 응답 전송이 끊겨 답변을 보류했습니다.",
                  "mixed_document": "일반 문장과 항목이 섞여 있어 일치한 원문만 표시합니다.",
                  "no_matching_text": "일치하는 원문이 없습니다. 검색어를 바꿔 보세요.",
                  "local_model_or_text_required": "문서를 선택하거나 설치한 로컬 모델 ID를 입력하세요."}
