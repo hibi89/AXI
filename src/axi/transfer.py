@@ -33,6 +33,8 @@ def export_run(run, include_result=False):
         asset = metrics["asset_lock"]
         dependencies.append(dict(kind="asset", id=asset["asset_id"], version=asset["version"],
                                  sha256=asset["metadata_sha256"]))
+    if metrics.get("route") == "PIPELINE":
+        dependencies.extend(pipeline_refs(task))
     if metrics.get("route") in ("AXNODE", "L2", "L0"):
         ref = metrics.get("lock", metrics)
         dependencies.append(dict(kind="node", id=ref["node"], version=ref["version"],
@@ -52,6 +54,13 @@ def export_run(run, include_result=False):
     filename = uuid.uuid4().hex + ".json"
     publish(folder, filename, canonical({"receipt": data, "sha256": digest(data)}).encode())
     return {"file": str(folder / filename), "sha256": digest(data), "result_included": include_result}
+
+
+def pipeline_refs(task):
+    from .graph import pipeline_order
+    steps = task["case"]["steps"]
+    return [dict(kind="node", id=steps[k]["node"], version=steps[k]["version"],
+                 sha256=steps[k]["sha256"]) for k in pipeline_order(task)]
 
 
 def local_version(ref, exact_spec=None):
@@ -105,7 +114,7 @@ def inspect_export(path, spec=None):
     data = envelope["receipt"]
     fields(data, "format run_id task_digest status events dependencies artifact_sha256 result metrics")
     require(digest(data) == envelope["sha256"] and data["format"] == FORMAT, "receipt digest")
-    require(type(data["dependencies"]) is list and len(data["dependencies"]) <= 2, "dependencies")
+    require(type(data["dependencies"]) is list and len(data["dependencies"]) <= 32, "dependencies")
     if data["result"] is not None:
         require(digest(data["result"]) == data["artifact_sha256"], "result digest")
     require(type(data["metrics"]) is dict, "metrics")
@@ -122,6 +131,9 @@ def inspect_export(path, spec=None):
         issues.append({"issue": "model_required"})
     if spec and spec["family"] == "backend.transform" and data["metrics"].get("route") == "L1":
         issues.append({"issue": "operator_program_required"})
+    if spec and spec["family"] == "backend.pipeline":
+        if data["metrics"].get("route") != "PIPELINE" or data["dependencies"] != pipeline_refs(spec):
+            issues.append({"issue": "pipeline_references_changed"})
     exact = data["metrics"].get("route") == "L0"
     if exact and len(data["dependencies"]) != 1:
         issues.append({"issue": "missing_exact_reference"})

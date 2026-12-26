@@ -11,7 +11,11 @@ from .storage import execute, report, submit, RestoreHold, workspace_authority
 from .task import digest, parse, require
 
 
-def solve(task, model=None, supplied=None):
+def solve(task, model=None, supplied=None, *, run_id=None):
+    if task["family"] == "backend.pipeline":
+        from .graph import run_pipeline
+        require(model is None and supplied is None, "pipeline only accepts approved steps")
+        return run_pipeline(task, run_id)
     if task["family"] == "backend.transform":
         from .transform import run
         return run(task, model, supplied)
@@ -52,13 +56,13 @@ def automatic(run_id, fallback=""):
                     from .transform import run
                     value, metrics = run(task, model, automatic=True, connection=connection)
                 else:
-                    value, metrics = solve(task, model)
+                    value, metrics = solve(task, model, run_id=run_id)
             except NotImplementedError as exc:
                 raise RouteHold("no_approved_expression_or_model" if family == "backend.transform"
                                 else "unsupported_contract") from exc
             except ModelError as exc:
                 raise RouteHold("fallback_" + str(exc)) from exc
-            reason = {"L0": "confirmed_result", "L1": "local_rule", "L2": "approved_expression",
+            reason = {"PIPELINE": "approved_pipeline", "L0": "confirmed_result", "L1": "local_rule", "L2": "approved_expression",
                       "L3": "repair_candidate" if metrics.get("recovery") else "new_candidate"}[metrics["route"]]
         metrics.update(selection="auto.v1", selection_reason=reason)
         return value, metrics
@@ -318,7 +322,7 @@ def main(argv=None):
             from .node import bounded
             supplied = parse(bounded(args.program, 8192)) if args.program else None
             require(not args.program or type(supplied) is dict, "program object")
-            result = execute(args.run_id, lambda task: solve(task, model, supplied), model)
+            result = execute(args.run_id, lambda task: solve(task, model, supplied, run_id=args.run_id), model)
         else:
             result = report(args.run_id)
         print(json.dumps(result))

@@ -291,6 +291,7 @@ def _claimed(db, run, solve, model, resume, lock, select_model):
             prepared, asset_lock = materialize(db, task)
         before = time.perf_counter_ns()
         result, metrics = solve(prepared, model, db) if select_model is not None else solve(prepared)
+        intermediates = metrics.pop("_pipeline_values", None)
         metrics["solve_ns"] = time.perf_counter_ns() - before
         if asset_lock:
             metrics["asset_lock"] = asset_lock
@@ -301,6 +302,9 @@ def _claimed(db, run, solve, model, resume, lock, select_model):
             db.execute("BEGIN IMMEDIATE")
             if asset_lock:
                 require(digest(authorize(db, task)) == asset_lock["metadata_sha256"], "asset changed")
+            if metrics["route"] == "PIPELINE":
+                from .graph import commit_pipeline
+                commit_pipeline(db, run, task, metrics["steps"], intermediates)
             if metrics["route"] in ("L0", "L2", "AXNODE"):
                 from .registry import read, state
                 ref = metrics.get("lock", metrics)

@@ -236,7 +236,7 @@ class Desk:
             self.launch(run, lambda: automatic(run, name))
             return
         model = Ollama(name) if name else None
-        self.launch(run, lambda: execute(run, lambda task: solve(task, model), model))
+        self.launch(run, lambda: execute(run, lambda task: solve(task, model, run_id=run), model))
 
     def node_run(self, resume=False):
         from .node import operate
@@ -273,7 +273,7 @@ class Desk:
             final = events[-1]
             reason = final["detail"].get("reason") or events[-2]["detail"].get("selection_reason")
             labels = {"confirmed_result": "확인한 결과 재사용", "settlement_rule": "정산 규칙", "local_rule": "로컬 규칙",
-                      "approved_expression": "승인된 계산식", "repair_candidate": "대체 후보 · 검증 필요",
+                      "approved_pipeline": "승인된 계산식 연결", "approved_expression": "승인된 계산식", "repair_candidate": "대체 후보 · 검증 필요",
                       "new_candidate": "신규 후보 · 검증 필요", "fallback_unavailable": "모델 서버 연결 불가",
                       "no_approved_expression_or_model": "승인된 계산식 또는 모델이 필요합니다"}
             self.status.set(final["state"] + ("   ·   " + labels.get(reason, reason) if reason else ""))

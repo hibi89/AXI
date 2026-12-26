@@ -217,3 +217,148 @@ def _reuse_complete(connection, run, case, plan, scope, signature, order):
         db.executemany("INSERT INTO checkpoints VALUES(?,?,?,?)", records)
         db.executemany("INSERT INTO dependency_keys VALUES(?,?,?,?)", keys)
         return values["finish"], trace
+
+
+def pipeline_order(task):
+    """Validate all edges and compute a deterministic order from the single sink."""
+    import re
+    from .task import fields
+    from .expression import check
+    case = task["case"]
+    fields(case, "inputs steps")
+    require(not task["input_refs"] and task["evaluator_version"] == "pipeline.v1"
+            and all(r["acceptance_ref"] == "pipeline.v1" for r in task["requirements"]),
+            "pipeline contract")
+    inputs, steps = case["inputs"], case["steps"]
+    def name(s):
+        return type(s) is str and re.fullmatch("[A-Za-z][A-Za-z0-9_]{0,47}", s)
+    require(type(inputs) is dict and all(name(k) for k in inputs) and type(steps) is dict
+            and 1 <= len(steps) <= min(32, task["constraints"]["budget"])
+            and all(name(k) for k in steps) and "finish" in steps, "pipeline size")
+    check(inputs)
+    pending, order, used = set(), [], set()
+
+    def visit(key):
+        require(key in steps and key not in pending, "cycle or missing step")
+        if key in order:
+            return
+        pending.add(key)
+        step = steps[key]
+        fields(step, "node version sha256 args")
+        require(type(step["node"]) is str and re.fullmatch(r"transform\.[0-9a-f]{64}", step["node"])
+                and type(step["version"]) is int and 1 <= step["version"] < 2**63
+                and type(step["sha256"]) is str and re.fullmatch("[0-9a-f]{64}", step["sha256"])
+                and type(step["args"]) is dict and 1 <= len(step["args"]) <= 32
+                and all(name(k) for k in step["args"]), "step signature")
+        for arg in sorted(step["args"]):
+            edge = step["args"][arg]
+            require(type(edge) is str, "edge type")
+            kind, _, target = edge.partition(".")
+            require(kind in ("input", "step") and name(target), "edge")
+            if kind == "input":
+                require(target in inputs, "missing input")
+                used.add(target)
+            else:
+                visit(target)
+        pending.remove(key)
+        order.append(key)
+
+    visit("finish")
+    require(set(order) == set(steps) and used == set(inputs), "unreachable graph data")
+    return order
+
+
+def pipeline_bind(db, task, name):
+    from .registry import read
+    from .storage import RouteHold
+    from .transform import activation, POLICY, EVALUATOR
+    spec = task["case"]["steps"][name]
+    try:
+        body = read(db, spec["node"], spec["version"])
+        binding = body["binding"]
+        require(body["family"] == "backend.transform" and body["effect"] == "pure"
+                and digest(body) == spec["sha256"] and body["node"] == spec["node"]
+                and body["version"] == spec["version"] and binding["policy"] == POLICY
+                and binding["evaluator"] == EVALUATOR and binding["environment"] == task["environment_fingerprint"]
+                and binding["capabilities"] == task["approved_capabilities"]
+                and set(binding["schema"]) == set(spec["args"]), "step binding")
+        return body, activation(db, body)
+    except (KeyError, ValueError, PermissionError) as exc:
+        raise RouteHold("pipeline_dependency_unavailable") from exc
+
+
+def run_pipeline(task, run):
+    from .expression import Program, check
+    from .registry import registry
+    from .storage import RouteHold
+    from .transform import compatible
+    from .backend40 import ERRORS
+    order = pipeline_order(task)
+    if not run or "scratch-write" not in task["approved_capabilities"]:
+        raise RouteHold("missing_write_grant")
+    case = task["case"]
+    scope = digest({k: v for k, v in task.items() if k != "case"})
+    values, lineage, trace = {}, {}, []
+    with registry() as db:
+        bindings = {key: pipeline_bind(db, task, key) for key in order}
+        db.execute("""CREATE TABLE IF NOT EXISTS pipeline_values(
+            run TEXT REFERENCES tasks(id), name TEXT, signature TEXT, value TEXT,
+            PRIMARY KEY(run,name))""")
+        db.execute("CREATE INDEX IF NOT EXISTS pipeline_lookup ON pipeline_values(signature)")
+        db.execute("CREATE INDEX IF NOT EXISTS receipt_by_run ON receipts(id,state)")
+        db.commit()
+        for key in order:
+            spec = case["steps"][key]
+            body, seq = bindings[key]
+            args, parents = {}, {}
+            for param, edge in spec["args"].items():
+                kind, target = edge.split(".")
+                if kind == "step":
+                    args[param] = values[target]
+                    parents[param] = lineage[target]
+                else:
+                    args[param] = case["inputs"][target]
+            if not compatible(body["binding"]["schema"], args):
+                raise RouteHold("pipeline_type_mismatch")
+            check(args)
+            lineage[key] = digest([spec, seq, parents])
+            signature = digest(["pipeline.v1", scope, key, lineage[key], args])
+            with db:
+                gate(db, run)
+                if pipeline_bind(db, task, key)[1] != seq:
+                    raise RouteHold("approval_changed")
+                row = db.execute("""
+                    SELECT v.run,v.value,r.detail FROM pipeline_values v
+                    JOIN receipts r ON r.id=v.run AND r.state='EVALUATING'
+                    WHERE v.signature=? AND v.name=? AND EXISTS (
+                        SELECT 1 FROM receipts c WHERE c.id=v.run AND c.state='COMPLETED')
+                    ORDER BY v.rowid DESC LIMIT 1""", (signature, key)).fetchone()
+            if row:
+                value = check(parse(row[1]))
+                prior = parse(row[2])
+                require(prior["route"] == "PIPELINE" and any(
+                    s["name"] == key and s["signature"] == signature and s["output"] == digest(value)
+                    for s in prior["steps"]), "pipeline cache mismatch")
+            else:
+                try:
+                    value = Program(body["plan"]["expression"]).run(args)
+                except ERRORS as exc:
+                    raise RouteHold("pipeline_step_failed") from exc
+            values[key] = value
+            trace.append(dict(name=key, node=spec["node"], version=spec["version"], digest=spec["sha256"],
+                              activation=seq, signature=signature, output=digest(value),
+                              reused_run=row[0] if row else None))
+    return {"value": values["finish"]}, dict(route="PIPELINE", model_calls=0, usage=[],
+                                              steps=trace, _pipeline_values=values)
+
+
+def commit_pipeline(db, run, task, steps, values):
+    from .storage import RouteHold
+    require([s["name"] for s in steps] == pipeline_order(task), "pipeline trace")
+    for step in steps:
+        name = step["name"]
+        if pipeline_bind(db, task, name)[1] != step["activation"]:
+            raise RouteHold("approval_changed")
+        require(digest(values[name]) == step["output"], "pipeline result changed")
+        db.execute("INSERT INTO pipeline_values VALUES(?,?,?,?)",
+                   (run, name, step["signature"], canonical(values[name])))
