@@ -1,3 +1,9 @@
+## 2026-12-26 22:49 KST · 사전 대조와 실제 재사용의 범위 일치
+
+[검증 ZIP](packaging/AXI-c2ad53a.zip) · [검사와 한계](reports/51955560403/summary.md)
+
+소스 c2ad53abd186beec8141d7f8c8aef42babdf5ae1, 패키지 9a7c9d20c8f5d7488606e6896a01b35b2ebf089f. windows-2022 513건 통과·1건 생략, ubuntu-24.04 437건 통과·77건 생략. 각 OS의 9가지 조건에서 사전 보류 후 결과가 생기는 경우가 4건에서 0건으로 줄었다.
+
 ## 2026-12-26 22:30 KST · 검증 ZIP에서 Windows 휴대 폴더 구성
 
 [검증 ZIP](packaging/AXI-6ada893.zip) · [검사와 한계](reports/51953550425/summary.md)
