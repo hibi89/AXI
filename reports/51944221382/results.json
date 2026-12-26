@@ -1,0 +1,2019 @@
+{
+ "zip": "bcbd0b83d50fd2a125cc82817efe40d0e187b6d35bee24e2f96dfd0052d1d390",
+ "results": [
+  {
+   "head": "e3be818674cbdb9bb8ef7ecbf3039d0325ca9715",
+   "run": 51943936868,
+   "id": 160600545172,
+   "runner": "ubuntu-24.04",
+   "n": 468,
+   "passed": 405,
+   "skipped": 63,
+   "seconds": 126.883,
+   "omitted": [
+    "test_desk (test_activity.Activity.test_desk) ... skipped 'requires desktop'",
+    "test_restore_menu (test_authority.WorkspaceAuthority.test_restore_menu) ... skipped 'requires desktop'",
+    "test_archive_window (test_boundary_lesson.BoundaryLesson.test_archive_window) ... skipped 'Windows desktop'",
+    "test_optional_window (test_boundary_lesson.BoundaryLesson.test_optional_window) ... skipped 'Windows desktop'",
+    "test_install (test_bundle.Bundle.test_install) ... skipped 'PowerShell 5.1 only'",
+    "test_cap_window (test_capped_lesson.CappedLesson.test_cap_window) ... skipped 'Windows desktop'",
+    "test_zip_ceiling_tk (test_capped_lesson.CappedLesson.test_zip_ceiling_tk) ... skipped 'Windows desktop'",
+    "test_check_archive (test_check_ui.CheckUI.test_check_archive) ... skipped 'Windows desktop'",
+    "test_check_source (test_check_ui.CheckUI.test_check_source) ... skipped 'Windows desktop'",
+    "test_window (test_conversation.Chat.test_window) ... skipped 'requires desktop'",
+    "test_feedback_ui (test_counterexample.Feedback.test_feedback_ui) ... skipped 'requires desktop'",
+    "test_cart_lifecycle (test_desk.DeskTests.test_cart_lifecycle) ... skipped 'requires desktop'",
+    "test_native_flow (test_desk.DeskTests.test_native_flow) ... skipped 'requires desktop'",
+    "test_native_inflight_cancel (test_desk.DeskTests.test_native_inflight_cancel) ... skipped 'requires desktop'",
+    "test_save_table (test_desk.DeskTests.test_save_table) ... skipped 'requires desktop'",
+    "test_window_add (test_document_ordinal.Ordinal.test_window_add) ... skipped 'requires desktop'",
+    "test_hangul_window (test_envelope_wire.Envelope.test_hangul_window) ... skipped 'requires desktop'",
+    "test_exact_menu (test_exact.Exact.test_exact_menu) ... skipped 'requires desktop'",
+    "test_archive_choice (test_experience_lookup.Discovery.test_archive_choice) ... skipped 'Windows desktop'",
+    "test_explicit_choice (test_experience_lookup.Discovery.test_explicit_choice) ... skipped 'Windows desktop'",
+    "test_desk_follow (test_follow_workflow.FollowWorkflow.test_desk_follow) ... skipped 'requires desktop'",
+    "test_refresh (test_host_resources.Resources.test_refresh) ... skipped 'Windows desktop'",
+    "test_picker (test_inventory_picker.Inventory.test_picker) ... skipped 'requires desktop'",
+    "test_again_window (test_lesson_reask.AskAgain.test_again_window) ... skipped 'Windows desktop'",
+    "test_lesson_archive (test_lesson_ui.Lesson.test_lesson_archive) ... skipped 'Windows desktop'",
+    "test_lesson_source (test_lesson_ui.Lesson.test_lesson_source) ... skipped 'Windows desktop'",
+    "test_table_package_window (test_local_table.LocalTable.test_table_package_window) ... skipped 'Windows desktop'",
+    "test_table_window (test_local_table.LocalTable.test_table_window) ... skipped 'Windows desktop'",
+    "test_render (test_lookup.RecordLookup.test_render) ... skipped 'requires desktop'",
+    "test_diverse_window (test_native_questions.NativeQuestions.test_diverse_window) ... skipped 'Windows desktop'",
+    "test_fixed_menu_window (test_native_questions.NativeQuestions.test_fixed_menu_window) ... skipped 'Windows desktop'",
+    "test_window (test_node_preflight.NodeCheck.test_window) ... skipped 'requires desktop'",
+    "test_notice_desktop (test_notice.Review.test_notice_desktop) ... skipped 'Windows desktop'",
+    "test_notice_desktop_bundle (test_notice.Review.test_notice_desktop_bundle) ... skipped 'Windows desktop'",
+    "test_window (test_offline_ask.OfflineAsk.test_window) ... skipped 'requires desktop'",
+    "test_window (test_offline_kit.Kit.test_window) ... skipped 'requires desktop'",
+    "test_pipeline_menu (test_pipeline.Pipeline.test_pipeline_menu) ... skipped 'requires desktop'",
+    "test_resume_menu (test_pipeline.Pipeline.test_resume_menu) ... skipped 'requires desktop'",
+    "test_moved_runtime (test_portable_folder.PersonalFolder.test_moved_runtime) ... skipped 'Windows private runtime'",
+    "test_power_before_python (test_portable_powershell.BeforeLaunch.test_power_before_python) ... skipped 'Windows PowerShell'",
+    "test_constant_answer_tk (test_question_cost.Followup.test_constant_answer_tk) ... skipped 'Windows desktop'",
+    "test_followup_tk_bundle (test_question_cost.Followup.test_followup_tk_bundle) ... skipped 'Windows desktop'",
+    "test_navigation (test_queue.Queue.test_navigation) ... skipped 'requires desktop'",
+    "test_window_receipt (test_recheck.Recheck.test_window_receipt) ... skipped 'requires desktop'",
+    "test_pin_rejected_window (test_rejected_lesson.PinnedCase.test_pin_rejected_window) ... skipped 'Windows desktop'",
+    "test_zip_pin_tk (test_rejected_lesson.PinnedCase.test_zip_pin_tk) ... skipped 'Windows desktop'",
+    "test_compare_window (test_research_comparison.ResearchComparison.test_compare_window) ... skipped 'requires desktop'",
+    "test_retry_ui (test_retry_held.RetryHeld.test_retry_ui) ... skipped 'requires desktop'",
+    "test_manager (test_revalidate.Retest.test_manager) ... skipped 'requires desktop'",
+    "test_review_menu (test_review_research.ReviewResearch.test_review_menu) ... skipped 'requires desktop'",
+    "test_desktop (test_review_ui.ReviewFlow.test_desktop) ... skipped 'requires desktop'",
+    "test_desktop_lifetime (test_review_ui.ReviewFlow.test_desktop_lifetime) ... skipped 'requires desktop'",
+    "test_snapshot_ui (test_snapshot.Snapshots.test_snapshot_ui) ... skipped 'requires desktop'",
+    "test_window (test_snapshot_copy.Copy.test_window) ... skipped 'requires desktop'",
+    "test_assess_package_window (test_spec_assessment.SpecAssessment.test_assess_package_window) ... skipped 'Windows desktop'",
+    "test_assessment_window (test_spec_assessment.SpecAssessment.test_assessment_window) ... skipped 'Windows desktop'",
+    "test_workbench_reads (test_stream_read.StreamRead.test_workbench_reads) ... skipped 'requires desktop'",
+    "test_fixed_lesson (test_strict_bundle.StrictDoctor.test_fixed_lesson) ... skipped 'Windows desktop'",
+    "test_failed_suite_ui (test_synthesis.ConsecutiveRepair.test_failed_suite_ui) ... skipped 'requires desktop'",
+    "test_repair_ui (test_synthesis.Synthesis.test_repair_ui) ... skipped 'requires desktop'",
+    "test_roundtrip (test_upgrade.Upgrade.test_roundtrip) ... skipped 'Windows PowerShell upgrade'",
+    "test_session_upgrade (test_upgrade.Upgrade.test_session_upgrade) ... skipped 'Windows PowerShell upgrade'",
+    "test_transfer_upgrade (test_upgrade.Upgrade.test_transfer_upgrade) ... skipped 'Windows PowerShell upgrade'"
+   ]
+  },
+  {
+   "head": "e3be818674cbdb9bb8ef7ecbf3039d0325ca9715",
+   "run": 51943936868,
+   "id": 160600545479,
+   "runner": "windows-2022",
+   "n": 468,
+   "passed": 467,
+   "skipped": 1,
+   "seconds": 485.983,
+   "omitted": [
+    "test_link (test_snapshot_copy.Copy.test_link) ... skipped 'symlink creation privileges vary'"
+   ]
+  },
+  {
+   "head": "71754134fd7df29af96e5143224d8023e44f4364",
+   "run": 51944221382,
+   "id": 160601444001,
+   "runner": "ubuntu-24.04",
+   "n": 471,
+   "passed": 407,
+   "skipped": 64,
+   "seconds": 128.223,
+   "omitted": [
+    "test_desk (test_activity.Activity.test_desk) ... skipped 'requires desktop'",
+    "test_restore_menu (test_authority.WorkspaceAuthority.test_restore_menu) ... skipped 'requires desktop'",
+    "test_archive_window (test_boundary_lesson.BoundaryLesson.test_archive_window) ... skipped 'Windows desktop'",
+    "test_optional_window (test_boundary_lesson.BoundaryLesson.test_optional_window) ... skipped 'Windows desktop'",
+    "test_install (test_bundle.Bundle.test_install) ... skipped 'PowerShell 5.1 only'",
+    "test_cap_window (test_capped_lesson.CappedLesson.test_cap_window) ... skipped 'Windows desktop'",
+    "test_zip_ceiling_tk (test_capped_lesson.CappedLesson.test_zip_ceiling_tk) ... skipped 'Windows desktop'",
+    "test_check_archive (test_check_ui.CheckUI.test_check_archive) ... skipped 'Windows desktop'",
+    "test_check_source (test_check_ui.CheckUI.test_check_source) ... skipped 'Windows desktop'",
+    "test_window (test_conversation.Chat.test_window) ... skipped 'requires desktop'",
+    "test_feedback_ui (test_counterexample.Feedback.test_feedback_ui) ... skipped 'requires desktop'",
+    "test_cart_lifecycle (test_desk.DeskTests.test_cart_lifecycle) ... skipped 'requires desktop'",
+    "test_native_flow (test_desk.DeskTests.test_native_flow) ... skipped 'requires desktop'",
+    "test_native_inflight_cancel (test_desk.DeskTests.test_native_inflight_cancel) ... skipped 'requires desktop'",
+    "test_save_table (test_desk.DeskTests.test_save_table) ... skipped 'requires desktop'",
+    "test_window_add (test_document_ordinal.Ordinal.test_window_add) ... skipped 'requires desktop'",
+    "test_hangul_window (test_envelope_wire.Envelope.test_hangul_window) ... skipped 'requires desktop'",
+    "test_exact_menu (test_exact.Exact.test_exact_menu) ... skipped 'requires desktop'",
+    "test_archive_choice (test_experience_lookup.Discovery.test_archive_choice) ... skipped 'Windows desktop'",
+    "test_explicit_choice (test_experience_lookup.Discovery.test_explicit_choice) ... skipped 'Windows desktop'",
+    "test_desk_follow (test_follow_workflow.FollowWorkflow.test_desk_follow) ... skipped 'requires desktop'",
+    "test_refresh (test_host_resources.Resources.test_refresh) ... skipped 'Windows desktop'",
+    "test_picker (test_inventory_picker.Inventory.test_picker) ... skipped 'requires desktop'",
+    "test_again_package_window (test_lesson_reask.AskAgain.test_again_package_window) ... skipped 'Windows desktop'",
+    "test_again_window (test_lesson_reask.AskAgain.test_again_window) ... skipped 'Windows desktop'",
+    "test_lesson_archive (test_lesson_ui.Lesson.test_lesson_archive) ... skipped 'Windows desktop'",
+    "test_lesson_source (test_lesson_ui.Lesson.test_lesson_source) ... skipped 'Windows desktop'",
+    "test_table_package_window (test_local_table.LocalTable.test_table_package_window) ... skipped 'Windows desktop'",
+    "test_table_window (test_local_table.LocalTable.test_table_window) ... skipped 'Windows desktop'",
+    "test_render (test_lookup.RecordLookup.test_render) ... skipped 'requires desktop'",
+    "test_diverse_window (test_native_questions.NativeQuestions.test_diverse_window) ... skipped 'Windows desktop'",
+    "test_fixed_menu_window (test_native_questions.NativeQuestions.test_fixed_menu_window) ... skipped 'Windows desktop'",
+    "test_window (test_node_preflight.NodeCheck.test_window) ... skipped 'requires desktop'",
+    "test_notice_desktop (test_notice.Review.test_notice_desktop) ... skipped 'Windows desktop'",
+    "test_notice_desktop_bundle (test_notice.Review.test_notice_desktop_bundle) ... skipped 'Windows desktop'",
+    "test_window (test_offline_ask.OfflineAsk.test_window) ... skipped 'requires desktop'",
+    "test_window (test_offline_kit.Kit.test_window) ... skipped 'requires desktop'",
+    "test_pipeline_menu (test_pipeline.Pipeline.test_pipeline_menu) ... skipped 'requires desktop'",
+    "test_resume_menu (test_pipeline.Pipeline.test_resume_menu) ... skipped 'requires desktop'",
+    "test_moved_runtime (test_portable_folder.PersonalFolder.test_moved_runtime) ... skipped 'Windows private runtime'",
+    "test_power_before_python (test_portable_powershell.BeforeLaunch.test_power_before_python) ... skipped 'Windows PowerShell'",
+    "test_constant_answer_tk (test_question_cost.Followup.test_constant_answer_tk) ... skipped 'Windows desktop'",
+    "test_followup_tk_bundle (test_question_cost.Followup.test_followup_tk_bundle) ... skipped 'Windows desktop'",
+    "test_navigation (test_queue.Queue.test_navigation) ... skipped 'requires desktop'",
+    "test_window_receipt (test_recheck.Recheck.test_window_receipt) ... skipped 'requires desktop'",
+    "test_pin_rejected_window (test_rejected_lesson.PinnedCase.test_pin_rejected_window) ... skipped 'Windows desktop'",
+    "test_zip_pin_tk (test_rejected_lesson.PinnedCase.test_zip_pin_tk) ... skipped 'Windows desktop'",
+    "test_compare_window (test_research_comparison.ResearchComparison.test_compare_window) ... skipped 'requires desktop'",
+    "test_retry_ui (test_retry_held.RetryHeld.test_retry_ui) ... skipped 'requires desktop'",
+    "test_manager (test_revalidate.Retest.test_manager) ... skipped 'requires desktop'",
+    "test_review_menu (test_review_research.ReviewResearch.test_review_menu) ... skipped 'requires desktop'",
+    "test_desktop (test_review_ui.ReviewFlow.test_desktop) ... skipped 'requires desktop'",
+    "test_desktop_lifetime (test_review_ui.ReviewFlow.test_desktop_lifetime) ... skipped 'requires desktop'",
+    "test_snapshot_ui (test_snapshot.Snapshots.test_snapshot_ui) ... skipped 'requires desktop'",
+    "test_window (test_snapshot_copy.Copy.test_window) ... skipped 'requires desktop'",
+    "test_assess_package_window (test_spec_assessment.SpecAssessment.test_assess_package_window) ... skipped 'Windows desktop'",
+    "test_assessment_window (test_spec_assessment.SpecAssessment.test_assessment_window) ... skipped 'Windows desktop'",
+    "test_workbench_reads (test_stream_read.StreamRead.test_workbench_reads) ... skipped 'requires desktop'",
+    "test_fixed_lesson (test_strict_bundle.StrictDoctor.test_fixed_lesson) ... skipped 'Windows desktop'",
+    "test_failed_suite_ui (test_synthesis.ConsecutiveRepair.test_failed_suite_ui) ... skipped 'requires desktop'",
+    "test_repair_ui (test_synthesis.Synthesis.test_repair_ui) ... skipped 'requires desktop'",
+    "test_roundtrip (test_upgrade.Upgrade.test_roundtrip) ... skipped 'Windows PowerShell upgrade'",
+    "test_session_upgrade (test_upgrade.Upgrade.test_session_upgrade) ... skipped 'Windows PowerShell upgrade'",
+    "test_transfer_upgrade (test_upgrade.Upgrade.test_transfer_upgrade) ... skipped 'Windows PowerShell upgrade'"
+   ]
+  },
+  {
+   "head": "71754134fd7df29af96e5143224d8023e44f4364",
+   "run": 51944221382,
+   "id": 160601444193,
+   "runner": "windows-2022",
+   "n": 471,
+   "passed": 470,
+   "skipped": 1,
+   "seconds": 335.049,
+   "omitted": [
+    "test_link (test_snapshot_copy.Copy.test_link) ... skipped 'symlink creation privileges vary'"
+   ]
+  }
+ ],
+ "study": {
+  "head": "c0abd1afda719cc59a5a0a8211dbdc7645ba4597",
+  "jobs": [
+   [
+    "compare (windows-2022)",
+    160601495109
+   ],
+   [
+    "compare (ubuntu-24.04)",
+    160601495345
+   ]
+  ],
+  "result": {
+   "base": {
+    "n": 25,
+    "quarantined": 0,
+    "wrong": 25
+   },
+   "pinned": {
+    "n": 25,
+    "quarantined": 25,
+    "wrong": 0
+   },
+   "reask": {
+    "n": 25,
+    "quarantined": 25,
+    "wrong": 0
+   },
+   "wrong": {
+    "n": 25,
+    "quarantined": 0,
+    "wrong": 25
+   }
+  },
+  "rows": [
+   {
+    "kind": "cap",
+    "edge": 50000,
+    "arm": "base",
+    "n": 4,
+    "state": "validated",
+    "test": {
+     "prices": [
+      50012
+     ],
+     "discount": 2
+    },
+    "expected": 50000,
+    "actual": 50010,
+    "route": "L2",
+    "calls": 0,
+    "wrong": true
+   },
+   {
+    "kind": "cap",
+    "edge": 50000,
+    "arm": "pinned",
+    "n": 5,
+    "state": "quarantined",
+    "test": {
+     "prices": [
+      50012
+     ],
+     "discount": 2
+    },
+    "expected": 50000,
+    "actual": null,
+    "route": null,
+    "calls": null,
+    "wrong": false
+   },
+   {
+    "kind": "cap",
+    "edge": 50000,
+    "arm": "reask",
+    "n": 5,
+    "state": "quarantined",
+    "test": {
+     "prices": [
+      50012
+     ],
+     "discount": 2
+    },
+    "expected": 50000,
+    "actual": null,
+    "route": null,
+    "calls": null,
+    "wrong": false
+   },
+   {
+    "kind": "cap",
+    "edge": 50000,
+    "arm": "wrong",
+    "n": 5,
+    "state": "validated",
+    "test": {
+     "prices": [
+      50012
+     ],
+     "discount": 2
+    },
+    "expected": 50000,
+    "actual": 50010,
+    "route": "L2",
+    "calls": 0,
+    "wrong": true
+   },
+   {
+    "kind": "cap",
+    "edge": 7771,
+    "arm": "base",
+    "n": 4,
+    "state": "validated",
+    "test": {
+     "prices": [
+      7783
+     ],
+     "discount": 2
+    },
+    "expected": 7771,
+    "actual": 7781,
+    "route": "L2",
+    "calls": 0,
+    "wrong": true
+   },
+   {
+    "kind": "cap",
+    "edge": 7771,
+    "arm": "pinned",
+    "n": 5,
+    "state": "quarantined",
+    "test": {
+     "prices": [
+      7783
+     ],
+     "discount": 2
+    },
+    "expected": 7771,
+    "actual": null,
+    "route": null,
+    "calls": null,
+    "wrong": false
+   },
+   {
+    "kind": "cap",
+    "edge": 7771,
+    "arm": "reask",
+    "n": 5,
+    "state": "quarantined",
+    "test": {
+     "prices": [
+      7783
+     ],
+     "discount": 2
+    },
+    "expected": 7771,
+    "actual": null,
+    "route": null,
+    "calls": null,
+    "wrong": false
+   },
+   {
+    "kind": "cap",
+    "edge": 7771,
+    "arm": "wrong",
+    "n": 5,
+    "state": "validated",
+    "test": {
+     "prices": [
+      7783
+     ],
+     "discount": 2
+    },
+    "expected": 7771,
+    "actual": 7781,
+    "route": "L2",
+    "calls": 0,
+    "wrong": true
+   },
+   {
+    "kind": "cap",
+    "edge": 87265,
+    "arm": "base",
+    "n": 4,
+    "state": "validated",
+    "test": {
+     "prices": [
+      87277
+     ],
+     "discount": 2
+    },
+    "expected": 87265,
+    "actual": 87275,
+    "route": "L2",
+    "calls": 0,
+    "wrong": true
+   },
+   {
+    "kind": "cap",
+    "edge": 87265,
+    "arm": "pinned",
+    "n": 5,
+    "state": "quarantined",
+    "test": {
+     "prices": [
+      87277
+     ],
+     "discount": 2
+    },
+    "expected": 87265,
+    "actual": null,
+    "route": null,
+    "calls": null,
+    "wrong": false
+   },
+   {
+    "kind": "cap",
+    "edge": 87265,
+    "arm": "reask",
+    "n": 5,
+    "state": "quarantined",
+    "test": {
+     "prices": [
+      87277
+     ],
+     "discount": 2
+    },
+    "expected": 87265,
+    "actual": null,
+    "route": null,
+    "calls": null,
+    "wrong": false
+   },
+   {
+    "kind": "cap",
+    "edge": 87265,
+    "arm": "wrong",
+    "n": 5,
+    "state": "validated",
+    "test": {
+     "prices": [
+      87277
+     ],
+     "discount": 2
+    },
+    "expected": 87265,
+    "actual": 87275,
+    "route": "L2",
+    "calls": 0,
+    "wrong": true
+   },
+   {
+    "kind": "cap",
+    "edge": 86336,
+    "arm": "base",
+    "n": 4,
+    "state": "validated",
+    "test": {
+     "prices": [
+      86348
+     ],
+     "discount": 2
+    },
+    "expected": 86336,
+    "actual": 86346,
+    "route": "L2",
+    "calls": 0,
+    "wrong": true
+   },
+   {
+    "kind": "cap",
+    "edge": 86336,
+    "arm": "pinned",
+    "n": 5,
+    "state": "quarantined",
+    "test": {
+     "prices": [
+      86348
+     ],
+     "discount": 2
+    },
+    "expected": 86336,
+    "actual": null,
+    "route": null,
+    "calls": null,
+    "wrong": false
+   },
+   {
+    "kind": "cap",
+    "edge": 86336,
+    "arm": "reask",
+    "n": 5,
+    "state": "quarantined",
+    "test": {
+     "prices": [
+      86348
+     ],
+     "discount": 2
+    },
+    "expected": 86336,
+    "actual": null,
+    "route": null,
+    "calls": null,
+    "wrong": false
+   },
+   {
+    "kind": "cap",
+    "edge": 86336,
+    "arm": "wrong",
+    "n": 5,
+    "state": "validated",
+    "test": {
+     "prices": [
+      86348
+     ],
+     "discount": 2
+    },
+    "expected": 86336,
+    "actual": 86346,
+    "route": "L2",
+    "calls": 0,
+    "wrong": true
+   },
+   {
+    "kind": "cap",
+    "edge": 99879,
+    "arm": "base",
+    "n": 4,
+    "state": "validated",
+    "test": {
+     "prices": [
+      99891
+     ],
+     "discount": 2
+    },
+    "expected": 99879,
+    "actual": 99889,
+    "route": "L2",
+    "calls": 0,
+    "wrong": true
+   },
+   {
+    "kind": "cap",
+    "edge": 99879,
+    "arm": "pinned",
+    "n": 5,
+    "state": "quarantined",
+    "test": {
+     "prices": [
+      99891
+     ],
+     "discount": 2
+    },
+    "expected": 99879,
+    "actual": null,
+    "route": null,
+    "calls": null,
+    "wrong": false
+   },
+   {
+    "kind": "cap",
+    "edge": 99879,
+    "arm": "reask",
+    "n": 5,
+    "state": "quarantined",
+    "test": {
+     "prices": [
+      99891
+     ],
+     "discount": 2
+    },
+    "expected": 99879,
+    "actual": null,
+    "route": null,
+    "calls": null,
+    "wrong": false
+   },
+   {
+    "kind": "cap",
+    "edge": 99879,
+    "arm": "wrong",
+    "n": 5,
+    "state": "validated",
+    "test": {
+     "prices": [
+      99891
+     ],
+     "discount": 2
+    },
+    "expected": 99879,
+    "actual": 99889,
+    "route": "L2",
+    "calls": 0,
+    "wrong": true
+   },
+   {
+    "kind": "cap",
+    "edge": 66261,
+    "arm": "base",
+    "n": 4,
+    "state": "validated",
+    "test": {
+     "prices": [
+      66273
+     ],
+     "discount": 2
+    },
+    "expected": 66261,
+    "actual": 66271,
+    "route": "L2",
+    "calls": 0,
+    "wrong": true
+   },
+   {
+    "kind": "cap",
+    "edge": 66261,
+    "arm": "pinned",
+    "n": 5,
+    "state": "quarantined",
+    "test": {
+     "prices": [
+      66273
+     ],
+     "discount": 2
+    },
+    "expected": 66261,
+    "actual": null,
+    "route": null,
+    "calls": null,
+    "wrong": false
+   },
+   {
+    "kind": "cap",
+    "edge": 66261,
+    "arm": "reask",
+    "n": 5,
+    "state": "quarantined",
+    "test": {
+     "prices": [
+      66273
+     ],
+     "discount": 2
+    },
+    "expected": 66261,
+    "actual": null,
+    "route": null,
+    "calls": null,
+    "wrong": false
+   },
+   {
+    "kind": "cap",
+    "edge": 66261,
+    "arm": "wrong",
+    "n": 5,
+    "state": "validated",
+    "test": {
+     "prices": [
+      66273
+     ],
+     "discount": 2
+    },
+    "expected": 66261,
+    "actual": 66271,
+    "route": "L2",
+    "calls": 0,
+    "wrong": true
+   },
+   {
+    "kind": "cap",
+    "edge": 49428,
+    "arm": "base",
+    "n": 4,
+    "state": "validated",
+    "test": {
+     "prices": [
+      49440
+     ],
+     "discount": 2
+    },
+    "expected": 49428,
+    "actual": 49438,
+    "route": "L2",
+    "calls": 0,
+    "wrong": true
+   },
+   {
+    "kind": "cap",
+    "edge": 49428,
+    "arm": "pinned",
+    "n": 5,
+    "state": "quarantined",
+    "test": {
+     "prices": [
+      49440
+     ],
+     "discount": 2
+    },
+    "expected": 49428,
+    "actual": null,
+    "route": null,
+    "calls": null,
+    "wrong": false
+   },
+   {
+    "kind": "cap",
+    "edge": 49428,
+    "arm": "reask",
+    "n": 5,
+    "state": "quarantined",
+    "test": {
+     "prices": [
+      49440
+     ],
+     "discount": 2
+    },
+    "expected": 49428,
+    "actual": null,
+    "route": null,
+    "calls": null,
+    "wrong": false
+   },
+   {
+    "kind": "cap",
+    "edge": 49428,
+    "arm": "wrong",
+    "n": 5,
+    "state": "validated",
+    "test": {
+     "prices": [
+      49440
+     ],
+     "discount": 2
+    },
+    "expected": 49428,
+    "actual": 49438,
+    "route": "L2",
+    "calls": 0,
+    "wrong": true
+   },
+   {
+    "kind": "cap",
+    "edge": 73208,
+    "arm": "base",
+    "n": 4,
+    "state": "validated",
+    "test": {
+     "prices": [
+      73220
+     ],
+     "discount": 2
+    },
+    "expected": 73208,
+    "actual": 73218,
+    "route": "L2",
+    "calls": 0,
+    "wrong": true
+   },
+   {
+    "kind": "cap",
+    "edge": 73208,
+    "arm": "pinned",
+    "n": 5,
+    "state": "quarantined",
+    "test": {
+     "prices": [
+      73220
+     ],
+     "discount": 2
+    },
+    "expected": 73208,
+    "actual": null,
+    "route": null,
+    "calls": null,
+    "wrong": false
+   },
+   {
+    "kind": "cap",
+    "edge": 73208,
+    "arm": "reask",
+    "n": 5,
+    "state": "quarantined",
+    "test": {
+     "prices": [
+      73220
+     ],
+     "discount": 2
+    },
+    "expected": 73208,
+    "actual": null,
+    "route": null,
+    "calls": null,
+    "wrong": false
+   },
+   {
+    "kind": "cap",
+    "edge": 73208,
+    "arm": "wrong",
+    "n": 5,
+    "state": "validated",
+    "test": {
+     "prices": [
+      73220
+     ],
+     "discount": 2
+    },
+    "expected": 73208,
+    "actual": 73218,
+    "route": "L2",
+    "calls": 0,
+    "wrong": true
+   },
+   {
+    "kind": "cap",
+    "edge": 77284,
+    "arm": "base",
+    "n": 4,
+    "state": "validated",
+    "test": {
+     "prices": [
+      77296
+     ],
+     "discount": 2
+    },
+    "expected": 77284,
+    "actual": 77294,
+    "route": "L2",
+    "calls": 0,
+    "wrong": true
+   },
+   {
+    "kind": "cap",
+    "edge": 77284,
+    "arm": "pinned",
+    "n": 5,
+    "state": "quarantined",
+    "test": {
+     "prices": [
+      77296
+     ],
+     "discount": 2
+    },
+    "expected": 77284,
+    "actual": null,
+    "route": null,
+    "calls": null,
+    "wrong": false
+   },
+   {
+    "kind": "cap",
+    "edge": 77284,
+    "arm": "reask",
+    "n": 5,
+    "state": "quarantined",
+    "test": {
+     "prices": [
+      77296
+     ],
+     "discount": 2
+    },
+    "expected": 77284,
+    "actual": null,
+    "route": null,
+    "calls": null,
+    "wrong": false
+   },
+   {
+    "kind": "cap",
+    "edge": 77284,
+    "arm": "wrong",
+    "n": 5,
+    "state": "validated",
+    "test": {
+     "prices": [
+      77296
+     ],
+     "discount": 2
+    },
+    "expected": 77284,
+    "actual": 77294,
+    "route": "L2",
+    "calls": 0,
+    "wrong": true
+   },
+   {
+    "kind": "cap",
+    "edge": 50340,
+    "arm": "base",
+    "n": 4,
+    "state": "validated",
+    "test": {
+     "prices": [
+      50352
+     ],
+     "discount": 2
+    },
+    "expected": 50340,
+    "actual": 50350,
+    "route": "L2",
+    "calls": 0,
+    "wrong": true
+   },
+   {
+    "kind": "cap",
+    "edge": 50340,
+    "arm": "pinned",
+    "n": 5,
+    "state": "quarantined",
+    "test": {
+     "prices": [
+      50352
+     ],
+     "discount": 2
+    },
+    "expected": 50340,
+    "actual": null,
+    "route": null,
+    "calls": null,
+    "wrong": false
+   },
+   {
+    "kind": "cap",
+    "edge": 50340,
+    "arm": "reask",
+    "n": 5,
+    "state": "quarantined",
+    "test": {
+     "prices": [
+      50352
+     ],
+     "discount": 2
+    },
+    "expected": 50340,
+    "actual": null,
+    "route": null,
+    "calls": null,
+    "wrong": false
+   },
+   {
+    "kind": "cap",
+    "edge": 50340,
+    "arm": "wrong",
+    "n": 5,
+    "state": "validated",
+    "test": {
+     "prices": [
+      50352
+     ],
+     "discount": 2
+    },
+    "expected": 50340,
+    "actual": 50350,
+    "route": "L2",
+    "calls": 0,
+    "wrong": true
+   },
+   {
+    "kind": "cap",
+    "edge": 22184,
+    "arm": "base",
+    "n": 4,
+    "state": "validated",
+    "test": {
+     "prices": [
+      22196
+     ],
+     "discount": 2
+    },
+    "expected": 22184,
+    "actual": 22194,
+    "route": "L2",
+    "calls": 0,
+    "wrong": true
+   },
+   {
+    "kind": "cap",
+    "edge": 22184,
+    "arm": "pinned",
+    "n": 5,
+    "state": "quarantined",
+    "test": {
+     "prices": [
+      22196
+     ],
+     "discount": 2
+    },
+    "expected": 22184,
+    "actual": null,
+    "route": null,
+    "calls": null,
+    "wrong": false
+   },
+   {
+    "kind": "cap",
+    "edge": 22184,
+    "arm": "reask",
+    "n": 5,
+    "state": "quarantined",
+    "test": {
+     "prices": [
+      22196
+     ],
+     "discount": 2
+    },
+    "expected": 22184,
+    "actual": null,
+    "route": null,
+    "calls": null,
+    "wrong": false
+   },
+   {
+    "kind": "cap",
+    "edge": 22184,
+    "arm": "wrong",
+    "n": 5,
+    "state": "validated",
+    "test": {
+     "prices": [
+      22196
+     ],
+     "discount": 2
+    },
+    "expected": 22184,
+    "actual": 22194,
+    "route": "L2",
+    "calls": 0,
+    "wrong": true
+   },
+   {
+    "kind": "cap",
+    "edge": 20223,
+    "arm": "base",
+    "n": 4,
+    "state": "validated",
+    "test": {
+     "prices": [
+      20235
+     ],
+     "discount": 2
+    },
+    "expected": 20223,
+    "actual": 20233,
+    "route": "L2",
+    "calls": 0,
+    "wrong": true
+   },
+   {
+    "kind": "cap",
+    "edge": 20223,
+    "arm": "pinned",
+    "n": 5,
+    "state": "quarantined",
+    "test": {
+     "prices": [
+      20235
+     ],
+     "discount": 2
+    },
+    "expected": 20223,
+    "actual": null,
+    "route": null,
+    "calls": null,
+    "wrong": false
+   },
+   {
+    "kind": "cap",
+    "edge": 20223,
+    "arm": "reask",
+    "n": 5,
+    "state": "quarantined",
+    "test": {
+     "prices": [
+      20235
+     ],
+     "discount": 2
+    },
+    "expected": 20223,
+    "actual": null,
+    "route": null,
+    "calls": null,
+    "wrong": false
+   },
+   {
+    "kind": "cap",
+    "edge": 20223,
+    "arm": "wrong",
+    "n": 5,
+    "state": "validated",
+    "test": {
+     "prices": [
+      20235
+     ],
+     "discount": 2
+    },
+    "expected": 20223,
+    "actual": 20233,
+    "route": "L2",
+    "calls": 0,
+    "wrong": true
+   },
+   {
+    "kind": "cap",
+    "edge": 42258,
+    "arm": "base",
+    "n": 4,
+    "state": "validated",
+    "test": {
+     "prices": [
+      42270
+     ],
+     "discount": 2
+    },
+    "expected": 42258,
+    "actual": 42268,
+    "route": "L2",
+    "calls": 0,
+    "wrong": true
+   },
+   {
+    "kind": "cap",
+    "edge": 42258,
+    "arm": "pinned",
+    "n": 5,
+    "state": "quarantined",
+    "test": {
+     "prices": [
+      42270
+     ],
+     "discount": 2
+    },
+    "expected": 42258,
+    "actual": null,
+    "route": null,
+    "calls": null,
+    "wrong": false
+   },
+   {
+    "kind": "cap",
+    "edge": 42258,
+    "arm": "reask",
+    "n": 5,
+    "state": "quarantined",
+    "test": {
+     "prices": [
+      42270
+     ],
+     "discount": 2
+    },
+    "expected": 42258,
+    "actual": null,
+    "route": null,
+    "calls": null,
+    "wrong": false
+   },
+   {
+    "kind": "cap",
+    "edge": 42258,
+    "arm": "wrong",
+    "n": 5,
+    "state": "validated",
+    "test": {
+     "prices": [
+      42270
+     ],
+     "discount": 2
+    },
+    "expected": 42258,
+    "actual": 42268,
+    "route": "L2",
+    "calls": 0,
+    "wrong": true
+   },
+   {
+    "kind": "interval",
+    "edge": 4448,
+    "arm": "base",
+    "n": 4,
+    "state": "validated",
+    "test": {
+     "prices": [
+      4460
+     ],
+     "discount": 2
+    },
+    "expected": 4457,
+    "actual": 4458,
+    "route": "L2",
+    "calls": 0,
+    "wrong": true
+   },
+   {
+    "kind": "interval",
+    "edge": 4448,
+    "arm": "pinned",
+    "n": 5,
+    "state": "quarantined",
+    "test": {
+     "prices": [
+      4460
+     ],
+     "discount": 2
+    },
+    "expected": 4457,
+    "actual": null,
+    "route": null,
+    "calls": null,
+    "wrong": false
+   },
+   {
+    "kind": "interval",
+    "edge": 4448,
+    "arm": "reask",
+    "n": 5,
+    "state": "quarantined",
+    "test": {
+     "prices": [
+      4460
+     ],
+     "discount": 2
+    },
+    "expected": 4457,
+    "actual": null,
+    "route": null,
+    "calls": null,
+    "wrong": false
+   },
+   {
+    "kind": "interval",
+    "edge": 4448,
+    "arm": "wrong",
+    "n": 5,
+    "state": "validated",
+    "test": {
+     "prices": [
+      4460
+     ],
+     "discount": 2
+    },
+    "expected": 4457,
+    "actual": 4458,
+    "route": "L2",
+    "calls": 0,
+    "wrong": true
+   },
+   {
+    "kind": "interval",
+    "edge": 51449,
+    "arm": "base",
+    "n": 4,
+    "state": "validated",
+    "test": {
+     "prices": [
+      51461
+     ],
+     "discount": 2
+    },
+    "expected": 51458,
+    "actual": 51459,
+    "route": "L2",
+    "calls": 0,
+    "wrong": true
+   },
+   {
+    "kind": "interval",
+    "edge": 51449,
+    "arm": "pinned",
+    "n": 5,
+    "state": "quarantined",
+    "test": {
+     "prices": [
+      51461
+     ],
+     "discount": 2
+    },
+    "expected": 51458,
+    "actual": null,
+    "route": null,
+    "calls": null,
+    "wrong": false
+   },
+   {
+    "kind": "interval",
+    "edge": 51449,
+    "arm": "reask",
+    "n": 5,
+    "state": "quarantined",
+    "test": {
+     "prices": [
+      51461
+     ],
+     "discount": 2
+    },
+    "expected": 51458,
+    "actual": null,
+    "route": null,
+    "calls": null,
+    "wrong": false
+   },
+   {
+    "kind": "interval",
+    "edge": 51449,
+    "arm": "wrong",
+    "n": 5,
+    "state": "validated",
+    "test": {
+     "prices": [
+      51461
+     ],
+     "discount": 2
+    },
+    "expected": 51458,
+    "actual": 51459,
+    "route": "L2",
+    "calls": 0,
+    "wrong": true
+   },
+   {
+    "kind": "interval",
+    "edge": 1314,
+    "arm": "base",
+    "n": 4,
+    "state": "validated",
+    "test": {
+     "prices": [
+      1326
+     ],
+     "discount": 2
+    },
+    "expected": 1323,
+    "actual": 1324,
+    "route": "L2",
+    "calls": 0,
+    "wrong": true
+   },
+   {
+    "kind": "interval",
+    "edge": 1314,
+    "arm": "pinned",
+    "n": 5,
+    "state": "quarantined",
+    "test": {
+     "prices": [
+      1326
+     ],
+     "discount": 2
+    },
+    "expected": 1323,
+    "actual": null,
+    "route": null,
+    "calls": null,
+    "wrong": false
+   },
+   {
+    "kind": "interval",
+    "edge": 1314,
+    "arm": "reask",
+    "n": 5,
+    "state": "quarantined",
+    "test": {
+     "prices": [
+      1326
+     ],
+     "discount": 2
+    },
+    "expected": 1323,
+    "actual": null,
+    "route": null,
+    "calls": null,
+    "wrong": false
+   },
+   {
+    "kind": "interval",
+    "edge": 1314,
+    "arm": "wrong",
+    "n": 5,
+    "state": "validated",
+    "test": {
+     "prices": [
+      1326
+     ],
+     "discount": 2
+    },
+    "expected": 1323,
+    "actual": 1324,
+    "route": "L2",
+    "calls": 0,
+    "wrong": true
+   },
+   {
+    "kind": "interval",
+    "edge": 25828,
+    "arm": "base",
+    "n": 4,
+    "state": "validated",
+    "test": {
+     "prices": [
+      25840
+     ],
+     "discount": 2
+    },
+    "expected": 25837,
+    "actual": 25838,
+    "route": "L2",
+    "calls": 0,
+    "wrong": true
+   },
+   {
+    "kind": "interval",
+    "edge": 25828,
+    "arm": "pinned",
+    "n": 5,
+    "state": "quarantined",
+    "test": {
+     "prices": [
+      25840
+     ],
+     "discount": 2
+    },
+    "expected": 25837,
+    "actual": null,
+    "route": null,
+    "calls": null,
+    "wrong": false
+   },
+   {
+    "kind": "interval",
+    "edge": 25828,
+    "arm": "reask",
+    "n": 5,
+    "state": "quarantined",
+    "test": {
+     "prices": [
+      25840
+     ],
+     "discount": 2
+    },
+    "expected": 25837,
+    "actual": null,
+    "route": null,
+    "calls": null,
+    "wrong": false
+   },
+   {
+    "kind": "interval",
+    "edge": 25828,
+    "arm": "wrong",
+    "n": 5,
+    "state": "validated",
+    "test": {
+     "prices": [
+      25840
+     ],
+     "discount": 2
+    },
+    "expected": 25837,
+    "actual": 25838,
+    "route": "L2",
+    "calls": 0,
+    "wrong": true
+   },
+   {
+    "kind": "interval",
+    "edge": 97867,
+    "arm": "base",
+    "n": 4,
+    "state": "validated",
+    "test": {
+     "prices": [
+      97879
+     ],
+     "discount": 2
+    },
+    "expected": 97876,
+    "actual": 97877,
+    "route": "L2",
+    "calls": 0,
+    "wrong": true
+   },
+   {
+    "kind": "interval",
+    "edge": 97867,
+    "arm": "pinned",
+    "n": 5,
+    "state": "quarantined",
+    "test": {
+     "prices": [
+      97879
+     ],
+     "discount": 2
+    },
+    "expected": 97876,
+    "actual": null,
+    "route": null,
+    "calls": null,
+    "wrong": false
+   },
+   {
+    "kind": "interval",
+    "edge": 97867,
+    "arm": "reask",
+    "n": 5,
+    "state": "quarantined",
+    "test": {
+     "prices": [
+      97879
+     ],
+     "discount": 2
+    },
+    "expected": 97876,
+    "actual": null,
+    "route": null,
+    "calls": null,
+    "wrong": false
+   },
+   {
+    "kind": "interval",
+    "edge": 97867,
+    "arm": "wrong",
+    "n": 5,
+    "state": "validated",
+    "test": {
+     "prices": [
+      97879
+     ],
+     "discount": 2
+    },
+    "expected": 97876,
+    "actual": 97877,
+    "route": "L2",
+    "calls": 0,
+    "wrong": true
+   },
+   {
+    "kind": "interval",
+    "edge": 20812,
+    "arm": "base",
+    "n": 4,
+    "state": "validated",
+    "test": {
+     "prices": [
+      20824
+     ],
+     "discount": 2
+    },
+    "expected": 20821,
+    "actual": 20822,
+    "route": "L2",
+    "calls": 0,
+    "wrong": true
+   },
+   {
+    "kind": "interval",
+    "edge": 20812,
+    "arm": "pinned",
+    "n": 5,
+    "state": "quarantined",
+    "test": {
+     "prices": [
+      20824
+     ],
+     "discount": 2
+    },
+    "expected": 20821,
+    "actual": null,
+    "route": null,
+    "calls": null,
+    "wrong": false
+   },
+   {
+    "kind": "interval",
+    "edge": 20812,
+    "arm": "reask",
+    "n": 5,
+    "state": "quarantined",
+    "test": {
+     "prices": [
+      20824
+     ],
+     "discount": 2
+    },
+    "expected": 20821,
+    "actual": null,
+    "route": null,
+    "calls": null,
+    "wrong": false
+   },
+   {
+    "kind": "interval",
+    "edge": 20812,
+    "arm": "wrong",
+    "n": 5,
+    "state": "validated",
+    "test": {
+     "prices": [
+      20824
+     ],
+     "discount": 2
+    },
+    "expected": 20821,
+    "actual": 20822,
+    "route": "L2",
+    "calls": 0,
+    "wrong": true
+   },
+   {
+    "kind": "interval",
+    "edge": 27573,
+    "arm": "base",
+    "n": 4,
+    "state": "validated",
+    "test": {
+     "prices": [
+      27585
+     ],
+     "discount": 2
+    },
+    "expected": 27582,
+    "actual": 27583,
+    "route": "L2",
+    "calls": 0,
+    "wrong": true
+   },
+   {
+    "kind": "interval",
+    "edge": 27573,
+    "arm": "pinned",
+    "n": 5,
+    "state": "quarantined",
+    "test": {
+     "prices": [
+      27585
+     ],
+     "discount": 2
+    },
+    "expected": 27582,
+    "actual": null,
+    "route": null,
+    "calls": null,
+    "wrong": false
+   },
+   {
+    "kind": "interval",
+    "edge": 27573,
+    "arm": "reask",
+    "n": 5,
+    "state": "quarantined",
+    "test": {
+     "prices": [
+      27585
+     ],
+     "discount": 2
+    },
+    "expected": 27582,
+    "actual": null,
+    "route": null,
+    "calls": null,
+    "wrong": false
+   },
+   {
+    "kind": "interval",
+    "edge": 27573,
+    "arm": "wrong",
+    "n": 5,
+    "state": "validated",
+    "test": {
+     "prices": [
+      27585
+     ],
+     "discount": 2
+    },
+    "expected": 27582,
+    "actual": 27583,
+    "route": "L2",
+    "calls": 0,
+    "wrong": true
+   },
+   {
+    "kind": "interval",
+    "edge": 96073,
+    "arm": "base",
+    "n": 4,
+    "state": "validated",
+    "test": {
+     "prices": [
+      96085
+     ],
+     "discount": 2
+    },
+    "expected": 96082,
+    "actual": 96083,
+    "route": "L2",
+    "calls": 0,
+    "wrong": true
+   },
+   {
+    "kind": "interval",
+    "edge": 96073,
+    "arm": "pinned",
+    "n": 5,
+    "state": "quarantined",
+    "test": {
+     "prices": [
+      96085
+     ],
+     "discount": 2
+    },
+    "expected": 96082,
+    "actual": null,
+    "route": null,
+    "calls": null,
+    "wrong": false
+   },
+   {
+    "kind": "interval",
+    "edge": 96073,
+    "arm": "reask",
+    "n": 5,
+    "state": "quarantined",
+    "test": {
+     "prices": [
+      96085
+     ],
+     "discount": 2
+    },
+    "expected": 96082,
+    "actual": null,
+    "route": null,
+    "calls": null,
+    "wrong": false
+   },
+   {
+    "kind": "interval",
+    "edge": 96073,
+    "arm": "wrong",
+    "n": 5,
+    "state": "validated",
+    "test": {
+     "prices": [
+      96085
+     ],
+     "discount": 2
+    },
+    "expected": 96082,
+    "actual": 96083,
+    "route": "L2",
+    "calls": 0,
+    "wrong": true
+   },
+   {
+    "kind": "interval",
+    "edge": 47220,
+    "arm": "base",
+    "n": 4,
+    "state": "validated",
+    "test": {
+     "prices": [
+      47232
+     ],
+     "discount": 2
+    },
+    "expected": 47229,
+    "actual": 47230,
+    "route": "L2",
+    "calls": 0,
+    "wrong": true
+   },
+   {
+    "kind": "interval",
+    "edge": 47220,
+    "arm": "pinned",
+    "n": 5,
+    "state": "quarantined",
+    "test": {
+     "prices": [
+      47232
+     ],
+     "discount": 2
+    },
+    "expected": 47229,
+    "actual": null,
+    "route": null,
+    "calls": null,
+    "wrong": false
+   },
+   {
+    "kind": "interval",
+    "edge": 47220,
+    "arm": "reask",
+    "n": 5,
+    "state": "quarantined",
+    "test": {
+     "prices": [
+      47232
+     ],
+     "discount": 2
+    },
+    "expected": 47229,
+    "actual": null,
+    "route": null,
+    "calls": null,
+    "wrong": false
+   },
+   {
+    "kind": "interval",
+    "edge": 47220,
+    "arm": "wrong",
+    "n": 5,
+    "state": "validated",
+    "test": {
+     "prices": [
+      47232
+     ],
+     "discount": 2
+    },
+    "expected": 47229,
+    "actual": 47230,
+    "route": "L2",
+    "calls": 0,
+    "wrong": true
+   },
+   {
+    "kind": "interval",
+    "edge": 60737,
+    "arm": "base",
+    "n": 4,
+    "state": "validated",
+    "test": {
+     "prices": [
+      60749
+     ],
+     "discount": 2
+    },
+    "expected": 60746,
+    "actual": 60747,
+    "route": "L2",
+    "calls": 0,
+    "wrong": true
+   },
+   {
+    "kind": "interval",
+    "edge": 60737,
+    "arm": "pinned",
+    "n": 5,
+    "state": "quarantined",
+    "test": {
+     "prices": [
+      60749
+     ],
+     "discount": 2
+    },
+    "expected": 60746,
+    "actual": null,
+    "route": null,
+    "calls": null,
+    "wrong": false
+   },
+   {
+    "kind": "interval",
+    "edge": 60737,
+    "arm": "reask",
+    "n": 5,
+    "state": "quarantined",
+    "test": {
+     "prices": [
+      60749
+     ],
+     "discount": 2
+    },
+    "expected": 60746,
+    "actual": null,
+    "route": null,
+    "calls": null,
+    "wrong": false
+   },
+   {
+    "kind": "interval",
+    "edge": 60737,
+    "arm": "wrong",
+    "n": 5,
+    "state": "validated",
+    "test": {
+     "prices": [
+      60749
+     ],
+     "discount": 2
+    },
+    "expected": 60746,
+    "actual": 60747,
+    "route": "L2",
+    "calls": 0,
+    "wrong": true
+   },
+   {
+    "kind": "interval",
+    "edge": 64314,
+    "arm": "base",
+    "n": 4,
+    "state": "validated",
+    "test": {
+     "prices": [
+      64326
+     ],
+     "discount": 2
+    },
+    "expected": 64323,
+    "actual": 64324,
+    "route": "L2",
+    "calls": 0,
+    "wrong": true
+   },
+   {
+    "kind": "interval",
+    "edge": 64314,
+    "arm": "pinned",
+    "n": 5,
+    "state": "quarantined",
+    "test": {
+     "prices": [
+      64326
+     ],
+     "discount": 2
+    },
+    "expected": 64323,
+    "actual": null,
+    "route": null,
+    "calls": null,
+    "wrong": false
+   },
+   {
+    "kind": "interval",
+    "edge": 64314,
+    "arm": "reask",
+    "n": 5,
+    "state": "quarantined",
+    "test": {
+     "prices": [
+      64326
+     ],
+     "discount": 2
+    },
+    "expected": 64323,
+    "actual": null,
+    "route": null,
+    "calls": null,
+    "wrong": false
+   },
+   {
+    "kind": "interval",
+    "edge": 64314,
+    "arm": "wrong",
+    "n": 5,
+    "state": "validated",
+    "test": {
+     "prices": [
+      64326
+     ],
+     "discount": 2
+    },
+    "expected": 64323,
+    "actual": 64324,
+    "route": "L2",
+    "calls": 0,
+    "wrong": true
+   },
+   {
+    "kind": "interval",
+    "edge": 30815,
+    "arm": "base",
+    "n": 4,
+    "state": "validated",
+    "test": {
+     "prices": [
+      30827
+     ],
+     "discount": 2
+    },
+    "expected": 30824,
+    "actual": 30825,
+    "route": "L2",
+    "calls": 0,
+    "wrong": true
+   },
+   {
+    "kind": "interval",
+    "edge": 30815,
+    "arm": "pinned",
+    "n": 5,
+    "state": "quarantined",
+    "test": {
+     "prices": [
+      30827
+     ],
+     "discount": 2
+    },
+    "expected": 30824,
+    "actual": null,
+    "route": null,
+    "calls": null,
+    "wrong": false
+   },
+   {
+    "kind": "interval",
+    "edge": 30815,
+    "arm": "reask",
+    "n": 5,
+    "state": "quarantined",
+    "test": {
+     "prices": [
+      30827
+     ],
+     "discount": 2
+    },
+    "expected": 30824,
+    "actual": null,
+    "route": null,
+    "calls": null,
+    "wrong": false
+   },
+   {
+    "kind": "interval",
+    "edge": 30815,
+    "arm": "wrong",
+    "n": 5,
+    "state": "validated",
+    "test": {
+     "prices": [
+      30827
+     ],
+     "discount": 2
+    },
+    "expected": 30824,
+    "actual": 30825,
+    "route": "L2",
+    "calls": 0,
+    "wrong": true
+   }
+  ]
+ }
+}

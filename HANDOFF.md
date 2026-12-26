@@ -1,3 +1,9 @@
+## 2026-12-26 21:03 KST · 과거 오답 입력 재질문과 잘못된 답 대조
+
+[검증 ZIP](packaging/AXI-e3be818.zip) · [검사와 한계](reports/51944221382/summary.md)
+
+소스 e3be818674cbdb9bb8ef7ecbf3039d0325ca9715, 패키지 71754134fd7df29af96e5143224d8023e44f4364. ubuntu-24.04 407건 통과·64건 생략, windows-2022 470건 통과·1건 생략. 기본 검증 창은 고정하지 않은 실패 입력도 다시 묻는다. 틀린 답을 반복하면 여전히 오답 규칙이 통과할 수 있다.
+
 ## 2026-12-26 21:00 KST · 중간점검
 
 [점검표](docs/REVIEW_2100.md) · [확인한 ZIP](packaging/AXI-9814b37.zip) · [남은 순서](docs/NEXT_STEPS.md)
