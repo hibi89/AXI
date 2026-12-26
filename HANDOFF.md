@@ -1,3 +1,9 @@
+## 2026-12-26 16:34 KST · S18·S19·S20 · 연구 자료와 판정 변화 대조
+
+[Python 3.11 ZIP](packaging/AXI-37935a3.zip) · [검토 결과](reports/51915578259/summary.md) · [Actions](https://github.com/hibi89/AXI/actions/runs/51915578259)
+
+소스 37935a30fbdb54e4494d32183819710223eacef6, 패키지 및 시험 51b8c9645194879c4334010de35943e1b8166efd. windows-2022 352건 통과·1건 생략, ubuntu-24.04 319건 통과·34건 생략. 작업공간 메뉴와 명령줄 compare-research에서 두 연구의 자료·날짜·판정 변화를 비교한다. 다음은 [AXNODE 파일 구조 호환 시험](docs/offline/envelope-v1.md)이다. 실제 모델과 GTX 1050 Ti, 물리적 망 분리와 USB 인수, 독립 감사는 남아 있다.
+
 ## 2026-12-26 16:21 KST · S18·S19·S20 · 저장된 연구 판정 재검토
 
 [Python 3.11 ZIP](packaging/AXI-2edc239.zip) · [검토 결과](reports/51914339899/summary.md) · [Actions](https://github.com/hibi89/AXI/actions/runs/51914339899)

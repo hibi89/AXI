@@ -1,0 +1,629 @@
+{
+  "source": "37935a30fbdb54e4494d32183819710223eacef6",
+  "commit": "51b8c9645194879c4334010de35943e1b8166efd",
+  "zip": "76f94a63d410083d776835173d103efd3f9f5d916e6b352b9765252eaf2e972e",
+  "samples": {
+    "source": [
+      {
+        "id": 160509920796,
+        "runner": "windows-2022",
+        "tests": 352,
+        "seconds": 289.883,
+        "skipped": 1,
+        "passed": 351,
+        "checks": [
+          {
+            "case": "order",
+            "pair": [
+              "REVIEW_CHANGE",
+              "REVIEW_CHANGE"
+            ],
+            "changed": false,
+            "fields": [],
+            "plus": 0,
+            "minus": 0,
+            "transitions": 0
+          },
+          {
+            "case": "same_url",
+            "pair": [
+              "REVIEW_CHANGE",
+              "REVIEW_CHANGE"
+            ],
+            "changed": false,
+            "fields": [],
+            "plus": 0,
+            "minus": 0,
+            "transitions": 0
+          },
+          {
+            "case": "excluded",
+            "pair": [
+              "REVIEW_CHANGE",
+              "REVIEW_CHANGE"
+            ],
+            "changed": false,
+            "fields": [
+              "source_version",
+              "value"
+            ],
+            "plus": 0,
+            "minus": 0,
+            "transitions": 0
+          },
+          {
+            "case": "dispute",
+            "pair": [
+              "REVIEW_CHANGE",
+              "HOLD"
+            ],
+            "changed": true,
+            "fields": [
+              "value"
+            ],
+            "plus": 0,
+            "minus": 0,
+            "transitions": 0
+          },
+          {
+            "case": "resolved",
+            "pair": [
+              "HOLD",
+              "KEEP"
+            ],
+            "changed": true,
+            "fields": [
+              "value",
+              "value"
+            ],
+            "plus": 0,
+            "minus": 0,
+            "transitions": 0
+          },
+          {
+            "case": "candidate",
+            "pair": [
+              "REVIEW_CHANGE",
+              "REVIEW_CHANGE"
+            ],
+            "changed": true,
+            "fields": [
+              "value"
+            ],
+            "plus": 0,
+            "minus": 0,
+            "transitions": 0
+          },
+          {
+            "case": "replace",
+            "pair": [
+              "REVIEW_CHANGE",
+              "REVIEW_CHANGE"
+            ],
+            "changed": false,
+            "fields": [],
+            "plus": 1,
+            "minus": 1,
+            "transitions": 0
+          },
+          {
+            "case": "query",
+            "pair": [
+              "REVIEW_CHANGE",
+              "REVIEW_CHANGE"
+            ],
+            "changed": false,
+            "fields": [],
+            "plus": 1,
+            "minus": 1,
+            "transitions": 0
+          },
+          {
+            "case": "version",
+            "pair": [
+              "REVIEW_CHANGE",
+              "REVIEW_CHANGE"
+            ],
+            "changed": true,
+            "fields": [
+              "source_version",
+              "value"
+            ],
+            "plus": 0,
+            "minus": 0,
+            "transitions": 0
+          },
+          {
+            "case": "scope",
+            "pair": [
+              "REVIEW_CHANGE",
+              "HOLD"
+            ],
+            "changed": true,
+            "fields": [
+              "environment"
+            ],
+            "plus": 0,
+            "minus": 0,
+            "transitions": 1
+          }
+        ],
+        "packaged": [],
+        "desktop": true,
+        "sameZip": true,
+        "hosted": true
+      },
+      {
+        "id": 160509921051,
+        "runner": "ubuntu-24.04",
+        "tests": 352,
+        "seconds": 97.369,
+        "skipped": 34,
+        "passed": 318,
+        "checks": [
+          {
+            "case": "order",
+            "pair": [
+              "REVIEW_CHANGE",
+              "REVIEW_CHANGE"
+            ],
+            "changed": false,
+            "fields": [],
+            "plus": 0,
+            "minus": 0,
+            "transitions": 0
+          },
+          {
+            "case": "same_url",
+            "pair": [
+              "REVIEW_CHANGE",
+              "REVIEW_CHANGE"
+            ],
+            "changed": false,
+            "fields": [],
+            "plus": 0,
+            "minus": 0,
+            "transitions": 0
+          },
+          {
+            "case": "excluded",
+            "pair": [
+              "REVIEW_CHANGE",
+              "REVIEW_CHANGE"
+            ],
+            "changed": false,
+            "fields": [
+              "source_version",
+              "value"
+            ],
+            "plus": 0,
+            "minus": 0,
+            "transitions": 0
+          },
+          {
+            "case": "dispute",
+            "pair": [
+              "REVIEW_CHANGE",
+              "HOLD"
+            ],
+            "changed": true,
+            "fields": [
+              "value"
+            ],
+            "plus": 0,
+            "minus": 0,
+            "transitions": 0
+          },
+          {
+            "case": "resolved",
+            "pair": [
+              "HOLD",
+              "KEEP"
+            ],
+            "changed": true,
+            "fields": [
+              "value",
+              "value"
+            ],
+            "plus": 0,
+            "minus": 0,
+            "transitions": 0
+          },
+          {
+            "case": "candidate",
+            "pair": [
+              "REVIEW_CHANGE",
+              "REVIEW_CHANGE"
+            ],
+            "changed": true,
+            "fields": [
+              "value"
+            ],
+            "plus": 0,
+            "minus": 0,
+            "transitions": 0
+          },
+          {
+            "case": "replace",
+            "pair": [
+              "REVIEW_CHANGE",
+              "REVIEW_CHANGE"
+            ],
+            "changed": false,
+            "fields": [],
+            "plus": 1,
+            "minus": 1,
+            "transitions": 0
+          },
+          {
+            "case": "query",
+            "pair": [
+              "REVIEW_CHANGE",
+              "REVIEW_CHANGE"
+            ],
+            "changed": false,
+            "fields": [],
+            "plus": 1,
+            "minus": 1,
+            "transitions": 0
+          },
+          {
+            "case": "version",
+            "pair": [
+              "REVIEW_CHANGE",
+              "REVIEW_CHANGE"
+            ],
+            "changed": true,
+            "fields": [
+              "source_version",
+              "value"
+            ],
+            "plus": 0,
+            "minus": 0,
+            "transitions": 0
+          },
+          {
+            "case": "scope",
+            "pair": [
+              "REVIEW_CHANGE",
+              "HOLD"
+            ],
+            "changed": true,
+            "fields": [
+              "environment"
+            ],
+            "plus": 0,
+            "minus": 0,
+            "transitions": 1
+          }
+        ],
+        "packaged": [],
+        "desktop": false,
+        "sameZip": true,
+        "hosted": true
+      }
+    ],
+    "bundle": [
+      {
+        "id": 160510600670,
+        "runner": "windows-2022",
+        "tests": 353,
+        "seconds": 292.08,
+        "skipped": 1,
+        "passed": 352,
+        "checks": [
+          {
+            "case": "order",
+            "pair": [
+              "REVIEW_CHANGE",
+              "REVIEW_CHANGE"
+            ],
+            "changed": false,
+            "fields": [],
+            "plus": 0,
+            "minus": 0,
+            "transitions": 0
+          },
+          {
+            "case": "same_url",
+            "pair": [
+              "REVIEW_CHANGE",
+              "REVIEW_CHANGE"
+            ],
+            "changed": false,
+            "fields": [],
+            "plus": 0,
+            "minus": 0,
+            "transitions": 0
+          },
+          {
+            "case": "excluded",
+            "pair": [
+              "REVIEW_CHANGE",
+              "REVIEW_CHANGE"
+            ],
+            "changed": false,
+            "fields": [
+              "source_version",
+              "value"
+            ],
+            "plus": 0,
+            "minus": 0,
+            "transitions": 0
+          },
+          {
+            "case": "dispute",
+            "pair": [
+              "REVIEW_CHANGE",
+              "HOLD"
+            ],
+            "changed": true,
+            "fields": [
+              "value"
+            ],
+            "plus": 0,
+            "minus": 0,
+            "transitions": 0
+          },
+          {
+            "case": "resolved",
+            "pair": [
+              "HOLD",
+              "KEEP"
+            ],
+            "changed": true,
+            "fields": [
+              "value",
+              "value"
+            ],
+            "plus": 0,
+            "minus": 0,
+            "transitions": 0
+          },
+          {
+            "case": "candidate",
+            "pair": [
+              "REVIEW_CHANGE",
+              "REVIEW_CHANGE"
+            ],
+            "changed": true,
+            "fields": [
+              "value"
+            ],
+            "plus": 0,
+            "minus": 0,
+            "transitions": 0
+          },
+          {
+            "case": "replace",
+            "pair": [
+              "REVIEW_CHANGE",
+              "REVIEW_CHANGE"
+            ],
+            "changed": false,
+            "fields": [],
+            "plus": 1,
+            "minus": 1,
+            "transitions": 0
+          },
+          {
+            "case": "query",
+            "pair": [
+              "REVIEW_CHANGE",
+              "REVIEW_CHANGE"
+            ],
+            "changed": false,
+            "fields": [],
+            "plus": 1,
+            "minus": 1,
+            "transitions": 0
+          },
+          {
+            "case": "version",
+            "pair": [
+              "REVIEW_CHANGE",
+              "REVIEW_CHANGE"
+            ],
+            "changed": true,
+            "fields": [
+              "source_version",
+              "value"
+            ],
+            "plus": 0,
+            "minus": 0,
+            "transitions": 0
+          },
+          {
+            "case": "scope",
+            "pair": [
+              "REVIEW_CHANGE",
+              "HOLD"
+            ],
+            "changed": true,
+            "fields": [
+              "environment"
+            ],
+            "plus": 0,
+            "minus": 0,
+            "transitions": 1
+          }
+        ],
+        "packaged": [
+          {
+            "processes": 17,
+            "order_rejected": true,
+            "damaged_rejected": 2,
+            "states": [
+              "COMPLETED",
+              "HOLD",
+              "COMPLETED"
+            ]
+          }
+        ],
+        "desktop": true,
+        "sameZip": true,
+        "hosted": true
+      },
+      {
+        "id": 160510600964,
+        "runner": "ubuntu-24.04",
+        "tests": 353,
+        "seconds": 86.934,
+        "skipped": 34,
+        "passed": 319,
+        "checks": [
+          {
+            "case": "order",
+            "pair": [
+              "REVIEW_CHANGE",
+              "REVIEW_CHANGE"
+            ],
+            "changed": false,
+            "fields": [],
+            "plus": 0,
+            "minus": 0,
+            "transitions": 0
+          },
+          {
+            "case": "same_url",
+            "pair": [
+              "REVIEW_CHANGE",
+              "REVIEW_CHANGE"
+            ],
+            "changed": false,
+            "fields": [],
+            "plus": 0,
+            "minus": 0,
+            "transitions": 0
+          },
+          {
+            "case": "excluded",
+            "pair": [
+              "REVIEW_CHANGE",
+              "REVIEW_CHANGE"
+            ],
+            "changed": false,
+            "fields": [
+              "source_version",
+              "value"
+            ],
+            "plus": 0,
+            "minus": 0,
+            "transitions": 0
+          },
+          {
+            "case": "dispute",
+            "pair": [
+              "REVIEW_CHANGE",
+              "HOLD"
+            ],
+            "changed": true,
+            "fields": [
+              "value"
+            ],
+            "plus": 0,
+            "minus": 0,
+            "transitions": 0
+          },
+          {
+            "case": "resolved",
+            "pair": [
+              "HOLD",
+              "KEEP"
+            ],
+            "changed": true,
+            "fields": [
+              "value",
+              "value"
+            ],
+            "plus": 0,
+            "minus": 0,
+            "transitions": 0
+          },
+          {
+            "case": "candidate",
+            "pair": [
+              "REVIEW_CHANGE",
+              "REVIEW_CHANGE"
+            ],
+            "changed": true,
+            "fields": [
+              "value"
+            ],
+            "plus": 0,
+            "minus": 0,
+            "transitions": 0
+          },
+          {
+            "case": "replace",
+            "pair": [
+              "REVIEW_CHANGE",
+              "REVIEW_CHANGE"
+            ],
+            "changed": false,
+            "fields": [],
+            "plus": 1,
+            "minus": 1,
+            "transitions": 0
+          },
+          {
+            "case": "query",
+            "pair": [
+              "REVIEW_CHANGE",
+              "REVIEW_CHANGE"
+            ],
+            "changed": false,
+            "fields": [],
+            "plus": 1,
+            "minus": 1,
+            "transitions": 0
+          },
+          {
+            "case": "version",
+            "pair": [
+              "REVIEW_CHANGE",
+              "REVIEW_CHANGE"
+            ],
+            "changed": true,
+            "fields": [
+              "source_version",
+              "value"
+            ],
+            "plus": 0,
+            "minus": 0,
+            "transitions": 0
+          },
+          {
+            "case": "scope",
+            "pair": [
+              "REVIEW_CHANGE",
+              "HOLD"
+            ],
+            "changed": true,
+            "fields": [
+              "environment"
+            ],
+            "plus": 0,
+            "minus": 0,
+            "transitions": 1
+          }
+        ],
+        "packaged": [
+          {
+            "processes": 17,
+            "order_rejected": true,
+            "damaged_rejected": 2,
+            "states": [
+              "COMPLETED",
+              "HOLD",
+              "COMPLETED"
+            ]
+          }
+        ],
+        "desktop": false,
+        "sameZip": true,
+        "hosted": true
+      }
+    ]
+  }
+}
