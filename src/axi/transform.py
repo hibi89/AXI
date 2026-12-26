@@ -6,6 +6,7 @@ import time
 from .backend40 import ERRORS, score, solve
 from .expression import Program, check, FUNCTIONS
 from .registry import timed_event, read, registry, state
+from .storage import checked_spec
 from .task import canonical, digest, fields, parse, require
 
 FAMILY = "backend.transform"
@@ -65,8 +66,8 @@ def _prior(db, run, t, body, seq):
     require(meta["route"] == "L2" and meta.get("activation") == seq and
             meta.get("digest") == digest(body) and meta.get("binding") == digest(body["binding"]),
             "approved expression execution required")
-    row = db.execute("SELECT hash,spec FROM tasks WHERE id=?", (run,)).fetchone()
-    require(row and row[0] == digest(t) and row[1] == canonical(t), "input mismatch")
+    recorded, checksum = checked_spec(db, run)
+    require(checksum == digest(t) and canonical(recorded) == canonical(t), "input mismatch")
     return parse(rows[0][1])["artifact"]
 
 
@@ -83,9 +84,7 @@ def review_result(run, expected=None, through=None, *, withdraw=False):
         for op in ("UPDATE", "DELETE"):
             db.execute(f"""CREATE TRIGGER IF NOT EXISTS immutable_review_{op} BEFORE {op} ON result_reviews
                            BEGIN SELECT RAISE(ABORT,'immutable review'); END""")
-        row = db.execute("SELECT spec FROM tasks WHERE id=?", (run,)).fetchone()
-        require(row, "unknown run")
-        t = parse(row[0])
+        t, _ = checked_spec(db, run)
         name, binding = contract(t)
         selected = db.execute("SELECT version FROM active WHERE node=?", (name,)).fetchone()
         require(selected, "no active expression")
@@ -280,7 +279,7 @@ def verify(db, body, probes, *, started=None):
     required = regressions(db, body["node"])
     require(type(probes) is list and 3 <= len(probes) <= min(512, 64 + len(required)),
             "provide 3..64 validation pairs plus recorded counterexamples")
-    source_spec = parse(db.execute("SELECT spec FROM tasks WHERE id=?", (body["source_run"],)).fetchone()[0])
+    source_spec, _ = checked_spec(db, body["source_run"])
     source_key = digest(source_spec["case"])
     repair = "recovery" in body
     prior = set()
@@ -328,9 +327,7 @@ def revalidate(node, version, original, probes):
         require(baseline["version_digest"] == digest(body) and baseline["checker"] == EVALUATOR
                 and baseline["suite_digest"] == digest(original), "original suite mismatch")
         require(type(probes) is list and 3 <= len(probes) <= 64, "provide 3..64 new validation pairs")
-        source = db.execute("SELECT spec,hash FROM tasks WHERE id=?", (body["source_run"],)).fetchone()
-        spec = parse(source[0])
-        require(digest(spec) == source[1], "source mismatch")
+        spec, _ = checked_spec(db, body["source_run"])
         seen = {digest(spec["case"]), *(digest(pair[0]) for pair in original)}
         for (raw,) in db.execute("SELECT evidence FROM changes WHERE node=? AND version=? AND action='promoted'",
                                  (node, version)):

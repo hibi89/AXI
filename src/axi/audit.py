@@ -7,7 +7,7 @@ from .assets import today, PATTERN
 from .backend import KEYS
 from .graph import graph, schedule
 from .task import digest, parse
-from .storage import matches, check_workspace, RestoreHold
+from .storage import matches, check_workspace, RestoreHold, receipt_matches
 from .node import Container, bounded, MAX_SIZE, resolve
 
 
@@ -112,6 +112,8 @@ def audit(db, root):
         spec = parse(raw)
         if checksum != digest(spec):
             issue("task_changed", run)
+        elif not receipt_matches(db, run, checksum):
+            issue("submission_mismatch", run)
         for item in spec["input_refs"]:
             match = PATTERN.fullmatch(item["path"])
             if not match:
@@ -124,9 +126,11 @@ def audit(db, root):
                 issue("version_conflict", run)
             elif ref[1]:
                 issue("revoked_dependency", run)
-    for run, raw in db.execute("SELECT id,detail FROM receipts WHERE state IN ('COMPLETED','HOLD')"):
+    for run, state, raw in db.execute("SELECT id,state,detail FROM receipts WHERE state IN ('COMPLETED','HOLD')"):
         key = parse(raw).get("artifact")
         if key is None:
+            if state == "COMPLETED":
+                issue("artifact_unavailable", run)
             continue
         try:
             if type(key) is not str or len(key) != 64 or any(c not in "0123456789abcdef" for c in key):

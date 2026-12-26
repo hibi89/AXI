@@ -207,6 +207,25 @@ def record(db, run, state, detail):
     db.execute("INSERT INTO receipts(id,state,detail) VALUES(?,?,?)", (run, state, canonical(detail)))
 
 
+def receipt_matches(db, run, checksum):
+    first = db.execute("SELECT state,detail FROM receipts WHERE id=? ORDER BY seq LIMIT 1",
+                       (run,)).fetchone()
+    if not first or first[0] != "QUEUED":
+        return False
+    detail = parse(first[1])
+    return type(detail) is dict and detail.get("task_digest") == checksum
+
+
+def checked_spec(db, run):
+    row = db.execute("SELECT spec,hash FROM tasks WHERE id=?", (run,)).fetchone()
+    require(row, "unknown run")
+    task = validate(parse(row[0]))
+    require(digest(task) == row[1], "task changed")
+    require(receipt_matches(db, run, row[1]),
+            "pipeline task changed" if task["family"] == "backend.pipeline" else "submission changed")
+    return task, row[1]
+
+
 def submit(spec):
     validate(spec)
     run = uuid.uuid4().hex
@@ -285,19 +304,13 @@ def execute(run, solve, model=None, *, resume=False, lock=None, select_model=Non
 def _claimed(db, run, solve, model, resume, lock, select_model):
     with db:
         db.execute("BEGIN IMMEDIATE")
-        row = db.execute("SELECT spec,hash FROM tasks WHERE id=?", (run,)).fetchone()
-        require(row and len(run) == 32 and all(x in "0123456789abcdef" for x in run), "unknown run")
-        task = validate(parse(row[0]))
-        require(digest(task) == row[1], "task changed")
+        task, checksum = checked_spec(db, run)
         state = db.execute("SELECT state FROM receipts WHERE id=? ORDER BY seq DESC LIMIT 1",
                            (run,)).fetchone()[0]
         pipeline = task["family"] == "backend.pipeline"
         if pipeline:
-            queued = db.execute("SELECT detail FROM receipts WHERE id=? AND state='QUEUED' ORDER BY seq LIMIT 1",
-                                (run,)).fetchone()
-            require(queued and parse(queued[0]).get("task_digest") == row[1], "pipeline task changed")
             require(lock == ({"kind": "pipeline-resume.v1"} if resume else None), "pipeline mode")
-            lock = {"kind": "pipeline-resume.v1", "task": row[1]}
+            lock = {"kind": "pipeline-resume.v1", "task": checksum}
         elif resume:
             require(lock != {"kind": "pipeline-resume.v1"}, "not a pipeline")
         if resume:
@@ -338,6 +351,7 @@ def _claimed(db, run, solve, model, resume, lock, select_model):
             record(db, run, "EVALUATING", metrics)
         with db:
             db.execute("BEGIN IMMEDIATE")
+            require(checked_spec(db, run)[1] == checksum, "submission changed during execution")
             if asset_lock:
                 require(digest(authorize(db, task)) == asset_lock["metadata_sha256"], "asset changed")
             if metrics["route"] == "PIPELINE":
