@@ -1,3 +1,9 @@
+## 2026-12-26 19:07 KST · Windows 2022 → 2025 → 2022 클라우드 사본 검증
+
+[기록](reports/51932305015/summary.md) · [Actions](https://github.com/hibi89/AXI/actions/runs/51932305015) · [휴대 폴더](docs/offline/PORTABLE.md)
+
+시험 4098dc68597055ab6bfd2a4b7be3adcd06d187dc. 독립된 표준 실행기 세 대에서 동일한 휴대 폴더를 각각 생성했다. 첫 실행기의 합성 스냅샷을 다른 두 실행기에서 복원했다. 두 번째가 보낸 경고로 세 번째에서 오답을 재현하고 승인해 격리했다. 세 단계 모두 성공했다. 실행 환경 자체를 전송하지 않았다. 다음은 [장치별 VRAM 점검](docs/offline/gpu-probe-v1.md)과 [인수 작업표](docs/ACCEPTANCE_QUEUE.md) 대조다.
+
 ## 2026-12-26 19:04 KST · Windows 휴대 폴더 이동과 실행 전 대조
 
 [실험 결과](reports/51931241537/summary.md) · [Actions](https://github.com/hibi89/AXI/actions/runs/51931241537) · [사용법](docs/offline/PORTABLE.md) · [일반 Python ZIP](packaging/AXI-daffce3.zip)

@@ -1,0 +1,67 @@
+{
+ "head": "4098dc68597055ab6bfd2a4b7be3adcd06d187dc",
+ "run": 51932305015,
+ "samples": [
+  {
+   "id": 160563863755,
+   "runner": "windows-2022",
+   "phase": "send",
+   "model_calls": 0,
+   "answer": 27,
+   "snapshot": "324efc1f98611b1ac4d9f74dcc8975bae2b38d74203b7e3135160e656a0c9124",
+   "bytes": 6890,
+   "node_file": "dd8819ae02406ce3ba1d4711cffb7ea306f19111a632ac89209af747b0c18b27",
+   "preflight": "MATCH",
+   "inventory": "4a7d8fed891df11891428af242c04488fbca3ffdcb4a33ba2f203c7d56486ba4",
+   "files": 1642,
+   "bundle": "2acf86985eb48f37f3d03db63c16941579d4fba3c19ff2a7e4a4879bfce3bf3d",
+   "python": "3.11.9",
+   "kit": 5,
+   "windows_build": 20348
+  },
+  {
+   "id": 160563991072,
+   "runner": "windows-2025-vs2026",
+   "phase": "receive",
+   "model_calls": 0,
+   "rebound": true,
+   "wrong_authority": "HOLD",
+   "snapshot": "324efc1f98611b1ac4d9f74dcc8975bae2b38d74203b7e3135160e656a0c9124",
+   "answer": 0,
+   "notice": "e507a0e393670909931577b0e1827f74ce80f042d568bdc41b895c59a41243ab",
+   "passed": 2,
+   "blocked": true,
+   "node_file": "dd8819ae02406ce3ba1d4711cffb7ea306f19111a632ac89209af747b0c18b27",
+   "preflight": "HOLD",
+   "inventory": "4a7d8fed891df11891428af242c04488fbca3ffdcb4a33ba2f203c7d56486ba4",
+   "files": 1642,
+   "bundle": "2acf86985eb48f37f3d03db63c16941579d4fba3c19ff2a7e4a4879bfce3bf3d",
+   "python": "3.11.9",
+   "kit": 5,
+   "windows_build": 26100
+  },
+  {
+   "id": 160564131470,
+   "runner": "windows-2022",
+   "phase": "review",
+   "model_calls": 0,
+   "rebound": true,
+   "wrong_authority": "HOLD",
+   "snapshot": "324efc1f98611b1ac4d9f74dcc8975bae2b38d74203b7e3135160e656a0c9124",
+   "notice": "e507a0e393670909931577b0e1827f74ce80f042d568bdc41b895c59a41243ab",
+   "before": "MATCH",
+   "failed_rows": [
+    3
+   ],
+   "blocked": true,
+   "node_file": "dd8819ae02406ce3ba1d4711cffb7ea306f19111a632ac89209af747b0c18b27",
+   "preflight": "HOLD",
+   "inventory": "4a7d8fed891df11891428af242c04488fbca3ffdcb4a33ba2f203c7d56486ba4",
+   "files": 1642,
+   "bundle": "2acf86985eb48f37f3d03db63c16941579d4fba3c19ff2a7e4a4879bfce3bf3d",
+   "python": "3.11.9",
+   "kit": 5,
+   "windows_build": 20348
+  }
+ ]
+}
