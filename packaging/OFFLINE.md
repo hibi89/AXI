@@ -28,3 +28,33 @@ python -I axi.pyz ui
 압축 해제한 폴더를 작업 디렉터리로 사용한다. `python -I axi.pyz bench run --suite backend40 --arm B0 --mode deterministic`은 고정 기준식과 실행기를 점검한다. 40개 과제, 95개 공개 검사, 3회 반복으로 합계 120개 과제 실행과 285개 검사가 생성된다. 실제 모델 호출은 없다. 실행별 .axi/runs 아래 manifest.json, results.jsonl, summary.md를 확인한다.
 
 실제 모델 평가는 별도 모델이 있는 승인된 환경에서만 --mode model과 --model 모델ID를 함께 지정한다. B0은 과제당 1회, B1은 잘못된 형식의 응답을 받거나 호출이 실패하면 최대 2회 호출한다. 공개 검사 정답을 모델 요청에 포함하지 않는다. 공개 결과는 비공개 일반화 점수가 아니다. 모델 실행은 사용자가 설치한 로컬 Ollama에 한정한다.
+
+## 실행 제어와 경험 재사용
+
+작업대에서 실행 중인 행을 선택해 일시정지·계속·취소를 요청한다. CLI에서는 같은 작업 디렉터리의 두 번째 터미널에서 `python -I axi.pyz control pause RUN_ID`처럼 실행한다. resume은 일시정지를 풀고 cancel은 취소한다. 일시정지 요청(PAUSE_REQUESTED)과 중단 확인(SUSPENDED), 취소 요청(CANCEL_REQUESTED)과 취소 완료(CANCELLED)를 구분한다. 진행 중인 모델 호출은 응답이나 시간 제한까지 기다릴 수 있다. 결과 확정을 시작한 EVALUATING 상태에서는 취소를 받지 않는다. 작업 프로세스 자체가 종료됐다면 취소를 다시 요청해 종료를 기록할 수 있다.
+
+### 장바구니 예제
+
+신뢰하는 빈 폴더에서 아래 PowerShell 명령을 순서대로 실행한다. 입력 자료와 계산식은 합성 예제에 한정한다. 실제 모델을 쓰는 경우 --program 대신 --model과 설치된 로컬 모델 이름을 지정한다. 모델이 만든 계산식은 사람의 검토와 별도 검증을 거친 뒤에만 승격한다.
+
+```powershell
+$First = python -I axi.pyz task submit --spec fixtures/cart.json | ConvertFrom-Json
+python -I axi.pyz run $First.run_id --program fixtures/cart-expression.json
+$Draft = python -I axi.pyz experience extract $First.run_id | ConvertFrom-Json
+python -I axi.pyz experience verify $Draft.node $Draft.version --checks fixtures/cart-validation.json
+```
+
+검증 결과가 validated이고 계산식과 적용 범위를 직접 확인했을 때만 다음을 실행한다. 처음 제출한 입력과 중복되는 검증값을 거부한다. 검증에 실패한 초안은 격리한다.
+
+```powershell
+python -I axi.pyz experience promote $Draft.node $Draft.version --reason synthetic-cart
+$Package = python -I axi.pyz node export $Draft.node | ConvertFrom-Json
+$Next = python -I axi.pyz task submit --spec fixtures/cart.json | ConvertFrom-Json
+python -I axi.pyz node run $Package.file $Next.run_id
+```
+
+첫 결과는 130이다. prices를 [15,23,65]로, discount를 20으로 바꾼 별도 명세로 새 작업을 접수하면 같은 절차로 83을 계산할 수 있다. node export는 승인 정보까지 옮기지 않는다. 다른 설치에서 승인 기록 없이 파일만 실행할 수 없다.
+
+### 비교 비용
+
+`bench compare --suite backend40 --mode replay`는 사용자가 승격한 개발 과제 중 적합한 항목만 B3~B5에서 사용한다. 재사용 가능한 항목이 없는 경우 NOT_RUN이며 종료 코드 3이다. B0~B5 전체 실제 모델 비교는 --mode model과 --model이 필요하다. 기본 40개 과제와 3회 반복으로 720개 실행이 생성되고 요청당 최대 2회 호출한다. 승인된 로컬 환경에서만 선택한다.

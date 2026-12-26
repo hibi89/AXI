@@ -74,7 +74,7 @@ class Controls(unittest.TestCase):
 
     def test_cancel_suspended(self):
         self.suspend()
-        self.assertEqual(self.signal("cancel"), "CANCEL_REQUESTED")
+        self.assertIn(self.signal("cancel"), ("CANCEL_REQUESTED", "CANCELLED"))
         self.assertEqual(self.worker.wait(timeout=10), 0)
         self.assertEqual(self.states()[-1], "CANCELLED")
         self.assertFalse(list(Path(".axi/workspaces").rglob("result.json")))
@@ -86,3 +86,11 @@ class Controls(unittest.TestCase):
         self.assertEqual(self.worker.wait(timeout=10), 0)
         self.assertEqual(self.states()[-1], "CANCELLED")
         self.assertNotIn("EVALUATING", self.states())
+
+    def test_worker_lost_while_suspended(self):
+        self.suspend()
+        self.stop()
+        self.assertEqual(self.signal("cancel"), "CANCELLED")
+        self.assertFalse(Path(".axi/objects").exists())
+        with self.assertRaises(ValueError):
+            control(self.run_id, "resume")

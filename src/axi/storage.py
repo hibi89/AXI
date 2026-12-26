@@ -257,9 +257,24 @@ def control(run, action):
     with ledger() as db:
         db.execute("BEGIN IMMEDIATE")
         previous = current_state(db, run)
-        target = transitions.get(action, {}).get(previous)
-        require(target, "transition not allowed")
-        record(db, run, target, {"operator": "local", "action": action})
+        if previous == "CANCEL_REQUESTED" and action == "cancel":
+            target = previous
+        else:
+            target = transitions.get(action, {}).get(previous)
+            require(target, "transition not allowed")
+            record(db, run, target, {"operator": "local", "action": action})
+    if target == "CANCEL_REQUESTED":
+        # A crashed worker cannot acknowledge a request. Only claim its abandoned
+        # run after obtaining the same process lock as execute().
+        try:
+            with exclusive(run), ledger() as db:
+                db.execute("BEGIN IMMEDIATE")
+                target = current_state(db, run)
+                if target == "CANCEL_REQUESTED":
+                    record(db, run, "CANCELLED", {"reason": "worker no longer holds lock"})
+                    target = "CANCELLED"
+        except (BlockingIOError, PermissionError):
+            pass
     return {"run_id": run, "state": target}
 
 
