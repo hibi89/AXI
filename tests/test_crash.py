@@ -47,3 +47,42 @@ r.change(sys.argv[1], 2, "promote", "interrupted")
         self.assertEqual(change(node, 2, "promote", "retry")["previous"], 1)
         self.assertEqual(change(node, 1, "rollback", "restore")["previous"], 2)
         self.assertEqual(inspect_store()["status"], "CLEAN")
+
+    def test_exit_after_first_checkpoint(self):
+        from argparse import Namespace
+        from axi.node import operate, write_package
+        from axi.storage import report
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.addCleanup(os.chdir, Path.cwd())
+        os.chdir(tmp.name)
+        source = submit(synthetic())
+        baseline = execute(source, solve_settlement)
+        node = extract(source, "compact.v2")["node"]
+        verify(node, 1)
+        change(node, 1, "promote", "checkpoint test")
+        package = Path(write_package(node)["file"])
+        run = submit(synthetic())
+        script = """
+import os, sys
+from argparse import Namespace
+from pathlib import Path
+import axi.graph as graph
+from axi.node import operate
+original = graph.gate
+def interrupt(db, run):
+    original(db, run)
+    if db.execute("SELECT COUNT(*) FROM checkpoints WHERE run=?", (run,)).fetchone() == (1,):
+        os._exit(62)
+graph.gate = interrupt
+operate(Namespace(file=Path(sys.argv[1]), op="run", run_id=sys.argv[2]))
+"""
+        proc = subprocess.run([sys.executable, "-I", "-c", script, str(package), run], timeout=30)
+        self.assertEqual(proc.returncode, 62)
+        self.assertEqual(report(run)["events"][-1]["state"], "RUNNING")
+        resumed = operate(Namespace(file=package, op="run", run_id=run, resume=True))
+        self.assertEqual([s["restored"] for s in resumed["events"][-2]["detail"]["steps"]],
+                         [True, False, False])
+        self.assertEqual(resumed["events"][-1]["detail"]["artifact"],
+                         baseline["events"][-1]["detail"]["artifact"])
+        self.assertEqual(inspect_store()["status"], "CLEAN")

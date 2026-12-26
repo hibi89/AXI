@@ -148,12 +148,14 @@ def matches(path, data):
 
 
 def execute(run, solve, model=None, *, resume=False, lock=None):
-    with exclusive(run):
-        return _claimed(run, solve, model, resume, lock)
+    # Keep one connection for this attempt. Each block still commits independently.
+    # No transaction is held during solver or model calls.
+    with exclusive(run), ledger() as db:
+        return _claimed(db, run, solve, model, resume, lock)
 
 
-def _claimed(run, solve, model, resume, lock):
-    with ledger() as db:
+def _claimed(db, run, solve, model, resume, lock):
+    with db:
         db.execute("BEGIN IMMEDIATE")
         row = db.execute("SELECT spec,hash FROM tasks WHERE id=?", (run,)).fetchone()
         require(row and len(run) == 32 and all(x in "0123456789abcdef" for x in run), "unknown run")
@@ -180,7 +182,7 @@ def _claimed(run, solve, model, resume, lock):
         from .assets import authorize, materialize
         if model is not None and task["input_refs"]:
             raise PermissionError("asset not approved for model input")
-        with ledger() as db:
+        with db:
             gate(db, run)
             prepared, asset_lock = materialize(db, task)
         before = time.perf_counter_ns()
@@ -188,10 +190,10 @@ def _claimed(run, solve, model, resume, lock):
         metrics["solve_ns"] = time.perf_counter_ns() - before
         if asset_lock:
             metrics["asset_lock"] = asset_lock
-        with ledger() as db:
+        with db:
             gate(db, run)
             record(db, run, "EVALUATING", metrics)
-        with ledger() as db:
+        with db:
             db.execute("BEGIN IMMEDIATE")
             if asset_lock:
                 require(digest(authorize(db, task)) == asset_lock["metadata_sha256"], "asset changed")
@@ -220,7 +222,7 @@ def _claimed(run, solve, model, resume, lock):
             record(db, run, "HOLD" if metrics.get("decision") == "HOLD" else "COMPLETED", {"artifact": sha, "path": path,
                    "attempt_ns": time.perf_counter_ns() - started})
     except Exception as exc:
-        with ledger() as db:
+        with db:
             db.execute("BEGIN IMMEDIATE")
             cancelled = current_state(db, run) == "CANCEL_REQUESTED"
             target = "HOLD" if isinstance(exc, (PermissionError, NotImplementedError)) else "FAILED"
