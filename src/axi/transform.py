@@ -288,6 +288,23 @@ def check_induced_scope(body, inputs):
         raise RouteHold("outside_example_scope")
 
 
+def _separating_input(names, matches, known):
+    """Choose a small synthetic input with the most distinct answers, without suggesting one."""
+    best, groups = None, 1
+    programs = [Program(expr) for expr in matches]
+    for items in ([1], [2, 3], [], [0], [3, 1, 2]):
+        for value in (1, 2, 0, 4, 7):
+            inputs = {names["list"]: items, names["int"]: value}
+            if digest(inputs) in known:
+                continue
+            count = len({canonical(p.run(inputs)) for p in programs})
+            if count > groups:
+                best, groups = inputs, count
+                if count == len(programs):
+                    return best
+    return best
+
+
 def induce(task, examples, approve=None):
     """Find a unique program in a fixed grammar. Only a matching receipt may create a draft."""
     from .task import validate
@@ -325,8 +342,13 @@ def induce(task, examples, approve=None):
                            f"max(0,{base}-{number})", f"{base}*{number}", f"min({base},{number})"])
     matches = [expr for expr in candidates if not score(Program(expr), examples)[1]]
     if len(matches) != 1:
-        return dict(status="HOLD", reason="ambiguous_rule" if matches else "no_matching_rule",
+        hold = dict(status="HOLD", reason="ambiguous_rule" if matches else "no_matching_rule",
                     candidates=len(candidates), matches=len(matches), model_calls=0)
+        if matches:
+            example = _separating_input(names, matches, pairs)
+            if example is not None:
+                hold["next_input"] = example
+        return hold
     plan = dict(expression=matches[0])
     provenance = dict(grammar="nonnegative-list.v1", pairs=pairs, candidates=len(candidates))
     receipt = digest([task, plan, provenance])
@@ -347,8 +369,12 @@ def induce(task, examples, approve=None):
     run_id = submit(task)
     trace = execute(run_id, solve)["events"]
     require(trace[-1]["state"] == "COMPLETED", "source did not complete")
+    # Lifecycle adds this source attempt separately. Keep search and submission overhead.
+    source_ns = trace[-1]["detail"]["attempt_ns"]
+    require(type(source_ns) is int and 0 <= source_ns <= time.perf_counter_ns()-started,
+            "invalid first attempt interval")
     with registry() as db:
-        body = draft(db, task, trace, run_id, started=started)
+        body = draft(db, task, trace, run_id, started=started+source_ns)
     return dict(summary, status="DRAFT", version=body["version"], source_run=run_id)
 
 
