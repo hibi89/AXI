@@ -71,6 +71,43 @@ def build(folder):
     return rows
 
 
+def envelopes(folder):
+    from axi import node
+    import struct
+    def make(a=b"control",b=b"data",*,uid=2,kind=3,flags=0,start=65,n=2,change=False,blank=False):
+        x=node.ENTRY.pack(bytes([1])*16,1,0,0,64,1,node.sha(b"x"),len(a))+a
+        y=node.ENTRY.pack(bytes([uid])*16,kind,flags,0,start,n,node.sha(b"yz"),len(b))+b
+        index=x+y
+        return node.HEADER.pack(node.MAGIC,0,1,2,67,len(index),node.sha(index))+(b"xy!" if change else b"xyz")+index
+    plain=make()
+    variants={
+        "plain":plain,"mixed":make("도구1".encode(),"조회".encode()),
+        "maxname":make(b"a"*80,b"constructor"),"longname":make(b"a"*81),
+        "payload":make(change=True),"header":b"!"+plain[1:],"short":plain[:45],
+        "trailing":plain+b"a","index":plain[:-1]+b"z",
+        "gap":make(start=66,n=1),"overlap":make(start=64),"empty":make(n=0),
+        "id":make(uid=1),"name":make(b"same",b"same"),"badutf":make(b"\xfe"),
+        "bom":make(b"\xef\xbb\xbfmy"),"zero":make(b""),"flags":make(flags=1),
+        "kind":make(kind=4),"controls":make(kind=1),"bignum":make(start=2**63+1),
+        "end":make(n=1),"letters":make("ㄱ".encode()),"newline":make(b"abc\n"),
+        "many":node.pack([("control",1,b"ok")]+[(f"item{i}",2,b"x") for i in range(63)])
+    }
+    rows=[]
+    for name,raw in variants.items():
+        path=folder/(name+".axnode")
+        path.write_bytes(raw)
+        checks=[]
+        for full in (False,True):
+            try:
+                result=node.inspect_file(path,verify=full)
+                checks.append(True if full else result["entries"])
+            except (ValueError,OSError):
+                checks.append(False)
+        rows.append(dict(name=name,data=base64.b64encode(raw).decode(),checks=checks))
+    (folder/"envelopes.json").write_text(json.dumps(rows),encoding="ascii")
+    return rows[0]["data"]
+
+
 JS=r"""
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -93,9 +130,34 @@ for(const {name,q,files,expected} of cases){
 }
 assert.equal((await query("a=b -> c",[new File([new Uint8Array(524289)],"q.csv")])).reason,"file_limit");
 assert.equal((await query("a=b -> c",Array(9).fill(new File([""],"q.csv")))).reason,"file_limit");
+const envelopes=JSON.parse(readFileSync("envelopes.json","utf8"));
+const summary=[];
+for(const {name,data,checks} of envelopes){
+  const file=new File([Buffer.from(data,"base64")],name+".axnode");
+  for(const mode of [false,true]){
+    const calls=[];
+    const wrapper={size:file.size,slice:(a,b)=>{calls.push([a,b]);return file.slice(a,b)}};
+    let result;
+    try{ result=await inspectNode(wrapper,mode); }catch{ result=null; }
+    const goal=checks[Number(mode)];
+    assert.equal(!!result,!!goal,name);
+    if(result){
+      assert.equal(result.payloads_verified,mode);
+      assert.deepStrictEqual({...result.entries},checks[0],name);
+      const span=Object.values(checks[0]).sort((a,b)=>a.offset-b.offset);
+      const end=span.at(-1).offset+span.at(-1).size;
+      const expected=[[0,64],[end,file.size]];
+      if(mode) for(const item of span)expected.push([item.offset,item.offset+item.size]);
+      assert.deepStrictEqual(calls,expected);
+    }
+    summary.push([name,mode,!!result,calls.length]);
+  }
+}
+await assert.rejects(()=>inspectNode({size:67108865},true));
+await assert.rejects(()=>inspectNode(new File([Buffer.from(envelopes[0].data,"base64")],"x"),true,()=>false));
 Object.defineProperty(globalThis,'crypto',{value:undefined});
 assert.equal((await query("a=b -> c",[new File(["a,c\nb,1"],"a.csv")],"0".repeat(64))).reason,"crypto_required");
-console.log(JSON.stringify(reports));
+console.log(JSON.stringify({reports,summary}));
 """
 
 
@@ -112,11 +174,12 @@ def compare(folder,rows):
     if result.returncode:
         raise RuntimeError(result.stderr[:1100])
     cases=json.loads(result.stdout)
-    print("POCKET_CHECKS",json.dumps(dict(cases=cases,html=hashlib.sha256(HTML.read_bytes()).hexdigest(),
+    print("POCKET_CHECKS",json.dumps(dict(cases=cases["reports"],sectors=cases["summary"],
+          lf=hashlib.sha256(text.encode()).hexdigest(),html=hashlib.sha256(HTML.read_bytes()).hexdigest(),
           suite=hashlib.sha256(json.dumps(rows,sort_keys=True).encode()).hexdigest(),
           node=subprocess.check_output(["node","--version"]).decode().strip())),flush=True)
 
-def browser(folder):
+def browser(folder,sample):
     import http.client
     import socket
     import time
@@ -159,7 +222,7 @@ def browser(folder):
         for width in (320,390,768,1280):
             request("/goog/cdp/execute",{"cmd":"Emulation.setDeviceMetricsOverride",
                     "params":dict(width=width,height=760,deviceScaleFactor=1,mobile=width<500)})
-            row=request("/execute/async",{"args":[],"script":r"""
+            row=request("/execute/async",{"args":[sample],"script":r"""
 const done=arguments[0];
 (async()=>{
   const need=(condition,label)=>{if(!condition) throw Error(label)};
@@ -198,6 +261,26 @@ const done=arguments[0];
   ask.click();by("clear").click();
   await new Promise(r=>setTimeout(r,100));
   need(by("result").hidden && !by("quotes").textContent,"async stale");
+  by("review").open=true;
+  const sample=new DataTransfer();
+  const bytes=Uint8Array.from(atob(arguments[0]),v=>v.charCodeAt(0));
+  sample.items.add(new File([bytes],"test.axnode"));
+  const node=by("node");node.files=sample.files;
+  const inspect=async id=>{
+    by(id).click();
+    for(let i=0;i<100 && by(id).disabled;i++) await new Promise(r=>setTimeout(r,15));
+    return by("nodeState").textContent;
+  };
+  need((await inspect("directory")).includes("본문 미검사"),"directory");
+  need((await inspect("verify")).includes("각 섹터") && by("sectors").children.length===2,"sectors");
+  testWidth();
+  bytes[64]=0;
+  const bad=new DataTransfer();
+  bad.items.add(new File([bytes],"broken.axnode"));
+  node.files=bad.files;node.dispatchEvent(new Event("change"));
+  need((await inspect("verify")).includes("목차와 다릅니다")&&!by("sectors").children.length,"tamper");
+  by("dropNode").click();
+  need(!node.files.length && !by("nodeState").textContent,"drop");
   need(!performance.getEntriesByType("resource").length,"network");
   return {width:innerWidth,ok:true};
 })().then(done).catch(e=>done({error:String(e)}));
@@ -219,5 +302,7 @@ if __name__=="__main__":
     assert sys.flags.optimize==0 and hashlib.sha256(ZIP.read_bytes()).hexdigest()==DIGEST
     with TemporaryDirectory() as tmp:
         folder=Path(tmp)
-        compare(folder,build(folder))
-        browser(folder)
+        table_rows=build(folder)
+        sample=envelopes(folder)
+        compare(folder,table_rows)
+        browser(folder,sample)

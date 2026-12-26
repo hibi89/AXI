@@ -71,6 +71,19 @@ footer{margin-top:19px;color:#4b6259;font-size:13px}
 <textarea id="receipt" rows="3" readonly spellcheck="false"></textarea>
 <small>질문과 파일의 동일성만 확인합니다. 자료가 정확하거나 최신이라는 보장은 없습니다.</small></div>
 </section>
+<section aria-label="AXNODE 읽기 전용 검사">
+<details id="review">
+<summary>AXNODE 파일 점검</summary>
+<p class="sub">64 MiB 이하의 AXI 규격 파일을 읽기만 합니다. 출처나 실행 권한은 PC에서 별도로 확인하세요.</p>
+<label for="node">파일 한 개</label>
+<input id="node" type="file" accept=".axnode">
+<div class="row"><button type="button" id="directory">목차만</button>
+<button type="button" id="verify" class="primary">모든 섹터 검사</button>
+<button type="button" id="dropNode">선택 해제</button></div>
+<p role="status" id="nodeState"></p>
+<ul id="sectors"></ul>
+</details>
+</section>
 <footer>읽기 전용 연구판 · 기기에 실제 저장된 파일을 선택하세요. 민감한 자료는 공유 기기에서 열지 마세요. 사용을 마치면 모두 지우고 창을 닫으세요. 브라우저나 키보드의 기록까지 지우지는 못합니다.</footer>
 </main>
 <script>
@@ -183,7 +196,112 @@ async function query(question,files,pin=""){
   if(receipt) Object.assign(result,{input_receipt:receipt,rechecked:!!pin});
   return result;
 }
+async function inspectNode(file,full=false,active=()=>true){
+  const requireOk=ok=>{if(!ok) throw Error("invalid envelope")};
+  if(!globalThis.crypto?.subtle) throw Error("crypto");
+  const total=file.size;
+  requireOk(Number.isSafeInteger(total) && total>=64 && total<=67108864);
+  const read=async(start,n)=>{
+    requireOk(active() && n>0 && start+n<=total);
+    const b=await file.slice(start,start+n).arrayBuffer();
+    requireOk(b.byteLength===n && active());
+    return new Uint8Array(b);
+  };
+  const hex=bytes=>Array.from(bytes,b=>b.toString(16).padStart(2,"0")).join("");
+  const u64=(view,pos)=>{
+    const n=Number(view.getBigUint64(pos,true));
+    requireOk(Number.isSafeInteger(n));
+    return n;
+  };
+  const header=await read(0,64);
+  const h=new DataView(header.buffer);
+  requireOk(hex(header.slice(0,8))==="41584e4f44453100" && h.getUint16(8,true)===0 && h.getUint16(10,true)===1);
+  const count=h.getUint32(12,true),offset=u64(h,16),size=u64(h,24);
+  requireOk(count>=1 && count<=64 && offset>=64 && offset+size===total &&
+    count*70<=size && size<=count*150);
+  const index=await read(offset,size);
+  requireOk(await sha256(index)===hex(header.slice(32)));
+  const d=new DataView(index.buffer);
+  const entries=Object.create(null),ids=new Set(),sectors=[];
+  let pos=0,controls=0;
+  for(let i=0;i<count;i++){
+    requireOk(pos+70<=size);
+    const id=hex(index.slice(pos,pos+16));
+    const kind=index[pos+16],start=u64(d,pos+20),n=u64(d,pos+28);
+    const checksum=hex(index.slice(pos+36,pos+68));
+    const width=d.getUint16(pos+68,true);
+    requireOk(!ids.has(id) && kind>=1 && kind<=3 && !index[pos+17] && !d.getUint16(pos+18,true));
+    ids.add(id);
+    if(kind===1) controls++;
+    requireOk(start>=64 && n>0 && n<=10485760 && start+n<=offset);
+    pos+=70;
+    requireOk(width>=1 && width<=80 && pos+width<=size);
+    const name=new TextDecoder("utf-8",{fatal:true,ignoreBOM:true}).decode(index.slice(pos,pos+width));
+    pos+=width;
+    requireOk(/^[A-Za-z가-힣][A-Za-z가-힣0-9_-]*$/u.test(name) && !Object.hasOwn(entries,name));
+    entries[name]={kind,offset:start,size:n,sha256:checksum};
+    sectors.push(entries[name]);
+  }
+  requireOk(pos===size && controls===1);
+  let cursor=64;
+  for(const item of sectors.sort((a,b)=>a.offset-b.offset)){
+    requireOk(item.offset===cursor);
+    cursor+=item.size;
+  }
+  requireOk(cursor===offset);
+  if(full){
+    for(const item of sectors){
+      const data=await read(item.offset,item.size);
+      if(await sha256(data)!==item.sha256) throw Error("changed payload");
+    }
+  }
+  requireOk(active());
+  return {entries,payloads_verified:full};
+}
 const el=id=>document.getElementById(id);
+let revision=0;
+function resetNode(){
+  revision++;
+  el("sectors").replaceChildren();
+  el("nodeState").textContent="";
+  el("directory").disabled=el("verify").disabled=false;
+}
+function clearNode(){
+  el("node").value="";
+  resetNode();
+}
+el("dropNode").onclick=clearNode;
+el("node").onchange=resetNode;
+async function checkNode(full){
+  resetNode();
+  const token=revision,file=el("node").files[0];
+  if(!file){
+    el("nodeState").textContent="검토할 .axnode 파일 한 개를 선택하세요.";
+    return;
+  }
+  el("directory").disabled=el("verify").disabled=true;
+  el("nodeState").textContent="선택한 파일을 확인하고 있습니다.";
+  try{
+    const result=await inspectNode(file,full,()=>token===revision);
+    if(token!==revision) return;
+    for(const [name,info] of Object.entries(result.entries)){
+      const row=document.createElement("li");
+      row.textContent=name+" · 종류 "+info.kind+" · "+info.size.toLocaleString("ko-KR")+" 바이트";
+      el("sectors").append(row);
+    }
+    el("nodeState").textContent=full?"목차와 각 섹터의 확인값 일치 · 실행 승인 미확인":
+      "목차 형식과 확인값 일치 · 본문 미검사 · 실행 승인 미확인";
+  }catch(e){
+    if(token!==revision)return;
+    el("nodeState").textContent=e.message==="crypto"?"이 브라우저에서는 확인값을 대조할 수 없습니다.":
+      e.message==="changed payload"?"검사 보류 · 섹터 내용이 목차와 다릅니다.":
+      "검사 보류 · 파일을 읽을 수 없거나 지원하는 형식이 아닙니다.";
+  }finally{
+    if(token===revision) el("directory").disabled=el("verify").disabled=false;
+  }
+}
+el("directory").onclick=()=>checkNode(false);
+el("verify").onclick=()=>checkNode(true);
 const messages={
   table_query:"조건과 찾을 열을 확인하세요. 예시   코드=01 -> 수량",
   table_format:"표의 UTF-8 인코딩, 헤더, 열 수, 빈 줄과 길이를 확인하세요.",
@@ -207,6 +325,8 @@ function reset(){
   for(const name of ["note","headline","value","explain","quotes"]) el(name).replaceChildren();
 }
 function clearAll(){
+  clearNode();
+  el("review").open=false;
   reset();
   for(const name of ["pick","q","pin"]) el(name).value="";
   el("list").replaceChildren();
