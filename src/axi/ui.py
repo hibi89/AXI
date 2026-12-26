@@ -590,6 +590,8 @@ class Desk:
         bar_menu.add_command(label="Python 검토", command=lambda: self.guard(self.queue_review))
         bar_menu.add_command(label="실행 현황", command=lambda: self.guard(self.activity))
         bar_menu.add_command(label="보류 재확인", command=lambda: self.guard(self.retry_held))
+        bar_menu.add_command(label="Python 흐름 검토",
+                             command=lambda: self.guard(lambda: self.queue_review(flow=True)))
         window.configure(menu=bar_menu)
         self.guard(self.refresh)
 
@@ -967,14 +969,14 @@ class Desk:
                          "UNCHANGED": "이미 반영된 이벤트입니다.",
                          "CONFLICT": "다른 후속 작업이 있습니다. 선택된 작업과 상태를 확인하세요."}[result["status"]])
 
-    def queue_review(self):
+    def queue_review(self, *, flow=False):
         from .domains import submit_review
         path = filedialog.askopenfilename(parent=self.window, title="합성 Python 예제 선택",
                                           filetypes=[("Python", "*.py")])
         if path and messagebox.askyesno("Python 정적 검토",
                 "입력 원문이 작업 기록과 백업에 남습니다. 비밀 정보 없는 합성 예제인가요?",
                 parent=self.window, default="no"):
-            self.refresh(submit_review(Path(path)))
+            self.refresh(submit_review(Path(path), flow=flow))
             self.status.set("검토 접수 · 실행 후 표 저장으로 검토 내용을 확인하세요.")
 
     def open_task(self):

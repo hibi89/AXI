@@ -171,7 +171,7 @@ def export_table(run):
         raw, expected = db.execute("SELECT spec,hash FROM tasks WHERE id=?", (run,)).fetchone()
     spec = validate(parse(raw))
     allowed = (spec["family"] == "frontend.table" or
-               (spec["family"] == "qa.python" and spec["evaluator_version"] == "qa.python.v2"))
+               (spec["family"] == "qa.python" and spec["evaluator_version"] in ("qa.python.v2","qa.python.v3")))
     require(allowed and digest(spec) == expected ==
             events[0]["detail"]["task_digest"], "table contract")
     result, _ = solve_domain(spec)
@@ -185,6 +185,8 @@ def export_table(run):
                     "mutable-default": "기본값을 None으로 두고 함수 안에서 새 객체를 만드세요.",
                     "assert-tuple": "조건식과 실패 메시지를 분리하세요.",
                     "duplicate-key": "같은 키의 앞선 값이 사라지는지 확인하세요.",
+                    "unreachable-next": "같은 블록의 직전 문장이 제어를 넘깁니다. 순서와 들여쓰기를 확인하세요.",
+                    "finally-exit": "finally를 빠져나가면서 기존 반환값이나 예외가 사라질 수 있습니다. 흐름을 확인하세요.",
                     "identity-literal": "값 비교가 목적이면 == 또는 != 를 사용하세요."}
         rows = [{"줄": issue["line"], "규칙": issue["rule"], "검토 사항": guidance[issue["rule"]]}
                 for issue in result["findings"]]

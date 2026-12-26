@@ -200,6 +200,7 @@ def main(argv=None):
     commands.add_parser("report").add_argument("--run", dest="run_id", required=True)
     review = commands.add_parser("review-python")
     review.add_argument("file", type=Path)
+    review.add_argument("--flow", action="store_true", help="also inspect immediate control transfers")
     review.add_argument("--synthetic", action="store_true", required=True)
     follow = commands.add_parser("append-workflow")
     follow.add_argument("run_id")
@@ -389,7 +390,7 @@ def main(argv=None):
             return 0
         if args.command == "review-python":
             from .domains import submit_review
-            print(json.dumps(dict(run_id=submit_review(args.file), status="QUEUED")))
+            print(json.dumps(dict(run_id=submit_review(args.file,flow=args.flow), status="QUEUED")))
             return 0
         if args.command == "append-workflow":
             from .node import bounded

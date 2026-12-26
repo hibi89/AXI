@@ -176,7 +176,37 @@ def _additional(node):
             left = right
 
 
-def review(data, *, extended=False):
+def _flow(tree):
+    """Only direct siblings and lexical exits. Do not infer branch conditions."""
+    jumps = (ast.Return, ast.Raise, ast.Break, ast.Continue)
+    loops = (ast.For, ast.AsyncFor, ast.While)
+    scopes = (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef, ast.Lambda)
+    pending = [(tree, False, 0)]
+    while pending:
+        node, final, depth = pending.pop()
+        if final and (isinstance(node, ast.Return) or
+                      (isinstance(node, (ast.Break, ast.Continue)) and not depth)):
+            yield dict(line=node.lineno, rule="finally-exit")
+        if isinstance(node, scopes):
+            final, depth = False, 0
+        for field, value in ast.iter_fields(node):
+            if isinstance(value, ast.AST):
+                pending.append((value, final, depth))
+                continue
+            if not isinstance(value, list):
+                continue
+            entering = field == "finalbody"
+            inside = 0 if entering else depth + int(field == "body" and isinstance(node, loops))
+            for index, child in enumerate(value):
+                if not isinstance(child, ast.AST):
+                    continue
+                if (index and isinstance(child, ast.stmt)
+                        and isinstance(value[index-1], jumps)):
+                    yield dict(line=child.lineno, rule="unreachable-next")
+                pending.append((child, final or entering, inside))
+
+
+def review(data, *, extended=False, flow=False):
     fields(data, "source")
     source = data["source"]
     label(source)
@@ -193,19 +223,24 @@ def review(data, *, extended=False):
         if extended:
             findings.extend(dict(line=line, rule=rule) for rule, line in _additional(node))
     rules = ["bare-except", "mutable-default"]
+    if flow:
+        require(extended, "flow needs v2 rules")
+        findings.extend(_flow(tree))
     if extended:
         rules.extend(["assert-tuple", "duplicate-key", "identity-literal"])
+        if flow:
+            rules.extend(["unreachable-next", "finally-exit"])
         findings.sort(key=lambda item: item["line"])
     return {"findings": findings, "executed": False, "rules": rules}
 
 
-def submit_review(path):
+def submit_review(path, *, flow=False):
     from .node import bounded
     from .storage import submit
     source = bounded(path, 48003).decode("utf-8-sig")
     label(source)
     require(len(source) <= 12000, "source limit")
-    version = "qa.python.v2"
+    version = "qa.python.v3" if flow else "qa.python.v2"
     return submit(dict(task_id="review", family="qa.python", objective=version,
                        requirements=[dict(id="R1", text=version, weight=100, critical=True,
                                           acceptance_ref=version)], input_refs=[],
@@ -238,14 +273,15 @@ def workflow(data):
 
 def solve_domain(task):
     family = task["family"]
-    extended = family == "qa.python" and task["evaluator_version"] == "qa.python.v2"
+    flow = family == "qa.python" and task["evaluator_version"] == "qa.python.v3"
+    extended = flow or (family == "qa.python" and task["evaluator_version"] == "qa.python.v2")
     scoped = family == "research.evidence" and task["evaluator_version"] == "research.evidence.v2"
-    version = family + (".v2" if extended or scoped else ".v1")
+    version = family + (".v3" if flow else ".v2" if extended or scoped else ".v1")
     require(not task["input_refs"] and task["objective"] == task["evaluator_version"] == version
             and task["requirements"] == [dict(id="R1", text=version, weight=100, critical=True,
                                               acceptance_ref=version)], "unsupported contract")
     result = (scoped_evidence(task["case"]) if scoped else
-              review(task["case"], extended=True) if extended else
+              review(task["case"], extended=True, flow=flow) if extended else
               dict(zip(DOMAINS, (table, evidence, review, workflow)))[family](task["case"]))
     return result, {"route": "L1", "tool": version, "model_calls": 0,
                     "decision": result.get("status", "OK")}

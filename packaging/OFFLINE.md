@@ -775,3 +775,15 @@ AXNODE 파일 점검을 펼쳐 파일 하나를 지정한다. 목차만 선택�
 ### Windows 패키지 검증 주의
 
 AXI-3c7ee2b.zip과 AXI-c47f5c1.zip은 설치 스크립트가 새 HTML 파일을 거부하는 중간 시험본이다. 설치용으로 쓰지 않는다. 수정본은 AXI-Pocket.html을 포함한 필수 항목의 이름과 해시를 검사한다. 확인값 목록 자체는 서명이 아니다. 믿을 수 있는 별도 출처의 ZIP SHA-256을 먼저 대조한다. Install은 Windows 앱 실행 파일을 설치한다. Pocket은 압축을 푼 폴더에서 별도로 직접 연다.
+
+## 합성 Python 흐름 검토
+
+Windows 메뉴의 Python 흐름 검토에서 비밀 정보 없는 합성 예제를 고른다. 원문은 원장과 백업에 남는다. 승인 후 접수된 작업을 실행하고 표 저장으로 줄 번호와 검토 사항을 확인한다. 기존 Python 검토는 다섯 규칙을 유지한다.
+
+```
+python -I axi.pyz review-python sample.py --synthetic --flow
+python -I axi.pyz run RUN_ID
+python -I axi.pyz export-table --run RUN_ID
+```
+
+추가 검사는 같은 블록에서 return, break, continue, raise 바로 뒤에 있는 문장과 finally에서 빠져나가는 반환이나 반복 제어의 위치다. 중첩 함수와 내부 반복문은 구분한다. 입력 코드를 실행하지 않으며 모든 경로나 오류를 찾는 검사는 아니다.
