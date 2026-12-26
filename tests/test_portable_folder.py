@@ -61,6 +61,10 @@ class PersonalFolder(unittest.TestCase):
             self.assertFalse(src.exists())
             verify = builder+[str(dst),"--verify",receipt["inventory"]]
             self.assertEqual(call(verify),receipt)
+            from test_portable_powershell import compare
+            ps = compare(self,dst,receipt["inventory"])
+            self.assertEqual(ps["files"],receipt["files"])
+            self.assertEqual(ps["inventory"],receipt["inventory"])
             entries = json.loads((dst/"inventory.json").read_bytes())["files"]
             self.assertFalse(any("site-packages" in n or "__pycache__" in n or n.startswith(".axi/") for n in entries))
             env = {k:v for k,v in os.environ.items() if k.upper() in
@@ -97,5 +101,5 @@ class PersonalFolder(unittest.TestCase):
             required.write_bytes(raw)
             self.assertEqual(call(verify),receipt)
             print("WINDOWS_FOLDER",json.dumps(dict(receipt,modules=observation["checked_modules"],
-                  basic=len(launched["checks"]),desktop="PASS",database="PASS",model_calls=0,
+                  powershell=ps["files"],basic=len(launched["checks"]),desktop="PASS",database="PASS",model_calls=0,
                   tamper_holds=4,bytes=sum((dst/n).stat().st_size for n in entries))),flush=True)
