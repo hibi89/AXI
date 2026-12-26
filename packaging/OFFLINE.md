@@ -66,3 +66,7 @@ python -I axi.pyz node run $Package.file $Next.run_id
 - 메모리는 현재 프로세스 최고치다. GPU는 지원 장치에서만 장치 전체 순간값을 수집한다. 모델 추론과 목표 장치 합격 여부는 별도 검증 대상이다.
 - `python -I axi.pyz export --run ID --redacted`로 기록을 내보낸다. 실제 결과 공유가 가능한 경우에만 --include-result 를 추가한다.
 - `python -I axi.pyz inspect-export FILE --spec fixtures/settlement.json`으로 입력과 의존성을 대조한다. 다른 작업은 해당 입력 파일을 지정한다. 검사는 실행 권한이나 승인을 이전하지 않는다.
+
+## 경험별 비용
+
+경험 관리에서 버전을 선택하거나 `python -I axi.pyz experience details settlement.receipt 1`을 실행한다. source는 원본 실행이다. use_totals는 같은 버전과 해시를 사용해 결과를 낸 실행의 합계로 보류 건수는 holds에 표시한다. solve_ns는 계산 함수, attempt_ns는 작업 인수 직후부터 결과 기록 직전까지의 경과 시간으로 일시정지 대기가 포함될 수 있다. 실패와 취소, 승격 준비, 마지막 커밋과 보고서 조회는 합계에서 제외된다. 누락된 시간과 토큰 수는 null이다.

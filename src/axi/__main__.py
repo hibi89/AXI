@@ -70,6 +70,9 @@ def main(argv=None):
     extract = exp.add_parser("extract")
     extract.add_argument("run_id")
     extract.add_argument("--strategy", choices=["split.v1", "compact.v2"], default="split.v1")
+    info = exp.add_parser("details")
+    info.add_argument("node")
+    info.add_argument("version", type=int)
     exp.add_parser("search").add_argument("term", nargs="?", default="")
     for action in ("verify", "promote", "rollback", "revoke"):
         sub = exp.add_parser(action)
@@ -169,6 +172,8 @@ def main(argv=None):
             from . import registry
             if args.op == "extract":
                 result = registry.extract(args.run_id, args.strategy)
+            elif args.op == "details":
+                result = registry.details(args.node, args.version)
             elif args.op == "search":
                 result = registry.search(args.term)
             elif args.op == "verify":

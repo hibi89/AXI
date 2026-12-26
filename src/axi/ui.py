@@ -305,11 +305,8 @@ class ExperienceManager:
         if not self.item:
             self.display({})
             return
-        with ledger() as db:
-            history = db.execute("SELECT action,at,evidence FROM changes WHERE node=? AND version=? "
-                                 "ORDER BY seq DESC", (self.item["node"], self.item["version"]))
-            events = [dict(action=a, utc=t, evidence=parse(e)) for a,t,e in history]
-        self.display({"version": self.item, "events": events})
+        from .registry import details
+        self.display(details(self.item["node"], self.item["version"]))
 
     def handle(self, action):
         from .registry import verify, change

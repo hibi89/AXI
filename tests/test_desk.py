@@ -119,6 +119,7 @@ class DeskTests(unittest.TestCase):
                 self.assertEqual(manager.item["status"], target)
             with self.assertRaises(ValueError):
                 write_package(manager.item["node"], expected_version=9)
+            self.assertIn('"costs"', manager.info.get("1.0", "end"))
             manager.buttons["export"].invoke()
             self.assertTrue(Path(info.call_args.args[1]).is_file())
             with patch("axi.ui.messagebox.askyesno", return_value=False):

@@ -4,6 +4,7 @@ import os
 import sqlite3
 import stat
 import uuid
+import time
 from contextlib import contextmanager
 from pathlib import Path
 
@@ -169,6 +170,7 @@ def _claimed(run, solve, model, resume, lock):
             require(state == "QUEUED", "run already claimed")
         record(db, run, "PRECHECK", {"policy": "synthetic-v1"})
         record(db, run, "RUNNING", {"package": digest(lock) if lock else None})
+    started = time.perf_counter_ns()
     try:
         root = safe_dir(Path(".axi/workspaces")) / run
         if resume:
@@ -181,7 +183,9 @@ def _claimed(run, solve, model, resume, lock):
         with ledger() as db:
             gate(db, run)
             prepared, asset_lock = materialize(db, task)
+        before = time.perf_counter_ns()
         result, metrics = solve(prepared)
+        metrics["solve_ns"] = time.perf_counter_ns() - before
         if asset_lock:
             metrics["asset_lock"] = asset_lock
         with ledger() as db:
@@ -213,7 +217,8 @@ def _claimed(run, solve, model, resume, lock):
             except FileExistsError:
                 existing = objects / sha
                 require(matches(existing, raw), "object conflict")
-            record(db, run, "HOLD" if metrics.get("decision") == "HOLD" else "COMPLETED", {"artifact": sha, "path": path})
+            record(db, run, "HOLD" if metrics.get("decision") == "HOLD" else "COMPLETED", {"artifact": sha, "path": path,
+                   "attempt_ns": time.perf_counter_ns() - started})
     except Exception as exc:
         with ledger() as db:
             db.execute("BEGIN IMMEDIATE")

@@ -156,3 +156,50 @@ def route(task):
                 or body["conflict"] != task["case"]["conflict"] or body["policy"] != "synthetic-v1"):
             return None
         return body
+
+
+def details(node, version):
+    """Separate the source from successful uses of this exact version."""
+    with registry() as db:
+        body = read(db, node, version)
+        checksum = digest(body)
+        history = db.execute("SELECT action,at,evidence FROM changes WHERE node=? AND version=? "
+                             "ORDER BY seq DESC", (node, version))
+        events = [dict(action=a, utc=t, evidence=parse(e)) for a, t, e in history]
+        costs = {"source": None, "uses": 0, "holds": 0, "steps_reused": 0}
+        # NULL denotes incomplete historical coverage, including missing token counters.
+        totals = dict(solve_ns=0, attempt_ns=0, calls=0, prompt_tokens=0, eval_tokens=0)
+        db.execute("CREATE INDEX IF NOT EXISTS receipt_run_seq ON receipts(id,seq)")
+        rows = db.execute("""
+            SELECT e.id, e.detail, f.state, f.detail FROM receipts e
+            JOIN receipts f ON f.id=e.id AND f.seq=(
+                SELECT MIN(n.seq) FROM receipts n WHERE n.id=e.id AND n.seq>e.seq)
+            WHERE e.state='EVALUATING' AND f.state IN ('COMPLETED','HOLD')
+        """)
+        for run, raw, outcome, final in rows:
+            metrics = parse(raw)
+            ref = metrics.get("lock", metrics)
+            source = run == body["source_run"]
+            if not source and (metrics.get("route") not in ("AXNODE", "L2")
+                               or ref.get("node") != node or ref.get("version") != version
+                               or ref.get("source_sha256", ref.get("digest")) != checksum):
+                continue
+            calls = metrics.get("model_calls")
+            usage = metrics.get("usage", [])
+            row = dict(solve_ns=metrics.get("solve_ns"), attempt_ns=parse(final).get("attempt_ns"),
+                       calls=calls)
+            for key in ("prompt_tokens", "eval_tokens"):
+                values = [call.get(key) for call in usage]
+                row[key] = sum(values) if len(values) == calls and all(
+                    type(v) is int and v >= 0 for v in values) else None
+            if source:
+                costs["source"] = row
+                continue
+            costs["uses"] += 1
+            costs["holds"] += int(outcome == "HOLD")
+            costs["steps_reused"] += sum(bool(s.get("reused_run")) for s in metrics.get("steps", []))
+            for key, value in row.items():
+                totals[key] = None if value is None or totals[key] is None else totals[key] + value
+        costs["use_totals"] = totals
+        return dict(version=dict(body, status=state(db, node, version), sha256=checksum),
+                    costs=costs, events=events)
