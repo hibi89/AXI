@@ -34,6 +34,24 @@ def build(label):
     return spec, key, expected, path, tick()-begin, source
 
 
+def _verify_activation(body):
+    from .storage import ledger
+    with ledger() as db:
+        db.execute("BEGIN")
+        if db.execute("SELECT version FROM active WHERE node=?", (body["node"],)).fetchone() != (body["version"],):
+            raise PermissionError("inactive package")
+        node._approval_history(db, body)
+
+
+def _baseline_lookup(task, db):
+    from .registry import route
+    from .transform import lookup
+    body = lookup(task) if task["family"] == "backend.transform" else route(task)
+    if body is not None:
+        _verify_activation(body)
+    return body
+
+
 class ActivationCost(unittest.TestCase):
     def test_pairs(self):
         with tempfile.TemporaryDirectory() as folder, chdir(folder):
@@ -63,7 +81,7 @@ class ActivationCost(unittest.TestCase):
                                 count += 1
                                 return connect(*a, **kw)
                             stack.enter_context(patch("sqlite3.connect", counted))
-                            lookup = node._single_lookup if arm=="candidate" else node._baseline_lookup
+                            lookup = node._single_lookup if arm=="candidate" else _baseline_lookup
                             stack.enter_context(patch("axi.node._lookup_package", lookup))
                             start = tick()
                             try:
@@ -83,7 +101,7 @@ class ActivationCost(unittest.TestCase):
 
     def test_gates(self):
         for label in ("settlement", "cart"):
-            for lookup in (node._baseline_lookup, node._single_lookup):
+            for lookup in (_baseline_lookup, node._single_lookup):
                 with self.subTest(label=label, arm=lookup.__name__), tempfile.TemporaryDirectory() as tmp, \
                         chdir(tmp), patch("axi.node._lookup_package", lookup):
                     spec, key, expected, path, _, source = build(label)

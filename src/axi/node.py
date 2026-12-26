@@ -263,24 +263,6 @@ def preflight(path):
     return dict(result, status="MATCH", approval="ACTIVE", version=version, profile=control["profile"])
 
 
-def _verify_activation(body):
-    from .storage import ledger
-    with ledger() as db:
-        db.execute("BEGIN")
-        if db.execute("SELECT version FROM active WHERE node=?", (body["node"],)).fetchone() != (body["version"],):
-            raise PermissionError("inactive package")
-        _approval_history(db, body)
-
-
-def _baseline_lookup(task, db):
-    from .registry import route
-    from .transform import lookup
-    body = lookup(task) if task["family"] == "backend.transform" else route(task)
-    if body is not None:
-        _verify_activation(body)
-    return body
-
-
 def _single_lookup(task, db):
     from .registry import _route
     from .storage import check_workspace
@@ -299,7 +281,7 @@ def _single_lookup(task, db):
         return body
 
 
-_lookup_package = _baseline_lookup
+_lookup_package = _single_lookup
 
 
 def operate(args):
