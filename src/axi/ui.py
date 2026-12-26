@@ -605,16 +605,17 @@ class ExperienceManager:
         try:
             if action == "repair":
                 from .transform import repair
-                source = self.desk.selected()
                 files = []
-                for label in ("격리된 버전의 최초 검증 묶음", "작업대에서 선택한 오답의 별도 정답"):
+                for label in ("격리된 버전의 최초 검증 묶음", "실패한 재검증 묶음 또는 선택한 오답의 별도 정답"):
                     filename = filedialog.askopenfilename(parent=self.win, title=label,
                                                           filetypes=[("JSON", "*.json")])
                     if not filename:
                         return
                     files.append(parse(bounded(Path(filename), 65536)))
-                args = (name, version, files[0], [(source, files[1])])
-                proposal = repair(*args)
+                args = (name, version, files[0])
+                evidence = (dict(failed_checks=files[1]) if isinstance(files[1], list)
+                            else dict(corrections=[(self.desk.selected(), files[1])]))
+                proposal = repair(*args, **evidence)
                 self.display(proposal)
                 if proposal["status"] != "PROPOSED":
                     self.status.set("후보 보류 · " + proposal.get("reason", "원본과 반례 확인 필요"))
@@ -624,7 +625,7 @@ class ExperienceManager:
                         f"{proposal['expression'][:180]}\n새 버전 초안으로 저장할까요? "
                         "승격 전 별도 검증이 필요합니다.", parent=self.win, default="no"):
                     return
-                saved = repair(*args, approve=proposal["evidence"])
+                saved = repair(*args, approve=proposal["evidence"], **evidence)
                 self.reload()
                 self.display(saved)
                 self.status.set("수정 초안 저장 완료" if saved["status"] == "DRAFT" else "승인 보류")

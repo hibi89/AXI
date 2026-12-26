@@ -1,4 +1,5 @@
 import json
+from axi.transform import revalidate
 import os
 from pathlib import Path
 import tempfile
@@ -228,3 +229,92 @@ class BranchTrial(RepairWorkspace):
         for b, c, expected in [(0, 0, 3), (1, 1, 1), (0, 1, 0)]:
             program.run(dict(a=5, b=b, c=c))
             self.assertEqual(len(program.pending), expected)
+
+
+CHAIN = json.loads((ROOT / "docs/repair/v4/examples.json").read_bytes())
+
+
+class ConsecutiveRepair(RepairWorkspace):
+    def prepare(self):
+        task = json.loads((ROOT / "fixtures/cart.json").read_bytes())
+        task["objective"] = task["requirements"][0]["text"] = CHAIN["id"]
+        task["case"] = CHAIN["source"]
+        self.source = submit(task)
+        execute(self.source, lambda t: solve(t, supplied={"expression": CHAIN["broken"]}))
+        node = extract(self.source)["node"]
+        verify(node, 1, CHAIN["original"])
+        change(node, 1, "promote", "synthetic")
+        self.assertEqual(revalidate(node, 1, CHAIN["original"], CHAIN["refresh"])["state"], "promoted")
+        self.task, self.node = task, node
+
+    def test_consecutive(self):
+        self.prepare()
+        suite = CHAIN["original"]
+        node = self.node
+        plans = [CHAIN["broken"]]
+        probes = []
+        calls = 0
+        for version, phase in enumerate(("first", "second"), 1):
+            failed, fresh = CHAIN[phase], CHAIN[phase+"Fresh"]
+            if version == 2:
+                with self.assertRaises(ValueError):
+                    revalidate(node, version, suite, CHAIN["refresh"])
+            outcome = revalidate(node, version, suite, failed)
+            self.assertEqual((outcome["state"], outcome["passed"]), ("quarantined", 1))
+            args = (node, version, suite)
+            before = workspace_authority()
+            for invalid in (None, failed[::-1], failed[:-1], CHAIN["refresh"],
+                            failed[:-1]+[[failed[-1][0], 999]]):
+                with self.assertRaises(ValueError):
+                    repair(*args, failed_checks=invalid)
+            proposal = repair(*args, failed_checks=failed)
+            self.assertEqual(proposal["status"], "PROPOSED", proposal)
+            self.assertEqual(workspace_authority(), before)
+            plans.append(proposal["expression"])
+            calls += proposal["model_calls"]
+            probes.append(dict(n=proposal["total"], candidates=len(proposal["candidates"]),
+                               eligible=proposal["eligible"], ns=proposal["search_ns"]))
+            with self.assertRaises(ValueError):
+                repair(*args, failed_checks=failed[::-1], approve=proposal["evidence"])
+            saved = repair(*args, failed_checks=failed, approve=proposal["evidence"])
+            self.assertEqual(saved["version"], version+1)
+            draft = (node, version+1)
+            with self.assertRaises(ValueError):
+                verify(*draft, suite + failed[:-1] + fresh)
+            with self.assertRaises(ValueError):
+                verify(*draft, suite + failed + CHAIN["refresh"])
+            if version == 2:
+                with self.assertRaises(ValueError):
+                    verify(*draft, suite[1:] + failed + fresh)
+            suite = suite + failed + fresh
+            self.assertEqual(verify(*draft, suite)["state"], "validated")
+            change(*draft, "promote", "checked")
+        rows = []
+        for inputs, target in CHAIN["unseen"]:
+            row = [digest(Program(p).run(inputs)) == digest(target) for p in plans[:2]]
+            events = automatic(submit(dict(self.task, case=inputs)))["events"]
+            self.assertEqual(events[-1]["state"], "COMPLETED")
+            calls += events[-2]["detail"]["model_calls"]
+            rows.append(row + [events[-1]["detail"]["artifact"] == digest({"value":target})])
+        lost = sum(a and not b for row in rows for a,b in zip(row, row[1:]))
+        totals = list(map(sum, zip(*rows)))
+        print("CHAIN_TRIAL", json.dumps(dict(rows=rows, totals=totals, lost=lost, calls=calls,
+              probes=probes, final_checks=len(suite))), flush=True)
+        self.assertEqual((totals, lost, calls), ([2, 4, 6], 0, 0))
+
+    @unittest.skipUnless(os.name == "nt" or os.environ.get("DISPLAY"), "requires desktop")
+    def test_failed_suite_ui(self):
+        from axi.ui import Desk, ExperienceManager, tk
+        from desktop_support import desktop_window
+        self.prepare()
+        revalidate(self.node, 1, CHAIN["original"], CHAIN["first"])
+        desk = Desk(desktop_window(self, tk))
+        self.addCleanup(desk.worker.shutdown)
+        desk.refresh(self.source)
+        manager = ExperienceManager(desk)
+        for key in ("original", "first"):
+            Path(key).write_text(json.dumps(CHAIN[key]), encoding="utf8")
+        with patch("axi.ui.filedialog.askopenfilename", side_effect=["original", "first"]), \
+                patch("axi.ui.messagebox.askyesno", return_value=True):
+            manager.buttons["repair"].invoke()
+        self.assertEqual(search(self.node)[-1]["status"], "draft")

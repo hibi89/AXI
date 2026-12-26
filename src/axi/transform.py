@@ -394,6 +394,7 @@ def revalidate(node, version, original, probes):
         require(type(probes) is list and 3 <= len(probes) <= 64, "provide 3..64 new validation pairs")
         spec, _ = checked_spec(db, body["source_run"])
         seen = {digest(spec["case"]), *(digest(pair[0]) for pair in original)}
+        seen.update(body.get("synthesis", {}).get("excluded", []))
         for (raw,) in db.execute("SELECT evidence FROM changes WHERE node=? AND version=? AND action='promoted'",
                                  (node, version)):
             seen.update(parse(raw).get("new_inputs", []))
@@ -546,7 +547,7 @@ def _mutations(expression):
                 yield name, ast.unparse(tree)
 
 
-def _repair_context(db, node, version, original, corrections):
+def _repair_context(db, node, version, original, corrections, failed_checks):
     from .storage import _binding
     body = read(db, node, version)
     require(body["family"] == FAMILY and body["effect"] == "pure"
@@ -566,25 +567,38 @@ def _repair_context(db, node, version, original, corrections):
                       (body["source_run"],)).fetchone()
     require(last and last[0] == "COMPLETED", "source unavailable")
     output = parse(last[1])["artifact"]
-    cases = corrected_probes(db, body, original, corrections)
+    raw = db.execute("SELECT evidence FROM changes WHERE node=? AND version=? "
+                     "AND action='quarantined' ORDER BY seq DESC LIMIT 1", (node, version)).fetchone()
+    failure = parse(raw[0])
+    if failure.get("action") == "revalidate":
+        require(not corrections and type(failed_checks) is list and 3 <= len(failed_checks) <= 45,
+                "supply the failed revalidation suite")
+        require(failure["checker"] == EVALUATOR and failure["version_digest"] == digest(body)
+                and failure["original_digest"] == evidence["suite_digest"]
+                and failure["suite_digest"] == digest(failed_checks)
+                and failure["n"] == len(failed_checks), "failed revalidation mismatch")
+        cases = original + failed_checks
+    else:
+        require(failed_checks is None, "no failed revalidation")
+        cases = corrected_probes(db, body, original, corrections)
     require(len(cases) <= 48, "repair suite limit")
     pairs = {digest(x): digest([x,y]) for x,y in cases}
     required = regressions(db, node)
     require(len(pairs) == len(cases) and required and required.items() <= pairs.items(),
             "all registered counterexamples required")
     latest = db.execute("SELECT max(seq) FROM changes WHERE node=?", (node,)).fetchone()[0]
-    excluded = set()
+    excluded = set(body.get("synthesis", {}).get("excluded", []))
     for (raw,) in db.execute("SELECT evidence FROM changes WHERE node=? AND version=? AND action='promoted'",
                              (node, version)):
         excluded.update(parse(raw).get("new_inputs", []))
-    stamp = digest(["repair.v1", _binding(db), latest, digest(body), checksum, output, pairs])
+    stamp = digest(["repair.v2", _binding(db), latest, digest(body), checksum, output, pairs, sorted(excluded)])
     return body, source["case"], output, cases, pairs, sorted(excluded), stamp
 
 
-def _search_repairs(db, node, version, original, corrections):
+def _search_repairs(db, node, version, original, corrections, failed_checks):
     start = time.perf_counter_ns()
     body, source, output, cases, pairs, excluded, stamp = _repair_context(
-        db, node, version, original, corrections)
+        db, node, version, original, corrections, failed_checks)
     expression = body["plan"]["expression"]
     baseline = Program(expression)
     require(digest({"value": baseline.run(source)}) == output, "source not reproducible")
@@ -615,15 +629,15 @@ def _search_repairs(db, node, version, original, corrections):
     return dict(status="PROPOSED", expression=proposal, evidence=digest([stamp, proposal]), **stats)
 
 
-def repair(node, version, original, corrections, *, approve=None):
+def repair(node, version, original, corrections=(), *, failed_checks=None, approve=None):
     from .audit import _inspect
     started = time.perf_counter_ns()
-    proposal = _inspect(lambda db, root: _search_repairs(db, node, version, original, corrections))
+    proposal = _inspect(lambda db, root: _search_repairs(db, node, version, original, corrections, failed_checks))
     if approve is None or proposal["status"] != "PROPOSED":
         return proposal
     require(proposal["evidence"] == approve, "proposal changed")
     with registry() as db:
-        old, _, _, _, pairs, excluded, stamp = _repair_context(db, node, version, original, corrections)
+        old, _, _, _, pairs, excluded, stamp = _repair_context(db, node, version, original, corrections, failed_checks)
         text = proposal["expression"]
         require(digest([stamp, text]) == approve, "repair state changed")
         number = db.execute("SELECT max(version)+1 FROM versions WHERE node=?", (node,)).fetchone()[0]
