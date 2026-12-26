@@ -1,3 +1,9 @@
+## 2026-12-26 22:50 KST · 12월 26일 개발 마감
+
+[마감 보고서](docs/CLOSE_2026-12-26.md) · [연구용 ZIP](packaging/AXI-c2ad53a.zip) · [검사](reports/51955560403/summary.md) · [재개 순서](docs/NEXT_STEPS.md)
+
+windows-2022 513건 통과·1건 생략, ubuntu-24.04 437건 통과·77건 생략. 새 기능 개발 중지. 별도 [장시간 복구 시험](https://github.com/hibi89/AXI/actions/runs/51951347549/job/160623877135)은 집계에서 제외했다. 다음 작업은 원격 결과 확인과 R4 증거 통합이다.
+
 ## 2026-12-26 22:49 KST · 사전 대조와 실제 재사용의 범위 일치
 
 [검증 ZIP](packaging/AXI-c2ad53a.zip) · [검사와 한계](reports/51955560403/summary.md)
