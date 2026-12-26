@@ -546,7 +546,7 @@ class Desk:
         bar_menu = tk.Menu(window)
         self.research_base = None
         self.transfer_menu = tk.Menu(bar_menu, tearoff=False)
-        for label, method in [("GPU 메모리 점검", self.check_gpu), ("권한 확인값 표시", self.authority), ("사본 복원 승인", self.restore),
+        for label, method in [("권한 확인값 표시", self.authority), ("사본 복원 승인", self.restore),
                               ("구버전 원본 등록", self.enroll), ("백업 만들기", self.backup),
                               ("백업 대조", self.verify_backup),
                               ("백업 복사", self.copy_backup),
@@ -555,7 +555,8 @@ class Desk:
                               ("연구 비교 기준 지정", self.pin_research),
                               ("선택한 연구와 비교", self.compare_research),
                               ("두 백업 비교", self.compare_backups),
-                              ("규칙 가르치기", self.teach)]:
+                              ("규칙 가르치기", self.teach),
+                              ("GPU 메모리 점검", self.check_gpu)]:
             self.transfer_menu.add_command(label=label, command=lambda fn=method: self.guard(fn))
         bar_menu.add_cascade(label="작업공간", menu=self.transfer_menu)
         self.review_menu = tk.Menu(bar_menu, tearoff=False)

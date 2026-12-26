@@ -124,9 +124,10 @@ class NodeCheck(unittest.TestCase):
         from desktop_support import desktop_window
         desk = Desk(desktop_window(self, tk))
         self.addCleanup(desk.worker.shutdown)
+        self.assertEqual(desk.transfer_menu.entrycget(6, "label"), "AXNODE 승인 대조")
         with patch("axi.ui.filedialog.askopenfilename", return_value=str(self.path)):
-            desk.transfer_menu.invoke(6)
+            desk.transfer_menu.invoke("AXNODE 승인 대조")
             self.assertEqual(json.loads(desk.view.get("1.0","end"))["status"], "MATCH")
             change(self.node, 1, "revoke", "withdraw")
-            desk.transfer_menu.invoke(6)
+            desk.transfer_menu.invoke("AXNODE 승인 대조")
             self.assertEqual(json.loads(desk.view.get("1.0","end"))["reason"], "inactive_version")
