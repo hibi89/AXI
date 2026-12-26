@@ -121,12 +121,16 @@ def run_graph(run, task, plan, control, lock):
         db.execute("""CREATE TABLE IF NOT EXISTS dependency_keys(
             run TEXT, name TEXT, cache_key TEXT NOT NULL, binding TEXT NOT NULL, PRIMARY KEY(run,name),
             FOREIGN KEY(run,name) REFERENCES checkpoints(run,name))""")
+        db.execute("CREATE INDEX IF NOT EXISTS graph_signature ON graph_locks(signature)")
         db.execute("CREATE INDEX IF NOT EXISTS deps_lookup ON dependency_keys(cache_key)")
         db.execute("CREATE INDEX IF NOT EXISTS receipt_by_run ON receipts(id, state)")
         db.execute("INSERT OR IGNORE INTO graph_locks VALUES(?,?)", (run, signature))
         stored = db.execute("SELECT signature FROM graph_locks WHERE run=?", (run,)).fetchone()
         require(stored == (signature,), "checkpoint dependencies changed")
         db.commit()
+        hit = _reuse_complete(db, run, case, plan, scope, signature, order)
+        if hit is not None:
+            return hit
         return _walk(db, run, case, plan, scope, signature, order)
 
 
@@ -175,3 +179,41 @@ def _walk(connection, run, case, plan, scope, signature, order):
         values[name] = value
         trace.append({"name": name, "restored": bool(row), "reused_run": reused})
     return values["finish"], trace
+
+
+def _reuse_complete(connection, run, case, plan, scope, signature, order):
+    """Copy an exact completed graph atomically. Never batch newly computed work."""
+    with checkpoint(connection) as db:
+        gate(db, run)
+        if db.execute("SELECT 1 FROM checkpoints WHERE run=? LIMIT 1", (run,)).fetchone():
+            return None
+        prior = db.execute("""
+            SELECT g.run FROM graph_locks g
+            WHERE g.signature=? AND g.run<>? AND EXISTS (
+                SELECT 1 FROM receipts r WHERE r.id=g.run AND r.state='COMPLETED')
+            ORDER BY g.rowid DESC LIMIT 1""", (signature, run)).fetchone()
+        if not prior:
+            return None
+        previous = prior[0]
+        saved = {name: (raw, checksum, key, binding) for name, raw, checksum, key, binding in
+                 db.execute("""SELECT c.name,c.value,c.hash,d.cache_key,d.binding
+                               FROM checkpoints c LEFT JOIN dependency_keys d USING(run,name)
+                               WHERE c.run=?""", (previous,))}
+        if set(saved) != {name for name, _, _ in order}:
+            return None
+        values, trace, records, keys = {}, [], [], []
+        for name, op, parents in order:
+            raw, checksum, key, binding = saved[name]
+            require(len(raw) <= 65536, "checkpoint quota")
+            value = parse(raw)
+            require(digest([signature, name, value]) == checksum, "corrupt previous checkpoint")
+            expected = dependency_key(op, [values[p] for p in parents], case, plan, scope)
+            require(key == expected and binding == digest([previous, key, checksum]),
+                    "checkpoint key corruption")
+            values[name] = value
+            records.append((run, name, raw, checksum))
+            keys.append((run, name, key, digest([run, key, checksum])))
+            trace.append(dict(name=name, restored=False, reused_run=previous, atomic_copy=True))
+        db.executemany("INSERT INTO checkpoints VALUES(?,?,?,?)", records)
+        db.executemany("INSERT INTO dependency_keys VALUES(?,?,?,?)", keys)
+        return values["finish"], trace
