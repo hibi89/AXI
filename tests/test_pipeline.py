@@ -162,6 +162,8 @@ class Pipeline(unittest.TestCase):
         from axi.storage import report
         window = tk.Tk()
         self.addCleanup(window.destroy)
+        # Flush pending Tk theme notifications before destroying this interpreter.
+        self.addCleanup(window.update_idletasks)
         desk = Desk(window)
         self.addCleanup(desk.worker.shutdown)
         draft = deepcopy(self.spec)
@@ -303,6 +305,8 @@ automatic(sys.argv[1])
         run = self.crash()
         window = tk.Tk()
         self.addCleanup(window.destroy)
+        # Flush pending Tk theme notifications before destroying this interpreter.
+        self.addCleanup(window.update_idletasks)
         desk = Desk(window)
         self.addCleanup(desk.worker.shutdown)
         desk.refresh(run)
@@ -315,6 +319,8 @@ automatic(sys.argv[1])
         events = report(run)["events"]
         self.assertEqual(events[-1]["state"], "COMPLETED")
         self.assertTrue(events[-2]["detail"]["steps"][0]["restored"])
+        self.assertEqual(desk.queue.set(run, "state"), "COMPLETED")
+        self.assertTrue(desk.buttons["실행"].instate(["!disabled"]))
 
     def test_corruption(self):
         run = self.check_run(38, set())
