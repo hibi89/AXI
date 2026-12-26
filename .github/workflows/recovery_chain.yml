@@ -1,0 +1,37 @@
+name: AXI recovery chain
+on:
+  push:
+    branches: [dev/axi-v1]
+    paths: ['ci/recovery_chain.py', '.github/workflows/recovery_chain.yml']
+permissions:
+  contents: read
+jobs:
+  smoke:
+    if: github.event.repository.private == false
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2022]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+      - run: python -I -B ci/recovery_chain.py
+  endurance:
+    needs: smoke
+    if: github.event.repository.private == false
+    runs-on: windows-2022
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+      - run: python -I -B ci/recovery_chain.py --long
