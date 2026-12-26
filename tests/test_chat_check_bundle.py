@@ -10,9 +10,9 @@ from pathlib import Path
 
 class CheckChatBundle(unittest.TestCase):
     def test_chat_check_zip(self):
-        bundle = Path(__file__).resolve().parents[1] / "packaging" / "AXI-ebb7983.zip"
+        bundle = Path(__file__).resolve().parents[1] / "packaging" / "AXI-ecf9f31.zip"
         self.assertEqual(hashlib.sha256(bundle.read_bytes()).hexdigest(),
-                         "f5490be13069fd886f7dd3e3e9df157d490953a9219f60ea60edce6241376c28")
+                         "74ee073480f20c30f2c432ff03bdc0f8eb55b2fe1d2b9de66e6abeabed8aa653")
         with tempfile.TemporaryDirectory() as tmp:
             with zipfile.ZipFile(bundle) as z:
                 self.assertIsNone(z.testzip())
@@ -22,8 +22,7 @@ class CheckChatBundle(unittest.TestCase):
             root = Path(tmp)
             harness = r"""
 import http.client, json, runpy, sys
-# Historical ebb7983 generated an incorrect suffix. Check its exact behavior until repackaging.
-first = "앞으로 이 대화에서 가상의 상자 이름은 노을야. 이름만 답해."
+first = "앞으로 이 대화에서 가상의 상자 이름은 노을이야. 이름만 답해."
 follow = "그 상자 이름을 다시 말해 줘."
 seen = []
 gets = 0
@@ -57,6 +56,8 @@ class Stub:
                 assert user["question"] == follow
             if len(seen) == 2:
                 assert user["question"] == first
+            if len(seen) == 4:
+                assert user["question"] == "앞으로 이 대화에서 가상의 상자 이름은 바다야. 이름만 답해."
             context = user["history"][0]["content"] if user["history"] else user["question"]
             answer = next((name for name in ("노을", "바다") if name in context), "모름")
             if mode == "constant":
