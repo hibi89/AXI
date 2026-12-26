@@ -463,3 +463,152 @@ def gate(db, run):
             require(state == "SUSPENDED", "inactive job")
         db.commit()
         time.sleep(0.1)
+
+
+# Portable snapshots are intended for a trusted, quiescent synthetic workspace.
+# SQLite copies its own committed pages. Raw WAL/SHM files are never transported.
+def _directory(path):
+    info = path.lstat()
+    require(stat.S_ISDIR(info.st_mode) and not getattr(info, "st_file_attributes", 0) & 1024,
+            "unsafe snapshot directory")
+
+
+def _file_info(path):
+    info = path.lstat()
+    require(stat.S_ISREG(info.st_mode) and info.st_nlink == 1
+            and not getattr(info, "st_file_attributes", 0) & 1024, "unsafe snapshot file")
+    return info
+
+
+def _copy_checked(path, target=None):
+    from contextlib import nullcontext
+    info = _file_info(path)
+    h = hashlib.sha256()
+    size = 0
+    with path.open("rb") as source, (target.open("xb") if target else nullcontext()) as output:
+        require(os.path.samestat(info, os.fstat(source.fileno())), "snapshot file replaced")
+        while True:
+            block = source.read(1 << 20)
+            if not block:
+                break
+            size += len(block)
+            require(size <= info.st_size, "snapshot file grew")
+            h.update(block)
+            if output is not None:
+                output.write(block)
+        if output is not None:
+            output.flush()
+            os.fsync(output.fileno())
+    after = _file_info(path)
+    require(size == info.st_size and info.st_mtime_ns == after.st_mtime_ns
+            and os.path.samestat(info, after), "snapshot source changed")
+    return [size, h.hexdigest()]
+
+
+def _tree(root, destination=None, workspace=False):
+    _directory(root)
+    dirs, files, seen = [], {}, set()
+    pending = [root]
+    while pending:
+        parent = pending.pop()
+        _directory(parent)
+        for path in parent.iterdir():
+            name = path.relative_to(root).as_posix()
+            relative(name)
+            require(name.casefold() not in seen and len(seen) < 50000, "ambiguous or oversized tree")
+            seen.add(name.casefold())
+            target = destination / name if destination else None
+            if stat.S_ISDIR(path.lstat().st_mode):
+                _directory(path)
+                if target:
+                    target.mkdir(mode=0o700)
+                pending.append(path)
+                dirs.append(name)
+            elif workspace and name in ("store.sqlite", "store.sqlite-shm", "store.sqlite-wal",
+                                       "store.sqlite-journal"):
+                _file_info(path)
+            else:
+                files[name] = _copy_checked(path, target)
+    return dict(dirs=sorted(dirs), files=files)
+
+
+def _verify_db(db, expected):
+    binding = _binding(db)
+    require(binding and _authority(db, binding) == expected, "authority mismatch")
+    require(db.execute("PRAGMA integrity_check").fetchall() == [("ok",)] and
+            db.execute("PRAGMA foreign_key_check").fetchone() is None, "ledger damaged")
+
+
+def snapshot_create():
+    from contextlib import closing
+    root = Path(".axi")
+    _directory(root)
+    path = root / "store.sqlite"
+    _file_info(path)
+    for suffix in ("-shm", "-wal", "-journal"):
+        item = root / (path.name + suffix)
+        if os.path.lexists(item):
+            _file_info(item)
+    folder = Path("AXI-backup-" + uuid.uuid4().hex)
+    data = folder / "data"
+    uri = path.resolve().as_uri()
+    with closing(sqlite3.connect(uri+"?mode=rw", uri=True, timeout=2)) as guard:
+        guard.execute("BEGIN IMMEDIATE")
+        check_workspace(guard)
+        authority = _authority(guard, _binding(guard))
+        folder.mkdir(mode=0o700)
+        data.mkdir(mode=0o700)
+        before = _tree(root, data, workspace=True)
+        dest = data / path.name
+        with closing(sqlite3.connect(uri+"?mode=ro", uri=True)) as source, \
+                closing(sqlite3.connect(dest)) as out:
+            source.backup(out)
+            require(out.execute("PRAGMA journal_mode=DELETE").fetchone()[0] == "delete", "snapshot journal")
+            _verify_db(out, authority)
+        require(before == _tree(root, workspace=True), "source changed during backup")
+        before["files"][path.name] = _copy_checked(dest)
+        require(before == _tree(data), "snapshot copy mismatch")
+    manifest = dict(format="axi-snapshot-v1", authority=authority, **before)
+    raw = canonical(manifest).encode()
+    require(len(raw) <= 16 << 20, "snapshot inventory size")
+    with (folder / "inventory.json").open("xb") as stream:
+        stream.write(raw)
+        stream.flush()
+        os.fsync(stream.fileno())
+    return dict(status="CREATED", folder=str(folder), evidence=digest(manifest), authority=authority,
+                files=len(before["files"]), bytes=sum(row[0] for row in before["files"].values()))
+
+
+def snapshot_check(folder, evidence, authority, *, restore=False):
+    from contextlib import closing
+    from .node import bounded
+    _directory(folder)
+    require({p.name for p in folder.iterdir()} == {"inventory.json", "data"}, "snapshot layout")
+    inventory = folder / "inventory.json"
+    _file_info(inventory)
+    raw = bounded(inventory, 16 << 20)
+    if hashlib.sha256(raw).hexdigest() != evidence:
+        raise RestoreHold("snapshot_inventory_changed")
+    meta = parse(raw)
+    require(meta["format"] == "axi-snapshot-v1", "unknown backup")
+    if meta["authority"] != authority:
+        raise RestoreHold("authority_mismatch")
+    tree = {key: meta[key] for key in ("dirs", "files")}
+    data = folder / "data"
+    if _tree(data) != tree:
+        raise RestoreHold("snapshot_contents_changed")
+    if not restore:
+        return dict(status="VERIFIED", files=len(meta["files"]), evidence=evidence)
+    root = Path(".axi")
+    if os.path.lexists(root):
+        raise RestoreHold("workspace_exists")
+    require(not Path.cwd().resolve().is_relative_to(folder.resolve()), "restore inside backup")
+    stage = Path("AXI-staging-" + uuid.uuid4().hex)
+    stage.mkdir(mode=0o700)
+    require(_tree(data, stage) == tree and _tree(stage) == tree, "staging mismatch")
+    with closing(sqlite3.connect((stage / "store.sqlite").resolve().as_uri()+"?mode=ro&immutable=1",
+                                 uri=True)) as db:
+        _verify_db(db, authority)
+    require(not os.path.lexists(root), "workspace appeared")
+    stage.rename(root)
+    return workspace_authority(expected=authority)

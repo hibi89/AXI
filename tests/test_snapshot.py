@@ -1,0 +1,112 @@
+import contextlib
+import io
+import json
+import os
+from pathlib import Path
+import sqlite3
+import tempfile
+import unittest
+from unittest.mock import patch
+
+from axi.__main__ import main
+from axi.registry import extract, verify, change
+from axi.storage import (RestoreHold, report, snapshot_create, snapshot_check, submit,
+                         workspace_authority, execute)
+from axi.backend import solve_settlement
+
+ROOT = Path(__file__).resolve().parents[1] / "fixtures"
+
+
+class Snapshots(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.addCleanup(os.chdir, Path.cwd())
+        os.chdir(temp.name)
+        self.source = Path.cwd()
+        self.target = self.source / "target"
+        self.target.mkdir()
+        self.spec = json.loads((ROOT / "settlement.json").read_bytes())
+        self.run = submit(self.spec)
+        self.result = execute(self.run, solve_settlement)
+        self.name = extract(self.run)["node"]
+        verify(self.name, 1)
+        change(self.name, 1, "promote", "synthetic")
+
+    def make(self):
+        proof = snapshot_create()
+        return self.source/proof["folder"], proof["evidence"], proof["authority"]
+
+    def test_wal_copy(self):
+        with contextlib.closing(sqlite3.connect(".axi/store.sqlite")) as reader:
+            reader.execute("BEGIN")
+            reader.execute("SELECT count(*) FROM tasks").fetchone()
+            pending = submit(self.spec)
+            self.assertGreater(Path(".axi/store.sqlite-wal").stat().st_size, 0)
+            folder, receipt, authority = self.make()
+        self.assertFalse((folder / "data/store.sqlite-wal").exists())
+        self.assertEqual(report(self.run), self.result)
+        with self.assertRaisesRegex(RestoreHold, "workspace_exists"):
+            snapshot_check(folder, receipt, authority, restore=True)
+        os.chdir(self.target)
+        with self.assertRaisesRegex(RestoreHold, "snapshot_inventory_changed"):
+            snapshot_check(folder, "0"*64, authority, restore=True)
+        self.assertFalse(Path(".axi").exists())
+        self.assertEqual(snapshot_check(folder, receipt, authority)["status"], "VERIFIED")
+        bound = snapshot_check(folder, receipt, authority, restore=True)
+        self.assertEqual(bound["status"], "BOUND")
+        self.assertNotEqual(bound["authority"], authority)
+        self.assertEqual(report(self.run), self.result)
+        self.assertEqual(report(pending)["events"][-1]["state"], "QUEUED")
+        self.assertEqual(execute(pending, solve_settlement)["events"][-1]["state"], "COMPLETED")
+        self.assertEqual(snapshot_check(folder, receipt, authority)["status"], "VERIFIED")
+
+    def test_revoked_since_backup(self):
+        folder, receipt, old = self.make()
+        change(self.name, 1, "revoke", "withdraw")
+        latest = workspace_authority()["authority"]
+        self.assertNotEqual(latest, old)
+        os.chdir(self.target)
+        with self.assertRaisesRegex(RestoreHold, "authority_mismatch"):
+            snapshot_check(folder, receipt, latest, restore=True)
+        self.assertFalse(Path(".axi").exists())
+
+    def test_external_changes(self):
+        folder, receipt, authority = self.make()
+        os.chdir(self.target)
+        data = folder / "data"
+        obj = data / "objects" / self.result["events"][-1]["detail"]["artifact"]
+        raw = obj.read_bytes()
+        for edit in (lambda: obj.write_bytes(b"x"*len(raw)), obj.unlink,
+                     lambda: (data / "extra.json").write_bytes(b"{}")):
+            edit()
+            with self.assertRaisesRegex(RestoreHold, "snapshot_contents_changed"):
+                snapshot_check(folder, receipt, authority, restore=True)
+            self.assertFalse(Path(".axi").exists())
+            obj.write_bytes(raw)
+        (data / "extra.json").unlink()
+        (folder / "inventory.json").write_bytes(b"{}")
+        with contextlib.redirect_stdout(io.StringIO()) as output:
+            code = main(["snapshot", "verify", str(folder), "--evidence", receipt, "--authority", authority])
+        self.assertEqual(code, 3)
+        self.assertEqual(json.loads(output.getvalue())["reason"], "snapshot_inventory_changed")
+
+    def test_hardlink(self):
+        first = Path("external.txt")
+        first.write_bytes(b"outside")
+        os.link(first, ".axi/linked")
+        with self.assertRaises(ValueError):
+            self.make()
+        self.assertEqual(first.read_bytes(), b"outside")
+        self.assertFalse(list(Path.cwd().glob("AXI-backup-*/inventory.json")))
+
+    def test_source_changed(self):
+        from axi.storage import _tree
+        def changed(root, destination=None, workspace=False):
+            result = _tree(root, destination, workspace)
+            if destination and workspace:
+                Path(".axi/changed").write_bytes(b"after copy")
+            return result
+        with patch("axi.storage._tree", changed), self.assertRaisesRegex(ValueError, "source changed"):
+            self.make()
+        self.assertFalse(list(Path.cwd().glob("AXI-backup-*/inventory.json")))

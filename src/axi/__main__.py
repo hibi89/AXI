@@ -73,6 +73,15 @@ def automatic(run_id, fallback=""):
 def main(argv=None):
     cli = argparse.ArgumentParser(prog="axi")
     commands = cli.add_subparsers(dest="command", required=True)
+    snapshots = commands.add_parser("snapshot").add_subparsers(dest="snapshot_action", required=True)
+    snapshots.add_parser("create")
+    for action in ("verify", "restore"):
+        operation = snapshots.add_parser(action)
+        operation.add_argument("folder", type=Path)
+        operation.add_argument("--evidence", required=True)
+        operation.add_argument("--authority", required=True)
+        if action == "restore":
+            operation.add_argument("--approve", action="store_true", required=True)
     commands.add_parser("authority").add_argument("--enroll-existing", action="store_true")
     restore = commands.add_parser("restore")
     restore.add_argument("--authority", required=True)
@@ -174,6 +183,18 @@ def main(argv=None):
     revoke.add_argument("version", type=int)
     args = cli.parse_args(argv)
     try:
+        if args.command == "snapshot":
+            from .storage import snapshot_create, snapshot_check
+            try:
+                result = (snapshot_create() if args.snapshot_action == "create" else
+                          snapshot_check(args.folder, args.evidence, args.authority,
+                                         restore=args.snapshot_action == "restore"))
+            except (ValueError, OSError, sqlite3.Error, RecursionError, KeyError, TypeError) as exc:
+                print(json.dumps(dict(status="HOLD", reason=str(exc) if isinstance(exc, RestoreHold)
+                                      else "snapshot_check_failed")))
+                return 3
+            print(json.dumps(result))
+            return 0
         if args.command in ("authority", "restore"):
             result = (workspace_authority(enroll=args.enroll_existing) if args.command == "authority"
                       else workspace_authority(expected=args.authority))
