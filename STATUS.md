@@ -1,3 +1,9 @@
+## 2026-12-26 17:30 KST · 두 오프라인 백업에서 독립된 작업과 철회 충돌 찾기
+
+[측정 기록](reports/51921281062/summary.md) · [Actions](https://github.com/hibi89/AXI/actions/runs/51921281062) · [Python 3.11 ZIP](packaging/AXI-df42144.zip)
+
+소스 df42144dcfd2e830bb09772467932eb4b6543598, 패키지와 시험 0700f35dbf322961a01625bd4e28c127eeb4df76. ubuntu-24.04 337건 통과·36건 생략, windows-2022 372건 통과·1건 생략. snapshot compare는 각 백업의 확인값을 따로 대조하고 원장 사본에서 작업과 승인 차이를 집계한다. 두 백업이 다르면 HOLD이며 자동 병합하지 않는다. 다음은 Windows 작업공간 메뉴에서 이 비교를 실행하고 방향을 한글로 표시하는 작업이다. 실제 모델, GTX 1050 Ti, 망 분리 재부팅, USB 실기기, 독립 감사는 남아 있다.
+
 ## 2026-12-26 17:17 KST · 오프라인 복원 두 번에 걸친 정산 실행과 승인 철회
 
 [통합 시험](reports/51919916075/summary.md) · [Actions](https://github.com/hibi89/AXI/actions/runs/51919916075) · [연구용 ZIP](packaging/AXI-2bec5e5.zip)

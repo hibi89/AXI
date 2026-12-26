@@ -1,0 +1,244 @@
+{
+  "h": "0700f35dbf322961a01625bd4e28c127eeb4df76",
+  "run": 51921281062,
+  "src": "df42144dcfd2e830bb09772467932eb4b6543598",
+  "zip": "2ce0ce8c116bc0ffdee317f4f061489b8efab1c2744d01f0efe3bbfbe9f707f0",
+  "results": [
+    {
+      "id": 160527871573,
+      "runner": "windows-2022",
+      "passed": 371,
+      "skipped": 1,
+      "seconds": 351.379,
+      "checks": [
+        {
+          "processes": 25,
+          "same": "IDENTICAL",
+          "forward": {
+            "status": "HOLD",
+            "reason": "different_snapshots",
+            "tasks": {
+              "left_only": 1,
+              "right_only": 1,
+              "changed": 1
+            },
+            "files": {
+              "left_only": 2,
+              "right_only": 0,
+              "changed": 0
+            },
+            "active_only": {
+              "left": 1,
+              "right": 0
+            },
+            "active_but_revoked_elsewhere": {
+              "left": 1,
+              "right": 0
+            }
+          },
+          "reverse": {
+            "left": 0,
+            "right": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": 160527872003,
+      "runner": "ubuntu-24.04",
+      "passed": 336,
+      "skipped": 36,
+      "seconds": 134.696,
+      "checks": [
+        {
+          "processes": 25,
+          "same": "IDENTICAL",
+          "forward": {
+            "status": "HOLD",
+            "reason": "different_snapshots",
+            "tasks": {
+              "left_only": 1,
+              "right_only": 1,
+              "changed": 1
+            },
+            "files": {
+              "left_only": 2,
+              "right_only": 0,
+              "changed": 0
+            },
+            "active_only": {
+              "left": 1,
+              "right": 0
+            },
+            "active_but_revoked_elsewhere": {
+              "left": 1,
+              "right": 0
+            }
+          },
+          "reverse": {
+            "left": 0,
+            "right": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": 160528847640,
+      "runner": "ubuntu-24.04",
+      "passed": 337,
+      "skipped": 36,
+      "seconds": 147.501,
+      "checks": [
+        {
+          "processes": 28,
+          "same": "IDENTICAL",
+          "file_delta": {
+            "left_only": 1,
+            "right_only": 1,
+            "changed": 1
+          },
+          "forward": {
+            "status": "HOLD",
+            "reason": "different_snapshots",
+            "tasks": {
+              "left_only": 1,
+              "right_only": 1,
+              "changed": 1
+            },
+            "files": {
+              "left_only": 3,
+              "right_only": 1,
+              "changed": 1
+            },
+            "active_only": {
+              "left": 1,
+              "right": 0
+            },
+            "active_but_revoked_elsewhere": {
+              "left": 1,
+              "right": 0
+            }
+          },
+          "reverse": {
+            "left": 0,
+            "right": 1
+          }
+        },
+        {
+          "processes": 28,
+          "same": "IDENTICAL",
+          "file_delta": {
+            "left_only": 1,
+            "right_only": 1,
+            "changed": 1
+          },
+          "forward": {
+            "status": "HOLD",
+            "reason": "different_snapshots",
+            "tasks": {
+              "left_only": 1,
+              "right_only": 1,
+              "changed": 1
+            },
+            "files": {
+              "left_only": 3,
+              "right_only": 1,
+              "changed": 1
+            },
+            "active_only": {
+              "left": 1,
+              "right": 0
+            },
+            "active_but_revoked_elsewhere": {
+              "left": 1,
+              "right": 0
+            }
+          },
+          "reverse": {
+            "left": 0,
+            "right": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": 160528847924,
+      "runner": "windows-2022",
+      "passed": 372,
+      "skipped": 1,
+      "seconds": 369.564,
+      "checks": [
+        {
+          "processes": 28,
+          "same": "IDENTICAL",
+          "file_delta": {
+            "left_only": 1,
+            "right_only": 1,
+            "changed": 1
+          },
+          "forward": {
+            "status": "HOLD",
+            "reason": "different_snapshots",
+            "tasks": {
+              "left_only": 1,
+              "right_only": 1,
+              "changed": 1
+            },
+            "files": {
+              "left_only": 3,
+              "right_only": 1,
+              "changed": 1
+            },
+            "active_only": {
+              "left": 1,
+              "right": 0
+            },
+            "active_but_revoked_elsewhere": {
+              "left": 1,
+              "right": 0
+            }
+          },
+          "reverse": {
+            "left": 0,
+            "right": 1
+          }
+        },
+        {
+          "processes": 28,
+          "same": "IDENTICAL",
+          "file_delta": {
+            "left_only": 1,
+            "right_only": 1,
+            "changed": 1
+          },
+          "forward": {
+            "status": "HOLD",
+            "reason": "different_snapshots",
+            "tasks": {
+              "left_only": 1,
+              "right_only": 1,
+              "changed": 1
+            },
+            "files": {
+              "left_only": 3,
+              "right_only": 1,
+              "changed": 1
+            },
+            "active_only": {
+              "left": 1,
+              "right": 0
+            },
+            "active_but_revoked_elsewhere": {
+              "left": 1,
+              "right": 0
+            }
+          },
+          "reverse": {
+            "left": 0,
+            "right": 1
+          }
+        }
+      ]
+    }
+  ]
+}
