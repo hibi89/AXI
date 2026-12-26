@@ -1,3 +1,11 @@
+## 2026-12-26 10:39 KST · 실행 기록 검증과 재사용 비용
+
+[Python 3.11 연구용 ZIP](packaging/AXI-66679b2.zip) · [사용법](packaging/OFFLINE.md) · [비용 비교](reports/51878519934/summary.md) · [최종 자동 검사](https://github.com/hibi89/AXI/actions/runs/51878519934)
+
+S09·S11·S17·S20. 소스 66679b2e5200df1438c218a71662d73505befee7, ZIP 보관 33169bf809368840e09f8e397f592e359df5d2f4. Windows Server 2022에서 149건 통과, Ubuntu 24.04에서 139건 통과·10건 생략. Backend40은 run_id와 evidence를 실행 직후 따로 보관한다. inspect-benchmark로 시험 순서와 집계를 재검사할 수 있다. 경험 관리의 costs.lifecycle에 버전별 등록 비용과 시간 측정 범위를 표시한다.
+
+실제 모델과 목표 GPU, 장시간 운전, 실물 이동 장치, 비공개 평가와 독립 검수는 미검증이다. 다음은 반복 검증에서 독립된 추가 사례를 적용하고 오래된 결과를 차단하는 과정과 그 비용을 검증하는 것이다. 아래는 이전 기록이다.
+
 ## 2026-12-26 10:32 KST · 모델 고정과 과제별 비교
 
 [Python 3.11 연구용 ZIP](packaging/AXI-f223acf.zip) · [운영 절차](packaging/OFFLINE.md) · [비교표와 근거](reports/51877577274/summary.md) · [자동 시험](https://github.com/hibi89/AXI/actions/runs/51877577274)
