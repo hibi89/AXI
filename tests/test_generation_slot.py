@@ -180,3 +180,39 @@ class GenerationSlot(unittest.TestCase):
                 api.return_value.CreateEventW.return_value = None
             answer = model.offline_ask("질문", model="fixture")
         self.assertEqual((answer["reason"], answer["model_calls"]), ("model_slot_unavailable", 0))
+
+    def test_slot_archive(self):
+        compare(self, ("AXI-7177d3b.zip", "0dbbcfca64772502f09324b77d8837936b612b334d142fe5434bf0d45275feb0"))
+
+    def test_slot_node(self):
+        from axi.model import _generation_slot
+        from test_carry_recovery import DRIVER
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        root = Path(temp.name)
+        unpack(self, root, "AXI-7177d3b.zip", "0dbbcfca64772502f09324b77d8837936b612b334d142fe5434bf0d45275feb0")
+
+        def cli(*args):
+            result = subprocess.run([sys.executable, "-I", "-X", "utf8", "-c", DRIVER, *args],
+                                    cwd=root, capture_output=True, timeout=35)
+            self.assertEqual(result.returncode, 0, result.stderr[-440:])
+            return json.loads(result.stdout)
+
+        def submit():
+            return cli("task", "submit", "--spec", "fixtures/settlement.json")["run_id"]
+
+        seed = submit()
+        expected = cli("run", seed, "--auto")["events"][-1]["detail"]["artifact"]
+        key = cli("experience", "extract", seed)["node"]
+        cli("experience", "verify", key, "1")
+        cli("experience", "promote", key, "1", "--reason", "synthetic")
+        path = cli("node", "export", key)["file"]
+        with _generation_slot():
+            checks = cli("kit-check")
+            self.assertEqual((checks["status"], checks["model_calls"]), ("BASIC_ONLY", 0))
+            events = cli("node", "run", path, submit())["events"]
+        decision = events[-2]["detail"]
+        self.assertEqual((decision["route"], decision["model_calls"]), ("AXNODE", 0))
+        self.assertEqual(events[-1]["detail"]["artifact"], expected)
+        print("SLOT_NODE", json.dumps(dict(route=decision["route"], model_calls=0,
+              basic=checks["status"], artifact=expected)), flush=True)
