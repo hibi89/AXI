@@ -1,3 +1,15 @@
+## 2026-12-26 20:10 KST · 개발 일시 정리
+
+**[현재 상태와 재개 지점](docs/RESUME.md) · [S01~S20 상세 계획](docs/NEXT_STEPS.md) · [실험 색인](docs/EXPERIMENT_INDEX.md)**
+
+현재 요청에 따라 기능 개발을 멈추고 인계한다. 이전 기록의 자동 계속 지시와 당시의 다음 작업은 이력이다. 재개 요청을 받으면 dev/axi-v1의 최신 HEAD부터 확인한다.
+
+- [검증 ZIP](packaging/AXI-314404f.zip)은 상한 지정 버전이다. [패키지 검사](reports/51937094363/summary.md)는 Windows 441건 통과·1건 생략, Ubuntu 388건 통과·54건 생략이다.
+- [마지막 기능 소스](https://github.com/hibi89/AXI/commit/a0525b25c32be0280d412744f761c3ac86dece79)는 [오답 재발 25건](reports/51938330662/summary.md)에 대응해 반례 고정을 추가했다. 이 기능은 위 ZIP에 없다. [전체 검사](reports/51938532709/summary.md)는 Ubuntu 389건 통과·55건 생략, Windows 442건 통과·1건 오류·1건 생략이다.
+- **재개 첫 과제**는 Windows test_serialized의 unsafe database 오류 재현과 수정이다. 그 뒤 반례 고정 전후와 새 ZIP을 검증한다. 실제 모델·목표 GPU·물리 USB·모바일·독립 감사와 최종 인수는 미완료다.
+
+---
+
 ## 2026-12-26 20:00 KST · 결과 상한을 지정한 합계 규칙 재교육
 
 [연구용 ZIP](packaging/AXI-314404f.zip) · [패키지 대조](reports/51937094363/summary.md) · [56과제 비교](reports/51937094464/summary.md)
