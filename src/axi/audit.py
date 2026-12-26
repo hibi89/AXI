@@ -7,7 +7,7 @@ from .assets import today, PATTERN
 from .backend import KEYS
 from .graph import graph, schedule
 from .task import digest, parse
-from .storage import matches, check_workspace, RestoreHold, receipt_matches
+from .storage import _connection_boundary, matches, check_workspace, RestoreHold, receipt_matches
 from .node import Container, bounded, MAX_SIZE, resolve
 
 
@@ -22,10 +22,11 @@ def inspect_store():
 def _inspect(reader):
     root = Path(".axi")
     path = root / "store.sqlite"
-    if link(root) or not path.is_file() or any(link(root / (path.name + suffix))
-                                              for suffix in ("", "-wal", "-shm", "-journal")):
-        raise ValueError("missing local ledger")
-    db = sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True)
+    with _connection_boundary:
+        if link(root) or not path.is_file() or any(link(root / (path.name + suffix))
+                                                  for suffix in ("", "-wal", "-shm", "-journal")):
+            raise ValueError("missing local ledger")
+        db = sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True)
     try:
         db.execute("PRAGMA query_only=ON")
         db.execute("BEGIN")
@@ -37,7 +38,8 @@ def _inspect(reader):
         except (TypeError, KeyError, RecursionError, ValueError, sqlite3.DatabaseError):
             return {"status": "HOLD", "issues": [{"code": "invalid_store", "subject": "ledger"}]}
     finally:
-        db.close()
+        with _connection_boundary:
+            db.close()
 
 
 def audit(db, root):

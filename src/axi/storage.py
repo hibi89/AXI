@@ -3,6 +3,7 @@ import hashlib
 import os
 import sqlite3
 import stat
+from threading import RLock
 import uuid
 import time
 from contextlib import contextmanager
@@ -66,17 +67,23 @@ class Broker:
         return hashlib.sha256(data).hexdigest()
 
 
+# SQLite can unlink WAL sidecars on last close. Do not race that transition
+# against same-process path checks. Never hold this lock across a transaction.
+_connection_boundary = RLock()
+
+
 @contextmanager
 def _store():
     root = safe_dir(Path(".axi"))
     dbpath = root / "store.sqlite"
-    for suffix in ("", "-shm", "-wal", "-journal"):
-        path = root / (dbpath.name + suffix)
-        if os.path.lexists(path):
-            st = path.lstat()
-            require(stat.S_ISREG(st.st_mode) and st.st_nlink == 1
-                    and not getattr(st, "st_file_attributes", 0) & 1024, "unsafe database")
-    db = sqlite3.connect(dbpath, timeout=10)
+    with _connection_boundary:
+        for suffix in ("", "-shm", "-wal", "-journal"):
+            path = root / (dbpath.name + suffix)
+            if os.path.lexists(path):
+                st = path.lstat()
+                require(stat.S_ISREG(st.st_mode) and st.st_nlink == 1
+                        and not getattr(st, "st_file_attributes", 0) & 1024, "unsafe database")
+        db = sqlite3.connect(dbpath, timeout=10)
     try:
         db.execute("PRAGMA journal_mode=WAL")
         db.execute("PRAGMA foreign_keys=ON")
@@ -96,7 +103,8 @@ def _store():
         with db:
             yield db
     finally:
-        db.close()
+        with _connection_boundary:
+            db.close()
 
 
 class RouteHold(PermissionError):

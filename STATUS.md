@@ -1,3 +1,9 @@
+## 2026-12-26 20:18 KST · 개발 재개 및 동시 재접수 오류 재현
+
+오늘 한국 시간 23:50까지 클라우드 개발을 재개했다. [첫 측정](https://github.com/hibi89/AXI/actions/runs/51939808376)에서 Windows 동시 요청 30회 중 1회 실패했다. [상세 관찰](https://github.com/hibi89/AXI/actions/runs/51939917807)에서는 1명 30회 중 0회, 4명 90회 중 3회 실패했다. 세 경우 모두 SQLite 보조 파일의 링크 수가 0으로 관측됐다. Ubuntu에서는 두 조건 모두 실패가 없었다.
+
+후보는 같은 프로세스 원장의 접속 전 검사와 연결 종료를 직렬화하고 파일 거부 조건을 유지한다. [측정 기준](docs/RETRY_RACE_V1.md)에 따라 재검사 중이다. 이전 ZIP은 그대로 유지한다.
+
 ## 2026-12-26 20:10 KST · 개발 일시 정리
 
 **[현재 상태와 재개 지점](docs/RESUME.md) · [S01~S20 상세 계획](docs/NEXT_STEPS.md) · [실험 색인](docs/EXPERIMENT_INDEX.md)**
