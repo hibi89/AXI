@@ -1,3 +1,11 @@
+## 2026-12-26 14:27 KST · S05·S19·S20 · 설치된 로컬 모델 조회 및 선택
+
+[Windows용 Python 3.11 ZIP](packaging/AXI-2499ce2.zip) · [사용법](docs/offline/READINESS.md) · [시험 기록](reports/51902524088/summary.md) · [자동 검사](https://github.com/hibi89/AXI/actions/runs/51902524088)
+
+소스 2499ce2729b7bc236fe66a195e49ee17486837ba, ZIP과 시험 f17f0c245560d9c8cbf81db48da229f639c6b616. ubuntu-24.04 263건 통과·28건 생략, windows-2022 291건 통과. 로컬 대화의 설치 목록 조회 또는 local-models로 후보를 확인한다. 선택한 모델의 확인값이 달라지면 질문을 보내기 전 중단한다. Windows 창에서 조회 실패 직후 이전 선택이 비워지고 작성 중인 질문이 유지되는지 확인했다. 모의 서버를 사용했다.
+
+다음은 통신 단절 전 준비 상태를 확인하기 위한 실행기와 로컬 모델의 [통합 점검](docs/offline/kit-v1.md) 구현이다. 로컬 모델 실측, 목표 GPU, 망 분리 재부팅, 물리 USB와 독립 검수는 남아 있다. 아래는 이전 기록이다.
+
 ## 2026-12-26 14:19 KST · S05·S19·S20 · 독립된 한국어 대화 두 건과 문맥 없는 대조 질문
 
 [Windows용 Python 3.11 ZIP](packaging/AXI-ecf9f31.zip) · [사용법](packaging/OFFLINE.md) · [시험 기록](reports/51901574236/summary.md) · [자동 검사](https://github.com/hibi89/AXI/actions/runs/51901574236)

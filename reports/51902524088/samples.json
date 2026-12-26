@@ -1,0 +1,56 @@
+{
+  "run": 51902524088,
+  "source": "2499ce2729b7bc236fe66a195e49ee17486837ba",
+  "commit": "f17f0c245560d9c8cbf81db48da229f639c6b616",
+  "zip": "191bd90cc5ee602ff6631ec3ebc7550f8953b9e905f0664623557fde1274e64a",
+  "samples": [
+    {
+      "runner": "ubuntu-24.04",
+      "job": 160469063202,
+      "passed": 263,
+      "skipped": 28,
+      "seconds": 61.358,
+      "picker": false,
+      "packaged": {
+        "stub": true,
+        "results": {
+          "mixed": 2,
+          "reverse": 2,
+          "empty": "empty_inventory",
+          "excluded": "no_local_candidates",
+          "offline": "unavailable",
+          "timeout": "timeout",
+          "invalid": "invalid_inventory",
+          "large": "inventory_too_large"
+        },
+        "gets": 8,
+        "posts": 0,
+        "real_model": "NOT_RUN"
+      }
+    },
+    {
+      "runner": "windows-2022",
+      "job": 160469063464,
+      "passed": 291,
+      "skipped": 0,
+      "seconds": 233.718,
+      "picker": true,
+      "packaged": {
+        "stub": true,
+        "results": {
+          "mixed": 2,
+          "reverse": 2,
+          "empty": "empty_inventory",
+          "excluded": "no_local_candidates",
+          "offline": "unavailable",
+          "timeout": "timeout",
+          "invalid": "invalid_inventory",
+          "large": "inventory_too_large"
+        },
+        "gets": 8,
+        "posts": 0,
+        "real_model": "NOT_RUN"
+      }
+    }
+  ]
+}

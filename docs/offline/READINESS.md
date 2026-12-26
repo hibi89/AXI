@@ -1,6 +1,6 @@
 # 통신이 끊기기 전 확인할 것
 
-[연구용 ZIP](../../packaging/AXI-ecf9f31.zip)과 [현재 인수 조건](ACCEPTANCE.md) · [대화 점검 시험](../../reports/51901574236/summary.md) · [대화 시험](../../reports/51899851116/summary.md) · [문서 재확인 시험](../../reports/51898898185/summary.md) · [항목 검색 시험](../../reports/51897613969/summary.md) · [단절 점검 시험](../../reports/51896547495/summary.md)
+[연구용 ZIP](../../packaging/AXI-2499ce2.zip)과 [현재 인수 조건](ACCEPTANCE.md) · [모델 조회 시험](../../reports/51902524088/summary.md) · [대화 점검 시험](../../reports/51901574236/summary.md) · [대화 시험](../../reports/51899851116/summary.md) · [문서 재확인 시험](../../reports/51898898185/summary.md) · [항목 검색 시험](../../reports/51897613969/summary.md) · [단절 점검 시험](../../reports/51896547495/summary.md)
 
 현재 패키지는 Windows용 Python 3.11과 tkinter가 준비된 PC에서 사용한다. ZIP에 Python, Ollama, 모델 파일은 포함하지 않는다. 모델을 사용하지 않는 계산과 검색은 모델 서버가 없어도 실행할 수 있다.
 
@@ -33,7 +33,15 @@ python -I axi.pyz ui
 
 ## 3. 모델 사용은 별도로 확인한다
 
-아래 MODEL_ID는 이 PC에 이미 있는 로컬 모델 이름으로 교체한다. 클라우드 중계가 없는 로컬 전용 서버를 사용한다. 확인할 때에는 실제 개인 자료를 넣지 않는다.
+작업대의 로컬 대화에서 설치 목록 조회를 누르거나 다음 명령을 실행한다.
+
+```powershell
+python -I axi.pyz local-models
+```
+
+후보가 없으면 Ollama 연결 상태와 이미 설치한 로컬 모델을 확인한다. 후보를 선택하면 이름과 SHA-256이 함께 입력된다. 설치 용량은 메모리 사용량이 아니다. 선택한 뒤에는 별도로 대화 점검을 실행한다.
+
+아래 MODEL_ID는 결과의 candidates에서 고른 pin 전체로 교체한다. 클라우드 중계가 없는 로컬 전용 서버를 사용한다. 확인할 때에는 실제 개인 자료를 넣지 않는다.
 
 ```powershell
 python -I axi.pyz doctor --model MODEL_ID
