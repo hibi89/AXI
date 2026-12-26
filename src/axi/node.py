@@ -134,7 +134,7 @@ def bounded(path, limit):
     return raw
 
 
-def write_package(name):
+def write_package(name, expected_version=None):
     from pathlib import Path
     from .registry import search
     from .storage import safe_dir, publish
@@ -142,6 +142,7 @@ def write_package(name):
     matches = [v for v in search(name) if v["node"] == name and v["status"] == "promoted"]
     require(len(matches) == 1, "no promoted version")
     body = matches[0]
+    require(expected_version is None or body["version"] == expected_version, "active version changed")
     del body["status"], body["sha256"]
     data, meta = export(body)
     root = safe_dir(safe_dir(Path(".axi")) / "experiences")

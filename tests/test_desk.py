@@ -86,3 +86,45 @@ class DeskTests(unittest.TestCase):
             if report(run)["events"][-1]["state"] in ("SUSPENDED", "PAUSE_REQUESTED"):
                 desk.change("cancel")
             desk.worker.shutdown(wait=True)
+
+    @unittest.skipUnless(os.name == "nt" or os.environ.get("DISPLAY"), "requires desktop")
+    def test_cart_lifecycle(self):
+        from axi.ui import Desk, tk
+        from axi.registry import search
+        from axi.node import write_package
+        root = tk.Tk()
+        self.addCleanup(root.destroy)
+        desk = Desk(root)
+        self.addCleanup(desk.worker.shutdown)
+        fixture = SPEC.parent
+        with patch("axi.ui.filedialog.askopenfilename", side_effect=[
+                str(fixture / name) for name in ("cart.json", "cart-expression.json", "cart-validation.json")]), \
+                patch("axi.ui.messagebox.askokcancel", return_value=True), \
+                patch("axi.ui.simpledialog.askstring", return_value="synthetic test"), \
+                patch("axi.ui.messagebox.showinfo") as info:
+            desk.buttons["명세 열기"].invoke()
+            root.update()
+            run = desk.selected()
+            desk.buttons["계산식 실행"].invoke()
+            self.pump(root, lambda: desk.pending is None)
+            self.assertEqual(report(run)["events"][-1]["state"], "COMPLETED")
+            desk.buttons["초안 추출"].invoke()
+            desk.buttons["경험 관리"].invoke()
+            root.update()
+            manager = desk.manager
+            self.assertTrue(manager.buttons["promote"].instate(["disabled"]))
+            for operation, target in [("verify", "validated"), ("promote", "promoted")]:
+                manager.buttons[operation].invoke()
+                root.update()
+                self.assertEqual(manager.item["status"], target)
+            with self.assertRaises(ValueError):
+                write_package(manager.item["node"], expected_version=9)
+            manager.buttons["export"].invoke()
+            self.assertTrue(Path(info.call_args.args[1]).is_file())
+            with patch("axi.ui.messagebox.askyesno", return_value=False):
+                manager.buttons["revoke"].invoke()
+            self.assertEqual(search("")[0]["status"], "promoted")
+            with patch("axi.ui.messagebox.askyesno", return_value=True):
+                manager.buttons["revoke"].invoke()
+            self.assertEqual(search("")[0]["status"], "revoked")
+            self.assertTrue(manager.buttons["export"].instate(["disabled"]))

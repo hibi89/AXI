@@ -4,7 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 from argparse import Namespace
 import tkinter as tk
 from pathlib import Path
-from tkinter import filedialog, ttk, messagebox
+from tkinter import filedialog, ttk, messagebox, simpledialog
 
 from .__main__ import solve
 from .node import Container, MAX_SIZE, bounded
@@ -58,7 +58,7 @@ class Desk:
         self.model = ttk.Entry(options, width=22)
         self.model.pack(side="left", padx=8)
         for name, action in [("노드 실행", self.node_run), ("노드 복구", lambda: self.node_run(True)),
-                             ("저장소 검수", self.audit)]:
+                             ("계산식 실행", self.manual_run), ("저장소 검수", self.audit)]:
             self.buttons[name] = ttk.Button(options, text=name, command=lambda f=action: self.guard(f))
             self.buttons[name].pack(side="left", padx=3)
         split = ttk.Panedwindow(window, orient="horizontal")
@@ -77,9 +77,10 @@ class Desk:
         tools.pack(fill="x")
         self.term = ttk.Entry(tools)
         self.term.pack(side="left", padx=4)
-        for name, action in [("경험 검색", lambda: self.show(search(self.term.get()))),
+        for name, action in [("경험 관리", self.experiences), ("초안 추출", self.extract),
                              ("노드 검사", self.inspect), ("실험 비교", self.compare)]:
-            ttk.Button(tools, text=name, command=lambda f=action: self.guard(f)).pack(side="left", padx=3)
+            self.buttons[name] = ttk.Button(tools, text=name, command=lambda f=action: self.guard(f))
+            self.buttons[name].pack(side="left", padx=3)
         self.refresh()
 
     def guard(self, action):
@@ -116,6 +117,29 @@ class Desk:
             task = parse(db.execute("SELECT spec FROM tasks WHERE id=?", (run,)).fetchone()[0])
         self.show({"contract": task, "trace": report(run)})
 
+    def manual_run(self):
+        run = self.selected()
+        filename = filedialog.askopenfilename(filetypes=[("JSON expression", "*.json")])
+        if not filename:
+            return
+        program = parse(bounded(Path(filename), 8192))
+        require(type(program) is dict and set(program) == {"expression"}, "program format")
+        self.show(program)
+        if messagebox.askokcancel("계산식 실행", "이 식으로 선택한 합성 작업을 실행할까요?\n\n"
+                                  + str(program["expression"])[:500]):
+            self.launch(run, lambda: execute(run, lambda task: solve(task, supplied=program)))
+
+    def extract(self):
+        from .registry import extract
+        body = extract(self.selected())
+        self.term.delete(0, "end")
+        self.term.insert(0, body["node"])
+        self.show(body)
+        self.status.set("초안 저장   ·   경험 관리에서 검증한 뒤 승격할 수 있습니다.")
+
+    def experiences(self):
+        self.manager = ExperienceManager(self)
+
     def open_task(self):
         path = filedialog.askopenfilename(filetypes=[("TaskSpec", "*.json")])
         if path:
@@ -130,7 +154,7 @@ class Desk:
         require(self.pending is None, "active worker")
         self.active = run
         self.pending = self.worker.submit(callback)
-        for label in ("실행", "노드 실행", "노드 복구"):
+        for label in ("실행", "노드 실행", "노드 복구", "계산식 실행"):
             self.buttons[label].state(["disabled"])
         self.status.set("실행 시작   ·   " + run[:8])
         self.window.after(50, self.poll)
@@ -167,7 +191,7 @@ class Desk:
             return
         handle, run = self.pending, self.active
         self.pending = self.active = None
-        for label in ("실행", "노드 실행", "노드 복구"):
+        for label in ("실행", "노드 실행", "노드 복구", "계산식 실행"):
             self.buttons[label].state(["!disabled"])
         self.refresh(run)
         if handle.exception():
@@ -203,6 +227,111 @@ class Desk:
             if summary.startswith(("# Paired diagnostics", "# Backend40 public diagnostics")):
                 items.append(parse(summary.split("\n\n", 1)[1]))
         self.show(items)
+
+
+class ExperienceManager:
+    def __init__(self, desk):
+        self.desk = desk
+        self.win = tk.Toplevel(desk.window)
+        self.win.title("AXI   /   경험 관리")
+        self.win.geometry("920x580")
+        self.win.minsize(790, 440)
+        self.term = tk.StringVar(value=desk.term.get())
+        top = ttk.Frame(self.win, padding=10)
+        top.pack(fill="x")
+        field = ttk.Entry(top, textvariable=self.term, width=42)
+        field.pack(side="left", padx=5)
+        field.bind("<Return>", lambda _: self.reload())
+        ttk.Button(top, text="검색", command=self.reload).pack(side="left")
+        self.status = tk.StringVar()
+        ttk.Label(top, textvariable=self.status).pack(side="right")
+        self.buttons = {}
+        bar = ttk.Frame(self.win, padding=10)
+        bar.pack(side="bottom", fill="x")
+        for action, label in (("verify", "검증"), ("promote", "승격"), ("rollback", "이전판 복귀"),
+                              ("revoke", "승인 철회"), ("export", "노드 내보내기")):
+            self.buttons[action] = ttk.Button(bar, text=label, command=lambda op=action: self.handle(op))
+            self.buttons[action].pack(side="left", padx=3)
+        self.list = ttk.Treeview(self.win, columns=("name", "node", "version", "state"),
+                                 show="headings", selectmode="browse", height=5)
+        for col, label, width in (("name", "표시 이름", 156), ("node", "노드 ID", 290),
+                                  ("version", "버전", 75), ("state", "상태", 128)):
+            self.list.column(col, width=width)
+            self.list.heading(col, text=label)
+        self.list.pack(fill="x", padx=12)
+        self.list.bind("<<TreeviewSelect>>", lambda _: self.detail())
+        self.info = tk.Text(self.win, bg="white", fg=INK, font=("Consolas", 10), wrap="word",
+                            padx=12, pady=12, state="disabled")
+        self.info.pack(fill="both", expand=True, padx=12, pady=10)
+        self.reload()
+
+    def reload(self, selected=None):
+        self.list.delete(*self.list.get_children())
+        self.items = search(self.term.get())
+        self.status.set(f"{len(self.items)}개 버전")
+        for i, item in enumerate(self.items):
+            self.list.insert("", "end", iid=str(i), values=(item["name"], item["node"],
+                                                            item["version"], item["status"]))
+        if self.items:
+            i = next((i for i, item in enumerate(self.items) if item["sha256"] == selected), 0)
+            self.list.selection_set(str(i))
+            self.list.see(str(i))
+        self.detail()
+
+    def display(self, value):
+        self.info.configure(state="normal")
+        self.info.delete("1.0", "end")
+        self.info.insert("end", json.dumps(value, ensure_ascii=False, indent=2))
+        self.info.configure(state="disabled")
+
+    def detail(self):
+        ids = self.list.selection()
+        self.item = self.items[int(ids[0])] if ids else None
+        for action, button in self.buttons.items():
+            states = {"verify": ["draft"], "promote": ["validated"], "rollback": ["retired"],
+                      "export": ["promoted"], "revoke": ["draft", "validated", "promoted", "retired"]}
+            button.state(["!disabled" if self.item and self.item["status"] in states[action] else "disabled"])
+        if not self.item:
+            self.display({})
+            return
+        with ledger() as db:
+            history = db.execute("SELECT action,at,evidence FROM changes WHERE node=? AND version=? "
+                                 "ORDER BY seq DESC", (self.item["node"], self.item["version"]))
+            events = [dict(action=a, utc=t, evidence=parse(e)) for a,t,e in history]
+        self.display({"version": self.item, "events": events})
+
+    def handle(self, action):
+        from .registry import verify, change
+        from .node import write_package
+        if not self.item:
+            return
+        name, version = self.item["node"], self.item["version"]
+        try:
+            if action == "verify":
+                probes = None
+                if self.item["family"] == "backend.transform":
+                    filename = filedialog.askopenfilename(parent=self.win, filetypes=[("Checks", "*.json")])
+                    if not filename:
+                        return
+                    probes = parse(bounded(Path(filename), 65536))
+                result = verify(name, version, probes)
+            elif action == "export":
+                result = write_package(name, expected_version=version)
+            else:
+                reason = simpledialog.askstring("AXI", f"{name}   v{version}\n{action} 사유를 입력하세요.",
+                                                parent=self.win)
+                if not reason:
+                    return
+                if action == "revoke" and not messagebox.askyesno(
+                        "승인 철회", "이 버전의 승인을 철회하면 되돌릴 수 없습니다. 계속할까요?", parent=self.win):
+                    return
+                result = change(name, version, action, reason)
+            self.reload(self.item["sha256"])
+            self.status.set(result.get("state", "내보내기 완료"))
+            if action == "export":
+                messagebox.showinfo("노드 내보내기", result["file"], parent=self.win)
+        except Exception as exc:
+            self.status.set("처리 보류   ·   " + type(exc).__name__)
 
 
 def start():
