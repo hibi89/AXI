@@ -185,6 +185,16 @@ def run(root, mode, model_name, arm, source, repeats=3, seed=42, provider=Ollama
                     row["rep"] = rep
                     rows.append(row)
                     print(canonical(row), file=output, flush=True)
+    summary = summarize(manifest, rows, session.hold, stamp(utc()))
+    summary["evidence"] = digest(summary)
+    publish(directory, "summary.md", ("# Backend40 public diagnostics\n\n" + canonical(summary)).encode())
+    return summary
+
+
+def summarize(manifest, rows, hold, ended):
+    run_id, mode, arm_label = (manifest[k] for k in ("run_id", "mode", "arm"))
+    choices, weights = manifest["arms"], manifest["weights"]
+    arm = arm_label
     measured = [r for r in rows if r["status"] != "NOT_RUN"]
     peaks = [r["python_peak_bytes"] for r in measured if r["python_peak_bytes"] is not None]
     summary = dict(run_id=run_id, mode=mode, arm=arm_label, denominator=len(rows),
@@ -194,14 +204,13 @@ def run(root, mode, model_name, arm, source, repeats=3, seed=42, provider=Ollama
                    total_cpu_ns=sum(r["cpu_ns"] for r in measured) if measured else None,
                    max_python_peak_bytes=max(peaks) if peaks else None,
                    model_calls=sum(len(r["usage"]) for r in measured) if measured else None,
-                   domain_score=None, results_hash=digest(rows), ended=stamp(utc()))
-    summary.update(hold=session.hold, weights=session.weights,
-                   model_identity_verified=bool(session.weights and not session.hold and len(measured) == len(rows)))
+                   domain_score=None, results_hash=digest(rows), ended=ended, manifest_hash=digest(manifest))
+    summary.update(hold=hold, weights=weights,
+                   model_identity_verified=bool(weights and not hold and len(measured) == len(rows)))
     if arm_label:
         summary["groups"] = {k: group_stats([r for r in rows if r["arm"] == k]) for k in choices}
     if mode == "model" and arm == "compare":
         summary["paired_vs_B0"] = {k: paired_costs(rows, k) for k in choices if k != "B0"}
-    publish(directory, "summary.md", ("# Backend40 public diagnostics\n\n" + canonical(summary)).encode())
     return summary
 
 
@@ -257,3 +266,75 @@ def paired_costs(rows, arm):
         before, after = total(base), total(trial)
         out["savings"][field] = (None if not before or after is None else (before-after)/before)
     return out
+
+
+def inspect_benchmark(root, run_id, expected):
+    """Read only. Bind the full experiment to a separately retained receipt."""
+    import re
+    import stat
+    from .arms import ARMS
+    require(re.fullmatch("[0-9a-f]{32}", run_id) and re.fullmatch("[0-9a-f]{64}", expected),
+            "invalid experiment reference")
+    folder = Path(".axi")
+    for directory in (folder, folder / "runs", folder / "runs" / run_id):
+        info = directory.lstat()
+        require(stat.S_ISDIR(info.st_mode) and not getattr(info, "st_file_attributes", 0) & 1024,
+                "unsafe experiment folder")
+    manifest = parse(bounded(directory / "manifest.json", 1 << 20))
+    header = b"# Backend40 public diagnostics\n\n"
+    raw = bounded(directory / "summary.md", 1 << 20)
+    require(raw.startswith(header), "unexpected report")
+    saved = parse(raw[len(header):])
+    require(saved.pop("evidence", None) == expected == digest(saved), "report mismatch")
+    require(manifest["run_id"] == run_id and saved["manifest_hash"] == digest(manifest),
+            "manifest mismatch")
+    requests, rh = read_file(root / "requests.json")
+    oracle, oh = read_file(root / "oracle.json")
+    require((rh, oh, digest(requests)) == (manifest["request_hash"], manifest["oracle_hash"],
+                                           manifest["split_hash"]), "corpus mismatch")
+    validate_suite(requests, oracle)
+    mode, arm, repeats = (manifest[k] for k in ("mode", "arm", "repeats"))
+    require(type(repeats) is int and 1 <= repeats <= 5, "repeat count")
+    if mode == "deterministic":
+        require(arm is None and read_file(root / "reference.json")[1] == manifest["reference_hash"],
+                "reference mismatch")
+        choices = [None]
+    else:
+        eligible = ARMS[3:] if mode == "replay" else ARMS
+        require(mode in ("model", "replay") and arm in (*eligible, "compare"), "experiment mode")
+        choices = list(eligible) if arm == "compare" else [arm]
+    require(manifest["arms"] == ([] if arm is None else choices), "arm set")
+    data = bounded(directory / "results.jsonl", 16 << 20)
+    require(data.count(b"\n") <= 1200, "row limit")
+    lines = data.split(b"\n")
+    if lines[-1] == b"":
+        lines.pop()
+    require(len(lines) == 40 * repeats * len(choices), "incomplete schedule")
+    rows = [parse(line) for line in lines]
+    require(digest(rows) == saved["results_hash"], "result mismatch")
+    rng = random.Random(manifest["seed"])
+    stream = iter(rows)
+    for rep in range(repeats):
+        order = list(requests)
+        rng.shuffle(order)
+        for request in order:
+            sequence = list(choices)
+            rng.shuffle(sequence)
+            for selected in sequence:
+                row = next(stream)
+                key = request["id"]
+                require((row["id"], row["split"], row["arm"], row["rep"]) ==
+                        (key, request["split"], selected, rep), "schedule mismatch")
+                require(row["probes"] == len(oracle[key]) and 0 <= row["passed"] <= row["probes"]
+                        and row["status"] in ("PASS", "FAILED", "NOT_RUN"), "invalid counts")
+                if row["status"] == "PASS":
+                    require(not row["errors"] and row["passed"] == row["probes"], "invalid pass")
+                if row["status"] == "NOT_RUN":
+                    require(row["usage"] is None, "missing attempt")
+                else:
+                    require(isinstance(row["usage"], list) and len(row["usage"]) <= 2
+                            and all(type(row[k]) is int and row[k] >= 0 for k in ("wall_ns", "cpu_ns")),
+                            "invalid costs")
+    rebuilt = summarize(manifest, rows, saved["hold"], saved["ended"])
+    require(canonical(rebuilt) == canonical(saved), "aggregate mismatch")
+    return dict(status="RECONCILED", evidence=expected, summary=rebuilt)

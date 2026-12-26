@@ -102,6 +102,10 @@ def main(argv=None):
     ctl.add_argument("action", choices=["pause", "resume", "cancel"])
     ctl.add_argument("run_id")
     commands.add_parser("report").add_argument("--run", dest="run_id", required=True)
+    inspect_run = commands.add_parser("inspect-benchmark")
+    inspect_run.add_argument("run_id")
+    inspect_run.add_argument("--evidence", required=True)
+    inspect_run.add_argument("--corpus", type=Path, default=Path("benchmarks/backend40"))
     bench = commands.add_parser("bench")
     bench.add_argument("action", choices=["run", "compare"])
     bench.add_argument("--suite", choices=["backend", "backend40"], required=True)
@@ -151,6 +155,15 @@ def main(argv=None):
         if args.command in ("authority", "restore"):
             result = (workspace_authority(enroll=args.enroll_existing) if args.command == "authority"
                       else workspace_authority(expected=args.authority))
+            print(json.dumps(result))
+            return 0
+        if args.command == "inspect-benchmark":
+            from .backend40 import inspect_benchmark
+            try:
+                result = inspect_benchmark(args.corpus, args.run_id, args.evidence)
+            except (OSError, ValueError, LookupError, AttributeError, TypeError, RecursionError, ArithmeticError):
+                print(json.dumps(dict(status="HOLD", reason="benchmark_evidence_unconfirmed")))
+                return 3
             print(json.dumps(result))
             return 0
         if args.command == "diagnose":
