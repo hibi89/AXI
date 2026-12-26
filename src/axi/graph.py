@@ -403,16 +403,39 @@ def run_pipeline(task, run):
 POOL_PREFIX = "@sha256:"
 
 
+def encode_payload(raw):
+    import zlib
+    encoded = zlib.compress(raw.encode("ascii"), 1)
+    return encoded if len(encoded) + 128 < len(raw) else raw
+
+
+def decode_payload(payload):
+    import zlib
+    require(type(payload) in (bytes, str) and len(payload) <= 32768, "invalid pipeline payload")
+    if type(payload) is str:
+        return payload
+    try:
+        decoder = zlib.decompressobj()
+        raw = decoder.decompress(payload, 32769)
+        require(decoder.eof and not decoder.unused_data and not decoder.unconsumed_tail
+                and len(raw) <= 32768, "invalid compressed pipeline payload")
+        return raw.decode("ascii")
+    except zlib.error as exc:
+        raise ValueError("damaged compressed pipeline payload") from exc
+
+
 def store_value(db, value):
     raw = canonical(value)
     if len(raw) < 1024:
         return raw
     checksum = digest(value)
     db.execute("""CREATE TABLE IF NOT EXISTS pipeline_pool(
-        checksum TEXT PRIMARY KEY, payload TEXT NOT NULL) WITHOUT ROWID""")
-    db.execute("INSERT OR IGNORE INTO pipeline_pool VALUES(?,?)", (checksum, raw))
-    require(db.execute("SELECT payload FROM pipeline_pool WHERE checksum=?", (checksum,)).fetchone()
-            == (raw,), "pipeline payload conflict")
+        checksum TEXT PRIMARY KEY, payload BLOB NOT NULL)""")
+    row = db.execute("SELECT payload FROM pipeline_pool WHERE checksum=?", (checksum,)).fetchone()
+    if row:
+        require(decode_payload(row[0]) == raw, "pipeline payload conflict")
+    else:
+        db.execute("INSERT INTO pipeline_pool VALUES(?,?)", (checksum, encode_payload(raw)))
     return POOL_PREFIX + checksum
 
 
@@ -426,8 +449,8 @@ def load_value(db, raw):
             "SELECT 1 FROM sqlite_master WHERE type='table' AND name='pipeline_pool'").fetchone(),
             "missing pipeline pool")
     row = db.execute("SELECT payload FROM pipeline_pool WHERE checksum=?", (key,)).fetchone()
-    require(row and type(row[0]) is str and len(row[0]) <= 32768, "missing pipeline payload")
-    value = check(parse(row[0]))
+    require(row, "missing pipeline payload")
+    value = check(parse(decode_payload(row[0])))
     require(digest(value) == key, "damaged pipeline payload")
     return value
 

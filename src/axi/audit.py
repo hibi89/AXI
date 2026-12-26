@@ -320,7 +320,7 @@ def pipeline_impact(db, item, task, trace, old, replacement, artifact):
 
 def pipeline_sizes(db, tables, issue):
     """Report JSON payload bytes separately from indexes, task inputs and WAL."""
-    from .graph import POOL_PREFIX, load_value
+    from .graph import POOL_PREFIX, load_value, decode_payload
     info = dict(values=0, references=0, shared_objects=0, logical_bytes=0, stored_bytes=0)
     if "pipeline_values" not in tables:
         return info
@@ -345,11 +345,11 @@ def pipeline_sizes(db, tables, issue):
         info["references"] += count
         row = None
         if "pipeline_pool" in tables:
-            row = db.execute("SELECT length(CAST(payload AS BLOB)) FROM pipeline_pool WHERE checksum=?",
+            row = db.execute("SELECT payload FROM pipeline_pool WHERE checksum=?",
                              (raw[len(POOL_PREFIX):],)).fetchone()
         if not row:
             issue("pipeline_payload_missing", "pipeline_values")
             info["logical_bytes"] = None
         elif info["logical_bytes"] is not None:
-            info["logical_bytes"] += count * row[0]
+            info["logical_bytes"] += count * len(decode_payload(row[0]))
     return info

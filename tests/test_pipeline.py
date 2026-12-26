@@ -339,6 +339,12 @@ automatic(sys.argv[1])
         info = inspect_store()["pipeline_storage"]
         self.assertEqual((info["values"],info["references"],info["shared_objects"]), (16,4,1))
         self.assertLess(info["stored_bytes"], info["logical_bytes"])
+        self.assertEqual(info["logical_bytes"], 4 * sum(len(canonical(x)) for x in
+                         (sorted(data), 8, sum(data), sum(data)+8)))
+        with ledger() as db:
+            self.assertEqual(db.execute("SELECT typeof(payload) FROM pipeline_pool").fetchone(), ("blob",))
+            db.execute("UPDATE pipeline_pool SET payload=?", (canonical(sorted(data)),))
+        self.check_run(sum(data)+8, set(self.steps))
         with ledger() as db:
             self.assertEqual(load_value(db, canonical(data)), data)
             self.assertEqual(load_value(db, canonical("@sha256:example")), "@sha256:example")
@@ -346,7 +352,7 @@ automatic(sys.argv[1])
                  [[{"distance":n}, 2*n] for n in range(4)])
         result = impact(self.fee, 1)
         graphs = [x for x in result["items"] if x["route"] == "PIPELINE"]
-        self.assertEqual([x["outcome"] for x in graphs], ["SAME"]*4)
+        self.assertEqual([x["outcome"] for x in graphs], ["SAME"]*5)
         with ledger() as db:
             db.execute("UPDATE pipeline_pool SET payload='[]'")
         audit = inspect_store()
@@ -361,13 +367,24 @@ automatic(sys.argv[1])
         with self.assertRaisesRegex(ValueError, "missing pipeline payload"):
             automatic(submit(self.spec))
 
+    def test_compressed_bounds(self):
+        import zlib
+        from axi.graph import decode_payload, encode_payload
+        plain = "x" * 32768
+        self.assertEqual(decode_payload(encode_payload(plain)), plain)
+        self.assertEqual(decode_payload(plain), plain)
+        for data in (zlib.compress(b"x"*32769), b"bad", zlib.compress(b"ok")[:-1],
+                     zlib.compress(b"ok") + b"unrelated", zlib.compress(b"x" * 1000000)):
+            with self.assertRaises(ValueError):
+                decode_payload(data)
+
     def test_page_allocation(self):
         import sqlite3
         from axi.graph import store_value
         from axi.task import canonical
         measurements = {}
         for unique in (1, 128):
-            for method in ("inline", "shared"):
+            for method in ("inline", "shared", "packed"):
                 db = sqlite3.connect(":memory:")
                 try:
                     db.execute("PRAGMA page_size=4096")
@@ -376,7 +393,11 @@ automatic(sys.argv[1])
                     db.execute("CREATE INDEX pipeline_lookup ON pipeline_values(signature)")
                     for i in range(128):
                         value = list(range(1000+i%unique,1400+i%unique))
-                        raw = canonical(value) if method == "inline" else store_value(db, value)
+                        if method == "shared":
+                            with patch("axi.graph.encode_payload", lambda data: data):
+                                raw = store_value(db, value)
+                        else:
+                            raw = canonical(value) if method == "inline" else store_value(db, value)
                         db.execute("INSERT INTO pipeline_values VALUES(?,?,?,?)",
                                    (f"{i:032x}", "sorted", digest(value), raw))
                     db.commit()
@@ -386,6 +407,7 @@ automatic(sys.argv[1])
                 finally:
                     db.close()
         self.assertLess(measurements["shared1"], measurements["inline1"])
+        self.assertLess(measurements["packed128"], measurements["inline128"])
         print("POOL_BYTES", json.dumps(measurements), flush=True)
 
     def test_corruption(self):
