@@ -1,3 +1,11 @@
+## 2026-12-26 09:39 KST · 버전별 비용과 단계 복원
+
+[비용 조회 ZIP](packaging/AXI-d63cde5.zip) · [사용법](packaging/OFFLINE.md) · [실험 보고서](reports/51871972310/summary.md)
+
+소스 d63cde5780f2611466611745b125eff39e7b1ab4, 압축본 521218344ec23b363a62626f85d4da822eea7617. Windows Server 2022에서 84건 통과, Ubuntu 24.04에서 79건 통과·5건 생략. 이 결과는 합성 자료와 Python 3.11 환경에 한정된다. 실제 모델, GTX 1050 Ti, Windows 11, 장시간 운전, 비공개 미지 평가, 독립 검수는 미실시다.
+
+경험 관리에서 버전을 선택하면 원본과 실제 사용 비용이 분리된다. CLI에서는 `python -I axi.pyz experience details settlement.receipt 1`로 조회한다. 누락된 시간과 토큰 수는 null로 표시한다. 다음 실험은 분야별 검증 확대 및 입력 규모와 실행 순서에 따른 비용 비교다. 이전 기록은 비교용이다.
+
 ## 2026-12-26 09:31 KST · 격리 진단과 복구 시험
 
 [연구용 ZIP](packaging/AXI-4889ac6.zip) · [실행 방법](packaging/OFFLINE.md) · [원시 수치와 CI](reports/51871014745/summary.md)

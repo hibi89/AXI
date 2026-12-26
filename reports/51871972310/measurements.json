@@ -1,0 +1,590 @@
+{
+  "unit": "ns",
+  "summary_unit": "ms",
+  "pairs": [
+    {
+      "id": 160369107595,
+      "rows": [
+        {
+          "plain": 7750923,
+          "cached": 20006854
+        },
+        {
+          "cached": 16205956,
+          "plain": 9400448
+        },
+        {
+          "plain": 8184641,
+          "cached": 15486036
+        },
+        {
+          "cached": 13067737,
+          "plain": 8035924
+        },
+        {
+          "plain": 8987260,
+          "cached": 14870457
+        },
+        {
+          "cached": 12894264,
+          "plain": 7835824
+        },
+        {
+          "plain": 8229460,
+          "cached": 13254123
+        },
+        {
+          "cached": 13279941,
+          "plain": 7977208
+        },
+        {
+          "plain": 7195325,
+          "cached": 13041295
+        },
+        {
+          "cached": 11845267,
+          "plain": 6981375
+        },
+        {
+          "plain": 7028343,
+          "cached": 11810722
+        },
+        {
+          "cached": 11324973,
+          "plain": 6860509
+        },
+        {
+          "plain": 6940858,
+          "cached": 11403971
+        },
+        {
+          "cached": 12876066,
+          "plain": 6994430
+        },
+        {
+          "plain": 6819903,
+          "cached": 12063725
+        },
+        {
+          "cached": 11273406,
+          "plain": 7476501
+        },
+        {
+          "plain": 7121948,
+          "cached": 11294346
+        },
+        {
+          "cached": 11366451,
+          "plain": 7004077
+        },
+        {
+          "plain": 7064199,
+          "cached": 11509448
+        },
+        {
+          "cached": 12558672,
+          "plain": 7637092
+        }
+      ],
+      "summary": [
+        "7.336",
+        "8.987",
+        "12.717",
+        "16.206",
+        "5.028",
+        "7.301",
+        0
+      ]
+    },
+    {
+      "id": 160369107839,
+      "rows": [
+        {
+          "plain": 64759900,
+          "cached": 159666900
+        },
+        {
+          "cached": 133332500,
+          "plain": 70068300
+        },
+        {
+          "plain": 70647600,
+          "cached": 126795400
+        },
+        {
+          "cached": 126836400,
+          "plain": 66730200
+        },
+        {
+          "plain": 75064900,
+          "cached": 126893700
+        },
+        {
+          "cached": 130161400,
+          "plain": 62947800
+        },
+        {
+          "plain": 95193800,
+          "cached": 137088400
+        },
+        {
+          "cached": 134006900,
+          "plain": 65457400
+        },
+        {
+          "plain": 63197400,
+          "cached": 127121900
+        },
+        {
+          "cached": 132354800,
+          "plain": 71190600
+        },
+        {
+          "plain": 62763000,
+          "cached": 138455400
+        },
+        {
+          "cached": 159139200,
+          "plain": 62811700
+        },
+        {
+          "plain": 61989700,
+          "cached": 123556700
+        },
+        {
+          "cached": 140865700,
+          "plain": 62878800
+        },
+        {
+          "plain": 68358300,
+          "cached": 133371100
+        },
+        {
+          "cached": 132037000,
+          "plain": 69331200
+        },
+        {
+          "plain": 64806900,
+          "cached": 161814500
+        },
+        {
+          "cached": 135426500,
+          "plain": 63686600
+        },
+        {
+          "plain": 64869700,
+          "cached": 136855100
+        },
+        {
+          "cached": 149364800,
+          "plain": 72277600
+        }
+      ],
+      "summary": [
+        "65.164",
+        "75.065",
+        "133.689",
+        "159.667",
+        "66.113",
+        "96.328",
+        0
+      ]
+    },
+    {
+      "id": 160369531451,
+      "rows": [
+        {
+          "plain": 5402614,
+          "cached": 7714276
+        },
+        {
+          "cached": 9167821,
+          "plain": 4204244
+        },
+        {
+          "plain": 4179778,
+          "cached": 7512299
+        },
+        {
+          "cached": 7630660,
+          "plain": 4670521
+        },
+        {
+          "plain": 4739389,
+          "cached": 7783294
+        },
+        {
+          "cached": 7731577,
+          "plain": 4287718
+        },
+        {
+          "plain": 9003334,
+          "cached": 9143936
+        },
+        {
+          "cached": 7907766,
+          "plain": 4393706
+        },
+        {
+          "plain": 4170180,
+          "cached": 7704668
+        },
+        {
+          "cached": 11268350,
+          "plain": 4640786
+        },
+        {
+          "plain": 4137650,
+          "cached": 7877109
+        },
+        {
+          "cached": 7899600,
+          "plain": 4471672
+        },
+        {
+          "plain": 4982231,
+          "cached": 7141850
+        },
+        {
+          "cached": 14004782,
+          "plain": 4115007
+        },
+        {
+          "plain": 5922330,
+          "cached": 7516808
+        },
+        {
+          "cached": 7337795,
+          "plain": 4364091
+        },
+        {
+          "plain": 4574673,
+          "cached": 7881908
+        },
+        {
+          "cached": 7799193,
+          "plain": 4105529
+        },
+        {
+          "plain": 4157957,
+          "cached": 7333968
+        },
+        {
+          "cached": 7841732,
+          "plain": 4219823
+        }
+      ],
+      "summary": [
+        "4.379",
+        "5.922",
+        "7.791",
+        "11.268",
+        "3.380",
+        "6.628",
+        0
+      ]
+    },
+    {
+      "id": 160369531801,
+      "rows": [
+        {
+          "plain": 40169500,
+          "cached": 93474300
+        },
+        {
+          "cached": 98740100,
+          "plain": 46471100
+        },
+        {
+          "plain": 39557200,
+          "cached": 115352700
+        },
+        {
+          "cached": 114108600,
+          "plain": 57464800
+        },
+        {
+          "plain": 69709800,
+          "cached": 111696400
+        },
+        {
+          "cached": 101563800,
+          "plain": 47411000
+        },
+        {
+          "plain": 43276500,
+          "cached": 105455600
+        },
+        {
+          "cached": 109960900,
+          "plain": 55530300
+        },
+        {
+          "plain": 41206300,
+          "cached": 97590700
+        },
+        {
+          "cached": 106460900,
+          "plain": 52607100
+        },
+        {
+          "plain": 40841500,
+          "cached": 109724700
+        },
+        {
+          "cached": 104236400,
+          "plain": 42276900
+        },
+        {
+          "plain": 42001400,
+          "cached": 100219700
+        },
+        {
+          "cached": 111700500,
+          "plain": 42350700
+        },
+        {
+          "plain": 46611600,
+          "cached": 102897900
+        },
+        {
+          "cached": 101868000,
+          "plain": 54556400
+        },
+        {
+          "plain": 42454200,
+          "cached": 108541700
+        },
+        {
+          "cached": 106906600,
+          "plain": 44820500
+        },
+        {
+          "plain": 39944200,
+          "cached": 142754000
+        },
+        {
+          "cached": 111752600,
+          "plain": 42782400
+        }
+      ],
+      "summary": [
+        "43.029",
+        "57.465",
+        "106.684",
+        "115.353",
+        "57.431",
+        "75.796",
+        0
+      ]
+    }
+  ],
+  "matrix": [
+    {
+      "id": 160371080921,
+      "rows": [
+        {
+          "strategy": "split.v1",
+          "rate": 1,
+          "total": 160,
+          "prepare_once": 9675814,
+          "elapsed": 23517206,
+          "solve": 8385761,
+          "steps": 5,
+          "reused": 0
+        },
+        {
+          "strategy": "split.v1",
+          "rate": 2,
+          "total": 130,
+          "prepare_once": 9675814,
+          "elapsed": 12785272,
+          "solve": 4193266,
+          "steps": 5,
+          "reused": 2
+        },
+        {
+          "strategy": "split.v1",
+          "rate": 2,
+          "total": 130,
+          "prepare_once": 9675814,
+          "elapsed": 11280105,
+          "solve": 4295477,
+          "steps": 5,
+          "reused": 5
+        },
+        {
+          "strategy": "split.v1",
+          "rate": 1,
+          "total": 160,
+          "prepare_once": 9675814,
+          "elapsed": 13985388,
+          "solve": 5731262,
+          "steps": 5,
+          "reused": 5
+        },
+        {
+          "strategy": "compact.v2",
+          "rate": 1,
+          "total": 160,
+          "prepare_once": 8226105,
+          "elapsed": 9995128,
+          "solve": 3294716,
+          "steps": 3,
+          "reused": 0
+        },
+        {
+          "strategy": "compact.v2",
+          "rate": 2,
+          "total": 130,
+          "prepare_once": 8226105,
+          "elapsed": 9837734,
+          "solve": 3005558,
+          "steps": 3,
+          "reused": 1
+        },
+        {
+          "strategy": "compact.v2",
+          "rate": 2,
+          "total": 130,
+          "prepare_once": 8226105,
+          "elapsed": 9955784,
+          "solve": 3327295,
+          "steps": 3,
+          "reused": 3
+        },
+        {
+          "strategy": "compact.v2",
+          "rate": 1,
+          "total": 160,
+          "prepare_once": 8226105,
+          "elapsed": 12363188,
+          "solve": 3129051,
+          "steps": 3,
+          "reused": 3
+        }
+      ],
+      "groups": [
+        [
+          "split.v1",
+          5,
+          "0/2/5/5",
+          "9.676",
+          "61.568",
+          "71.244"
+        ],
+        [
+          "compact.v2",
+          3,
+          "0/1/3/3",
+          "8.226",
+          "42.152",
+          "50.378"
+        ]
+      ]
+    },
+    {
+      "id": 160371081131,
+      "rows": [
+        {
+          "strategy": "split.v1",
+          "rate": 1,
+          "total": 160,
+          "prepare_once": 67395900,
+          "elapsed": 137690900,
+          "solve": 57358500,
+          "steps": 5,
+          "reused": 0
+        },
+        {
+          "strategy": "split.v1",
+          "rate": 2,
+          "total": 130,
+          "prepare_once": 67395900,
+          "elapsed": 114437500,
+          "solve": 26548900,
+          "steps": 5,
+          "reused": 2
+        },
+        {
+          "strategy": "split.v1",
+          "rate": 2,
+          "total": 130,
+          "prepare_once": 67395900,
+          "elapsed": 101027700,
+          "solve": 24645700,
+          "steps": 5,
+          "reused": 5
+        },
+        {
+          "strategy": "split.v1",
+          "rate": 1,
+          "total": 160,
+          "prepare_once": 67395900,
+          "elapsed": 111899200,
+          "solve": 26159700,
+          "steps": 5,
+          "reused": 5
+        },
+        {
+          "strategy": "compact.v2",
+          "rate": 1,
+          "total": 160,
+          "prepare_once": 66891300,
+          "elapsed": 94121200,
+          "solve": 19667900,
+          "steps": 3,
+          "reused": 0
+        },
+        {
+          "strategy": "compact.v2",
+          "rate": 2,
+          "total": 130,
+          "prepare_once": 66891300,
+          "elapsed": 102297500,
+          "solve": 18975800,
+          "steps": 3,
+          "reused": 1
+        },
+        {
+          "strategy": "compact.v2",
+          "rate": 2,
+          "total": 130,
+          "prepare_once": 66891300,
+          "elapsed": 93915800,
+          "solve": 21037200,
+          "steps": 3,
+          "reused": 3
+        },
+        {
+          "strategy": "compact.v2",
+          "rate": 1,
+          "total": 160,
+          "prepare_once": 66891300,
+          "elapsed": 104110800,
+          "solve": 21254200,
+          "steps": 3,
+          "reused": 3
+        }
+      ],
+      "groups": [
+        [
+          "split.v1",
+          5,
+          "0/2/5/5",
+          "67.396",
+          "465.055",
+          "532.451"
+        ],
+        [
+          "compact.v2",
+          3,
+          "0/1/3/3",
+          "66.891",
+          "394.445",
+          "461.337"
+        ]
+      ]
+    }
+  ]
+}
