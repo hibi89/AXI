@@ -1,3 +1,11 @@
+## 2026-12-26 10:32 KST · 모델 고정과 과제별 비교
+
+[Python 3.11 연구용 ZIP](packaging/AXI-f223acf.zip) · [운영 절차](packaging/OFFLINE.md) · [비교표와 근거](reports/51877577274/summary.md) · [자동 시험](https://github.com/hibi89/AXI/actions/runs/51877577274)
+
+S05·S17·S20. 소스 f223acf88f6d9aa05bf6e8eeceae15897b463722, ZIP 보관 85bf000ca78207f4f63224ed0f3f5a35de55dfa7. Windows Server 2022에서 143건 통과, Ubuntu 24.04에서 133건 통과·10건 생략. doctor --model ID의 model_pin으로 다음 실행에서도 모델을 지정한다. 서버의 생성 전후 모델 정보와 응답 이름을 확인한다. Backend40 모델 비교 보고서 paired_vs_B0에 과제별 정오 변화와 실패 포함 비용을 추가했다.
+
+공개 합성 입력과 모의 응답만 사용했다. 실제 모델, GTX 1050 Ti, 실물 USB, 비공개 과제, 장시간 운전과 독립 검수는 미검증이다. 다음은 저장한 비교 기록의 무결성 확인과 재집계, 경험 등록·검증 비용을 포함한 누적 측정이다. 아래는 이전 기록이다.
+
 ## 2026-12-26 10:22 KST · 결과 재사용과 계산식 비용
 
 [연구용 ZIP](packaging/AXI-e5bd051.zip) · [사용법](packaging/OFFLINE.md) · [측정 결과](reports/51876647973/summary.md) · [회귀 시험](https://github.com/hibi89/AXI/actions/runs/51876647973)

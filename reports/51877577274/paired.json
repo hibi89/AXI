@@ -1,0 +1,182 @@
+{
+  "Ubuntu 24.04": {
+    "id": 160389081974,
+    "pairs": {
+      "B1": {
+        "planned": 40,
+        "observed": 40,
+        "missing": 0,
+        "both_pass": 1,
+        "gained": 0,
+        "lost": 0,
+        "both_failed": 39,
+        "fewer_calls_slower": 0,
+        "median_delta_ns": -3090.5,
+        "savings": {
+          "wall_ns": 0.006951242834248496,
+          "calls": 0,
+          "prompt_tokens": null,
+          "eval_tokens": null
+        }
+      },
+      "B2": {
+        "planned": 40,
+        "observed": 40,
+        "missing": 0,
+        "both_pass": 1,
+        "gained": 0,
+        "lost": 0,
+        "both_failed": 39,
+        "fewer_calls_slower": 0,
+        "median_delta_ns": 11666,
+        "savings": {
+          "wall_ns": -0.199250840991365,
+          "calls": 0,
+          "prompt_tokens": null,
+          "eval_tokens": null
+        }
+      },
+      "B3": {
+        "planned": 40,
+        "observed": 40,
+        "missing": 0,
+        "both_pass": 1,
+        "gained": 0,
+        "lost": 0,
+        "both_failed": 39,
+        "fewer_calls_slower": 1,
+        "median_delta_ns": 9814,
+        "savings": {
+          "wall_ns": -0.18761769521948887,
+          "calls": 0.025,
+          "prompt_tokens": null,
+          "eval_tokens": null
+        }
+      },
+      "B4": {
+        "planned": 40,
+        "observed": 40,
+        "missing": 0,
+        "both_pass": 1,
+        "gained": 0,
+        "lost": 0,
+        "both_failed": 39,
+        "fewer_calls_slower": 1,
+        "median_delta_ns": 14693,
+        "savings": {
+          "wall_ns": -0.23808938902642762,
+          "calls": 0.025,
+          "prompt_tokens": null,
+          "eval_tokens": null
+        }
+      },
+      "B5": {
+        "planned": 40,
+        "observed": 40,
+        "missing": 0,
+        "both_pass": 1,
+        "gained": 0,
+        "lost": 0,
+        "both_failed": 39,
+        "fewer_calls_slower": 1,
+        "median_delta_ns": 9207.5,
+        "savings": {
+          "wall_ns": -0.23518829041717415,
+          "calls": 0.025,
+          "prompt_tokens": null,
+          "eval_tokens": null
+        }
+      }
+    }
+  },
+  "Windows Server 2022": {
+    "id": 160389081690,
+    "pairs": {
+      "B1": {
+        "planned": 40,
+        "observed": 40,
+        "missing": 0,
+        "both_pass": 1,
+        "gained": 0,
+        "lost": 0,
+        "both_failed": 39,
+        "fewer_calls_slower": 0,
+        "median_delta_ns": -1350,
+        "savings": {
+          "wall_ns": 0.0033160137778037247,
+          "calls": 0,
+          "prompt_tokens": null,
+          "eval_tokens": null
+        }
+      },
+      "B2": {
+        "planned": 40,
+        "observed": 40,
+        "missing": 0,
+        "both_pass": 1,
+        "gained": 0,
+        "lost": 0,
+        "both_failed": 39,
+        "fewer_calls_slower": 0,
+        "median_delta_ns": 6650,
+        "savings": {
+          "wall_ns": -0.3202405277599393,
+          "calls": 0,
+          "prompt_tokens": null,
+          "eval_tokens": null
+        }
+      },
+      "B3": {
+        "planned": 40,
+        "observed": 40,
+        "missing": 0,
+        "both_pass": 1,
+        "gained": 0,
+        "lost": 0,
+        "both_failed": 39,
+        "fewer_calls_slower": 1,
+        "median_delta_ns": 8100,
+        "savings": {
+          "wall_ns": -0.2725319633370308,
+          "calls": 0.025,
+          "prompt_tokens": null,
+          "eval_tokens": null
+        }
+      },
+      "B4": {
+        "planned": 40,
+        "observed": 40,
+        "missing": 0,
+        "both_pass": 1,
+        "gained": 0,
+        "lost": 0,
+        "both_failed": 39,
+        "fewer_calls_slower": 1,
+        "median_delta_ns": 4800,
+        "savings": {
+          "wall_ns": -0.32730457119504935,
+          "calls": 0.025,
+          "prompt_tokens": null,
+          "eval_tokens": null
+        }
+      },
+      "B5": {
+        "planned": 40,
+        "observed": 40,
+        "missing": 0,
+        "both_pass": 1,
+        "gained": 0,
+        "lost": 0,
+        "both_failed": 39,
+        "fewer_calls_slower": 1,
+        "median_delta_ns": 12100,
+        "savings": {
+          "wall_ns": -0.3340591978515967,
+          "calls": 0.025,
+          "prompt_tokens": null,
+          "eval_tokens": null
+        }
+      }
+    }
+  }
+}
