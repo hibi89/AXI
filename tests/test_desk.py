@@ -36,10 +36,12 @@ class DeskTests(unittest.TestCase):
             desk.buttons["명세 열기"].invoke()
         window.update()
         run = desk.selected()
+        desk.model.insert(0, "absent")
         for button, state in [("일시정지", "PAUSED"), ("계속", "QUEUED"), ("실행", "COMPLETED")]:
             desk.buttons[button].invoke()
             self.pump(window, lambda: desk.pending is None)
             self.assertEqual(report(run)["events"][-1]["state"], state)
+        self.assertEqual(report(run)["events"][-2]["detail"]["selection_reason"], "settlement_rule")
         desk.buttons["결과"].invoke()
         window.update()
         self.assertIn('"total_cents": 150', desk.view.get("1.0", "end"))
@@ -87,6 +89,7 @@ class DeskTests(unittest.TestCase):
         desk.refresh(run)
         try:
             with patch("axi.ui.solve", slow):
+                desk.auto.set(False)
                 desk.buttons["실행"].invoke()
                 self.pump(window, entered.is_set)
                 self.assertTrue(desk.buttons["실행"].instate(["disabled"]))

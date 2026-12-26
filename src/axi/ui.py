@@ -6,7 +6,7 @@ import tkinter as tk
 from pathlib import Path
 from tkinter import filedialog, ttk, messagebox, simpledialog
 
-from .__main__ import solve
+from .__main__ import solve, automatic
 from .node import Container, MAX_SIZE, bounded
 from .registry import search
 from .storage import execute, ledger, report, submit, control, RestoreHold, workspace_authority
@@ -54,7 +54,9 @@ class Desk:
             self.buttons[name] = button
         options = tk.Frame(window, bg=PAPER, padx=18, pady=4)
         options.pack(fill="x")
-        tk.Label(options, text="로컬 모델 ID  ·  비우면 모델 호출 없음", bg=PAPER).pack(side="left")
+        self.auto = tk.BooleanVar(value=True)
+        ttk.Checkbutton(options, text="자동 선택", variable=self.auto).pack(side="left")
+        tk.Label(options, text="모델 ID · 비우면 호출 없음", bg=PAPER).pack(side="left")
         self.model = ttk.Entry(options, width=22)
         self.model.pack(side="left", padx=8)
         for name, action in [("노드 실행", self.node_run), ("노드 복구", lambda: self.node_run(True)),
@@ -203,6 +205,9 @@ class Desk:
         from .model import Ollama
         run = self.selected()
         name = self.model.get().strip()
+        if self.auto.get():
+            self.launch(run, lambda: automatic(run, name))
+            return
         model = Ollama(name) if name else None
         self.launch(run, lambda: execute(run, lambda task: solve(task, model), model))
 
@@ -237,7 +242,14 @@ class Desk:
         if handle.exception():
             self.status.set("실행 중단   ·   " + type(handle.exception()).__name__)
         else:
-            self.status.set(handle.result()["events"][-1]["state"])
+            events = handle.result()["events"]
+            final = events[-1]
+            reason = final["detail"].get("reason") or events[-2]["detail"].get("selection_reason")
+            labels = {"settlement_rule": "정산 규칙", "local_rule": "로컬 규칙",
+                      "approved_expression": "승인된 계산식", "repair_candidate": "대체 후보 · 검증 필요",
+                      "new_candidate": "신규 후보 · 검증 필요", "fallback_unavailable": "모델 서버 연결 불가",
+                      "no_approved_expression_or_model": "승인된 계산식 또는 모델이 필요합니다"}
+            self.status.set(final["state"] + ("   ·   " + labels.get(reason, reason) if reason else ""))
 
     def close(self):
         if self.pending:

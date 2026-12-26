@@ -99,6 +99,10 @@ def _store():
         db.close()
 
 
+class RouteHold(PermissionError):
+    """A local route was unavailable. Persist a reason without fabricating output."""
+
+
 class RestoreHold(PermissionError):
     pass
 
@@ -321,10 +325,12 @@ def _claimed(db, run, solve, model, resume, lock):
             db.execute("BEGIN IMMEDIATE")
             cancelled = current_state(db, run) == "CANCEL_REQUESTED"
             target = "HOLD" if isinstance(exc, (PermissionError, NotImplementedError)) else "FAILED"
-            record(db, run, "CANCELLED" if cancelled else target,
-                   {"reason": str(exc) if isinstance(exc, ModelError) else type(exc).__name__,
-                    "usage": model.history if model else []})
-        if not cancelled:
+            detail = dict(reason=str(exc) if isinstance(exc, (ModelError, RouteHold)) else type(exc).__name__,
+                          usage=model.history if model else [])
+            if isinstance(exc, RouteHold):
+                detail.update(selection="auto.v1", model_calls=len(detail["usage"]))
+            record(db, run, "CANCELLED" if cancelled else target, detail)
+        if not cancelled and not isinstance(exc, RouteHold):
             raise
     return report(run)
 

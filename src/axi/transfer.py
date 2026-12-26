@@ -42,8 +42,9 @@ def export_run(run, include_result=False):
     data = dict(format=FORMAT, run_id=run, task_digest=expected, status=last["state"],
                 events=[dict(state=e["state"], utc=e["utc"]) for e in events],
                 dependencies=dependencies, artifact_sha256=key, result=artifact,
-                metrics=dict(route=metrics.get("route"), elapsed_ns=metrics.get("elapsed_ns"),
-                             calls=metrics.get("model_calls", len(usage) if usage else None),
+                metrics=dict(route=metrics.get("route"), elapsed_ns=metrics.get("elapsed_ns", metrics.get("solve_ns")),
+                             selection_reason=metrics.get("selection_reason"),
+                             calls=metrics.get("model_calls", last["detail"].get("model_calls", len(usage) if usage else None)),
                              tokens=[{k: call.get(k) for k in ("eval_tokens", "prompt_tokens")}
                                      for call in usage],
                              steps=len(metrics.get("steps", []))))

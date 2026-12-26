@@ -29,6 +29,42 @@ def solve(task, model=None, supplied=None):
             {"route": "L1", "model_calls": 0, "check": "contract-only"})
 
 
+def automatic(run_id, fallback=""):
+    """Keep deterministic work independent of model inventory and availability."""
+    from .storage import ledger, RouteHold
+    from .backend import check_contract, apply, compile_plan
+    with ledger() as db:
+        row = db.execute("SELECT spec,hash FROM tasks WHERE id=?", (run_id,)).fetchone()
+        require(row and digest(parse(row[0])) == row[1], "unknown or changed task")
+        family = parse(row[0])["family"]
+    model = Ollama(fallback, limit=1) if fallback and family == "backend.transform" else None
+
+    def choose(task):
+        require(task["family"] == family, "task family changed")
+        if "scratch-write" not in task["approved_capabilities"]:
+            raise RouteHold("missing_write_grant")
+        if family == "backend.settlement":
+            check_contract(task)
+            plan = compile_plan(task["case"])
+            value = apply(task["case"], plan)
+            metrics = dict(route="L1", plan=plan, model_calls=0, decision=value["status"])
+            reason = "settlement_rule"
+        else:
+            try:
+                value, metrics = solve(task, model)
+            except NotImplementedError as exc:
+                raise RouteHold("no_approved_expression_or_model" if family == "backend.transform"
+                                else "unsupported_contract") from exc
+            except ModelError as exc:
+                raise RouteHold("fallback_" + str(exc)) from exc
+            reason = {"L1": "local_rule", "L2": "approved_expression",
+                      "L3": "repair_candidate" if metrics.get("recovery") else "new_candidate"}[metrics["route"]]
+        metrics.update(selection="auto.v1", selection_reason=reason)
+        return value, metrics
+
+    return execute(run_id, choose, model)
+
+
 def main(argv=None):
     cli = argparse.ArgumentParser(prog="axi")
     commands = cli.add_subparsers(dest="command", required=True)
@@ -57,6 +93,8 @@ def main(argv=None):
     run = commands.add_parser("run")
     run.add_argument("run_id")
     method = run.add_mutually_exclusive_group()
+    method.add_argument("--auto", nargs="?", const="", metavar="FALLBACK_MODEL",
+                        help="prefer local rules or approved transforms, optionally allow one model call")
     method.add_argument("--program", type=Path)
     method.add_argument("--model", help="explicit local Ollama model, synthetic data only")
     ctl = commands.add_parser("control")
@@ -225,6 +263,10 @@ def main(argv=None):
                 spec["input_refs"] = [reference(chosen[0], spec["case"]["identity"])]
             result = {"run_id": submit(spec)}
         elif args.command == "run":
+            if args.auto is not None:
+                result = automatic(args.run_id, args.auto)
+                print(json.dumps(result))
+                return 3 if result["events"][-1]["state"] == "HOLD" else 0
             model = Ollama(args.model) if args.model else None
             from .node import bounded
             supplied = parse(bounded(args.program, 8192)) if args.program else None
