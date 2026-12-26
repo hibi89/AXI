@@ -106,3 +106,10 @@ class BoundaryLesson(unittest.TestCase):
     @unittest.skipUnless(sys.platform=="win32","Windows desktop")
     def test_optional_window(self):
         exercise(self,window=True)
+
+    def test_archive_extra(self):
+        exercise(self,("AXI-2529018.zip","efb3c1fae9ecffe99808e675782e548c8f65b8c38b21f2cc30bce8b9fa7e913d"))
+
+    @unittest.skipUnless(sys.platform=="win32","Windows desktop")
+    def test_archive_window(self):
+        exercise(self,("AXI-2529018.zip","efb3c1fae9ecffe99808e675782e548c8f65b8c38b21f2cc30bce8b9fa7e913d"),window=True)
