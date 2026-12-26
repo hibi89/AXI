@@ -829,8 +829,7 @@ def snapshot_create():
                 files=len(manifest["files"]), bytes=sum(row[0] for row in manifest["files"].values()))
 
 
-def snapshot_check(folder, evidence, authority, *, restore=False):
-    from contextlib import closing
+def _verified_snapshot(folder, evidence, authority):
     from .node import bounded
     _directory(folder)
     require({p.name for p in folder.iterdir()} == {"inventory.json", "data"}, "snapshot layout")
@@ -847,8 +846,74 @@ def snapshot_check(folder, evidence, authority, *, restore=False):
     data = folder / "data"
     if _tree(data) != tree:
         raise RestoreHold("snapshot_contents_changed")
+    return tree
+
+
+def _transfer_folder(path):
+    raw = str(path)
+    if raw.startswith(("//", "\\\\")) or ".." in path.parts:
+        raise RestoreHold("unsafe_transfer_path")
+    if os.name == "nt" and (path.drive and not path.is_absolute() or
+                            any(":" in part or part.endswith((".", " ")) for part in path.parts if part != path.anchor)):
+        raise RestoreHold("unsafe_transfer_path")
+    absolute = path.absolute()
+    if os.name == "nt":
+        import ctypes
+        if ctypes.windll.kernel32.GetDriveTypeW(absolute.anchor) not in (2, 3):
+            raise RestoreHold("local_volume_required")
+    for parent in [*reversed(absolute.parents), absolute]:
+        if parent.name.casefold() == ".axi" or parent.name.casefold().startswith("axi-copying-"):
+            raise RestoreHold("unsafe_transfer_path")
+        _directory(parent)
+    return absolute.resolve(strict=True)
+
+
+def snapshot_copy(folder, destination, evidence, authority):
+    """Copy a verified snapshot into a new directory. Never reuse partial output."""
+    import shutil
+    source = _transfer_folder(folder)
+    target = _transfer_folder(destination)
+    if target.is_relative_to(source) or target.is_relative_to(Path(".axi").resolve()):
+        raise RestoreHold("unsafe_transfer_path")
+    for parent in (target, *target.parents):
+        if (parent.name.casefold().startswith("axi-backup-") or
+                (os.path.lexists(parent / "inventory.json") and os.path.lexists(parent / "data"))):
+            raise RestoreHold("destination_inside_backup")
+    expected = _verified_snapshot(source, evidence, authority)
+    required = sum(row[0] for row in expected["files"].values()) + (source/"inventory.json").stat().st_size
+    if shutil.disk_usage(target).free < required:
+        raise RestoreHold("insufficient_space")
+    suffix = uuid.uuid4().hex
+    stage, final = target / ("AXI-copying-" + suffix), target / ("AXI-backup-" + suffix)
+    if os.path.lexists(final):
+        raise RestoreHold("destination_exists")
+    stage.mkdir(mode=0o700)
+    data = stage / "data"
+    data.mkdir(mode=0o700)
+    if _tree(source/"data", data) != expected:
+        raise RestoreHold("transfer_contents_changed")
+    if _copy_checked(source/"inventory.json", stage/"inventory.json")[1] != evidence:
+        raise RestoreHold("snapshot_inventory_changed")
+    snapshot_check(source, evidence, authority)
+    _verified_snapshot(stage, evidence, authority)
+    try:
+        _publish_workspace(stage, final)
+    except RestoreHold as exc:
+        if str(exc) == "workspace_exists":
+            raise RestoreHold("destination_exists") from exc
+        raise
+    snapshot_check(final, evidence, authority)
+    return dict(status="COPIED", folder=final.name, files=len(expected["files"]), bytes=required)
+
+
+def snapshot_check(folder, evidence, authority, *, restore=False):
+    from contextlib import closing
+    if folder.name.casefold().startswith("axi-copying-") or folder.resolve().name.casefold().startswith("axi-copying-"):
+        raise RestoreHold("incomplete_transfer")
+    tree = _verified_snapshot(folder, evidence, authority)
+    data = folder / "data"
     if not restore:
-        return dict(status="VERIFIED", files=len(meta["files"]), evidence=evidence)
+        return dict(status="VERIFIED", files=len(tree["files"]), evidence=evidence)
     root = Path(".axi")
     if os.path.lexists(root):
         raise RestoreHold("workspace_exists")

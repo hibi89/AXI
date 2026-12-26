@@ -122,12 +122,14 @@ def main(argv=None):
     departure = snapshots.add_parser("departure-check")
     departure.add_argument("--evidence", required=True)
     departure.add_argument("--authority", required=True)
-    for action in ("verify", "restore"):
+    for action in ("verify", "restore", "copy"):
         operation = snapshots.add_parser(action)
         operation.add_argument("folder", type=Path)
         operation.add_argument("--evidence", required=True)
         operation.add_argument("--authority", required=True)
-        if action == "restore":
+        if action == "copy":
+            operation.add_argument("--destination", type=Path, required=True)
+        if action in ("restore", "copy"):
             operation.add_argument("--approve", action="store_true", required=True)
     commands.add_parser("authority").add_argument("--enroll-existing", action="store_true")
     restore = commands.add_parser("restore")
@@ -303,10 +305,12 @@ def main(argv=None):
             print(json.dumps(result, ensure_ascii=not sys.stdout.isatty()))
             return 3 if result["status"] == "HOLD" else 0
         if args.command == "snapshot":
-            from .storage import snapshot_create, snapshot_check, departure_check
+            from .storage import snapshot_create, snapshot_check, departure_check, snapshot_copy
             try:
                 if args.snapshot_action == "create":
                     result = snapshot_create()
+                elif args.snapshot_action == "copy":
+                    result = snapshot_copy(args.folder, args.destination, args.evidence, args.authority)
                 elif args.snapshot_action == "departure-check":
                     result = departure_check(args.evidence, args.authority)
                 else:

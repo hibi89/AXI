@@ -513,7 +513,8 @@ class Desk:
         self.transfer_menu = tk.Menu(bar_menu, tearoff=False)
         for label, method in [("권한 확인값 표시", self.authority), ("사본 복원 승인", self.restore),
                               ("구버전 원본 등록", self.enroll), ("백업 만들기", self.backup),
-                              ("백업 대조", self.verify_backup)]:
+                              ("백업 대조", self.verify_backup),
+                              ("백업 복사", self.copy_backup)]:
             self.transfer_menu.add_command(label=label, command=lambda fn=method: self.guard(fn))
         bar_menu.add_cascade(label="작업공간", menu=self.transfer_menu)
         self.review_menu = tk.Menu(bar_menu, tearoff=False)
@@ -591,6 +592,35 @@ class Desk:
             self.show(result)
             self.status.set("백업 완료 · evidence와 authority를 백업 외부에 따로 보관하세요.")
 
+    def copy_backup(self):
+        from .storage import snapshot_copy
+        require(self.pending is None, "active worker")
+        args = backup_inputs(self.window)
+        if not args:
+            return
+        folder, proof, authority = args
+        dest = filedialog.askdirectory(parent=self.window, title="새 백업을 만들 로컬 폴더 선택", mustexist=True)
+        if not dest or not messagebox.askyesno("백업 복사 승인",
+                f"원본  {folder}\n대상  {dest}\n\n암호화되지 않은 새 사본을 만듭니다. "
+                "합성 시험 자료이고 최신 확인값을 따로 보관했나요?",
+                parent=self.window, default="no"):
+            return
+        require(self.pending is None, "active worker")
+        self.status.set("백업 복사와 대조 중입니다. 저장장치를 분리하지 마세요.")
+        self.pending = self.worker.submit(snapshot_copy, folder, Path(dest), proof, authority)
+        self.window.after(150, self.copy_poll)
+
+    def copy_poll(self):
+        if not self.pending.done():
+            self.window.after(150, self.copy_poll)
+            return
+        handle, self.pending = self.pending, None
+        def finish():
+            result = handle.result()
+            self.show(result)
+            self.status.set("복사와 대조 완료 · " + result["folder"])
+        self.guard(finish)
+
     def verify_backup(self):
         require(self.pending is None, "active worker")
         result = backup_dialog(self.window)
@@ -634,6 +664,12 @@ class Desk:
                        "authority_mismatch": "권한이 일치하지 않습니다. 최신 원본과 철회 내역을 확인하세요.",
                        "snapshot_inventory_changed": "백업 목록이 보관한 확인값과 다릅니다.",
                        "snapshot_contents_changed": "백업 파일이 누락되거나 변경되었습니다.",
+                       "insufficient_space": "대상에 여유 공간이 부족합니다.",
+                       "unsafe_transfer_path": "작업공간과 원본 백업 밖의 로컬 폴더를 선택하세요.",
+                       "destination_inside_backup": "기존 백업 밖의 폴더를 선택하세요.",
+                       "incomplete_transfer": "복사가 끝나지 않은 폴더입니다. 원본에서 새로 복사하세요.",
+                       "destination_exists": "같은 이름의 대상이 있어 중지했습니다. 새로 시도하세요.",
+                       "transfer_contents_changed": "복사 중 파일이 바뀌었습니다. 원본을 먼저 확인하세요.",
                        "already_bound": "이미 승인된 작업공간입니다.",
                        "already_enrolled": "이미 등록된 원장입니다. 사본은 복원 승인이 필요합니다."}
             self.status.set("보류   ·   " + reasons.get(str(exc), "작업공간 확인이 필요합니다."))
@@ -1101,8 +1137,7 @@ class ExperienceManager:
             self.status.set("처리 보류   ·   " + type(exc).__name__)
 
 
-def backup_dialog(window, *, restore=False):
-    from .storage import snapshot_check
+def backup_inputs(window):
     folder = filedialog.askdirectory(parent=window, title="AXI 백업 폴더 선택", mustexist=True)
     if not folder:
         return None
@@ -1112,11 +1147,19 @@ def backup_dialog(window, *, restore=False):
     authority = simpledialog.askstring("권한 대조", "신뢰하는 원본의 최신 권한 확인값 (authority)", parent=window)
     if not authority:
         return None
+    return Path(folder), proof.strip(), authority.strip()
+
+
+def backup_dialog(window, *, restore=False):
+    from .storage import snapshot_check
+    args = backup_inputs(window)
+    if not args:
+        return None
     if restore and not messagebox.askyesno("백업 복원",
             f"{Path.cwd()}에 작업공간을 복원합니다. 권한이 최신이며 원본 사용을 중단했나요?",
             parent=window, default="no"):
         return None
-    return snapshot_check(Path(folder), proof.strip(), authority.strip(), restore=restore)
+    return snapshot_check(*args, restore=restore)
 
 
 def start(*, restore=False):
