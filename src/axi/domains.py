@@ -253,47 +253,60 @@ def solve_domain(task):
 
 def research_review(run):
     """Replay a v2 decision from the submitted task without fetching source URLs."""
+    return _research_reviews(run)[0]
+
+
+def _research_reviews(*runs):
+    """Use one consistent ledger snapshot for both sides of a comparison."""
     from pathlib import Path
     import re
-    import stat
-    from .storage import checked_spec, ledger, matches
-    from .task import canonical, digest, parse
+    from .storage import ledger
 
-    require(type(run) is str and re.fullmatch("[0-9a-f]{32}", run), "run id")
+    for run in runs:
+        require(type(run) is str and re.fullmatch("[0-9a-f]{32}", run), "run id")
     root = Path(".axi")
     require((root/"store.sqlite").is_file(), "workspace required")
     with ledger() as db:
         db.execute("PRAGMA query_only=ON")
         db.execute("BEGIN")
-        task, checksum = checked_spec(db, run)
-        require(task["family"] == "research.evidence" and task["evaluator_version"] == "research.evidence.v2"
-                and task["approved_capabilities"] == ["scratch-write"], "research v2 required")
-        rows = db.execute("SELECT state,detail FROM receipts WHERE id=? ORDER BY seq DESC LIMIT 4",
-                          (run,)).fetchall()
-        require(len(rows) == 4 and [s for s,_ in rows[1:]] == ["EVALUATING","RUNNING","PRECHECK"],
-                "no finished research result")
-        result, expected = solve_domain(task)
-        status = "HOLD" if result["status"] == "HOLD" else "COMPLETED"
-        final, metrics, running, precheck = [parse(raw) for _,raw in rows]
-        require(rows[0][0] == status and type(final) is dict and type(metrics) is dict
-                and running == {"package": None} and precheck == {"policy":"synthetic-v1"},
-                "research state mismatch")
-        elapsed = metrics.pop("solve_ns", None)
-        auto = dict(expected, selection="auto.v1", selection_reason="local_rule")
-        require(type(elapsed) is int and elapsed >= 0 and canonical(metrics) in
-                (canonical(expected), canonical(auto)), "unexpected research route")
-        sha = digest(result)
-        path = task["output_schema"]["path"]
-        require(final.get("artifact") == sha and final.get("path") == path, "result mismatch")
-        raw = canonical(result).encode()
-        for file in (root/"objects"/sha, root/"workspaces"/run/path):
-            for parent in file.parents:
-                if parent == Path("."):
-                    break
-                info = parent.lstat()
-                require(stat.S_ISDIR(info.st_mode) and not getattr(info,"st_file_attributes",0) & 1024,
-                        "invalid research directory")
-            require(matches(file, raw), "research file changed")
+        return [_replay_research(db, root, run) for run in runs]
+
+
+def _replay_research(db, root, run):
+    from pathlib import Path
+    import stat
+    from .storage import checked_spec, matches
+    from .task import canonical, digest, parse
+
+    task, checksum = checked_spec(db, run)
+    require(task["family"] == "research.evidence" and task["evaluator_version"] == "research.evidence.v2"
+            and task["approved_capabilities"] == ["scratch-write"], "research v2 required")
+    rows = db.execute("SELECT state,detail FROM receipts WHERE id=? ORDER BY seq DESC LIMIT 4",
+                      (run,)).fetchall()
+    require(len(rows) == 4 and [s for s,_ in rows[1:]] == ["EVALUATING","RUNNING","PRECHECK"],
+            "no finished research result")
+    result, expected = solve_domain(task)
+    status = "HOLD" if result["status"] == "HOLD" else "COMPLETED"
+    final, metrics, running, precheck = [parse(raw) for _,raw in rows]
+    require(rows[0][0] == status and type(final) is dict and type(metrics) is dict
+            and running == {"package": None} and precheck == {"policy":"synthetic-v1"},
+            "research state mismatch")
+    elapsed = metrics.pop("solve_ns", None)
+    auto = dict(expected, selection="auto.v1", selection_reason="local_rule")
+    require(type(elapsed) is int and elapsed >= 0 and canonical(metrics) in
+            (canonical(expected), canonical(auto)), "unexpected research route")
+    sha = digest(result)
+    path = task["output_schema"]["path"]
+    require(final.get("artifact") == sha and final.get("path") == path, "result mismatch")
+    raw = canonical(result).encode()
+    for file in (root/"objects"/sha, root/"workspaces"/run/path):
+        for parent in file.parents:
+            if parent == Path("."):
+                break
+            info = parent.lstat()
+            require(stat.S_ISDIR(info.st_mode) and not getattr(info,"st_file_attributes",0) & 1024,
+                    "invalid research directory")
+        require(matches(file, raw), "research file changed")
     return dict(run_id=run, state=status, task_digest=checksum, artifact=sha,
                 summary=_review_text(result), result=result)
 
@@ -354,7 +367,7 @@ def _research_index(result):
 def compare_research(before, after):
     """Compare only two independently replayed decisions for the same question."""
     require(before != after, "select two different runs")
-    left, right = research_review(before), research_review(after)
+    left, right = _research_reviews(before, after)
     a, b = left["result"], right["result"]
     require(a["target"] == b["target"] and a["current"] == b["current"], "different research targets")
     start, end = (date.fromisoformat(r["as_of"]) for r in (a, b))
