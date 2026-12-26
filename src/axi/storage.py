@@ -240,6 +240,77 @@ def submit(spec):
         return _enqueue(db, spec)
 
 
+def _first_receipt(db, run):
+    return parse(db.execute("SELECT detail FROM receipts WHERE id=? ORDER BY seq LIMIT 1",
+                            (run,)).fetchone()[0])
+
+
+def _held_origin(db, source):
+    task, checksum = checked_spec(db, source)
+    last = db.execute("SELECT seq,state,detail FROM receipts WHERE id=? ORDER BY seq DESC LIMIT 1",
+                      (source,)).fetchone()
+    require(last and last[1] == "HOLD", "held run required")
+    return task, checksum, last[0], parse(last[2])
+
+
+def _retry_candidate(db, source, approve=None):
+    from .transform import _lookup, retry_plan
+    task, checksum, seq, detail = _held_origin(db, source)
+    original = _first_receipt(db, source)
+    if "retry_source" in original:
+        return dict(status="HOLD", reason="use_original", source=original["retry_source"])
+    if task["family"] != "backend.transform" or "artifact" in detail:
+        return dict(status="HOLD", reason="review_input")
+    if "scratch-write" not in task["approved_capabilities"]:
+        return dict(status="HOLD", reason="missing_write_grant")
+    reason = detail.get("reason")
+    if not (detail.get("selection") == "auto.v1" and isinstance(reason, str)
+            and (reason == "no_approved_expression_or_model" or reason.startswith("fallback_"))):
+        return dict(status="HOLD", reason="review_input")
+    previous = 0
+    pattern = '%"retry_source":"' + source + '"%'
+    for child, raw in db.execute("SELECT id,detail FROM receipts WHERE state='QUEUED' "
+                                 "AND detail LIKE ? ORDER BY seq DESC", (pattern,)):
+        if parse(raw).get("retry_source") != source:
+            continue
+        require(checked_spec(db, child)[1] == checksum, "linked task changed")
+        last, state = db.execute("SELECT seq,state FROM receipts WHERE id=? ORDER BY seq DESC LIMIT 1",
+                                 (child,)).fetchone()
+        previous = max(previous, last)
+        if state not in ("FAILED", "HOLD", "CANCELLED"):
+            return dict(status="EXISTING", run_id=child, state=state)
+    if not db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='active'").fetchone():
+        return dict(status="HOLD", reason="not_promoted")
+    body, activation, hit = _lookup(db, task, True)
+    if body is None:
+        return dict(status="HOLD", reason="not_promoted")
+    plan = retry_plan(body, activation, hit)
+    token = digest(["retry.v1", _binding(db), source, seq, checksum, previous, plan])
+    if approve is None:
+        return dict(status="READY", source=source, plan=plan, evidence=token)
+    if approve != token:
+        return dict(status="HOLD", reason="refresh_required")
+    run = _enqueue(db, task, retry_source=source, retry_seq=seq, retry_plan=plan, evidence=token)
+    return dict(status="QUEUED", source=source, run_id=run, plan=plan)
+
+
+def retry_held(source, *, approve=None):
+    require(type(source) is str and len(source) == 32 and all(c in "0123456789abcdef" for c in source),
+            "invalid run")
+    if approve is None:
+        from .audit import _inspect
+        return _inspect(lambda db, root: _retry_candidate(db, source))
+    require(type(approve) is str and len(approve) == 64, "retry evidence")
+    with ledger() as db:
+        db.execute("BEGIN IMMEDIATE")
+        return _retry_candidate(db, source, approve)
+
+
+def _retry_parent(db, origin, checksum):
+    _, expected, seq, _ = _held_origin(db, origin["retry_source"])
+    require(expected == checksum and seq == origin["retry_seq"], "retry source changed")
+
+
 def _workflow_source(db, parent):
     from .domains import solve_domain
     from .node import bounded
@@ -388,6 +459,10 @@ def _claimed(db, run, solve, model, resume, lock, select_model):
         task, checksum = checked_spec(db, run)
         state = db.execute("SELECT state FROM receipts WHERE id=? ORDER BY seq DESC LIMIT 1",
                            (run,)).fetchone()[0]
+        retry = _first_receipt(db, run) if task["family"] == "backend.transform" else {}
+        if "retry_source" in retry:
+            require(select_model is not None, "use automatic mode for approved retry")
+            _retry_parent(db, retry, checksum)
         if task["family"] == "workflow.events":
             check_workflow_link(db, run, task)
         pipeline = task["family"] == "backend.pipeline"
@@ -416,7 +491,7 @@ def _claimed(db, run, solve, model, resume, lock, select_model):
         else:
             root.mkdir(mode=0o700)
         from .assets import authorize, materialize
-        if select_model is not None:
+        if select_model is not None and "retry_source" not in retry:
             model = select_model(task["family"])
         if model is not None and task["input_refs"]:
             raise PermissionError("asset not approved for model input")
@@ -424,7 +499,13 @@ def _claimed(db, run, solve, model, resume, lock, select_model):
             gate(db, run)
             prepared, asset_lock = materialize(db, task)
         before = time.perf_counter_ns()
-        result, metrics = solve(prepared, model, db) if select_model is not None else solve(prepared)
+        if "retry_source" in retry:
+            from .transform import run as transform_run
+            result, metrics = transform_run(prepared, automatic=True, connection=db,
+                                            expected_plan=retry["retry_plan"])
+            metrics.update(selection="auto.v1", selection_reason="approved_retry")
+        else:
+            result, metrics = solve(prepared, model, db) if select_model is not None else solve(prepared)
         intermediates = metrics.pop("_pipeline_values", None)
         metrics["solve_ns"] = time.perf_counter_ns() - before
         if asset_lock:
@@ -435,6 +516,11 @@ def _claimed(db, run, solve, model, resume, lock, select_model):
         with db:
             db.execute("BEGIN IMMEDIATE")
             require(checked_spec(db, run)[1] == checksum, "submission changed during execution")
+            if "retry_source" in retry:
+                _retry_parent(db, retry, checksum)
+                from .transform import _lookup, retry_plan
+                if retry_plan(*_lookup(db, task, True)) != retry["retry_plan"]:
+                    raise RouteHold("retry_plan_changed")
             if task["family"] == "workflow.events":
                 check_workflow_link(db, run, task)
             if asset_lock:

@@ -176,7 +176,16 @@ def propose(t, model, failure=None):
     return source, origin
 
 
-def run(t, model=None, supplied=None, approved=None, *, automatic=False, connection=None):
+def retry_plan(body, seq, hit):
+    if body is None:
+        return None
+    return dict(node=body["node"], version=body["version"], activation=seq, digest=digest(body),
+                route="L0" if hit else "L2", review=hit[1]["review"] if hit else None,
+                artifact=hit[1]["artifact"] if hit else None)
+
+
+def run(t, model=None, supplied=None, approved=None, *, automatic=False, connection=None,
+        expected_plan=None):
     node, binding = contract(t)
     start = time.perf_counter_ns()
     body = approved
@@ -184,6 +193,9 @@ def run(t, model=None, supplied=None, approved=None, *, automatic=False, connect
     if automatic:
         require(approved is None and supplied is None, "explicit override")
         body, seq, hit = lookup(t, automatic=True, connection=connection)
+        if expected_plan is not None and (model is not None or retry_plan(body, seq, hit) != expected_plan):
+            from .storage import RouteHold
+            raise RouteHold("retry_plan_changed")
         if hit is not None:
             result, proof = hit
             return result, dict(route="L0", model_calls=0, usage=[], node=node, version=body["version"],

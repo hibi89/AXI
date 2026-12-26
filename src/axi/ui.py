@@ -116,6 +116,7 @@ class Desk:
         bar_menu.add_command(label="업무 이벤트 추가", command=lambda: self.guard(self.follow_workflow))
         bar_menu.add_command(label="Python 검토", command=lambda: self.guard(self.queue_review))
         bar_menu.add_command(label="실행 현황", command=lambda: self.guard(self.activity))
+        bar_menu.add_command(label="보류 재확인", command=lambda: self.guard(self.retry_held))
         window.configure(menu=bar_menu)
         self.guard(self.refresh)
 
@@ -442,6 +443,39 @@ class Desk:
         if path:
             self.show(Container(bounded(Path(path), MAX_SIZE)).entries)
 
+    def retry_held(self):
+        from .storage import retry_held
+        source = self.selected()
+        result = retry_held(source)
+        if result["status"] == "READY":
+            self.show(result)
+            plan = result["plan"]
+            route = "확인된 결과 재사용" if plan["route"] == "L0" else "승인 계산식 실행"
+            if not messagebox.askyesno("보류 작업 재접수",
+                    f"{source[:8]} · {route} · 버전 {plan['version']}\n"
+                    "원본을 유지하고 같은 입력으로 새 대기 작업을 만들까요? 모델은 호출하지 않습니다.",
+                    parent=self.window, default="no"):
+                self.status.set("재접수 취소 · 원본 유지")
+                return
+            result = retry_held(source, approve=result["evidence"])
+        if result["status"] in ("QUEUED", "EXISTING"):
+            self.refresh(result["run_id"])
+            if result["status"] == "QUEUED":
+                self.auto.set(True)
+                self.status.set("재접수 완료 · 자동 선택으로 실행하세요. 모델은 호출하지 않습니다.")
+            else:
+                self.status.set("이미 연결된 작업이 있습니다. 선택된 작업의 상태를 확인하세요.")
+        else:
+            reasons = {"not_promoted": "호환되는 승인 계산식이 없습니다.",
+                       "missing_write_grant": "원본에 쓰기 권한이 없습니다.",
+                       "use_original": "처음 보류된 원본을 선택하세요.",
+                       "review_input": "입력과 보류 원인을 검토하세요.",
+                       "refresh_required": "승인 조건이 변경됐습니다. 다시 확인하세요."}
+            if result.get("reason") == "use_original":
+                self.refresh(result["source"])
+            self.status.set("보류 유지 · " + reasons.get(result.get("reason"), "작업공간을 확인하세요."))
+        self.show(result)
+
     def activity(self):
         self.activity_panel = ActivityPanel(self)
 
@@ -631,7 +665,7 @@ class ActivityPanel:
               "UNVERIFIED": "검수 필요", "QUEUED": "대기", "RUNNING": "실행 중", "PAUSED": "정지",
               "CANCEL_REQUESTED": "취소 요청", "PAUSE_REQUESTED": "정지 요청", "SUSPENDED": "정지 중",
               "EVALUATING": "평가 중", "PRECHECK": "사전 검사"}
-    reasons = {"missing_write_grant": "쓰기 권한 없음", "no_approved_expression_or_model": "승인 계산식·모델 없음",
+    reasons = {"retry_plan_changed": "재접수 승인 변경", "missing_write_grant": "쓰기 권한 없음", "no_approved_expression_or_model": "승인 계산식·모델 없음",
                "expired": "자료 만료", "disputed": "자료 충돌", "expired_and_disputed": "자료 만료 및 충돌",
                "settlement_conflict": "정산 금액 충돌", "record_mismatch": "명세·기록·결과물 확인 필요",
                "other": "원본 기록 확인", "unsupported_contract": "지원하지 않는 명세"}
