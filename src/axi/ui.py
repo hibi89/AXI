@@ -65,13 +65,26 @@ class Desk:
             self.buttons[name].pack(side="left", padx=3)
         split = ttk.Panedwindow(window, orient="horizontal")
         split.pack(fill="both", expand=True, padx=18)
-        self.queue = ttk.Treeview(split, columns=("family", "state"), show="headings", selectmode="browse")
+        pane = ttk.Frame(split)
+        nav = ttk.Frame(pane, padding=(0, 4))
+        nav.pack(side="bottom", fill="x")
+        self.newer = ttk.Button(nav, text="이전", command=lambda: self.guard(lambda: self.turn(-1)))
+        self.older = ttk.Button(nav, text="다음", command=lambda: self.guard(lambda: self.turn(1)))
+        self.newer.pack(side="left")
+        self.older.pack(side="right")
+        self.page_label = ttk.Label(nav, anchor="center")
+        self.page_label.pack(fill="x", expand=True)
+        self.queue = ttk.Treeview(pane, columns=("family", "state"), show="headings", selectmode="browse")
         self.queue.heading("family", text="작업")
         self.queue.heading("state", text="상태")
         self.queue.column("family", width=195)
         self.queue.column("state", width=165)
         self.queue.bind("<<TreeviewSelect>>", lambda _: self.guard(self.detail) if self.queue.selection() else None)
-        split.add(self.queue, weight=2)
+        scroll = ttk.Scrollbar(pane, orient="vertical", command=self.queue.yview)
+        scroll.pack(side="right", fill="y")
+        self.queue.configure(yscrollcommand=scroll.set)
+        self.queue.pack(fill="both", expand=True)
+        split.add(pane, weight=2)
         self.view = tk.Text(split, bg="white", fg=INK, padx=18, pady=14, wrap="word",
                             font=("Consolas", 11), borderwidth=0, state="disabled")
         split.add(self.view, weight=3)
@@ -176,15 +189,43 @@ class Desk:
         return self.queue.selection()[0]
 
     def refresh(self, select=None):
-        self.queue.delete(*self.queue.get_children())
+        self.pages = [None]
+        self.snapshot = None
+        self.load_page(select)
+
+    def turn(self, direction):
+        if direction > 0 and self.after_page is not None:
+            self.pages.append(self.after_page)
+        elif direction < 0 and len(self.pages) > 1:
+            self.pages.pop()
+        else:
+            return
+        self.load_page()
+
+    def load_page(self, select=None):
+        from .storage import queue_page
         with ledger() as db:
-            rows = db.execute("SELECT t.id,t.spec,r.state FROM tasks t JOIN receipts r ON "
-                              "r.seq=(SELECT max(seq) FROM receipts WHERE id=t.id) ORDER BY r.seq DESC")
-            for run, spec, state in rows:
-                self.queue.insert("", "end", iid=run, values=(parse(spec)["family"], state))
-        if select:
+            result = queue_page(db, self.pages[-1], self.snapshot)
+            rows = result["items"]
+            if select and not any(x["run_id"] == select for x in rows):
+                task = db.execute("SELECT spec FROM tasks WHERE id=?", (select,)).fetchone()
+                state = db.execute("SELECT state FROM receipts WHERE id=? ORDER BY seq DESC LIMIT 1",
+                                   (select,)).fetchone()
+                if task and state:
+                    rows.insert(0, dict(run_id=select, family=parse(task[0])["family"], state=state[0]))
+        self.snapshot, self.after_page = result["snapshot"], result["next_before"]
+        self.newer.state(["!disabled" if len(self.pages)>1 else "disabled"])
+        self.older.state(["!disabled" if self.after_page is not None else "disabled"])
+        self.page_label.configure(text=f"{len(self.pages)}쪽 · 새로고침 시 갱신")
+        self.queue.delete(*self.queue.get_children())
+        for item in rows:
+            self.queue.insert("", "end", iid=item["run_id"], values=(item["family"], item["state"]))
+        self.queue.yview_moveto(0)
+        if select and self.queue.exists(select):
             self.queue.selection_set(select)
             self.detail()
+        else:
+            self.show({})
 
     def detail(self):
         run = self.selected()

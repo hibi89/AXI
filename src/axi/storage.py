@@ -165,6 +165,7 @@ def check_workspace(db):
 def ledger():
     with _store() as db:
         check_workspace(db)
+        db.execute("CREATE INDEX IF NOT EXISTS receipt_run_seq ON receipts(id,seq)")
         yield db
 
 
@@ -209,6 +210,27 @@ def submit(spec):
         db.execute("INSERT INTO tasks VALUES(?,?,?)", (run, canonical(spec), digest(spec)))
         record(db, run, "QUEUED", {"task_digest": digest(spec)})
     return run
+
+
+def queue_page(db, before=None, snapshot=None, limit=50):
+    """Page by most recent activity as of the same receipt across all pages."""
+    require(type(limit) is int and 1 <= limit <= 100, "queue size")
+    ceiling = db.execute("SELECT coalesce(max(seq),0) FROM receipts").fetchone()[0]
+    if snapshot is None:
+        snapshot = ceiling
+    if before is None:
+        before = snapshot
+    require(type(snapshot) is int and type(before) is int and 0 <= before <= snapshot <= ceiling,
+            "queue cursor")
+    rows = db.execute("""
+        SELECT r.seq,r.id,r.state,t.spec FROM receipts r
+        JOIN tasks t ON t.id=r.id
+        WHERE r.seq<=? AND r.seq=(SELECT max(x.seq) FROM receipts x WHERE x.id=r.id AND x.seq<=?)
+        ORDER BY r.seq DESC LIMIT ?
+    """, (before, snapshot, limit+1)).fetchall()
+    return dict(snapshot=snapshot, next_before=rows[limit][0] if len(rows)>limit else None,
+                items=[dict(seq=seq, run_id=run, state=state, family=parse(raw)["family"])
+                       for seq,run,state,raw in rows[:limit]])
 
 
 def report(run):

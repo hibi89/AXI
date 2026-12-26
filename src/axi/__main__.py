@@ -106,6 +106,10 @@ def main(argv=None):
     ctl = commands.add_parser("control")
     ctl.add_argument("action", choices=["pause", "resume", "cancel"])
     ctl.add_argument("run_id")
+    queue = commands.add_parser("queue")
+    queue.add_argument("--limit", type=int, default=50)
+    queue.add_argument("--before", type=int)
+    queue.add_argument("--snapshot", type=int)
     commands.add_parser("report").add_argument("--run", dest="run_id", required=True)
     prepare = commands.add_parser("prepare-pipeline")
     prepare.add_argument("file", type=Path)
@@ -174,6 +178,11 @@ def main(argv=None):
             result = (workspace_authority(enroll=args.enroll_existing) if args.command == "authority"
                       else workspace_authority(expected=args.authority))
             print(json.dumps(result))
+            return 0
+        if args.command == "queue":
+            from .storage import ledger, queue_page
+            with ledger() as db:
+                print(json.dumps(queue_page(db, args.before, args.snapshot, args.limit)))
             return 0
         if args.command == "prepare-pipeline":
             from .graph import prepare_pipeline
