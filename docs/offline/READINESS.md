@@ -1,6 +1,6 @@
 # 통신이 끊기기 전 확인할 것
 
-[연구용 ZIP](../../packaging/AXI-a55352b.zip)과 [현재 인수 조건](ACCEPTANCE.md) · [실행 비용 재검사](../../reports/51908235504/summary.md) · [AXNODE 대조 시험](../../reports/51906594146/summary.md) · [복사 중단 시험](../../reports/51905504071/summary.md) · [왕복 시험](../../reports/51904548130/summary.md) · [통합 점검 시험](../../reports/51903438361/summary.md) · [모델 조회 시험](../../reports/51902524088/summary.md) · [대화 점검 시험](../../reports/51901574236/summary.md) · [대화 시험](../../reports/51899851116/summary.md) · [문서 재확인 시험](../../reports/51898898185/summary.md) · [항목 검색 시험](../../reports/51897613969/summary.md) · [단절 점검 시험](../../reports/51896547495/summary.md)
+[연구용 ZIP](../../packaging/AXI-bd40bb7.zip)과 [현재 인수 조건](ACCEPTANCE.md) · [승인 이력 변경 시험](../../reports/51909726018/summary.md) · [실행 비용 재검사](../../reports/51908235504/summary.md) · [AXNODE 대조 시험](../../reports/51906594146/summary.md) · [복사 중단 시험](../../reports/51905504071/summary.md) · [왕복 시험](../../reports/51904548130/summary.md) · [통합 점검 시험](../../reports/51903438361/summary.md) · [모델 조회 시험](../../reports/51902524088/summary.md) · [대화 점검 시험](../../reports/51901574236/summary.md) · [대화 시험](../../reports/51899851116/summary.md) · [문서 재확인 시험](../../reports/51898898185/summary.md) · [항목 검색 시험](../../reports/51897613969/summary.md) · [단절 점검 시험](../../reports/51896547495/summary.md)
 
 현재 패키지는 Windows용 Python 3.11과 tkinter가 준비된 PC에서 사용한다. ZIP에 Python, Ollama, 모델 파일은 포함하지 않는다. 모델을 사용하지 않는 계산과 검색은 모델 서버가 없어도 실행할 수 있다.
 

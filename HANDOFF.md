@@ -1,3 +1,15 @@
+## 2026-12-26 15:41 KST · S09·S12·S13·S14·S16·S20 · 연결된 계산의 재사용 범위
+
+[시험 결과](reports/51909893339/summary.md) · [Actions](https://github.com/hibi89/AXI/actions/runs/51909893339) · [Windows용 Python 3.11 ZIP](packaging/AXI-bd40bb7.zip)
+
+시험 커밋 11f381fe48cb64a3e4e30138ff11d2237553104e. windows-2022 328건 통과·1건 생략, ubuntu-24.04 298건 통과·31건 생략. 승인 교체 후 원래 버전으로 복귀한 노드와 그 결과에 의존하는 단계만 다시 계산했다. 세 경우 모두 최종 값은 38이고 모델 호출은 0건이었다. 결과 저장 직전과 강제 종료 후 재개 시에도 변경된 승인으로 작업을 이어가지 않았다. 다음에는 외부 연결 없이 로컬 모델이 중단될 때 출처 확인과 원문 열람이 계속 가능한지 확인한다. 실기기 인수와 실제 모델 품질 평가는 별도다.
+
+## 2026-12-26 15:41 KST · S09·S12·S13·S14·S16·S20 · 실행 중 AXNODE 승인 교체 및 복귀
+
+[Windows용 Python 3.11 ZIP](packaging/AXI-bd40bb7.zip) · [결함과 재검사](reports/51909726018/summary.md) · [Actions](https://github.com/hibi89/AXI/actions/runs/51909726018)
+
+소스 bd40bb721d1ff0eaa8d929852e6f954e97d89597, ZIP 7a51f66b8739ab514842408d598e45dbf5c2965b, 최종 시험 a1730548c70cc64430d48b1d77d1f619318c67f1. windows-2022 325건 통과·1건 생략, ubuntu-24.04 295건 통과·31건 생략. 실행 중 승인 순번이 달라진 정산과 장바구니 작업은 결과를 쓰기 전에 보류한다. 중단한 실행의 승인 순번을 알 수 없는 구버전 기록은 재개를 보류하므로 새 작업으로 접수해야 한다. 다음 검사는 여러 노드를 연결한 작업에서 승인 변경이 후속 계산에 미치는 영향이다. 물리적 망 분리, 실제 모델, GTX 1050 Ti 및 USB 실기기 검사는 남아 있다.
+
 ## 2026-12-26 15:24 KST · S12·S13·S16·S17·S20 · AXNODE 승인 조회 원장 연결 재사용
 
 [Windows용 Python 3.11 ZIP](packaging/AXI-a55352b.zip) · [최초 비교](reports/51907288337/summary.md) · [재검증](reports/51908235504/summary.md) · [Actions](https://github.com/hibi89/AXI/actions/runs/51908235504)

@@ -1,0 +1,166 @@
+{
+  "run": 51909893339,
+  "commit": "11f381fe48cb64a3e4e30138ff11d2237553104e",
+  "samples": [
+    {
+      "id": 160492508172,
+      "runner": "windows-2022",
+      "tests": 329,
+      "seconds": 368.748,
+      "skipped": 1,
+      "passed": 328,
+      "activation": [
+        {
+          "label": "settlement",
+          "state": "HOLD",
+          "published": false,
+          "version": 1,
+          "same_hash": true,
+          "seq": [
+            3,
+            9
+          ]
+        },
+        {
+          "label": "cart",
+          "state": "HOLD",
+          "published": false,
+          "version": 1,
+          "same_hash": true,
+          "seq": [
+            3,
+            9
+          ]
+        }
+      ],
+      "checkpoint": [
+        {
+          "before": 5,
+          "after": 0,
+          "again": 5,
+          "resume": "node_activation_changed"
+        }
+      ],
+      "packaged": [
+        {
+          "cart": {
+            "state": "HOLD",
+            "fresh": "COMPLETED"
+          },
+          "settlement": "HOLD",
+          "exit": 61,
+          "reused": [
+            0,
+            5
+          ],
+          "reason": "node_activation_changed"
+        }
+      ],
+      "sameZip": true,
+      "scope": [
+        {
+          "changed": "goods",
+          "reused": [
+            "fee"
+          ],
+          "repeat": 3
+        },
+        {
+          "changed": "fee",
+          "reused": [
+            "goods"
+          ],
+          "repeat": 3
+        },
+        {
+          "changed": "finish",
+          "reused": [
+            "fee",
+            "goods"
+          ],
+          "repeat": 3
+        }
+      ]
+    },
+    {
+      "id": 160492508443,
+      "runner": "ubuntu-24.04",
+      "tests": 329,
+      "seconds": 108.681,
+      "skipped": 31,
+      "passed": 298,
+      "activation": [
+        {
+          "label": "settlement",
+          "state": "HOLD",
+          "published": false,
+          "version": 1,
+          "same_hash": true,
+          "seq": [
+            3,
+            9
+          ]
+        },
+        {
+          "label": "cart",
+          "state": "HOLD",
+          "published": false,
+          "version": 1,
+          "same_hash": true,
+          "seq": [
+            3,
+            9
+          ]
+        }
+      ],
+      "checkpoint": [
+        {
+          "before": 5,
+          "after": 0,
+          "again": 5,
+          "resume": "node_activation_changed"
+        }
+      ],
+      "packaged": [
+        {
+          "cart": {
+            "state": "HOLD",
+            "fresh": "COMPLETED"
+          },
+          "settlement": "HOLD",
+          "exit": 61,
+          "reused": [
+            0,
+            5
+          ],
+          "reason": "node_activation_changed"
+        }
+      ],
+      "sameZip": true,
+      "scope": [
+        {
+          "changed": "goods",
+          "reused": [
+            "fee"
+          ],
+          "repeat": 3
+        },
+        {
+          "changed": "fee",
+          "reused": [
+            "goods"
+          ],
+          "repeat": 3
+        },
+        {
+          "changed": "finish",
+          "reused": [
+            "fee",
+            "goods"
+          ],
+          "repeat": 3
+        }
+      ]
+    }
+  ]
+}
