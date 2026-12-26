@@ -17,6 +17,100 @@ PAPER = "#f3f5f7"
 TEAL = "#00655b"
 
 
+
+class OfflineQuestions:
+    def __init__(self, desk):
+        self.desk = desk
+        self.files = ()
+        self.pending = None
+        win = self.win = tk.Toplevel(desk.window)
+        win.title("AXI   /   오프라인 질문")
+        win.geometry("780x600")
+        win.minsize(620, 450)
+        box = ttk.Frame(win, padding=18)
+        box.pack(fill="both", expand=True)
+        ttk.Label(box, text="오프라인 질문", font=("Segoe UI", 16, "bold")).pack(anchor="w")
+        ttk.Label(box, text="모델을 비우면 선택한 문서의 원문만 찾습니다. 질문 기록은 AXI에 저장하지 않습니다.").pack(anchor="w", pady=6)
+        row = ttk.Frame(box)
+        row.pack(fill="x")
+        self.choose = ttk.Button(row, text="문서 선택", command=self.select)
+        self.choose.pack(side="left")
+        self.clear = ttk.Button(row, text="선택 해제", command=lambda: self.attach(()))
+        self.clear.pack(side="left", padx=4)
+        ttk.Label(row, text="로컬 Ollama 모델 ID").pack(side="left", padx=6)
+        self.model = ttk.Entry(row)
+        self.model.pack(side="left", expand=True, fill="x")
+        self.names = tk.StringVar(value="선택한 문서 없음")
+        ttk.Label(box, textvariable=self.names, wraplength=550).pack(anchor="w", pady=6)
+        self.question = tk.Text(box, height=4, wrap="word", font=("Segoe UI", 11))
+        self.question.pack(fill="x")
+        self.question.focus_set()
+        self.ask = ttk.Button(box, text="질문하기", command=self.send)
+        self.ask.pack(anchor="e", pady=8)
+        from tkinter.scrolledtext import ScrolledText
+        self.out = ScrolledText(box, wrap="word", font=("Segoe UI", 11), state="disabled")
+        self.out.pack(fill="both", expand=True)
+
+    def attach(self, files):
+        self.files = files
+        self.names.set(" · ".join(Path(f).name for f in files) or "선택한 문서 없음")
+
+    def select(self):
+        paths = filedialog.askopenfilenames(parent=self.win, title="미리 준비한 로컬 문서 선택",
+                                             filetypes=[("UTF-8", "*.txt *.md")])
+        if paths:
+            self.attach(paths)
+
+    def show(self, text):
+        self.out.configure(state="normal")
+        self.out.delete("1.0", "end")
+        self.out.insert("end", text)
+        self.out.configure(state="disabled")
+
+    def send(self):
+        from .model import offline_ask
+        question = self.question.get("1.0", "end-1c").strip()
+        model = self.model.get().strip()
+        if not question or len(question) > 2048 or len(self.files) > 8:
+            self.show("질문은 1~2048자, 문서는 최대 8개입니다.")
+            return
+        if model and not messagebox.askyesno("이 PC의 모델 사용",
+                "질문과 일치하는 발췌를 이 PC의 Ollama에 보냅니다. 로컬 전용 설정을 확인했나요?",
+                parent=self.win, default="no"):
+            return
+        self.show("처리 중…")
+        for w in (self.ask, self.choose, self.clear, self.question, self.model):
+            w.configure(state="disabled")
+        self.pending = self.desk.worker.submit(offline_ask, question, self.files, model)
+        self.win.after(80, self.poll)
+
+    def poll(self):
+        if not self.pending.done():
+            self.win.after(80, self.poll)
+            return
+        for w in (self.ask, self.choose, self.clear, self.question, self.model):
+            w.configure(state="normal")
+        try:
+            data = self.pending.result()
+        except (OSError, ValueError, UnicodeError):
+            self.show("입력을 확인하세요. UTF-8 TXT 또는 MD 문서는 파일당 최대 512 KiB입니다.")
+            return
+        hints = {"no_matching_text": "일치하는 원문이 없습니다. 검색어를 바꿔 보세요.",
+                 "local_model_or_text_required": "문서를 선택하거나 설치한 로컬 모델 ID를 입력하세요."}
+        lines = []
+        if data.get("reason"):
+            lines.append(hints.get(data["reason"], "모델 답변 보류 · " + data["reason"]))
+        if data.get("answer"):
+            lines.extend(["모델 초안 · 내용을 직접 확인하세요.", data["answer"]])
+            if data["sources"]:
+                lines.append("모델이 참조한 번호  " + ", ".join(map(str, data["sources"])))
+        if data["excerpts"]:
+            lines.append("관련 원문")
+        for ref in data["excerpts"]:
+            lines.append(f"[{ref['id']}] {ref['file']} · {ref['line']}행 {ref['column']}열\n{ref['text']}")
+        self.show("\n\n".join(lines))
+
+
 class Desk:
     def __init__(self, window):
         self.window = window
@@ -38,6 +132,8 @@ class Desk:
         tk.Label(top, text="A×I    /    연구 작업대", fg="white", bg=INK,
                  font=("Segoe UI", 16, "bold")).pack(side="left")
         tk.Label(top, text="●   로컬 실행   ·   합성 데이터", fg="#82efcf", bg=INK).pack(side="right")
+        self.questions = ttk.Button(top, text="오프라인 질문", command=lambda: OfflineQuestions(self))
+        self.questions.pack(side="left", padx=16)
         self.status = tk.StringVar(value="작업 명세 JSON을 열어 검토한 후 실행하세요.")
         tk.Label(window, textvariable=self.status, anchor="w", bg=PAPER, fg=TEAL, padx=20,
                  pady=10).pack(side="bottom", fill="x")

@@ -98,6 +98,10 @@ def main(argv=None):
     inspect = commands.add_parser("inspect-export")
     inspect.add_argument("file", type=Path)
     inspect.add_argument("--spec", type=Path)
+    ask = commands.add_parser("ask")
+    ask.add_argument("--question")
+    ask.add_argument("--text", type=Path, action="append", default=[])
+    ask.add_argument("--model", default="")
     commands.add_parser("doctor").add_argument("--model")
     commands.add_parser("ui").add_argument("--restore-snapshot", action="store_true")
     commands.add_parser("audit")
@@ -212,6 +216,12 @@ def main(argv=None):
     revoke.add_argument("version", type=int)
     args = cli.parse_args(argv)
     try:
+        if args.command == "ask":
+            from .model import offline_ask
+            question = args.question if args.question is not None else sys.stdin.readline(2049)
+            result = offline_ask(question, args.text, args.model)
+            print(json.dumps(result, ensure_ascii=not sys.stdout.isatty()))
+            return 3 if result["status"] == "HOLD" else 0
         if args.command == "snapshot":
             from .storage import snapshot_create, snapshot_check
             try:
