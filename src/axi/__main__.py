@@ -98,6 +98,7 @@ def main(argv=None):
     inspect = commands.add_parser("inspect-export")
     inspect.add_argument("file", type=Path)
     inspect.add_argument("--spec", type=Path)
+    commands.add_parser("offline-check").add_argument("--model", default="")
     ask = commands.add_parser("ask")
     ask.add_argument("--question")
     ask.add_argument("--text", type=Path, action="append", default=[])
@@ -216,6 +217,11 @@ def main(argv=None):
     revoke.add_argument("version", type=int)
     args = cli.parse_args(argv)
     try:
+        if args.command == "offline-check":
+            from .model import offline_check
+            result = offline_check(args.model)
+            print(json.dumps(result))
+            return 3 if result["status"] == "HOLD" else 0
         if args.command == "ask":
             from .model import offline_ask
             question = args.question if args.question is not None else sys.stdin.readline(2049)

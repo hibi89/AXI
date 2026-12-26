@@ -6,7 +6,7 @@ from contextlib import chdir
 from pathlib import Path
 from unittest.mock import patch
 
-from axi.model import offline_ask, Ollama, ModelError
+from axi.model import offline_ask, offline_check, Ollama, ModelError
 
 
 class OfflineAsk(unittest.TestCase):
@@ -70,3 +70,51 @@ class OfflineAsk(unittest.TestCase):
         self.assertIn("321", output)
         box.clear.invoke()
         self.assertFalse(box.files)
+        box.check.invoke()
+        box.pending.result(timeout=5)
+        box.poll()
+        self.assertIn("기본 작업 통과", box.out.get("1.0", "end"))
+        self.assertIn("모델 미시험", box.out.get("1.0", "end"))
+
+
+    def test_basic(self):
+        with patch("axi.model.local_model", side_effect=AssertionError("network")):
+            report = offline_check()
+        self.assertEqual(report["status"], "BASIC_ONLY")
+        self.assertEqual(len(report["checks"]), 5)
+        self.assertEqual(report["model_calls"], 0)
+        self.assertFalse(Path(".axi").exists())
+        self.assertEqual(list(Path.cwd().iterdir()), [self.doc.absolute()])
+        print("BASIC_PROBE", json.dumps(report), flush=True)
+
+    def test_generation(self):
+        from unittest.mock import MagicMock
+        def simulate(answers, change=False):
+            counter = [0]
+            def request(method, path, body=None, headers=None):
+                if method == "GET":
+                    counter[0] += 1
+                    digest = "b" if change and counter[0] == 4 else "a"
+                    obj = dict(models=[dict(name="test:latest", size=10, digest=digest*64,
+                                            details=dict(format="gguf", quantization_level="Q4"))])
+                else:
+                    self.assertEqual(path, "/api/generate")
+                    obj = dict(done=True, model="test:latest", response=json.dumps(answers.pop(0)))
+                client.getresponse.return_value.read.return_value = json.dumps(obj).encode()
+            client = MagicMock()
+            client.request.side_effect = request
+            client.getresponse.return_value.status = 200
+            with patch("axi.model.http.client.HTTPConnection", return_value=client):
+                return offline_check("test")
+        general = dict(answer="5개.", sources=[])
+        grounded = dict(answer="7번 서랍", sources=[1])
+        ok = simulate([general, grounded])
+        self.assertEqual((ok["status"], ok["model_calls"]), ("PROBES_PASS", 2))
+        self.assertNotIn("서랍", str(ok))
+        for wrong in [dict(answer="3번 서랍", sources=[1]), dict(answer="7번 서랍", sources=[2])]:
+            self.assertEqual(simulate([general, wrong])["status"], "HOLD")
+        changed = simulate([general, grounded], True)
+        self.assertEqual((changed["reason"], changed["model_calls"]), ("model_pin_mismatch", 1))
+        with patch("axi.model.local_model", side_effect=ModelError("unavailable")):
+            failed = offline_check("test")
+        self.assertEqual((failed["status"], failed["basic"], failed["model_calls"]), ("HOLD", True, 0))

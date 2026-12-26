@@ -45,8 +45,12 @@ class OfflineQuestions:
         self.question = tk.Text(box, height=4, wrap="word", font=("Segoe UI", 11))
         self.question.pack(fill="x")
         self.question.focus_set()
-        self.ask = ttk.Button(box, text="질문하기", command=self.send)
-        self.ask.pack(anchor="e", pady=8)
+        controls = ttk.Frame(box)
+        self.ask = ttk.Button(controls, text="질문하기", command=self.send)
+        controls.pack(fill="x", pady=8)
+        self.check = ttk.Button(controls, text="단절 대비 점검", command=self.diagnose)
+        self.check.pack(side="left")
+        self.ask.pack(side="right")
         from tkinter.scrolledtext import ScrolledText
         self.out = ScrolledText(box, wrap="word", font=("Segoe UI", 11), state="disabled")
         self.out.pack(fill="both", expand=True)
@@ -78,22 +82,47 @@ class OfflineQuestions:
                 "질문과 일치하는 발췌를 이 PC의 Ollama에 보냅니다. 로컬 전용 설정을 확인했나요?",
                 parent=self.win, default="no"):
             return
+        self.start(offline_ask, question, self.files, model)
+
+    def diagnose(self):
+        from .model import offline_check
+        model = self.model.get().strip()
+        if model and not messagebox.askyesno("로컬 생성 점검",
+                "합성 질문 두 개를 이 PC의 Ollama에 보냅니다. 선택한 문서와 작성 중인 질문은 사용하지 않습니다. "
+                "모델이 로컬 전용인지 확인했나요?", parent=self.win, default="no"):
+            return
+        self.start(offline_check, model)
+
+    def start(self, operation, *args):
         self.show("처리 중…")
-        for w in (self.ask, self.choose, self.clear, self.question, self.model):
+        for w in (self.ask, self.check, self.choose, self.clear, self.question, self.model):
             w.configure(state="disabled")
-        self.pending = self.desk.worker.submit(offline_ask, question, self.files, model)
+        self.pending = self.desk.worker.submit(operation, *args)
         self.win.after(80, self.poll)
 
     def poll(self):
         if not self.pending.done():
             self.win.after(80, self.poll)
             return
-        for w in (self.ask, self.choose, self.clear, self.question, self.model):
+        for w in (self.ask, self.check, self.choose, self.clear, self.question, self.model):
             w.configure(state="normal")
         try:
             data = self.pending.result()
         except (OSError, ValueError, UnicodeError):
             self.show("입력을 확인하세요. UTF-8 TXT 또는 MD 문서는 파일당 최대 512 KiB입니다.")
+            return
+        if "checks" in data:
+            labels = {"settlement": "정산", "conflict": "금액 충돌 보류", "review": "코드 검토",
+                      "lookup": "한국어 자료 검색", "unrelated": "무관한 질문 보류",
+                      "general": "한국어 계산 답변", "document": "문서 답변과 출처"}
+            lines = ["기본 작업 통과" if data["basic"] else "기본 작업 점검 필요"]
+            for key, row in {**data["checks"], **data["generation"]}.items():
+                lines.append(f"{labels[key]}  ·  {row['status']}  ·  {row['ns']/1e6:.1f} ms")
+            lines.append({"NOT_RUN": "모델 미시험 · 설치된 로컬 모델 ID를 입력해 점검하세요.",
+                          "PASS": "지정 답변 2건 통과",
+                          "HOLD": "모델 점검 보류 · " + data.get("reason", "입력 확인")}[data["model"]])
+            lines.append("이 점검으로 기기의 외부망 차단 여부는 확인할 수 없습니다.")
+            self.show("\n".join(lines))
             return
         hints = {"no_matching_text": "일치하는 원문이 없습니다. 검색어를 바꿔 보세요.",
                  "local_model_or_text_required": "문서를 선택하거나 설치한 로컬 모델 ID를 입력하세요."}

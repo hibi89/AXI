@@ -260,3 +260,81 @@ def offline_ask(question, documents=(), model=""):
         result.update(reason=str(exc))
     result["model_calls"] = len(engine.history)
     return result
+
+
+def offline_check(model=""):
+    """Probe built-in tasks and, only on request, a pinned local generator."""
+    from pathlib import Path
+    from tempfile import TemporaryDirectory
+    from .backend import apply, compile_plan
+    from .domains import review
+    checks = {}
+    def record(name, operation):
+        start = time.monotonic_ns()
+        try:
+            ok = operation()
+            status = "PASS" if ok is True else "FAIL"
+        except (ValueError, OSError, KeyError, IndexError, TypeError, SyntaxError):
+            status = "ERROR"
+        checks[name] = dict(status=status, ns=time.monotonic_ns()-start)
+
+    def settle(conflict):
+        rows = [dict(vendor="X", receipt="A", cents=100),
+                dict(vendor="X", receipt="A", cents=101 if conflict else 100),
+                dict(vendor="X", receipt="B", cents=50)]
+        case = dict(identity="receipt", conflict="hold", rows=rows)
+        expected = (dict(status="HOLD", total_cents=None, count=None) if conflict else
+                    dict(status="OK", total_cents=150, count=2))
+        return apply(case, compile_plan(case)) == expected
+
+    def review_sample():
+        result = review(dict(source="def example(items=[]):\n    pass\n"), extended=True)
+        return result["executed"] is False and result["findings"] == [dict(line=1, rule="mutable-default")]
+
+    record("settlement", lambda: settle(False))
+    record("conflict", lambda: settle(True))
+    record("review", review_sample)
+    text = "서쪽 예비 열쇠는 3번 서랍에 있다.\n동쪽 예비 열쇠는 7번 서랍에 있다."
+    question = "동쪽 예비 열쇠는 어디에 있나요? 답은 숫자와 번 서랍만 쓰세요."
+    with TemporaryDirectory() as folder:
+        doc = Path(folder) / "sample.txt"
+        doc.write_text(text, encoding="utf8")
+        def lookup():
+            data = offline_ask(question, [doc])
+            refs = data["excerpts"]
+            return (data["status"] == "EXCERPTS" and len(refs) == 2 and refs[0]["line"] == 2
+                    and refs[0]["text"] == text.splitlines()[1] and data["model_calls"] == 0)
+        record("lookup", lookup)
+        record("unrelated", lambda: offline_ask("오늘의 기온", [doc]).get("reason") == "no_matching_text")
+        basic = all(row["status"] == "PASS" for row in checks.values())
+        report = dict(status="BASIC_ONLY" if basic else "HOLD", basic=basic, checks=checks,
+                      model="NOT_RUN", model_calls=0, generation={}, network_isolation="NOT_VERIFIED")
+        if not model:
+            return report
+        report.update(status="HOLD", model="HOLD")
+        try:
+            info = local_model(model)
+        except ModelError as exc:
+            return dict(report, reason=str(exc))
+        pin = info["name"] + "@sha256:" + info["digest"]
+        report["model_pin"] = pin
+        trials = [("general", "사과 2개와 3개를 합치면 몇 개인가요? 답은 아라비아 숫자와 개만 쓰세요.",
+                   (), "5개", []), ("document", question, [doc], "7번 서랍", [1])]
+        for name, prompt, files, expected, refs in trials:
+            start = time.monotonic_ns()
+            data = offline_ask(prompt, files, pin)
+            report["model_calls"] += data["model_calls"]
+            correct = (data["status"] == "MODEL_DRAFT" and data["model_calls"] == 1
+                       and data.get("answer", "").strip().removesuffix(".") == expected
+                       and data.get("sources") == refs)
+            reason = data.get("reason", "answer_or_source_mismatch")
+            report["generation"][name] = dict(status="PASS" if correct else "FAIL",
+                                               ns=time.monotonic_ns()-start,
+                                               reason=None if correct else reason)
+            if not correct and data["status"] != "MODEL_DRAFT":
+                return dict(report, reason=reason)
+        if all(item["status"] == "PASS" for item in report["generation"].values()):
+            report.update(model="PASS", status="PROBES_PASS" if basic else "HOLD")
+        else:
+            report["reason"] = "answer_or_source_mismatch"
+        return report
