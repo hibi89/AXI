@@ -1,0 +1,330 @@
+{
+  "run": 51893498877,
+  "source": "100372a1f47af544a50158d60ecf3988e78d51c0",
+  "commit": "76298d4c185da404bc52d2ab53ed72f6f9b08df6",
+  "zip": "e05078a9c626d80d7d9e5c34467efc596b31e471ec8844f9d241cfe4a544ee67",
+  "baselineRun": 51893003231,
+  "baselineSource": "6667ffd0709c486d511ef196117f40f8bcf11121",
+  "samples": [
+    {
+      "runner": "windows-2022",
+      "job": 160440168938,
+      "passed": 254,
+      "skipped": 0,
+      "seconds": 213.655,
+      "limits": [
+        {
+          "problem": "boundary_1",
+          "candidates": 3,
+          "eligible": 1,
+          "ns": 1268300,
+          "status": "PROPOSED",
+          "calls": 0,
+          "validation": "validated",
+          "passed": 7,
+          "n": 7,
+          "baseline": 2,
+          "corrected": 5,
+          "total": 5,
+          "lost": 0
+        },
+        {
+          "problem": "boundary_2",
+          "candidates": 3,
+          "eligible": 1,
+          "ns": 1257600,
+          "status": "PROPOSED",
+          "calls": 0,
+          "validation": "validated",
+          "passed": 7,
+          "n": 7,
+          "baseline": 2,
+          "corrected": 5,
+          "total": 5,
+          "lost": 0
+        },
+        {
+          "problem": "boundary_3",
+          "candidates": 3,
+          "eligible": 1,
+          "ns": 1251800,
+          "status": "PROPOSED",
+          "calls": 0,
+          "validation": "validated",
+          "passed": 7,
+          "n": 7,
+          "baseline": 2,
+          "corrected": 5,
+          "total": 5,
+          "lost": 0
+        },
+        {
+          "problem": "boundary_4",
+          "candidates": 3,
+          "eligible": 1,
+          "ns": 1254100,
+          "status": "PROPOSED",
+          "calls": 0,
+          "validation": "validated",
+          "passed": 7,
+          "n": 7,
+          "baseline": 2,
+          "corrected": 5,
+          "total": 5,
+          "lost": 0
+        },
+        {
+          "problem": "min",
+          "candidates": 1,
+          "eligible": 1,
+          "ns": 1060300,
+          "status": "PROPOSED",
+          "calls": 0,
+          "validation": "validated",
+          "passed": 7,
+          "n": 7,
+          "baseline": 1,
+          "corrected": 5,
+          "total": 5,
+          "lost": 0
+        },
+        {
+          "problem": "max",
+          "candidates": 1,
+          "eligible": 1,
+          "ns": 990900,
+          "status": "PROPOSED",
+          "calls": 0,
+          "validation": "validated",
+          "passed": 7,
+          "n": 7,
+          "baseline": 1,
+          "corrected": 5,
+          "total": 5,
+          "lost": 0
+        },
+        {
+          "problem": "limit_32",
+          "candidates": 32,
+          "eligible": 1,
+          "ns": 9068000,
+          "status": "PROPOSED",
+          "calls": 0,
+          "validation": "validated",
+          "passed": 7,
+          "n": 7,
+          "baseline": 0,
+          "corrected": 3,
+          "total": 3,
+          "lost": 0
+        },
+        {
+          "problem": "limit_36",
+          "candidates": 32,
+          "eligible": 1,
+          "ns": 9715800,
+          "status": "HOLD",
+          "calls": 0
+        },
+        {
+          "problem": "two_faults",
+          "candidates": 10,
+          "eligible": 1,
+          "ns": 3124300,
+          "status": "PROPOSED",
+          "calls": 0,
+          "validation": "quarantined",
+          "passed": 6,
+          "n": 7
+        }
+      ],
+      "trial": [
+        {
+          "sound": false,
+          "exact": 7,
+          "negative_errors": 2,
+          "held": true,
+          "added": 1,
+          "state": "quarantined"
+        },
+        {
+          "sound": true,
+          "exact": 7,
+          "negative_errors": 0,
+          "held": true,
+          "added": 1,
+          "state": "validated"
+        }
+      ],
+      "packaged": {
+        "initial": 17,
+        "missing": 1,
+        "quarantine": "QUARANTINED",
+        "candidates": 11,
+        "checks": 8,
+        "corrected": 13,
+        "preserved": true
+      }
+    },
+    {
+      "runner": "ubuntu-24.04",
+      "job": 160440169371,
+      "passed": 232,
+      "skipped": 22,
+      "seconds": 74.899,
+      "limits": [
+        {
+          "problem": "boundary_1",
+          "candidates": 3,
+          "eligible": 1,
+          "ns": 1432926,
+          "status": "PROPOSED",
+          "calls": 0,
+          "validation": "validated",
+          "passed": 7,
+          "n": 7,
+          "baseline": 2,
+          "corrected": 5,
+          "total": 5,
+          "lost": 0
+        },
+        {
+          "problem": "boundary_2",
+          "candidates": 3,
+          "eligible": 1,
+          "ns": 1408400,
+          "status": "PROPOSED",
+          "calls": 0,
+          "validation": "validated",
+          "passed": 7,
+          "n": 7,
+          "baseline": 2,
+          "corrected": 5,
+          "total": 5,
+          "lost": 0
+        },
+        {
+          "problem": "boundary_3",
+          "candidates": 3,
+          "eligible": 1,
+          "ns": 1384175,
+          "status": "PROPOSED",
+          "calls": 0,
+          "validation": "validated",
+          "passed": 7,
+          "n": 7,
+          "baseline": 2,
+          "corrected": 5,
+          "total": 5,
+          "lost": 0
+        },
+        {
+          "problem": "boundary_4",
+          "candidates": 3,
+          "eligible": 1,
+          "ns": 1479833,
+          "status": "PROPOSED",
+          "calls": 0,
+          "validation": "validated",
+          "passed": 7,
+          "n": 7,
+          "baseline": 2,
+          "corrected": 5,
+          "total": 5,
+          "lost": 0
+        },
+        {
+          "problem": "min",
+          "candidates": 1,
+          "eligible": 1,
+          "ns": 1171549,
+          "status": "PROPOSED",
+          "calls": 0,
+          "validation": "validated",
+          "passed": 7,
+          "n": 7,
+          "baseline": 1,
+          "corrected": 5,
+          "total": 5,
+          "lost": 0
+        },
+        {
+          "problem": "max",
+          "candidates": 1,
+          "eligible": 1,
+          "ns": 1165368,
+          "status": "PROPOSED",
+          "calls": 0,
+          "validation": "validated",
+          "passed": 7,
+          "n": 7,
+          "baseline": 1,
+          "corrected": 5,
+          "total": 5,
+          "lost": 0
+        },
+        {
+          "problem": "limit_32",
+          "candidates": 32,
+          "eligible": 1,
+          "ns": 10035742,
+          "status": "PROPOSED",
+          "calls": 0,
+          "validation": "validated",
+          "passed": 7,
+          "n": 7,
+          "baseline": 0,
+          "corrected": 3,
+          "total": 3,
+          "lost": 0
+        },
+        {
+          "problem": "limit_36",
+          "candidates": 32,
+          "eligible": 1,
+          "ns": 11020544,
+          "status": "HOLD",
+          "calls": 0
+        },
+        {
+          "problem": "two_faults",
+          "candidates": 10,
+          "eligible": 1,
+          "ns": 3514879,
+          "status": "PROPOSED",
+          "calls": 0,
+          "validation": "quarantined",
+          "passed": 6,
+          "n": 7
+        }
+      ],
+      "trial": [
+        {
+          "sound": false,
+          "exact": 7,
+          "negative_errors": 2,
+          "held": true,
+          "added": 1,
+          "state": "quarantined"
+        },
+        {
+          "sound": true,
+          "exact": 7,
+          "negative_errors": 0,
+          "held": true,
+          "added": 1,
+          "state": "validated"
+        }
+      ],
+      "packaged": {
+        "initial": 17,
+        "missing": 1,
+        "quarantine": "QUARANTINED",
+        "candidates": 11,
+        "checks": 8,
+        "corrected": 13,
+        "preserved": true
+      }
+    }
+  ]
+}

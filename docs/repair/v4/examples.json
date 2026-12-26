@@ -1,0 +1,190 @@
+{
+  "id": "absolute_balance",
+  "broken": "amount + credit if amount >= 0 else -amount + credit",
+  "source": {
+    "amount": 40,
+    "credit": 0
+  },
+  "original": [
+    [
+      {
+        "amount": 1,
+        "credit": 0
+      },
+      1
+    ],
+    [
+      {
+        "amount": 2,
+        "credit": 0
+      },
+      2
+    ],
+    [
+      {
+        "amount": -3,
+        "credit": 0
+      },
+      3
+    ]
+  ],
+  "refresh": [
+    [
+      {
+        "amount": 5,
+        "credit": 0
+      },
+      5
+    ],
+    [
+      {
+        "amount": -7,
+        "credit": 0
+      },
+      7
+    ],
+    [
+      {
+        "amount": 11,
+        "credit": 0
+      },
+      11
+    ]
+  ],
+  "first": [
+    [
+      {
+        "amount": 15,
+        "credit": 2
+      },
+      13
+    ],
+    [
+      {
+        "amount": 3,
+        "credit": 1
+      },
+      2
+    ],
+    [
+      {
+        "amount": -4,
+        "credit": 0
+      },
+      4
+    ]
+  ],
+  "firstFresh": [
+    [
+      {
+        "amount": 8,
+        "credit": 2
+      },
+      6
+    ],
+    [
+      {
+        "amount": 6,
+        "credit": -3
+      },
+      9
+    ],
+    [
+      {
+        "amount": -11,
+        "credit": 0
+      },
+      11
+    ]
+  ],
+  "second": [
+    [
+      {
+        "amount": -10,
+        "credit": 1
+      },
+      9
+    ],
+    [
+      {
+        "amount": -15,
+        "credit": 4
+      },
+      11
+    ],
+    [
+      {
+        "amount": 18,
+        "credit": 5
+      },
+      13
+    ]
+  ],
+  "secondFresh": [
+    [
+      {
+        "amount": -20,
+        "credit": 5
+      },
+      15
+    ],
+    [
+      {
+        "amount": 2,
+        "credit": 3
+      },
+      -1
+    ],
+    [
+      {
+        "amount": -1,
+        "credit": 6
+      },
+      -5
+    ]
+  ],
+  "unseen": [
+    [
+      {
+        "amount": -8,
+        "credit": 3
+      },
+      5
+    ],
+    [
+      {
+        "amount": 5,
+        "credit": 2
+      },
+      3
+    ],
+    [
+      {
+        "amount": 0,
+        "credit": 1
+      },
+      -1
+    ],
+    [
+      {
+        "amount": -6,
+        "credit": -2
+      },
+      8
+    ],
+    [
+      {
+        "amount": 4,
+        "credit": 0
+      },
+      4
+    ],
+    [
+      {
+        "amount": -2,
+        "credit": 0
+      },
+      2
+    ]
+  ]
+}

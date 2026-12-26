@@ -1,3 +1,11 @@
+## 2026-12-26 13:02 KST · S16·S19·S20 · 자동 수정 후보의 조건 분기 검증
+
+[Windows용 Python 3.11 ZIP](packaging/AXI-100372a.zip) · [사용법](packaging/OFFLINE.md) · [시험 기록](reports/51893498877/summary.md) · [자동 검사](https://github.com/hibi89/AXI/actions/runs/51893498877)
+
+소스 100372a1f47af544a50158d60ecf3988e78d51c0, ZIP과 시험 76298d4c185da404bc52d2ab53ed72f6f9b08df6. windows-2022 254건 통과, ubuntu-24.04 232건 통과·22건 생략. 7개 공개 합성 문제의 평가 입력 33개에서 기존 식 10개, 수정식 33개가 정답이었다. 별도의 복수 결함 실험에서 양수 입력만으로는 잡히지 않던 오답을 재현했다. 자동 수정 후보의 조건식에 미실행 분기가 있으면 초안을 보존하고 빠진 분기 수를 알린다. 음수 검사 하나를 더하자 불완전한 후보는 격리되고 정상 후보는 통과했다.
+
+다음은 이전 검증 묶음에서 재발한 결함의 수정 이력과 여러 차례 교정한 버전 간 회귀를 점검하는 일이다. 실제 모델 추론 품질, GTX 1050 Ti 실측, 물리 USB 이동과 독립 검수는 미확인이다. 아래는 이전 기록이다.
+
 ## 2026-12-26 12:50 KST · S16·S19·S20 · 계산식 한 곳을 고쳐 반례를 해결하는 실험
 
 [Windows용 Python 3.11 ZIP](packaging/AXI-b6705f0.zip) · [사용법](packaging/OFFLINE.md) · [시험 기록](reports/51892338716/summary.md) · [자동 검사](https://github.com/hibi89/AXI/actions/runs/51892338716)
