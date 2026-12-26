@@ -106,6 +106,9 @@ def main(argv=None):
     ctl.add_argument("action", choices=["pause", "resume", "cancel"])
     ctl.add_argument("run_id")
     commands.add_parser("report").add_argument("--run", dest="run_id", required=True)
+    prepare = commands.add_parser("prepare-pipeline")
+    prepare.add_argument("file", type=Path)
+    prepare.add_argument("--refresh", action="store_true")
     inspect_run = commands.add_parser("inspect-benchmark")
     inspect_run.add_argument("run_id")
     inspect_run.add_argument("--evidence", required=True)
@@ -170,6 +173,10 @@ def main(argv=None):
             result = (workspace_authority(enroll=args.enroll_existing) if args.command == "authority"
                       else workspace_authority(expected=args.authority))
             print(json.dumps(result))
+            return 0
+        if args.command == "prepare-pipeline":
+            from .graph import prepare_pipeline
+            print(json.dumps(prepare_pipeline(args.file, args.refresh)))
             return 0
         if args.command == "inspect-benchmark":
             from .backend40 import inspect_benchmark

@@ -362,3 +362,39 @@ def commit_pipeline(db, run, task, steps, values):
         require(digest(values[name]) == step["output"], "pipeline result changed")
         db.execute("INSERT INTO pipeline_values VALUES(?,?,?,?)",
                    (run, name, step["signature"], canonical(values[name])))
+
+
+def prepare_pipeline(path, refresh=False):
+    """Create a new pinned TaskSpec. Never overwrite, enqueue or promote."""
+    import uuid
+    from pathlib import Path
+    from .node import bounded
+    from .registry import registry, read
+    from .storage import safe_dir, publish
+    from .task import validate, fields
+    task = parse(bounded(path, 65536))
+    require(type(task) is dict and task.get("family") == "backend.pipeline"
+            and type(task.get("case")) is dict, "pipeline required")
+    steps = task["case"].get("steps")
+    require(type(steps) is dict and 1 <= len(steps) <= 32, "pipeline size")
+    if refresh:
+        validate(task)
+    changes = []
+    with registry() as db:
+        for key, step in steps.items():
+            fields(step, "node version sha256 args" if refresh else "node args")
+            require(type(step["node"]) is str, "node id")
+            row = db.execute("SELECT version FROM active WHERE node=?", (step["node"],)).fetchone()
+            require(row, "inactive step")
+            body = read(db, step["node"], row[0])
+            changes.append(dict(step=key, node=step["node"], previous=step.get("version"), version=row[0]))
+            step.update(version=row[0], sha256=digest(body))
+        validate(task)
+        for key in pipeline_order(task):
+            pipeline_bind(db, task, key)
+    raw = canonical(task).encode()
+    require(len(raw) <= 65536, "pinned task exceeds 64 KiB")
+    folder = safe_dir(safe_dir(Path(".axi")) / "pipelines")
+    name = uuid.uuid4().hex + ".json"
+    publish(folder, name, raw)
+    return dict(file=str(folder / name), sha256=digest(task), steps=changes)

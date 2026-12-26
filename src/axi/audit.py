@@ -217,7 +217,9 @@ def impact(node, version, after=0, limit=50):
             metrics = parse(raw)
             ref = metrics.get("lock", metrics)
             source = run == old["source_run"]
-            if not source and (metrics.get("route") not in ("AXNODE", "L2", "L0")
+            pipeline = metrics.get("route") == "PIPELINE" and any(
+                s["node"] == node and s["version"] == version for s in metrics["steps"])
+            if not source and not pipeline and (metrics.get("route") not in ("AXNODE", "L2", "L0")
                                or ref.get("node") != node or ref.get("version") != version):
                 continue
             if len(items) == limit:
@@ -226,10 +228,10 @@ def impact(node, version, after=0, limit=50):
             item = dict(seq=seq, run_id=run, route=metrics["route"], source=source, outcome="UNVERIFIED")
             items.append(item)
             try:
-                if not source:
+                if not source and not pipeline:
                     require(ref.get("source_sha256", ref.get("digest")) == checksum, "wrong version")
                 task = parse(spec)
-                require(digest(task) == task_hash and contract(task) == (node, old["binding"])
+                require(digest(task) == task_hash and (pipeline or contract(task) == (node, old["binding"]))
                         and "scratch-write" in task["approved_capabilities"], "task mismatch")
                 key = parse(final)["artifact"]
                 require(type(key) is str and len(key) == 64 and all(c in "0123456789abcdef" for c in key),
@@ -239,6 +241,9 @@ def impact(node, version, after=0, limit=50):
                 path = objects / key
                 blob = bounded(path, 1048576)
                 require(matches(path, blob) and digest(parse(blob)) == key, "artifact mismatch")
+                if pipeline:
+                    pipeline_impact(db, item, task, metrics["steps"], old, body if program else None, key)
+                    continue
                 if program is None:
                     item["outcome"] = "NO_REPLACEMENT"
                     continue
@@ -252,3 +257,61 @@ def impact(node, version, after=0, limit=50):
                     replacement=current[0] if program else None, activation=approval,
                     next_after=cursor, items=items)
     return _inspect(compare)
+
+
+def pipeline_impact(db, item, task, trace, old, replacement, artifact):
+    from .graph import pipeline_order, pipeline_bind
+    from .task import require, validate
+    from .expression import Program, check
+    from .transform import compatible
+    validate(task)
+    require(task["family"] == "backend.pipeline" and
+            pipeline_order(task) == [entry["name"] for entry in trace], "invalid pipeline")
+    case = task["case"]
+    direct, affected = [], []
+    for entry in trace:
+        name = entry["name"]
+        step = case["steps"][name]
+        require((step["node"], step["version"], step["sha256"]) ==
+                (entry["node"], entry["version"], entry["digest"]), "step receipt")
+        if (step["node"], step["version"]) == (old["node"], old["version"]):
+            require(step["sha256"] == digest(old), "dependency receipt")
+            direct.append(name)
+            affected.append(name)
+        elif any("step." + key in step["args"].values() for key in affected):
+            affected.append(name)
+    require(direct, "no matching stage")
+    item.update(direct=direct, affected=affected)
+    if not replacement:
+        item["outcome"] = "NO_REPLACEMENT"
+        return
+    values = {}
+    changed = []
+    for entry in trace:
+        name = entry["name"]
+        if name in direct:
+            body = replacement
+        else:
+            item["outcome"] = "OTHER_DEPENDENCY_CHANGED"
+            body, approval = pipeline_bind(db, task, name)
+            if approval != entry["activation"]:
+                return
+        if name not in affected:
+            item["outcome"] = "UNVERIFIED"
+            row = db.execute("SELECT value FROM pipeline_values WHERE run=? AND name=? AND signature=?",
+                             (item["run_id"], name, entry["signature"])).fetchone()
+            require(row, "missing branch")
+            value = check(parse(row[0]))
+            require(digest(value) == entry["output"], "branch integrity")
+        else:
+            item["outcome"] = "RECHECK_FAILED"
+            args = {}
+            for key, edge in case["steps"][name]["args"].items():
+                kind, target = edge.split(".")
+                args[key] = (values if kind == "step" else case["inputs"])[target]
+            require(compatible(body["binding"]["schema"], args), "incompatible input")
+            value = Program(body["plan"]["expression"]).run(args)
+            if digest(value) != entry["output"]:
+                changed.append(name)
+        values[name] = value
+    item.update(changed=changed, outcome="SAME" if digest({"value": values["finish"]}) == artifact else "CHANGED")

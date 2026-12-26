@@ -31,7 +31,7 @@ class Pipeline(unittest.TestCase):
         self.steps = self.spec["case"]["steps"]
         self.goods = self.add("goods", "Sum goods", "sum(prices)", {"prices":"input.prices"},
                               [[{"prices":[n]}, n] for n in range(4)])
-        self.fee = self.add("fee", "Double distance", "distance*2", {"distance":"input.distance"},
+        self.fee = self.add("fee", "Double distance below four, otherwise triple", "distance*2", {"distance":"input.distance"},
                             [[{"distance":n}, 2*n] for n in range(4)])
         self.add("finish", "Add goods and fee", "goods+fee", {"goods":"step.goods", "fee":"step.fee"},
                  [[{"goods":n, "fee":1}, n+1] for n in range(4)])
@@ -78,7 +78,7 @@ class Pipeline(unittest.TestCase):
     def test_version(self):
         self.check_run(38, set())
         old = deepcopy(self.spec)
-        self.add("fee", "Double distance", "distance+distance", {"distance":"input.distance"},
+        self.add("fee", "Double distance below four, otherwise triple", "distance+distance", {"distance":"input.distance"},
                  [[{"distance":n}, 2*n] for n in range(4)])
         self.assertEqual(automatic(submit(old))["events"][-1]["state"], "HOLD")
         self.check_run(38, {"goods"})
@@ -110,6 +110,44 @@ class Pipeline(unittest.TestCase):
         self.assertFalse((Path(".axi/workspaces") / run / "out/result.json").exists())
         with ledger() as db:
             self.assertFalse(db.execute("SELECT 1 FROM pipeline_values WHERE run=?", (run,)).fetchone())
+
+    def test_impact_and_refresh(self):
+        from axi.graph import prepare_pipeline
+        from axi.audit import impact
+        from axi.expression import Program
+        draft = deepcopy(self.spec)
+        for step in draft["case"]["steps"].values():
+            del step["version"], step["sha256"]
+        source = Path("draft.json")
+        source.write_text(json.dumps(draft), encoding="utf8")
+        path = Path(prepare_pipeline(source)["file"])
+        self.assertEqual(json.loads(path.read_bytes()), self.spec)
+        run = self.check_run(38, set())
+        self.add("fee", "Double distance below four, otherwise triple", "distance*2 if distance<4 else distance*3",
+                 {"distance":"input.distance"}, [[{"distance":n}, 2*n] for n in range(4)])
+        fresh = prepare_pipeline(path, refresh=True)
+        self.assertEqual(json.loads(Path(fresh["file"]).read_bytes()), self.spec)
+        self.assertNotEqual(path, Path(fresh["file"]))
+        self.assertEqual(json.loads(path.read_bytes())["case"]["steps"]["fee"]["version"], 1)
+        calls = []
+        original = Program.run
+        def track(program, args):
+            calls.append(sorted(args))
+            return original(program, args)
+        with patch.object(Program, "run", track):
+            result = impact(self.fee, 1)
+        item = next(r for r in result["items"] if r["run_id"] == run)
+        self.assertNotIn(["prices"], calls)
+        self.assertEqual(item["direct"], ["fee"])
+        self.assertEqual(item["affected"], ["fee", "finish"])
+        self.assertEqual(item["changed"], ["fee", "finish"])
+        self.assertEqual(item["outcome"], "CHANGED")
+        self.check_run(42, {"goods"})
+        print("PIPELINE_IMPACT", json.dumps({k:item[k] for k in
+              ("direct", "affected", "changed", "outcome")}), flush=True)
+        change(self.goods, 1, "revoke", "test")
+        after = impact(self.fee, 1)
+        self.assertEqual(after["items"][-1]["outcome"], "OTHER_DEPENDENCY_CHANGED")
 
     def test_corruption(self):
         run = self.check_run(38, set())
