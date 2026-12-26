@@ -1,0 +1,82 @@
+{
+  "run": 51892338716,
+  "source": "b6705f0ca8bc56548228abbf6cdd9572870fdac8",
+  "commit": "ce25607e3dce9f4257939fa635a2d1157992b745",
+  "zip": "c9e11825aba785f86a718f435086d86d748c624bae0587b42ab021afe5f02ae7",
+  "samples": [
+    {
+      "runner": "windows-2022",
+      "job": 160436443315,
+      "passed": 241,
+      "skipped": 0,
+      "seconds": 241.336,
+      "comparison": [
+        {
+          "problem": "operator",
+          "candidates": 4,
+          "eligible": 1,
+          "ns": 1116000,
+          "baseline": 0,
+          "corrected": 3,
+          "n": 3,
+          "calls": 0
+        },
+        {
+          "problem": "conditional",
+          "candidates": 8,
+          "eligible": 1,
+          "ns": 3081000,
+          "baseline": 0,
+          "corrected": 3,
+          "n": 3,
+          "calls": 0
+        }
+      ],
+      "packaged": {
+        "initial": 0,
+        "quarantine": "QUARANTINED",
+        "candidates": 8,
+        "checks": 8,
+        "corrected": 44,
+        "preserved": true
+      }
+    },
+    {
+      "runner": "ubuntu-24.04",
+      "job": 160436443855,
+      "passed": 219,
+      "skipped": 22,
+      "seconds": 78.288,
+      "comparison": [
+        {
+          "problem": "operator",
+          "candidates": 4,
+          "eligible": 1,
+          "ns": 958087,
+          "baseline": 0,
+          "corrected": 3,
+          "n": 3,
+          "calls": 0
+        },
+        {
+          "problem": "conditional",
+          "candidates": 8,
+          "eligible": 1,
+          "ns": 2824637,
+          "baseline": 0,
+          "corrected": 3,
+          "n": 3,
+          "calls": 0
+        }
+      ],
+      "packaged": {
+        "initial": 0,
+        "quarantine": "QUARANTINED",
+        "candidates": 8,
+        "checks": 8,
+        "corrected": 44,
+        "preserved": true
+      }
+    }
+  ]
+}

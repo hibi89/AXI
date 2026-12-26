@@ -1,3 +1,11 @@
+## 2026-12-26 12:50 KST · S16·S19·S20 · 계산식 한 곳을 고쳐 반례를 해결하는 실험
+
+[Windows용 Python 3.11 ZIP](packaging/AXI-b6705f0.zip) · [사용법](packaging/OFFLINE.md) · [시험 기록](reports/51892338716/summary.md) · [자동 검사](https://github.com/hibi89/AXI/actions/runs/51892338716)
+
+소스 b6705f0ca8bc56548228abbf6cdd9572870fdac8, ZIP과 시험 ce25607e3dce9f4257939fa635a2d1157992b745. windows-2022 241건 통과, ubuntu-24.04 219건 통과·22건 생략. 공개 합성 문제 2개에서 원래 식과 수정식의 승격 후 비교 결과는 각각 0/6과 6/6이었다. 반례와 기존 검사를 함께 만족하는 유일한 후보만 제안한다. 저장과 승격에는 각각 승인이 필요하다. 후보가 없거나 여러 개면 보류한다.
+
+다음은 탐색 한도와 복수 결함에 대한 보류 동작, 더 다양한 식에서의 재발률을 확인하는 일이다. 실제 모델 성능, 목표 GPU, 물리 USB와 독립 검수는 미확인이다. 아래는 이전 기록이다.
+
 ## 2026-12-26 12:41 KST · S09·S11·S16·S19·S20 · 완료된 오답의 격리와 수정본 검증
 
 [Windows용 Python 3.11 ZIP](packaging/AXI-02386f4.zip) · [사용법](packaging/OFFLINE.md) · [시험 기록](reports/51891330085/summary.md) · [자동 검사](https://github.com/hibi89/AXI/actions/runs/51891330085)
