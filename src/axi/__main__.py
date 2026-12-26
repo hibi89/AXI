@@ -44,6 +44,9 @@ def main(argv=None):
     method = run.add_mutually_exclusive_group()
     method.add_argument("--program", type=Path)
     method.add_argument("--model", help="explicit local Ollama model, synthetic data only")
+    ctl = commands.add_parser("control")
+    ctl.add_argument("action", choices=["pause", "resume", "cancel"])
+    ctl.add_argument("run_id")
     commands.add_parser("report").add_argument("--run", dest="run_id", required=True)
     bench = commands.add_parser("bench")
     bench.add_argument("action", choices=["run", "compare"])
@@ -83,6 +86,10 @@ def main(argv=None):
     revoke.add_argument("version", type=int)
     args = cli.parse_args(argv)
     try:
+        if args.command == "control":
+            from .storage import control
+            print(json.dumps(control(args.run_id, args.action)))
+            return 0
         if args.command == "audit":
             from .audit import inspect_store
             result = inspect_store()

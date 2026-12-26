@@ -2,7 +2,7 @@
 from contextlib import contextmanager
 
 from .backend import KEYS
-from .storage import ledger
+from .storage import ledger, gate
 from .task import canonical, digest, parse, require
 
 TYPES = {"SELECT": ((), "key"), "FILTER": (("key",), "amounts"),
@@ -145,7 +145,7 @@ def _walk(connection, run, case, plan, scope, signature, order):
         key = dependency_key(op, args, case, plan, scope)
         reused = None
         with checkpoint(connection) as db:
-            db.execute("BEGIN IMMEDIATE")
+            gate(db, run)
             row = db.execute("SELECT value,hash FROM checkpoints WHERE run=? AND name=?",
                              (run, name)).fetchone()
             if row:

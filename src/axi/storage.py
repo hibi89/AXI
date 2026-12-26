@@ -179,11 +179,13 @@ def _claimed(run, solve, model, resume, lock):
         if model is not None and task["input_refs"]:
             raise PermissionError("asset not approved for model input")
         with ledger() as db:
+            gate(db, run)
             prepared, asset_lock = materialize(db, task)
         result, metrics = solve(prepared)
         if asset_lock:
             metrics["asset_lock"] = asset_lock
         with ledger() as db:
+            gate(db, run)
             record(db, run, "EVALUATING", metrics)
         with ledger() as db:
             db.execute("BEGIN IMMEDIATE")
@@ -214,10 +216,14 @@ def _claimed(run, solve, model, resume, lock):
             record(db, run, "HOLD" if metrics.get("decision") == "HOLD" else "COMPLETED", {"artifact": sha, "path": path})
     except Exception as exc:
         with ledger() as db:
-            record(db, run, "HOLD" if isinstance(exc, (PermissionError, NotImplementedError))
-                   else "FAILED", {"reason": str(exc) if isinstance(exc, ModelError) else type(exc).__name__,
-                                   "usage": model.history if model else []})
-        raise
+            db.execute("BEGIN IMMEDIATE")
+            cancelled = current_state(db, run) == "CANCEL_REQUESTED"
+            target = "HOLD" if isinstance(exc, (PermissionError, NotImplementedError)) else "FAILED"
+            record(db, run, "CANCELLED" if cancelled else target,
+                   {"reason": str(exc) if isinstance(exc, ModelError) else type(exc).__name__,
+                    "usage": model.history if model else []})
+        if not cancelled:
+            raise
     return report(run)
 
 
@@ -229,3 +235,48 @@ def transition(run, target):
                              (run,)).fetchone()
         require(current and target in allowed.get(current[0], set()), "invalid queue transition")
         record(db, run, target, {"operator": "local"})
+
+
+class Cancelled(Exception):
+    pass
+
+
+def current_state(db, run):
+    row = db.execute("SELECT state FROM receipts WHERE id=? ORDER BY seq DESC LIMIT 1", (run,)).fetchone()
+    require(row, "unknown run")
+    return row[0]
+
+
+def control(run, action):
+    transitions = {
+        "pause": {"QUEUED": "PAUSED", "RUNNING": "PAUSE_REQUESTED"},
+        "resume": {"PAUSED": "QUEUED", "SUSPENDED": "RUNNING", "PAUSE_REQUESTED": "RUNNING"},
+        "cancel": {"QUEUED": "CANCELLED", "PAUSED": "CANCELLED", "RUNNING": "CANCEL_REQUESTED",
+                   "PAUSE_REQUESTED": "CANCEL_REQUESTED", "SUSPENDED": "CANCEL_REQUESTED"},
+    }
+    with ledger() as db:
+        db.execute("BEGIN IMMEDIATE")
+        previous = current_state(db, run)
+        target = transitions.get(action, {}).get(previous)
+        require(target, "transition not allowed")
+        record(db, run, target, {"operator": "local", "action": action})
+    return {"run_id": run, "state": target}
+
+
+def gate(db, run):
+    """Hold a write lock on return. Never sleep inside a transaction."""
+    import time
+    while True:
+        if not db.in_transaction:
+            db.execute("BEGIN IMMEDIATE")
+        state = current_state(db, run)
+        if state == "RUNNING":
+            return
+        if state == "CANCEL_REQUESTED":
+            raise Cancelled()
+        if state == "PAUSE_REQUESTED":
+            record(db, run, "SUSPENDED", {"boundary": "before step or evaluation"})
+        else:
+            require(state == "SUSPENDED", "inactive job")
+        db.commit()
+        time.sleep(0.1)
