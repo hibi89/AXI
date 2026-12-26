@@ -32,6 +32,9 @@ def solve(task, model=None, supplied=None):
 def main(argv=None):
     cli = argparse.ArgumentParser(prog="axi")
     commands = cli.add_subparsers(dest="command", required=True)
+    diagnostic = commands.add_parser("diagnose")
+    diagnostic.add_argument("--seconds", type=int, default=0)
+    diagnostic.add_argument("--resume")
     export = commands.add_parser("export")
     export.add_argument("--run", required=True)
     export.add_argument("--redacted", action="store_true", required=True)
@@ -93,6 +96,11 @@ def main(argv=None):
     revoke.add_argument("version", type=int)
     args = cli.parse_args(argv)
     try:
+        if args.command == "diagnose":
+            from .diagnostic import diagnose
+            result = diagnose(args.seconds, args.resume)
+            print(json.dumps(result))
+            return 0 if result["status"] == "FINISHED" else 3
         if args.command == "export":
             from .transfer import export_run
             print(json.dumps(export_run(args.run, args.include_result)))

@@ -58,3 +58,11 @@ python -I axi.pyz node run $Package.file $Next.run_id
 ### 비교 비용
 
 `bench compare --suite backend40 --mode replay`는 사용자가 승격한 개발 과제 중 적합한 항목만 B3~B5에서 사용한다. 재사용 가능한 항목이 없는 경우 NOT_RUN이며 종료 코드 3이다. B0~B5 전체 실제 모델 비교는 --mode model과 --model이 필요하다. 기본 40개 과제와 3회 반복으로 720개 실행이 생성되고 요청당 최대 2회 호출한다. 승인된 로컬 환경에서만 선택한다.
+
+## 격리 진단과 기록 이동
+
+- `python -I axi.pyz diagnose`는 임시 공간에서 합성 정산 150, 후보 검증과 승격, 노드 재사용 3단계, 원장 재열기를 검사한다. 결과는 .axi/diagnostics 아래에 저장한다.
+- `python -I axi.pyz diagnose --seconds 28800`은 선택형 8시간 반복 검사다. Ctrl+C로 중단한 뒤 같은 폴더에서 `python -I axi.pyz diagnose --resume ID`로 재개한다. 중단 시간은 제외한다. 여유 공간 128 MiB 미만이면 보류한다.
+- 메모리는 현재 프로세스 최고치다. GPU는 지원 장치에서만 장치 전체 순간값을 수집한다. 모델 추론과 목표 장치 합격 여부는 별도 검증 대상이다.
+- `python -I axi.pyz export --run ID --redacted`로 기록을 내보낸다. 실제 결과 공유가 가능한 경우에만 --include-result 를 추가한다.
+- `python -I axi.pyz inspect-export FILE --spec fixtures/settlement.json`으로 입력과 의존성을 대조한다. 다른 작업은 해당 입력 파일을 지정한다. 검사는 실행 권한이나 승인을 이전하지 않는다.

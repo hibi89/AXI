@@ -1,0 +1,182 @@
+"""Explicit offline diagnostic. The CLI owns this process and its temporary cwd."""
+import ctypes
+import json
+import os
+import platform
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+import uuid
+from argparse import Namespace
+from pathlib import Path
+
+from .backend import solve_settlement
+from .bench import utc, stamp
+from .node import operate, write_package, bounded
+from .registry import extract, verify, change
+from .storage import safe_dir, execute, submit, report, publish, exclusive
+from .task import canonical, digest, require, parse
+
+
+def peak_bytes():
+    if sys.platform == "linux":
+        import resource
+        return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * 1024
+    if os.name != "nt":
+        return None
+    from ctypes import wintypes
+    class Memory(ctypes.Structure):
+        _fields_ = [("size", wintypes.DWORD), ("faults", wintypes.DWORD),
+                    ("peak", ctypes.c_size_t), ("remaining", ctypes.c_size_t * 7)]
+    counters = Memory()
+    counters.size = ctypes.sizeof(counters)
+    library = ctypes.WinDLL("psapi.dll", winmode=0x800)
+    if not library.GetProcessMemoryInfo(ctypes.c_void_p(-1), ctypes.byref(counters), counters.size):
+        return None
+    return counters.peak
+
+
+def gpu_snapshot():
+    if os.name == "nt":
+        path = ctypes.create_unicode_buffer(32768)
+        count = ctypes.windll.kernel32.GetSystemDirectoryW(path, len(path))
+        if not 0 < count < len(path):
+            return None
+        tool = Path(path.value) / "nvidia-smi.exe"
+    else:
+        tool = Path("/usr/bin/nvidia-smi")
+    if not tool.is_file():
+        return None
+    try:
+        raw = subprocess.check_output([str(tool), "--query-gpu=name,driver_version,memory.total,memory.used",
+                                       "--format=csv,noheader,nounits"], timeout=5,
+                                      stderr=subprocess.DEVNULL).decode("utf-8")
+        readings = []
+        for line in raw.splitlines():
+            name, driver, total, used = [s.strip() for s in line.split(",")]
+            readings.append(dict(name=name, driver=driver, total_mib=int(total), used_mib=int(used)))
+        return readings or None
+    except (ValueError, OSError, subprocess.SubprocessError):
+        return None
+
+
+def synthetic():
+    return json.loads("{\n  \"task_id\": \"demo\",\n  \"family\": \"backend.settlement\",\n  \"objective\": \"settlement.v1\",\n  \"requirements\": [\n    {\n      \"id\": \"R1\",\n      \"text\": \"settlement.v1\",\n      \"weight\": 100,\n      \"critical\": true,\n      \"acceptance_ref\": \"settlement.v1\"\n    }\n  ],\n  \"input_refs\": [],\n  \"constraints\": {\n    \"offline\": true,\n    \"budget\": 2,\n    \"allowed_paths\": [\n      \"out/result.json\"\n    ]\n  },\n  \"output_schema\": {\n    \"path\": \"out/result.json\",\n    \"type\": \"object\"\n  },\n  \"environment_fingerprint\": \"cpu\",\n  \"risk_class\": \"synthetic\",\n  \"evaluator_version\": \"settlement.v1\",\n  \"approved_capabilities\": [\n    \"scratch-write\"\n  ],\n  \"case\": {\n    \"identity\": \"receipt\",\n    \"conflict\": \"hold\",\n    \"rows\": [\n      {\n        \"vendor\": \"shop\",\n        \"receipt\": \"A\",\n        \"cents\": 100\n      },\n      {\n        \"vendor\": \"shop\",\n        \"receipt\": \"A\",\n        \"cents\": 100\n      },\n      {\n        \"vendor\": \"shop\",\n        \"receipt\": \"B\",\n        \"cents\": 50\n      }\n    ]\n  }\n}")
+
+
+def sample():
+    task = synthetic()
+    cold = submit(task)
+    start = time.perf_counter_ns()
+    first = execute(cold, solve_settlement)
+    cold_ns = time.perf_counter_ns() - start
+    start = time.perf_counter_ns()
+    item = extract(cold, "compact.v2")
+    name = item["node"]
+    require(verify(name, 1)["state"] == "validated", "candidate validation")
+    change(name, 1, "promote", "isolated synthetic diagnostic")
+    package = Path(write_package(name)["file"])
+    prepare_ns = time.perf_counter_ns() - start
+    timings = []
+    reused = []
+    expected = digest({"status": "OK", "total_cents": 150, "count": 2})
+    require(first["events"][-1]["detail"]["artifact"] == expected, "cold mismatch")
+    for _ in range(2):
+        run = submit(task)
+        start = time.perf_counter_ns()
+        result = operate(Namespace(file=package, run_id=run, op="run"))
+        timings.append(time.perf_counter_ns()-start)
+        require(result["events"][-1]["detail"]["artifact"] == expected, "warm mismatch")
+        reused.append(sum(bool(step["reused_run"]) for step in result["events"][-2]["detail"]["steps"]))
+    require(reused == [0, 3], "checkpoint mismatch")
+    require(report(run) == result, "ledger reopen")
+    return dict(cold_ns=cold_ns, preparation_ns=prepare_ns, first_node_ns=timings[0],
+                warm_node_ns=timings[1], restored_steps=reused[1], ledger_reopen=True,
+                output_sha256=expected, expected_total=150, model_calls=0)
+
+
+def save(target, name, data):
+    stage = target / (uuid.uuid4().hex + ".part")
+    publish(target, stage.name, data)
+    try:
+        if os.name == "nt":
+            os.rename(stage, target / name)
+        else:
+            os.link(stage, target / name)
+    finally:
+        stage.unlink(missing_ok=True)
+
+
+def diagnose(seconds=0, resume=None):
+    require(type(seconds) is int and 0 <= seconds <= 28800, "duration range")
+    require(not resume or not seconds, "resume uses original duration")
+    origin = Path.cwd()
+    run = resume if resume is not None else uuid.uuid4().hex
+    require(type(run) is str and re.fullmatch("[0-9a-f]{32}", run), "diagnostic ID")
+    root = safe_dir(safe_dir(Path(".axi")) / "diagnostics")
+    target = root / run
+    if resume is None:
+        target.mkdir(mode=0o700)
+    else:
+        require(target.is_dir(), "unknown session")
+        safe_dir(target)
+    profile = dict(system=platform.system(), release=platform.release(), python=sys.version.split()[0],
+                   architecture=platform.machine(), cpus=os.cpu_count(), diagnostic="synthetic.v1",
+                   task=digest(synthetic()))
+    with exclusive(run):
+        if resume is None:
+            save(target, "manifest.json", canonical(dict(profile=profile, seconds=seconds,
+                    started=stamp(utc()), gpu=gpu_snapshot())).encode())
+        manifest = parse(bounded(target / "manifest.json", 65536))
+        require(manifest["profile"] == profile, "diagnostic environment changed")
+        seconds = manifest["seconds"]
+        require(type(seconds) is int and 0 <= seconds <= 28800, "invalid duration")
+        records = sorted(target.glob("sample-*.json"))
+        elapsed = 0
+        failures = 0
+        for i, path in enumerate(records):
+            require(path.name == f"sample-{i:05}.json", "sample gap")
+            row = parse(bounded(path, 65536))
+            require(row["status"] in ("PASS", "FAILED") and row["sequence"] == i and row["elapsed"] >= elapsed, "sample order")
+            elapsed = row["elapsed"]
+            failures += int(row["status"] == "FAILED")
+        i = len(records)
+        base, epoch = elapsed, time.monotonic()
+        status = "FINISHED"
+        try:
+            while i == 0 or elapsed < seconds:
+                if shutil.disk_usage(target).free < 128 * 1024 * 1024:
+                    status = "DISK_HOLD"
+                    break
+                if i >= 3000:
+                    status = "LIMIT_HOLD"
+                    break
+                if i:
+                    time.sleep(min(10, seconds-elapsed))
+                row = dict(sequence=i, at=stamp(utc()), status="FAILED")
+                try:
+                    with tempfile.TemporaryDirectory(dir=target.resolve()) as tmp:
+                        try:
+                            os.chdir(tmp)
+                            row.update(sample())
+                        finally:
+                            os.chdir(origin)
+                    row.update(status="PASS", process_peak_bytes=peak_bytes(), gpu=gpu_snapshot())
+                except Exception as exc:
+                    failures += 1
+                    row.update(error=type(exc).__name__)
+                elapsed = base + time.monotonic() - epoch
+                row["elapsed"] = elapsed
+                save(target, f"sample-{i:05}.json", canonical(row).encode())
+                i += 1
+                if row["status"] == "FAILED":
+                    status = "FAILED"
+                    break
+        except KeyboardInterrupt:
+            status = "INTERRUPTED"
+        return dict(run_id=run, directory=str(target), samples=i, failures=failures,
+                    status="FAILED" if failures else status, elapsed=elapsed,
+                    gpu_scope="device snapshots only", model="NOT_RUN", hardware_acceptance="NOT_RUN")
