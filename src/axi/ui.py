@@ -1519,10 +1519,10 @@ class ExperienceManager:
         notices = ttk.Frame(self.win, padding=(10, 0, 10, 5))
         notices.pack(fill="x")
         for action, title in (("notice_out", "실패 경고 저장"), ("notice_in", "사본 경고 대조"),
-                              ("pin", "반례 고정")):
+                              ("pin", "반례 고정"), ("assess", "명세 대조")):
             self.buttons[action] = ttk.Button(notices,text=title,command=lambda op=action: self.handle(op))
             self.buttons[action].pack(side="left",padx=4)
-        ttk.Label(notices,text="반례 고정은 첫 검증에서 격리된 예제 규칙에 적용합니다.").pack(side="left",padx=8)
+        ttk.Label(notices,text="명세 대조는 실행 없이 조건만 확인합니다.").pack(side="left",padx=8)
         bar = ttk.Frame(self.win, padding=10)
         bar.pack(side="bottom", fill="x")
         for action, label in (("verify", "검증"), ("revalidate", "재검증"), ("impact", "영향 확인"), ("promote", "승격"), ("rollback", "이전판 복귀"),
@@ -1574,6 +1574,7 @@ class ExperienceManager:
             calculation = self.item and self.item["family"] == "backend.transform"
             states = {"notice_out": ["quarantined"] if calculation else [],
                       "notice_in": ["promoted"] if calculation else [],
+                      "assess": ["draft", "validated", "promoted", "retired", "revoked", "quarantined"],
                       "pin": ["quarantined"] if self.item and "induction" in self.item else [],
                       "challenge": ["draft"] if self.item and "induction" in self.item else [],
                       "repair": ["quarantined"] if self.item and self.item["family"] == "backend.transform" else [],
@@ -1632,6 +1633,29 @@ class ExperienceManager:
                 result = apply_notice(name, version, *inputs(), approve=preview["evidence"])
                 self.reload(self.item["sha256"])
                 self.status.set(f"격리 · 반례 {result['conflicts']}건")
+                return
+            if action == "assess":
+                from .registry import assess
+                sha = self.item["sha256"]
+                file = filedialog.askopenfilename(parent=self.win,title="대조할 작업 명세 선택",
+                                                  filetypes=[("TaskSpec","*.json")])
+                if not file:
+                    return
+                if not self.item or self.item["sha256"] != sha:
+                    self.status.set("선택이 바뀌었습니다. 다시 선택하세요.")
+                    return
+                report = assess(name,version,sha,parse(bounded(Path(file),65536)))
+                self.display(report)
+                if report["status"]=="COMPATIBLE":
+                    self.status.set(f"조건 일치 · 자동 경로 {report['auto_route']} · 미실행")
+                else:
+                    reasons = {"not_active":"승격 상태 확인", "invalid_spec":"명세 형식 확인",
+                               "family_changed":"업무 종류 다름","selection_changed":"선택 변경",
+                               "contract_changed":"입력 또는 업무 조건 다름", "output_changed":"출력 조건 다름",
+                               "write_grant_missing":"쓰기 권한 없음", "environment_changed":"환경 다름",
+                               "dependency_unavailable":"자료 승인 또는 유효기간 확인",
+                               "outside_example_scope":"학습 범위 밖"}
+                    self.status.set("대조 보류 · " + reasons.get(report["reason"],"원장 및 근거 확인"))
                 return
             if action == "pin":
                 from .transform import pin_rejected

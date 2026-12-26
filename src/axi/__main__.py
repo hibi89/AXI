@@ -230,6 +230,11 @@ def main(argv=None):
     retest.add_argument("version", type=int)
     retest.add_argument("--original", type=Path, required=True)
     retest.add_argument("--checks", type=Path, required=True)
+    assessment = exp.add_parser("assess")
+    assessment.add_argument("node")
+    assessment.add_argument("version",type=int)
+    assessment.add_argument("--spec", type=Path, required=True)
+    assessment.add_argument("--sha256", required=True)
     pin_cmd = exp.add_parser("pin-rejected")
     pin_cmd.add_argument("node")
     pin_cmd.add_argument("version", type=int)
@@ -507,6 +512,11 @@ def main(argv=None):
                                 approve=args.approve, ceiling=args.ceiling)
                 print(json.dumps(result))
                 return 3 if result["status"] == "HOLD" else 0
+            if args.op == "assess":
+                from .node import bounded
+                result = registry.assess(args.node,args.version,args.sha256,parse(bounded(args.spec,65536)))
+                print(json.dumps(result))
+                return 0 if result["status"]=="COMPATIBLE" else 3
             if args.op == "pin-rejected":
                 from .transform import pin_rejected
                 print(json.dumps(pin_rejected(args.node, args.version, args.sha256, approve=args.approve)))

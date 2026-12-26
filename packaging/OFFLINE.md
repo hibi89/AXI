@@ -716,3 +716,15 @@ python -I axi.pyz experience discover "상한 초안"
 ```
 
 여러 후보가 나오면 CHOOSE, 하나면 FOUND, 없으면 NO_MATCH를 반환한다. 여러 버전이 일치하는 검색어를 넣었으면 화면에서 직접 행을 선택해야 한다. 승인·검증 상태와 해시를 검토한다. 검색 일치는 실행 허가가 아니다. 기존 experience search는 세부 버전 자료를 제공한다.
+
+## 경험과 작업 명세 대조
+
+경험 관리의 후보를 선택하고 **명세 대조**에서 합성 작업 명세 JSON을 고른다. 현재 버전의 승인 이력, 원래 명세와 새 명세의 실행 환경 및 출력 조건, 입력 구조와 권한을 확인한다. 정산에 필요한 자료는 활성 분기만 확인한다. 이 작업은 계산식을 돌리거나 작업을 접수하지 않는다.
+
+명령행에서는 experience discover가 반환한 특정 후보의 node, version, sha256을 사용한다.
+
+```powershell
+python -I axi.pyz experience assess NODE VERSION --sha256 SHA256 --spec fixtures/cart.json
+```
+
+COMPATIBLE은 대조 당시의 조건 일치만 뜻한다. auto_route는 예상 자동 경로다. L0는 확인된 동일 결과, L1은 자체 정산 규칙, L2는 승인된 계산식이다. 실제로 실행할 때는 승인과 입력을 다시 확인한다. 실행 중 오류가 없거나 정답이라는 보장은 없다. HOLD가 나오면 reason을 확인하고 필요한 자료와 승인을 직접 검토한다.

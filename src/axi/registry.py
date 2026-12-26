@@ -217,6 +217,83 @@ def discover(term):
         {k:r[k] for k in ("node","name","version","family","status","sha256")} for r in hits])
 
 
+def assess(node, version, checksum, task):
+    """Compare a selected local version to an input contract, without invoking its plan."""
+    import sqlite3
+    from .assets import materialize
+    from .audit import _inspect
+    from .backend import check_contract
+    from .node import _approval_history
+    from .storage import checked_spec, RouteHold
+    from .task import validate
+    from .transform import _lookup, contract, require_regressions
+
+    def hold(reason):
+        return dict(status="HOLD", reason=reason, execution="NOT_RUN", model_calls=0)
+
+    try:
+        validate(task)
+    except (ValueError,TypeError,KeyError,RecursionError):
+        return hold("invalid_spec")
+    if task["approved_capabilities"] != ["scratch-write"]:
+        return hold("write_grant_missing")
+    if not (type(node) is str and type(version) is int and 0 < version < 2**63 and type(checksum) is str):
+        return hold("invalid_selection")
+
+    def probe(db, root):
+        try:
+            body = read(db,node,version)
+        except ValueError:
+            return hold("unknown_or_damaged_version")
+        if digest(body) != checksum or body["node"] != node or body["version"] != version:
+            return hold("selection_changed")
+        if body["family"] != task["family"]:
+            return hold("family_changed")
+        if state(db,node,version)!="promoted" or db.execute(
+                "SELECT version FROM active WHERE node=?", (node,)).fetchone()!=(version,):
+            return hold("not_active")
+        epoch = _approval_history(db,body)
+        source,_ = checked_spec(db,body["source_run"])
+        if task["environment_fingerprint"]!=source["environment_fingerprint"]:
+            return hold("environment_changed")
+        if task["output_schema"]!=source["output_schema"]:
+            return hold("output_changed")
+        if task["family"]=="backend.transform":
+            expected,binding = contract(task)
+            if expected!=node or binding!=body["binding"]:
+                return hold("contract_changed")
+            require_regressions(db,node,version)
+            try:
+                selected,current,hit = _lookup(db,task,True)
+            except RouteHold:
+                return hold("outside_example_scope")
+            require(current==epoch and selected==body, "active version changed")
+            route = "L0" if hit is not None else "L2"
+            dependency = None
+        elif task["family"]=="backend.settlement":
+            try:
+                prepared,lock = materialize(db,task)
+            except (ValueError,PermissionError,sqlite3.DatabaseError,KeyError):
+                return hold("dependency_unavailable")
+            check_contract(prepared)
+            if _route(db,prepared)!=body:
+                return hold("contract_changed")
+            dependency = digest(lock) if lock is not None else None
+            # The automatic settlement path uses its own deterministic plan.
+            route = "L1"
+        else:
+            return hold("unsupported_family")
+        return dict(status="COMPATIBLE", node=node, version=version, sha256=checksum, activation=epoch,
+                    task_digest=digest(task), dependency=dependency, auto_route=route,
+                    execution="NOT_RUN", semantic_check=False, model_calls=0)
+
+    try:
+        result = _inspect(probe)
+    except (OSError,ValueError,sqlite3.DatabaseError,RecursionError,OverflowError):
+        return hold("workspace_unavailable")
+    return result if "execution" in result else hold("evidence_unavailable")
+
+
 def route(task):
     with registry() as db:
         return _route(db, task)
