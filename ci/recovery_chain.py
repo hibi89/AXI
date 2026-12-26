@@ -67,8 +67,13 @@ def worker(target,phase,operation,steps,period):
         if operation=="finish":
             registry.change(key,1,"revoke","synthetic")
             assert node.preflight(path)["reason"]=="inactive_version"
-            assert audit.inspect_store()["status"]=="CLEAN"
-            print("CHAIN_FINAL",json.dumps(dict(restores=phase,revoked=True)),flush=True)
+            final=audit.inspect_store()
+            # A retained export must be flagged after its approval is revoked.
+            assert final["status"]=="HOLD" and final["packages"]==1,final["status"]
+            assert final["issues"]==[dict(code="revoked_dependency",subject=path.parent.name)], [
+                item["code"] for item in final["issues"]]
+            print("CHAIN_FINAL",json.dumps(dict(restores=phase,revoked=True,
+                 audit="HOLD",reason="revoked_dependency")),flush=True)
             return
         x=case(3000+phase,1)
         run=storage.submit(dict(task,case=x))
