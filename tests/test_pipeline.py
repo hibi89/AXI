@@ -295,6 +295,27 @@ automatic(sys.argv[1])
             self.assertFalse(db.execute("SELECT 1 FROM pipeline_progress WHERE run=?", (run,)).fetchone())
         self.check_run(38, set())
 
+    @unittest.skipUnless(os.name == "nt" or os.environ.get("DISPLAY"), "requires desktop")
+    def test_resume_menu(self):
+        import time
+        from axi.storage import report
+        from axi.ui import Desk, tk
+        run = self.crash()
+        window = tk.Tk()
+        self.addCleanup(window.destroy)
+        desk = Desk(window)
+        self.addCleanup(desk.worker.shutdown)
+        desk.refresh(run)
+        desk.pipeline_menu.invoke(2)
+        deadline = time.monotonic() + 20
+        while desk.pending is not None and time.monotonic() < deadline:
+            window.update()
+            time.sleep(0.02)
+        self.assertIsNone(desk.pending)
+        events = report(run)["events"]
+        self.assertEqual(events[-1]["state"], "COMPLETED")
+        self.assertTrue(events[-2]["detail"]["steps"][0]["restored"])
+
     def test_corruption(self):
         run = self.check_run(38, set())
         with ledger() as db:
