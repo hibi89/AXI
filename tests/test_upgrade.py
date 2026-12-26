@@ -28,7 +28,11 @@ class Upgrade(unittest.TestCase):
     def test_session_upgrade(self):
         self.exercise("deb8a0c", "43c37f8", check_damage=True)
 
-    def exercise(self, first, second, check_damage=False):
+    @unittest.skipUnless(os.name == "nt", "Windows PowerShell upgrade")
+    def test_transfer_upgrade(self):
+        self.exercise("43c37f8", "755c1fe", enroll=True)
+
+    def exercise(self, first, second, check_damage=False, enroll=False):
         with tempfile.TemporaryDirectory() as tmp:
             base = Path(tmp)
             home = base / "AXI"
@@ -52,6 +56,14 @@ class Upgrade(unittest.TestCase):
             before = cli("run", run)
             old = (home / "active.txt").read_text()
             current = install(second)
+            if enroll:
+                active = (home / "active.txt").read_text()
+                proc = subprocess.run([os.sys.executable, "-I", home / (active + ".pyz"),
+                                       "report", "--run", run], cwd=home, capture_output=True, timeout=30)
+                self.assertEqual(proc.returncode, 3)
+                self.assertEqual(json.loads(proc.stdout)["reason"], "legacy_enrollment_required")
+                key = cli("authority", "--enroll-existing")["authority"]
+                self.assertEqual(key, cli("authority")["authority"])
             self.assertNotEqual((home / "active.txt").read_text(), old)
             self.assertEqual(before, cli("report", "--run", run))
             self.assertIn(b"AXI_DEMO_OK", invoke(current, "Demo"))

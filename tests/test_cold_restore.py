@@ -39,12 +39,18 @@ def hashes(folder):
 
 class OfflineRecovery(unittest.TestCase):
     def test_cold_copy_and_resume(self):
+        self.drill(ARCHIVE, "0533b27dc7e3ac20134c6aec2bc80c40b87a17c76e8c23bfaceac02bcda00f7e", False)
+
+    def test_bound_copy_and_resume(self):
+        self.drill(ARCHIVE.with_name("AXI-755c1fe.zip"), "dea4883947b7555fac568fe76f05f509f48c44420e4568881308b407b8c4326a", True)
+
+    def drill(self, path, checksum, bound):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         base = Path(tmp.name)
         source, backup, target = base / "source", base / "backup", base / "restored"
-        self.assertEqual(hashlib.sha256(ARCHIVE.read_bytes()).hexdigest(), "0533b27dc7e3ac20134c6aec2bc80c40b87a17c76e8c23bfaceac02bcda00f7e")
-        with zipfile.ZipFile(ARCHIVE) as archive:
+        self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), checksum)
+        with zipfile.ZipFile(path) as archive:
             archive.extractall(source)
             archive.extractall(target)
 
@@ -64,6 +70,8 @@ class OfflineRecovery(unittest.TestCase):
         cli(source, "experience", "verify", name, "1")
         cli(source, "experience", "promote", name, "1", "--reason", "synthetic")
         package = cli(source, "node", "export", name)["file"]
+        if bound:
+            authority = cli(source, "authority")["authority"]
         pending = submit(source, "settlement")
         cli(source, "interrupt", "node", "run", package, pending, code=62)
         # The worker exited. Copy the complete store including any uncheckpointed WAL.
@@ -74,6 +82,12 @@ class OfflineRecovery(unittest.TestCase):
         start = time.perf_counter_ns()
         shutil.copytree(backup, target / ".axi")
         self.assertEqual(expected, hashes(target / ".axi"))
+        if bound:
+            held = cli(target, "node", "run", package, pending, "--resume", code=3)
+            self.assertEqual(held["reason"], "workspace_moved")
+            moved = cli(target, "restore", "--authority", authority, "--approve")
+            self.assertNotEqual(moved["authority"], authority)
+            self.assertEqual(moved["generation"], 2)
         self.assertEqual(cli(target, "report", "--run", run), first)
         info = cli(target, "experience", "details", name, "1")
         self.assertEqual(info["version"]["status"], "promoted")
@@ -93,4 +107,4 @@ class OfflineRecovery(unittest.TestCase):
         cli(target, "node", "run", package, refused, code=2)
         self.assertEqual(cli(target, "report", "--run", refused)["events"][-1]["state"], "HOLD")
         self.assertEqual(hashes(backup), expected)
-        print("COLD_RESTORE_NS", duration, "FILES", len(expected))
+        print("BOUND_RESTORE_NS" if bound else "COLD_RESTORE_NS", duration, "FILES", len(expected))
