@@ -1,3 +1,9 @@
+## 2026-12-26 16:21 KST · S18·S19·S20 · 저장된 연구 판정 재검토
+
+[Python 3.11 ZIP](packaging/AXI-2edc239.zip) · [검토 결과](reports/51914339899/summary.md) · [Actions](https://github.com/hibi89/AXI/actions/runs/51914339899)
+
+소스 2edc239daa0b37749620615ac1d21ae48242c1f2, 패키지 및 시험 54e659e9e5518ff1cd47d6c3229e9c58bc9def0e. ubuntu-24.04 315건 통과·33건 생략, windows-2022 347건 통과·1건 생략. 작업공간 메뉴의 연구 근거 재검토와 명령줄 review-research에서 원장과 두 원본을 대조한다. 다음은 [자료 변경 전후 판정 대조](docs/offline/research-compare-v1.md)다. 실제 모델과 GTX 1050 Ti, 물리적 망 분리와 USB 인수, 독립 감사는 남아 있다.
+
 ## 2026-12-26 16:11 KST · S18·S20 · 오프라인 연구 자료의 적용 조건과 변경 검토
 
 [Python 3.11 ZIP](packaging/AXI-9931538.zip) · [공개 사례 대조](reports/51913192954/summary.md) · [Actions](https://github.com/hibi89/AXI/actions/runs/51913192954)

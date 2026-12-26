@@ -1,0 +1,123 @@
+{
+  "source": "2edc239daa0b37749620615ac1d21ae48242c1f2",
+  "commit": "54e659e9e5518ff1cd47d6c3229e9c58bc9def0e",
+  "zip": "3c7c00f1e9971dcac162baa65309fa862972c0df1da21010f2113a8155f42deb",
+  "samples": {
+    "source": [
+      {
+        "id": 160505761127,
+        "runner": "windows-2022",
+        "tests": 347,
+        "seconds": 271.376,
+        "skipped": 1,
+        "passed": 346,
+        "checks": [
+          {
+            "cases": [
+              "environment",
+              "empty",
+              "expired_target",
+              "keep",
+              "conflict"
+            ],
+            "unchanged": true
+          }
+        ],
+        "packaged": [],
+        "desktop": true,
+        "sameZip": true,
+        "hosted": true
+      },
+      {
+        "id": 160505761593,
+        "runner": "ubuntu-24.04",
+        "tests": 347,
+        "seconds": 105.442,
+        "skipped": 33,
+        "passed": 314,
+        "checks": [
+          {
+            "cases": [
+              "environment",
+              "empty",
+              "expired_target",
+              "keep",
+              "conflict"
+            ],
+            "unchanged": true
+          }
+        ],
+        "packaged": [],
+        "desktop": false,
+        "sameZip": true,
+        "hosted": true
+      }
+    ],
+    "bundle": [
+      {
+        "id": 160506625515,
+        "runner": "ubuntu-24.04",
+        "tests": 348,
+        "seconds": 108.97,
+        "skipped": 33,
+        "passed": 315,
+        "checks": [
+          {
+            "cases": [
+              "environment",
+              "empty",
+              "expired_target",
+              "keep",
+              "conflict"
+            ],
+            "unchanged": true
+          }
+        ],
+        "packaged": [
+          {
+            "processes": 12,
+            "previous": true,
+            "held": true,
+            "rejected": 2,
+            "unchanged": true
+          }
+        ],
+        "desktop": false,
+        "sameZip": true,
+        "hosted": true
+      },
+      {
+        "id": 160506625883,
+        "runner": "windows-2022",
+        "tests": 348,
+        "seconds": 276.562,
+        "skipped": 1,
+        "passed": 347,
+        "checks": [
+          {
+            "cases": [
+              "environment",
+              "empty",
+              "expired_target",
+              "keep",
+              "conflict"
+            ],
+            "unchanged": true
+          }
+        ],
+        "packaged": [
+          {
+            "processes": 12,
+            "previous": true,
+            "held": true,
+            "rejected": 2,
+            "unchanged": true
+          }
+        ],
+        "desktop": true,
+        "sameZip": true,
+        "hosted": true
+      }
+    ]
+  }
+}
