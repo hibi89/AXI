@@ -110,3 +110,10 @@ class LocalTable(unittest.TestCase):
     @unittest.skipUnless(sys.platform=="win32","Windows desktop")
     def test_table_window(self):
         exercise(self,mode="window")
+
+    def test_table_package(self):
+        exercise(self,("AXI-9814b37.zip","17e57420a6b9f26361b6165175fe0035a40aa677582e94d5b9cc56e439772f87"))
+
+    @unittest.skipUnless(sys.platform=="win32","Windows desktop")
+    def test_table_package_window(self):
+        exercise(self,("AXI-9814b37.zip","17e57420a6b9f26361b6165175fe0035a40aa677582e94d5b9cc56e439772f87"),mode="window")
