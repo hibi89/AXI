@@ -1,0 +1,149 @@
+[
+  {
+    "id": "K1",
+    "question": "도구함 2번 위치는 어디인가요?",
+    "lines": [
+      "도구함 1번 위치: 창가",
+      "도구함 2번 위치: 출입구"
+    ],
+    "evidence": [
+      2
+    ],
+    "decision": "MATCH"
+  },
+  {
+    "id": "K2",
+    "question": "작업실 3호 내선",
+    "lines": [
+      "작업실 8호 내선: 201",
+      "작업실 3호 내선: 108"
+    ],
+    "evidence": [
+      2
+    ],
+    "decision": "MATCH"
+  },
+  {
+    "id": "K3",
+    "question": "선반 B 상자 번호",
+    "lines": [
+      "선반 A 상자 번호: 100",
+      "선반 B 상자 번호: 250"
+    ],
+    "evidence": [
+      2
+    ],
+    "decision": "MATCH"
+  },
+  {
+    "id": "K4",
+    "question": "서쪽 예비 열쇠",
+    "lines": [
+      "동쪽 예비 열쇠: 7번",
+      "서쪽 예비 열쇠: 2번"
+    ],
+    "evidence": [
+      2
+    ],
+    "decision": "MATCH"
+  },
+  {
+    "id": "K5",
+    "question": "회의실 1 예약 시간",
+    "lines": [
+      "회의실 11 예약 시간: 09시",
+      "회의실 1 예약 시간: 11시"
+    ],
+    "evidence": [
+      2
+    ],
+    "decision": "MATCH"
+  },
+  {
+    "id": "K6",
+    "question": "창고 4 담당자는 누구인가요?",
+    "lines": [
+      "창고 4 담당자: 정담",
+      "창고 4 담당자: 정담"
+    ],
+    "evidence": [
+      1,
+      2
+    ],
+    "decision": "MATCH"
+  },
+  {
+    "id": "K7",
+    "question": "냉장고 온도",
+    "lines": [
+      "냉장고 온도: 3도",
+      "냉장고 온도: 5도"
+    ],
+    "evidence": [
+      1,
+      2
+    ],
+    "decision": "CONFLICT"
+  },
+  {
+    "id": "K8",
+    "question": "서고 2층 좌석 수",
+    "lines": [
+      "서고 2층 좌석 수: 12",
+      "서고 1층 좌석 수: 10",
+      "서고 2층 좌석 수: 18"
+    ],
+    "evidence": [
+      1,
+      3
+    ],
+    "decision": "CONFLICT"
+  },
+  {
+    "id": "K9",
+    "question": "북쪽 열쇠 위치",
+    "lines": [
+      "북쪽 열쇠 위치: 선반",
+      "북쪽 열쇠 위치: 선반",
+      "북쪽 열쇠 위치: 선반",
+      "북쪽 열쇠 위치: 선반",
+      "북쪽 열쇠 위치: 선반",
+      "북쪽 열쇠 위치: 서랍"
+    ],
+    "evidence": [
+      1,
+      6
+    ],
+    "decision": "CONFLICT"
+  },
+  {
+    "id": "K10",
+    "question": "축제 7번 부스",
+    "lines": [
+      "축제 1번 부스: 그림",
+      "축제 2번 부스: 사진"
+    ],
+    "evidence": [],
+    "decision": "MISSING"
+  },
+  {
+    "id": "K11",
+    "question": "창고 5호 관리 번호",
+    "lines": [
+      "창고 2호 관리 번호: 3",
+      "창고 5호 비상등: 1"
+    ],
+    "evidence": [],
+    "decision": "MISSING"
+  },
+  {
+    "id": "K12",
+    "question": "남쪽 수납함 비밀번호",
+    "lines": [
+      "북쪽 수납함 비밀번호: 예시",
+      "남쪽 수납함 위치: 입구"
+    ],
+    "evidence": [],
+    "decision": "MISSING"
+  }
+]

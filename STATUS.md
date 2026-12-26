@@ -1,3 +1,11 @@
+## 2026-12-26 13:30 KST · S05·S18·S19·S20 · 단절 대비 기본 작업 및 선택적 로컬 생성 점검
+
+[Windows용 Python 3.11 ZIP](packaging/AXI-ab7a809.zip) · [사용법](packaging/OFFLINE.md) · [시험 기록](reports/51896547495/summary.md) · [자동 검사](https://github.com/hibi89/AXI/actions/runs/51896547495)
+
+소스 ab7a8099f0a0cae4585f41f620c7d8dc62d625c7, ZIP과 시험 269475b634c42c61afd12ca273c9cb3a3facd5f2. ubuntu-24.04 241건 통과·24건 생략, windows-2022 265건 통과. 작업대의 오프라인 질문에서 단절 대비 점검을 누르거나 offline-check로 다섯 가지 기본 기능을 확인한다. 모델 ID를 명시해야 동일한 로컬 모델로 두 개의 합성 질문을 검사한다. [단절 전 점검 절차](docs/offline/READINESS.md)를 갱신했다. 두 환경에서 기본 검사 5개씩 통과했다. 모델 생성은 모의 시험에 한정했다.
+
+실제 모델이 설치된 승인 환경에서 생성 확인이 필요하다. 다음은 오프라인 문서에서 질문의 핵심 조건이 빠지거나 여러 근거가 충돌한 경우 단정적인 답이 만들어지는지 확인하는 일이다. 재부팅 후 망 분리, 목표 GPU, 실물 USB와 독립 검수도 미확인이다. 아래는 이전 기록이다.
+
 ## 2026-12-26 13:21 KST · S05·S18·S19·S20 · 서비스 단절 중 한국어 질문과 로컬 작업
 
 [Windows용 Python 3.11 ZIP](packaging/AXI-da59b01.zip) · [사용법](packaging/OFFLINE.md) · [시험 기록](reports/51895525993/summary.md) · [자동 검사](https://github.com/hibi89/AXI/actions/runs/51895525993)

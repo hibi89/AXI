@@ -1,6 +1,6 @@
 # 통신이 끊기기 전 확인할 것
 
-[연구용 ZIP](../../packaging/AXI-da59b01.zip)과 [현재 인수 조건](ACCEPTANCE.md) · [시험 기록](../../reports/51895525993/summary.md)
+[연구용 ZIP](../../packaging/AXI-ab7a809.zip)과 [현재 인수 조건](ACCEPTANCE.md) · [시험 기록](../../reports/51896547495/summary.md)
 
 현재 패키지는 Windows용 Python 3.11과 tkinter가 준비된 PC에서 사용한다. ZIP에 Python, Ollama, 모델 파일은 포함하지 않는다. 모델을 사용하지 않는 계산과 검색은 모델 서버가 없어도 실행할 수 있다.
 
@@ -17,11 +17,13 @@
 
 ```powershell
 python -I axi.pyz doctor
+python -I axi.pyz offline-check
 python -I axi.pyz ask --text OFFLINE.md --question "재검증 파일"
 python -I axi.pyz ui
 ```
 
 - doctor의 offline 표시는 앱의 기본 실행 설정이다. 운영체제의 네트워크 차단이나 모델 준비 상태를 증명하지 않는다.
+- offline-check에서 BASIC_ONLY가 나오면 기본 작업 5개가 통과했다. 작업대의 오프라인 질문에서 단절 대비 점검을 눌러도 된다. 이 결과에는 모델 준비 여부가 포함되지 않는다.
 - 문서 검색에서 EXCERPTS와 원문 위치를 확인한다. 창에서는 오프라인 질문을 선택하고 모델 ID를 비운다.
 - 작업대에서 fixtures/settlement.json을 접수하고 실행한 뒤 결과 합계 150을 확인한다. 이 값은 합성 예제에만 해당한다.
 
@@ -31,9 +33,12 @@ python -I axi.pyz ui
 
 ```powershell
 python -I axi.pyz doctor --model MODEL_ID
+python -I axi.pyz offline-check --model MODEL_ID
 python -I axi.pyz ask --model MODEL_ID --question "사과가 두 개 있고 세 개를 더 받았다. 합계를 한국어로 말해줘."
 python -I axi.pyz ask --model MODEL_ID --text OFFLINE.md --question "재검증 파일은 몇 쌍까지 사용할 수 있나요?"
 ```
+
+offline-check가 PROBES_PASS를 반환하면 해당 모델로 합성 질문 두 개의 정답과 인용을 확인한 것이다. HOLD이면 basic, reason, generation을 확인한다. unavailable이면 로컬 서버 실행 여부를, local_model_missing_or_ambiguous이면 보유한 모델 이름을, model_pin_mismatch이면 선택한 모델의 버전을 확인한다. answer_or_source_mismatch이면 답의 형식과 인용을 검토한다. 실제 질의에서는 뜻이 맞더라도 지정 형식에서 벗어나면 점검이 보류될 수 있다.
 
 모델 목록에 나타나도 생성에 실패할 수 있다. MODEL_DRAFT, 실제 답의 내용과 인용 원문을 직접 대조한다. 일반 질문은 사과 다섯 개가 맞아야 한다. 문서 질문은 일반 재검증의 새 검사 3~64쌍과 수정 탐색의 합계 48쌍을 구분한다. 근거가 부족하면 실제 인수를 보류한다. 서버가 멈춰도 원문 조회와 정산이 계속되는지 확인한다.
 

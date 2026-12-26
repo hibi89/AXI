@@ -1,0 +1,100 @@
+{
+  "run": 51896547495,
+  "source": "ab7a8099f0a0cae4585f41f620c7d8dc62d625c7",
+  "commit": "269475b634c42c61afd12ca273c9cb3a3facd5f2",
+  "zip": "68e9a82f6791189d94adc34bff4c19fa8183c658b98bcef81d378d20f4fde244",
+  "samples": [
+    {
+      "runner": "ubuntu-24.04",
+      "job": 160449933970,
+      "passed": 241,
+      "skipped": 24,
+      "seconds": 65.477,
+      "probe": {
+        "basic": {
+          "status": "BASIC_ONLY",
+          "basic": true,
+          "checks": {
+            "settlement": {
+              "status": "PASS",
+              "ns": 27399
+            },
+            "conflict": {
+              "status": "PASS",
+              "ns": 12292
+            },
+            "review": {
+              "status": "PASS",
+              "ns": 67597
+            },
+            "lookup": {
+              "status": "PASS",
+              "ns": 876870
+            },
+            "unrelated": {
+              "status": "PASS",
+              "ns": 61480
+            }
+          },
+          "model": "NOT_RUN",
+          "model_calls": 0,
+          "generation": {},
+          "network_isolation": "NOT_VERIFIED"
+        },
+        "outage": "HOLD",
+        "fallback": true,
+        "loopback": 1,
+        "mock": "PROBES_PASS",
+        "simulated_calls": 2,
+        "real_generation": "NOT_RUN"
+      },
+      "runtime": "3.11.18 (main, Oct 26 2026, 02:48:34) [GCC 13.3.0] Linux 3.45.1 4 94519037952 None None"
+    },
+    {
+      "runner": "windows-2022",
+      "job": 160449934391,
+      "passed": 265,
+      "skipped": 0,
+      "seconds": 215.336,
+      "probe": {
+        "basic": {
+          "status": "BASIC_ONLY",
+          "basic": true,
+          "checks": {
+            "settlement": {
+              "status": "PASS",
+              "ns": 0
+            },
+            "conflict": {
+              "status": "PASS",
+              "ns": 0
+            },
+            "review": {
+              "status": "PASS",
+              "ns": 0
+            },
+            "lookup": {
+              "status": "PASS",
+              "ns": 0
+            },
+            "unrelated": {
+              "status": "PASS",
+              "ns": 0
+            }
+          },
+          "model": "NOT_RUN",
+          "model_calls": 0,
+          "generation": {},
+          "network_isolation": "NOT_VERIFIED"
+        },
+        "outage": "HOLD",
+        "fallback": true,
+        "loopback": 1,
+        "mock": "PROBES_PASS",
+        "simulated_calls": 2,
+        "real_generation": "NOT_RUN"
+      },
+      "runtime": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)] Windows 3.45.1 4 236075913216 None None"
+    }
+  ]
+}
