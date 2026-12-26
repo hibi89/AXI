@@ -10,6 +10,12 @@
 ## 연구 질문
 Windows 11 Pro, GTX 1050 Ti 4GB, RAM 16GB, Python 3.11, 로컬 Ollama Qwen3-4B-Instruct 환경에서 경험 기반 판단 재사용, 동적인 연산 배분 및 AXNODE 섹터 실행을 결합하면 클라우드 고성능 AI에 얼마나 접근할 수 있는가? 최초 해법의 발견 비용까지 포함해서 검증한다.
 
+## 완성까지의 경로
+
+**[최종 목적물 설계도](docs/ULTIMATE_BLUEPRINT.md) · [첫 통합 시험과 합격 조건](docs/FIRST_MISSION.md)**
+
+첫 목표는 한 문장으로 맡긴 입고 프로그램의 결함을 재현하고, 수정·검증·승인·복귀까지 마친 뒤 검증된 절차를 다른 프로젝트에 적용하는 것이다. [공개 시험 자료](docs/settlement_cases.v1.json)는 개발용 예제다.
+
 ## 개발 시작
 [클라우드 개발 인수인계](HANDOFF.md) · [실험과 납품 절차](docs/CLOUD_RUNBOOK.md) · 작업 브랜치 `dev/axi-v1`
 

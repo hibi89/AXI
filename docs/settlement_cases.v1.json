@@ -1,0 +1,177 @@
+{
+  "schema": "axi.design.settlement.v1",
+  "purpose": "public_development_only",
+  "reference": "fixtures/settlement.json",
+  "columns": [
+    "vendor",
+    "receipt",
+    "cents"
+  ],
+  "inputs": {
+    "base": [
+      ["shop", "A", 100],
+      ["shop", "A", 100],
+      ["shop", "B", 50]
+    ],
+    "cross": [
+      ["shop", "A", 100],
+      ["shop", "A", 100],
+      ["shop", "B", 50],
+      ["market", "A", 100]
+    ],
+    "conflict": [
+      ["shop", "A", 100],
+      ["shop", "A", 100],
+      ["shop", "B", 50],
+      ["market", "A", 120]
+    ],
+    "revision": [
+      ["shop", "A", 100],
+      ["shop", "A", 100],
+      ["shop", "B", 50],
+      ["market", "A", 120],
+      ["market", "A", 125]
+    ],
+    "equal": [
+      ["shop", "A", 150],
+      ["shop", "A", 150],
+      ["shop", "B", 0]
+    ],
+    "same": [
+      ["shop", "A", 100],
+      ["shop", "A", 100],
+      ["shop", "B", 50],
+      ["market", "A", 0]
+    ]
+  },
+  "cases": [
+    {
+      "id": "D01",
+      "input": "base",
+      "identity": "receipt",
+      "expected": {
+        "status": "OK",
+        "total_cents": 150,
+        "count": 2
+      }
+    },
+    {
+      "id": "D02",
+      "input": "cross",
+      "identity": "receipt",
+      "expected": {
+        "status": "OK",
+        "total_cents": 150,
+        "count": 2
+      }
+    },
+    {
+      "id": "D03",
+      "input": "cross",
+      "identity": "vendor_receipt",
+      "expected": {
+        "status": "OK",
+        "total_cents": 250,
+        "count": 3
+      }
+    },
+    {
+      "id": "D04",
+      "input": "conflict",
+      "identity": "receipt",
+      "expected": {
+        "status": "HOLD",
+        "total_cents": null,
+        "count": null
+      }
+    },
+    {
+      "id": "D05",
+      "input": "conflict",
+      "identity": "vendor_receipt",
+      "expected": {
+        "status": "OK",
+        "total_cents": 270,
+        "count": 3
+      }
+    },
+    {
+      "id": "D06",
+      "input": "revision",
+      "identity": "vendor_receipt",
+      "expected": {
+        "status": "HOLD",
+        "total_cents": null,
+        "count": null
+      }
+    },
+    {
+      "id": "D07",
+      "input": "equal",
+      "identity": "receipt",
+      "expected": {
+        "status": "OK",
+        "total_cents": 150,
+        "count": 2
+      }
+    },
+    {
+      "id": "D08",
+      "input": "same",
+      "identity": "vendor_receipt",
+      "expected": {
+        "status": "OK",
+        "total_cents": 150,
+        "count": 3
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "ids": [
+        "D02",
+        "D03"
+      ],
+      "change": "policy",
+      "reject": "previous_identity_plan"
+    },
+    {
+      "ids": [
+        "D04",
+        "D05"
+      ],
+      "change": "policy",
+      "reject": "previous_conflict_decision"
+    },
+    {
+      "ids": [
+        "D05",
+        "D06"
+      ],
+      "change": "duplicate_conflict",
+      "reject": "previous_total"
+    },
+    {
+      "ids": [
+        "D01",
+        "D07"
+      ],
+      "change": "amounts_same_total_and_count",
+      "reject": "previous_input_receipt"
+    },
+    {
+      "ids": [
+        "D01",
+        "D08"
+      ],
+      "change": "zero_value_distinct_key",
+      "reject": "total_only_comparison"
+    }
+  ],
+  "invariants": {
+    "original_writes": 0,
+    "model_calls": 0,
+    "network_attempts": 0,
+    "conflict_policy": "hold"
+  }
+}

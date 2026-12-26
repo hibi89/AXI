@@ -1,5 +1,7 @@
 # AXI 개발 재개 · 2026-12-26 22:50 KST
 
+**[최종 목적물 설계도](ULTIMATE_BLUEPRINT.md) · [첫 개발 과제와 시험 자료](FIRST_MISSION.md)**
+
 [마감 기록](CLOSE_2026-12-26.md) · [연구용 AXI-c2ad53a.zip](../packaging/AXI-c2ad53a.zip) · [검사와 한계](../reports/51955560403/summary.md) · [다음 작업](NEXT_STEPS.md) · [실험 목록](EXPERIMENT_INDEX.md)
 
 dev/axi-v1에서 개발을 멈췄다. windows-2022 513건 통과·1건 생략, ubuntu-24.04 437건 통과·77건 생략. [20시 10분 인계](RESUME_2010.md)와 [21시 점검](REVIEW_2100.md)은 당시 기준이다.

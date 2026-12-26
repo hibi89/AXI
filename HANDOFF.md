@@ -1,3 +1,11 @@
+## 2026-12-26 23:00 KST · 최종 목적물 설계와 첫 통합 시험
+
+[완성 설계도](docs/ULTIMATE_BLUEPRINT.md) · [첫 통합 시험](docs/FIRST_MISSION.md) · [공개 사례 8건](docs/settlement_cases.v1.json) · [개발 순서](docs/NEXT_STEPS.md)
+
+[기준 커밋](https://github.com/hibi89/AXI/commit/6249c2fef416d01599e42aeece7b144d2e447053)에서 설계 v1.1과 실제 경로를 대조했다. 개발 코드는 c2ad53abd186beec8141d7f8c8aef42babdf5ae1, 연구용 ZIP은 AXI-c2ad53a.zip으로 유지한다. 프로젝트 수정·복귀, AX ZERO의 검증된 절차 추출, AXNODE의 다른 프로젝트 적용, 미지 과제 채점 분리와 4GB 인수 순서를 정했다.
+
+설계 검산에서 공개 입력 8건 × 3가지 형태의 기대값이 모두 일치했다. 정상 18건, 업무상 충돌 보류 6건이다. 두 실행 경로의 비교 48회와 P01~P10은 신규 시험 계획이다. 이번 변경에서는 코드 실행이나 기능 구현을 재개하지 않았다. 다음 개발 시 R4 증거 통합과 공개 사례의 두 경로 대조부터 진행한다. 독립 평가, 실제 로컬 모델과 목표 PC 시험은 미확인 상태다.
+
 ## 2026-12-26 22:50 KST · 12월 26일 개발 마감
 
 [마감 보고서](docs/CLOSE_2026-12-26.md) · [연구용 ZIP](packaging/AXI-c2ad53a.zip) · [검사](reports/51955560403/summary.md) · [재개 순서](docs/NEXT_STEPS.md)
