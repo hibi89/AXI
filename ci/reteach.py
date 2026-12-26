@@ -15,8 +15,8 @@ from label_study import offline, pair, ROOT
 
 CART = Path.cwd()/"fixtures/cart.json"
 SEED = "eba0d6fb15ac583e505923c960548fe85b13f199"
-CURRENT = ROOT/"packaging"/"AXI-314404f.zip"
-CURRENT_HASH = "81cd3a865ac2d109753982e7dd254170aae4299273c340a5c77472319883e632"
+CURRENT = ROOT/"packaging"/"AXI-1588002.zip"
+CURRENT_HASH = "446a6a76cb04ec4e7f098a7d5ad24585184e641fc8ca324ca9ac0ab806569c88"
 
 
 def challenge(kind, edge, variant):
@@ -84,7 +84,7 @@ def probe():
     groups = [("cap",50000)]
     groups.extend(("cap" if i < 12 else "interval",n) for i,n in enumerate(points))
     for kind,edge in groups:
-        for arm in ("base",):
+        for arm in ("base","pinned"):
             with TemporaryDirectory() as tmp,chdir(tmp):
                 print("RETEACH_RESULT",json.dumps(challenge(kind,edge,arm)),flush=True)
 

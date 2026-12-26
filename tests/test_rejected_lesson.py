@@ -55,8 +55,24 @@ refused(lambda: transform.pin_rejected(*ref1,approve=preview["evidence"]))
 questions=transform.lesson_challenge(*ref2)
 answers=[oracle(x) for x in questions["cases"]]
 assert transform.check_lesson(*ref2,questions,answers)["state"]=="validated"
+if sys.argv[2]=="cli":
+    import subprocess
+    def cli(*args):
+        p=subprocess.run([sys.executable,"-I",sys.argv[1],"experience","pin-rejected",key,"1",
+                          "--sha256",sha,*args],timeout=15,capture_output=True)
+        assert not p.returncode,p.stderr[-380:]
+        return json.loads(p.stdout)
+    registry.change(key,2,"promote","synthetic")
+    refused(lambda: transform.pin_rejected(*ref1))
+
 ref3=draft(3)
 before=transform.lesson_challenge(*ref3)
+if sys.argv[2]=="cli":
+    other=draft(4)
+    assert transform.check_lesson(*other,transform.lesson_challenge(*other),answers)["state"]=="validated"
+    registry.change(key,4,"promote","synthetic")
+    registry.change(key,4,"revoke","synthetic")
+    assert registry.search(key)[1]["status"]=="retired"
 preview=transform.pin_rejected(*ref1)
 file.write_bytes(b"[]")
 refused(lambda: transform.pin_rejected(*ref1,approve=preview["evidence"]))
@@ -84,11 +100,18 @@ if sys.argv[2]=="window":
     manager.pin_window.button.invoke()
     root.update()
     assert not errors and len(required())==1,(errors,manager.status.get())
+elif sys.argv[2]=="cli":
+    receipt=cli()
+    assert receipt==preview
+    assert cli("--approve",receipt["evidence"])==dict(status="PINNED",count=1)
 else:
     assert transform.pin_rejected(*ref1,approve=preview["evidence"])["count"]==1
 assert len(required())==1
 refused(lambda: transform.pin_rejected(*ref1))
-refused(lambda: registry.change(key,2,"promote","synthetic"))
+if sys.argv[2]=="cli":
+    refused(lambda: registry.change(key,2,"rollback","synthetic"))
+else:
+    refused(lambda: registry.change(key,2,"promote","synthetic"))
 refused(lambda: transform.check_lesson(*ref3,before,answers))
 refused(lambda: registry.verify(key,3,pairs(before["cases"])))
 refused(lambda: registry.verify(key,3,pairs(before["cases"])+[[case5[0],50002]]))
@@ -116,24 +139,25 @@ else:
     assert retry["n"]==5 and retry["errors"]==[[4,"mismatch"]]
 assert registry.search(key)[2]["status"]=="quarantined"
 assert transform.lookup(task) is None
+final=5 if sys.argv[2]=="cli" else 4
 train.append(pairs([case([50021],2)])[0])
 proposal=transform.induce(task,train,ceiling=50000)
-assert transform.induce(task,train,proposal["evidence"],ceiling=50000)["version"]==4
-ref4=key,4,registry.search(key)[3]["sha256"]
+assert transform.induce(task,train,proposal["evidence"],ceiling=50000)["version"]==final
+ref4=key,final,registry.search(key)[-1]["sha256"]
 data=transform.lesson_challenge(*ref4)
 assert data["pinned"]==[case5]
 passed=transform.check_lesson(*ref4,data,[oracle(x) for x in data["cases"]])
 assert passed["state"]=="validated" and passed["n"]==5
 assert json.loads(Path(passed["file"]).read_bytes())[-1]==case5
-registry.change(key,4,"promote","synthetic")
-assert transform.lookup(task)["version"]==4
+registry.change(key,final,"promote","synthetic")
+assert transform.lookup(task)["version"]==final
 refused(lambda: transform.pin_rejected(*ref3))
 x=case([50012],2)
 rid=storage.submit(dict(task,case=x))
 events=automatic(rid)["events"]
 assert events[-2]["detail"]["route"]=="L2" and events[-2]["detail"]["model_calls"]==0
 assert json.loads(Path(".axi/workspaces",rid,"out/result.json").read_bytes())["value"]==50000
-print("PIN_REPLAY",sys.argv[2],"v2-blocked v3-quarantined v4-promoted 50000")
+print("PIN_REPLAY",sys.argv[2],"v2-blocked v3-quarantined",f"v{final}-promoted",50000)
 """
 
 
@@ -159,3 +183,13 @@ class PinnedCase(unittest.TestCase):
     @unittest.skipUnless(sys.platform=="win32","Windows desktop")
     def test_pin_rejected_window(self):
         exercise(self,mode="window")
+
+    def test_zip_pin(self):
+        exercise(self,("AXI-1588002.zip","446a6a76cb04ec4e7f098a7d5ad24585184e641fc8ca324ca9ac0ab806569c88"))
+
+    @unittest.skipUnless(sys.platform=="win32","Windows desktop")
+    def test_zip_pin_tk(self):
+        exercise(self,("AXI-1588002.zip","446a6a76cb04ec4e7f098a7d5ad24585184e641fc8ca324ca9ac0ab806569c88"),mode="window")
+
+    def test_zip_pin_cli(self):
+        exercise(self,("AXI-1588002.zip","446a6a76cb04ec4e7f098a7d5ad24585184e641fc8ca324ca9ac0ab806569c88"),mode="cli")
