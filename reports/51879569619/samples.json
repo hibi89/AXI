@@ -1,0 +1,46 @@
+[
+  {
+    "platform": "check (windows-2022)",
+    "job": 160395524863,
+    "regression": {
+      "prior_passed": 4,
+      "fresh_passed": 2,
+      "failing": [
+        [
+          0,
+          "mismatch"
+        ]
+      ],
+      "corrected": 8,
+      "recheck_ns": 2845800
+    },
+    "impact": [
+      "SAME",
+      "SAME",
+      "SAME",
+      "CHANGED"
+    ]
+  },
+  {
+    "platform": "check (ubuntu-24.04)",
+    "job": 160395527401,
+    "regression": {
+      "prior_passed": 4,
+      "fresh_passed": 2,
+      "failing": [
+        [
+          0,
+          "mismatch"
+        ]
+      ],
+      "corrected": 8,
+      "recheck_ns": 947957
+    },
+    "impact": [
+      "SAME",
+      "SAME",
+      "SAME",
+      "CHANGED"
+    ]
+  }
+]

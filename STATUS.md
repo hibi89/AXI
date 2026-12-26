@@ -1,3 +1,11 @@
+## 2026-12-26 10:49 KST · 경험 재검증과 이전 결과 추적
+
+[Python 3.11 연구용 ZIP](packaging/AXI-1cda05a.zip) · [사용법](packaging/OFFLINE.md) · [반례 실험](reports/51879569619/summary.md) · [자동 검사](https://github.com/hibi89/AXI/actions/runs/51879569619)
+
+S09·S11·S16·S18·S19·S20. 소스 1cda05a26cbcb3fdaf3603a9ef1075acb2d3e79c, ZIP 보관 d063cdb6db116d9d1a7a79d5b85ee6f99fd34138. Windows Server 2022 159건 통과, Ubuntu 24.04 148건 통과·11건 생략. 경험 관리의 재검증으로 최초 검증 쌍과 새 사례를 대조한다. 실패하면 활성 버전을 격리하고 같은 계약의 다음 승격에서 반례 검증을 요구한다. 영향 확인에서 이전 출력을 수정본과 비교한다.
+
+실제 모델과 목표 GPU, 장시간 운전, 물리적 이동 장치, 미지 평가와 독립 검수는 미확인이다. 다음은 여러 기능을 연결한 그래프에서 변경된 의존성의 영향 범위와 선택적 재계산을 검증하는 것이다. 아래는 이전 기록이다.
+
 ## 2026-12-26 10:39 KST · 실행 기록 검증과 재사용 비용
 
 [Python 3.11 연구용 ZIP](packaging/AXI-66679b2.zip) · [사용법](packaging/OFFLINE.md) · [비용 비교](reports/51878519934/summary.md) · [최종 자동 검사](https://github.com/hibi89/AXI/actions/runs/51878519934)
