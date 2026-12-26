@@ -1,0 +1,56 @@
+{
+  "run": 51906594146,
+  "source": "fef6b197860bea641fa3cb85009d81e39d1a2af8",
+  "commit": "cec984a39625bcc24171b13da315918cde322b63",
+  "zip": "983af89313ad1308bc9bfcf5529a1ea069283e2f771fdf5e8d1722ae7d4ada47",
+  "samples": [
+    {
+      "runner": "ubuntu-24.04",
+      "job": 160481980583,
+      "passed": 287,
+      "skipped": 31,
+      "seconds": 87.759,
+      "gui": false,
+      "packaged": {
+        "settlement": {
+          "profile": "axi-settlement-v1",
+          "equal": true,
+          "after_revoke": "HOLD",
+          "model_calls": 0,
+          "empty": "missing_workspace"
+        },
+        "cart": {
+          "profile": "axi-transform-v1",
+          "equal": true,
+          "after_revoke": "HOLD",
+          "model_calls": 0,
+          "empty": "missing_workspace"
+        }
+      }
+    },
+    {
+      "runner": "windows-2022",
+      "job": 160481980816,
+      "passed": 317,
+      "skipped": 1,
+      "seconds": 218.784,
+      "gui": true,
+      "packaged": {
+        "settlement": {
+          "profile": "axi-settlement-v1",
+          "equal": true,
+          "after_revoke": "HOLD",
+          "model_calls": 0,
+          "empty": "missing_workspace"
+        },
+        "cart": {
+          "profile": "axi-transform-v1",
+          "equal": true,
+          "after_revoke": "HOLD",
+          "model_calls": 0,
+          "empty": "missing_workspace"
+        }
+      }
+    }
+  ]
+}

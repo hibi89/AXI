@@ -1,6 +1,6 @@
 # 통신이 끊기기 전 확인할 것
 
-[연구용 ZIP](../../packaging/AXI-1028b53.zip)과 [현재 인수 조건](ACCEPTANCE.md) · [복사 중단 시험](../../reports/51905504071/summary.md) · [왕복 시험](../../reports/51904548130/summary.md) · [통합 점검 시험](../../reports/51903438361/summary.md) · [모델 조회 시험](../../reports/51902524088/summary.md) · [대화 점검 시험](../../reports/51901574236/summary.md) · [대화 시험](../../reports/51899851116/summary.md) · [문서 재확인 시험](../../reports/51898898185/summary.md) · [항목 검색 시험](../../reports/51897613969/summary.md) · [단절 점검 시험](../../reports/51896547495/summary.md)
+[연구용 ZIP](../../packaging/AXI-fef6b19.zip)과 [현재 인수 조건](ACCEPTANCE.md) · [AXNODE 대조 시험](../../reports/51906594146/summary.md) · [복사 중단 시험](../../reports/51905504071/summary.md) · [왕복 시험](../../reports/51904548130/summary.md) · [통합 점검 시험](../../reports/51903438361/summary.md) · [모델 조회 시험](../../reports/51902524088/summary.md) · [대화 점검 시험](../../reports/51901574236/summary.md) · [대화 시험](../../reports/51899851116/summary.md) · [문서 재확인 시험](../../reports/51898898185/summary.md) · [항목 검색 시험](../../reports/51897613969/summary.md) · [단절 점검 시험](../../reports/51896547495/summary.md)
 
 현재 패키지는 Windows용 Python 3.11과 tkinter가 준비된 PC에서 사용한다. ZIP에 Python, Ollama, 모델 파일은 포함하지 않는다. 모델을 사용하지 않는 계산과 검색은 모델 서버가 없어도 실행할 수 있다.
 
@@ -95,3 +95,15 @@ python -I axi.pyz chat-check --model MODEL_ID
 3. 원본을 다시 대조해 새 사본으로 복사한다. 기존 사본과 중단 폴더는 지우지 않는다. 출발 폴더와 매체의 여유 공간을 확인한다. 실제 분리 사고 뒤에는 매체 및 파일 시스템의 상태도 별도로 확인해야 한다.
 
 [복사 절차](../../packaging/OFFLINE.md) · [강제 종료 시험 조건](copy-v1.md)
+
+## 7. 옮긴 노드를 사용하기 전 확인한다
+
+작업공간 메뉴의 AXNODE 승인 대조에서 파일을 고른다. 명령줄에서는 다음 명령을 사용한다.
+
+```powershell
+python -I axi.pyz node preflight "경로\backend.axnode"
+```
+
+같은 위치에 backend.axnode.axi.json도 필요하다. MATCH이면 현재 로컬 승인 기록과 두 파일이 일치한다. HOLD이면 reason을 확인한다. 노드만 복사하면 다른 작업공간에 승인 이력이 생기지 않는다. 승인 기록을 옮길 때는 출처와 최신 권한을 대조한 뒤 정상 스냅샷을 빈 폴더에 복원한다.
+
+점검은 파일 내용을 실행하지 않는다. 실제 작업을 실행할 때에도 두 파일과 활성 버전을 확인한다. 다른 장치에서 발생한 철회까지 자동 동기화하지 않으므로 오프라인에서 사용할 최신 승인 기록은 별도 확인이 필요하다. [시험 조건](node-preflight-v1.md)

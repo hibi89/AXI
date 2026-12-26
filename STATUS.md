@@ -1,3 +1,11 @@
+## 2026-12-26 15:07 KST · S09·S12·S13·S19·S20 · AXNODE 실행 전 대조와 승인 복원 후 재현
+
+[Windows용 Python 3.11 ZIP](packaging/AXI-fef6b19.zip) · [사용법](docs/offline/READINESS.md) · [시험 기록](reports/51906594146/summary.md) · [자동 검사](https://github.com/hibi89/AXI/actions/runs/51906594146)
+
+소스 fef6b197860bea641fa3cb85009d81e39d1a2af8, ZIP과 시험 cec984a39625bcc24171b13da315918cde322b63. ubuntu-24.04 287건 통과·31건 생략, windows-2022 317건 통과·1건 생략. 작업공간 메뉴의 AXNODE 승인 대조와 node preflight로 현재 활성 버전과 파일 쌍을 확인한다. 복원 후 합성 정산과 장바구니 계산을 각각 모델 없이 재현했다. 점검 통과 직후 권한을 철회하면 실제 실행을 보류했다.
+
+승인 상태는 현재 로컬 원장 기준이다. 별도 기기에서 발생한 철회, 실물 USB 및 다른 PC, 모델 실측과 GTX 1050 Ti, 실제 망 분리 재부팅, 독립 검수는 미확인이다. 다음은 [승인 이력 대조 비용 실험](docs/offline/activation-cost-v1.md)이다. 아래는 이전 기록이다.
+
 ## 2026-12-26 14:57 KST · S05·S19·S20 · 승인한 백업 복사와 강제 종료 복구
 
 [Windows용 Python 3.11 ZIP](packaging/AXI-1028b53.zip) · [사용법](docs/offline/READINESS.md) · [실험 기록](reports/51905504071/summary.md) · [자동 검사](https://github.com/hibi89/AXI/actions/runs/51905504071)
