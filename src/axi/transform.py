@@ -326,13 +326,19 @@ def verify(db, body, probes, *, started=None):
         require(compatible(body["binding"]["schema"], inputs) and digest(inputs) not in prior,
                 "validation inputs must be independent and compatible")
         key = digest(inputs)
-        require(key != source_key or repair or key in required, "source case is not independent")
+        require(key != source_key or repair or key in required or key in body.get("synthesis", {}).get("pairs", {}), "source case is not independent")
         if key in required:
             matched[key] = digest(pair)
         prior.add(key)
         targets.add(digest(expected))
     require(required == matched, "include the recorded counterexamples with their original targets")
     require(len(prior - set(required) - {source_key}) >= 3, "include three independent cases")
+    if "synthesis" in body:
+        used = body["synthesis"]["pairs"]
+        current = {digest(pair[0]): digest(pair) for pair in probes}
+        require(used.items() <= current.items(), "include repair cases unchanged")
+        require(len(prior - set(used) - set(required) - {source_key}
+                    - set(body["synthesis"]["excluded"])) >= 3, "three fresh checks after repair")
     if repair:
         require(source_key in prior and len(prior) >= 4, "include failed input and three independent pairs")
     require(len(targets) >= 2, "no discriminating target")
@@ -479,3 +485,126 @@ def corrected_probes(db, body, probes, corrections):
         require(required.get(digest(task["case"])) == digest(pair), "unrecognized correction")
         result.append(pair)
     return result
+
+
+def _mutations(expression):
+    """One edit per tree, no evaluation or parsing of example outputs as code."""
+    import ast
+    import copy
+    root = Program(expression).root
+    seen = {ast.dump(root)}
+    edits = {ast.Add: ast.Sub, ast.Sub: ast.Add, ast.Lt: ast.LtE, ast.LtE: ast.Lt,
+             ast.Gt: ast.GtE, ast.GtE: ast.Gt, ast.Eq: ast.NotEq, ast.NotEq: ast.Eq}
+    for node in ast.walk(root):
+        choices = []
+        if isinstance(node, ast.IfExp):
+            choices = [("keep_true", node.body), ("keep_false", node.orelse)]
+        elif isinstance(node, ast.BinOp):
+            for op in (ast.Add, ast.Sub, ast.Mult, ast.FloorDiv, ast.Mod):
+                if type(node.op) is not op:
+                    choices.append((op.__name__, ast.BinOp(node.left, op(), node.right)))
+        elif isinstance(node, ast.Compare):
+            for i, old in enumerate(node.ops):
+                if type(old) in edits:
+                    ops = list(node.ops)
+                    ops[i] = edits[type(old)]()
+                    choices.append((type(ops[i]).__name__, ast.Compare(node.left, ops, node.comparators)))
+        elif isinstance(node, ast.Call) and node.func.id in ("min", "max"):
+            change = "max" if node.func.id == "min" else "min"
+            choices = [(change, ast.Call(ast.Name(change, ast.Load()), node.args, []))]
+        for name, replacement in choices:
+            tree = copy.deepcopy(root, {id(node): replacement})
+            token = ast.dump(tree)
+            if token not in seen:
+                seen.add(token)
+                yield name, ast.unparse(tree)
+
+
+def _repair_context(db, node, version, original, corrections):
+    from .storage import _binding
+    body = read(db, node, version)
+    require(body["family"] == FAMILY and body["effect"] == "pure"
+            and body["policy"] == POLICY and body["evaluator"] == EVALUATOR
+            and state(db, node, version) == "quarantined", "quarantined transform required")
+    require(not db.execute("SELECT 1 FROM active WHERE node=?", (node,)).fetchone(),
+            "an active version exists")
+    row = db.execute("SELECT evidence FROM changes WHERE node=? AND version=? AND action='validated'",
+                     (node, version)).fetchone()
+    require(row and type(original) is list and 3 <= len(original) <= 48, "validated baseline required")
+    evidence = parse(row[0])
+    require(evidence["version_digest"] == digest(body) and evidence["suite_digest"] == digest(original)
+            and evidence["checker"] == EVALUATOR, "original suite mismatch")
+    source, checksum = checked_spec(db, body["source_run"])
+    require(contract(source) == (node, body["binding"]), "source contract")
+    last = db.execute("SELECT state,detail FROM receipts WHERE id=? ORDER BY seq DESC LIMIT 1",
+                      (body["source_run"],)).fetchone()
+    require(last and last[0] == "COMPLETED", "source unavailable")
+    output = parse(last[1])["artifact"]
+    cases = corrected_probes(db, body, original, corrections)
+    require(len(cases) <= 48, "repair suite limit")
+    pairs = {digest(x): digest([x,y]) for x,y in cases}
+    required = regressions(db, node)
+    require(len(pairs) == len(cases) and required and required.items() <= pairs.items(),
+            "all registered counterexamples required")
+    latest = db.execute("SELECT max(seq) FROM changes WHERE node=?", (node,)).fetchone()[0]
+    excluded = set()
+    for (raw,) in db.execute("SELECT evidence FROM changes WHERE node=? AND version=? AND action='promoted'",
+                             (node, version)):
+        excluded.update(parse(raw).get("new_inputs", []))
+    stamp = digest(["repair.v1", _binding(db), latest, digest(body), checksum, output, pairs])
+    return body, source["case"], output, cases, pairs, sorted(excluded), stamp
+
+
+def _search_repairs(db, node, version, original, corrections):
+    start = time.perf_counter_ns()
+    body, source, output, cases, pairs, excluded, stamp = _repair_context(
+        db, node, version, original, corrections)
+    expression = body["plan"]["expression"]
+    baseline = Program(expression)
+    require(digest({"value": baseline.run(source)}) == output, "source not reproducible")
+    passed, errors = score(baseline, cases)
+    require(errors, "no reproducible failure")
+    tested = []
+    winners = []
+    truncated = False
+    for edit, proposal in _mutations(expression):
+        if len(tested) == 32:
+            truncated = True
+            break
+        item = dict(edit=edit, sha256=digest(proposal), passed=0, source_match=False)
+        tested.append(item)
+        try:
+            candidate = Program(proposal)
+            item["source_match"] = digest({"value": candidate.run(source)}) == output
+            item["passed"], failed = score(candidate, cases)
+            if item["source_match"] and not failed:
+                winners.append(proposal)
+        except ERRORS:
+            item["error"] = "invalid_candidate"
+    stats = dict(baseline=passed, total=len(cases), candidates=tested, eligible=len(winners),
+                 model_calls=0, search_ns=time.perf_counter_ns()-start)
+    if truncated or len(winners) != 1:
+        return dict(status="HOLD", reason="limit" if truncated else "ambiguous" if winners else "no_fit", **stats)
+    proposal = winners[0]
+    return dict(status="PROPOSED", expression=proposal, evidence=digest([stamp, proposal]), **stats)
+
+
+def repair(node, version, original, corrections, *, approve=None):
+    from .audit import _inspect
+    started = time.perf_counter_ns()
+    proposal = _inspect(lambda db, root: _search_repairs(db, node, version, original, corrections))
+    if approve is None or proposal["status"] != "PROPOSED":
+        return proposal
+    require(proposal["evidence"] == approve, "proposal changed")
+    with registry() as db:
+        old, _, _, _, pairs, excluded, stamp = _repair_context(db, node, version, original, corrections)
+        text = proposal["expression"]
+        require(digest([stamp, text]) == approve, "repair state changed")
+        number = db.execute("SELECT max(version)+1 FROM versions WHERE node=?", (node,)).fetchone()[0]
+        body = dict(old, version=number, plan={"expression":text}, origin="local-single-edit.v1",
+                    synthesis=dict(parent=version, parent_digest=digest(old), pairs=pairs, excluded=excluded))
+        body.pop("recovery", None)
+        db.execute("INSERT INTO versions VALUES(?,?,?,?)", (node, number, canonical(body), digest(body)))
+        timed_event(db, node, number, "draft", dict(action="repair", proof=approve,
+                    candidate_count=len(proposal["candidates"]), search_ns=proposal["search_ns"]), started=started)
+        return dict(status="DRAFT", node=node, version=number, parent=version, checks=len(pairs))

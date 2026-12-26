@@ -1,0 +1,117 @@
+import json
+import os
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+
+from axi.__main__ import automatic, solve
+from axi.expression import Program
+from axi.registry import extract, verify, change, search
+from axi.storage import execute, submit, workspace_authority
+from axi.task import digest
+from axi.transform import counterexample, repair
+
+ROOT = Path(__file__).resolve().parents[1]
+EXAMPLES = json.loads((ROOT / "docs/repair/v1/examples.json").read_bytes())
+
+
+class Synthesis(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.addCleanup(os.chdir, Path.cwd())
+        os.chdir(tmp.name)
+
+    def quarantine(self, case):
+        task = json.loads((ROOT / "fixtures/cart.json").read_bytes())
+        task["objective"] = task["requirements"][0]["text"] = "Synthetic " + case["id"]
+        task["case"] = case["source"]
+        source = submit(task)
+        execute(source, lambda t: solve(t, supplied={"expression":case["broken"]}))
+        node = extract(source)["node"]
+        verify(node, 1, case["original"])
+        change(node, 1, "promote", "baseline")
+        inputs, value = case["counter"]
+        run = submit(dict(task, case=inputs))
+        automatic(run)
+        expected = {"value":value}
+        preview = counterexample(run, expected)
+        counterexample(run, expected, approve=preview["evidence"])
+        self.task, self.node = task, node
+        self.args = node, 1, case["original"], [(run, expected)]
+
+    def compare(self, case):
+        self.quarantine(case)
+        before = workspace_authority()
+        with patch("axi.__main__.Ollama", side_effect=AssertionError("no model")):
+            proposal = repair(*self.args)
+        self.assertEqual(proposal["status"], "PROPOSED", proposal)
+        self.assertEqual(proposal["eligible"], 1)
+        self.assertEqual(workspace_authority(), before)
+        with self.assertRaises(ValueError):
+            repair(*self.args, approve="0"*64)
+        draft = repair(*self.args, approve=proposal["evidence"])
+        self.assertEqual(draft["status"], "DRAFT")
+        self.assertEqual(search(self.node)[-1]["status"], "draft")
+        with self.assertRaises(ValueError):
+            repair(*self.args, approve=proposal["evidence"])
+        with self.assertRaises(ValueError):
+            change(self.node, 2, "promote", "premature")
+        base = case["original"] + [case["counter"]]
+        with self.assertRaises(ValueError):
+            verify(self.node, 2, base)
+        with self.assertRaises(ValueError):
+            verify(self.node, 2, base[1:]+case["fresh"])
+        verified = verify(self.node, 2, base+case["fresh"])
+        self.assertEqual(verified["state"], "validated")
+        change(self.node, 2, "promote", "synthetic")
+        old_count = new_count = calls = 0
+        for inputs, target in case["unseen"]:
+            old_count += Program(case["broken"]).run(inputs) == target
+            events = automatic(submit(dict(self.task, case=inputs)))["events"]
+            self.assertEqual(events[-1]["state"], "COMPLETED")
+            new_count += events[-1]["detail"]["artifact"] == digest({"value":target})
+            calls += events[-2]["detail"]["model_calls"]
+        print("REPAIR_PROBE", json.dumps(dict(problem=case["id"], candidates=len(proposal["candidates"]),
+              eligible=proposal["eligible"], ns=proposal["search_ns"], baseline=old_count,
+              corrected=new_count, n=len(case["unseen"]), calls=calls)), flush=True)
+        self.assertEqual(new_count, 3)
+        self.assertEqual(calls, 0)
+
+    def test_conditional(self):
+        self.compare(EXAMPLES[0])
+
+    def test_arithmetic(self):
+        self.compare(EXAMPLES[1])
+
+    def test_ambiguous(self):
+        self.quarantine(dict(EXAMPLES[1], broken="amount + credit if credit else amount - credit"))
+        result = repair(*self.args)
+        self.assertEqual(result["reason"], "ambiguous", result)
+        self.assertGreater(result["eligible"], 1)
+        self.assertEqual(len(search(self.node)), 1)
+
+    def test_no_fit(self):
+        self.quarantine(dict(EXAMPLES[1], broken="amount"))
+        self.assertEqual(repair(*self.args)["reason"], "no_fit")
+        self.assertEqual(repair(self.node, 1, [], [])["status"], "HOLD")
+
+    @unittest.skipUnless(os.name == "nt" or os.environ.get("DISPLAY"), "requires desktop")
+    def test_repair_ui(self):
+        from axi.ui import Desk, ExperienceManager, tk
+        from desktop_support import desktop_window
+        self.quarantine(EXAMPLES[1])
+        desk = Desk(desktop_window(self, tk))
+        self.addCleanup(desk.worker.shutdown)
+        run, expected = self.args[3][0]
+        desk.refresh(run)
+        manager = ExperienceManager(desk)
+        Path("original.json").write_text(json.dumps(self.args[2]), encoding="utf8")
+        Path("expected.json").write_text(json.dumps(expected), encoding="utf8")
+        with patch("axi.ui.filedialog.askopenfilename", side_effect=["original.json", "expected.json"]*2), \
+                patch("axi.ui.messagebox.askyesno", side_effect=[False, True]):
+            manager.buttons["repair"].invoke()
+            self.assertEqual(len(search(self.node)), 1)
+            manager.buttons["repair"].invoke()
+        self.assertEqual(search(self.node)[-1]["status"], "draft")

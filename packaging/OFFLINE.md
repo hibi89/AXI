@@ -326,3 +326,17 @@ python -I axi.pyz experience verify 노드 새버전 --checks checks.json --corr
 ```
 
 여러 반례는 --correction을 반복하거나 검사 파일에 직접 포함한다. 같은 사례를 두 번 넣지 않는다. 반례 외에 원본과 다른 독립 검사 3쌍 이상이 필요하다. 최초 검증 묶음으로 다시 검증할 때는 기본 검사 뒤에 같은 순서로 반례를 합친 전체 묶음을 사용한다. 검증 후 승격은 별도다. 승인 이력이 바뀐 작업이나 직접 입력한 미승인 계산식에는 이 격리 절차를 적용하지 않는다.
+
+## 격리된 계산식에서 수정 후보 찾기
+
+작업대에서 오답을 낸 원본 작업을 선택하고 경험 관리에서 격리된 계산식의 수정 후보를 누른다. 해당 버전의 최초 검증 묶음과 독립 정답 파일을 선택한다. 승인하면 새 초안으로만 저장된다. 격리된 버전은 유지한다. 여러 반례가 있으면 명령행에서 --correction을 반복한다.
+
+```powershell
+python -I axi.pyz experience repair 노드 버전 --original original.json --correction 실행ID answer.json
+python -I axi.pyz experience repair 노드 버전 --original original.json --correction 실행ID answer.json --approve 확인값
+python -I axi.pyz experience verify 노드 새버전 --checks expanded.json --correction 실행ID answer.json
+```
+
+original.json은 최초 검증에 쓴 검사 순서와 내용 그대로 준비한다. 이미 포함된 반례는 중복해서 넣지 않는다. 이전에 승인된 적이 있고 현재 격리된 순수 변환식에서만 사용한다. 같은 노드에 현재 활성 버전이 없어야 한다. 탐색에는 최초 검사와 전체 필수 반례를 합해 최대 48쌍을 쓴다. 조건식에서 한쪽 가지 선택, 산술·비교 연산자 교체, min과 max 교체 중 한 곳만 바꾼다. 후보가 32개를 넘거나 통과 후보가 없거나 여러 개면 보류한다.
+
+PROPOSED가 표시되면 식을 검토한다. evidence를 승인에 사용하면 DRAFT가 만들어진다. 검증할 때 expanded.json은 original.json에 새로운 독립 사례 3쌍 이상을 추가한 파일이다. 반례는 위 명령처럼 따로 전달하거나 파일에 포함한다. 이전 사례를 삭제하거나 바꿀 수 없다. 자동 생성한 식도 일반 검증과 별도 승격을 거쳐야 한다. 실제 문제의 정답 여부는 사용자가 검토한다.

@@ -536,6 +536,8 @@ class ExperienceManager:
         self.status = tk.StringVar()
         ttk.Label(top, textvariable=self.status).pack(side="right")
         self.buttons = {}
+        self.buttons["repair"] = ttk.Button(top, text="수정 후보", command=lambda: self.handle("repair"))
+        self.buttons["repair"].pack(side="left", padx=5)
         bar = ttk.Frame(self.win, padding=10)
         bar.pack(side="bottom", fill="x")
         for action, label in (("verify", "검증"), ("revalidate", "재검증"), ("impact", "영향 확인"), ("promote", "승격"), ("rollback", "이전판 복귀"),
@@ -580,7 +582,8 @@ class ExperienceManager:
         self.impact_after = 0
         self.buttons["impact"].configure(text="영향 확인")
         for action, button in self.buttons.items():
-            states = {"impact": ["retired", "quarantined", "revoked"]
+            states = {"repair": ["quarantined"] if self.item and self.item["family"] == "backend.transform" else [],
+                      "impact": ["retired", "quarantined", "revoked"]
                       if self.item and self.item["family"] == "backend.transform" else [],
                       "revalidate": ["promoted"] if self.item and self.item["family"] == "backend.transform" else [],
                       "verify": ["draft"], "promote": ["validated"], "rollback": ["retired"],
@@ -599,6 +602,32 @@ class ExperienceManager:
             return
         name, version = self.item["node"], self.item["version"]
         try:
+            if action == "repair":
+                from .transform import repair
+                source = self.desk.selected()
+                files = []
+                for label in ("격리된 버전의 최초 검증 묶음", "작업대에서 선택한 오답의 별도 정답"):
+                    filename = filedialog.askopenfilename(parent=self.win, title=label,
+                                                          filetypes=[("JSON", "*.json")])
+                    if not filename:
+                        return
+                    files.append(parse(bounded(Path(filename), 65536)))
+                args = (name, version, files[0], [(source, files[1])])
+                proposal = repair(*args)
+                self.display(proposal)
+                if proposal["status"] != "PROPOSED":
+                    self.status.set("후보 보류 · " + proposal.get("reason", "원본과 반례 확인 필요"))
+                    return
+                if not messagebox.askyesno("수정 초안 저장",
+                        f"조건을 통과한 후보 1개 · {proposal['total']}건 대조\n"
+                        f"{proposal['expression'][:180]}\n새 버전 초안으로 저장할까요? "
+                        "승격 전 별도 검증이 필요합니다.", parent=self.win, default="no"):
+                    return
+                saved = repair(*args, approve=proposal["evidence"])
+                self.reload()
+                self.display(saved)
+                self.status.set("수정 초안 저장 완료" if saved["status"] == "DRAFT" else "승인 보류")
+                return
             if action == "impact":
                 from .audit import impact
                 result = impact(name, version, self.impact_after)

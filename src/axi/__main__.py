@@ -157,6 +157,12 @@ def main(argv=None):
     retest.add_argument("version", type=int)
     retest.add_argument("--original", type=Path, required=True)
     retest.add_argument("--checks", type=Path, required=True)
+    repair_cmd = exp.add_parser("repair")
+    repair_cmd.add_argument("node")
+    repair_cmd.add_argument("version", type=int)
+    repair_cmd.add_argument("--original", type=Path, required=True)
+    repair_cmd.add_argument("--correction", nargs=2, action="append", default=[], metavar=("RUN", "ANSWER"))
+    repair_cmd.add_argument("--approve", metavar="EVIDENCE")
     dispute = exp.add_parser("counterexample")
     dispute.add_argument("run_id")
     dispute.add_argument("--expected", type=Path, required=True)
@@ -347,6 +353,15 @@ def main(argv=None):
                 result = withdraw(args.name, args.version)
         elif args.command == "experience":
             from . import registry
+            if args.op == "repair":
+                from .transform import repair
+                from .node import bounded
+                require(len(args.correction) <= 45, "correction limit")
+                corrections = [(run, parse(bounded(Path(path), 65536))) for run, path in args.correction]
+                result = repair(args.node, args.version, parse(bounded(args.original, 65536)),
+                                corrections, approve=args.approve)
+                print(json.dumps(result))
+                return 3 if result["status"] == "HOLD" else 0
             if args.op == "counterexample":
                 from .transform import counterexample
                 from .node import bounded
