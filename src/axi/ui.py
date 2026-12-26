@@ -523,7 +523,8 @@ class Desk:
                               ("구버전 원본 등록", self.enroll), ("백업 만들기", self.backup),
                               ("백업 대조", self.verify_backup),
                               ("백업 복사", self.copy_backup),
-                              ("AXNODE 승인 대조", self.node_preflight)]:
+                              ("AXNODE 승인 대조", self.node_preflight),
+                              ("연구 근거 재검토", self.review_research)]:
             self.transfer_menu.add_command(label=label, command=lambda fn=method: self.guard(fn))
         bar_menu.add_cascade(label="작업공간", menu=self.transfer_menu)
         self.review_menu = tk.Menu(bar_menu, tearoff=False)
@@ -920,6 +921,20 @@ class Desk:
             return
         self.worker.shutdown(wait=False)
         self.window.destroy()
+
+    def review_research(self):
+        from .domains import research_review
+        self.view.configure(state="normal")
+        self.view.delete("1.0", "end")
+        self.view.insert("end", "연구 자료와 실행 기록을 확인할 수 없습니다.")
+        self.view.configure(state="disabled")
+        data = research_review(self.selected())
+        self.view.configure(state="normal")
+        self.view.delete("1.0", "end")
+        self.view.insert("end", data["summary"] + "\n\n실행 " + data["run_id"] +
+                         "\n결과 확인값 " + data["artifact"])
+        self.view.configure(state="disabled")
+        self.status.set("연구 근거 재검토 · 원본과 재계산 결과 일치")
 
     def result(self):
         from .task import digest

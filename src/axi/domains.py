@@ -249,3 +249,93 @@ def solve_domain(task):
               dict(zip(DOMAINS, (table, evidence, review, workflow)))[family](task["case"]))
     return result, {"route": "L1", "tool": version, "model_calls": 0,
                     "decision": result.get("status", "OK")}
+
+
+def research_review(run):
+    """Replay a v2 decision from the submitted task without fetching source URLs."""
+    from pathlib import Path
+    import re
+    import stat
+    from .storage import checked_spec, ledger, matches
+    from .task import canonical, digest, parse
+
+    require(type(run) is str and re.fullmatch("[0-9a-f]{32}", run), "run id")
+    root = Path(".axi")
+    require((root/"store.sqlite").is_file(), "workspace required")
+    with ledger() as db:
+        db.execute("PRAGMA query_only=ON")
+        db.execute("BEGIN")
+        task, checksum = checked_spec(db, run)
+        require(task["family"] == "research.evidence" and task["evaluator_version"] == "research.evidence.v2"
+                and task["approved_capabilities"] == ["scratch-write"], "research v2 required")
+        rows = db.execute("SELECT state,detail FROM receipts WHERE id=? ORDER BY seq DESC LIMIT 4",
+                          (run,)).fetchall()
+        require(len(rows) == 4 and [s for s,_ in rows[1:]] == ["EVALUATING","RUNNING","PRECHECK"],
+                "no finished research result")
+        result, expected = solve_domain(task)
+        status = "HOLD" if result["status"] == "HOLD" else "COMPLETED"
+        final, metrics, running, precheck = [parse(raw) for _,raw in rows]
+        require(rows[0][0] == status and type(final) is dict and type(metrics) is dict
+                and running == {"package": None} and precheck == {"policy":"synthetic-v1"},
+                "research state mismatch")
+        elapsed = metrics.pop("solve_ns", None)
+        auto = dict(expected, selection="auto.v1", selection_reason="local_rule")
+        require(type(elapsed) is int and elapsed >= 0 and canonical(metrics) in
+                (canonical(expected), canonical(auto)), "unexpected research route")
+        sha = digest(result)
+        path = task["output_schema"]["path"]
+        require(final.get("artifact") == sha and final.get("path") == path, "result mismatch")
+        raw = canonical(result).encode()
+        for file in (root/"objects"/sha, root/"workspaces"/run/path):
+            for parent in file.parents:
+                if parent == Path("."):
+                    break
+                info = parent.lstat()
+                require(stat.S_ISDIR(info.st_mode) and not getattr(info,"st_file_attributes",0) & 1024,
+                        "invalid research directory")
+            require(matches(file, raw), "research file changed")
+    return dict(run_id=run, state=status, task_digest=checksum, artifact=sha,
+                summary=_review_text(result), result=result)
+
+
+def _review_text(result):
+    import json
+    import unicodedata
+
+    def quoted(value):
+        # Keep every operator-supplied field inside one quoted line.
+        text = json.dumps(value, ensure_ascii=False)
+        return "".join(ascii(c)[1:-1] if unicodedata.category(c) in
+                       ("Cc","Cf","Cs","Zl","Zp") else c for c in text)
+
+    labels = {"subject":"주제", "target_version":"대상 버전", "environment":"환경",
+              "no_applicable_source":"적용 가능한 자료 없음", "expired_source":"유효기간 만료",
+              "conflicting_values":"자료 간 값 상충"}
+    target = result["target"]
+    if result["status"] == "HOLD":
+        verdict = "판단 보류 · " + ", ".join(labels[r] for r in result["reasons"])
+    elif result["recommendation"] == "KEEP":
+        verdict = "현행 유지"
+    else:
+        verdict = "변경 검토 · 후보 값 " + quoted(result["value"])
+    lines = [verdict, "기준일 " + quoted(result["as_of"]) + " · 온라인 최신성 미확인 · 자동 적용 없음",
+             " · ".join(labels[k]+" "+quoted(target[k]) for k in ("subject","target_version","environment")),
+             "현행 값 " + quoted(result["current"]), "자료별 근거"]
+
+    def source(item, why):
+        lines.extend([why + " · 자료 버전 " + quoted(item["source_version"]) + " · 값 " + quoted(item["value"]),
+                      "  " + quoted(item["url"]),
+                      "  " + " · ".join(labels[k]+" "+quoted(item[k]) for k in
+                                       ("subject","target_version","environment")),
+                      "  발행 " + quoted(item["published"]) + " · 확인 " + quoted(item["checked"])
+                      + " · 만료 " + quoted(item["expires"])])
+
+    for item in result["applicable"]:
+        source(item, "조건 일치")
+    for item in result["expired"]:
+        source(item, "만료")
+    for row in result["excluded"]:
+        source(row["source"], "제외 · " + ", ".join(labels[r] for r in row["reasons"]) + " 불일치")
+    if len(lines) == 5:
+        lines.append("제공된 자료 없음")
+    return "\n".join(lines)

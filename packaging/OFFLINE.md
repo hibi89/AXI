@@ -528,3 +528,13 @@ Get-Content -Raw -Encoding UTF8 .axi/workspaces/RUN_ID/out/result.json
 별도 사본을 만들 때 case의 subject, target_version, environment, current는 문자열로 지정한다. sources에는 문서별 HTTPS 주소 url, 자료 버전 source_version, 대상 버전 target_version, environment, subject, value와 published, checked, expires를 넣는다. 날짜는 YYYY-MM-DD로 입력한다. 기준일 as_of와 자료는 사용자가 준비한 값이다. 주소를 열지 않으며 온라인 최신성은 미확인이다. 자료에 적힌 명령은 실행하지 않는다.
 
 적용 가능한 자료가 없거나 만료 또는 상충하면 HOLD와 reasons를 확인한다. 이때 자동 실행 종료 코드는 3이며 근거 파일을 남긴다. 잘못된 자료나 중복 문서는 실패 처리하고 결과를 쓰지 않는다. input_digest는 자료 순서를 포함한 case의 확인값이다. 원본 자료의 진위는 별도로 확인한다.
+
+### 저장된 연구 결과 재검토
+
+작업대에서 research.evidence.v2 작업을 선택한 뒤 작업공간 메뉴의 연구 근거 재검토를 누른다. 기존 결과 버튼으로는 원본 JSON을 볼 수 있다. 명령줄에서는 실행 번호로 RUN_ID를 바꾼다.
+
+```powershell
+python -I axi.pyz review-research --run RUN_ID
+```
+
+summary에서 한국어 판정과 자료별 근거를 읽는다. 원래 판정이 보류였다면 종료 코드 3과 함께 근거를 표시한다. 과제와 실행 기록, 보관 원본, 작업 폴더의 결과가 일치하지 않으면 검토 내용을 표시하지 않는다. 원래의 두 파일이 모두 있는 작업공간이 필요하다. 화면에 표시되는 주소와 자료의 문구는 사용자가 제공한 데이터다. 당시 기준일의 판정을 다시 계산하며, 자료의 진위와 오늘의 최신성은 확인하지 않는다.

@@ -188,6 +188,7 @@ def main(argv=None):
     queue.add_argument("--limit", type=int, default=50)
     queue.add_argument("--before", type=int)
     queue.add_argument("--snapshot", type=int)
+    commands.add_parser("review-research").add_argument("--run", required=True)
     commands.add_parser("report").add_argument("--run", dest="run_id", required=True)
     review = commands.add_parser("review-python")
     review.add_argument("file", type=Path)
@@ -383,6 +384,11 @@ def main(argv=None):
             from .transfer import export_run
             print(json.dumps(export_run(args.run, args.include_result)))
             return 0
+        if args.command == "review-research":
+            from .domains import research_review
+            result = research_review(args.run)
+            print(json.dumps(result, ensure_ascii=not sys.stdout.isatty()))
+            return 3 if result["state"] == "HOLD" else 0
         if args.command == "inspect-export":
             from .transfer import inspect_export
             from .node import bounded
