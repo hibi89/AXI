@@ -137,3 +137,65 @@ class Snapshots(unittest.TestCase):
                 patch("axi.ui.messagebox.askyesno", return_value=True):
             self.assertEqual(backup_dialog(window, restore=True)["status"], "BOUND")
         self.assertEqual(report(self.run), self.result)
+
+    def test_failed_binding_can_retry(self):
+        refs = self.make()
+        os.chdir(self.target)
+        with patch("axi.storage._verify_db", side_effect=sqlite3.OperationalError("injected")):
+            with self.assertRaises(sqlite3.OperationalError):
+                snapshot_check(*refs, restore=True)
+        self.assertFalse(Path(".axi").exists())
+        self.assertFalse(list(Path(".").glob("AXI-staging-*")))
+        self.assertEqual(snapshot_check(*refs, restore=True)["authority"], workspace_authority()["authority"])
+        self.assertEqual(report(self.run), self.result)
+
+    def test_destination_race(self):
+        from axi.storage import _publish_workspace
+        refs = self.make()
+        os.chdir(self.target)
+        def race(stage, root):
+            root.mkdir()
+            _publish_workspace(stage, root)
+        with patch("axi.storage._publish_workspace", race):
+            with self.assertRaisesRegex(RestoreHold, "workspace_exists"):
+                snapshot_check(*refs, restore=True)
+        self.assertEqual(list(Path(".axi").iterdir()), [])
+        self.assertFalse(list(Path(".").glob("AXI-staging-*")))
+        self.assertEqual(snapshot_check(*refs)["status"], "VERIFIED")
+
+    def test_crash_publication_boundary(self):
+        import sys
+        import subprocess
+        import axi.storage
+        folder, evidence, authority = self.make()
+        os.chdir(self.target)
+        code = """
+import os, sys
+from pathlib import Path
+sys.path.insert(0, sys.argv[1])
+from axi import storage
+publish = storage._publish_workspace
+def stop(stage, root):
+    if sys.argv[2] == 'after':
+        publish(stage, root)
+    os._exit(74)
+storage._publish_workspace = stop
+storage.snapshot_check(Path(sys.argv[3]), sys.argv[4], sys.argv[5], restore=True)
+"""
+        for point in ("before", "after"):
+            child = subprocess.run([sys.executable, "-I", "-c", code,
+                                    str(Path(axi.storage.__file__).resolve().parents[1]),
+                                    point, str(folder), evidence, authority], timeout=30)
+            self.assertEqual(child.returncode, 74)
+            self.assertEqual(Path(".axi").exists(), point == "after")
+            if point == "before":
+                abandoned, = Path(".").glob("AXI-staging-*")
+                marker = abandoned / "operator-note"
+                marker.write_bytes(b"preserve")
+        self.assertEqual(marker.read_bytes(), b"preserve")
+        self.assertEqual(report(self.run), self.result)
+        self.assertNotEqual(workspace_authority()["authority"], authority)
+        with self.assertRaisesRegex(RestoreHold, "workspace_exists"):
+            snapshot_check(folder, evidence, authority, restore=True)
+        print("SNAPSHOT_CRASH", json.dumps(dict(exit=74, before="absent", after="readable",
+              retained=True, generation=workspace_authority()["generation"])), flush=True)

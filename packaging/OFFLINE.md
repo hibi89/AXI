@@ -237,3 +237,11 @@ python -I axi.pyz snapshot restore "D:\AXI-backup-예시" --evidence 확인값 -
 ```
 
 VERIFIED를 확인하고 복원한다. 그래픽 화면에서 복원하려면 위 두 명령 대신 `python -I axi.pyz ui --restore-snapshot`을 실행한다. BOUND 이후 새 authority를 따로 보관하고 새 위치에서 다시 백업한다. 대조 실패 시 원본과 최신 확인값을 확인한다. 기존 .axi는 삭제하지 않는다.
+
+### 복원 중 프로그램이 꺼졌을 때
+
+Windows 또는 renameat2의 덮어쓰기 방지를 지원하는 Linux에서 같은 폴더 안의 임시 공간에 새 위치를 미리 등록한 뒤 완성된 폴더를 .axi로 옮긴다. 기존 폴더가 비어 있어도 덮어쓰지 않는다.
+
+- 대상에 .axi가 없으면 일반 작업대를 열기 전에 같은 백업과 최신 확인값으로 복원을 다시 실행한다.
+- .axi가 있으면 복원을 반복하지 않는다. `python -I axi.pyz authority`로 CURRENT를 확인하고 `python -I axi.pyz audit`와 작업 기록을 대조한다. 이상이 있으면 해당 폴더를 보존하고 새 빈 폴더에서 신뢰하는 백업으로 재시도한다.
+- 강제 종료 시 AXI-staging-으로 시작하는 폴더에 작업 내용이 남을 수 있다. 재시도는 이 폴더를 사용하거나 지우지 않는다. 다른 작업이 종료됐는지 확인하고 민감한 사본으로 취급한다. 전원 손실과 USB 강제 분리 시의 내구성은 미검증이다.

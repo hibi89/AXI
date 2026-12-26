@@ -107,9 +107,9 @@ class RestoreHold(PermissionError):
     pass
 
 
-def _location():
+def _location(staged=None):
     path = Path(".axi/store.sqlite").resolve()
-    info = path.stat()
+    info = (staged if staged is not None else path).stat()
     return digest([os.path.normcase(str(path)), str(info.st_dev), str(info.st_ino)])
 
 
@@ -169,6 +169,18 @@ def ledger():
         yield db
 
 
+def _bind_copy(db, binding, expected, location):
+    if binding[1] == location:
+        raise RestoreHold("already_bound")
+    if expected != _authority(db, binding):
+        raise RestoreHold("authority_mismatch")
+    require(db.execute("PRAGMA integrity_check").fetchall() == [("ok",)]
+            and not db.execute("PRAGMA foreign_key_check").fetchone(), "damaged ledger")
+    db.execute("INSERT INTO workspace_bindings(lineage,location,approved) VALUES(?,?,?)",
+               (binding[0], location, expected))
+    return _binding(db)
+
+
 def workspace_authority(*, enroll=False, expected=None):
     """Issue on the trusted source or bind an exact copy in one write transaction."""
     require(Path(".axi/store.sqlite").is_file(), "missing ledger")
@@ -186,15 +198,7 @@ def workspace_authority(*, enroll=False, expected=None):
         if expected is None and moved:
             raise RestoreHold("workspace_moved")
         if expected is not None:
-            if not moved:
-                raise RestoreHold("already_bound")
-            if expected != _authority(db, binding):
-                raise RestoreHold("authority_mismatch")
-            require(db.execute("PRAGMA integrity_check").fetchall() == [("ok",)]
-                    and not db.execute("PRAGMA foreign_key_check").fetchone(), "damaged ledger")
-            db.execute("INSERT INTO workspace_bindings(lineage,location,approved) VALUES(?,?,?)",
-                       (binding[0], _location(), expected))
-            binding = _binding(db)
+            binding = _bind_copy(db, binding, expected, _location())
         return dict(status="BOUND" if expected is not None else "CURRENT",
                     authority=_authority(db, binding), generation=binding[2])
 
@@ -603,12 +607,56 @@ def snapshot_check(folder, evidence, authority, *, restore=False):
     if os.path.lexists(root):
         raise RestoreHold("workspace_exists")
     require(not Path.cwd().resolve().is_relative_to(folder.resolve()), "restore inside backup")
-    stage = Path("AXI-staging-" + uuid.uuid4().hex)
-    stage.mkdir(mode=0o700)
-    require(_tree(data, stage) == tree and _tree(stage) == tree, "staging mismatch")
-    with closing(sqlite3.connect((stage / "store.sqlite").resolve().as_uri()+"?mode=ro&immutable=1",
-                                 uri=True)) as db:
-        _verify_db(db, authority)
-    require(not os.path.lexists(root), "workspace appeared")
-    stage.rename(root)
-    return workspace_authority(expected=authority)
+    from tempfile import TemporaryDirectory
+    with TemporaryDirectory(prefix="AXI-staging-", dir=".") as scratch:
+        stage = Path(scratch) / "data"
+        stage.mkdir(mode=0o700)
+        require(_tree(data, stage) == tree and _tree(stage) == tree, "staging mismatch")
+        path = stage / "store.sqlite"
+        _file_info(path)
+        require(all(not os.path.lexists(stage / (path.name + suffix))
+                    for suffix in ("-wal", "-journal", "-shm")), "unexpected database sidecar")
+        # A same-volume directory rename preserves the file ID. Prepare the final
+        # binding before publication so a killed process cannot expose a moved DB.
+        location = _location(path)
+        with closing(sqlite3.connect(path.resolve().as_uri()+"?mode=rw", uri=True)) as db:
+            require(db.execute("PRAGMA user_version").fetchone() == (1,), "unsupported ledger")
+            require(db.execute("PRAGMA journal_mode").fetchone() == ("delete",), "snapshot journal")
+            db.execute("PRAGMA foreign_keys=ON")
+            with db:
+                db.execute("BEGIN IMMEDIATE")
+                binding = _binding(db)
+                require(binding is not None, "missing binding")
+                current = _bind_copy(db, binding, authority, location)
+                result = dict(status="BOUND", authority=_authority(db, current), generation=current[2])
+        with closing(sqlite3.connect(path.resolve().as_uri()+"?mode=ro&immutable=1", uri=True)) as db:
+            _verify_db(db, result["authority"])
+            require(_binding(db)[1] == _location(path) == location, "staged identity changed")
+        expected = dict(dirs=tree["dirs"], files=dict(tree["files"]))
+        expected["files"][path.name] = _copy_checked(path)
+        require(_tree(stage) == expected, "staging changed")
+        _publish_workspace(stage, root)
+        return result
+
+
+def _publish_workspace(stage, root):
+    """Publish only to an absent destination, including in a race with mkdir."""
+    import sys
+    try:
+        if os.name == "nt":
+            stage.rename(root)
+        elif sys.platform == "linux":
+            import ctypes
+            libc = ctypes.CDLL(None, use_errno=True)
+            rename = getattr(libc, "renameat2", None)
+            require(rename is not None, "exclusive directory rename unavailable")
+            rename.argtypes = [ctypes.c_int, ctypes.c_char_p, ctypes.c_int, ctypes.c_char_p, ctypes.c_uint]
+            rename.restype = ctypes.c_int
+            # AT_FDCWD and RENAME_NOREPLACE
+            if rename(-100, os.fsencode(stage), -100, os.fsencode(root), 1):
+                code = ctypes.get_errno()
+                raise OSError(code, os.strerror(code))
+        else:
+            raise RestoreHold("exclusive_rename_unavailable")
+    except FileExistsError as exc:
+        raise RestoreHold("workspace_exists") from exc
