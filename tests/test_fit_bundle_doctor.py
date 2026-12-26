@@ -1,0 +1,34 @@
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+import zipfile
+
+from test_carry_recovery import DRIVER
+from test_host_resources import check_reading
+
+
+class FitBundleDoctor(unittest.TestCase):
+    @unittest.skipUnless(sys.platform in ("linux","win32"), "host API")
+    def test_fit_bundle_doctor(self):
+        path = Path(__file__).resolve().parents[1]/"packaging"/"AXI-0ec1800.zip"
+        self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), "db2c146f2e9ad2487a2efe4a4cb5757ffe39ea2328b2a7f34db386e5a45a0a79")
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)/"장치 점검"
+            with zipfile.ZipFile(path) as z:
+                for name, digest in json.loads(z.read("manifest.json")).items():
+                    self.assertEqual(hashlib.sha256(z.read(name)).hexdigest(), digest)
+                z.extractall(root)
+            proc = subprocess.run([sys.executable, "-I", "-X", "utf8", "-c", DRIVER, "doctor"],
+                                  cwd=root, capture_output=True, timeout=30)
+            self.assertEqual(proc.returncode, 0, proc.stderr[-480:])
+            report = json.loads(proc.stdout)
+            self.assertEqual(report["model"], "NOT_RUN")
+            self.assertFalse((root/".axi").exists())
+            from contextlib import chdir
+            with chdir(root):
+                check_reading(self, report["resources"])
+            print("FIT_BASIC", json.dumps(report["resources"]), flush=True)

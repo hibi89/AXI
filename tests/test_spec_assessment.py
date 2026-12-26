@@ -140,3 +140,10 @@ class SpecAssessment(unittest.TestCase):
     @unittest.skipUnless(sys.platform=="win32","Windows desktop")
     def test_assessment_window(self):
         exercise(self,mode="window")
+
+    def test_assess_package(self):
+        exercise(self,("AXI-0ec1800.zip","db2c146f2e9ad2487a2efe4a4cb5757ffe39ea2328b2a7f34db386e5a45a0a79"))
+
+    @unittest.skipUnless(sys.platform=="win32","Windows desktop")
+    def test_assess_package_window(self):
+        exercise(self,("AXI-0ec1800.zip","db2c146f2e9ad2487a2efe4a4cb5757ffe39ea2328b2a7f34db386e5a45a0a79"),mode="window")
