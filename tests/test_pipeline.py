@@ -176,6 +176,26 @@ class Pipeline(unittest.TestCase):
         self.assertEqual(report(run)["events"][0]["detail"]["task_digest"], digest(self.spec))
         self.assertEqual(automatic(run)["events"][-1]["detail"]["artifact"], digest({"value": 38}))
 
+    def test_measure_reuse(self):
+        import time
+        pairs = []
+        self.check_run(38, set())
+        for rep in range(8):
+            sample = {}
+            for method in (("fresh", "shared") if rep % 2 else ("shared", "fresh")):
+                self.spec["task_id"] = "demo" if method == "shared" else f"fresh-{rep}"
+                run = submit(self.spec)
+                start = time.perf_counter_ns()
+                events = automatic(run)["events"]
+                elapsed = time.perf_counter_ns() - start
+                detail = events[-2]["detail"]
+                self.assertEqual(events[-1]["detail"]["artifact"], digest({"value":38}))
+                hits = sum(bool(s["reused_run"]) for s in detail["steps"])
+                self.assertEqual(hits, 3 if method == "shared" else 0)
+                sample[method] = [elapsed, detail["solve_ns"], hits]
+            pairs.append(sample)
+        print("PIPELINE_NS", json.dumps(pairs), flush=True)
+
     def test_corruption(self):
         run = self.check_run(38, set())
         with ledger() as db:
