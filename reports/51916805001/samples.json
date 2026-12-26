@@ -1,0 +1,723 @@
+{
+  "source": "3fd86dcb476ab08ddb6e46ae949717ca1e5ac7d0",
+  "commit": "d8a204de617f6dcd5d5814e292f6d4f9d1858774",
+  "zip": "ff96891652c0db350f2a438f2a1234b0ca067295fb372023b9a601758dd942b5",
+  "samples": {
+    "baseline": [
+      {
+        "id": 160512822663,
+        "runner": "windows-2022",
+        "tests": 355,
+        "seconds": 311.065,
+        "skipped": 1,
+        "passed": 354,
+        "vectors": [
+          {
+            "lang": "en",
+            "bytes": 508,
+            "sha": "456283530aeeb7e1e54c42845265795f920c089c4d6cc9d533810cb03cbfe704",
+            "actions": [
+              "inspect",
+              "validate"
+            ],
+            "entries": {
+              "control": {
+                "kind": 1,
+                "offset": 64,
+                "size": 27,
+                "sha256": "3e7aa4a1c2926791d17fe4a601ccd948d465864e0e173cc67954d484c1c60c85"
+              },
+              "load": {
+                "kind": 2,
+                "offset": 91,
+                "size": 8,
+                "sha256": "542a54f3a69883c0048852956e739592eba50c33917566cfe5b2012883c39799"
+              },
+              "sum": {
+                "kind": 2,
+                "offset": 99,
+                "size": 8,
+                "sha256": "22ea0a98200723db7f60821180a13f8965be0b38e3e66110ac97f1279a958e75"
+              },
+              "report": {
+                "kind": 2,
+                "offset": 107,
+                "size": 8,
+                "sha256": "6970cd32df13e2537735a7ef41d986379f27060c7fa0e41c5c08503df98ef584"
+              },
+              "data": {
+                "kind": 3,
+                "offset": 115,
+                "size": 19,
+                "sha256": "89232770d6fb5b0d750759a418e5a7847de9d3e464787ee6720d67779b033aaf"
+              }
+            }
+          },
+          {
+            "lang": "ko",
+            "bytes": 517,
+            "sha": "e1bc41724993f59ea60fd9f773c23a1f407017cf1a04ba9084298cd5916becee",
+            "actions": [],
+            "entries": {
+              "제어": {
+                "kind": 1,
+                "offset": 64,
+                "size": 27,
+                "sha256": "3e7aa4a1c2926791d17fe4a601ccd948d465864e0e173cc67954d484c1c60c85"
+              },
+              "읽기": {
+                "kind": 2,
+                "offset": 91,
+                "size": 8,
+                "sha256": "542a54f3a69883c0048852956e739592eba50c33917566cfe5b2012883c39799"
+              },
+              "합계": {
+                "kind": 2,
+                "offset": 99,
+                "size": 8,
+                "sha256": "22ea0a98200723db7f60821180a13f8965be0b38e3e66110ac97f1279a958e75"
+              },
+              "보고서": {
+                "kind": 2,
+                "offset": 107,
+                "size": 8,
+                "sha256": "6970cd32df13e2537735a7ef41d986379f27060c7fa0e41c5c08503df98ef584"
+              },
+              "자료": {
+                "kind": 3,
+                "offset": 115,
+                "size": 19,
+                "sha256": "89232770d6fb5b0d750759a418e5a7847de9d3e464787ee6720d67779b033aaf"
+              }
+            }
+          }
+        ],
+        "approved": {
+          "sha": "2fdc99d592ad2c239e2b69e71fb87db91558bc07bd7ebbe76a49ae3488a4bc2e",
+          "artifact": "02411707f58f589d11aca4ba77ff518230ee3a8640520e5b218b0fc4c7bd1c1f",
+          "bytes": 590,
+          "entries": {
+            "control": {
+              "kind": 1,
+              "offset": 64,
+              "size": 318,
+              "sha256": "226dd79408ee171f3f21501aff5f3cb62b5e41b73ad9afd7c738b2daa0379de0"
+            },
+            "rules": {
+              "kind": 3,
+              "offset": 382,
+              "size": 56,
+              "sha256": "127497635103d129c82facf941de5108d21d5daf9ccd6e933e0cedd6e212a0ba"
+            }
+          }
+        },
+        "packaged": [],
+        "desktop": false,
+        "sameZip": false,
+        "hosted": true
+      },
+      {
+        "id": 160512822909,
+        "runner": "ubuntu-24.04",
+        "tests": 355,
+        "seconds": 135.529,
+        "skipped": 34,
+        "passed": 321,
+        "vectors": [
+          {
+            "lang": "en",
+            "bytes": 508,
+            "sha": "456283530aeeb7e1e54c42845265795f920c089c4d6cc9d533810cb03cbfe704",
+            "actions": [
+              "inspect",
+              "validate"
+            ],
+            "entries": {
+              "control": {
+                "kind": 1,
+                "offset": 64,
+                "size": 27,
+                "sha256": "3e7aa4a1c2926791d17fe4a601ccd948d465864e0e173cc67954d484c1c60c85"
+              },
+              "load": {
+                "kind": 2,
+                "offset": 91,
+                "size": 8,
+                "sha256": "542a54f3a69883c0048852956e739592eba50c33917566cfe5b2012883c39799"
+              },
+              "sum": {
+                "kind": 2,
+                "offset": 99,
+                "size": 8,
+                "sha256": "22ea0a98200723db7f60821180a13f8965be0b38e3e66110ac97f1279a958e75"
+              },
+              "report": {
+                "kind": 2,
+                "offset": 107,
+                "size": 8,
+                "sha256": "6970cd32df13e2537735a7ef41d986379f27060c7fa0e41c5c08503df98ef584"
+              },
+              "data": {
+                "kind": 3,
+                "offset": 115,
+                "size": 19,
+                "sha256": "89232770d6fb5b0d750759a418e5a7847de9d3e464787ee6720d67779b033aaf"
+              }
+            }
+          },
+          {
+            "lang": "ko",
+            "bytes": 517,
+            "sha": "e1bc41724993f59ea60fd9f773c23a1f407017cf1a04ba9084298cd5916becee",
+            "actions": [],
+            "entries": {
+              "제어": {
+                "kind": 1,
+                "offset": 64,
+                "size": 27,
+                "sha256": "3e7aa4a1c2926791d17fe4a601ccd948d465864e0e173cc67954d484c1c60c85"
+              },
+              "읽기": {
+                "kind": 2,
+                "offset": 91,
+                "size": 8,
+                "sha256": "542a54f3a69883c0048852956e739592eba50c33917566cfe5b2012883c39799"
+              },
+              "합계": {
+                "kind": 2,
+                "offset": 99,
+                "size": 8,
+                "sha256": "22ea0a98200723db7f60821180a13f8965be0b38e3e66110ac97f1279a958e75"
+              },
+              "보고서": {
+                "kind": 2,
+                "offset": 107,
+                "size": 8,
+                "sha256": "6970cd32df13e2537735a7ef41d986379f27060c7fa0e41c5c08503df98ef584"
+              },
+              "자료": {
+                "kind": 3,
+                "offset": 115,
+                "size": 19,
+                "sha256": "89232770d6fb5b0d750759a418e5a7847de9d3e464787ee6720d67779b033aaf"
+              }
+            }
+          }
+        ],
+        "approved": {
+          "sha": "2fdc99d592ad2c239e2b69e71fb87db91558bc07bd7ebbe76a49ae3488a4bc2e",
+          "artifact": "02411707f58f589d11aca4ba77ff518230ee3a8640520e5b218b0fc4c7bd1c1f",
+          "bytes": 590,
+          "entries": {
+            "control": {
+              "kind": 1,
+              "offset": 64,
+              "size": 318,
+              "sha256": "226dd79408ee171f3f21501aff5f3cb62b5e41b73ad9afd7c738b2daa0379de0"
+            },
+            "rules": {
+              "kind": 3,
+              "offset": 382,
+              "size": 56,
+              "sha256": "127497635103d129c82facf941de5108d21d5daf9ccd6e933e0cedd6e212a0ba"
+            }
+          }
+        },
+        "packaged": [],
+        "desktop": false,
+        "sameZip": false,
+        "hosted": true
+      }
+    ],
+    "source": [
+      {
+        "id": 160513804827,
+        "runner": "ubuntu-24.04",
+        "tests": 359,
+        "seconds": 91.347,
+        "skipped": 35,
+        "passed": 324,
+        "vectors": [
+          {
+            "lang": "en",
+            "bytes": 508,
+            "sha": "456283530aeeb7e1e54c42845265795f920c089c4d6cc9d533810cb03cbfe704",
+            "actions": [
+              "inspect",
+              "validate"
+            ],
+            "entries": {
+              "control": {
+                "kind": 1,
+                "offset": 64,
+                "size": 27,
+                "sha256": "3e7aa4a1c2926791d17fe4a601ccd948d465864e0e173cc67954d484c1c60c85"
+              },
+              "load": {
+                "kind": 2,
+                "offset": 91,
+                "size": 8,
+                "sha256": "542a54f3a69883c0048852956e739592eba50c33917566cfe5b2012883c39799"
+              },
+              "sum": {
+                "kind": 2,
+                "offset": 99,
+                "size": 8,
+                "sha256": "22ea0a98200723db7f60821180a13f8965be0b38e3e66110ac97f1279a958e75"
+              },
+              "report": {
+                "kind": 2,
+                "offset": 107,
+                "size": 8,
+                "sha256": "6970cd32df13e2537735a7ef41d986379f27060c7fa0e41c5c08503df98ef584"
+              },
+              "data": {
+                "kind": 3,
+                "offset": 115,
+                "size": 19,
+                "sha256": "89232770d6fb5b0d750759a418e5a7847de9d3e464787ee6720d67779b033aaf"
+              }
+            }
+          },
+          {
+            "lang": "ko",
+            "bytes": 517,
+            "sha": "e1bc41724993f59ea60fd9f773c23a1f407017cf1a04ba9084298cd5916becee",
+            "actions": [
+              "inspect",
+              "validate"
+            ],
+            "entries": {
+              "제어": {
+                "kind": 1,
+                "offset": 64,
+                "size": 27,
+                "sha256": "3e7aa4a1c2926791d17fe4a601ccd948d465864e0e173cc67954d484c1c60c85"
+              },
+              "읽기": {
+                "kind": 2,
+                "offset": 91,
+                "size": 8,
+                "sha256": "542a54f3a69883c0048852956e739592eba50c33917566cfe5b2012883c39799"
+              },
+              "합계": {
+                "kind": 2,
+                "offset": 99,
+                "size": 8,
+                "sha256": "22ea0a98200723db7f60821180a13f8965be0b38e3e66110ac97f1279a958e75"
+              },
+              "보고서": {
+                "kind": 2,
+                "offset": 107,
+                "size": 8,
+                "sha256": "6970cd32df13e2537735a7ef41d986379f27060c7fa0e41c5c08503df98ef584"
+              },
+              "자료": {
+                "kind": 3,
+                "offset": 115,
+                "size": 19,
+                "sha256": "89232770d6fb5b0d750759a418e5a7847de9d3e464787ee6720d67779b033aaf"
+              }
+            }
+          }
+        ],
+        "approved": {
+          "sha": "2fdc99d592ad2c239e2b69e71fb87db91558bc07bd7ebbe76a49ae3488a4bc2e",
+          "artifact": "02411707f58f589d11aca4ba77ff518230ee3a8640520e5b218b0fc4c7bd1c1f",
+          "bytes": 590,
+          "entries": {
+            "control": {
+              "kind": 1,
+              "offset": 64,
+              "size": 318,
+              "sha256": "226dd79408ee171f3f21501aff5f3cb62b5e41b73ad9afd7c738b2daa0379de0"
+            },
+            "rules": {
+              "kind": 3,
+              "offset": 382,
+              "size": 56,
+              "sha256": "127497635103d129c82facf941de5108d21d5daf9ccd6e933e0cedd6e212a0ba"
+            }
+          }
+        },
+        "packaged": [],
+        "desktop": false,
+        "sameZip": true,
+        "hosted": true
+      },
+      {
+        "id": 160513805118,
+        "runner": "windows-2022",
+        "tests": 359,
+        "seconds": 293.511,
+        "skipped": 1,
+        "passed": 358,
+        "vectors": [
+          {
+            "lang": "en",
+            "bytes": 508,
+            "sha": "456283530aeeb7e1e54c42845265795f920c089c4d6cc9d533810cb03cbfe704",
+            "actions": [
+              "inspect",
+              "validate"
+            ],
+            "entries": {
+              "control": {
+                "kind": 1,
+                "offset": 64,
+                "size": 27,
+                "sha256": "3e7aa4a1c2926791d17fe4a601ccd948d465864e0e173cc67954d484c1c60c85"
+              },
+              "load": {
+                "kind": 2,
+                "offset": 91,
+                "size": 8,
+                "sha256": "542a54f3a69883c0048852956e739592eba50c33917566cfe5b2012883c39799"
+              },
+              "sum": {
+                "kind": 2,
+                "offset": 99,
+                "size": 8,
+                "sha256": "22ea0a98200723db7f60821180a13f8965be0b38e3e66110ac97f1279a958e75"
+              },
+              "report": {
+                "kind": 2,
+                "offset": 107,
+                "size": 8,
+                "sha256": "6970cd32df13e2537735a7ef41d986379f27060c7fa0e41c5c08503df98ef584"
+              },
+              "data": {
+                "kind": 3,
+                "offset": 115,
+                "size": 19,
+                "sha256": "89232770d6fb5b0d750759a418e5a7847de9d3e464787ee6720d67779b033aaf"
+              }
+            }
+          },
+          {
+            "lang": "ko",
+            "bytes": 517,
+            "sha": "e1bc41724993f59ea60fd9f773c23a1f407017cf1a04ba9084298cd5916becee",
+            "actions": [
+              "inspect",
+              "validate"
+            ],
+            "entries": {
+              "제어": {
+                "kind": 1,
+                "offset": 64,
+                "size": 27,
+                "sha256": "3e7aa4a1c2926791d17fe4a601ccd948d465864e0e173cc67954d484c1c60c85"
+              },
+              "읽기": {
+                "kind": 2,
+                "offset": 91,
+                "size": 8,
+                "sha256": "542a54f3a69883c0048852956e739592eba50c33917566cfe5b2012883c39799"
+              },
+              "합계": {
+                "kind": 2,
+                "offset": 99,
+                "size": 8,
+                "sha256": "22ea0a98200723db7f60821180a13f8965be0b38e3e66110ac97f1279a958e75"
+              },
+              "보고서": {
+                "kind": 2,
+                "offset": 107,
+                "size": 8,
+                "sha256": "6970cd32df13e2537735a7ef41d986379f27060c7fa0e41c5c08503df98ef584"
+              },
+              "자료": {
+                "kind": 3,
+                "offset": 115,
+                "size": 19,
+                "sha256": "89232770d6fb5b0d750759a418e5a7847de9d3e464787ee6720d67779b033aaf"
+              }
+            }
+          }
+        ],
+        "approved": {
+          "sha": "2fdc99d592ad2c239e2b69e71fb87db91558bc07bd7ebbe76a49ae3488a4bc2e",
+          "artifact": "02411707f58f589d11aca4ba77ff518230ee3a8640520e5b218b0fc4c7bd1c1f",
+          "bytes": 590,
+          "entries": {
+            "control": {
+              "kind": 1,
+              "offset": 64,
+              "size": 318,
+              "sha256": "226dd79408ee171f3f21501aff5f3cb62b5e41b73ad9afd7c738b2daa0379de0"
+            },
+            "rules": {
+              "kind": 3,
+              "offset": 382,
+              "size": 56,
+              "sha256": "127497635103d129c82facf941de5108d21d5daf9ccd6e933e0cedd6e212a0ba"
+            }
+          }
+        },
+        "packaged": [],
+        "desktop": true,
+        "sameZip": true,
+        "hosted": true
+      }
+    ],
+    "bundle": [
+      {
+        "id": 160514509818,
+        "runner": "windows-2022",
+        "tests": 360,
+        "seconds": 397.326,
+        "skipped": 1,
+        "passed": 359,
+        "vectors": [
+          {
+            "lang": "en",
+            "bytes": 508,
+            "sha": "456283530aeeb7e1e54c42845265795f920c089c4d6cc9d533810cb03cbfe704",
+            "actions": [
+              "inspect",
+              "validate"
+            ],
+            "entries": {
+              "control": {
+                "kind": 1,
+                "offset": 64,
+                "size": 27,
+                "sha256": "3e7aa4a1c2926791d17fe4a601ccd948d465864e0e173cc67954d484c1c60c85"
+              },
+              "load": {
+                "kind": 2,
+                "offset": 91,
+                "size": 8,
+                "sha256": "542a54f3a69883c0048852956e739592eba50c33917566cfe5b2012883c39799"
+              },
+              "sum": {
+                "kind": 2,
+                "offset": 99,
+                "size": 8,
+                "sha256": "22ea0a98200723db7f60821180a13f8965be0b38e3e66110ac97f1279a958e75"
+              },
+              "report": {
+                "kind": 2,
+                "offset": 107,
+                "size": 8,
+                "sha256": "6970cd32df13e2537735a7ef41d986379f27060c7fa0e41c5c08503df98ef584"
+              },
+              "data": {
+                "kind": 3,
+                "offset": 115,
+                "size": 19,
+                "sha256": "89232770d6fb5b0d750759a418e5a7847de9d3e464787ee6720d67779b033aaf"
+              }
+            }
+          },
+          {
+            "lang": "ko",
+            "bytes": 517,
+            "sha": "e1bc41724993f59ea60fd9f773c23a1f407017cf1a04ba9084298cd5916becee",
+            "actions": [
+              "inspect",
+              "validate"
+            ],
+            "entries": {
+              "제어": {
+                "kind": 1,
+                "offset": 64,
+                "size": 27,
+                "sha256": "3e7aa4a1c2926791d17fe4a601ccd948d465864e0e173cc67954d484c1c60c85"
+              },
+              "읽기": {
+                "kind": 2,
+                "offset": 91,
+                "size": 8,
+                "sha256": "542a54f3a69883c0048852956e739592eba50c33917566cfe5b2012883c39799"
+              },
+              "합계": {
+                "kind": 2,
+                "offset": 99,
+                "size": 8,
+                "sha256": "22ea0a98200723db7f60821180a13f8965be0b38e3e66110ac97f1279a958e75"
+              },
+              "보고서": {
+                "kind": 2,
+                "offset": 107,
+                "size": 8,
+                "sha256": "6970cd32df13e2537735a7ef41d986379f27060c7fa0e41c5c08503df98ef584"
+              },
+              "자료": {
+                "kind": 3,
+                "offset": 115,
+                "size": 19,
+                "sha256": "89232770d6fb5b0d750759a418e5a7847de9d3e464787ee6720d67779b033aaf"
+              }
+            }
+          }
+        ],
+        "approved": {
+          "sha": "2fdc99d592ad2c239e2b69e71fb87db91558bc07bd7ebbe76a49ae3488a4bc2e",
+          "artifact": "02411707f58f589d11aca4ba77ff518230ee3a8640520e5b218b0fc4c7bd1c1f",
+          "bytes": 590,
+          "entries": {
+            "control": {
+              "kind": 1,
+              "offset": 64,
+              "size": 318,
+              "sha256": "226dd79408ee171f3f21501aff5f3cb62b5e41b73ad9afd7c738b2daa0379de0"
+            },
+            "rules": {
+              "kind": 3,
+              "offset": 382,
+              "size": 56,
+              "sha256": "127497635103d129c82facf941de5108d21d5daf9ccd6e933e0cedd6e212a0ba"
+            }
+          }
+        },
+        "packaged": [
+          {
+            "processes": 13,
+            "old": [
+              "en"
+            ],
+            "new": [
+              "en",
+              "ko"
+            ],
+            "execution": "NOT_RUN",
+            "trust": "UNASSESSED"
+          }
+        ],
+        "desktop": true,
+        "sameZip": true,
+        "hosted": true
+      },
+      {
+        "id": 160514510063,
+        "runner": "ubuntu-24.04",
+        "tests": 360,
+        "seconds": 86.889,
+        "skipped": 35,
+        "passed": 325,
+        "vectors": [
+          {
+            "lang": "en",
+            "bytes": 508,
+            "sha": "456283530aeeb7e1e54c42845265795f920c089c4d6cc9d533810cb03cbfe704",
+            "actions": [
+              "inspect",
+              "validate"
+            ],
+            "entries": {
+              "control": {
+                "kind": 1,
+                "offset": 64,
+                "size": 27,
+                "sha256": "3e7aa4a1c2926791d17fe4a601ccd948d465864e0e173cc67954d484c1c60c85"
+              },
+              "load": {
+                "kind": 2,
+                "offset": 91,
+                "size": 8,
+                "sha256": "542a54f3a69883c0048852956e739592eba50c33917566cfe5b2012883c39799"
+              },
+              "sum": {
+                "kind": 2,
+                "offset": 99,
+                "size": 8,
+                "sha256": "22ea0a98200723db7f60821180a13f8965be0b38e3e66110ac97f1279a958e75"
+              },
+              "report": {
+                "kind": 2,
+                "offset": 107,
+                "size": 8,
+                "sha256": "6970cd32df13e2537735a7ef41d986379f27060c7fa0e41c5c08503df98ef584"
+              },
+              "data": {
+                "kind": 3,
+                "offset": 115,
+                "size": 19,
+                "sha256": "89232770d6fb5b0d750759a418e5a7847de9d3e464787ee6720d67779b033aaf"
+              }
+            }
+          },
+          {
+            "lang": "ko",
+            "bytes": 517,
+            "sha": "e1bc41724993f59ea60fd9f773c23a1f407017cf1a04ba9084298cd5916becee",
+            "actions": [
+              "inspect",
+              "validate"
+            ],
+            "entries": {
+              "제어": {
+                "kind": 1,
+                "offset": 64,
+                "size": 27,
+                "sha256": "3e7aa4a1c2926791d17fe4a601ccd948d465864e0e173cc67954d484c1c60c85"
+              },
+              "읽기": {
+                "kind": 2,
+                "offset": 91,
+                "size": 8,
+                "sha256": "542a54f3a69883c0048852956e739592eba50c33917566cfe5b2012883c39799"
+              },
+              "합계": {
+                "kind": 2,
+                "offset": 99,
+                "size": 8,
+                "sha256": "22ea0a98200723db7f60821180a13f8965be0b38e3e66110ac97f1279a958e75"
+              },
+              "보고서": {
+                "kind": 2,
+                "offset": 107,
+                "size": 8,
+                "sha256": "6970cd32df13e2537735a7ef41d986379f27060c7fa0e41c5c08503df98ef584"
+              },
+              "자료": {
+                "kind": 3,
+                "offset": 115,
+                "size": 19,
+                "sha256": "89232770d6fb5b0d750759a418e5a7847de9d3e464787ee6720d67779b033aaf"
+              }
+            }
+          }
+        ],
+        "approved": {
+          "sha": "2fdc99d592ad2c239e2b69e71fb87db91558bc07bd7ebbe76a49ae3488a4bc2e",
+          "artifact": "02411707f58f589d11aca4ba77ff518230ee3a8640520e5b218b0fc4c7bd1c1f",
+          "bytes": 590,
+          "entries": {
+            "control": {
+              "kind": 1,
+              "offset": 64,
+              "size": 318,
+              "sha256": "226dd79408ee171f3f21501aff5f3cb62b5e41b73ad9afd7c738b2daa0379de0"
+            },
+            "rules": {
+              "kind": 3,
+              "offset": 382,
+              "size": 56,
+              "sha256": "127497635103d129c82facf941de5108d21d5daf9ccd6e933e0cedd6e212a0ba"
+            }
+          }
+        },
+        "packaged": [
+          {
+            "processes": 13,
+            "old": [
+              "en"
+            ],
+            "new": [
+              "en",
+              "ko"
+            ],
+            "execution": "NOT_RUN",
+            "trust": "UNASSESSED"
+          }
+        ],
+        "desktop": false,
+        "sameZip": true,
+        "hosted": true
+      }
+    ]
+  }
+}

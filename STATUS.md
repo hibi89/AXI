@@ -1,3 +1,9 @@
+## 2026-12-26 16:47 KST · S12·S13·S19·S20 · AXNODE 한글 섹터 목차와 본문 해시 대조
+
+[Python 3.11 ZIP](packaging/AXI-3fd86dc.zip) · [한글 검사 예제](docs/offline/examples/hangul.axnode) · [대조 결과](reports/51916805001/summary.md) · [Actions](https://github.com/hibi89/AXI/actions/runs/51916805001)
+
+소스 3fd86dcb476ab08ddb6e46ae949717ca1e5ac7d0, 패키지 및 시험 d8a204de617f6dcd5d5814e292f6d4f9d1858774. windows-2022 359건 통과·1건 생략, ubuntu-24.04 325건 통과·35건 생략. 읽기 전용 검사와 작업대에서 완성형 한글 섹터 이름을 지원한다. 기존 실행과 내보내기 규칙은 동일하다. 다음은 [목차와 본문 검사 비용 비교](docs/offline/envelope-stream-v1.md)다. 원본 시제품 실행기 호환성, 실모델과 GTX 1050 Ti, 물리적 단절과 USB 인수, 독립 감사는 남아 있다.
+
 ## 2026-12-26 16:34 KST · S18·S19·S20 · 연구 자료와 판정 변화 대조
 
 [Python 3.11 ZIP](packaging/AXI-37935a3.zip) · [검토 결과](reports/51915578259/summary.md) · [Actions](https://github.com/hibi89/AXI/actions/runs/51915578259)
