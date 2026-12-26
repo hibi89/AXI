@@ -1,3 +1,11 @@
+## 2026-12-26 11:44 KST · S18 · 오프라인 출처 자료 판정 40건
+
+[Windows용 Python 3.11 ZIP](packaging/AXI-9d525c2.zip) · [시험 기준](docs/research40/v1/README.md) · [실험 결과](reports/51885339595/summary.md) · [자동 검사](https://github.com/hibi89/AXI/actions/runs/51885339595)
+
+시험 코드 3d30b4413f93972cd3cb4c32e6eda446bdb6e3d0. ubuntu-24.04 183건 통과·15건 생략, windows-2022 198건 통과. 새 시험 한 건에서 각 운영체제에 대해 자료 판정 40개를 실행했다. 정상 9개, 보류 10개, 오류 입력 거절 21개가 모두 기대와 일치했다. 공개 합성 자료의 규칙 검사이며 실제 모델 호출과 온라인 검증은 없었다.
+
+다음은 S18의 업무 이벤트 처리 시험에서 중복 적용, 순서 위반과 취소 후 상태 변경을 분리해 평가하는 일이다. 실제 모델, 비공개 일반화, 목표 GPU와 물리 USB, 독립 검수는 미확인이다. 아래는 이전 기록이다.
+
 ## 2026-12-26 11:40 KST · 최초 접수 기록 대조와 결과 누락 검사
 
 [Python 3.11 ZIP](packaging/AXI-9d525c2.zip) · [사용법](packaging/OFFLINE.md) · [실험 기록](reports/51884942547/summary.md) · [자동 검사](https://github.com/hibi89/AXI/actions/runs/51884942547)

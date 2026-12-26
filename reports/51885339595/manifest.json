@@ -1,0 +1,28 @@
+{
+  "run": 51885339595,
+  "sha": "3d30b4413f93972cd3cb4c32e6eda446bdb6e3d0",
+  "freeze": "bffa1a1115db12308e79f840f97c2a832e8c3fc3",
+  "python": "3.11",
+  "mode": "CLOUD_CPU_SYNTHETIC",
+  "model": null,
+  "order": "R01..R40",
+  "repetitions": 1,
+  "scorer": "research40.v1",
+  "newline": "LF",
+  "cases_sha256": "d127ea2856a658d198a56e76b647ab6b23d29b830f783c55ead964eb199a37d4",
+  "oracle_sha256": "e091c3f02ed362ccf525f0ad3ea85bd1e3cda689f31bee88bb787c4e5652f577",
+  "platforms": [
+    {
+      "runner": "ubuntu-24.04",
+      "job": 160414098460,
+      "tests": 198,
+      "skipped": 15
+    },
+    {
+      "runner": "windows-2022",
+      "job": 160414098843,
+      "tests": 198,
+      "skipped": 0
+    }
+  ]
+}
