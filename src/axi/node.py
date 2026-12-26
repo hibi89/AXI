@@ -1,4 +1,5 @@
 """AXI subset of the documented AXNODE envelope; inspect never invokes a payload."""
+from contextlib import contextmanager
 import hashlib
 import re
 import struct
@@ -138,15 +139,31 @@ def resolve(data, metadata, approved):
     return parse(container.load(control["resource"], 3)), control
 
 
-def bounded(path, limit):
+@contextmanager
+def _checked_reader(path, minimum, maximum):
+    """Check the file identity and extent around a single open handle."""
+    import os
     import stat
-    info = path.lstat()
-    require(stat.S_ISREG(info.st_mode) and info.st_size <= limit
-            and not getattr(info, "st_file_attributes", 0) & 1024, "unsafe package file")
-    with path.open("rb") as source:
-        raw = source.read(limit + 1)
-    require(len(raw) <= limit, "oversize")
-    return raw
+
+    before = path.lstat()
+
+    def check(info):
+        require(stat.S_ISREG(info.st_mode) and not getattr(info, "st_file_attributes", 0) & 1024
+                and minimum <= info.st_size <= maximum and os.path.samestat(before, info)
+                and (before.st_size, before.st_mtime_ns) == (info.st_size, info.st_mtime_ns),
+                "invalid or changed package")
+
+    check(before)
+    with path.open("rb", buffering=0) as source:
+        check(os.fstat(source.fileno()))
+        yield source, before.st_size
+        check(os.fstat(source.fileno()))
+        check(path.lstat())
+
+
+def bounded(path, limit):
+    with _checked_reader(path, 0, limit) as (source, size):
+        return _read_exact(source, size)
 
 
 def write_package(name, expected_version=None):
@@ -325,22 +342,9 @@ def _stream_verify(source, header, index, entries):
 
 def inspect_file(path, *, verify=False):
     """Read only the envelope directory unless full verification was requested."""
-    import os
-    import stat
-
-    before = path.lstat()
-
-    def check(info):
-        require(stat.S_ISREG(info.st_mode) and not getattr(info, "st_file_attributes", 0) & 1024
-                and HEADER.size <= info.st_size <= MAX_SIZE and os.path.samestat(before, info)
-                and (before.st_size, before.st_mtime_ns) == (info.st_size, info.st_mtime_ns),
-                "invalid or changed package")
-
-    check(before)
-    with path.open("rb", buffering=0) as source:
-        check(os.fstat(source.fileno()))
+    with _checked_reader(path, HEADER.size, MAX_SIZE) as (source, size):
         header = _read_exact(source, HEADER.size)
-        layout = _layout(header, before.st_size)
+        layout = _layout(header, size)
         source.seek(layout[1])
         index = _read_exact(source, layout[2])
         entries = _entries(index, layout, inspection=True)
@@ -348,8 +352,6 @@ def inspect_file(path, *, verify=False):
             result = dict(envelope_sha256=_stream_verify(source, header, index, entries), trust="UNASSESSED")
         else:
             result = dict(entries=entries, payloads_verified=False)
-        check(os.fstat(source.fileno()))
-        check(path.lstat())
     return result
 
 
