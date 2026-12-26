@@ -255,7 +255,7 @@ def main(argv=None):
             sub.add_argument("--reason", required=True)
     node = commands.add_parser("node").add_subparsers(dest="op", required=True)
     node.add_parser("export").add_argument("name")
-    for action in ("inspect", "validate", "run"):
+    for action in ("inspect", "validate", "preflight", "run"):
         sub = node.add_parser(action)
         sub.add_argument("file", type=Path)
         if action == "run":
@@ -503,6 +503,9 @@ def main(argv=None):
         elif args.command == "node":
             from .node import operate
             result = operate(args)
+            if args.op == "preflight":
+                print(json.dumps(result))
+                return 0 if result["status"] == "MATCH" else 3
         elif args.command == "task":
             with args.spec.open("rb") as source:
                 raw = source.read(65537)

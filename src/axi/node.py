@@ -154,6 +154,124 @@ def write_package(name, expected_version=None):
     return {"file": str(folder / filename), "metadata": meta}
 
 
+def _approval_history(db, body):
+    """Check the validation and activation trail without running the plan."""
+    phase = previous = None
+    for seq, action, raw in db.execute(
+            "SELECT seq,action,evidence FROM changes WHERE node=? AND version=? ORDER BY seq",
+            (body["node"], body["version"])):
+        evidence = parse(raw)
+        require(type(evidence) is dict and evidence, "missing evidence")
+        if phase is None and action == "draft":
+            require("trace" in evidence or evidence.get("action") == "repair", "draft")
+        elif phase == "draft" and action == "validated":
+            if body["family"] == "backend.settlement":
+                checks = evidence.get("checks")
+                require(evidence.get("checker") == "settlement-exact.v1" and type(checks) is list
+                        and len(checks) == 5 and all(c is True for c in checks), "settlement checks")
+            else:
+                _transform_evidence(body, evidence)
+        elif phase in ("validated", "retired") and action == "promoted":
+            require(evidence.get("authority") == "local-operator" and
+                    evidence.get("action") == ("promote" if phase == "validated" else "rollback") and
+                    re.fullmatch("[0-9a-f]{64}", evidence.get("reason_digest", "")), "promotion")
+        elif phase == "promoted" and action == "promoted":
+            require(body["family"] == "backend.transform" and evidence.get("action") == "revalidate"
+                    and evidence.get("previous_activation") == previous and evidence.get("original_n", 0) > 0
+                    and evidence["original_n"] == evidence.get("original_passed"), "revalidation")
+            _transform_evidence(body, evidence)
+        elif phase == "promoted" and action == "retired":
+            require(type(evidence.get("replacement")) is int, "replacement")
+        else:
+            raise ValueError("approval sequence")
+        phase, previous = action, seq
+    require(phase == "promoted", "inactive")
+
+
+def _transform_evidence(body, evidence):
+    require(evidence.get("checker") == body["evaluator"] == "transform-exact.v1"
+            and evidence.get("version_digest") == digest(body) and evidence.get("n", 0) > 0
+            and evidence["n"] == evidence.get("passed") and evidence.get("errors") == [], "transform checks")
+
+
+def preflight(path):
+    """Inspect the file pair against a read-only view of current local approvals."""
+    import os
+    import sqlite3
+    from contextlib import closing
+    from pathlib import Path
+    from .registry import read, state
+    from .storage import check_workspace, _directory, _file_info, RestoreHold
+    result = dict(status="HOLD", envelope="NOT_RUN", metadata="NOT_RUN",
+                  approval="NOT_RUN", execution="NOT_RUN", model_calls=0)
+    if str(path).startswith(("//", "\\\\")):
+        return dict(result, reason="local_path_required")
+    try:
+        for parent in path.absolute().parents:
+            _directory(parent)
+        data = bounded(path, MAX_SIZE)
+        checksum = Container(data).verify()
+        result.update(envelope="PASS", envelope_sha256=checksum)
+    except (ValueError, OSError, struct.error, OverflowError):
+        return dict(result, envelope="FAIL", reason="invalid_envelope")
+    try:
+        meta = parse(bounded(path.with_name(path.name + ".axi.json"), 65536))
+        node, version = meta["node"], meta["version"]
+        require(isinstance(node, str) and 0 < len(node) <= 256 and node.isascii()
+                and type(version) is int and 0 < version < 2**63, "invalid version")
+        if meta.get("binary_sha256") != checksum:
+            return dict(result, reason="envelope_mismatch")
+        result["metadata"] = "PAIRED"
+    except FileNotFoundError:
+        return dict(result, reason="missing_metadata")
+    except (KeyError, TypeError, ValueError, OSError, RecursionError):
+        return dict(result, reason="invalid_metadata")
+    root = Path(".axi")
+    ledger = root/"store.sqlite"
+    try:
+        _directory(root)
+        _file_info(ledger)
+        for suffix in ("-shm", "-wal", "-journal"):
+            item = root/(ledger.name+suffix)
+            if os.path.lexists(item):
+                _file_info(item)
+        with closing(sqlite3.connect(ledger.resolve().as_uri()+"?mode=ro", uri=True, timeout=2)) as db:
+            db.execute("PRAGMA trusted_schema=OFF")
+            db.execute("BEGIN")
+            check_workspace(db)
+            if not db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='versions'").fetchone():
+                return dict(result, reason="missing_registry")
+            if not db.execute("SELECT 1 FROM versions WHERE node=? AND version=?", (node, version)).fetchone():
+                return dict(result, reason="missing_version")
+            active = db.execute("SELECT version FROM active WHERE node=?", (node,)).fetchone()
+            if state(db, node, version) != "promoted" or active != (version,):
+                return dict(result, approval="INACTIVE", reason="inactive_version")
+            body = read(db, node, version)
+            _approval_history(db, body)
+            require(body["node"] == node and body["version"] == version and
+                    body["family"] in ("backend.transform", "backend.settlement"), "version identity")
+    except FileNotFoundError:
+        return dict(result, reason="missing_workspace")
+    except RestoreHold as exc:
+        return dict(result, reason=str(exc))
+    except (OSError, sqlite3.Error, TypeError, ValueError, KeyError, RecursionError):
+        return dict(result, reason="approval_unavailable")
+    try:
+        _, control = resolve(data, meta, body)
+    except (TypeError, ValueError, KeyError, RecursionError, struct.error, OverflowError):
+        return dict(result, reason="package_mismatch")
+    return dict(result, status="MATCH", approval="ACTIVE", version=version, profile=control["profile"])
+
+
+def _verify_activation(body):
+    from .storage import ledger
+    with ledger() as db:
+        db.execute("BEGIN")
+        if db.execute("SELECT version FROM active WHERE node=?", (body["node"],)).fetchone() != (body["version"],):
+            raise PermissionError("inactive package")
+        _approval_history(db, body)
+
+
 def operate(args):
     from .backend import check_contract
     from .graph import run_graph
@@ -162,6 +280,8 @@ def operate(args):
 
     if args.op == "export":
         return write_package(args.name)
+    if args.op == "preflight":
+        return preflight(args.file)
     data = bounded(args.file, MAX_SIZE)
     container = Container(data)
     if args.op == "inspect":
@@ -178,6 +298,7 @@ def operate(args):
             approved = lookup(task)
             if approved is None:
                 raise PermissionError("unapproved transform")
+            _verify_activation(approved)
             plan, _ = resolve(data, meta, approved)
             require(plan == approved["plan"], "program mismatch")
             value, metrics = run(task, approved=approved)
@@ -187,6 +308,7 @@ def operate(args):
         body = route(task)
         if body is None:
             raise PermissionError("missing active local experience")
+        _verify_activation(body)
         plan, control = resolve(data, meta, body)
         value, steps = run_graph(args.run_id, task, plan, control, meta)
         return value, {"route": "AXNODE", "model_calls": 0, "plan": plan,

@@ -477,3 +477,20 @@ python -I axi.pyz experience repair NAME VERSION --original FIRST.json --failed-
 ```
 
 후보가 하나이면 식을 검토한 뒤 같은 명령에 `--approve EVIDENCE`를 추가해 초안을 만든다. 개별 실행의 별도 정답을 받는 `--correction`과 함께 쓰지 않는다. 최초 검증, 실패한 재검증, 독립적인 새 검사 3쌍 이상을 차례로 한 배열에 합쳐 새 버전을 검증한다. 기존 재검증에 쓰인 입력은 새 검사 수에 포함하지 않는다. 승격 후 다음 재검증에서는 방금 합친 전체 파일이 최초 검증 묶음이다. 이전 재검증 파일도 별도로 보관한다.
+
+### 이동한 AXNODE 승인 대조
+
+작업공간 메뉴의 AXNODE 승인 대조에서 .axnode 파일을 고른다. 명령줄은 다음과 같다.
+
+```powershell
+python -I axi.pyz node preflight "경로\backend.axnode"
+```
+
+같은 폴더에 backend.axnode.axi.json이 있어야 한다. 먼저 봉투와 섹터를 검사하고 동반 파일이 지정한 버전의 로컬 승인 기록을 읽는다. 현재 활성 버전으로 두 파일을 다시 계산해 일치하면 MATCH, 확인할 수 없으면 HOLD와 사유를 표시한다. inspect는 섹터 목록만 확인하고 validate는 파일 내부 무결성만 검사한다.
+
+- missing_workspace 또는 workspace_moved이면 원본과 승인 상태를 확인하고 백업 복원 절차를 따른다.
+- missing_registry, missing_version, inactive_version이면 현재 작업공간에서 승인 상태를 확인한다. 외부 파일만으로 권한이 부여되지 않는다.
+- invalid_envelope, missing_metadata, invalid_metadata, envelope_mismatch 또는 package_mismatch이면 원본에서 같은 버전의 두 파일을 다시 확인한다.
+- approval_unavailable이면 승인 원장과 검증 기록을 확인한다.
+
+명령은 모델을 호출하거나 노드를 실행하지 않는다. MATCH는 점검 순간의 로컬 기록과 일치한다는 뜻이다. 입력 적합성, 파일 배포자의 신원, 다른 장치에서 변경된 권한과 정답 여부는 따로 확인해야 한다. 실행 시점에도 두 파일과 로컬 승인을 다시 대조한다.

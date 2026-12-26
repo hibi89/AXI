@@ -514,7 +514,8 @@ class Desk:
         for label, method in [("권한 확인값 표시", self.authority), ("사본 복원 승인", self.restore),
                               ("구버전 원본 등록", self.enroll), ("백업 만들기", self.backup),
                               ("백업 대조", self.verify_backup),
-                              ("백업 복사", self.copy_backup)]:
+                              ("백업 복사", self.copy_backup),
+                              ("AXNODE 승인 대조", self.node_preflight)]:
             self.transfer_menu.add_command(label=label, command=lambda fn=method: self.guard(fn))
         bar_menu.add_cascade(label="작업공간", menu=self.transfer_menu)
         self.review_menu = tk.Menu(bar_menu, tearoff=False)
@@ -620,6 +621,31 @@ class Desk:
             self.show(result)
             self.status.set("복사와 대조 완료 · " + result["folder"])
         self.guard(finish)
+
+    def node_preflight(self):
+        from .node import preflight
+        require(self.pending is None, "active worker")
+        path = filedialog.askopenfilename(parent=self.window, title="실행 없이 AXNODE 승인 대조",
+                                          filetypes=[("AXNODE", "*.axnode")])
+        if not path:
+            return
+        result = preflight(Path(path))
+        self.show(result)
+        if result["status"] == "MATCH":
+            self.status.set(f"현재 승인 버전 {result['version']}과 일치 · 실제 실행 시 다시 확인합니다.")
+        else:
+            reason = result["reason"]
+            self.status.set("대조 보류 · " + {
+                "missing_metadata": "같은 이름 뒤에 .axi.json이 붙은 파일이 필요합니다.",
+                "invalid_envelope": "노드 파일을 읽거나 검증하지 못했습니다.",
+                "inactive_version": "활성 승인 버전이 아닙니다.",
+                "missing_version": "현재 작업공간에 해당 버전이 없습니다.",
+                "missing_registry": "현재 작업공간에 등록한 노드가 없습니다.",
+                "workspace_moved": "이동한 작업공간의 복원 승인이 필요합니다.",
+                "envelope_mismatch": "노드와 동반 파일이 일치하지 않습니다.",
+                "package_mismatch": "승인된 내용과 일치하지 않습니다.",
+                "approval_unavailable": "승인 기록을 확인할 수 없습니다.",
+            }.get(reason, reason))
 
     def verify_backup(self):
         require(self.pending is None, "active worker")
