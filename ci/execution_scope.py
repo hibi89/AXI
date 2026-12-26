@@ -28,8 +28,12 @@ def run(task,key,kind):
         assessment=registry.assess(*ref,t)
         for mode in (["file","auto"] if kind=="formula" else ["file"]):
             rid=storage.submit(t)
-            trace=(automatic(rid) if mode=="auto" else
-                   node.operate(SimpleNamespace(op="run",file=file,run_id=rid)))["events"]
+            try:
+                trace=(automatic(rid) if mode=="auto" else
+                       node.operate(SimpleNamespace(op="run",file=file,run_id=rid)))["events"]
+            except PermissionError:
+                trace=storage.report(rid)["events"]
+                assert trace[-1]["state"]=="HOLD"
             last=trace[-1]
             output=Path(".axi/workspaces",rid,t["output_schema"]["path"])
             route=trace[-2]["detail"].get("route")
