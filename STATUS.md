@@ -1,3 +1,9 @@
+## 2026-12-26 18:03 KST · S05·S07·S17 · 모델을 호출하지 못한 과제의 집계 수정
+
+[실험 기록](reports/51924940884/summary.md) · [Actions](https://github.com/hibi89/AXI/actions/runs/51924940884) · [Python 3.11 ZIP](packaging/AXI-2a1d8fc.zip)
+
+소스 2a1d8fc02620eeda4e97dc335f9b8e8b32691e31, 패키지와 시험 64e22d74adc58215af0dde703187c79d9bf58720. windows-2022 381건 통과·1건 생략, ubuntu-24.04 346건 통과·36건 생략. 생성 전 보류한 Backend40 240건이 기존에는 모두 실패로 집계됐다. 수정본은 분모를 유지하고 미실행으로 분류한다. 이미 시도한 뒤 재시도만 보류하면 실패와 사용량을 보존한다. 다음은 [AX ZERO 방식과 AXNODE 대조](docs/AXZERO_AXNODE_TRIAL.md) 및 [작업대 자원 점검](docs/offline/resources-v1.md)이다. 실제 모델, GTX 1050 Ti, 망 분리 재부팅, USB 실기기, 독립 감사는 남아 있다. [최종 인수 작업표](docs/ACCEPTANCE_QUEUE.md)에 따라 2026-12-26 21:00 KST 중간점검 후에도 개발한다.
+
 ## 2026-12-26 17:54 KST · S05 · 서로 다른 AXI 프로세스의 동시 생성 요청 제한
 
 [실험 기록](reports/51923951224/summary.md) · [Actions](https://github.com/hibi89/AXI/actions/runs/51923951224) · [Python 3.11 ZIP](packaging/AXI-7177d3b.zip)
