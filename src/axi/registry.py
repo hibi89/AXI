@@ -239,6 +239,17 @@ def discover(term):
     return dict(status=status, count=len(hits), candidates=hits)
 
 
+def source_mismatch(db, body, task):
+    """Share source contract checks between preflight and execution."""
+    from .storage import checked_spec
+    source, _ = checked_spec(db, body["source_run"])
+    if task["environment_fingerprint"] != source["environment_fingerprint"]:
+        return "environment_changed"
+    if task["output_schema"] != source["output_schema"]:
+        return "output_changed"
+    return None
+
+
 def assess(node, version, checksum, task):
     """Compare a selected local version to an input contract, without invoking its plan."""
     import sqlite3
@@ -246,7 +257,7 @@ def assess(node, version, checksum, task):
     from .audit import _inspect
     from .backend import check_contract
     from .node import _approval_history
-    from .storage import checked_spec, RouteHold
+    from .storage import RouteHold
     from .task import validate
     from .transform import _lookup, contract, require_regressions
 
@@ -275,11 +286,9 @@ def assess(node, version, checksum, task):
                 "SELECT version FROM active WHERE node=?", (node,)).fetchone()!=(version,):
             return hold("not_active")
         epoch = _approval_history(db,body)
-        source,_ = checked_spec(db,body["source_run"])
-        if task["environment_fingerprint"]!=source["environment_fingerprint"]:
-            return hold("environment_changed")
-        if task["output_schema"]!=source["output_schema"]:
-            return hold("output_changed")
+        mismatch = source_mismatch(db,body,task)
+        if mismatch:
+            return hold(mismatch)
         if task["family"]=="backend.transform":
             expected,binding = contract(task)
             if expected!=node or binding!=body["binding"]:
@@ -331,6 +340,10 @@ def _route(db, task):
     if (body["family"] != task["family"] or body["evaluator"] != task["evaluator_version"]
             or body["conflict"] != task["case"]["conflict"] or body["policy"] != "synthetic-v1"):
         return None
+    mismatch = source_mismatch(db, body, task)
+    if mismatch:
+        from .storage import PackageHold
+        raise PackageHold(mismatch)
     return body
 
 

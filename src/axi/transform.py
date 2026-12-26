@@ -158,6 +158,11 @@ def _lookup(db, t, automatic):
     body = read(db, node, row[0])
     require(body["binding"] == binding and state(db, node, row[0]) == "promoted",
             "inactive transform")
+    from .registry import source_mismatch
+    mismatch = source_mismatch(db, body, t)
+    if mismatch:
+        from .storage import RouteHold, PackageHold
+        raise (RouteHold if automatic else PackageHold)(mismatch)
     check_induced_scope(body, t["case"])
     if automatic:
         seq = activation(db, body)
