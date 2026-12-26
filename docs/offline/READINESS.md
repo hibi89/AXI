@@ -1,6 +1,6 @@
 # 통신이 끊기기 전 확인할 것
 
-[연구용 ZIP](../../packaging/AXI-bd40bb7.zip)과 [현재 인수 조건](ACCEPTANCE.md) · [승인 이력 변경 시험](../../reports/51909726018/summary.md) · [실행 비용 재검사](../../reports/51908235504/summary.md) · [AXNODE 대조 시험](../../reports/51906594146/summary.md) · [복사 중단 시험](../../reports/51905504071/summary.md) · [왕복 시험](../../reports/51904548130/summary.md) · [통합 점검 시험](../../reports/51903438361/summary.md) · [모델 조회 시험](../../reports/51902524088/summary.md) · [대화 점검 시험](../../reports/51901574236/summary.md) · [대화 시험](../../reports/51899851116/summary.md) · [문서 재확인 시험](../../reports/51898898185/summary.md) · [항목 검색 시험](../../reports/51897613969/summary.md) · [단절 점검 시험](../../reports/51896547495/summary.md)
+[연구용 ZIP](../../packaging/AXI-ccfabab.zip)과 [현재 인수 조건](ACCEPTANCE.md) · [모델 응답 중단 시험](../../reports/51911194685/summary.md) · [승인 이력 변경 시험](../../reports/51909726018/summary.md) · [실행 비용 재검사](../../reports/51908235504/summary.md) · [AXNODE 대조 시험](../../reports/51906594146/summary.md) · [복사 중단 시험](../../reports/51905504071/summary.md) · [왕복 시험](../../reports/51904548130/summary.md) · [통합 점검 시험](../../reports/51903438361/summary.md) · [모델 조회 시험](../../reports/51902524088/summary.md) · [대화 점검 시험](../../reports/51901574236/summary.md) · [대화 시험](../../reports/51899851116/summary.md) · [문서 재확인 시험](../../reports/51898898185/summary.md) · [항목 검색 시험](../../reports/51897613969/summary.md) · [단절 점검 시험](../../reports/51896547495/summary.md)
 
 현재 패키지는 Windows용 Python 3.11과 tkinter가 준비된 PC에서 사용한다. ZIP에 Python, Ollama, 모델 파일은 포함하지 않는다. 모델을 사용하지 않는 계산과 검색은 모델 서버가 없어도 실행할 수 있다.
 
@@ -63,6 +63,8 @@ python -I axi.pyz ask --model MODEL_ID --text OFFLINE.md --question "재검증 �
 offline-check가 PROBES_PASS를 반환하면 해당 모델로 합성 질문 두 개의 정답과 인용을 확인한 것이다. HOLD이면 basic, reason, generation을 확인한다. unavailable이면 로컬 서버 실행 여부를, local_model_missing_or_ambiguous이면 보유한 모델 이름을, model_pin_mismatch이면 선택한 모델의 버전을 확인한다. answer_or_source_mismatch이면 답의 형식과 인용을 검토한다. 실제 질의에서는 뜻이 맞더라도 지정 형식에서 벗어나면 점검이 보류될 수 있다.
 
 모델 목록에 나타나도 생성에 실패할 수 있다. MODEL_DRAFT, 실제 답의 내용과 인용 원문을 직접 대조한다. 일반 질문은 사과 다섯 개가 맞아야 한다. 문서 질문은 일반 재검증의 새 검사 3~64쌍과 수정 탐색의 합계 48쌍을 구분한다. 근거가 부족하면 실제 인수를 보류한다. 서버가 멈춰도 원문 조회와 정산이 계속되는지 확인한다.
+
+truncated_response는 로컬 응답이 전송 중 끊겼다는 뜻이다. EXCERPTS가 표시되면 원문과 줄 번호를 열람할 수 있다. 문서 없이 요청하면 HOLD가 표시된다. 서버 복구 후 새로 요청한다.
 
 ## 4. 대화를 이어서 확인한다
 

@@ -1,3 +1,9 @@
+## 2026-12-26 15:52 KST · S12·S16·S20 · 로컬 모델 전송 중단과 원문 유지
+
+[Python 3.11 ZIP](packaging/AXI-ccfabab.zip) · [결함 및 재시험](reports/51911194685/summary.md) · [Actions](https://github.com/hibi89/AXI/actions/runs/51911194685)
+
+소스 ccfabab9a3f089dc14f8401f53c7d736dbb6fc1d, 패키지 및 시험 0dd46e534049181cbda4f1172ca391bdc5d11ea6. windows-2022 332건 통과·1건 생략, ubuntu-24.04 302건 통과·31건 생략. 모델 서버가 예고한 길이보다 짧은 응답을 보내면 읽을 수 있는 JSON이라도 초안으로 채택하지 않는다. 자료가 있으면 원문과 위치, 입력 확인값을 유지하고 없으면 HOLD로 보류한다. 다음은 서로 다른 폴더에서 이름이 같은 문서의 인용 위치를 구별하는 시험이다. 실제 모델 추론, 외부망을 차단한 재부팅, GTX 1050 Ti 4GB와 USB 실기기 인수는 남아 있다.
+
 ## 2026-12-26 15:41 KST · S09·S12·S13·S14·S16·S20 · 연결된 계산의 재사용 범위
 
 [시험 결과](reports/51909893339/summary.md) · [Actions](https://github.com/hibi89/AXI/actions/runs/51909893339) · [Windows용 Python 3.11 ZIP](packaging/AXI-bd40bb7.zip)
