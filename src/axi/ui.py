@@ -113,6 +113,7 @@ class Desk:
                                        command=lambda: self.guard(lambda: self.prepare(True)))
         self.pipeline_menu.add_command(label="중단된 연결 작업 복구", command=lambda: self.guard(self.recover_pipeline))
         bar_menu.add_cascade(label="계산식 연결", menu=self.pipeline_menu)
+        bar_menu.add_command(label="업무 이벤트 추가", command=lambda: self.guard(self.follow_workflow))
         window.configure(menu=bar_menu)
         self.guard(self.refresh)
 
@@ -296,6 +297,25 @@ class Desk:
             if digest(spec) != result["sha256"]:
                 raise ValueError("prepared pipeline changed")
             self.refresh(submit(spec))
+
+    def follow_workflow(self):
+        from .storage import append_workflow
+        parent = self.selected()
+        path = filedialog.askopenfilename(parent=self.window, title="완료된 업무에 추가할 이벤트 선택",
+                                          filetypes=[("JSON", "*.json")])
+        if not path:
+            return
+        try:
+            result = append_workflow(parent, parse(bounded(Path(path), 65536)))
+        except ValueError:
+            self.status.set("접수 보류 · 완료된 업무, 원본 결과, 파일 크기와 이벤트 순서를 확인하세요.")
+            return
+        self.refresh(result["run_id"])
+        self.show(result)
+        self.status.set({"QUEUED": "후속 업무 접수 · 선택한 작업을 실행하세요.",
+                         "EXISTING": "같은 묶음이 이미 접수됐습니다.",
+                         "UNCHANGED": "이미 반영된 이벤트입니다.",
+                         "CONFLICT": "다른 후속 작업이 있습니다. 선택된 작업과 상태를 확인하세요."}[result["status"]])
 
     def open_task(self):
         path = filedialog.askopenfilename(filetypes=[("TaskSpec", "*.json")])

@@ -226,13 +226,94 @@ def checked_spec(db, run):
     return task, row[1]
 
 
+def _enqueue(db, spec, **origin):
+    run = uuid.uuid4().hex
+    checksum = digest(spec)
+    db.execute("INSERT INTO tasks VALUES(?,?,?)", (run, canonical(spec), checksum))
+    record(db, run, "QUEUED", dict(task_digest=checksum, **origin))
+    return run
+
+
 def submit(spec):
     validate(spec)
-    run = uuid.uuid4().hex
     with ledger() as db:
-        db.execute("INSERT INTO tasks VALUES(?,?,?)", (run, canonical(spec), digest(spec)))
-        record(db, run, "QUEUED", {"task_digest": digest(spec)})
-    return run
+        return _enqueue(db, spec)
+
+
+def _workflow_source(db, parent):
+    from .domains import solve_domain
+    from .node import bounded
+    task, checksum = checked_spec(db, parent)
+    require(task["family"] == "workflow.events" and current_state(db, parent) == "COMPLETED",
+            "completed workflow required")
+    detail = parse(db.execute("SELECT detail FROM receipts WHERE id=? ORDER BY seq DESC LIMIT 1",
+                              (parent,)).fetchone()[0])
+    result, _ = solve_domain(task)
+    key = digest(result)
+    require(detail.get("artifact") == key, "workflow source receipt")
+    objects = Path(".axi/objects")
+    _directory(objects)
+    path = objects / key
+    _file_info(path)
+    expected = canonical(result).encode()
+    require(bounded(path, 1048576) == expected and matches(path, expected), "workflow source artifact")
+    return task, checksum, key, result
+
+
+def check_workflow_link(db, run, task):
+    origin = parse(db.execute("SELECT detail FROM receipts WHERE id=? ORDER BY seq LIMIT 1",
+                              (run,)).fetchone()[0])
+    if "workflow_parent" not in origin:
+        return
+    source, checksum, key, _ = _workflow_source(db, origin["workflow_parent"])
+    prefix = source["case"]["events"]
+    events = task["case"]["events"]
+    require(task == dict(source, case=dict(events=events)) and len(events) > len(prefix)
+            and events[:len(prefix)] == prefix and origin["parent_digest"] == checksum
+            and origin["parent_result"] == key and origin["batch_digest"] == digest(dict(events=events[len(prefix):])),
+            "workflow history changed")
+
+
+def append_workflow(parent, batch):
+    """Append a bounded event batch to one verified history without external effects."""
+    from .domains import workflow
+    from .task import fields
+    fields(batch, "events")
+    events = batch["events"]
+    require(type(events) is list and events and len(canonical(batch)) <= 65536, "invalid batch")
+    require(type(parent) is str and len(parent) == 32 and all(c in "0123456789abcdef" for c in parent),
+            "invalid parent")
+    with ledger() as db:
+        db.execute("BEGIN IMMEDIATE")
+        task, checksum, key, baseline = _workflow_source(db, parent)
+        incoming = digest(batch)
+        # The immutable first receipt is the link. Serializing the lookup and
+        # enqueue prevents two active successors even with multiple processes.
+        pattern = '%"workflow_parent":"' + parent + '"%'
+        for run, raw in db.execute("SELECT id,detail FROM receipts WHERE state='QUEUED' "
+                                   "AND detail LIKE ? ORDER BY seq DESC", (pattern,)):
+            origin = parse(raw)
+            if origin.get("workflow_parent") != parent or current_state(db, run) in ("CANCELLED", "FAILED", "HOLD"):
+                continue
+            existing, _ = checked_spec(db, run)
+            require(origin["parent_digest"] == checksum and origin["parent_result"] == key,
+                    "workflow link changed")
+            if origin["batch_digest"] != incoming:
+                return dict(status="CONFLICT", run_id=run)
+            require(existing == dict(task, case=dict(events=task["case"]["events"] + events)),
+                    "workflow child changed")
+            return dict(status="EXISTING", run_id=run)
+        combined = dict(task, case=dict(events=task["case"]["events"] + events))
+        require(len(canonical(combined)) <= 65536, "workflow history limit")
+        result = workflow(combined["case"])
+        added = result["applied"] - baseline["applied"]
+        counts = dict(added=added, duplicates=len(events) - added)
+        if not added:
+            return dict(status="UNCHANGED", run_id=parent, **counts)
+        validate(combined)
+        run = _enqueue(db, combined, workflow_parent=parent, parent_digest=checksum,
+                       parent_result=key, batch_digest=incoming, **counts)
+        return dict(status="QUEUED", run_id=run, **counts)
 
 
 def queue_page(db, before=None, snapshot=None, limit=50):
@@ -307,6 +388,8 @@ def _claimed(db, run, solve, model, resume, lock, select_model):
         task, checksum = checked_spec(db, run)
         state = db.execute("SELECT state FROM receipts WHERE id=? ORDER BY seq DESC LIMIT 1",
                            (run,)).fetchone()[0]
+        if task["family"] == "workflow.events":
+            check_workflow_link(db, run, task)
         pipeline = task["family"] == "backend.pipeline"
         if pipeline:
             require(lock == ({"kind": "pipeline-resume.v1"} if resume else None), "pipeline mode")
@@ -352,6 +435,8 @@ def _claimed(db, run, solve, model, resume, lock, select_model):
         with db:
             db.execute("BEGIN IMMEDIATE")
             require(checked_spec(db, run)[1] == checksum, "submission changed during execution")
+            if task["family"] == "workflow.events":
+                check_workflow_link(db, run, task)
             if asset_lock:
                 require(digest(authorize(db, task)) == asset_lock["metadata_sha256"], "asset changed")
             if metrics["route"] == "PIPELINE":

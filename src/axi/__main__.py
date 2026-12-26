@@ -120,6 +120,9 @@ def main(argv=None):
     queue.add_argument("--before", type=int)
     queue.add_argument("--snapshot", type=int)
     commands.add_parser("report").add_argument("--run", dest="run_id", required=True)
+    follow = commands.add_parser("append-workflow")
+    follow.add_argument("run_id")
+    follow.add_argument("file", type=Path)
     prepare = commands.add_parser("prepare-pipeline")
     prepare.add_argument("file", type=Path)
     prepare.add_argument("--refresh", action="store_true")
@@ -205,6 +208,12 @@ def main(argv=None):
             with ledger() as db:
                 print(json.dumps(queue_page(db, args.before, args.snapshot, args.limit)))
             return 0
+        if args.command == "append-workflow":
+            from .node import bounded
+            from .storage import append_workflow
+            outcome = append_workflow(args.run_id, parse(bounded(args.file, 65536)))
+            print(json.dumps(outcome))
+            return 3 if outcome["status"] == "CONFLICT" else 0
         if args.command == "prepare-pipeline":
             from .graph import prepare_pipeline
             print(json.dumps(prepare_pipeline(args.file, args.refresh)))
