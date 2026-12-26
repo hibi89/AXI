@@ -1,3 +1,11 @@
+## 2026-12-26 09:31 KST · 격리 진단과 복구 시험
+
+[연구용 ZIP](packaging/AXI-4889ac6.zip) · [실행 방법](packaging/OFFLINE.md) · [원시 수치와 CI](reports/51871014745/summary.md)
+
+소스 4889ac6e41239534733352be3c54459f157c6d68, 보관 331d9e204bf44c33ee9fb567cc731f5e157031cc. Windows 80건 통과, Linux 75건 통과와 5건 생략. Python 3.11이 필요하다. 실제 로컬 모델, 목표 GPU, 8시간 연속 운전, 비공개 미지 과제와 독립 검수는 미실시다.
+
+S16 승격 중 비정상 종료 복구와 S19–20 기본 기록 이동 및 진단 재개를 검증했다. Windows 단일 표본에서 재사용 129.0 ms, 원래 계산 100.7 ms였다. 성능 우위는 입증되지 않았다.
+
 # 2026-12-26 09:23 KST · Windows 작업대와 검증된 계산식
 
 [연구용 ZIP](packaging/AXI-40b3507.zip) · [사용법](packaging/OFFLINE.md) · [시험 근거](reports/51870137700/summary.md)

@@ -1,3 +1,11 @@
+## 2026-12-26 09:31 KST · 격리 진단과 복구 시험
+
+[연구용 ZIP](packaging/AXI-4889ac6.zip) · [실행 방법](packaging/OFFLINE.md) · [원시 수치와 CI](reports/51871014745/summary.md)
+
+소스 4889ac6e41239534733352be3c54459f157c6d68, 보관 331d9e204bf44c33ee9fb567cc731f5e157031cc. Windows 80건 통과, Linux 75건 통과와 5건 생략. Python 3.11이 필요하다. 실제 로컬 모델, 목표 GPU, 8시간 연속 운전, 비공개 미지 과제와 독립 검수는 미실시다.
+
+새 폴더에 압축을 풀고 `python -I axi.pyz diagnose`로 시작한다. 외부 기록의 검사 결과가 REFERENCES_MATCH여도 신뢰도는 미평가다. 원본 결과는 기본적으로 제외한다. 다음 작업은 경험별 비용과 이력의 통합 표시, 분야별 시험 확대, 반복 비용 측정이다. 아래는 과거 비교 기록이다.
+
 ## 2026-12-26 · 작업 제어와 경험 관리
 
 [현재 연구용 ZIP](packaging/AXI-40b3507.zip) · [실행 명령](packaging/OFFLINE.md). 마지막 보관 소스 40b3507137fd2671267d88e7fa8c9f44a8348388. 실험과 검증 한계는 STATUS.md를 따른다.
