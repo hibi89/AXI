@@ -50,7 +50,7 @@ class Lesson(unittest.TestCase):
         lesson(self, ("AXI-85bb56c.zip", "603b652f0f6daa2f7a1656ee9f8daf84aa6020d114b14ffb7d629cd51b7d6d6a"))
 
 
-from test_carry_recovery import DRIVER
+from test_resource_archive import legacy_doctor
 from test_host_resources import check_reading
 
 
@@ -65,8 +65,7 @@ class LessonBundle(unittest.TestCase):
                 for name, digest in json.loads(z.read("manifest.json")).items():
                     self.assertEqual(hashlib.sha256(z.read(name)).hexdigest(), digest)
                 z.extractall(root)
-            proc = subprocess.run([sys.executable, "-I", "-X", "utf8", "-c", DRIVER, "doctor"],
-                                  cwd=root, capture_output=True, timeout=30)
+            proc = legacy_doctor(self, root)
             self.assertEqual(proc.returncode, 0, proc.stderr[-480:])
             report = json.loads(proc.stdout)
             self.assertEqual(report["model"], "NOT_RUN")

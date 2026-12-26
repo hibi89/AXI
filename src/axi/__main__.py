@@ -432,7 +432,8 @@ def main(argv=None):
                 db.execute("SELECT 1")
             db.close()
             result = dict(python=platform.python_version(), sqlite=sqlite3.sqlite_version,
-                          system=platform.system(), offline=True, model="NOT_RUN", resources=resource_snapshot())
+                          system={"win32": "Windows", "linux": "Linux", "darwin": "Darwin"}.get(sys.platform, sys.platform),
+                          offline=True, model="NOT_RUN", resources=resource_snapshot())
             if args.model:
                 from .model import local_model
                 try:
