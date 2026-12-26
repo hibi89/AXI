@@ -109,6 +109,24 @@ class Retest(unittest.TestCase):
               fresh_passed=result["passed"], failing=result["errors"], corrected=8,
               recheck_ns=details(node, 2)["events"][0]["evidence"]["operation_ns"])), flush=True)
 
+    def test_archived_node_and_frozen_entry(self):
+        from argparse import Namespace
+        from axi.arms import authorize
+        from axi.node import operate
+        from axi.registry import registry, read as version_body
+        node = self.install(True)
+        with registry() as db:
+            frozen = version_body(db, node, 1)
+        authorize(frozen)
+        exported = Path(write_package(node)["file"])
+        revalidate(node, 1, self.original, NEW)
+        with self.assertRaises(ValueError):
+            authorize(frozen)
+        run_id = submit(self.task)
+        with self.assertRaises(PermissionError):
+            operate(Namespace(file=exported, op="run", run_id=run_id))
+        self.assertFalse((Path(".axi/workspaces") / run_id / "out/result.json").exists())
+
     def test_abort(self):
         node = self.install(True)
         with patch("axi.registry.event", side_effect=RuntimeError("interrupted")):
