@@ -527,7 +527,8 @@ class Desk:
                               ("AXNODE 승인 대조", self.node_preflight),
                               ("연구 근거 재검토", self.review_research),
                               ("연구 비교 기준 지정", self.pin_research),
-                              ("선택한 연구와 비교", self.compare_research)]:
+                              ("선택한 연구와 비교", self.compare_research),
+                              ("두 백업 비교", self.compare_backups)]:
             self.transfer_menu.add_command(label=label, command=lambda fn=method: self.guard(fn))
         bar_menu.add_cascade(label="작업공간", menu=self.transfer_menu)
         self.review_menu = tk.Menu(bar_menu, tearoff=False)
@@ -604,6 +605,39 @@ class Desk:
             result = snapshot_create()
             self.show(result)
             self.status.set("백업 완료 · evidence와 authority를 백업 외부에 따로 보관하세요.")
+
+    def compare_backups(self):
+        from .storage import snapshot_compare
+        if self.pending is not None:
+            self.status.set("진행 중인 작업이 끝난 뒤 비교하세요.")
+            return
+        self._research_view("원본과 복귀본을 순서대로 선택하세요. 두 백업을 변경하지 않습니다.")
+        self.status.set("두 백업의 확인값을 각각 준비하세요.")
+        left = backup_inputs(self.window, "원본")
+        right = backup_inputs(self.window, "복귀본") if left else None
+        if not right:
+            self._research_view("비교를 취소했습니다.")
+            self.status.set("비교 취소")
+            return
+        require(self.pending is None, "active worker")
+        self._research_view("두 백업을 검사하고 있습니다. 저장장치를 분리하지 마세요.")
+        self.status.set("백업 비교 중")
+        self.pending = self.worker.submit(_compare_distinct, snapshot_compare, left, right)
+        self.window.after(100, self.backup_comparison_poll)
+
+    def backup_comparison_poll(self):
+        if not self.pending.done():
+            self.window.after(100, self.backup_comparison_poll)
+            return
+        handle, self.pending = self.pending, None
+
+        def finish():
+            self._research_view("비교 보류\n두 백업을 그대로 보존하고 아래 상태를 확인하세요.")
+            result = handle.result()
+            title, body = _backup_summary(result)
+            self._research_view(body)
+            self.status.set(title)
+        self.guard(finish)
 
     def copy_backup(self):
         from .storage import snapshot_copy
@@ -697,7 +731,9 @@ class Desk:
         try:
             action()
         except RestoreHold as exc:
-            reasons = {"legacy_enrollment_required": "작업공간 메뉴에서 신뢰하는 구버전 원본만 등록하세요.",
+            reasons = {"same_backup": "같은 폴더를 두 번 선택했습니다. 서로 다른 두 백업을 선택하세요.",
+                       "unrelated_workspaces": "서로 다른 작업공간에서 시작한 백업입니다. 출처를 확인하세요.",
+                       "legacy_enrollment_required": "작업공간 메뉴에서 신뢰하는 구버전 원본만 등록하세요.",
                        "workspace_moved": "작업공간 메뉴에서 최신 확인값으로 사본 복원을 승인하세요.",
                        "authority_mismatch": "권한이 일치하지 않습니다. 최신 원본과 철회 내역을 확인하세요.",
                        "snapshot_inventory_changed": "백업 목록이 보관한 확인값과 다릅니다.",
@@ -1213,15 +1249,48 @@ class ExperienceManager:
             self.status.set("처리 보류   ·   " + type(exc).__name__)
 
 
-def backup_inputs(window):
-    folder = filedialog.askdirectory(parent=window, title="AXI 백업 폴더 선택", mustexist=True)
+def _compare_distinct(compare, left, right):
+    from .storage import _transfer_folder
+    if _transfer_folder(left[0]).samefile(_transfer_folder(right[0])):
+        raise RestoreHold("same_backup")
+    return compare(left, right)
+
+
+def _backup_summary(result):
+    if result["status"] == "IDENTICAL":
+        return "백업 일치", ("두 백업의 목록과 내용이 같습니다.\n"
+                          "최신 상태나 실행 승인을 보장하지 않습니다.")
+    require(result.get("reason") == "different_snapshots", "unexpected comparison")
+    conflict = result["active_but_revoked_elsewhere"]
+    active = result["active_only"]
+    warnings = []
+    for side, here, there in (("left", "원본", "복귀본"), ("right", "복귀본", "원본")):
+        if conflict[side]:
+            warnings.append(f"{here}에서 활성 · {there}에서 철회  {conflict[side]}건")
+    title = "승인 충돌 · 실행 보류" if warnings else "백업 차이 · 검토 필요"
+    lines = [title, *warnings]
+    if warnings:
+        lines.append("철회 내역을 확인할 때까지 실행하지 마세요.")
+    lines.append("")
+    for label, group in (("작업", "tasks"), ("파일", "files")):
+        row = result[group]
+        lines.append(f"{label}   원본만 {row['left_only']}건 · 복귀본만 {row['right_only']}건 · 공통 항목 변경 {row['changed']}건")
+    lines.extend(["", f"활성 버전   원본만 {active['left']}건 · 복귀본만 {active['right']}건",
+                  "복원 위치나 다른 원장 항목도 차이를 만들 수 있습니다.",
+                  "두 백업을 모두 보존하세요. 자동 병합하지 않습니다."])
+    return title, "\n".join(lines)
+
+
+def backup_inputs(window, role=""):
+    prefix = role+" · " if role else ""
+    folder = filedialog.askdirectory(parent=window, title=prefix+"AXI 백업 폴더 선택", mustexist=True)
     if not folder:
         return None
-    proof = simpledialog.askstring("백업 대조", "별도로 보관한 백업 확인값 (evidence)", parent=window)
-    if not proof:
+    proof = simpledialog.askstring(prefix+"백업 대조", "별도로 보관한 백업 확인값 (evidence)", parent=window)
+    if not proof or not proof.strip():
         return None
-    authority = simpledialog.askstring("권한 대조", "신뢰하는 원본의 최신 권한 확인값 (authority)", parent=window)
-    if not authority:
+    authority = simpledialog.askstring(prefix+"권한 대조", "신뢰하는 원본의 최신 권한 확인값 (authority)", parent=window)
+    if not authority or not authority.strip():
         return None
     return Path(folder), proof.strip(), authority.strip()
 

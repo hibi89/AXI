@@ -15,7 +15,8 @@ from test_carry_recovery import DRIVER, hashes
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def exercise(case, archive=None):
+def exercise(case, archive=None, *, desktop=False):
+    source = archive is None
     temp = tempfile.TemporaryDirectory()
     case.addCleanup(temp.cleanup)
     base = Path(temp.name)
@@ -69,7 +70,8 @@ def exercise(case, archive=None):
     case.assertEqual(sum(same["tasks"].values()), 0)
     cli(away, "snapshot", "restore", "backup", "--evidence", initial[1],
         "--authority", initial[2], "--approve")
-    rebound = compare(initial, backup(away))
+    rebound_ref = backup(away)
+    rebound = compare(initial, rebound_ref)
     case.assertEqual(sum(rebound["tasks"].values()), 0)
     case.assertEqual(sum(rebound["active_but_revoked_elsewhere"].values()), 0)
     for folder, marker in ((home, "home"), (away, "away")):
@@ -108,6 +110,20 @@ def exercise(case, archive=None):
         z.extractall(other)
     cli(other, *task)
     case.assertEqual(compare(left, backup(other)), dict(status="HOLD", reason="unrelated_workspaces"))
+    if (source or desktop) and sys.platform == "win32":
+        workspace = base/"별도 화면"
+        workspace.mkdir()
+        target = ROOT/"src" if source else desk/"axi.pyz"
+        probe = ROOT/"tests"/"backup_ui_probe.py"
+        payload = dict(refs=[initial, copy, rebound_ref, left, right, (str(broken), *right[1:])],
+                       private=[seed, pending, key, "private-reason", str(base)], expected=forward)
+        result = subprocess.run([sys.executable, "-I", "-X", "utf8", str(probe), str(target)],
+                                cwd=workspace, input=json.dumps(payload).encode(),
+                                timeout=90, capture_output=True)
+        case.assertEqual(result.returncode, 0, result.stderr[-750:])
+        record = json.loads(result.stdout)
+        case.assertEqual(record["cases"], 9)
+        print("PAIR_DESK", json.dumps(dict(source=source, **record), ensure_ascii=True), flush=True)
     case.assertEqual(before, (hashes(home), hashes(away)))
     print("PAIR_CHECK", json.dumps(dict(processes=len(calls), same=same["status"], file_delta=files_only["files"],
           forward=forward, reverse=reverse["active_but_revoked_elsewhere"])), flush=True)
