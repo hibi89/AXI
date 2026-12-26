@@ -16,8 +16,14 @@ from test_zero_cart import PROBE
 
 class InducedPackage(unittest.TestCase):
     def test_induced_package(self):
-        archive = ROOT/"packaging"/"AXI-87e56d0.zip"
-        self.assertEqual(hashlib.sha256(archive.read_bytes()).hexdigest(), "22f1a30a6040967ba192bd9c7bff52946ecf33a1820817b83a8bbe9e583f6179")
+        self.exercise("AXI-87e56d0.zip", "22f1a30a6040967ba192bd9c7bff52946ecf33a1820817b83a8bbe9e583f6179")
+
+    def test_updated_induction(self):
+        self.exercise("AXI-7f1c6e3.zip", "355361a4fbab25858a9f5f5f55865f3d0cad5088768b778ba42f503bfac61308", review=True)
+
+    def exercise(self, name, checksum, review=False):
+        archive = ROOT/"packaging"/name
+        self.assertEqual(hashlib.sha256(archive.read_bytes()).hexdigest(), checksum)
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         home = Path(temp.name)/"규칙 학습"
@@ -40,6 +46,16 @@ class InducedPackage(unittest.TestCase):
         train = home/"training.json"
         command = ("experience", "induce", "--spec", "fixtures/cart.json", "--examples", train.name)
         train.write_text(json.dumps(EXAMPLES), encoding="utf8")
+        if review:
+            ambiguous = [EXAMPLES[0], EXAMPLES[2], [dict(prices=[2,4], discount=2),4]]
+            train.write_text(json.dumps(ambiguous), encoding="utf8")
+            answer = cli("clarify", *command, code=3)
+            self.assertEqual(answer["reason"], "ambiguous_rule")
+            case = answer["next_input"]
+            self.assertLess(sum(case["prices"]), case["discount"])
+            self.assertNotIn("plan", answer)
+            self.assertFalse((home/".axi").exists())
+            train.write_text(json.dumps(EXAMPLES), encoding="utf8")
         preview = cli("preview", *command)
         self.assertEqual((preview["status"], preview["model_calls"]), ("PROPOSED", 0))
         self.assertEqual(preview["plan"]["expression"], "max(0,sum(prices)-discount)")

@@ -89,3 +89,6 @@ class ExampleReview(unittest.TestCase):
                 result = induce(task, ambiguous+[[example, answer]])
                 self.assertEqual(result["plan"]["expression"], expected)
             self.assertFalse(Path(".axi").exists())
+
+    def test_updated_clock(self):
+        trial(self, ("AXI-7f1c6e3.zip", "355361a4fbab25858a9f5f5f55865f3d0cad5088768b778ba42f503bfac61308"))
