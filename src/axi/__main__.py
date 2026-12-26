@@ -32,6 +32,13 @@ def solve(task, model=None, supplied=None):
 def main(argv=None):
     cli = argparse.ArgumentParser(prog="axi")
     commands = cli.add_subparsers(dest="command", required=True)
+    export = commands.add_parser("export")
+    export.add_argument("--run", required=True)
+    export.add_argument("--redacted", action="store_true", required=True)
+    export.add_argument("--include-result", action="store_true")
+    inspect = commands.add_parser("inspect-export")
+    inspect.add_argument("file", type=Path)
+    inspect.add_argument("--spec", type=Path)
     commands.add_parser("doctor")
     commands.add_parser("ui")
     commands.add_parser("audit")
@@ -86,6 +93,17 @@ def main(argv=None):
     revoke.add_argument("version", type=int)
     args = cli.parse_args(argv)
     try:
+        if args.command == "export":
+            from .transfer import export_run
+            print(json.dumps(export_run(args.run, args.include_result)))
+            return 0
+        if args.command == "inspect-export":
+            from .transfer import inspect_export
+            from .node import bounded
+            spec = parse(bounded(args.spec, 65536)) if args.spec else None
+            result = inspect_export(args.file, spec)
+            print(json.dumps(result))
+            return 3 if result["issues"] else 0
         if args.command == "control":
             from .storage import control
             print(json.dumps(control(args.run_id, args.action)))

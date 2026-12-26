@@ -1,0 +1,136 @@
+"""Redacted receipt exports. Inspection does not run anything or grant trust."""
+from datetime import date
+from pathlib import Path
+import uuid
+
+from .assets import today
+import sqlite3
+from .node import bounded
+from .storage import ledger, publish, safe_dir, report
+from .task import canonical, digest, fields, parse, require, validate
+
+FORMAT = "axi-receipt-v1"
+
+
+def export_run(run, include_result=False):
+    events = report(run)["events"]
+    last = events[-1]
+    require(last["state"] in ("COMPLETED", "HOLD", "FAILED", "CANCELLED"), "unfinished")
+    with ledger() as db:
+        raw, expected = db.execute("SELECT spec,hash FROM tasks WHERE id=?", (run,)).fetchone()
+    task = validate(parse(raw))
+    require(expected == digest(task) == events[0]["detail"]["task_digest"], "contract digest")
+    metrics = next((e["detail"] for e in reversed(events) if e["state"] == "EVALUATING"), {})
+    key = last["detail"].get("artifact")
+    artifact = None
+    if include_result:
+        require(key and len(key) == 64 and all(x in "0123456789abcdef" for x in key), "missing output")
+        objects = safe_dir(Path(".axi/objects"))
+        artifact = parse(bounded(objects / key, 1048576))
+        require(digest(artifact) == key, "artifact integrity")
+    dependencies = []
+    if "asset_lock" in metrics:
+        asset = metrics["asset_lock"]
+        dependencies.append(dict(kind="asset", id=asset["asset_id"], version=asset["version"],
+                                 sha256=asset["metadata_sha256"]))
+    if metrics.get("route") in ("AXNODE", "L2"):
+        ref = metrics.get("lock", metrics)
+        dependencies.append(dict(kind="node", id=ref["node"], version=ref["version"],
+                                 sha256=ref.get("source_sha256", ref.get("digest"))))
+    usage = metrics.get("usage", last["detail"].get("usage", []))
+    # Never copy raw inputs, free-text objectives, programs, paths or provider responses.
+    data = dict(format=FORMAT, run_id=run, task_digest=expected, status=last["state"],
+                events=[dict(state=e["state"], utc=e["utc"]) for e in events],
+                dependencies=dependencies, artifact_sha256=key, result=artifact,
+                metrics=dict(route=metrics.get("route"), elapsed_ns=metrics.get("elapsed_ns"),
+                             calls=metrics.get("model_calls", len(usage) if usage else None),
+                             tokens=[{k: call.get(k) for k in ("eval_tokens", "prompt_tokens")}
+                                     for call in usage],
+                             steps=len(metrics.get("steps", []))))
+    folder = safe_dir(Path(".axi/exports"))
+    filename = uuid.uuid4().hex + ".json"
+    publish(folder, filename, canonical({"receipt": data, "sha256": digest(data)}).encode())
+    return {"file": str(folder / filename), "sha256": digest(data), "result_included": include_result}
+
+
+def local_version(ref):
+    asset = ref["kind"] == "asset"
+    root = Path(".axi")
+    path = root / "store.sqlite"
+    for item in (root, path, root / "store.sqlite-wal", root / "store.sqlite-shm"):
+        if item.is_symlink() or (item.exists() and getattr(item.lstat(), "st_file_attributes", 0) & 1024):
+            raise ValueError("unsafe local store")
+    if not path.is_file():
+        return None
+    db = sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True)
+    try:
+        db.execute("PRAGMA query_only=ON")
+        db.execute("BEGIN")
+        table = "assets" if asset else "versions"
+        if not db.execute("SELECT name FROM sqlite_master WHERE type='table' AND name=?", (table,)).fetchone():
+            return None
+        args = (ref["id"], ref["version"])
+        if asset:
+            row = db.execute("SELECT metadata,hash,at FROM assets LEFT JOIN withdrawn USING(asset,version) "
+                             "WHERE asset=? AND version=?", args).fetchone()
+        else:
+            row = db.execute("SELECT body,hash,(SELECT action FROM changes WHERE node=v.node AND "
+                             "version=v.version ORDER BY seq DESC LIMIT 1) FROM versions v "
+                             "WHERE node=? AND version=?", args).fetchone()
+        if not row:
+            return None
+        body = parse(row[0])
+        require(digest(body) == row[1], "local version damaged")
+        if asset:
+            payload = db.execute("SELECT data FROM payloads WHERE hash=?", (body["payload_sha256"],)).fetchone()
+            require(payload and digest(parse(payload[0])) == body["payload_sha256"], "local data damaged")
+            return dict(body, sha256=row[1], revoked_at=row[2])
+        active = db.execute("SELECT version FROM active WHERE node=?", (ref["id"],)).fetchone()
+        return dict(body, sha256=row[1], status=row[2] if active == (ref["version"],) else "inactive")
+    finally:
+        db.close()
+
+
+def inspect_export(path, spec=None):
+    envelope = parse(bounded(path, 1048576))
+    fields(envelope, "receipt sha256")
+    data = envelope["receipt"]
+    fields(data, "format run_id task_digest status events dependencies artifact_sha256 result metrics")
+    require(digest(data) == envelope["sha256"] and data["format"] == FORMAT, "receipt digest")
+    require(type(data["dependencies"]) is list and len(data["dependencies"]) <= 2, "dependencies")
+    if data["result"] is not None:
+        require(digest(data["result"]) == data["artifact_sha256"], "result digest")
+    require(type(data["metrics"]) is dict, "metrics")
+    issues = []
+    if spec is not None:
+        validate(spec)
+        if digest(spec) != data["task_digest"]:
+            issues.append({"issue": "different_task"})
+    else:
+        issues.append({"issue": "task_not_supplied"})
+    if data["status"] != "COMPLETED":
+        issues.append({"issue": "original_not_completed"})
+    if data["metrics"].get("route") == "L3":
+        issues.append({"issue": "model_required"})
+    if spec and spec["family"] == "backend.transform" and data["metrics"].get("route") == "L1":
+        issues.append({"issue": "operator_program_required"})
+    for ref in data["dependencies"]:
+        fields(ref, "kind id version sha256")
+        require(ref["kind"] in ("asset", "node") and type(ref["id"]) is str
+                and type(ref["version"]) is int, "reference")
+        asset = ref["kind"] == "asset"
+        found = local_version(ref)
+        reason = None
+        if not found:
+            reason = "missing"
+        elif found["sha256"] != ref["sha256"]:
+            reason = "different_version_digest"
+        elif asset and (found["revoked_at"] or today() > date.fromisoformat(found["review_at"])):
+            reason = "asset_unavailable"
+        elif not asset and found["status"] != "promoted":
+            reason = "no_approval"
+        if reason:
+            issues.append(dict(reference=ref, issue=reason))
+    return dict(status="HOLD" if issues else "REFERENCES_MATCH", trust="UNASSESSED",
+                issues=issues, sha256=envelope["sha256"], result_included=data["result"] is not None,
+                artifact_sha256=data["artifact_sha256"])

@@ -78,7 +78,7 @@ class Desk:
         self.term = ttk.Entry(tools)
         self.term.pack(side="left", padx=4)
         for name, action in [("경험 관리", self.experiences), ("초안 추출", self.extract),
-                             ("노드 검사", self.inspect), ("실험 비교", self.compare)]:
+                             ("노드 검사", self.inspect), ("실험 비교", self.compare), ("기록 내보내기", self.export_run)]:
             self.buttons[name] = ttk.Button(tools, text=name, command=lambda f=action: self.guard(f))
             self.buttons[name].pack(side="left", padx=3)
         self.refresh()
@@ -214,6 +214,17 @@ class Desk:
         value = parse(bounded(Path(".axi/objects") / key, 1048576))
         require(digest(value) == key, "output mismatch")
         self.show(value)
+
+    def export_run(self):
+        from .transfer import export_run
+        run = self.selected()
+        decision = messagebox.askyesnocancel("실행 기록 내보내기",
+            "결과 본문도 포함할까요? 본문에는 입력 자료가 포함될 수 있습니다.\n"
+            "아니요를 선택하면 상태, 비용, 버전과 해시만 저장합니다.", default="no")
+        if decision is not None:
+            result = export_run(run, decision)
+            self.show(result)
+            self.status.set("저장됨   ·   " + result["file"])
 
     def inspect(self):
         path = filedialog.askopenfilename(filetypes=[("AXNODE", "*.axnode")])
