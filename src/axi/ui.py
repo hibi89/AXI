@@ -106,6 +106,7 @@ class Desk:
         self.review_menu = tk.Menu(bar_menu, tearoff=False)
         self.review_menu.add_command(label="정답 파일로 결과 확인", command=lambda: self.guard(self.confirm))
         self.review_menu.add_command(label="결과 재사용 철회", command=lambda: self.guard(self.withdraw_result))
+        self.review_menu.add_command(label="오답 대조 및 격리", command=lambda: self.guard(self.counterexample))
         bar_menu.add_cascade(label="결과 재사용", menu=self.review_menu)
         self.pipeline_menu = tk.Menu(bar_menu, tearoff=False)
         self.pipeline_menu.add_command(label="연결 명세 준비", command=lambda: self.guard(self.prepare))
@@ -134,6 +135,31 @@ class Desk:
                 parent=self.window, default="no"):
             self.show(review_result(run, expected, through.strip()))
             self.status.set("결과 확인 완료   ·   백업용 권한 확인값을 갱신하세요.")
+
+    def counterexample(self):
+        from .transform import counterexample
+        run = self.selected()
+        filename = filedialog.askopenfilename(parent=self.window, title="독립적으로 확인한 정답 JSON 선택",
+                                             filetypes=[("JSON", "*.json")])
+        if not filename:
+            return
+        expected = parse(bounded(Path(filename), 65536))
+        result = counterexample(run, expected)
+        self.show(result)
+        if result["status"] == "MATCH":
+            self.status.set("정답과 일치 · 승인 상태 유지")
+            return
+        if result["status"] != "MISMATCH":
+            self.status.set("대조 보류 · 현재 승인 버전에서 계산한 결과와 원본을 확인하세요.")
+            return
+        if not messagebox.askyesno("오답 격리 승인",
+                f"작업 {run[:8]} · 버전 {result['version']}의 결과가 정답과 다릅니다.\n"
+                "정답을 별도로 검증했나요? 이 버전을 격리하고 이후 검증에 이 사례를 필수로 등록합니다. "
+                "정답 파일과 실행 ID를 따로 보관하세요.", parent=self.window, default="no"):
+            self.status.set("격리 취소 · 승인 상태 유지")
+            return
+        self.show(counterexample(run, expected, approve=result["evidence"]))
+        self.status.set("격리 완료 · 원본 ID와 정답을 보관하고 백업을 갱신하세요.")
 
     def withdraw_result(self):
         from .transform import review_result

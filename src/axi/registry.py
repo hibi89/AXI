@@ -89,15 +89,17 @@ def extract(run, strategy="split.v1"):
         return body
 
 
-def verify(node, version, probes=None):
+def verify(node, version, probes=None, *, corrections=()):
     started = perf_counter_ns()
     with registry() as db:
         body = read(db, node, version)
         require(state(db, node, version) == "draft", "not draft")
         if body["family"] == "backend.transform":
-            from .transform import verify as validate_transform
+            from .transform import verify as validate_transform, corrected_probes
+            if corrections:
+                probes = corrected_probes(db, body, probes, corrections)
             return validate_transform(db, body, probes, started=started)
-        require(probes is None, "unexpected checks")
+        require(probes is None and not corrections, "unexpected checks")
         from .graph import evaluate
         checks = []
         for vendor, amount in (("X", 37), ("X", 39), ("Y", 37), ("Y", 39)):

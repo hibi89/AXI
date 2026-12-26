@@ -395,3 +395,87 @@ def revalidate(node, version, original, probes):
         # A successful recheck also starts a new activation, expiring earlier result approvals.
         timed_event(db, node, version, result, evidence, started=started)
         return dict(state=result, **evidence)
+
+
+def _counterexample(db, root, run, expected):
+    """Reproduce a completed result against the exact active version."""
+    from .storage import _directory, _file_info, _binding
+    from .node import bounded
+    fields(expected, "value")
+    check(expected["value"])
+    task, checksum = checked_spec(db, run)
+    node, binding = contract(task)
+    version = db.execute("SELECT version FROM active WHERE node=?", (node,)).fetchone()
+    require(version, "no active calculation")
+    body = read(db, node, version[0])
+    require(body["binding"] == binding and body["effect"] == "pure"
+            and body["family"] == FAMILY and body["evaluator"] == EVALUATOR
+            and body["policy"] == POLICY, "expression scope")
+    seq = activation(db, body)
+    rows = db.execute("SELECT seq,state,detail FROM receipts WHERE id=? ORDER BY seq DESC LIMIT 2",
+                      (run,)).fetchall()
+    require([r[1] for r in rows] == ["COMPLETED", "EVALUATING"], "completed calculation required")
+    metrics = parse(rows[1][2])
+    route = metrics.get("route")
+    require(route in ("L2", "L0") and metrics["node"] == node and metrics["version"] == version[0]
+            and metrics["binding"] == digest(binding) and metrics["digest"] == digest(body)
+            and metrics["activation"] == seq, "stale result")
+    observed = {"value": Program(body["plan"]["expression"]).run(task["case"])}
+    key = digest(observed)
+    require(parse(rows[0][2])["artifact"] == key, "cannot reproduce result")
+    if route == "L0":
+        require(metrics["reuse"]["artifact"] == key and
+                _prior(db, metrics["reuse"]["source"], task, body, seq) == key, "source mismatch")
+    folder = root / "objects"
+    _directory(folder)
+    _file_info(folder / key)
+    require(bounded(folder / key, 1048576) == canonical(observed).encode(), "damaged object")
+    info = dict(node=node, version=version[0], activation=seq, route=route)
+    if digest(expected) == key:
+        return dict(status="MATCH", **info)
+    case = digest(task["case"])
+    pair = digest([task["case"], expected["value"]])
+    require(regressions(db, node).get(case, pair) == pair, "conflicting counterexample")
+    proof = digest(["wrong-result.v1", _binding(db), run, rows[0][0], checksum, key,
+                    digest(body), seq, pair])
+    return dict(status="MISMATCH", evidence=proof, input_digest=case, pair_digest=pair,
+                version_digest=digest(body), observed_digest=key, **info)
+
+
+def counterexample(run, expected, *, approve=None):
+    """Offer a read-only comparison before a separately approved quarantine."""
+    from .audit import _inspect, _run_id
+    from pathlib import Path
+    require(_run_id(run), "invalid run")
+    if approve is None:
+        return _inspect(lambda db, root: _counterexample(db, root, run, expected))
+    require(type(approve) is str and len(approve) == 64, "invalid evidence")
+    started = time.perf_counter_ns()
+    with registry() as db:
+        info = _counterexample(db, Path(".axi"), run, expected)
+        require(info["status"] == "MISMATCH" and info["evidence"] == approve, "refresh comparison")
+        name, version = info["node"], info["version"]
+        evidence = dict(action="operator_counterexample", checker=EVALUATOR,
+                        previous_activation=info["activation"], version_digest=info["version_digest"],
+                        route=info["route"], source_digest=digest(run), observed_digest=info["observed_digest"],
+                        regressions={info["input_digest"]:info["pair_digest"]})
+        db.execute("DELETE FROM active WHERE node=? AND version=?", (name, version))
+        timed_event(db, name, version, "quarantined", evidence, started=started)
+        return dict(status="QUARANTINED", node=name, version=version, input_digest=info["input_digest"])
+
+
+def corrected_probes(db, body, probes, corrections):
+    """Reconstruct required cases only from local originals plus explicit answer files."""
+    require(type(probes) is list and len(probes) + len(corrections) <= 512, "check count")
+    required = regressions(db, body["node"])
+    result = list(probes)
+    for run, expected in corrections:
+        fields(expected, "value")
+        check(expected["value"])
+        task, _ = checked_spec(db, run)
+        name, binding = contract(task)
+        require(name == body["node"] and body["binding"] == binding, "wrong contract")
+        pair = [task["case"], expected["value"]]
+        require(required.get(digest(task["case"])) == digest(pair), "unrecognized correction")
+        result.append(pair)
+    return result

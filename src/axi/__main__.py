@@ -157,6 +157,10 @@ def main(argv=None):
     retest.add_argument("version", type=int)
     retest.add_argument("--original", type=Path, required=True)
     retest.add_argument("--checks", type=Path, required=True)
+    dispute = exp.add_parser("counterexample")
+    dispute.add_argument("run_id")
+    dispute.add_argument("--expected", type=Path, required=True)
+    dispute.add_argument("--approve", metavar="EVIDENCE")
     confirm = exp.add_parser("confirm-result")
     confirm.add_argument("run_id")
     confirm.add_argument("--expected", type=Path, required=True)
@@ -180,6 +184,7 @@ def main(argv=None):
         sub.add_argument("version", type=int)
         if action == "verify":
             sub.add_argument("--checks", type=Path)
+            sub.add_argument("--correction", nargs=2, action="append", default=[], metavar=("RUN", "ANSWER"))
         else:
             sub.add_argument("--reason", required=True)
     node = commands.add_parser("node").add_subparsers(dest="op", required=True)
@@ -342,6 +347,12 @@ def main(argv=None):
                 result = withdraw(args.name, args.version)
         elif args.command == "experience":
             from . import registry
+            if args.op == "counterexample":
+                from .transform import counterexample
+                from .node import bounded
+                result = counterexample(args.run_id, parse(bounded(args.expected, 65536)), approve=args.approve)
+                print(json.dumps(result))
+                return 0 if result["status"] in ("MATCH", "QUARANTINED") else 3
             if args.op in ("confirm-result", "withdraw-result"):
                 from .node import bounded
                 from .transform import review_result
@@ -368,7 +379,9 @@ def main(argv=None):
             elif args.op == "verify":
                 from .node import bounded
                 probes = parse(bounded(args.checks, 65536)) if args.checks else None
-                result = registry.verify(args.node, args.version, probes)
+                require(len(args.correction) <= 512, "too many corrections")
+                corrections = [(run, parse(bounded(Path(path), 65536))) for run, path in args.correction]
+                result = registry.verify(args.node, args.version, probes, corrections=corrections)
             else:
                 result = registry.change(args.node, args.version, args.op, args.reason)
         elif args.command == "node":
