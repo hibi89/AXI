@@ -1,0 +1,431 @@
+{
+  "source": "99315384c2cb255b3b440ecd9cdc605f155d1314",
+  "commit": "8d2cf00cd62e2cbac4e7bf27bc9638b126c3c296",
+  "zip": "b8e483cae9a1f5acf276abe5c9fa927511f3e20153a5b00d1f16857cf688238d",
+  "samples": {
+    "source": [
+      {
+        "id": 160502136119,
+        "runner": "ubuntu-24.04",
+        "tests": 340,
+        "seconds": 114.432,
+        "skipped": 32,
+        "passed": 308,
+        "cases": [
+          {
+            "case": "environment",
+            "v1": "HOLD",
+            "v2": "REVIEW_CHANGE"
+          },
+          {
+            "case": "version",
+            "v1": "HOLD",
+            "v2": "REVIEW_CHANGE"
+          },
+          {
+            "case": "subject",
+            "v1": "OK",
+            "v2": "REVIEW_CHANGE"
+          },
+          {
+            "case": "only_other",
+            "v1": "OK",
+            "v2": "no_applicable_source"
+          },
+          {
+            "case": "empty",
+            "v1": "REJECT",
+            "v2": "no_applicable_source"
+          },
+          {
+            "case": "expired_other",
+            "v1": "HOLD",
+            "v2": "REVIEW_CHANGE"
+          },
+          {
+            "case": "expired_target",
+            "v1": "HOLD",
+            "v2": "expired_source"
+          },
+          {
+            "case": "all_expired",
+            "v1": "HOLD",
+            "v2": "expired_source"
+          },
+          {
+            "case": "last_day",
+            "v1": "OK",
+            "v2": "REVIEW_CHANGE"
+          },
+          {
+            "case": "agreement",
+            "v1": "OK",
+            "v2": "REVIEW_CHANGE"
+          },
+          {
+            "case": "keep",
+            "v1": "OK",
+            "v2": "KEEP"
+          },
+          {
+            "case": "conflict",
+            "v1": "HOLD",
+            "v2": "conflicting_values"
+          },
+          {
+            "case": "fragment",
+            "v1": "REJECT",
+            "v2": "REJECT"
+          },
+          {
+            "case": "bad_date",
+            "v1": "REJECT",
+            "v2": "REJECT"
+          },
+          {
+            "case": "invalid_source",
+            "v1": "REJECT",
+            "v2": "REJECT"
+          },
+          {
+            "case": "blank_version",
+            "v1": "OK",
+            "v2": "REJECT"
+          },
+          {
+            "case": "missing_version",
+            "v1": "OK",
+            "v2": "REJECT"
+          }
+        ],
+        "packaged": [],
+        "sameZip": true,
+        "hosted": true
+      },
+      {
+        "id": 160502136380,
+        "runner": "windows-2022",
+        "tests": 340,
+        "seconds": 342.286,
+        "skipped": 1,
+        "passed": 339,
+        "cases": [
+          {
+            "case": "environment",
+            "v1": "HOLD",
+            "v2": "REVIEW_CHANGE"
+          },
+          {
+            "case": "version",
+            "v1": "HOLD",
+            "v2": "REVIEW_CHANGE"
+          },
+          {
+            "case": "subject",
+            "v1": "OK",
+            "v2": "REVIEW_CHANGE"
+          },
+          {
+            "case": "only_other",
+            "v1": "OK",
+            "v2": "no_applicable_source"
+          },
+          {
+            "case": "empty",
+            "v1": "REJECT",
+            "v2": "no_applicable_source"
+          },
+          {
+            "case": "expired_other",
+            "v1": "HOLD",
+            "v2": "REVIEW_CHANGE"
+          },
+          {
+            "case": "expired_target",
+            "v1": "HOLD",
+            "v2": "expired_source"
+          },
+          {
+            "case": "all_expired",
+            "v1": "HOLD",
+            "v2": "expired_source"
+          },
+          {
+            "case": "last_day",
+            "v1": "OK",
+            "v2": "REVIEW_CHANGE"
+          },
+          {
+            "case": "agreement",
+            "v1": "OK",
+            "v2": "REVIEW_CHANGE"
+          },
+          {
+            "case": "keep",
+            "v1": "OK",
+            "v2": "KEEP"
+          },
+          {
+            "case": "conflict",
+            "v1": "HOLD",
+            "v2": "conflicting_values"
+          },
+          {
+            "case": "fragment",
+            "v1": "REJECT",
+            "v2": "REJECT"
+          },
+          {
+            "case": "bad_date",
+            "v1": "REJECT",
+            "v2": "REJECT"
+          },
+          {
+            "case": "invalid_source",
+            "v1": "REJECT",
+            "v2": "REJECT"
+          },
+          {
+            "case": "blank_version",
+            "v1": "OK",
+            "v2": "REJECT"
+          },
+          {
+            "case": "missing_version",
+            "v1": "OK",
+            "v2": "REJECT"
+          }
+        ],
+        "packaged": [],
+        "sameZip": true,
+        "hosted": true
+      }
+    ],
+    "bundle": [
+      {
+        "id": 160502984247,
+        "runner": "ubuntu-24.04",
+        "tests": 341,
+        "seconds": 95.607,
+        "skipped": 32,
+        "passed": 309,
+        "cases": [
+          {
+            "case": "environment",
+            "v1": "HOLD",
+            "v2": "REVIEW_CHANGE"
+          },
+          {
+            "case": "version",
+            "v1": "HOLD",
+            "v2": "REVIEW_CHANGE"
+          },
+          {
+            "case": "subject",
+            "v1": "OK",
+            "v2": "REVIEW_CHANGE"
+          },
+          {
+            "case": "only_other",
+            "v1": "OK",
+            "v2": "no_applicable_source"
+          },
+          {
+            "case": "empty",
+            "v1": "REJECT",
+            "v2": "no_applicable_source"
+          },
+          {
+            "case": "expired_other",
+            "v1": "HOLD",
+            "v2": "REVIEW_CHANGE"
+          },
+          {
+            "case": "expired_target",
+            "v1": "HOLD",
+            "v2": "expired_source"
+          },
+          {
+            "case": "all_expired",
+            "v1": "HOLD",
+            "v2": "expired_source"
+          },
+          {
+            "case": "last_day",
+            "v1": "OK",
+            "v2": "REVIEW_CHANGE"
+          },
+          {
+            "case": "agreement",
+            "v1": "OK",
+            "v2": "REVIEW_CHANGE"
+          },
+          {
+            "case": "keep",
+            "v1": "OK",
+            "v2": "KEEP"
+          },
+          {
+            "case": "conflict",
+            "v1": "HOLD",
+            "v2": "conflicting_values"
+          },
+          {
+            "case": "fragment",
+            "v1": "REJECT",
+            "v2": "REJECT"
+          },
+          {
+            "case": "bad_date",
+            "v1": "REJECT",
+            "v2": "REJECT"
+          },
+          {
+            "case": "invalid_source",
+            "v1": "REJECT",
+            "v2": "REJECT"
+          },
+          {
+            "case": "blank_version",
+            "v1": "OK",
+            "v2": "REJECT"
+          },
+          {
+            "case": "missing_version",
+            "v1": "OK",
+            "v2": "REJECT"
+          }
+        ],
+        "packaged": [
+          {
+            "states": [
+              "COMPLETED",
+              "COMPLETED",
+              "HOLD",
+              "FAILED"
+            ],
+            "processes": 12,
+            "candidate": "16",
+            "excluded": [
+              "environment"
+            ]
+          }
+        ],
+        "sameZip": true,
+        "hosted": true
+      },
+      {
+        "id": 160502984608,
+        "runner": "windows-2022",
+        "tests": 341,
+        "seconds": 296.04,
+        "skipped": 1,
+        "passed": 340,
+        "cases": [
+          {
+            "case": "environment",
+            "v1": "HOLD",
+            "v2": "REVIEW_CHANGE"
+          },
+          {
+            "case": "version",
+            "v1": "HOLD",
+            "v2": "REVIEW_CHANGE"
+          },
+          {
+            "case": "subject",
+            "v1": "OK",
+            "v2": "REVIEW_CHANGE"
+          },
+          {
+            "case": "only_other",
+            "v1": "OK",
+            "v2": "no_applicable_source"
+          },
+          {
+            "case": "empty",
+            "v1": "REJECT",
+            "v2": "no_applicable_source"
+          },
+          {
+            "case": "expired_other",
+            "v1": "HOLD",
+            "v2": "REVIEW_CHANGE"
+          },
+          {
+            "case": "expired_target",
+            "v1": "HOLD",
+            "v2": "expired_source"
+          },
+          {
+            "case": "all_expired",
+            "v1": "HOLD",
+            "v2": "expired_source"
+          },
+          {
+            "case": "last_day",
+            "v1": "OK",
+            "v2": "REVIEW_CHANGE"
+          },
+          {
+            "case": "agreement",
+            "v1": "OK",
+            "v2": "REVIEW_CHANGE"
+          },
+          {
+            "case": "keep",
+            "v1": "OK",
+            "v2": "KEEP"
+          },
+          {
+            "case": "conflict",
+            "v1": "HOLD",
+            "v2": "conflicting_values"
+          },
+          {
+            "case": "fragment",
+            "v1": "REJECT",
+            "v2": "REJECT"
+          },
+          {
+            "case": "bad_date",
+            "v1": "REJECT",
+            "v2": "REJECT"
+          },
+          {
+            "case": "invalid_source",
+            "v1": "REJECT",
+            "v2": "REJECT"
+          },
+          {
+            "case": "blank_version",
+            "v1": "OK",
+            "v2": "REJECT"
+          },
+          {
+            "case": "missing_version",
+            "v1": "OK",
+            "v2": "REJECT"
+          }
+        ],
+        "packaged": [
+          {
+            "states": [
+              "COMPLETED",
+              "COMPLETED",
+              "HOLD",
+              "FAILED"
+            ],
+            "processes": 12,
+            "candidate": "16",
+            "excluded": [
+              "environment"
+            ]
+          }
+        ],
+        "sameZip": true,
+        "hosted": true
+      }
+    ]
+  }
+}

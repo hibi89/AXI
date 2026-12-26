@@ -1,3 +1,9 @@
+## 2026-12-26 16:11 KST · S18·S20 · 오프라인 연구 자료의 적용 조건과 변경 검토
+
+[Python 3.11 ZIP](packaging/AXI-9931538.zip) · [공개 사례 대조](reports/51913192954/summary.md) · [Actions](https://github.com/hibi89/AXI/actions/runs/51913192954)
+
+소스 99315384c2cb255b3b440ecd9cdc605f155d1314, 패키지 및 시험 8d2cf00cd62e2cbac4e7bf27bc9638b126c3c296. ubuntu-24.04 309건 통과·32건 생략, windows-2022 340건 통과·1건 생략. 자동 실행 경로에 research.evidence.v2를 추가했다. 적용 조건을 확인하고 현행 유지 또는 변경 검토를 제시하며 설정을 바꾸지 않는다. 공개 합성 사례 17개를 v1과 대조했다. 다음은 [연구 결과의 오프라인 재검토](docs/offline/research-review-v1.md)다. 실제 모델 추론, 실기기 망 분리, GTX 1050 Ti와 USB 인수, 독립 감사는 남아 있다.
+
 ## 2026-12-26 16:01 KST · S18·S19·S20 · 동명 문서의 인용과 선택 순서
 
 [Python 3.11 ZIP](packaging/AXI-fd66b97.zip) · [이전 ZIP과 비교](reports/51912129029/summary.md) · [Actions](https://github.com/hibi89/AXI/actions/runs/51912129029)
