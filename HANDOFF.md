@@ -1,3 +1,11 @@
+## 2026-12-26 13:21 KST · S05·S18·S19·S20 · 서비스 단절 중 한국어 질문과 로컬 작업
+
+[Windows용 Python 3.11 ZIP](packaging/AXI-da59b01.zip) · [사용법](packaging/OFFLINE.md) · [시험 기록](reports/51895525993/summary.md) · [자동 검사](https://github.com/hibi89/AXI/actions/runs/51895525993)
+
+소스 da59b013022467a6c1ca6b6a2281b9cc1658cb6c, ZIP과 시험 d0ccb1cb66401c55f20966f55fe221e027792466. windows-2022 262건 통과, ubuntu-24.04 238건 통과·24건 생략. 작업대 상단 오프라인 질문 또는 ask에서 모델 없이 선택한 문서의 원문과 위치를 찾을 수 있다. 로컬 모델을 지정하면 질문과 관련 발췌를 로컬 Ollama에만 보낸다. 답변은 초안으로 표시한다. 모델 연결이 끊겨도 원문을 유지한다. 새 Python 프로세스 8개에서 외부 주소로 향하는 감시 대상 통신 시도는 0건이었다. [단절 전 점검](docs/offline/READINESS.md)과 [기본 인수 조건](docs/offline/ACCEPTANCE.md)를 참고한다.
+
+기본 인수는 진행 중이다. 모델과 Python은 ZIP에 포함되지 않는다. 실제 모델 한국어 생성과 재부팅 후 완전한 망 분리 시험, GTX 1050 Ti 실측과 물리 USB 인수는 미실시다. 다음은 단절 전 로컬 실행 준비 상태를 실제 개별 작업으로 확인하는 점검 도구다. 아래는 이전 기록이다.
+
 ## 2026-12-26 13:13 KST · S16·S19·S20 · 재검증 파일로 두 차례 연속 교정
 
 [Windows용 Python 3.11 ZIP](packaging/AXI-ff15cc5.zip) · [사용법](packaging/OFFLINE.md) · [시험 기록](reports/51894536026/summary.md) · [자동 검사](https://github.com/hibi89/AXI/actions/runs/51894536026)

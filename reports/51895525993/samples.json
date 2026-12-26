@@ -1,0 +1,52 @@
+{
+  "run": 51895525993,
+  "source": "da59b013022467a6c1ca6b6a2281b9cc1658cb6c",
+  "commit": "d0ccb1cb66401c55f20966f55fe221e027792466",
+  "zip": "d3bac8d633aaa12f7e2885ba44d7658cf75dbed0a6b33f82779223431a985d88",
+  "samples": [
+    {
+      "runner": "windows-2022",
+      "job": 160446675822,
+      "passed": 262,
+      "skipped": 0,
+      "seconds": 216.801,
+      "cold": {
+        "processes": 8,
+        "external": 0,
+        "local": 2,
+        "settlement": 150,
+        "review": [
+          {
+            "line": 1,
+            "rule": "mutable-default"
+          }
+        ],
+        "line": 2,
+        "fallback": "EXCERPTS",
+        "no_model": "HOLD"
+      }
+    },
+    {
+      "runner": "ubuntu-24.04",
+      "job": 160446676092,
+      "passed": 238,
+      "skipped": 24,
+      "seconds": 96.802,
+      "cold": {
+        "processes": 8,
+        "external": 0,
+        "local": 2,
+        "settlement": 150,
+        "review": [
+          {
+            "line": 1,
+            "rule": "mutable-default"
+          }
+        ],
+        "line": 2,
+        "fallback": "EXCERPTS",
+        "no_model": "HOLD"
+      }
+    }
+  ]
+}
