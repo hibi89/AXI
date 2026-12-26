@@ -55,6 +55,18 @@ def lookup(t):
         return body
 
 
+def propose(t, model, failure=None):
+    task = t["objective"]
+    if failure:
+        task += (" A previous solution raised " + failure +
+                 " on a valid input. Handle boundary cases without changing the requested behavior.")
+    request = dict(request=task, inputs=sorted(t["case"]))
+    _, source = solve(request, model, 0)
+    from .model import request as local_transport
+    origin = ("ollama:" if model.transport is local_transport else "fixture:") + model.model
+    return source, origin
+
+
 def run(t, model=None, supplied=None, approved=None):
     node, binding = contract(t)
     start = time.perf_counter_ns()
@@ -72,21 +84,34 @@ def run(t, model=None, supplied=None, approved=None):
         source = supplied["expression"]
         origin, route = "operator", "L1"
     elif model is not None:
-        request = dict(request=t["objective"], inputs=sorted(t["case"]))
-        _, source = solve(request, model, 0)
-        from .model import request as local_transport
-        origin = ("ollama:" if model.transport is local_transport else "fixture:") + model.model
+        source, origin = propose(t, model)
         route = "L3"
     else:
         raise NotImplementedError("no verified transform or selected model")
+    recovery = None
+    program = Program(source)
     try:
-        value = Program(source).run(t["case"])
+        value = program.run(t["case"])
+    except (ArithmeticError, LookupError, TypeError) as exc:
+        # Never replace an explicitly pinned package, an operator expression or a quota denial.
+        if route != "L2" or model is None:
+            raise ValueError("invalid transformation") from exc
+        recovery = dict(node=node, version=body["version"], digest=digest(body),
+                        reason=type(exc).__name__, phase="execute")
+        source, origin = propose(t, model, recovery["reason"])
+        route, body = "L3", None
+        try:
+            value = Program(source).run(t["case"])
+        except ERRORS as retry:
+            raise ValueError("repair failed") from retry
     except ERRORS as exc:
         raise ValueError("invalid transformation") from exc
     metrics = dict(route=route, origin=origin, model_calls=len(model.history) if model else 0,
                    usage=model.history if model else [], plan={"expression": source},
                    binding=digest(binding), elapsed_ns=time.perf_counter_ns()-start,
                    assessment="operator-validated" if body else "unverified")
+    if recovery:
+        metrics["recovery"] = recovery
     if body:
         metrics.update(node=node, version=body["version"], digest=digest(body))
     return {"value": value}, metrics
@@ -105,6 +130,8 @@ def draft(db, t, trace, run_id):
     body = dict(node=node, version=version, family=FAMILY, name="transform.axnode",
                 plan=receipt["plan"], source_run=run_id, binding=binding, evaluator=EVALUATOR,
                 policy=POLICY, effect="pure", origin=receipt["origin"])
+    if "recovery" in receipt:
+        body["recovery"] = receipt["recovery"]
     db.execute("INSERT INTO versions VALUES(?,?,?,?)", (node, version, canonical(body), digest(body)))
     event(db, node, version, "draft", {"trace": digest(trace)})
     return body
@@ -113,7 +140,9 @@ def draft(db, t, trace, run_id):
 def verify(db, body, probes):
     require(type(probes) is list and 3 <= len(probes) <= 64, "provide 3..64 validation pairs")
     source_spec = parse(db.execute("SELECT spec FROM tasks WHERE id=?", (body["source_run"],)).fetchone()[0])
-    prior = {digest(source_spec["case"])}
+    source_key = digest(source_spec["case"])
+    repair = "recovery" in body
+    prior = set() if repair else {source_key}
     targets = set()
     for pair in probes:
         require(type(pair) is list and len(pair) == 2, "pair format")
@@ -124,6 +153,8 @@ def verify(db, body, probes):
                 "validation inputs must be independent and compatible")
         prior.add(digest(inputs))
         targets.add(digest(expected))
+    if repair:
+        require(source_key in prior and len(prior) >= 4, "include failed input and three independent pairs")
     require(len(targets) >= 2, "no discriminating target")
     program = Program(body["plan"]["expression"])
     count, errors = score(program, probes)

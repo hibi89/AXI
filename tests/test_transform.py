@@ -83,3 +83,66 @@ class Transform(unittest.TestCase):
         self.task["objective"] = self.task["requirements"][0]["text"] = "changed terms"
         with self.assertRaises(NotImplementedError):
             solve(self.task)
+
+    def test_recovery_requires_counterexample_and_review(self):
+        bad = {"expression": self.manual["expression"] + " + 0 // (discount - 731)"}
+        node = self.learn(bad)
+        verify(node, 1, self.checks)
+        change(node, 1, "promote", "initial")
+        package = Path(write_package(node)["file"])
+        self.task["case"] = {"prices": [1050, 400], "discount": 731}
+        with self.assertRaises(ValueError):
+            solve(self.task)
+        with self.assertRaises(ValueError):
+            operate(Namespace(file=package, run_id=submit(self.task), op="run"))
+        calls = []
+
+        def fixture(payload, timeout):
+            calls.append(payload["prompt"])
+            return {"done": True, "response": json.dumps(self.manual)}
+
+        adapter = Ollama("fixture", transport=fixture)
+        run = submit(self.task)
+        result = execute(run, lambda task: solve(task, adapter), adapter)
+        receipt = result["events"][-2]["detail"]
+        self.assertEqual(receipt["assessment"], "unverified")
+        self.assertEqual(receipt["route"], "L3")
+        self.assertEqual(receipt["recovery"]["version"], 1)
+        self.assertEqual(receipt["recovery"]["reason"], "ZeroDivisionError")
+        self.assertEqual(len(calls), 1)
+        self.assertIn("ZeroDivisionError", calls[0])
+        self.assertNotIn("731", calls[0])
+        self.assertNotIn("1050", calls[0])
+        self.assertEqual(extract(run)["version"], 2)
+        with self.assertRaises(ValueError):
+            verify(node, 2, self.checks)
+        with self.assertRaises(ValueError):
+            change(node, 2, "promote", "premature")
+        probes = self.checks + [[self.task["case"], 719]]
+        self.assertEqual(verify(node, 2, probes)["state"], "validated")
+        with self.assertRaises(ValueError):
+            solve(self.task)
+        change(node, 2, "promote", "reviewed counterexample")
+        self.assertEqual(solve(self.task)[0]["value"], 719)
+        self.assertEqual(len(calls), 1)
+        change(node, 1, "rollback", "rollback test")
+        with self.assertRaises(ValueError):
+            solve(self.task)
+        self.assertEqual(inspect_store()["status"], "CLEAN")
+
+    def test_wrong_repair_is_quarantined(self):
+        bad = {"expression": self.manual["expression"] + " + 0 // (discount - 731)"}
+        node = self.learn(bad)
+        verify(node, 1, self.checks)
+        change(node, 1, "promote", "initial")
+        self.task["case"] = {"prices": [1050, 400], "discount": 731}
+        wrong = {"expression": "0 if discount == 731 else " + self.manual["expression"]}
+        adapter = Ollama("fixture", transport=lambda *_: dict(done=True, response=json.dumps(wrong)))
+        run = submit(self.task)
+        execute(run, lambda task: solve(task, adapter), adapter)
+        extract(run)
+        outcome = verify(node, 2, self.checks + [[self.task["case"], 719]])
+        self.assertEqual(outcome["state"], "quarantined")
+        self.assertEqual(outcome["passed"], 4)
+        with self.assertRaises(ValueError):
+            change(node, 2, "promote", "deny")
