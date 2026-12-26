@@ -12,7 +12,7 @@ from pathlib import Path
 
 from .bench import stamp, utc
 from .expression import FUNCTIONS, Program
-from .model import ModelError, Ollama
+from .model import ModelError, Ollama, ModelSession
 from .node import bounded
 from .storage import safe_dir, publish
 from .task import canonical, digest, fields, parse, require
@@ -88,8 +88,9 @@ def measure(request, probes, mode, reference, model_name, arm, provider, entries
     result = dict(id=task_id, split=request["split"], passed=0, probes=len(probes),
                   errors=[], status="FAILED", usage=[], candidate_hash=None)
     result.update(arm=arm if mode != "deterministic" else None, route=None)
-    if mode == "model" and not model_name:
-        result.update(status="NOT_RUN", errors=["no model selected"], usage=None,
+    hold = provider.hold if isinstance(provider, ModelSession) else None
+    if mode == "model" and (not model_name or hold):
+        result.update(status="NOT_RUN", errors=[hold or "no model selected"], usage=None,
                       wall_ns=None, cpu_ns=None, python_peak_bytes=None)
         return result
     started = time.perf_counter_ns()
@@ -156,6 +157,9 @@ def run(root, mode, model_name, arm, source, repeats=3, seed=42, provider=Ollama
     arm_label = arm if mode != "deterministic" else None
     entries = freeze(requests) if mode != "deterministic" and any(a in ARMS[2:] for a in choices) else {}
     cache = {}
+    session = ModelSession(model_name if provider is Ollama else None)
+    if model_name and provider is Ollama:
+        provider = session
     manifest = dict(run_id=run_id, started=stamp(utc()), source=source, mode=mode,
                     arms=list(choices) if arm_label else [], registry_hash=digest(entries),
                     arm=arm_label, model=model_name, python=sys.version.split()[0],
@@ -164,6 +168,7 @@ def run(root, mode, model_name, arm, source, repeats=3, seed=42, provider=Ollama
                     rubric="exact-json-v1", independent_holdout=False, seed=seed, repeats=repeats,
                     calls_per_task=2, timeout_per_call=30, model_seed=42, max_predict=256,
                     temperature=0, resource_scope="Python evaluator process; excludes Ollama, GPU and OS")
+    manifest.update(weights=session.weights, initial_hold=session.hold)
     publish(directory, "manifest.json", canonical(manifest).encode())
     rng = random.Random(seed)
     rows = []
@@ -190,6 +195,8 @@ def run(root, mode, model_name, arm, source, repeats=3, seed=42, provider=Ollama
                    max_python_peak_bytes=max(peaks) if peaks else None,
                    model_calls=sum(len(r["usage"]) for r in measured) if measured else None,
                    domain_score=None, results_hash=digest(rows), ended=stamp(utc()))
+    summary.update(hold=session.hold, weights=session.weights,
+                   model_identity_verified=bool(session.weights and not session.hold and len(measured) == len(rows)))
     if arm_label:
         summary["groups"] = {k: group_stats([r for r in rows if r["arm"] == k]) for k in choices}
     publish(directory, "summary.md", ("# Backend40 public diagnostics\n\n" + canonical(summary)).encode())

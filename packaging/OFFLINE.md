@@ -87,3 +87,7 @@ python -I axi.pyz node run $Package.file $Next.run_id
 [Ollama 로컬 전용 설정](https://docs.ollama.com/faq#how-do-i-disable-ollamas-cloud-features)을 확인한다. 서버에 OLLAMA_NO_CLOUD=1을 적용하고 다시 시작한다. 완전한 단절 시험은 외부 네트워크도 차단한 환경에서 진행한다.
 
 `python -I axi.pyz doctor --model ID`는 루프백의 [설치 목록](https://docs.ollama.com/api/tags)에서 지정한 GGUF 항목만 확인한다. 태그 생략 시 latest를 사용한다. 다운로드나 추론은 하지 않는다. 종료 코드 3은 보류이며 목록 확인 성공도 추론 합격을 뜻하지 않는다. 실제 요청 전에도 항목을 확인하며 같은 어댑터의 재시도에서 다이제스트 등이 바뀌면 거절한다. 서버가 제공한 메타데이터에 의존하므로 서버의 외부 통신 차단이나 파일 무결성을 독립적으로 보증하지 않는다.
+
+## 비교 실험의 모델 확인
+
+Backend40과 정산 비교는 실행 시작 시 지정 모델 정보를 manifest.json에 고정한다. 각 생성 요청 전 같은 정보인지 대조한다. 변경되거나 조회가 실패하면 이후 과제를 NOT_RUN으로 남긴다. 직전까지의 실제 호출은 results.jsonl에서 유지한다. model_identity_verified는 한 실험에서 확인한 서버 메타데이터에만 해당한다. 점수의 타당성, 서버가 반환한 내용의 진위, 서로 다른 실행 사이의 동일성을 보증하지 않는다.

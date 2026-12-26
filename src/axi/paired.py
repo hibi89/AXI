@@ -10,7 +10,7 @@ from .backend import apply, candidate, compile_plan
 from .bench import cases, stamp, utc
 from .evaluate import grade
 from .graph import operate, schedule
-from .model import ModelError, Ollama
+from .model import ModelError, Ollama, ModelSession
 from .node import export, resolve
 from .registry import search
 from .storage import publish, safe_dir
@@ -86,8 +86,7 @@ def compare(mode, model, source, repetitions=3, seed=42, selected=None):
     if mode == "model" and not model:
         return {"status": "NOT_RUN", "reason": "model not selected", "model_calls": None}
     require(mode == "model" or not model, "fixture cannot use model")
-    if model:
-        Ollama(model)
+    session = ModelSession(model)
     run = uuid.uuid4().hex
     root = safe_dir(safe_dir(Path(".axi")) / "runs") / run
     root.mkdir(mode=0o700)
@@ -100,6 +99,7 @@ def compare(mode, model, source, repetitions=3, seed=42, selected=None):
                     split_hash=digest(suite), repetitions=repetitions, seed=seed, started=stamp(utc()),
                     score="settlement-exact.v1", independent_holdout=False, lookup_ns=lookup,
                     arms=arms_to_run, max_calls=2, temperature=0, max_predict=256, timeout_s_per_call=30)
+    manifest.update(weights=session.weights, initial_hold=session.hold)
     publish(root, "manifest.json", canonical(manifest).encode())
     results = []
     with (root / "results.jsonl").open("x", encoding="utf8") as out:
@@ -110,7 +110,12 @@ def compare(mode, model, source, repetitions=3, seed=42, selected=None):
                 for arm in arms:
                     row = dict(id=f"{rep}/{split}/{i}", arm=arm, correct=False,
                                error=None, route=None, input_hash=digest(case))
-                    provider = Ollama(model, limit=2) if model else None
+                    if session.hold:
+                        row.update(error=session.hold, status="NOT_RUN", usage=None, ns=None)
+                        results.append(row)
+                        print(canonical(row), file=out, flush=True)
+                        continue
+                    provider = session(model, limit=2) if model else None
                     started = time.perf_counter_ns()
                     try:
                         result, row["route"] = route(arm, case, entries, provider)
@@ -118,13 +123,22 @@ def compare(mode, model, source, repetitions=3, seed=42, selected=None):
                         row["output"] = result
                     except (ValueError, ModelError) as exc:
                         row["error"] = str(exc) if isinstance(exc, ModelError) else "invalid plan"
+                    row["status"] = "PASS" if row["correct"] else "FAILED"
                     row["ns"] = time.perf_counter_ns() - started
                     row["usage"] = provider.history if provider else []
                     results.append(row)
                     print(canonical(row), file=out, flush=True)
+    if session.hold:
+        summary = dict(run_id=run, mode=mode, status="NOT_RUN", reason=session.hold,
+                       weights=session.weights, model_identity_verified=False, planned=len(results),
+                       attempted=sum(r["status"] != "NOT_RUN" for r in results),
+                       attempted_calls=sum(len(r["usage"] or []) for r in results),
+                       results_hash=digest(results), ended=stamp(utc()), domain_score=None)
+        publish(root, "summary.md", ("# Paired diagnostics\n\n" + canonical(summary)).encode())
+        return summary
     table = aggregate(results, arms_to_run)
     summary = dict(run_id=run, mode=mode, status="FINISHED", model_arms=bool(model),
-                   results=table, active_nodes=len(entries), ended=stamp(utc()),
+                   results=table, weights=session.weights, model_identity_verified=bool(session.weights), active_nodes=len(entries), ended=stamp(utc()),
                    break_even=None, reason="discovery costs not measured", domain_score=None)
     publish(root, "summary.md", ("# Paired diagnostics\n\n" + canonical(summary)).encode())
     return summary

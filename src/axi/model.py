@@ -73,6 +73,7 @@ class Ollama:
     limit: int = 1
     timeout: float = 30
     transport: object = request
+    session: object = None
     pinned: dict = field(default=None, init=False)
     history: list = field(default_factory=list, init=False)
 
@@ -89,7 +90,8 @@ class Ollama:
         start = time.monotonic()
         target = self.model
         if self.transport is request:
-            current = local_model(target, min(5, self.timeout))
+            current = (self.session.check(target, min(5, self.timeout)) if self.session
+                       else local_model(target, min(5, self.timeout)))
             if self.pinned is not None and current != self.pinned:
                 raise ModelError("model_changed")
             self.pinned = current
@@ -124,3 +126,30 @@ class Ollama:
             raise ModelError("malformed") from exc
         finally:
             entry["elapsed_ms"] = round((time.monotonic() - start) * 1000, 3)
+
+
+class ModelSession:
+    """One identity across all arms, repeats and per-task call budgets."""
+    def __init__(self, name):
+        self.weights = None
+        self.hold = None
+        if name:
+            try:
+                self.weights = local_model(name)
+            except ModelError as exc:
+                self.hold = str(exc)
+
+    def check(self, name, timeout):
+        if self.hold:
+            raise ModelError(self.hold)
+        try:
+            current = local_model(name, timeout)
+            if current != self.weights:
+                raise ModelError("model_changed")
+            return current
+        except ModelError as exc:
+            self.hold = str(exc)
+            raise
+
+    def __call__(self, name, limit):
+        return Ollama(name, limit=limit, session=self)
