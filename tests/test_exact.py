@@ -146,8 +146,8 @@ class Exact(unittest.TestCase):
     @unittest.skipUnless(os.name == "nt" or os.environ.get("DISPLAY"), "requires desktop")
     def test_exact_menu(self):
         from axi.ui import Desk, tk
-        window = tk.Tk()
-        self.addCleanup(window.destroy)
+        from desktop_support import desktop_window
+        window = desktop_window(self, tk)
         desk = Desk(window)
         self.addCleanup(desk.worker.shutdown)
         desk.refresh(self.first)

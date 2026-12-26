@@ -96,8 +96,8 @@ class WorkspaceAuthority(unittest.TestCase):
         from unittest.mock import patch
         from axi.ui import Desk, tk
         os.chdir(self.copy)
-        window = tk.Tk()
-        self.addCleanup(window.destroy)
+        from desktop_support import desktop_window
+        window = desktop_window(self, tk)
         desk = Desk(window)
         self.assertIn("복원", desk.status.get())
         with patch("axi.ui.simpledialog.askstring", return_value=self.key), \

@@ -114,9 +114,8 @@ class Snapshots(unittest.TestCase):
     @unittest.skipUnless(os.name == "nt" or os.environ.get("DISPLAY"), "requires desktop")
     def test_snapshot_ui(self):
         from axi.ui import Desk, tk, backup_dialog, start
-        window = tk.Tk()
-        self.addCleanup(window.destroy)
-        self.addCleanup(window.update_idletasks)
+        from desktop_support import desktop_window
+        window = desktop_window(self, tk)
         desk = Desk(window)
         self.addCleanup(desk.worker.shutdown)
         with patch("axi.ui.messagebox.askyesno", return_value=True):

@@ -78,9 +78,8 @@ class FollowWorkflow(unittest.TestCase):
     @unittest.skipUnless(os.name == "nt" or os.environ.get("DISPLAY"), "requires desktop")
     def test_desk_follow(self):
         from axi.ui import Desk, tk
-        window = tk.Tk()
-        self.addCleanup(window.destroy)
-        self.addCleanup(window.update_idletasks)
+        from desktop_support import desktop_window
+        window = desktop_window(self, tk)
         desk = Desk(window)
         self.addCleanup(desk.worker.shutdown)
         desk.refresh(self.parent)

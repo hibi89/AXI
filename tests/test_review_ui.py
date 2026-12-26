@@ -43,9 +43,8 @@ class ReviewFlow(unittest.TestCase):
     @unittest.skipUnless(os.name == "nt" or os.environ.get("DISPLAY"), "requires desktop")
     def test_desktop(self):
         from axi.ui import Desk, tk
-        window = tk.Tk()
-        self.addCleanup(window.destroy)
-        self.addCleanup(window.update_idletasks)
+        from desktop_support import desktop_window
+        window = desktop_window(self, tk)
         desk = Desk(window)
         self.addCleanup(desk.worker.shutdown)
         with patch("axi.ui.filedialog.askopenfilename", return_value=str(self.path)), \
@@ -58,3 +57,25 @@ class ReviewFlow(unittest.TestCase):
         result = json.loads(desk.view.get("1.0", "end"))
         self.assertEqual(result["rows"], 1)
         self.assertIn("assert-tuple", Path(result["file"]).read_text(encoding="utf8"))
+
+    @unittest.skipUnless(os.name == "nt" or os.environ.get("DISPLAY"), "requires desktop")
+    def test_desktop_lifetime(self):
+        import gc
+        import weakref
+        from concurrent.futures import ThreadPoolExecutor
+        from desktop_support import desktop_window
+        from axi.ui import Desk, tk
+
+        def cycle(case):
+            window = desktop_window(case, tk)
+            desk = Desk(window)
+            case.addCleanup(desk.worker.shutdown)
+            return weakref.ref(window), weakref.ref(desk)
+
+        with ThreadPoolExecutor(max_workers=1) as pool:
+            for _ in range(5):
+                case = unittest.TestCase()
+                refs = cycle(case)
+                self.assertTrue(case.doCleanups())
+                self.assertTrue(all(ref() is None for ref in refs))
+                pool.submit(gc.collect).result(timeout=10)

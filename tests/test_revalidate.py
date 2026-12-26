@@ -184,8 +184,8 @@ class Retest(unittest.TestCase):
     def test_manager(self):
         from axi.ui import Desk, ExperienceManager, tk
         node = self.install(True)
-        window = tk.Tk()
-        self.addCleanup(window.destroy)
+        from desktop_support import desktop_window
+        window = desktop_window(self, tk)
         desk = Desk(window)
         self.addCleanup(desk.worker.shutdown)
         manager = ExperienceManager(desk)

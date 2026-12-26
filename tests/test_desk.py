@@ -29,8 +29,8 @@ class DeskTests(unittest.TestCase):
     @unittest.skipUnless(os.name == "nt" or os.environ.get("DISPLAY"), "requires desktop")
     def test_native_flow(self):
         from axi.ui import Desk, tk
-        window = tk.Tk()
-        self.addCleanup(window.destroy)
+        from desktop_support import desktop_window
+        window = desktop_window(self, tk)
         desk = Desk(window)
         with patch("axi.ui.filedialog.askopenfilename", return_value=str(SPEC)):
             desk.buttons["명세 열기"].invoke()
@@ -49,8 +49,8 @@ class DeskTests(unittest.TestCase):
     @unittest.skipUnless(os.name == "nt" or os.environ.get("DISPLAY"), "requires desktop")
     def test_save_table(self):
         from axi.ui import Desk, tk
-        window = tk.Tk()
-        self.addCleanup(window.destroy)
+        from desktop_support import desktop_window
+        window = desktop_window(self, tk)
         desk = Desk(window)
         path = SPEC.with_name("frontend.table.json")
         with patch("axi.ui.filedialog.askopenfilename", return_value=str(path)):
@@ -82,8 +82,8 @@ class DeskTests(unittest.TestCase):
             if not release.wait(12):
                 raise TimeoutError()
             return solve(task, model)
-        window = tk.Tk()
-        self.addCleanup(window.destroy)
+        from desktop_support import desktop_window
+        window = desktop_window(self, tk)
         desk = Desk(window)
         run = submit(parse(SPEC.read_bytes()))
         desk.refresh(run)
@@ -111,8 +111,8 @@ class DeskTests(unittest.TestCase):
         from axi.ui import Desk, tk
         from axi.registry import search
         from axi.node import write_package
-        root = tk.Tk()
-        self.addCleanup(root.destroy)
+        from desktop_support import desktop_window
+        root = desktop_window(self, tk)
         desk = Desk(root)
         self.addCleanup(desk.worker.shutdown)
         fixture = SPEC.parent

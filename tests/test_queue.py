@@ -77,9 +77,8 @@ class Queue(unittest.TestCase):
         from axi.ui import Desk, tk
         with ledger() as db:
             self.fill(db, 53)
-        window = tk.Tk()
-        self.addCleanup(window.destroy)
-        self.addCleanup(window.update_idletasks)
+        from desktop_support import desktop_window
+        window = desktop_window(self, tk)
         desk = Desk(window)
         self.addCleanup(desk.worker.shutdown)
         self.assertEqual(len(desk.queue.get_children()), 50)

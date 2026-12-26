@@ -160,10 +160,8 @@ class Pipeline(unittest.TestCase):
     def test_pipeline_menu(self):
         from axi.ui import Desk, tk
         from axi.storage import report
-        window = tk.Tk()
-        self.addCleanup(window.destroy)
-        # Flush pending Tk theme notifications before destroying this interpreter.
-        self.addCleanup(window.update_idletasks)
+        from desktop_support import desktop_window
+        window = desktop_window(self, tk)
         desk = Desk(window)
         self.addCleanup(desk.worker.shutdown)
         draft = deepcopy(self.spec)
@@ -303,10 +301,8 @@ automatic(sys.argv[1])
         from axi.storage import report
         from axi.ui import Desk, tk
         run = self.crash()
-        window = tk.Tk()
-        self.addCleanup(window.destroy)
-        # Flush pending Tk theme notifications before destroying this interpreter.
-        self.addCleanup(window.update_idletasks)
+        from desktop_support import desktop_window
+        window = desktop_window(self, tk)
         desk = Desk(window)
         self.addCleanup(desk.worker.shutdown)
         desk.refresh(run)
