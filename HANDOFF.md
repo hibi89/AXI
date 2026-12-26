@@ -1,3 +1,9 @@
+## 2026-12-26 20:59 KST · 오프라인 표 조회와 충돌 보류
+
+[검증 ZIP](packaging/AXI-9814b37.zip) · [검사와 한계](reports/51943696686/summary.md)
+
+소스 9814b371351fb8fe0c851cc37736bc8f3ddaaa2d, 패키지 1c2098ad070ebb53d9bad2b77979aff0f4344ff6. windows-2022 465건 통과·1건 생략, ubuntu-24.04 404건 통과·62건 생략. 정형 조건으로 최대 8개 표를 조회한다. 모델 호출 없이 원문과 일치 행 수를 확인한다.
+
 ## 2026-12-26 20:51 KST · 선택한 경험과 작업 명세 대조
 
 [검증 ZIP](packaging/AXI-0ec1800.zip) · [검사와 한계](reports/51942731429/summary.md)
