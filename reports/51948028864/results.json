@@ -1,0 +1,1297 @@
+{
+ "head": "47ec6f7aad9ea48a115cc021f84910e7b792dcc5",
+ "jobs": [
+  [
+   "compare (ubuntu-24.04)",
+   160613333111
+  ],
+  [
+   "compare (windows-2022)",
+   160613333459
+  ]
+ ],
+ "rows": [
+  {
+   "kind": "cap",
+   "edge": 50000,
+   "initial": 50002,
+   "expected": 50000,
+   "question": {
+    "prices": [
+     50003
+    ],
+    "discount": 0
+   },
+   "response": 50000,
+   "model_calls": 0,
+   "new": [
+    {
+     "x": {
+      "prices": [
+       1,
+       50000
+      ],
+      "discount": 2
+     },
+     "value": 49999,
+     "expected": 49999,
+     "calls": 0,
+     "route": "L2"
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       50001
+      ],
+      "discount": 2
+     },
+     "value": 50000,
+     "expected": 50000,
+     "calls": 0,
+     "route": "L2"
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       50002
+      ],
+      "discount": 2
+     },
+     "value": 50000,
+     "expected": 50000,
+     "calls": 0,
+     "route": "L2"
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       50011
+      ],
+      "discount": 2
+     },
+     "value": 50000,
+     "expected": 50000,
+     "calls": 0,
+     "route": "L2"
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       4
+      ],
+      "discount": 7
+     },
+     "value": 0,
+     "expected": 0,
+     "calls": 0,
+     "route": "L2"
+    }
+   ],
+   "state": "validated"
+  },
+  {
+   "kind": "cap",
+   "edge": 7771,
+   "initial": 7773,
+   "expected": 7771,
+   "question": {
+    "prices": [
+     7774
+    ],
+    "discount": 0
+   },
+   "response": 7771,
+   "model_calls": 0,
+   "new": [
+    {
+     "x": {
+      "prices": [
+       1,
+       7771
+      ],
+      "discount": 2
+     },
+     "value": 7770,
+     "expected": 7770,
+     "calls": 0,
+     "route": "L2"
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       7772
+      ],
+      "discount": 2
+     },
+     "value": 7771,
+     "expected": 7771,
+     "calls": 0,
+     "route": "L2"
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       7773
+      ],
+      "discount": 2
+     },
+     "value": 7771,
+     "expected": 7771,
+     "calls": 0,
+     "route": "L2"
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       7782
+      ],
+      "discount": 2
+     },
+     "value": 7771,
+     "expected": 7771,
+     "calls": 0,
+     "route": "L2"
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       4
+      ],
+      "discount": 7
+     },
+     "value": 0,
+     "expected": 0,
+     "calls": 0,
+     "route": "L2"
+    }
+   ],
+   "state": "validated"
+  },
+  {
+   "kind": "cap",
+   "edge": 87265,
+   "initial": 87267,
+   "expected": 87265,
+   "question": {
+    "prices": [
+     87268
+    ],
+    "discount": 0
+   },
+   "response": 87265,
+   "model_calls": 0,
+   "new": [
+    {
+     "x": {
+      "prices": [
+       1,
+       87265
+      ],
+      "discount": 2
+     },
+     "value": 87264,
+     "expected": 87264,
+     "calls": 0,
+     "route": "L2"
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       87266
+      ],
+      "discount": 2
+     },
+     "value": 87265,
+     "expected": 87265,
+     "calls": 0,
+     "route": "L2"
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       87267
+      ],
+      "discount": 2
+     },
+     "value": 87265,
+     "expected": 87265,
+     "calls": 0,
+     "route": "L2"
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       87276
+      ],
+      "discount": 2
+     },
+     "value": 87265,
+     "expected": 87265,
+     "calls": 0,
+     "route": "L2"
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       4
+      ],
+      "discount": 7
+     },
+     "value": 0,
+     "expected": 0,
+     "calls": 0,
+     "route": "L2"
+    }
+   ],
+   "state": "validated"
+  },
+  {
+   "kind": "cap",
+   "edge": 86336,
+   "initial": 86338,
+   "expected": 86336,
+   "question": {
+    "prices": [
+     86339
+    ],
+    "discount": 0
+   },
+   "response": 86336,
+   "model_calls": 0,
+   "new": [
+    {
+     "x": {
+      "prices": [
+       1,
+       86336
+      ],
+      "discount": 2
+     },
+     "value": 86335,
+     "expected": 86335,
+     "calls": 0,
+     "route": "L2"
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       86337
+      ],
+      "discount": 2
+     },
+     "value": 86336,
+     "expected": 86336,
+     "calls": 0,
+     "route": "L2"
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       86338
+      ],
+      "discount": 2
+     },
+     "value": 86336,
+     "expected": 86336,
+     "calls": 0,
+     "route": "L2"
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       86347
+      ],
+      "discount": 2
+     },
+     "value": 86336,
+     "expected": 86336,
+     "calls": 0,
+     "route": "L2"
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       4
+      ],
+      "discount": 7
+     },
+     "value": 0,
+     "expected": 0,
+     "calls": 0,
+     "route": "L2"
+    }
+   ],
+   "state": "validated"
+  },
+  {
+   "kind": "cap",
+   "edge": 99879,
+   "initial": 99881,
+   "expected": 99879,
+   "question": {
+    "prices": [
+     99882
+    ],
+    "discount": 0
+   },
+   "response": 99879,
+   "model_calls": 0,
+   "new": [
+    {
+     "x": {
+      "prices": [
+       1,
+       99879
+      ],
+      "discount": 2
+     },
+     "value": 99878,
+     "expected": 99878,
+     "calls": 0,
+     "route": "L2"
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       99880
+      ],
+      "discount": 2
+     },
+     "value": 99879,
+     "expected": 99879,
+     "calls": 0,
+     "route": "L2"
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       99881
+      ],
+      "discount": 2
+     },
+     "value": 99879,
+     "expected": 99879,
+     "calls": 0,
+     "route": "L2"
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       99890
+      ],
+      "discount": 2
+     },
+     "value": 99879,
+     "expected": 99879,
+     "calls": 0,
+     "route": "L2"
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       4
+      ],
+      "discount": 7
+     },
+     "value": 0,
+     "expected": 0,
+     "calls": 0,
+     "route": "L2"
+    }
+   ],
+   "state": "validated"
+  },
+  {
+   "kind": "cap",
+   "edge": 66261,
+   "initial": 66263,
+   "expected": 66261,
+   "question": {
+    "prices": [
+     66264
+    ],
+    "discount": 0
+   },
+   "response": 66261,
+   "model_calls": 0,
+   "new": [
+    {
+     "x": {
+      "prices": [
+       1,
+       66261
+      ],
+      "discount": 2
+     },
+     "value": 66260,
+     "expected": 66260,
+     "calls": 0,
+     "route": "L2"
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       66262
+      ],
+      "discount": 2
+     },
+     "value": 66261,
+     "expected": 66261,
+     "calls": 0,
+     "route": "L2"
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       66263
+      ],
+      "discount": 2
+     },
+     "value": 66261,
+     "expected": 66261,
+     "calls": 0,
+     "route": "L2"
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       66272
+      ],
+      "discount": 2
+     },
+     "value": 66261,
+     "expected": 66261,
+     "calls": 0,
+     "route": "L2"
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       4
+      ],
+      "discount": 7
+     },
+     "value": 0,
+     "expected": 0,
+     "calls": 0,
+     "route": "L2"
+    }
+   ],
+   "state": "validated"
+  },
+  {
+   "kind": "cap",
+   "edge": 49428,
+   "initial": 49430,
+   "expected": 49428,
+   "question": {
+    "prices": [
+     49431
+    ],
+    "discount": 0
+   },
+   "response": 49428,
+   "model_calls": 0,
+   "new": [
+    {
+     "x": {
+      "prices": [
+       1,
+       49428
+      ],
+      "discount": 2
+     },
+     "value": 49427,
+     "expected": 49427,
+     "calls": 0,
+     "route": "L2"
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       49429
+      ],
+      "discount": 2
+     },
+     "value": 49428,
+     "expected": 49428,
+     "calls": 0,
+     "route": "L2"
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       49430
+      ],
+      "discount": 2
+     },
+     "value": 49428,
+     "expected": 49428,
+     "calls": 0,
+     "route": "L2"
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       49439
+      ],
+      "discount": 2
+     },
+     "value": 49428,
+     "expected": 49428,
+     "calls": 0,
+     "route": "L2"
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       4
+      ],
+      "discount": 7
+     },
+     "value": 0,
+     "expected": 0,
+     "calls": 0,
+     "route": "L2"
+    }
+   ],
+   "state": "validated"
+  },
+  {
+   "kind": "cap",
+   "edge": 73208,
+   "initial": 73210,
+   "expected": 73208,
+   "question": {
+    "prices": [
+     73211
+    ],
+    "discount": 0
+   },
+   "response": 73208,
+   "model_calls": 0,
+   "new": [
+    {
+     "x": {
+      "prices": [
+       1,
+       73208
+      ],
+      "discount": 2
+     },
+     "value": 73207,
+     "expected": 73207,
+     "calls": 0,
+     "route": "L2"
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       73209
+      ],
+      "discount": 2
+     },
+     "value": 73208,
+     "expected": 73208,
+     "calls": 0,
+     "route": "L2"
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       73210
+      ],
+      "discount": 2
+     },
+     "value": 73208,
+     "expected": 73208,
+     "calls": 0,
+     "route": "L2"
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       73219
+      ],
+      "discount": 2
+     },
+     "value": 73208,
+     "expected": 73208,
+     "calls": 0,
+     "route": "L2"
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       4
+      ],
+      "discount": 7
+     },
+     "value": 0,
+     "expected": 0,
+     "calls": 0,
+     "route": "L2"
+    }
+   ],
+   "state": "validated"
+  },
+  {
+   "kind": "cap",
+   "edge": 77284,
+   "initial": 77286,
+   "expected": 77284,
+   "question": {
+    "prices": [
+     77287
+    ],
+    "discount": 0
+   },
+   "response": 77284,
+   "model_calls": 0,
+   "new": [
+    {
+     "x": {
+      "prices": [
+       1,
+       77284
+      ],
+      "discount": 2
+     },
+     "value": 77283,
+     "expected": 77283,
+     "calls": 0,
+     "route": "L2"
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       77285
+      ],
+      "discount": 2
+     },
+     "value": 77284,
+     "expected": 77284,
+     "calls": 0,
+     "route": "L2"
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       77286
+      ],
+      "discount": 2
+     },
+     "value": 77284,
+     "expected": 77284,
+     "calls": 0,
+     "route": "L2"
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       77295
+      ],
+      "discount": 2
+     },
+     "value": 77284,
+     "expected": 77284,
+     "calls": 0,
+     "route": "L2"
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       4
+      ],
+      "discount": 7
+     },
+     "value": 0,
+     "expected": 0,
+     "calls": 0,
+     "route": "L2"
+    }
+   ],
+   "state": "validated"
+  },
+  {
+   "kind": "cap",
+   "edge": 50340,
+   "initial": 50342,
+   "expected": 50340,
+   "question": {
+    "prices": [
+     50343
+    ],
+    "discount": 0
+   },
+   "response": 50340,
+   "model_calls": 0,
+   "new": [
+    {
+     "x": {
+      "prices": [
+       1,
+       50340
+      ],
+      "discount": 2
+     },
+     "value": 50339,
+     "expected": 50339,
+     "calls": 0,
+     "route": "L2"
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       50341
+      ],
+      "discount": 2
+     },
+     "value": 50340,
+     "expected": 50340,
+     "calls": 0,
+     "route": "L2"
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       50342
+      ],
+      "discount": 2
+     },
+     "value": 50340,
+     "expected": 50340,
+     "calls": 0,
+     "route": "L2"
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       50351
+      ],
+      "discount": 2
+     },
+     "value": 50340,
+     "expected": 50340,
+     "calls": 0,
+     "route": "L2"
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       4
+      ],
+      "discount": 7
+     },
+     "value": 0,
+     "expected": 0,
+     "calls": 0,
+     "route": "L2"
+    }
+   ],
+   "state": "validated"
+  },
+  {
+   "kind": "cap",
+   "edge": 22184,
+   "initial": 22186,
+   "expected": 22184,
+   "question": {
+    "prices": [
+     22187
+    ],
+    "discount": 0
+   },
+   "response": 22184,
+   "model_calls": 0,
+   "new": [
+    {
+     "x": {
+      "prices": [
+       1,
+       22184
+      ],
+      "discount": 2
+     },
+     "value": 22183,
+     "expected": 22183,
+     "calls": 0,
+     "route": "L2"
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       22185
+      ],
+      "discount": 2
+     },
+     "value": 22184,
+     "expected": 22184,
+     "calls": 0,
+     "route": "L2"
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       22186
+      ],
+      "discount": 2
+     },
+     "value": 22184,
+     "expected": 22184,
+     "calls": 0,
+     "route": "L2"
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       22195
+      ],
+      "discount": 2
+     },
+     "value": 22184,
+     "expected": 22184,
+     "calls": 0,
+     "route": "L2"
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       4
+      ],
+      "discount": 7
+     },
+     "value": 0,
+     "expected": 0,
+     "calls": 0,
+     "route": "L2"
+    }
+   ],
+   "state": "validated"
+  },
+  {
+   "kind": "cap",
+   "edge": 20223,
+   "initial": 20225,
+   "expected": 20223,
+   "question": {
+    "prices": [
+     20226
+    ],
+    "discount": 0
+   },
+   "response": 20223,
+   "model_calls": 0,
+   "new": [
+    {
+     "x": {
+      "prices": [
+       1,
+       20223
+      ],
+      "discount": 2
+     },
+     "value": 20222,
+     "expected": 20222,
+     "calls": 0,
+     "route": "L2"
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       20224
+      ],
+      "discount": 2
+     },
+     "value": 20223,
+     "expected": 20223,
+     "calls": 0,
+     "route": "L2"
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       20225
+      ],
+      "discount": 2
+     },
+     "value": 20223,
+     "expected": 20223,
+     "calls": 0,
+     "route": "L2"
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       20234
+      ],
+      "discount": 2
+     },
+     "value": 20223,
+     "expected": 20223,
+     "calls": 0,
+     "route": "L2"
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       4
+      ],
+      "discount": 7
+     },
+     "value": 0,
+     "expected": 0,
+     "calls": 0,
+     "route": "L2"
+    }
+   ],
+   "state": "validated"
+  },
+  {
+   "kind": "cap",
+   "edge": 42258,
+   "initial": 42260,
+   "expected": 42258,
+   "question": {
+    "prices": [
+     42261
+    ],
+    "discount": 0
+   },
+   "response": 42258,
+   "model_calls": 0,
+   "new": [
+    {
+     "x": {
+      "prices": [
+       1,
+       42258
+      ],
+      "discount": 2
+     },
+     "value": 42257,
+     "expected": 42257,
+     "calls": 0,
+     "route": "L2"
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       42259
+      ],
+      "discount": 2
+     },
+     "value": 42258,
+     "expected": 42258,
+     "calls": 0,
+     "route": "L2"
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       42260
+      ],
+      "discount": 2
+     },
+     "value": 42258,
+     "expected": 42258,
+     "calls": 0,
+     "route": "L2"
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       42269
+      ],
+      "discount": 2
+     },
+     "value": 42258,
+     "expected": 42258,
+     "calls": 0,
+     "route": "L2"
+    },
+    {
+     "x": {
+      "prices": [
+       1,
+       4
+      ],
+      "discount": 7
+     },
+     "value": 0,
+     "expected": 0,
+     "calls": 0,
+     "route": "L2"
+    }
+   ],
+   "state": "validated"
+  },
+  {
+   "kind": "interval",
+   "edge": 4448,
+   "initial": 4450,
+   "expected": 4449,
+   "question": {
+    "prices": [
+     4452
+    ],
+    "discount": 0
+   },
+   "response": 4451,
+   "model_calls": 0,
+   "new": [],
+   "state": "HOLD",
+   "reason": "no_matching_rule",
+   "wrong_control": "quarantined"
+  },
+  {
+   "kind": "interval",
+   "edge": 51449,
+   "initial": 51451,
+   "expected": 51450,
+   "question": {
+    "prices": [
+     51453
+    ],
+    "discount": 0
+   },
+   "response": 51452,
+   "model_calls": 0,
+   "new": [],
+   "state": "HOLD",
+   "reason": "no_matching_rule",
+   "wrong_control": "quarantined"
+  },
+  {
+   "kind": "interval",
+   "edge": 1314,
+   "initial": 1316,
+   "expected": 1315,
+   "question": {
+    "prices": [
+     1318
+    ],
+    "discount": 0
+   },
+   "response": 1317,
+   "model_calls": 0,
+   "new": [],
+   "state": "HOLD",
+   "reason": "no_matching_rule",
+   "wrong_control": "quarantined"
+  },
+  {
+   "kind": "interval",
+   "edge": 25828,
+   "initial": 25830,
+   "expected": 25829,
+   "question": {
+    "prices": [
+     25832
+    ],
+    "discount": 0
+   },
+   "response": 25831,
+   "model_calls": 0,
+   "new": [],
+   "state": "HOLD",
+   "reason": "no_matching_rule",
+   "wrong_control": "quarantined"
+  },
+  {
+   "kind": "interval",
+   "edge": 97867,
+   "initial": 97869,
+   "expected": 97868,
+   "question": {
+    "prices": [
+     97871
+    ],
+    "discount": 0
+   },
+   "response": 97870,
+   "model_calls": 0,
+   "new": [],
+   "state": "HOLD",
+   "reason": "no_matching_rule",
+   "wrong_control": "quarantined"
+  },
+  {
+   "kind": "interval",
+   "edge": 20812,
+   "initial": 20814,
+   "expected": 20813,
+   "question": {
+    "prices": [
+     20816
+    ],
+    "discount": 0
+   },
+   "response": 20815,
+   "model_calls": 0,
+   "new": [],
+   "state": "HOLD",
+   "reason": "no_matching_rule",
+   "wrong_control": "quarantined"
+  },
+  {
+   "kind": "interval",
+   "edge": 27573,
+   "initial": 27575,
+   "expected": 27574,
+   "question": {
+    "prices": [
+     27577
+    ],
+    "discount": 0
+   },
+   "response": 27576,
+   "model_calls": 0,
+   "new": [],
+   "state": "HOLD",
+   "reason": "no_matching_rule",
+   "wrong_control": "quarantined"
+  },
+  {
+   "kind": "interval",
+   "edge": 96073,
+   "initial": 96075,
+   "expected": 96074,
+   "question": {
+    "prices": [
+     96077
+    ],
+    "discount": 0
+   },
+   "response": 96076,
+   "model_calls": 0,
+   "new": [],
+   "state": "HOLD",
+   "reason": "no_matching_rule",
+   "wrong_control": "quarantined"
+  },
+  {
+   "kind": "interval",
+   "edge": 47220,
+   "initial": 47222,
+   "expected": 47221,
+   "question": {
+    "prices": [
+     47224
+    ],
+    "discount": 0
+   },
+   "response": 47223,
+   "model_calls": 0,
+   "new": [],
+   "state": "HOLD",
+   "reason": "no_matching_rule",
+   "wrong_control": "quarantined"
+  },
+  {
+   "kind": "interval",
+   "edge": 60737,
+   "initial": 60739,
+   "expected": 60738,
+   "question": {
+    "prices": [
+     60741
+    ],
+    "discount": 0
+   },
+   "response": 60740,
+   "model_calls": 0,
+   "new": [],
+   "state": "HOLD",
+   "reason": "no_matching_rule",
+   "wrong_control": "quarantined"
+  },
+  {
+   "kind": "interval",
+   "edge": 64314,
+   "initial": 64316,
+   "expected": 64315,
+   "question": {
+    "prices": [
+     64318
+    ],
+    "discount": 0
+   },
+   "response": 64317,
+   "model_calls": 0,
+   "new": [],
+   "state": "HOLD",
+   "reason": "no_matching_rule",
+   "wrong_control": "quarantined"
+  },
+  {
+   "kind": "interval",
+   "edge": 30815,
+   "initial": 30817,
+   "expected": 30816,
+   "question": {
+    "prices": [
+     30819
+    ],
+    "discount": 0
+   },
+   "response": 30818,
+   "model_calls": 0,
+   "new": [],
+   "state": "HOLD",
+   "reason": "no_matching_rule",
+   "wrong_control": "quarantined"
+  }
+ ]
+}

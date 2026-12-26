@@ -1,3 +1,9 @@
+## 2026-12-26 21:32 KST · Windows 설치 차단 확인
+
+[마지막 확인한 설치본](packaging/AXI-0cb76c4.zip) · [Pocket 브라우저 검사](reports/51946956869/summary.md) · [상한 탐색](reports/51948028864/summary.md)
+
+AXI-3c7ee2b.zip과 AXI-c47f5c1.zip은 설치 비권장 시험본이다. Windows에서 [필수 파일 확인 실패](https://github.com/hibi89/AXI/actions/runs/51946956835)가 있었다. 허용 목록을 수정해 재검증 중이다. 표 조회와 AXNODE 파일 확인, 상한 탐색 실험은 설치 성공과 별개다.
+
 ## 2026-12-26 21:18 KST · 단일 HTML 표 조회와 AXNODE 사본
 
 [AXI Pocket 1판](https://github.com/hibi89/AXI/blob/73d1f7b8ba5886644a42b720ec8c9d872115b162/packaging/AXI-Pocket.html) · [PC 대조와 화면 시험](reports/51946365966/summary.md) · [AXNODE 이동](reports/51945635837/summary.md)

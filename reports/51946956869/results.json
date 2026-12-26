@@ -1,0 +1,990 @@
+[
+ {
+  "job": 160609967659,
+  "runner": "compare (ubuntu-24.04)",
+  "cases": [
+   {
+    "name": "quoted",
+    "status": "LOCAL_VALUE",
+    "reason": null
+   },
+   {
+    "name": "digits",
+    "status": "LOCAL_VALUE",
+    "reason": null
+   },
+   {
+    "name": "two",
+    "status": "LOCAL_VALUE",
+    "reason": null
+   },
+   {
+    "name": "duplicate",
+    "status": "LOCAL_VALUE",
+    "reason": null
+   },
+   {
+    "name": "order",
+    "status": "LOCAL_VALUE",
+    "reason": null
+   },
+   {
+    "name": "eight",
+    "status": "LOCAL_VALUE",
+    "reason": null
+   },
+   {
+    "name": "late",
+    "status": "HOLD",
+    "reason": "conflicting_values"
+   },
+   {
+    "name": "many",
+    "status": "HOLD",
+    "reason": "conflicting_values"
+   },
+   {
+    "name": "inert",
+    "status": "LOCAL_VALUE",
+    "reason": null
+   },
+   {
+    "name": "escaped",
+    "status": "LOCAL_VALUE",
+    "reason": null
+   },
+   {
+    "name": "emoji",
+    "status": "LOCAL_VALUE",
+    "reason": null
+   },
+   {
+    "name": "missing",
+    "status": "HOLD",
+    "reason": "key_not_found"
+   },
+   {
+    "name": "query",
+    "status": "HOLD",
+    "reason": "table_query"
+   },
+   {
+    "name": "multi",
+    "status": "HOLD",
+    "reason": "table_query"
+   },
+   {
+    "name": "column",
+    "status": "HOLD",
+    "reason": "table_columns"
+   },
+   {
+    "name": "empty",
+    "status": "HOLD",
+    "reason": "table_format"
+   },
+   {
+    "name": "empty-cell",
+    "status": "HOLD",
+    "reason": "invalid_record"
+   },
+   {
+    "name": "blank-line",
+    "status": "HOLD",
+    "reason": "table_format"
+   },
+   {
+    "name": "extra-column",
+    "status": "HOLD",
+    "reason": "table_format"
+   },
+   {
+    "name": "long",
+    "status": "HOLD",
+    "reason": "table_format"
+   },
+   {
+    "name": "limit",
+    "status": "LOCAL_VALUE",
+    "reason": null
+   },
+   {
+    "name": "bad-bytes",
+    "status": "HOLD",
+    "reason": "table_format"
+   },
+   {
+    "name": "bad-quote",
+    "status": "HOLD",
+    "reason": "table_format"
+   },
+   {
+    "name": "bad-header",
+    "status": "HOLD",
+    "reason": "table_format"
+   },
+   {
+    "name": "tab",
+    "status": "HOLD",
+    "reason": "table_format"
+   },
+   {
+    "name": "line-join",
+    "status": "HOLD",
+    "reason": "table_format"
+   },
+   {
+    "name": "null",
+    "status": "HOLD",
+    "reason": "table_format"
+   },
+   {
+    "name": "crlf",
+    "status": "LOCAL_VALUE",
+    "reason": null
+   },
+   {
+    "name": "space",
+    "status": "HOLD",
+    "reason": "invalid_record"
+   },
+   {
+    "name": "control",
+    "status": "HOLD",
+    "reason": "table_format"
+   },
+   {
+    "name": "bom-only",
+    "status": "HOLD",
+    "reason": "table_format"
+   },
+   {
+    "name": "nonascii",
+    "status": "LOCAL_VALUE",
+    "reason": null
+   }
+  ],
+  "sectors": [
+   [
+    "plain",
+    false,
+    true,
+    2
+   ],
+   [
+    "plain",
+    true,
+    true,
+    4
+   ],
+   [
+    "mixed",
+    false,
+    true,
+    2
+   ],
+   [
+    "mixed",
+    true,
+    true,
+    4
+   ],
+   [
+    "maxname",
+    false,
+    true,
+    2
+   ],
+   [
+    "maxname",
+    true,
+    true,
+    4
+   ],
+   [
+    "longname",
+    false,
+    false,
+    2
+   ],
+   [
+    "longname",
+    true,
+    false,
+    2
+   ],
+   [
+    "payload",
+    false,
+    true,
+    2
+   ],
+   [
+    "payload",
+    true,
+    false,
+    4
+   ],
+   [
+    "header",
+    false,
+    false,
+    1
+   ],
+   [
+    "header",
+    true,
+    false,
+    1
+   ],
+   [
+    "short",
+    false,
+    false,
+    0
+   ],
+   [
+    "short",
+    true,
+    false,
+    0
+   ],
+   [
+    "trailing",
+    false,
+    false,
+    1
+   ],
+   [
+    "trailing",
+    true,
+    false,
+    1
+   ],
+   [
+    "index",
+    false,
+    false,
+    2
+   ],
+   [
+    "index",
+    true,
+    false,
+    2
+   ],
+   [
+    "gap",
+    false,
+    false,
+    2
+   ],
+   [
+    "gap",
+    true,
+    false,
+    2
+   ],
+   [
+    "overlap",
+    false,
+    false,
+    2
+   ],
+   [
+    "overlap",
+    true,
+    false,
+    2
+   ],
+   [
+    "empty",
+    false,
+    false,
+    2
+   ],
+   [
+    "empty",
+    true,
+    false,
+    2
+   ],
+   [
+    "id",
+    false,
+    false,
+    2
+   ],
+   [
+    "id",
+    true,
+    false,
+    2
+   ],
+   [
+    "name",
+    false,
+    false,
+    2
+   ],
+   [
+    "name",
+    true,
+    false,
+    2
+   ],
+   [
+    "badutf",
+    false,
+    false,
+    2
+   ],
+   [
+    "badutf",
+    true,
+    false,
+    2
+   ],
+   [
+    "bom",
+    false,
+    false,
+    2
+   ],
+   [
+    "bom",
+    true,
+    false,
+    2
+   ],
+   [
+    "zero",
+    false,
+    false,
+    2
+   ],
+   [
+    "zero",
+    true,
+    false,
+    2
+   ],
+   [
+    "flags",
+    false,
+    false,
+    2
+   ],
+   [
+    "flags",
+    true,
+    false,
+    2
+   ],
+   [
+    "kind",
+    false,
+    false,
+    2
+   ],
+   [
+    "kind",
+    true,
+    false,
+    2
+   ],
+   [
+    "controls",
+    false,
+    false,
+    2
+   ],
+   [
+    "controls",
+    true,
+    false,
+    2
+   ],
+   [
+    "bignum",
+    false,
+    false,
+    2
+   ],
+   [
+    "bignum",
+    true,
+    false,
+    2
+   ],
+   [
+    "end",
+    false,
+    false,
+    2
+   ],
+   [
+    "end",
+    true,
+    false,
+    2
+   ],
+   [
+    "letters",
+    false,
+    false,
+    2
+   ],
+   [
+    "letters",
+    true,
+    false,
+    2
+   ],
+   [
+    "newline",
+    false,
+    false,
+    2
+   ],
+   [
+    "newline",
+    true,
+    false,
+    2
+   ],
+   [
+    "many",
+    false,
+    true,
+    2
+   ],
+   [
+    "many",
+    true,
+    true,
+    66
+   ]
+  ],
+  "lf": "913e8fa1c53910a96512bd1569043f2373cbaad693eb102a9ee0d8e5713db580",
+  "html": "913e8fa1c53910a96512bd1569043f2373cbaad693eb102a9ee0d8e5713db580",
+  "suite": "9270099c1c53ede590336c955d5aca93fe967c94a6a2c0557b6ee9e469fec36b",
+  "node": "v22.23.5",
+  "ui": {
+   "status": "PASS",
+   "chrome": "158.0.8127.88",
+   "data": [
+    {
+     "ok": true,
+     "width": 320
+    },
+    {
+     "ok": true,
+     "width": 390
+    },
+    {
+     "ok": true,
+     "width": 768
+    },
+    {
+     "ok": true,
+     "width": 1280
+    }
+   ]
+  }
+ },
+ {
+  "job": 160609967936,
+  "runner": "compare (windows-2022)",
+  "cases": [
+   {
+    "name": "quoted",
+    "status": "LOCAL_VALUE",
+    "reason": null
+   },
+   {
+    "name": "digits",
+    "status": "LOCAL_VALUE",
+    "reason": null
+   },
+   {
+    "name": "two",
+    "status": "LOCAL_VALUE",
+    "reason": null
+   },
+   {
+    "name": "duplicate",
+    "status": "LOCAL_VALUE",
+    "reason": null
+   },
+   {
+    "name": "order",
+    "status": "LOCAL_VALUE",
+    "reason": null
+   },
+   {
+    "name": "eight",
+    "status": "LOCAL_VALUE",
+    "reason": null
+   },
+   {
+    "name": "late",
+    "status": "HOLD",
+    "reason": "conflicting_values"
+   },
+   {
+    "name": "many",
+    "status": "HOLD",
+    "reason": "conflicting_values"
+   },
+   {
+    "name": "inert",
+    "status": "LOCAL_VALUE",
+    "reason": null
+   },
+   {
+    "name": "escaped",
+    "status": "LOCAL_VALUE",
+    "reason": null
+   },
+   {
+    "name": "emoji",
+    "status": "LOCAL_VALUE",
+    "reason": null
+   },
+   {
+    "name": "missing",
+    "status": "HOLD",
+    "reason": "key_not_found"
+   },
+   {
+    "name": "query",
+    "status": "HOLD",
+    "reason": "table_query"
+   },
+   {
+    "name": "multi",
+    "status": "HOLD",
+    "reason": "table_query"
+   },
+   {
+    "name": "column",
+    "status": "HOLD",
+    "reason": "table_columns"
+   },
+   {
+    "name": "empty",
+    "status": "HOLD",
+    "reason": "table_format"
+   },
+   {
+    "name": "empty-cell",
+    "status": "HOLD",
+    "reason": "invalid_record"
+   },
+   {
+    "name": "blank-line",
+    "status": "HOLD",
+    "reason": "table_format"
+   },
+   {
+    "name": "extra-column",
+    "status": "HOLD",
+    "reason": "table_format"
+   },
+   {
+    "name": "long",
+    "status": "HOLD",
+    "reason": "table_format"
+   },
+   {
+    "name": "limit",
+    "status": "LOCAL_VALUE",
+    "reason": null
+   },
+   {
+    "name": "bad-bytes",
+    "status": "HOLD",
+    "reason": "table_format"
+   },
+   {
+    "name": "bad-quote",
+    "status": "HOLD",
+    "reason": "table_format"
+   },
+   {
+    "name": "bad-header",
+    "status": "HOLD",
+    "reason": "table_format"
+   },
+   {
+    "name": "tab",
+    "status": "HOLD",
+    "reason": "table_format"
+   },
+   {
+    "name": "line-join",
+    "status": "HOLD",
+    "reason": "table_format"
+   },
+   {
+    "name": "null",
+    "status": "HOLD",
+    "reason": "table_format"
+   },
+   {
+    "name": "crlf",
+    "status": "LOCAL_VALUE",
+    "reason": null
+   },
+   {
+    "name": "space",
+    "status": "HOLD",
+    "reason": "invalid_record"
+   },
+   {
+    "name": "control",
+    "status": "HOLD",
+    "reason": "table_format"
+   },
+   {
+    "name": "bom-only",
+    "status": "HOLD",
+    "reason": "table_format"
+   },
+   {
+    "name": "nonascii",
+    "status": "LOCAL_VALUE",
+    "reason": null
+   }
+  ],
+  "sectors": [
+   [
+    "plain",
+    false,
+    true,
+    2
+   ],
+   [
+    "plain",
+    true,
+    true,
+    4
+   ],
+   [
+    "mixed",
+    false,
+    true,
+    2
+   ],
+   [
+    "mixed",
+    true,
+    true,
+    4
+   ],
+   [
+    "maxname",
+    false,
+    true,
+    2
+   ],
+   [
+    "maxname",
+    true,
+    true,
+    4
+   ],
+   [
+    "longname",
+    false,
+    false,
+    2
+   ],
+   [
+    "longname",
+    true,
+    false,
+    2
+   ],
+   [
+    "payload",
+    false,
+    true,
+    2
+   ],
+   [
+    "payload",
+    true,
+    false,
+    4
+   ],
+   [
+    "header",
+    false,
+    false,
+    1
+   ],
+   [
+    "header",
+    true,
+    false,
+    1
+   ],
+   [
+    "short",
+    false,
+    false,
+    0
+   ],
+   [
+    "short",
+    true,
+    false,
+    0
+   ],
+   [
+    "trailing",
+    false,
+    false,
+    1
+   ],
+   [
+    "trailing",
+    true,
+    false,
+    1
+   ],
+   [
+    "index",
+    false,
+    false,
+    2
+   ],
+   [
+    "index",
+    true,
+    false,
+    2
+   ],
+   [
+    "gap",
+    false,
+    false,
+    2
+   ],
+   [
+    "gap",
+    true,
+    false,
+    2
+   ],
+   [
+    "overlap",
+    false,
+    false,
+    2
+   ],
+   [
+    "overlap",
+    true,
+    false,
+    2
+   ],
+   [
+    "empty",
+    false,
+    false,
+    2
+   ],
+   [
+    "empty",
+    true,
+    false,
+    2
+   ],
+   [
+    "id",
+    false,
+    false,
+    2
+   ],
+   [
+    "id",
+    true,
+    false,
+    2
+   ],
+   [
+    "name",
+    false,
+    false,
+    2
+   ],
+   [
+    "name",
+    true,
+    false,
+    2
+   ],
+   [
+    "badutf",
+    false,
+    false,
+    2
+   ],
+   [
+    "badutf",
+    true,
+    false,
+    2
+   ],
+   [
+    "bom",
+    false,
+    false,
+    2
+   ],
+   [
+    "bom",
+    true,
+    false,
+    2
+   ],
+   [
+    "zero",
+    false,
+    false,
+    2
+   ],
+   [
+    "zero",
+    true,
+    false,
+    2
+   ],
+   [
+    "flags",
+    false,
+    false,
+    2
+   ],
+   [
+    "flags",
+    true,
+    false,
+    2
+   ],
+   [
+    "kind",
+    false,
+    false,
+    2
+   ],
+   [
+    "kind",
+    true,
+    false,
+    2
+   ],
+   [
+    "controls",
+    false,
+    false,
+    2
+   ],
+   [
+    "controls",
+    true,
+    false,
+    2
+   ],
+   [
+    "bignum",
+    false,
+    false,
+    2
+   ],
+   [
+    "bignum",
+    true,
+    false,
+    2
+   ],
+   [
+    "end",
+    false,
+    false,
+    2
+   ],
+   [
+    "end",
+    true,
+    false,
+    2
+   ],
+   [
+    "letters",
+    false,
+    false,
+    2
+   ],
+   [
+    "letters",
+    true,
+    false,
+    2
+   ],
+   [
+    "newline",
+    false,
+    false,
+    2
+   ],
+   [
+    "newline",
+    true,
+    false,
+    2
+   ],
+   [
+    "many",
+    false,
+    true,
+    2
+   ],
+   [
+    "many",
+    true,
+    true,
+    66
+   ]
+  ],
+  "lf": "913e8fa1c53910a96512bd1569043f2373cbaad693eb102a9ee0d8e5713db580",
+  "html": "4e70a96776225a730a320b16a506885684abc1c8ef9e2edc218d90bea80396c1",
+  "suite": "9270099c1c53ede590336c955d5aca93fe967c94a6a2c0557b6ee9e469fec36b",
+  "node": "v22.24.0",
+  "ui": {
+   "status": "PASS",
+   "chrome": "159.0.8154.59",
+   "data": [
+    {
+     "ok": true,
+     "width": 320
+    },
+    {
+     "ok": true,
+     "width": 390
+    },
+    {
+     "ok": true,
+     "width": 768
+    },
+    {
+     "ok": true,
+     "width": 1280
+    }
+   ]
+  }
+ }
+]
