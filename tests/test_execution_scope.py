@@ -102,3 +102,6 @@ def exercise(case,archive=None,mode="api"):
 class ExecutionScope(unittest.TestCase):
     def test_match_source(self):
         exercise(self,mode="fixed")
+
+    def test_match_package(self):
+        exercise(self,("AXI-c2ad53a.zip","8c49dce09eac00e8ca8883f1894513a7f79ea14dc1238b50cada80f13b664b25"),mode="fixed")
