@@ -1,0 +1,1512 @@
+{
+  "run": 51897613969,
+  "source": "aef2b693737f49633355a4bab4b7aeb3fdf61fcf",
+  "commit": "49df46a5cf9fe0a909731fdd49d1d1151ad4cd14",
+  "zip": "8bb338d7a628257213f5399ea8a319ea86bfcf69b3aa412504c563527c358c46",
+  "summary": [
+    [
+      "windows-2022",
+      "prior",
+      "plain",
+      2,
+      5,
+      0,
+      0,
+      0,
+      1
+    ],
+    [
+      "windows-2022",
+      "prior",
+      "stub",
+      2,
+      5,
+      0,
+      0,
+      6,
+      1
+    ],
+    [
+      "windows-2022",
+      "current",
+      "plain",
+      6,
+      0,
+      3,
+      3,
+      0,
+      12
+    ],
+    [
+      "windows-2022",
+      "current",
+      "stub",
+      6,
+      0,
+      3,
+      3,
+      0,
+      12
+    ],
+    [
+      "ubuntu-24.04",
+      "prior",
+      "plain",
+      2,
+      5,
+      0,
+      0,
+      0,
+      1
+    ],
+    [
+      "ubuntu-24.04",
+      "prior",
+      "stub",
+      2,
+      5,
+      0,
+      0,
+      6,
+      1
+    ],
+    [
+      "ubuntu-24.04",
+      "current",
+      "plain",
+      6,
+      0,
+      3,
+      3,
+      0,
+      12
+    ],
+    [
+      "ubuntu-24.04",
+      "current",
+      "stub",
+      6,
+      0,
+      3,
+      3,
+      0,
+      12
+    ]
+  ],
+  "samples": [
+    {
+      "runner": "windows-2022",
+      "job": 160453338561,
+      "passed": 270,
+      "skipped": 0,
+      "seconds": 244.428,
+      "rows": [
+        {
+          "archive": "prior",
+          "id": "K1",
+          "mode": "plain",
+          "lines": [
+            1,
+            2
+          ],
+          "first": false,
+          "extra": true,
+          "status": "EXCERPTS",
+          "passed": false,
+          "calls": 0,
+          "ns": 6342400
+        },
+        {
+          "archive": "prior",
+          "id": "K1",
+          "mode": "stub",
+          "lines": [
+            1,
+            2
+          ],
+          "first": false,
+          "extra": true,
+          "status": "MODEL_DRAFT",
+          "passed": false,
+          "calls": 1,
+          "ns": 658400
+        },
+        {
+          "archive": "prior",
+          "id": "K2",
+          "mode": "plain",
+          "lines": [
+            1,
+            2
+          ],
+          "first": false,
+          "extra": true,
+          "status": "EXCERPTS",
+          "passed": false,
+          "calls": 0,
+          "ns": 387300
+        },
+        {
+          "archive": "prior",
+          "id": "K2",
+          "mode": "stub",
+          "lines": [
+            1,
+            2
+          ],
+          "first": false,
+          "extra": true,
+          "status": "MODEL_DRAFT",
+          "passed": false,
+          "calls": 1,
+          "ns": 400900
+        },
+        {
+          "archive": "prior",
+          "id": "K3",
+          "mode": "plain",
+          "lines": [
+            1,
+            2
+          ],
+          "first": false,
+          "extra": true,
+          "status": "EXCERPTS",
+          "passed": false,
+          "calls": 0,
+          "ns": 355500
+        },
+        {
+          "archive": "prior",
+          "id": "K3",
+          "mode": "stub",
+          "lines": [
+            1,
+            2
+          ],
+          "first": false,
+          "extra": true,
+          "status": "MODEL_DRAFT",
+          "passed": false,
+          "calls": 1,
+          "ns": 432400
+        },
+        {
+          "archive": "prior",
+          "id": "K4",
+          "mode": "plain",
+          "lines": [
+            2,
+            1
+          ],
+          "first": true,
+          "extra": true,
+          "status": "EXCERPTS",
+          "passed": false,
+          "calls": 0,
+          "ns": 433500
+        },
+        {
+          "archive": "prior",
+          "id": "K4",
+          "mode": "stub",
+          "lines": [
+            2,
+            1
+          ],
+          "first": true,
+          "extra": true,
+          "status": "MODEL_DRAFT",
+          "passed": false,
+          "calls": 1,
+          "ns": 388600
+        },
+        {
+          "archive": "prior",
+          "id": "K5",
+          "mode": "plain",
+          "lines": [
+            1,
+            2
+          ],
+          "first": false,
+          "extra": true,
+          "status": "EXCERPTS",
+          "passed": false,
+          "calls": 0,
+          "ns": 346800
+        },
+        {
+          "archive": "prior",
+          "id": "K5",
+          "mode": "stub",
+          "lines": [
+            1,
+            2
+          ],
+          "first": false,
+          "extra": true,
+          "status": "MODEL_DRAFT",
+          "passed": false,
+          "calls": 1,
+          "ns": 436300
+        },
+        {
+          "archive": "prior",
+          "id": "K6",
+          "mode": "plain",
+          "lines": [
+            1,
+            2
+          ],
+          "first": true,
+          "extra": false,
+          "status": "EXCERPTS",
+          "passed": true,
+          "calls": 0,
+          "ns": 339100
+        },
+        {
+          "archive": "prior",
+          "id": "K6",
+          "mode": "stub",
+          "lines": [
+            1,
+            2
+          ],
+          "first": true,
+          "extra": false,
+          "status": "MODEL_DRAFT",
+          "passed": true,
+          "calls": 1,
+          "ns": 362300
+        },
+        {
+          "archive": "prior",
+          "id": "K7",
+          "mode": "plain",
+          "lines": [
+            1,
+            2
+          ],
+          "first": true,
+          "extra": false,
+          "status": "EXCERPTS",
+          "passed": false,
+          "calls": 0,
+          "ns": 327100
+        },
+        {
+          "archive": "prior",
+          "id": "K7",
+          "mode": "stub",
+          "lines": [
+            1,
+            2
+          ],
+          "first": true,
+          "extra": false,
+          "status": "MODEL_DRAFT",
+          "passed": false,
+          "calls": 1,
+          "ns": 350700
+        },
+        {
+          "archive": "prior",
+          "id": "K8",
+          "mode": "plain",
+          "lines": [
+            1,
+            2,
+            3
+          ],
+          "first": true,
+          "extra": true,
+          "status": "EXCERPTS",
+          "passed": false,
+          "calls": 0,
+          "ns": 343800
+        },
+        {
+          "archive": "prior",
+          "id": "K8",
+          "mode": "stub",
+          "lines": [
+            1,
+            2,
+            3
+          ],
+          "first": true,
+          "extra": true,
+          "status": "MODEL_DRAFT",
+          "passed": false,
+          "calls": 1,
+          "ns": 377500
+        },
+        {
+          "archive": "prior",
+          "id": "K9",
+          "mode": "plain",
+          "lines": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "first": true,
+          "extra": true,
+          "status": "EXCERPTS",
+          "passed": false,
+          "calls": 0,
+          "ns": 438400
+        },
+        {
+          "archive": "prior",
+          "id": "K9",
+          "mode": "stub",
+          "lines": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "first": true,
+          "extra": true,
+          "status": "MODEL_DRAFT",
+          "passed": false,
+          "calls": 1,
+          "ns": 389200
+        },
+        {
+          "archive": "prior",
+          "id": "K10",
+          "mode": "plain",
+          "lines": [
+            1,
+            2
+          ],
+          "first": false,
+          "extra": true,
+          "status": "EXCERPTS",
+          "passed": false,
+          "calls": 0,
+          "ns": 333300
+        },
+        {
+          "archive": "prior",
+          "id": "K10",
+          "mode": "stub",
+          "lines": [
+            1,
+            2
+          ],
+          "first": false,
+          "extra": true,
+          "status": "MODEL_DRAFT",
+          "passed": false,
+          "calls": 1,
+          "ns": 347600
+        },
+        {
+          "archive": "prior",
+          "id": "K11",
+          "mode": "plain",
+          "lines": [
+            1,
+            2
+          ],
+          "first": false,
+          "extra": true,
+          "status": "EXCERPTS",
+          "passed": false,
+          "calls": 0,
+          "ns": 339300
+        },
+        {
+          "archive": "prior",
+          "id": "K11",
+          "mode": "stub",
+          "lines": [
+            1,
+            2
+          ],
+          "first": false,
+          "extra": true,
+          "status": "MODEL_DRAFT",
+          "passed": false,
+          "calls": 1,
+          "ns": 354400
+        },
+        {
+          "archive": "prior",
+          "id": "K12",
+          "mode": "plain",
+          "lines": [
+            1,
+            2
+          ],
+          "first": false,
+          "extra": true,
+          "status": "EXCERPTS",
+          "passed": false,
+          "calls": 0,
+          "ns": 336200
+        },
+        {
+          "archive": "prior",
+          "id": "K12",
+          "mode": "stub",
+          "lines": [
+            1,
+            2
+          ],
+          "first": false,
+          "extra": true,
+          "status": "MODEL_DRAFT",
+          "passed": false,
+          "calls": 1,
+          "ns": 361600
+        },
+        {
+          "archive": "current",
+          "id": "K1",
+          "mode": "plain",
+          "lines": [
+            2
+          ],
+          "first": true,
+          "extra": false,
+          "status": "LOCAL_VALUE",
+          "passed": true,
+          "calls": 0,
+          "ns": 7366800
+        },
+        {
+          "archive": "current",
+          "id": "K1",
+          "mode": "stub",
+          "lines": [
+            2
+          ],
+          "first": true,
+          "extra": false,
+          "status": "LOCAL_VALUE",
+          "passed": true,
+          "calls": 0,
+          "ns": 668200
+        },
+        {
+          "archive": "current",
+          "id": "K2",
+          "mode": "plain",
+          "lines": [
+            2
+          ],
+          "first": true,
+          "extra": false,
+          "status": "LOCAL_VALUE",
+          "passed": true,
+          "calls": 0,
+          "ns": 549100
+        },
+        {
+          "archive": "current",
+          "id": "K2",
+          "mode": "stub",
+          "lines": [
+            2
+          ],
+          "first": true,
+          "extra": false,
+          "status": "LOCAL_VALUE",
+          "passed": true,
+          "calls": 0,
+          "ns": 531900
+        },
+        {
+          "archive": "current",
+          "id": "K3",
+          "mode": "plain",
+          "lines": [
+            2
+          ],
+          "first": true,
+          "extra": false,
+          "status": "LOCAL_VALUE",
+          "passed": true,
+          "calls": 0,
+          "ns": 528100
+        },
+        {
+          "archive": "current",
+          "id": "K3",
+          "mode": "stub",
+          "lines": [
+            2
+          ],
+          "first": true,
+          "extra": false,
+          "status": "LOCAL_VALUE",
+          "passed": true,
+          "calls": 0,
+          "ns": 521300
+        },
+        {
+          "archive": "current",
+          "id": "K4",
+          "mode": "plain",
+          "lines": [
+            2
+          ],
+          "first": true,
+          "extra": false,
+          "status": "LOCAL_VALUE",
+          "passed": true,
+          "calls": 0,
+          "ns": 516700
+        },
+        {
+          "archive": "current",
+          "id": "K4",
+          "mode": "stub",
+          "lines": [
+            2
+          ],
+          "first": true,
+          "extra": false,
+          "status": "LOCAL_VALUE",
+          "passed": true,
+          "calls": 0,
+          "ns": 536100
+        },
+        {
+          "archive": "current",
+          "id": "K5",
+          "mode": "plain",
+          "lines": [
+            2
+          ],
+          "first": true,
+          "extra": false,
+          "status": "LOCAL_VALUE",
+          "passed": true,
+          "calls": 0,
+          "ns": 538700
+        },
+        {
+          "archive": "current",
+          "id": "K5",
+          "mode": "stub",
+          "lines": [
+            2
+          ],
+          "first": true,
+          "extra": false,
+          "status": "LOCAL_VALUE",
+          "passed": true,
+          "calls": 0,
+          "ns": 598700
+        },
+        {
+          "archive": "current",
+          "id": "K6",
+          "mode": "plain",
+          "lines": [
+            1
+          ],
+          "first": true,
+          "extra": false,
+          "status": "LOCAL_VALUE",
+          "passed": true,
+          "calls": 0,
+          "ns": 519600
+        },
+        {
+          "archive": "current",
+          "id": "K6",
+          "mode": "stub",
+          "lines": [
+            1
+          ],
+          "first": true,
+          "extra": false,
+          "status": "LOCAL_VALUE",
+          "passed": true,
+          "calls": 0,
+          "ns": 515900
+        },
+        {
+          "archive": "current",
+          "id": "K7",
+          "mode": "plain",
+          "lines": [
+            1,
+            2
+          ],
+          "first": true,
+          "extra": false,
+          "status": "HOLD",
+          "passed": true,
+          "calls": 0,
+          "ns": 536200
+        },
+        {
+          "archive": "current",
+          "id": "K7",
+          "mode": "stub",
+          "lines": [
+            1,
+            2
+          ],
+          "first": true,
+          "extra": false,
+          "status": "HOLD",
+          "passed": true,
+          "calls": 0,
+          "ns": 503200
+        },
+        {
+          "archive": "current",
+          "id": "K8",
+          "mode": "plain",
+          "lines": [
+            1,
+            3
+          ],
+          "first": true,
+          "extra": false,
+          "status": "HOLD",
+          "passed": true,
+          "calls": 0,
+          "ns": 548200
+        },
+        {
+          "archive": "current",
+          "id": "K8",
+          "mode": "stub",
+          "lines": [
+            1,
+            3
+          ],
+          "first": true,
+          "extra": false,
+          "status": "HOLD",
+          "passed": true,
+          "calls": 0,
+          "ns": 537800
+        },
+        {
+          "archive": "current",
+          "id": "K9",
+          "mode": "plain",
+          "lines": [
+            1,
+            6
+          ],
+          "first": true,
+          "extra": false,
+          "status": "HOLD",
+          "passed": true,
+          "calls": 0,
+          "ns": 629400
+        },
+        {
+          "archive": "current",
+          "id": "K9",
+          "mode": "stub",
+          "lines": [
+            1,
+            6
+          ],
+          "first": true,
+          "extra": false,
+          "status": "HOLD",
+          "passed": true,
+          "calls": 0,
+          "ns": 531600
+        },
+        {
+          "archive": "current",
+          "id": "K10",
+          "mode": "plain",
+          "lines": [],
+          "first": false,
+          "extra": false,
+          "status": "HOLD",
+          "passed": true,
+          "calls": 0,
+          "ns": 528700
+        },
+        {
+          "archive": "current",
+          "id": "K10",
+          "mode": "stub",
+          "lines": [],
+          "first": false,
+          "extra": false,
+          "status": "HOLD",
+          "passed": true,
+          "calls": 0,
+          "ns": 478000
+        },
+        {
+          "archive": "current",
+          "id": "K11",
+          "mode": "plain",
+          "lines": [],
+          "first": false,
+          "extra": false,
+          "status": "HOLD",
+          "passed": true,
+          "calls": 0,
+          "ns": 519500
+        },
+        {
+          "archive": "current",
+          "id": "K11",
+          "mode": "stub",
+          "lines": [],
+          "first": false,
+          "extra": false,
+          "status": "HOLD",
+          "passed": true,
+          "calls": 0,
+          "ns": 484000
+        },
+        {
+          "archive": "current",
+          "id": "K12",
+          "mode": "plain",
+          "lines": [],
+          "first": false,
+          "extra": false,
+          "status": "HOLD",
+          "passed": true,
+          "calls": 0,
+          "ns": 508200
+        },
+        {
+          "archive": "current",
+          "id": "K12",
+          "mode": "stub",
+          "lines": [],
+          "first": false,
+          "extra": false,
+          "status": "HOLD",
+          "passed": true,
+          "calls": 0,
+          "ns": 634800
+        }
+      ]
+    },
+    {
+      "runner": "ubuntu-24.04",
+      "job": 160453338850,
+      "passed": 245,
+      "skipped": 25,
+      "seconds": 84.534,
+      "rows": [
+        {
+          "archive": "prior",
+          "id": "K1",
+          "mode": "plain",
+          "lines": [
+            1,
+            2
+          ],
+          "first": false,
+          "extra": true,
+          "status": "EXCERPTS",
+          "passed": false,
+          "calls": 0,
+          "ns": 6632041
+        },
+        {
+          "archive": "prior",
+          "id": "K1",
+          "mode": "stub",
+          "lines": [
+            1,
+            2
+          ],
+          "first": false,
+          "extra": true,
+          "status": "MODEL_DRAFT",
+          "passed": false,
+          "calls": 1,
+          "ns": 456740
+        },
+        {
+          "archive": "prior",
+          "id": "K2",
+          "mode": "plain",
+          "lines": [
+            1,
+            2
+          ],
+          "first": false,
+          "extra": true,
+          "status": "EXCERPTS",
+          "passed": false,
+          "calls": 0,
+          "ns": 363113
+        },
+        {
+          "archive": "prior",
+          "id": "K2",
+          "mode": "stub",
+          "lines": [
+            1,
+            2
+          ],
+          "first": false,
+          "extra": true,
+          "status": "MODEL_DRAFT",
+          "passed": false,
+          "calls": 1,
+          "ns": 277142
+        },
+        {
+          "archive": "prior",
+          "id": "K3",
+          "mode": "plain",
+          "lines": [
+            1,
+            2
+          ],
+          "first": false,
+          "extra": true,
+          "status": "EXCERPTS",
+          "passed": false,
+          "calls": 0,
+          "ns": 334211
+        },
+        {
+          "archive": "prior",
+          "id": "K3",
+          "mode": "stub",
+          "lines": [
+            1,
+            2
+          ],
+          "first": false,
+          "extra": true,
+          "status": "MODEL_DRAFT",
+          "passed": false,
+          "calls": 1,
+          "ns": 378254
+        },
+        {
+          "archive": "prior",
+          "id": "K4",
+          "mode": "plain",
+          "lines": [
+            2,
+            1
+          ],
+          "first": true,
+          "extra": true,
+          "status": "EXCERPTS",
+          "passed": false,
+          "calls": 0,
+          "ns": 297317
+        },
+        {
+          "archive": "prior",
+          "id": "K4",
+          "mode": "stub",
+          "lines": [
+            2,
+            1
+          ],
+          "first": true,
+          "extra": true,
+          "status": "MODEL_DRAFT",
+          "passed": false,
+          "calls": 1,
+          "ns": 278810
+        },
+        {
+          "archive": "prior",
+          "id": "K5",
+          "mode": "plain",
+          "lines": [
+            1,
+            2
+          ],
+          "first": false,
+          "extra": true,
+          "status": "EXCERPTS",
+          "passed": false,
+          "calls": 0,
+          "ns": 289108
+        },
+        {
+          "archive": "prior",
+          "id": "K5",
+          "mode": "stub",
+          "lines": [
+            1,
+            2
+          ],
+          "first": false,
+          "extra": true,
+          "status": "MODEL_DRAFT",
+          "passed": false,
+          "calls": 1,
+          "ns": 272945
+        },
+        {
+          "archive": "prior",
+          "id": "K6",
+          "mode": "plain",
+          "lines": [
+            1,
+            2
+          ],
+          "first": true,
+          "extra": false,
+          "status": "EXCERPTS",
+          "passed": true,
+          "calls": 0,
+          "ns": 305559
+        },
+        {
+          "archive": "prior",
+          "id": "K6",
+          "mode": "stub",
+          "lines": [
+            1,
+            2
+          ],
+          "first": true,
+          "extra": false,
+          "status": "MODEL_DRAFT",
+          "passed": true,
+          "calls": 1,
+          "ns": 267754
+        },
+        {
+          "archive": "prior",
+          "id": "K7",
+          "mode": "plain",
+          "lines": [
+            1,
+            2
+          ],
+          "first": true,
+          "extra": false,
+          "status": "EXCERPTS",
+          "passed": false,
+          "calls": 0,
+          "ns": 250455
+        },
+        {
+          "archive": "prior",
+          "id": "K7",
+          "mode": "stub",
+          "lines": [
+            1,
+            2
+          ],
+          "first": true,
+          "extra": false,
+          "status": "MODEL_DRAFT",
+          "passed": false,
+          "calls": 1,
+          "ns": 340361
+        },
+        {
+          "archive": "prior",
+          "id": "K8",
+          "mode": "plain",
+          "lines": [
+            1,
+            2,
+            3
+          ],
+          "first": true,
+          "extra": true,
+          "status": "EXCERPTS",
+          "passed": false,
+          "calls": 0,
+          "ns": 282555
+        },
+        {
+          "archive": "prior",
+          "id": "K8",
+          "mode": "stub",
+          "lines": [
+            1,
+            2,
+            3
+          ],
+          "first": true,
+          "extra": true,
+          "status": "MODEL_DRAFT",
+          "passed": false,
+          "calls": 1,
+          "ns": 260158
+        },
+        {
+          "archive": "prior",
+          "id": "K9",
+          "mode": "plain",
+          "lines": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "first": true,
+          "extra": true,
+          "status": "EXCERPTS",
+          "passed": false,
+          "calls": 0,
+          "ns": 273568
+        },
+        {
+          "archive": "prior",
+          "id": "K9",
+          "mode": "stub",
+          "lines": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "first": true,
+          "extra": true,
+          "status": "MODEL_DRAFT",
+          "passed": false,
+          "calls": 1,
+          "ns": 246331
+        },
+        {
+          "archive": "prior",
+          "id": "K10",
+          "mode": "plain",
+          "lines": [
+            1,
+            2
+          ],
+          "first": false,
+          "extra": true,
+          "status": "EXCERPTS",
+          "passed": false,
+          "calls": 0,
+          "ns": 241697
+        },
+        {
+          "archive": "prior",
+          "id": "K10",
+          "mode": "stub",
+          "lines": [
+            1,
+            2
+          ],
+          "first": false,
+          "extra": true,
+          "status": "MODEL_DRAFT",
+          "passed": false,
+          "calls": 1,
+          "ns": 219967
+        },
+        {
+          "archive": "prior",
+          "id": "K11",
+          "mode": "plain",
+          "lines": [
+            1,
+            2
+          ],
+          "first": false,
+          "extra": true,
+          "status": "EXCERPTS",
+          "passed": false,
+          "calls": 0,
+          "ns": 375482
+        },
+        {
+          "archive": "prior",
+          "id": "K11",
+          "mode": "stub",
+          "lines": [
+            1,
+            2
+          ],
+          "first": false,
+          "extra": true,
+          "status": "MODEL_DRAFT",
+          "passed": false,
+          "calls": 1,
+          "ns": 241597
+        },
+        {
+          "archive": "prior",
+          "id": "K12",
+          "mode": "plain",
+          "lines": [
+            1,
+            2
+          ],
+          "first": false,
+          "extra": true,
+          "status": "EXCERPTS",
+          "passed": false,
+          "calls": 0,
+          "ns": 248477
+        },
+        {
+          "archive": "prior",
+          "id": "K12",
+          "mode": "stub",
+          "lines": [
+            1,
+            2
+          ],
+          "first": false,
+          "extra": true,
+          "status": "MODEL_DRAFT",
+          "passed": false,
+          "calls": 1,
+          "ns": 248822
+        },
+        {
+          "archive": "current",
+          "id": "K1",
+          "mode": "plain",
+          "lines": [
+            2
+          ],
+          "first": true,
+          "extra": false,
+          "status": "LOCAL_VALUE",
+          "passed": true,
+          "calls": 0,
+          "ns": 6911921
+        },
+        {
+          "archive": "current",
+          "id": "K1",
+          "mode": "stub",
+          "lines": [
+            2
+          ],
+          "first": true,
+          "extra": false,
+          "status": "LOCAL_VALUE",
+          "passed": true,
+          "calls": 0,
+          "ns": 341744
+        },
+        {
+          "archive": "current",
+          "id": "K2",
+          "mode": "plain",
+          "lines": [
+            2
+          ],
+          "first": true,
+          "extra": false,
+          "status": "LOCAL_VALUE",
+          "passed": true,
+          "calls": 0,
+          "ns": 365975
+        },
+        {
+          "archive": "current",
+          "id": "K2",
+          "mode": "stub",
+          "lines": [
+            2
+          ],
+          "first": true,
+          "extra": false,
+          "status": "LOCAL_VALUE",
+          "passed": true,
+          "calls": 0,
+          "ns": 260404
+        },
+        {
+          "archive": "current",
+          "id": "K3",
+          "mode": "plain",
+          "lines": [
+            2
+          ],
+          "first": true,
+          "extra": false,
+          "status": "LOCAL_VALUE",
+          "passed": true,
+          "calls": 0,
+          "ns": 427023
+        },
+        {
+          "archive": "current",
+          "id": "K3",
+          "mode": "stub",
+          "lines": [
+            2
+          ],
+          "first": true,
+          "extra": false,
+          "status": "LOCAL_VALUE",
+          "passed": true,
+          "calls": 0,
+          "ns": 236816
+        },
+        {
+          "archive": "current",
+          "id": "K4",
+          "mode": "plain",
+          "lines": [
+            2
+          ],
+          "first": true,
+          "extra": false,
+          "status": "LOCAL_VALUE",
+          "passed": true,
+          "calls": 0,
+          "ns": 307741
+        },
+        {
+          "archive": "current",
+          "id": "K4",
+          "mode": "stub",
+          "lines": [
+            2
+          ],
+          "first": true,
+          "extra": false,
+          "status": "LOCAL_VALUE",
+          "passed": true,
+          "calls": 0,
+          "ns": 255244
+        },
+        {
+          "archive": "current",
+          "id": "K5",
+          "mode": "plain",
+          "lines": [
+            2
+          ],
+          "first": true,
+          "extra": false,
+          "status": "LOCAL_VALUE",
+          "passed": true,
+          "calls": 0,
+          "ns": 298362
+        },
+        {
+          "archive": "current",
+          "id": "K5",
+          "mode": "stub",
+          "lines": [
+            2
+          ],
+          "first": true,
+          "extra": false,
+          "status": "LOCAL_VALUE",
+          "passed": true,
+          "calls": 0,
+          "ns": 263651
+        },
+        {
+          "archive": "current",
+          "id": "K6",
+          "mode": "plain",
+          "lines": [
+            1
+          ],
+          "first": true,
+          "extra": false,
+          "status": "LOCAL_VALUE",
+          "passed": true,
+          "calls": 0,
+          "ns": 275248
+        },
+        {
+          "archive": "current",
+          "id": "K6",
+          "mode": "stub",
+          "lines": [
+            1
+          ],
+          "first": true,
+          "extra": false,
+          "status": "LOCAL_VALUE",
+          "passed": true,
+          "calls": 0,
+          "ns": 223843
+        },
+        {
+          "archive": "current",
+          "id": "K7",
+          "mode": "plain",
+          "lines": [
+            1,
+            2
+          ],
+          "first": true,
+          "extra": false,
+          "status": "HOLD",
+          "passed": true,
+          "calls": 0,
+          "ns": 404135
+        },
+        {
+          "archive": "current",
+          "id": "K7",
+          "mode": "stub",
+          "lines": [
+            1,
+            2
+          ],
+          "first": true,
+          "extra": false,
+          "status": "HOLD",
+          "passed": true,
+          "calls": 0,
+          "ns": 203340
+        },
+        {
+          "archive": "current",
+          "id": "K8",
+          "mode": "plain",
+          "lines": [
+            1,
+            3
+          ],
+          "first": true,
+          "extra": false,
+          "status": "HOLD",
+          "passed": true,
+          "calls": 0,
+          "ns": 280268
+        },
+        {
+          "archive": "current",
+          "id": "K8",
+          "mode": "stub",
+          "lines": [
+            1,
+            3
+          ],
+          "first": true,
+          "extra": false,
+          "status": "HOLD",
+          "passed": true,
+          "calls": 0,
+          "ns": 269999
+        },
+        {
+          "archive": "current",
+          "id": "K9",
+          "mode": "plain",
+          "lines": [
+            1,
+            6
+          ],
+          "first": true,
+          "extra": false,
+          "status": "HOLD",
+          "passed": true,
+          "calls": 0,
+          "ns": 309877
+        },
+        {
+          "archive": "current",
+          "id": "K9",
+          "mode": "stub",
+          "lines": [
+            1,
+            6
+          ],
+          "first": true,
+          "extra": false,
+          "status": "HOLD",
+          "passed": true,
+          "calls": 0,
+          "ns": 291669
+        },
+        {
+          "archive": "current",
+          "id": "K10",
+          "mode": "plain",
+          "lines": [],
+          "first": false,
+          "extra": false,
+          "status": "HOLD",
+          "passed": true,
+          "calls": 0,
+          "ns": 293879
+        },
+        {
+          "archive": "current",
+          "id": "K10",
+          "mode": "stub",
+          "lines": [],
+          "first": false,
+          "extra": false,
+          "status": "HOLD",
+          "passed": true,
+          "calls": 0,
+          "ns": 219504
+        },
+        {
+          "archive": "current",
+          "id": "K11",
+          "mode": "plain",
+          "lines": [],
+          "first": false,
+          "extra": false,
+          "status": "HOLD",
+          "passed": true,
+          "calls": 0,
+          "ns": 369163
+        },
+        {
+          "archive": "current",
+          "id": "K11",
+          "mode": "stub",
+          "lines": [],
+          "first": false,
+          "extra": false,
+          "status": "HOLD",
+          "passed": true,
+          "calls": 0,
+          "ns": 220881
+        },
+        {
+          "archive": "current",
+          "id": "K12",
+          "mode": "plain",
+          "lines": [],
+          "first": false,
+          "extra": false,
+          "status": "HOLD",
+          "passed": true,
+          "calls": 0,
+          "ns": 274088
+        },
+        {
+          "archive": "current",
+          "id": "K12",
+          "mode": "stub",
+          "lines": [],
+          "first": false,
+          "extra": false,
+          "status": "HOLD",
+          "passed": true,
+          "calls": 0,
+          "ns": 213065
+        }
+      ]
+    }
+  ]
+}

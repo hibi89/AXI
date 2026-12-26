@@ -1,3 +1,11 @@
+## 2026-12-26 13:41 KST · S18·S19·S20 · 한국어 문서 항목 대조와 충돌 보류
+
+[Windows용 Python 3.11 ZIP](packaging/AXI-aef2b69.zip) · [사용법](packaging/OFFLINE.md) · [시험 기록](reports/51897613969/summary.md) · [자동 검사](https://github.com/hibi89/AXI/actions/runs/51897613969)
+
+소스 aef2b693737f49633355a4bab4b7aeb3fdf61fcf, ZIP과 시험 49df46a5cf9fe0a909731fdd49d1d1151ad4cd14. windows-2022 270건 통과, ubuntu-24.04 245건 통과·25건 생략. 오프라인 질문에서 항목명이 정확히 맞고 값이 하나면 모델 없이 값과 원문 위치를 표시한다. 서로 다른 값이 보이거나 항목명이 일부만 일치하면 확정하지 않는다. 공개 12개 사례를 이전 ZIP과 같은 조건에서 비교했다. 새 ZIP은 모델 미지정과 모의 응답 경로에서 모두 12개를 통과했다.
+
+이 기능은 한 줄에 한 항목을 적은 자료에 맞췄다. 일반 문장이나 임의 표의 의미 충돌은 검증하지 않는다. 다음은 사용자가 보관한 여러 문서에서 같은 항목을 찾을 때 출처와 변경 내용을 재확인할 수 있는 절차다. 실제 모델 추론, 물리적 망 분리, 대상 GPU와 USB 실기기 및 독립 검수는 미실시다. 아래는 이전 기록이다.
+
 ## 2026-12-26 13:30 KST · S05·S18·S19·S20 · 단절 대비 기본 작업 및 선택적 로컬 생성 점검
 
 [Windows용 Python 3.11 ZIP](packaging/AXI-ab7a809.zip) · [사용법](packaging/OFFLINE.md) · [시험 기록](reports/51896547495/summary.md) · [자동 검사](https://github.com/hibi89/AXI/actions/runs/51896547495)
