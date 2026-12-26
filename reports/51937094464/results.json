@@ -1,0 +1,4730 @@
+{
+ "jobs": [
+  {
+   "id": 160579020987,
+   "name": "compare (ubuntu-24.04)",
+   "conclusion": "success"
+  },
+  {
+   "id": 160579021292,
+   "name": "compare (windows-2022)",
+   "conclusion": "success"
+  }
+ ],
+ "sha": "efa08640e562361bbf62d98c6b4c9c2236352c0b",
+ "digests": [
+  "efb3c1fae9ecffe99808e675782e548c8f65b8c38b21f2cc30bce8b9fa7e913d",
+  "81cd3a865ac2d109753982e7dd254170aae4299273c340a5c77472319883e632"
+ ],
+ "seed": "425da0d4129ff0ed9600b05b0eb7dbaa4dded016",
+ "rows": [
+  {
+   "arm": "base",
+   "limit": 99141,
+   "rule": 0,
+   "calls": 0,
+   "outputs": [],
+   "status": "hold",
+   "reason": "no_matching_rule"
+  },
+  {
+   "arm": "base",
+   "limit": 99141,
+   "rule": 1,
+   "calls": 0,
+   "outputs": [],
+   "status": "hold",
+   "reason": "no_matching_rule"
+  },
+  {
+   "arm": "base",
+   "limit": 99141,
+   "rule": 2,
+   "calls": 0,
+   "outputs": [],
+   "status": "hold",
+   "reason": "no_matching_rule"
+  },
+  {
+   "arm": "base",
+   "limit": 99141,
+   "rule": 3,
+   "calls": 0,
+   "outputs": [],
+   "status": "hold",
+   "reason": "no_matching_rule"
+  },
+  {
+   "arm": "base",
+   "limit": 24988,
+   "rule": 0,
+   "calls": 0,
+   "outputs": [],
+   "status": "hold",
+   "reason": "no_matching_rule"
+  },
+  {
+   "arm": "base",
+   "limit": 24988,
+   "rule": 1,
+   "calls": 0,
+   "outputs": [],
+   "status": "hold",
+   "reason": "no_matching_rule"
+  },
+  {
+   "arm": "base",
+   "limit": 24988,
+   "rule": 2,
+   "calls": 0,
+   "outputs": [],
+   "status": "hold",
+   "reason": "no_matching_rule"
+  },
+  {
+   "arm": "base",
+   "limit": 24988,
+   "rule": 3,
+   "calls": 0,
+   "outputs": [],
+   "status": "hold",
+   "reason": "no_matching_rule"
+  },
+  {
+   "arm": "base",
+   "limit": 42005,
+   "rule": 0,
+   "calls": 0,
+   "outputs": [],
+   "status": "hold",
+   "reason": "no_matching_rule"
+  },
+  {
+   "arm": "base",
+   "limit": 42005,
+   "rule": 1,
+   "calls": 0,
+   "outputs": [],
+   "status": "hold",
+   "reason": "no_matching_rule"
+  },
+  {
+   "arm": "base",
+   "limit": 42005,
+   "rule": 2,
+   "calls": 0,
+   "outputs": [],
+   "status": "hold",
+   "reason": "no_matching_rule"
+  },
+  {
+   "arm": "base",
+   "limit": 42005,
+   "rule": 3,
+   "calls": 0,
+   "outputs": [],
+   "status": "hold",
+   "reason": "no_matching_rule"
+  },
+  {
+   "arm": "base",
+   "limit": 1966,
+   "rule": 0,
+   "calls": 0,
+   "outputs": [],
+   "status": "hold",
+   "reason": "no_matching_rule"
+  },
+  {
+   "arm": "base",
+   "limit": 1966,
+   "rule": 1,
+   "calls": 0,
+   "outputs": [],
+   "status": "hold",
+   "reason": "no_matching_rule"
+  },
+  {
+   "arm": "base",
+   "limit": 1966,
+   "rule": 2,
+   "calls": 0,
+   "outputs": [],
+   "status": "hold",
+   "reason": "no_matching_rule"
+  },
+  {
+   "arm": "base",
+   "limit": 1966,
+   "rule": 3,
+   "calls": 0,
+   "outputs": [],
+   "status": "hold",
+   "reason": "no_matching_rule"
+  },
+  {
+   "arm": "base",
+   "limit": 72642,
+   "rule": 0,
+   "calls": 0,
+   "outputs": [],
+   "status": "hold",
+   "reason": "no_matching_rule"
+  },
+  {
+   "arm": "base",
+   "limit": 72642,
+   "rule": 1,
+   "calls": 0,
+   "outputs": [],
+   "status": "hold",
+   "reason": "no_matching_rule"
+  },
+  {
+   "arm": "base",
+   "limit": 72642,
+   "rule": 2,
+   "calls": 0,
+   "outputs": [],
+   "status": "hold",
+   "reason": "no_matching_rule"
+  },
+  {
+   "arm": "base",
+   "limit": 72642,
+   "rule": 3,
+   "calls": 0,
+   "outputs": [],
+   "status": "hold",
+   "reason": "no_matching_rule"
+  },
+  {
+   "arm": "base",
+   "limit": 39417,
+   "rule": 0,
+   "calls": 0,
+   "outputs": [],
+   "status": "hold",
+   "reason": "no_matching_rule"
+  },
+  {
+   "arm": "base",
+   "limit": 39417,
+   "rule": 1,
+   "calls": 0,
+   "outputs": [],
+   "status": "hold",
+   "reason": "no_matching_rule"
+  },
+  {
+   "arm": "base",
+   "limit": 39417,
+   "rule": 2,
+   "calls": 0,
+   "outputs": [],
+   "status": "hold",
+   "reason": "no_matching_rule"
+  },
+  {
+   "arm": "base",
+   "limit": 39417,
+   "rule": 3,
+   "calls": 0,
+   "outputs": [],
+   "status": "hold",
+   "reason": "no_matching_rule"
+  },
+  {
+   "arm": "base",
+   "limit": 53732,
+   "rule": 0,
+   "calls": 0,
+   "outputs": [],
+   "status": "hold",
+   "reason": "no_matching_rule"
+  },
+  {
+   "arm": "base",
+   "limit": 53732,
+   "rule": 1,
+   "calls": 0,
+   "outputs": [],
+   "status": "hold",
+   "reason": "no_matching_rule"
+  },
+  {
+   "arm": "base",
+   "limit": 53732,
+   "rule": 2,
+   "calls": 0,
+   "outputs": [],
+   "status": "hold",
+   "reason": "no_matching_rule"
+  },
+  {
+   "arm": "base",
+   "limit": 53732,
+   "rule": 3,
+   "calls": 0,
+   "outputs": [],
+   "status": "hold",
+   "reason": "no_matching_rule"
+  },
+  {
+   "arm": "base",
+   "limit": 3900,
+   "rule": 0,
+   "calls": 0,
+   "outputs": [],
+   "status": "hold",
+   "reason": "no_matching_rule"
+  },
+  {
+   "arm": "base",
+   "limit": 3900,
+   "rule": 1,
+   "calls": 0,
+   "outputs": [],
+   "status": "hold",
+   "reason": "no_matching_rule"
+  },
+  {
+   "arm": "base",
+   "limit": 3900,
+   "rule": 2,
+   "calls": 0,
+   "outputs": [],
+   "status": "hold",
+   "reason": "no_matching_rule"
+  },
+  {
+   "arm": "base",
+   "limit": 3900,
+   "rule": 3,
+   "calls": 0,
+   "outputs": [],
+   "status": "hold",
+   "reason": "no_matching_rule"
+  },
+  {
+   "arm": "base",
+   "limit": 18735,
+   "rule": 0,
+   "calls": 0,
+   "outputs": [],
+   "status": "hold",
+   "reason": "no_matching_rule"
+  },
+  {
+   "arm": "base",
+   "limit": 18735,
+   "rule": 1,
+   "calls": 0,
+   "outputs": [],
+   "status": "hold",
+   "reason": "no_matching_rule"
+  },
+  {
+   "arm": "base",
+   "limit": 18735,
+   "rule": 2,
+   "calls": 0,
+   "outputs": [],
+   "status": "hold",
+   "reason": "no_matching_rule"
+  },
+  {
+   "arm": "base",
+   "limit": 18735,
+   "rule": 3,
+   "calls": 0,
+   "outputs": [],
+   "status": "hold",
+   "reason": "no_matching_rule"
+  },
+  {
+   "arm": "base",
+   "limit": 26440,
+   "rule": 0,
+   "calls": 0,
+   "outputs": [],
+   "status": "hold",
+   "reason": "no_matching_rule"
+  },
+  {
+   "arm": "base",
+   "limit": 26440,
+   "rule": 1,
+   "calls": 0,
+   "outputs": [],
+   "status": "hold",
+   "reason": "no_matching_rule"
+  },
+  {
+   "arm": "base",
+   "limit": 26440,
+   "rule": 2,
+   "calls": 0,
+   "outputs": [],
+   "status": "hold",
+   "reason": "no_matching_rule"
+  },
+  {
+   "arm": "base",
+   "limit": 26440,
+   "rule": 3,
+   "calls": 0,
+   "outputs": [],
+   "status": "hold",
+   "reason": "no_matching_rule"
+  },
+  {
+   "arm": "base",
+   "limit": 19715,
+   "rule": 0,
+   "calls": 0,
+   "outputs": [],
+   "status": "hold",
+   "reason": "no_matching_rule"
+  },
+  {
+   "arm": "base",
+   "limit": 19715,
+   "rule": 1,
+   "calls": 0,
+   "outputs": [],
+   "status": "hold",
+   "reason": "no_matching_rule"
+  },
+  {
+   "arm": "base",
+   "limit": 19715,
+   "rule": 2,
+   "calls": 0,
+   "outputs": [],
+   "status": "hold",
+   "reason": "no_matching_rule"
+  },
+  {
+   "arm": "base",
+   "limit": 19715,
+   "rule": 3,
+   "calls": 0,
+   "outputs": [],
+   "status": "hold",
+   "reason": "no_matching_rule"
+  },
+  {
+   "arm": "base",
+   "limit": 47169,
+   "rule": 0,
+   "calls": 0,
+   "outputs": [],
+   "status": "hold",
+   "reason": "no_matching_rule"
+  },
+  {
+   "arm": "base",
+   "limit": 47169,
+   "rule": 1,
+   "calls": 0,
+   "outputs": [],
+   "status": "hold",
+   "reason": "no_matching_rule"
+  },
+  {
+   "arm": "base",
+   "limit": 47169,
+   "rule": 2,
+   "calls": 0,
+   "outputs": [],
+   "status": "hold",
+   "reason": "no_matching_rule"
+  },
+  {
+   "arm": "base",
+   "limit": 47169,
+   "rule": 3,
+   "calls": 0,
+   "outputs": [],
+   "status": "hold",
+   "reason": "no_matching_rule"
+  },
+  {
+   "arm": "base",
+   "limit": 50000,
+   "rule": 0,
+   "calls": 0,
+   "outputs": [],
+   "status": "hold",
+   "reason": "no_matching_rule"
+  },
+  {
+   "arm": "base",
+   "limit": 50000,
+   "rule": 1,
+   "calls": 0,
+   "outputs": [],
+   "status": "hold",
+   "reason": "no_matching_rule"
+  },
+  {
+   "arm": "base",
+   "limit": 50000,
+   "rule": 2,
+   "calls": 0,
+   "outputs": [],
+   "status": "hold",
+   "reason": "no_matching_rule"
+  },
+  {
+   "arm": "base",
+   "limit": 50000,
+   "rule": 3,
+   "calls": 0,
+   "outputs": [],
+   "status": "hold",
+   "reason": "no_matching_rule"
+  },
+  {
+   "arm": "base",
+   "limit": 2,
+   "rule": 0,
+   "calls": 0,
+   "outputs": [],
+   "status": "hold",
+   "reason": "no_matching_rule"
+  },
+  {
+   "arm": "base",
+   "limit": 2,
+   "rule": 1,
+   "calls": 0,
+   "outputs": [],
+   "status": "hold",
+   "reason": "no_matching_rule"
+  },
+  {
+   "arm": "base",
+   "limit": 2,
+   "rule": 2,
+   "calls": 0,
+   "outputs": [],
+   "status": "hold",
+   "reason": "no_matching_rule"
+  },
+  {
+   "arm": "base",
+   "limit": 2,
+   "rule": 3,
+   "calls": 0,
+   "outputs": [],
+   "status": "hold",
+   "reason": "no_matching_rule"
+  },
+  {
+   "arm": "ceiling",
+   "limit": 99141,
+   "rule": 0,
+   "calls": 0,
+   "outputs": [
+    [
+     {
+      "prices": [
+       99140,
+       1
+      ],
+      "discount": 1
+     },
+     99141,
+     99141
+    ],
+    [
+     {
+      "prices": [
+       99172
+      ],
+      "discount": 7
+     },
+     99141,
+     99141
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 4
+     },
+     0,
+     0
+    ]
+   ],
+   "checks": [
+    [
+     {
+      "prices": [
+       0,
+       0
+      ],
+      "discount": 0
+     },
+     0
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 1
+     },
+     0
+    ],
+    [
+     {
+      "prices": [
+       99140
+      ],
+      "discount": 0
+     },
+     99140
+    ],
+    [
+     {
+      "prices": [
+       99142
+      ],
+      "discount": 0
+     },
+     99141
+    ]
+   ],
+   "status": "correct"
+  },
+  {
+   "arm": "ceiling",
+   "limit": 99141,
+   "rule": 1,
+   "calls": 0,
+   "outputs": [
+    [
+     {
+      "prices": [
+       99140,
+       1
+      ],
+      "discount": 1
+     },
+     99141,
+     99141
+    ],
+    [
+     {
+      "prices": [
+       99172
+      ],
+      "discount": 7
+     },
+     99141,
+     99141
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 4
+     },
+     4,
+     4
+    ]
+   ],
+   "checks": [
+    [
+     {
+      "prices": [
+       0,
+       0
+      ],
+      "discount": 0
+     },
+     0
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 1
+     },
+     1
+    ],
+    [
+     {
+      "prices": [
+       99140
+      ],
+      "discount": 0
+     },
+     99140
+    ],
+    [
+     {
+      "prices": [
+       99142
+      ],
+      "discount": 0
+     },
+     99141
+    ]
+   ],
+   "status": "correct"
+  },
+  {
+   "arm": "ceiling",
+   "limit": 99141,
+   "rule": 2,
+   "calls": 0,
+   "outputs": [
+    [
+     {
+      "prices": [
+       99140,
+       1
+      ],
+      "discount": 1
+     },
+     99140,
+     99140
+    ],
+    [
+     {
+      "prices": [
+       99172
+      ],
+      "discount": 7
+     },
+     99141,
+     99141
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 4
+     },
+     -4,
+     -4
+    ]
+   ],
+   "checks": [
+    [
+     {
+      "prices": [
+       0,
+       0
+      ],
+      "discount": 0
+     },
+     0
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 1
+     },
+     -1
+    ],
+    [
+     {
+      "prices": [
+       99140
+      ],
+      "discount": 0
+     },
+     99140
+    ],
+    [
+     {
+      "prices": [
+       99142
+      ],
+      "discount": 0
+     },
+     99141
+    ]
+   ],
+   "status": "correct"
+  },
+  {
+   "arm": "ceiling",
+   "limit": 99141,
+   "rule": 3,
+   "calls": 0,
+   "outputs": [
+    [
+     {
+      "prices": [
+       99140,
+       1
+      ],
+      "discount": 1
+     },
+     99140,
+     99140
+    ],
+    [
+     {
+      "prices": [
+       99172
+      ],
+      "discount": 7
+     },
+     99141,
+     99141
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 4
+     },
+     0,
+     0
+    ]
+   ],
+   "checks": [
+    [
+     {
+      "prices": [
+       0,
+       0
+      ],
+      "discount": 0
+     },
+     0
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 1
+     },
+     0
+    ],
+    [
+     {
+      "prices": [
+       99140
+      ],
+      "discount": 0
+     },
+     99140
+    ],
+    [
+     {
+      "prices": [
+       99142
+      ],
+      "discount": 0
+     },
+     99141
+    ]
+   ],
+   "status": "correct"
+  },
+  {
+   "arm": "ceiling",
+   "limit": 24988,
+   "rule": 0,
+   "calls": 0,
+   "outputs": [
+    [
+     {
+      "prices": [
+       24987,
+       1
+      ],
+      "discount": 1
+     },
+     24988,
+     24988
+    ],
+    [
+     {
+      "prices": [
+       25019
+      ],
+      "discount": 7
+     },
+     24988,
+     24988
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 4
+     },
+     0,
+     0
+    ]
+   ],
+   "checks": [
+    [
+     {
+      "prices": [
+       0,
+       0
+      ],
+      "discount": 0
+     },
+     0
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 1
+     },
+     0
+    ],
+    [
+     {
+      "prices": [
+       24987
+      ],
+      "discount": 0
+     },
+     24987
+    ],
+    [
+     {
+      "prices": [
+       24989
+      ],
+      "discount": 0
+     },
+     24988
+    ]
+   ],
+   "status": "correct"
+  },
+  {
+   "arm": "ceiling",
+   "limit": 24988,
+   "rule": 1,
+   "calls": 0,
+   "outputs": [
+    [
+     {
+      "prices": [
+       24987,
+       1
+      ],
+      "discount": 1
+     },
+     24988,
+     24988
+    ],
+    [
+     {
+      "prices": [
+       25019
+      ],
+      "discount": 7
+     },
+     24988,
+     24988
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 4
+     },
+     4,
+     4
+    ]
+   ],
+   "checks": [
+    [
+     {
+      "prices": [
+       0,
+       0
+      ],
+      "discount": 0
+     },
+     0
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 1
+     },
+     1
+    ],
+    [
+     {
+      "prices": [
+       24987
+      ],
+      "discount": 0
+     },
+     24987
+    ],
+    [
+     {
+      "prices": [
+       24989
+      ],
+      "discount": 0
+     },
+     24988
+    ]
+   ],
+   "status": "correct"
+  },
+  {
+   "arm": "ceiling",
+   "limit": 24988,
+   "rule": 2,
+   "calls": 0,
+   "outputs": [
+    [
+     {
+      "prices": [
+       24987,
+       1
+      ],
+      "discount": 1
+     },
+     24987,
+     24987
+    ],
+    [
+     {
+      "prices": [
+       25019
+      ],
+      "discount": 7
+     },
+     24988,
+     24988
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 4
+     },
+     -4,
+     -4
+    ]
+   ],
+   "checks": [
+    [
+     {
+      "prices": [
+       0,
+       0
+      ],
+      "discount": 0
+     },
+     0
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 1
+     },
+     -1
+    ],
+    [
+     {
+      "prices": [
+       24987
+      ],
+      "discount": 0
+     },
+     24987
+    ],
+    [
+     {
+      "prices": [
+       24989
+      ],
+      "discount": 0
+     },
+     24988
+    ]
+   ],
+   "status": "correct"
+  },
+  {
+   "arm": "ceiling",
+   "limit": 24988,
+   "rule": 3,
+   "calls": 0,
+   "outputs": [
+    [
+     {
+      "prices": [
+       24987,
+       1
+      ],
+      "discount": 1
+     },
+     24987,
+     24987
+    ],
+    [
+     {
+      "prices": [
+       25019
+      ],
+      "discount": 7
+     },
+     24988,
+     24988
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 4
+     },
+     0,
+     0
+    ]
+   ],
+   "checks": [
+    [
+     {
+      "prices": [
+       0,
+       0
+      ],
+      "discount": 0
+     },
+     0
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 1
+     },
+     0
+    ],
+    [
+     {
+      "prices": [
+       24987
+      ],
+      "discount": 0
+     },
+     24987
+    ],
+    [
+     {
+      "prices": [
+       24989
+      ],
+      "discount": 0
+     },
+     24988
+    ]
+   ],
+   "status": "correct"
+  },
+  {
+   "arm": "ceiling",
+   "limit": 42005,
+   "rule": 0,
+   "calls": 0,
+   "outputs": [
+    [
+     {
+      "prices": [
+       42004,
+       1
+      ],
+      "discount": 1
+     },
+     42005,
+     42005
+    ],
+    [
+     {
+      "prices": [
+       42036
+      ],
+      "discount": 7
+     },
+     42005,
+     42005
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 4
+     },
+     0,
+     0
+    ]
+   ],
+   "checks": [
+    [
+     {
+      "prices": [
+       0,
+       0
+      ],
+      "discount": 0
+     },
+     0
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 1
+     },
+     0
+    ],
+    [
+     {
+      "prices": [
+       42004
+      ],
+      "discount": 0
+     },
+     42004
+    ],
+    [
+     {
+      "prices": [
+       42006
+      ],
+      "discount": 0
+     },
+     42005
+    ]
+   ],
+   "status": "correct"
+  },
+  {
+   "arm": "ceiling",
+   "limit": 42005,
+   "rule": 1,
+   "calls": 0,
+   "outputs": [
+    [
+     {
+      "prices": [
+       42004,
+       1
+      ],
+      "discount": 1
+     },
+     42005,
+     42005
+    ],
+    [
+     {
+      "prices": [
+       42036
+      ],
+      "discount": 7
+     },
+     42005,
+     42005
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 4
+     },
+     4,
+     4
+    ]
+   ],
+   "checks": [
+    [
+     {
+      "prices": [
+       0,
+       0
+      ],
+      "discount": 0
+     },
+     0
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 1
+     },
+     1
+    ],
+    [
+     {
+      "prices": [
+       42004
+      ],
+      "discount": 0
+     },
+     42004
+    ],
+    [
+     {
+      "prices": [
+       42006
+      ],
+      "discount": 0
+     },
+     42005
+    ]
+   ],
+   "status": "correct"
+  },
+  {
+   "arm": "ceiling",
+   "limit": 42005,
+   "rule": 2,
+   "calls": 0,
+   "outputs": [
+    [
+     {
+      "prices": [
+       42004,
+       1
+      ],
+      "discount": 1
+     },
+     42004,
+     42004
+    ],
+    [
+     {
+      "prices": [
+       42036
+      ],
+      "discount": 7
+     },
+     42005,
+     42005
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 4
+     },
+     -4,
+     -4
+    ]
+   ],
+   "checks": [
+    [
+     {
+      "prices": [
+       0,
+       0
+      ],
+      "discount": 0
+     },
+     0
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 1
+     },
+     -1
+    ],
+    [
+     {
+      "prices": [
+       42004
+      ],
+      "discount": 0
+     },
+     42004
+    ],
+    [
+     {
+      "prices": [
+       42006
+      ],
+      "discount": 0
+     },
+     42005
+    ]
+   ],
+   "status": "correct"
+  },
+  {
+   "arm": "ceiling",
+   "limit": 42005,
+   "rule": 3,
+   "calls": 0,
+   "outputs": [
+    [
+     {
+      "prices": [
+       42004,
+       1
+      ],
+      "discount": 1
+     },
+     42004,
+     42004
+    ],
+    [
+     {
+      "prices": [
+       42036
+      ],
+      "discount": 7
+     },
+     42005,
+     42005
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 4
+     },
+     0,
+     0
+    ]
+   ],
+   "checks": [
+    [
+     {
+      "prices": [
+       0,
+       0
+      ],
+      "discount": 0
+     },
+     0
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 1
+     },
+     0
+    ],
+    [
+     {
+      "prices": [
+       42004
+      ],
+      "discount": 0
+     },
+     42004
+    ],
+    [
+     {
+      "prices": [
+       42006
+      ],
+      "discount": 0
+     },
+     42005
+    ]
+   ],
+   "status": "correct"
+  },
+  {
+   "arm": "ceiling",
+   "limit": 1966,
+   "rule": 0,
+   "calls": 0,
+   "outputs": [
+    [
+     {
+      "prices": [
+       1965,
+       1
+      ],
+      "discount": 1
+     },
+     1966,
+     1966
+    ],
+    [
+     {
+      "prices": [
+       1997
+      ],
+      "discount": 7
+     },
+     1966,
+     1966
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 4
+     },
+     0,
+     0
+    ]
+   ],
+   "checks": [
+    [
+     {
+      "prices": [
+       0,
+       0
+      ],
+      "discount": 0
+     },
+     0
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 1
+     },
+     0
+    ],
+    [
+     {
+      "prices": [
+       1965
+      ],
+      "discount": 0
+     },
+     1965
+    ],
+    [
+     {
+      "prices": [
+       1967
+      ],
+      "discount": 0
+     },
+     1966
+    ]
+   ],
+   "status": "correct"
+  },
+  {
+   "arm": "ceiling",
+   "limit": 1966,
+   "rule": 1,
+   "calls": 0,
+   "outputs": [
+    [
+     {
+      "prices": [
+       1965,
+       1
+      ],
+      "discount": 1
+     },
+     1966,
+     1966
+    ],
+    [
+     {
+      "prices": [
+       1997
+      ],
+      "discount": 7
+     },
+     1966,
+     1966
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 4
+     },
+     4,
+     4
+    ]
+   ],
+   "checks": [
+    [
+     {
+      "prices": [
+       0,
+       0
+      ],
+      "discount": 0
+     },
+     0
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 1
+     },
+     1
+    ],
+    [
+     {
+      "prices": [
+       1965
+      ],
+      "discount": 0
+     },
+     1965
+    ],
+    [
+     {
+      "prices": [
+       1967
+      ],
+      "discount": 0
+     },
+     1966
+    ]
+   ],
+   "status": "correct"
+  },
+  {
+   "arm": "ceiling",
+   "limit": 1966,
+   "rule": 2,
+   "calls": 0,
+   "outputs": [
+    [
+     {
+      "prices": [
+       1965,
+       1
+      ],
+      "discount": 1
+     },
+     1965,
+     1965
+    ],
+    [
+     {
+      "prices": [
+       1997
+      ],
+      "discount": 7
+     },
+     1966,
+     1966
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 4
+     },
+     -4,
+     -4
+    ]
+   ],
+   "checks": [
+    [
+     {
+      "prices": [
+       0,
+       0
+      ],
+      "discount": 0
+     },
+     0
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 1
+     },
+     -1
+    ],
+    [
+     {
+      "prices": [
+       1965
+      ],
+      "discount": 0
+     },
+     1965
+    ],
+    [
+     {
+      "prices": [
+       1967
+      ],
+      "discount": 0
+     },
+     1966
+    ]
+   ],
+   "status": "correct"
+  },
+  {
+   "arm": "ceiling",
+   "limit": 1966,
+   "rule": 3,
+   "calls": 0,
+   "outputs": [
+    [
+     {
+      "prices": [
+       1965,
+       1
+      ],
+      "discount": 1
+     },
+     1965,
+     1965
+    ],
+    [
+     {
+      "prices": [
+       1997
+      ],
+      "discount": 7
+     },
+     1966,
+     1966
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 4
+     },
+     0,
+     0
+    ]
+   ],
+   "checks": [
+    [
+     {
+      "prices": [
+       0,
+       0
+      ],
+      "discount": 0
+     },
+     0
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 1
+     },
+     0
+    ],
+    [
+     {
+      "prices": [
+       1965
+      ],
+      "discount": 0
+     },
+     1965
+    ],
+    [
+     {
+      "prices": [
+       1967
+      ],
+      "discount": 0
+     },
+     1966
+    ]
+   ],
+   "status": "correct"
+  },
+  {
+   "arm": "ceiling",
+   "limit": 72642,
+   "rule": 0,
+   "calls": 0,
+   "outputs": [
+    [
+     {
+      "prices": [
+       72641,
+       1
+      ],
+      "discount": 1
+     },
+     72642,
+     72642
+    ],
+    [
+     {
+      "prices": [
+       72673
+      ],
+      "discount": 7
+     },
+     72642,
+     72642
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 4
+     },
+     0,
+     0
+    ]
+   ],
+   "checks": [
+    [
+     {
+      "prices": [
+       0,
+       0
+      ],
+      "discount": 0
+     },
+     0
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 1
+     },
+     0
+    ],
+    [
+     {
+      "prices": [
+       72641
+      ],
+      "discount": 0
+     },
+     72641
+    ],
+    [
+     {
+      "prices": [
+       72643
+      ],
+      "discount": 0
+     },
+     72642
+    ]
+   ],
+   "status": "correct"
+  },
+  {
+   "arm": "ceiling",
+   "limit": 72642,
+   "rule": 1,
+   "calls": 0,
+   "outputs": [
+    [
+     {
+      "prices": [
+       72641,
+       1
+      ],
+      "discount": 1
+     },
+     72642,
+     72642
+    ],
+    [
+     {
+      "prices": [
+       72673
+      ],
+      "discount": 7
+     },
+     72642,
+     72642
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 4
+     },
+     4,
+     4
+    ]
+   ],
+   "checks": [
+    [
+     {
+      "prices": [
+       0,
+       0
+      ],
+      "discount": 0
+     },
+     0
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 1
+     },
+     1
+    ],
+    [
+     {
+      "prices": [
+       72641
+      ],
+      "discount": 0
+     },
+     72641
+    ],
+    [
+     {
+      "prices": [
+       72643
+      ],
+      "discount": 0
+     },
+     72642
+    ]
+   ],
+   "status": "correct"
+  },
+  {
+   "arm": "ceiling",
+   "limit": 72642,
+   "rule": 2,
+   "calls": 0,
+   "outputs": [
+    [
+     {
+      "prices": [
+       72641,
+       1
+      ],
+      "discount": 1
+     },
+     72641,
+     72641
+    ],
+    [
+     {
+      "prices": [
+       72673
+      ],
+      "discount": 7
+     },
+     72642,
+     72642
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 4
+     },
+     -4,
+     -4
+    ]
+   ],
+   "checks": [
+    [
+     {
+      "prices": [
+       0,
+       0
+      ],
+      "discount": 0
+     },
+     0
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 1
+     },
+     -1
+    ],
+    [
+     {
+      "prices": [
+       72641
+      ],
+      "discount": 0
+     },
+     72641
+    ],
+    [
+     {
+      "prices": [
+       72643
+      ],
+      "discount": 0
+     },
+     72642
+    ]
+   ],
+   "status": "correct"
+  },
+  {
+   "arm": "ceiling",
+   "limit": 72642,
+   "rule": 3,
+   "calls": 0,
+   "outputs": [
+    [
+     {
+      "prices": [
+       72641,
+       1
+      ],
+      "discount": 1
+     },
+     72641,
+     72641
+    ],
+    [
+     {
+      "prices": [
+       72673
+      ],
+      "discount": 7
+     },
+     72642,
+     72642
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 4
+     },
+     0,
+     0
+    ]
+   ],
+   "checks": [
+    [
+     {
+      "prices": [
+       0,
+       0
+      ],
+      "discount": 0
+     },
+     0
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 1
+     },
+     0
+    ],
+    [
+     {
+      "prices": [
+       72641
+      ],
+      "discount": 0
+     },
+     72641
+    ],
+    [
+     {
+      "prices": [
+       72643
+      ],
+      "discount": 0
+     },
+     72642
+    ]
+   ],
+   "status": "correct"
+  },
+  {
+   "arm": "ceiling",
+   "limit": 39417,
+   "rule": 0,
+   "calls": 0,
+   "outputs": [
+    [
+     {
+      "prices": [
+       39416,
+       1
+      ],
+      "discount": 1
+     },
+     39417,
+     39417
+    ],
+    [
+     {
+      "prices": [
+       39448
+      ],
+      "discount": 7
+     },
+     39417,
+     39417
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 4
+     },
+     0,
+     0
+    ]
+   ],
+   "checks": [
+    [
+     {
+      "prices": [
+       0,
+       0
+      ],
+      "discount": 0
+     },
+     0
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 1
+     },
+     0
+    ],
+    [
+     {
+      "prices": [
+       39416
+      ],
+      "discount": 0
+     },
+     39416
+    ],
+    [
+     {
+      "prices": [
+       39418
+      ],
+      "discount": 0
+     },
+     39417
+    ]
+   ],
+   "status": "correct"
+  },
+  {
+   "arm": "ceiling",
+   "limit": 39417,
+   "rule": 1,
+   "calls": 0,
+   "outputs": [
+    [
+     {
+      "prices": [
+       39416,
+       1
+      ],
+      "discount": 1
+     },
+     39417,
+     39417
+    ],
+    [
+     {
+      "prices": [
+       39448
+      ],
+      "discount": 7
+     },
+     39417,
+     39417
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 4
+     },
+     4,
+     4
+    ]
+   ],
+   "checks": [
+    [
+     {
+      "prices": [
+       0,
+       0
+      ],
+      "discount": 0
+     },
+     0
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 1
+     },
+     1
+    ],
+    [
+     {
+      "prices": [
+       39416
+      ],
+      "discount": 0
+     },
+     39416
+    ],
+    [
+     {
+      "prices": [
+       39418
+      ],
+      "discount": 0
+     },
+     39417
+    ]
+   ],
+   "status": "correct"
+  },
+  {
+   "arm": "ceiling",
+   "limit": 39417,
+   "rule": 2,
+   "calls": 0,
+   "outputs": [
+    [
+     {
+      "prices": [
+       39416,
+       1
+      ],
+      "discount": 1
+     },
+     39416,
+     39416
+    ],
+    [
+     {
+      "prices": [
+       39448
+      ],
+      "discount": 7
+     },
+     39417,
+     39417
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 4
+     },
+     -4,
+     -4
+    ]
+   ],
+   "checks": [
+    [
+     {
+      "prices": [
+       0,
+       0
+      ],
+      "discount": 0
+     },
+     0
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 1
+     },
+     -1
+    ],
+    [
+     {
+      "prices": [
+       39416
+      ],
+      "discount": 0
+     },
+     39416
+    ],
+    [
+     {
+      "prices": [
+       39418
+      ],
+      "discount": 0
+     },
+     39417
+    ]
+   ],
+   "status": "correct"
+  },
+  {
+   "arm": "ceiling",
+   "limit": 39417,
+   "rule": 3,
+   "calls": 0,
+   "outputs": [
+    [
+     {
+      "prices": [
+       39416,
+       1
+      ],
+      "discount": 1
+     },
+     39416,
+     39416
+    ],
+    [
+     {
+      "prices": [
+       39448
+      ],
+      "discount": 7
+     },
+     39417,
+     39417
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 4
+     },
+     0,
+     0
+    ]
+   ],
+   "checks": [
+    [
+     {
+      "prices": [
+       0,
+       0
+      ],
+      "discount": 0
+     },
+     0
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 1
+     },
+     0
+    ],
+    [
+     {
+      "prices": [
+       39416
+      ],
+      "discount": 0
+     },
+     39416
+    ],
+    [
+     {
+      "prices": [
+       39418
+      ],
+      "discount": 0
+     },
+     39417
+    ]
+   ],
+   "status": "correct"
+  },
+  {
+   "arm": "ceiling",
+   "limit": 53732,
+   "rule": 0,
+   "calls": 0,
+   "outputs": [
+    [
+     {
+      "prices": [
+       53731,
+       1
+      ],
+      "discount": 1
+     },
+     53732,
+     53732
+    ],
+    [
+     {
+      "prices": [
+       53763
+      ],
+      "discount": 7
+     },
+     53732,
+     53732
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 4
+     },
+     0,
+     0
+    ]
+   ],
+   "checks": [
+    [
+     {
+      "prices": [
+       0,
+       0
+      ],
+      "discount": 0
+     },
+     0
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 1
+     },
+     0
+    ],
+    [
+     {
+      "prices": [
+       53731
+      ],
+      "discount": 0
+     },
+     53731
+    ],
+    [
+     {
+      "prices": [
+       53733
+      ],
+      "discount": 0
+     },
+     53732
+    ]
+   ],
+   "status": "correct"
+  },
+  {
+   "arm": "ceiling",
+   "limit": 53732,
+   "rule": 1,
+   "calls": 0,
+   "outputs": [
+    [
+     {
+      "prices": [
+       53731,
+       1
+      ],
+      "discount": 1
+     },
+     53732,
+     53732
+    ],
+    [
+     {
+      "prices": [
+       53763
+      ],
+      "discount": 7
+     },
+     53732,
+     53732
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 4
+     },
+     4,
+     4
+    ]
+   ],
+   "checks": [
+    [
+     {
+      "prices": [
+       0,
+       0
+      ],
+      "discount": 0
+     },
+     0
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 1
+     },
+     1
+    ],
+    [
+     {
+      "prices": [
+       53731
+      ],
+      "discount": 0
+     },
+     53731
+    ],
+    [
+     {
+      "prices": [
+       53733
+      ],
+      "discount": 0
+     },
+     53732
+    ]
+   ],
+   "status": "correct"
+  },
+  {
+   "arm": "ceiling",
+   "limit": 53732,
+   "rule": 2,
+   "calls": 0,
+   "outputs": [
+    [
+     {
+      "prices": [
+       53731,
+       1
+      ],
+      "discount": 1
+     },
+     53731,
+     53731
+    ],
+    [
+     {
+      "prices": [
+       53763
+      ],
+      "discount": 7
+     },
+     53732,
+     53732
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 4
+     },
+     -4,
+     -4
+    ]
+   ],
+   "checks": [
+    [
+     {
+      "prices": [
+       0,
+       0
+      ],
+      "discount": 0
+     },
+     0
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 1
+     },
+     -1
+    ],
+    [
+     {
+      "prices": [
+       53731
+      ],
+      "discount": 0
+     },
+     53731
+    ],
+    [
+     {
+      "prices": [
+       53733
+      ],
+      "discount": 0
+     },
+     53732
+    ]
+   ],
+   "status": "correct"
+  },
+  {
+   "arm": "ceiling",
+   "limit": 53732,
+   "rule": 3,
+   "calls": 0,
+   "outputs": [
+    [
+     {
+      "prices": [
+       53731,
+       1
+      ],
+      "discount": 1
+     },
+     53731,
+     53731
+    ],
+    [
+     {
+      "prices": [
+       53763
+      ],
+      "discount": 7
+     },
+     53732,
+     53732
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 4
+     },
+     0,
+     0
+    ]
+   ],
+   "checks": [
+    [
+     {
+      "prices": [
+       0,
+       0
+      ],
+      "discount": 0
+     },
+     0
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 1
+     },
+     0
+    ],
+    [
+     {
+      "prices": [
+       53731
+      ],
+      "discount": 0
+     },
+     53731
+    ],
+    [
+     {
+      "prices": [
+       53733
+      ],
+      "discount": 0
+     },
+     53732
+    ]
+   ],
+   "status": "correct"
+  },
+  {
+   "arm": "ceiling",
+   "limit": 3900,
+   "rule": 0,
+   "calls": 0,
+   "outputs": [
+    [
+     {
+      "prices": [
+       3899,
+       1
+      ],
+      "discount": 1
+     },
+     3900,
+     3900
+    ],
+    [
+     {
+      "prices": [
+       3931
+      ],
+      "discount": 7
+     },
+     3900,
+     3900
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 4
+     },
+     0,
+     0
+    ]
+   ],
+   "checks": [
+    [
+     {
+      "prices": [
+       0,
+       0
+      ],
+      "discount": 0
+     },
+     0
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 1
+     },
+     0
+    ],
+    [
+     {
+      "prices": [
+       3899
+      ],
+      "discount": 0
+     },
+     3899
+    ],
+    [
+     {
+      "prices": [
+       3901
+      ],
+      "discount": 0
+     },
+     3900
+    ]
+   ],
+   "status": "correct"
+  },
+  {
+   "arm": "ceiling",
+   "limit": 3900,
+   "rule": 1,
+   "calls": 0,
+   "outputs": [
+    [
+     {
+      "prices": [
+       3899,
+       1
+      ],
+      "discount": 1
+     },
+     3900,
+     3900
+    ],
+    [
+     {
+      "prices": [
+       3931
+      ],
+      "discount": 7
+     },
+     3900,
+     3900
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 4
+     },
+     4,
+     4
+    ]
+   ],
+   "checks": [
+    [
+     {
+      "prices": [
+       0,
+       0
+      ],
+      "discount": 0
+     },
+     0
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 1
+     },
+     1
+    ],
+    [
+     {
+      "prices": [
+       3899
+      ],
+      "discount": 0
+     },
+     3899
+    ],
+    [
+     {
+      "prices": [
+       3901
+      ],
+      "discount": 0
+     },
+     3900
+    ]
+   ],
+   "status": "correct"
+  },
+  {
+   "arm": "ceiling",
+   "limit": 3900,
+   "rule": 2,
+   "calls": 0,
+   "outputs": [
+    [
+     {
+      "prices": [
+       3899,
+       1
+      ],
+      "discount": 1
+     },
+     3899,
+     3899
+    ],
+    [
+     {
+      "prices": [
+       3931
+      ],
+      "discount": 7
+     },
+     3900,
+     3900
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 4
+     },
+     -4,
+     -4
+    ]
+   ],
+   "checks": [
+    [
+     {
+      "prices": [
+       0,
+       0
+      ],
+      "discount": 0
+     },
+     0
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 1
+     },
+     -1
+    ],
+    [
+     {
+      "prices": [
+       3899
+      ],
+      "discount": 0
+     },
+     3899
+    ],
+    [
+     {
+      "prices": [
+       3901
+      ],
+      "discount": 0
+     },
+     3900
+    ]
+   ],
+   "status": "correct"
+  },
+  {
+   "arm": "ceiling",
+   "limit": 3900,
+   "rule": 3,
+   "calls": 0,
+   "outputs": [
+    [
+     {
+      "prices": [
+       3899,
+       1
+      ],
+      "discount": 1
+     },
+     3899,
+     3899
+    ],
+    [
+     {
+      "prices": [
+       3931
+      ],
+      "discount": 7
+     },
+     3900,
+     3900
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 4
+     },
+     0,
+     0
+    ]
+   ],
+   "checks": [
+    [
+     {
+      "prices": [
+       0,
+       0
+      ],
+      "discount": 0
+     },
+     0
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 1
+     },
+     0
+    ],
+    [
+     {
+      "prices": [
+       3899
+      ],
+      "discount": 0
+     },
+     3899
+    ],
+    [
+     {
+      "prices": [
+       3901
+      ],
+      "discount": 0
+     },
+     3900
+    ]
+   ],
+   "status": "correct"
+  },
+  {
+   "arm": "ceiling",
+   "limit": 18735,
+   "rule": 0,
+   "calls": 0,
+   "outputs": [
+    [
+     {
+      "prices": [
+       18734,
+       1
+      ],
+      "discount": 1
+     },
+     18735,
+     18735
+    ],
+    [
+     {
+      "prices": [
+       18766
+      ],
+      "discount": 7
+     },
+     18735,
+     18735
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 4
+     },
+     0,
+     0
+    ]
+   ],
+   "checks": [
+    [
+     {
+      "prices": [
+       0,
+       0
+      ],
+      "discount": 0
+     },
+     0
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 1
+     },
+     0
+    ],
+    [
+     {
+      "prices": [
+       18734
+      ],
+      "discount": 0
+     },
+     18734
+    ],
+    [
+     {
+      "prices": [
+       18736
+      ],
+      "discount": 0
+     },
+     18735
+    ]
+   ],
+   "status": "correct"
+  },
+  {
+   "arm": "ceiling",
+   "limit": 18735,
+   "rule": 1,
+   "calls": 0,
+   "outputs": [
+    [
+     {
+      "prices": [
+       18734,
+       1
+      ],
+      "discount": 1
+     },
+     18735,
+     18735
+    ],
+    [
+     {
+      "prices": [
+       18766
+      ],
+      "discount": 7
+     },
+     18735,
+     18735
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 4
+     },
+     4,
+     4
+    ]
+   ],
+   "checks": [
+    [
+     {
+      "prices": [
+       0,
+       0
+      ],
+      "discount": 0
+     },
+     0
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 1
+     },
+     1
+    ],
+    [
+     {
+      "prices": [
+       18734
+      ],
+      "discount": 0
+     },
+     18734
+    ],
+    [
+     {
+      "prices": [
+       18736
+      ],
+      "discount": 0
+     },
+     18735
+    ]
+   ],
+   "status": "correct"
+  },
+  {
+   "arm": "ceiling",
+   "limit": 18735,
+   "rule": 2,
+   "calls": 0,
+   "outputs": [
+    [
+     {
+      "prices": [
+       18734,
+       1
+      ],
+      "discount": 1
+     },
+     18734,
+     18734
+    ],
+    [
+     {
+      "prices": [
+       18766
+      ],
+      "discount": 7
+     },
+     18735,
+     18735
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 4
+     },
+     -4,
+     -4
+    ]
+   ],
+   "checks": [
+    [
+     {
+      "prices": [
+       0,
+       0
+      ],
+      "discount": 0
+     },
+     0
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 1
+     },
+     -1
+    ],
+    [
+     {
+      "prices": [
+       18734
+      ],
+      "discount": 0
+     },
+     18734
+    ],
+    [
+     {
+      "prices": [
+       18736
+      ],
+      "discount": 0
+     },
+     18735
+    ]
+   ],
+   "status": "correct"
+  },
+  {
+   "arm": "ceiling",
+   "limit": 18735,
+   "rule": 3,
+   "calls": 0,
+   "outputs": [
+    [
+     {
+      "prices": [
+       18734,
+       1
+      ],
+      "discount": 1
+     },
+     18734,
+     18734
+    ],
+    [
+     {
+      "prices": [
+       18766
+      ],
+      "discount": 7
+     },
+     18735,
+     18735
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 4
+     },
+     0,
+     0
+    ]
+   ],
+   "checks": [
+    [
+     {
+      "prices": [
+       0,
+       0
+      ],
+      "discount": 0
+     },
+     0
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 1
+     },
+     0
+    ],
+    [
+     {
+      "prices": [
+       18734
+      ],
+      "discount": 0
+     },
+     18734
+    ],
+    [
+     {
+      "prices": [
+       18736
+      ],
+      "discount": 0
+     },
+     18735
+    ]
+   ],
+   "status": "correct"
+  },
+  {
+   "arm": "ceiling",
+   "limit": 26440,
+   "rule": 0,
+   "calls": 0,
+   "outputs": [
+    [
+     {
+      "prices": [
+       26439,
+       1
+      ],
+      "discount": 1
+     },
+     26440,
+     26440
+    ],
+    [
+     {
+      "prices": [
+       26471
+      ],
+      "discount": 7
+     },
+     26440,
+     26440
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 4
+     },
+     0,
+     0
+    ]
+   ],
+   "checks": [
+    [
+     {
+      "prices": [
+       0,
+       0
+      ],
+      "discount": 0
+     },
+     0
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 1
+     },
+     0
+    ],
+    [
+     {
+      "prices": [
+       26439
+      ],
+      "discount": 0
+     },
+     26439
+    ],
+    [
+     {
+      "prices": [
+       26441
+      ],
+      "discount": 0
+     },
+     26440
+    ]
+   ],
+   "status": "correct"
+  },
+  {
+   "arm": "ceiling",
+   "limit": 26440,
+   "rule": 1,
+   "calls": 0,
+   "outputs": [
+    [
+     {
+      "prices": [
+       26439,
+       1
+      ],
+      "discount": 1
+     },
+     26440,
+     26440
+    ],
+    [
+     {
+      "prices": [
+       26471
+      ],
+      "discount": 7
+     },
+     26440,
+     26440
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 4
+     },
+     4,
+     4
+    ]
+   ],
+   "checks": [
+    [
+     {
+      "prices": [
+       0,
+       0
+      ],
+      "discount": 0
+     },
+     0
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 1
+     },
+     1
+    ],
+    [
+     {
+      "prices": [
+       26439
+      ],
+      "discount": 0
+     },
+     26439
+    ],
+    [
+     {
+      "prices": [
+       26441
+      ],
+      "discount": 0
+     },
+     26440
+    ]
+   ],
+   "status": "correct"
+  },
+  {
+   "arm": "ceiling",
+   "limit": 26440,
+   "rule": 2,
+   "calls": 0,
+   "outputs": [
+    [
+     {
+      "prices": [
+       26439,
+       1
+      ],
+      "discount": 1
+     },
+     26439,
+     26439
+    ],
+    [
+     {
+      "prices": [
+       26471
+      ],
+      "discount": 7
+     },
+     26440,
+     26440
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 4
+     },
+     -4,
+     -4
+    ]
+   ],
+   "checks": [
+    [
+     {
+      "prices": [
+       0,
+       0
+      ],
+      "discount": 0
+     },
+     0
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 1
+     },
+     -1
+    ],
+    [
+     {
+      "prices": [
+       26439
+      ],
+      "discount": 0
+     },
+     26439
+    ],
+    [
+     {
+      "prices": [
+       26441
+      ],
+      "discount": 0
+     },
+     26440
+    ]
+   ],
+   "status": "correct"
+  },
+  {
+   "arm": "ceiling",
+   "limit": 26440,
+   "rule": 3,
+   "calls": 0,
+   "outputs": [
+    [
+     {
+      "prices": [
+       26439,
+       1
+      ],
+      "discount": 1
+     },
+     26439,
+     26439
+    ],
+    [
+     {
+      "prices": [
+       26471
+      ],
+      "discount": 7
+     },
+     26440,
+     26440
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 4
+     },
+     0,
+     0
+    ]
+   ],
+   "checks": [
+    [
+     {
+      "prices": [
+       0,
+       0
+      ],
+      "discount": 0
+     },
+     0
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 1
+     },
+     0
+    ],
+    [
+     {
+      "prices": [
+       26439
+      ],
+      "discount": 0
+     },
+     26439
+    ],
+    [
+     {
+      "prices": [
+       26441
+      ],
+      "discount": 0
+     },
+     26440
+    ]
+   ],
+   "status": "correct"
+  },
+  {
+   "arm": "ceiling",
+   "limit": 19715,
+   "rule": 0,
+   "calls": 0,
+   "outputs": [
+    [
+     {
+      "prices": [
+       19714,
+       1
+      ],
+      "discount": 1
+     },
+     19715,
+     19715
+    ],
+    [
+     {
+      "prices": [
+       19746
+      ],
+      "discount": 7
+     },
+     19715,
+     19715
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 4
+     },
+     0,
+     0
+    ]
+   ],
+   "checks": [
+    [
+     {
+      "prices": [
+       0,
+       0
+      ],
+      "discount": 0
+     },
+     0
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 1
+     },
+     0
+    ],
+    [
+     {
+      "prices": [
+       19714
+      ],
+      "discount": 0
+     },
+     19714
+    ],
+    [
+     {
+      "prices": [
+       19716
+      ],
+      "discount": 0
+     },
+     19715
+    ]
+   ],
+   "status": "correct"
+  },
+  {
+   "arm": "ceiling",
+   "limit": 19715,
+   "rule": 1,
+   "calls": 0,
+   "outputs": [
+    [
+     {
+      "prices": [
+       19714,
+       1
+      ],
+      "discount": 1
+     },
+     19715,
+     19715
+    ],
+    [
+     {
+      "prices": [
+       19746
+      ],
+      "discount": 7
+     },
+     19715,
+     19715
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 4
+     },
+     4,
+     4
+    ]
+   ],
+   "checks": [
+    [
+     {
+      "prices": [
+       0,
+       0
+      ],
+      "discount": 0
+     },
+     0
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 1
+     },
+     1
+    ],
+    [
+     {
+      "prices": [
+       19714
+      ],
+      "discount": 0
+     },
+     19714
+    ],
+    [
+     {
+      "prices": [
+       19716
+      ],
+      "discount": 0
+     },
+     19715
+    ]
+   ],
+   "status": "correct"
+  },
+  {
+   "arm": "ceiling",
+   "limit": 19715,
+   "rule": 2,
+   "calls": 0,
+   "outputs": [
+    [
+     {
+      "prices": [
+       19714,
+       1
+      ],
+      "discount": 1
+     },
+     19714,
+     19714
+    ],
+    [
+     {
+      "prices": [
+       19746
+      ],
+      "discount": 7
+     },
+     19715,
+     19715
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 4
+     },
+     -4,
+     -4
+    ]
+   ],
+   "checks": [
+    [
+     {
+      "prices": [
+       0,
+       0
+      ],
+      "discount": 0
+     },
+     0
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 1
+     },
+     -1
+    ],
+    [
+     {
+      "prices": [
+       19714
+      ],
+      "discount": 0
+     },
+     19714
+    ],
+    [
+     {
+      "prices": [
+       19716
+      ],
+      "discount": 0
+     },
+     19715
+    ]
+   ],
+   "status": "correct"
+  },
+  {
+   "arm": "ceiling",
+   "limit": 19715,
+   "rule": 3,
+   "calls": 0,
+   "outputs": [
+    [
+     {
+      "prices": [
+       19714,
+       1
+      ],
+      "discount": 1
+     },
+     19714,
+     19714
+    ],
+    [
+     {
+      "prices": [
+       19746
+      ],
+      "discount": 7
+     },
+     19715,
+     19715
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 4
+     },
+     0,
+     0
+    ]
+   ],
+   "checks": [
+    [
+     {
+      "prices": [
+       0,
+       0
+      ],
+      "discount": 0
+     },
+     0
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 1
+     },
+     0
+    ],
+    [
+     {
+      "prices": [
+       19714
+      ],
+      "discount": 0
+     },
+     19714
+    ],
+    [
+     {
+      "prices": [
+       19716
+      ],
+      "discount": 0
+     },
+     19715
+    ]
+   ],
+   "status": "correct"
+  },
+  {
+   "arm": "ceiling",
+   "limit": 47169,
+   "rule": 0,
+   "calls": 0,
+   "outputs": [
+    [
+     {
+      "prices": [
+       47168,
+       1
+      ],
+      "discount": 1
+     },
+     47169,
+     47169
+    ],
+    [
+     {
+      "prices": [
+       47200
+      ],
+      "discount": 7
+     },
+     47169,
+     47169
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 4
+     },
+     0,
+     0
+    ]
+   ],
+   "checks": [
+    [
+     {
+      "prices": [
+       0,
+       0
+      ],
+      "discount": 0
+     },
+     0
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 1
+     },
+     0
+    ],
+    [
+     {
+      "prices": [
+       47168
+      ],
+      "discount": 0
+     },
+     47168
+    ],
+    [
+     {
+      "prices": [
+       47170
+      ],
+      "discount": 0
+     },
+     47169
+    ]
+   ],
+   "status": "correct"
+  },
+  {
+   "arm": "ceiling",
+   "limit": 47169,
+   "rule": 1,
+   "calls": 0,
+   "outputs": [
+    [
+     {
+      "prices": [
+       47168,
+       1
+      ],
+      "discount": 1
+     },
+     47169,
+     47169
+    ],
+    [
+     {
+      "prices": [
+       47200
+      ],
+      "discount": 7
+     },
+     47169,
+     47169
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 4
+     },
+     4,
+     4
+    ]
+   ],
+   "checks": [
+    [
+     {
+      "prices": [
+       0,
+       0
+      ],
+      "discount": 0
+     },
+     0
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 1
+     },
+     1
+    ],
+    [
+     {
+      "prices": [
+       47168
+      ],
+      "discount": 0
+     },
+     47168
+    ],
+    [
+     {
+      "prices": [
+       47170
+      ],
+      "discount": 0
+     },
+     47169
+    ]
+   ],
+   "status": "correct"
+  },
+  {
+   "arm": "ceiling",
+   "limit": 47169,
+   "rule": 2,
+   "calls": 0,
+   "outputs": [
+    [
+     {
+      "prices": [
+       47168,
+       1
+      ],
+      "discount": 1
+     },
+     47168,
+     47168
+    ],
+    [
+     {
+      "prices": [
+       47200
+      ],
+      "discount": 7
+     },
+     47169,
+     47169
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 4
+     },
+     -4,
+     -4
+    ]
+   ],
+   "checks": [
+    [
+     {
+      "prices": [
+       0,
+       0
+      ],
+      "discount": 0
+     },
+     0
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 1
+     },
+     -1
+    ],
+    [
+     {
+      "prices": [
+       47168
+      ],
+      "discount": 0
+     },
+     47168
+    ],
+    [
+     {
+      "prices": [
+       47170
+      ],
+      "discount": 0
+     },
+     47169
+    ]
+   ],
+   "status": "correct"
+  },
+  {
+   "arm": "ceiling",
+   "limit": 47169,
+   "rule": 3,
+   "calls": 0,
+   "outputs": [
+    [
+     {
+      "prices": [
+       47168,
+       1
+      ],
+      "discount": 1
+     },
+     47168,
+     47168
+    ],
+    [
+     {
+      "prices": [
+       47200
+      ],
+      "discount": 7
+     },
+     47169,
+     47169
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 4
+     },
+     0,
+     0
+    ]
+   ],
+   "checks": [
+    [
+     {
+      "prices": [
+       0,
+       0
+      ],
+      "discount": 0
+     },
+     0
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 1
+     },
+     0
+    ],
+    [
+     {
+      "prices": [
+       47168
+      ],
+      "discount": 0
+     },
+     47168
+    ],
+    [
+     {
+      "prices": [
+       47170
+      ],
+      "discount": 0
+     },
+     47169
+    ]
+   ],
+   "status": "correct"
+  },
+  {
+   "arm": "ceiling",
+   "limit": 50000,
+   "rule": 0,
+   "calls": 0,
+   "outputs": [
+    [
+     {
+      "prices": [
+       49999,
+       1
+      ],
+      "discount": 1
+     },
+     50000,
+     50000
+    ],
+    [
+     {
+      "prices": [
+       50031
+      ],
+      "discount": 7
+     },
+     50000,
+     50000
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 4
+     },
+     0,
+     0
+    ]
+   ],
+   "checks": [
+    [
+     {
+      "prices": [
+       0,
+       0
+      ],
+      "discount": 0
+     },
+     0
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 1
+     },
+     0
+    ],
+    [
+     {
+      "prices": [
+       49999
+      ],
+      "discount": 0
+     },
+     49999
+    ],
+    [
+     {
+      "prices": [
+       50001
+      ],
+      "discount": 0
+     },
+     50000
+    ]
+   ],
+   "status": "correct"
+  },
+  {
+   "arm": "ceiling",
+   "limit": 50000,
+   "rule": 1,
+   "calls": 0,
+   "outputs": [
+    [
+     {
+      "prices": [
+       49999,
+       1
+      ],
+      "discount": 1
+     },
+     50000,
+     50000
+    ],
+    [
+     {
+      "prices": [
+       50031
+      ],
+      "discount": 7
+     },
+     50000,
+     50000
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 4
+     },
+     4,
+     4
+    ]
+   ],
+   "checks": [
+    [
+     {
+      "prices": [
+       0,
+       0
+      ],
+      "discount": 0
+     },
+     0
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 1
+     },
+     1
+    ],
+    [
+     {
+      "prices": [
+       49999
+      ],
+      "discount": 0
+     },
+     49999
+    ],
+    [
+     {
+      "prices": [
+       50001
+      ],
+      "discount": 0
+     },
+     50000
+    ]
+   ],
+   "status": "correct"
+  },
+  {
+   "arm": "ceiling",
+   "limit": 50000,
+   "rule": 2,
+   "calls": 0,
+   "outputs": [
+    [
+     {
+      "prices": [
+       49999,
+       1
+      ],
+      "discount": 1
+     },
+     49999,
+     49999
+    ],
+    [
+     {
+      "prices": [
+       50031
+      ],
+      "discount": 7
+     },
+     50000,
+     50000
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 4
+     },
+     -4,
+     -4
+    ]
+   ],
+   "checks": [
+    [
+     {
+      "prices": [
+       0,
+       0
+      ],
+      "discount": 0
+     },
+     0
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 1
+     },
+     -1
+    ],
+    [
+     {
+      "prices": [
+       49999
+      ],
+      "discount": 0
+     },
+     49999
+    ],
+    [
+     {
+      "prices": [
+       50001
+      ],
+      "discount": 0
+     },
+     50000
+    ]
+   ],
+   "status": "correct"
+  },
+  {
+   "arm": "ceiling",
+   "limit": 50000,
+   "rule": 3,
+   "calls": 0,
+   "outputs": [
+    [
+     {
+      "prices": [
+       49999,
+       1
+      ],
+      "discount": 1
+     },
+     49999,
+     49999
+    ],
+    [
+     {
+      "prices": [
+       50031
+      ],
+      "discount": 7
+     },
+     50000,
+     50000
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 4
+     },
+     0,
+     0
+    ]
+   ],
+   "checks": [
+    [
+     {
+      "prices": [
+       0,
+       0
+      ],
+      "discount": 0
+     },
+     0
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 1
+     },
+     0
+    ],
+    [
+     {
+      "prices": [
+       49999
+      ],
+      "discount": 0
+     },
+     49999
+    ],
+    [
+     {
+      "prices": [
+       50001
+      ],
+      "discount": 0
+     },
+     50000
+    ]
+   ],
+   "status": "correct"
+  },
+  {
+   "arm": "ceiling",
+   "limit": 2,
+   "rule": 0,
+   "calls": 0,
+   "outputs": [
+    [
+     {
+      "prices": [
+       1,
+       1
+      ],
+      "discount": 1
+     },
+     2,
+     2
+    ],
+    [
+     {
+      "prices": [
+       33
+      ],
+      "discount": 7
+     },
+     2,
+     2
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 4
+     },
+     0,
+     0
+    ]
+   ],
+   "checks": [
+    [
+     {
+      "prices": [
+       0,
+       0
+      ],
+      "discount": 0
+     },
+     0
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 1
+     },
+     0
+    ],
+    [
+     {
+      "prices": [
+       1,
+       0
+      ],
+      "discount": 0
+     },
+     1
+    ],
+    [
+     {
+      "prices": [
+       3
+      ],
+      "discount": 0
+     },
+     2
+    ]
+   ],
+   "status": "correct"
+  },
+  {
+   "arm": "ceiling",
+   "limit": 2,
+   "rule": 1,
+   "calls": 0,
+   "outputs": [
+    [
+     {
+      "prices": [
+       1,
+       1
+      ],
+      "discount": 1
+     },
+     2,
+     2
+    ],
+    [
+     {
+      "prices": [
+       33
+      ],
+      "discount": 7
+     },
+     2,
+     2
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 4
+     },
+     2,
+     2
+    ]
+   ],
+   "checks": [
+    [
+     {
+      "prices": [
+       0,
+       0
+      ],
+      "discount": 0
+     },
+     0
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 1
+     },
+     1
+    ],
+    [
+     {
+      "prices": [
+       1,
+       0
+      ],
+      "discount": 0
+     },
+     1
+    ],
+    [
+     {
+      "prices": [
+       3
+      ],
+      "discount": 0
+     },
+     2
+    ]
+   ],
+   "status": "correct"
+  },
+  {
+   "arm": "ceiling",
+   "limit": 2,
+   "rule": 2,
+   "calls": 0,
+   "outputs": [
+    [
+     {
+      "prices": [
+       1,
+       1
+      ],
+      "discount": 1
+     },
+     1,
+     1
+    ],
+    [
+     {
+      "prices": [
+       33
+      ],
+      "discount": 7
+     },
+     2,
+     2
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 4
+     },
+     -4,
+     -4
+    ]
+   ],
+   "checks": [
+    [
+     {
+      "prices": [
+       0,
+       0
+      ],
+      "discount": 0
+     },
+     0
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 1
+     },
+     -1
+    ],
+    [
+     {
+      "prices": [
+       1,
+       0
+      ],
+      "discount": 0
+     },
+     1
+    ],
+    [
+     {
+      "prices": [
+       3
+      ],
+      "discount": 0
+     },
+     2
+    ]
+   ],
+   "status": "correct"
+  },
+  {
+   "arm": "ceiling",
+   "limit": 2,
+   "rule": 3,
+   "calls": 0,
+   "outputs": [
+    [
+     {
+      "prices": [
+       1,
+       1
+      ],
+      "discount": 1
+     },
+     1,
+     1
+    ],
+    [
+     {
+      "prices": [
+       33
+      ],
+      "discount": 7
+     },
+     2,
+     2
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 4
+     },
+     0,
+     0
+    ]
+   ],
+   "checks": [
+    [
+     {
+      "prices": [
+       0,
+       0
+      ],
+      "discount": 0
+     },
+     0
+    ],
+    [
+     {
+      "prices": [],
+      "discount": 1
+     },
+     0
+    ],
+    [
+     {
+      "prices": [
+       1,
+       0
+      ],
+      "discount": 0
+     },
+     1
+    ],
+    [
+     {
+      "prices": [
+       3
+      ],
+      "discount": 0
+     },
+     2
+    ]
+   ],
+   "status": "correct"
+  }
+ ]
+}
