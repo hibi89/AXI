@@ -1,0 +1,102 @@
+[
+  {
+    "id": 1,
+    "prices": [
+      10,
+      20
+    ],
+    "discount": 1
+  },
+  {
+    "id": 2,
+    "prices": [],
+    "discount": 2
+  },
+  {
+    "id": 3,
+    "prices": [
+      0
+    ],
+    "discount": 0
+  },
+  {
+    "id": 4,
+    "prices": [
+      40
+    ],
+    "discount": 50
+  },
+  {
+    "id": 5,
+    "prices": [
+      17,
+      82
+    ],
+    "discount": -1
+  },
+  {
+    "id": 6,
+    "prices": [
+      -5,
+      12
+    ],
+    "discount": 2
+  },
+  {
+    "id": 7,
+    "prices": [
+      "4"
+    ],
+    "discount": 1
+  },
+  {
+    "id": 8,
+    "prices": [
+      null
+    ],
+    "discount": 0
+  },
+  {
+    "id": 9,
+    "prices": [
+      [
+        1
+      ]
+    ],
+    "discount": 0
+  },
+  {
+    "id": 10,
+    "prices": [
+      {
+        "x": 1
+      }
+    ],
+    "discount": 1
+  },
+  {
+    "id": 11,
+    "prices": [
+      1,
+      "2"
+    ],
+    "discount": 0
+  },
+  {
+    "id": 12,
+    "prices": [
+      23
+    ],
+    "discount": -8
+  },
+  {
+    "id": 13,
+    "prices": "two_large_ints",
+    "discount": 0
+  },
+  {
+    "id": 14,
+    "prices": "large_int",
+    "discount": 1
+  }
+]
