@@ -62,3 +62,6 @@ def exercise(case,archive=None):
 class RegistryScale(unittest.TestCase):
     def test_scale_source(self):
         exercise(self)
+
+    def test_scale_package(self):
+        exercise(self,("AXI-f0234d3.zip","31db7584cdb977d318c46920d0251031859fe33f09de08b3f48b7f1b84d41bae"))
