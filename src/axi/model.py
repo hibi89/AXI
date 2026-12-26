@@ -401,7 +401,7 @@ def _answer(question, sources, model):
     return result
 
 
-def offline_check(model=""):
+def offline_check(model="", *, cancel=None):
     """Probe built-in tasks and, only on request, a pinned local generator."""
     from pathlib import Path
     from tempfile import TemporaryDirectory
@@ -450,6 +450,10 @@ def offline_check(model=""):
                       model="NOT_RUN", model_calls=0, generation={}, network_isolation="NOT_VERIFIED")
         if not model:
             return report
+        if not basic:
+            return dict(report, reason="basic_failed")
+        if cancel is not None and cancel.is_set():
+            return dict(report, status="HOLD", reason="cancelled")
         report.update(status="HOLD", model="HOLD")
         try:
             info = local_model(model)
@@ -460,6 +464,8 @@ def offline_check(model=""):
         trials = [("general", "사과 2개와 3개를 합치면 몇 개인가요? 답은 아라비아 숫자와 개만 쓰세요.",
                    (), "5개", []), ("document", question, [doc], "7번 서랍", [1])]
         for name, prompt, files, expected, refs in trials:
+            if cancel is not None and cancel.is_set():
+                return dict(report, reason="cancelled")
             start = time.perf_counter_ns()
             data = offline_ask(prompt, files, pin)
             report["model_calls"] += data["model_calls"]
@@ -469,6 +475,7 @@ def offline_check(model=""):
             reason = data.get("reason", "answer_or_source_mismatch")
             report["generation"][name] = dict(status="PASS" if correct else "FAIL",
                                                ns=time.perf_counter_ns()-start,
+                                               calls=data["model_calls"],
                                                reason=None if correct else reason)
             if not correct and data["status"] != "MODEL_DRAFT":
                 return dict(report, reason=reason)
@@ -617,3 +624,75 @@ def conversation_check(model, cancel=None):
     finally:
         if session is not None:
             session.clear(close=True)
+
+
+def _desktop_probe():
+    """Check Tk locally on the main thread without evaluating a user profile."""
+    import os
+    import sys
+    if sys.platform.startswith("linux") and not re.fullmatch(r":[0-9]+(?:\.[0-9]+)?", os.getenv("DISPLAY", "")):
+        return "NO_LOCAL_DISPLAY"
+    try:
+        import tkinter
+    except ImportError:
+        return "UNAVAILABLE"
+    try:
+        root = tkinter.Tcl()
+        root.loadtk()
+        root.withdraw()
+        root.destroy()
+        return "PASS"
+    except (OSError, tkinter.TclError, RuntimeError):
+        return "UNAVAILABLE"
+
+
+def kit_check(model="", cancel=None, *, desktop_open=False):
+    """Run the fixed kit-v1 checks with at most seven calls on one model digest."""
+    import platform
+    import sqlite3
+    from contextlib import closing
+    runtime = dict(python=platform.python_version(), sqlite=sqlite3.sqlite_version,
+                   database="FAIL", desktop="PASS" if desktop_open else _desktop_probe())
+    try:
+        with closing(sqlite3.connect(":memory:")) as db:
+            if db.execute("SELECT 1").fetchone() == (1,):
+                runtime["database"] = "PASS"
+    except sqlite3.Error:
+        pass
+    steps = ("general", "document", "control", "start_1", "follow_1", "start_2", "follow_2")
+    rows = {step: dict(status="NOT_RUN", calls=0, ns=None) for step in steps}
+    result = dict(protocol="kit-v1", status="HOLD", runtime=runtime, basic=False, checks={},
+                  network_isolation="NOT_VERIFIED", model_calls=0, model_requested=bool(model),
+                  rows=rows, generation_correct=0, generation_total=2, dialogue_correct=0,
+                  dialogue_total=4, control="NOT_RUN")
+    try:
+        base = offline_check(model if runtime["database"] == "PASS" else "", cancel=cancel)
+    except OSError:
+        return dict(result, reason="temporary_storage_unavailable")
+    result.update(basic=base["basic"], checks=base["checks"], model_calls=base["model_calls"])
+    if runtime["database"] != "PASS":
+        return dict(result, reason="database_failed")
+    if not base["basic"]:
+        return dict(result, reason="basic_failed")
+    if cancel is not None and cancel.is_set() and not base["model_calls"]:
+        return dict(result, reason="cancelled")
+    if not model:
+        return dict(result, status="BASIC_ONLY")
+    rows.update(base["generation"])
+    result["generation_correct"] = sum(row["status"] == "PASS" for row in base["generation"].values())
+    if "model_pin" in base:
+        result["model_pin"] = base["model_pin"]
+    if base.get("reason") not in (None, "answer_or_source_mismatch"):
+        return dict(result, reason=base["reason"])
+    dialogue = conversation_check(base["model_pin"], cancel)
+    for row in dialogue["rows"]:
+        rows[row["step"]] = row
+    result.update(dialogue_correct=dialogue["correct"], control=dialogue["control"],
+                  model_calls=base["model_calls"]+dialogue["model_calls"])
+    if dialogue["status"] != "PROBES_PASS":
+        return dict(result, reason=dialogue["reason"])
+    if base["status"] != "PROBES_PASS":
+        return dict(result, reason=base["reason"])
+    if result["model_calls"] != 7 or dialogue["model_pin"] != base["model_pin"]:
+        return dict(result, reason="inconsistent_probes")
+    return dict(result, status="PROBES_PASS")

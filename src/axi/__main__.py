@@ -141,6 +141,7 @@ def main(argv=None):
     inspect = commands.add_parser("inspect-export")
     inspect.add_argument("file", type=Path)
     inspect.add_argument("--spec", type=Path)
+    commands.add_parser("kit-check").add_argument("--model", default="")
     commands.add_parser("local-models")
     commands.add_parser("chat-check").add_argument("--model", required=True)
     commands.add_parser("chat").add_argument("--model", required=True)
@@ -264,6 +265,14 @@ def main(argv=None):
     revoke.add_argument("version", type=int)
     args = cli.parse_args(argv)
     try:
+        if args.command == "kit-check":
+            from .model import kit_check
+            try:
+                result = kit_check(args.model)
+            except KeyboardInterrupt:
+                return 130
+            print(json.dumps(result))
+            return 3 if result["status"] == "HOLD" else 0
         if args.command == "local-models":
             from .model import list_local_models
             result = list_local_models()

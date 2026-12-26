@@ -40,6 +40,8 @@ class LocalChat:
         picker.pack(fill="x", pady=4)
         self.refresh = ttk.Button(picker, text="설치 목록 조회", command=self.discover)
         self.refresh.pack(side="left")
+        self.kit = ttk.Button(picker, text="통합 점검", command=lambda: self.check(full=True))
+        self.kit.pack(side="right", padx=(8, 0))
         self.choices = ttk.Combobox(picker, state="disabled")
         self.choices.pack(side="left", fill="x", expand=True, padx=(8, 0))
         self.choices.bind("<<ComboboxSelected>>", self.choose)
@@ -89,6 +91,7 @@ class LocalChat:
 
     def picker_state(self):
         available = not self.pending and not self.chat
+        self.kit.configure(state="disabled" if self.pending else "normal")
         self.refresh.configure(state="normal" if available else "disabled")
         self.choices.configure(state="readonly" if available and self.candidates else "disabled")
 
@@ -149,26 +152,51 @@ class LocalChat:
         self.out.configure(state="disabled")
         self.status.set("새 대화입니다. 이전 문답은 다음 요청에 포함되지 않습니다.")
 
-    def check(self):
+    def kit_result(self, data):
+        env = data["runtime"]
+        title = {"PROBES_PASS": "지정 시험 통과", "BASIC_ONLY": "기본 작업 통과 · 모델 미시험",
+                 "HOLD": "점검 보류"}[data["status"]]
+        basic = {"settlement": "정산", "conflict": "충돌 보류", "review": "코드 검토",
+                 "lookup": "검색", "unrelated": "무관 질문 보류"}
+        checks = " · ".join(label+" "+data["checks"].get(k, {}).get("status", "NOT_RUN")
+                            for k, label in basic.items())
+        lines = [title+" "+data.get("reason", ""), checks,
+                 f"Python {env['python']} · SQLite {env['sqlite']} {env['database']} · 화면 {env['desktop']}"]
+        if data["model_requested"]:
+            rows = data["rows"]
+            skipped = sum(r["status"] == "NOT_RUN" for r in rows.values())
+            lines.append(f"일반 {rows['general']['status']} · 문서 {rows['document']['status']} · "
+                         f"대조 {data['control']} · 대화 정답 {data['dialogue_correct']}/4")
+            lines.append(f"생성 요청 {data['model_calls']}회 · 미실행 {skipped}개")
+        lines.append("기기의 외부망 차단 여부는 별도 확인이 필요합니다.")
+        self.status.set("\n".join(lines))
+
+    def check(self, full=False):
         from threading import Event
-        from .model import conversation_check
+        from .model import conversation_check, kit_check
         if self.stop_check is not None:
             self.stop_check.set()
             self.status.set("진행 중인 응답이 끝나면 다음 점검 요청을 보내지 않습니다.")
             return
         model = self.model.get().strip()
-        if self.pending or not model:
+        if self.pending or (not model and not full):
             self.status.set("설치한 로컬 모델 ID를 입력하세요.")
             return
-        if not messagebox.askyesno("대화 점검", "별도 세션에서 합성 질문을 최대 5회 로컬 Ollama에 보냅니다. "
-                                   "현재 대화 내용은 사용하지 않습니다. 시작할까요?", parent=self.win, default="no"):
+        title = "통합 점검" if full else "대화 점검"
+        count = 7 if full else 5
+        if model and not messagebox.askyesno(title, f"별도 세션에서 합성 질문을 최대 {count}회 로컬 Ollama에 보냅니다. "
+                                             "현재 대화 내용은 사용하지 않습니다. 시작할까요?", parent=self.win, default="no"):
             return
         self.stop_check = Event()
         self.probe.configure(text="점검 중지")
         for w in (self.send_button, self.reset, self.question, self.model):
             w.configure(state="disabled")
-        self.status.set("문맥 없는 질문과 두 개의 독립 대화를 점검 중입니다.")
-        self.pending = self.desk.worker.submit(conversation_check, model, self.stop_check)
+        if full:
+            self.status.set("실행 환경과 기본 작업을 확인합니다. 모델을 지정한 경우 답변과 문맥도 점검합니다.")
+            self.pending = self.desk.worker.submit(kit_check, model, self.stop_check, desktop_open=True)
+        else:
+            self.status.set("문맥 없는 질문과 두 개의 독립 대화를 점검 중입니다.")
+            self.pending = self.desk.worker.submit(conversation_check, model, self.stop_check)
         self.picker_state()
         self.timer = self.win.after(80, self.poll)
 
@@ -211,6 +239,9 @@ class LocalChat:
             self.probe.configure(text="대화 점검")
             self.model.configure(state="disabled" if self.chat else "normal")
             data = pending.result()
+            if data.get("protocol") == "kit-v1":
+                self.kit_result(data)
+                return
             rows = data["rows"]
             matched = sum(r.get("context_ok", False) for r in rows)
             skipped = sum(r["status"] == "NOT_RUN" for r in rows)
