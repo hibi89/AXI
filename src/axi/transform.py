@@ -43,15 +43,109 @@ def compatible(schema, values):
         type(values[k]) is TYPES[tag] for k, tag in schema.items())
 
 
-def lookup(t):
+def activation(db, body):
+    ref = body["node"], body["version"]
+    current = db.execute("SELECT version FROM active WHERE node=?", ref[:1]).fetchone()
+    last = db.execute("SELECT seq,action FROM changes WHERE node=? AND version=? ORDER BY seq DESC LIMIT 1",
+                      ref).fetchone()
+    if current != ref[1:] or not last or last[1] != "promoted":
+        raise PermissionError("inactive expression")
+    return last[0]
+
+
+def _review_key(t, body, seq):
+    return digest(["exact-result.v1", t, digest(body), seq])
+
+
+def _prior(db, run, t, body, seq):
+    rows = db.execute("SELECT state,detail FROM receipts WHERE id=? ORDER BY seq DESC LIMIT 2",
+                      (run,)).fetchall()
+    require([r[0] for r in rows] == ["COMPLETED", "EVALUATING"], "completed transform required")
+    meta = parse(rows[1][1])
+    require(meta["route"] == "L2" and meta.get("activation") == seq and
+            meta.get("digest") == digest(body) and meta.get("binding") == digest(body["binding"]),
+            "approved expression execution required")
+    row = db.execute("SELECT hash,spec FROM tasks WHERE id=?", (run,)).fetchone()
+    require(row and row[0] == digest(t) and row[1] == canonical(t), "input mismatch")
+    return parse(rows[0][1])["artifact"]
+
+
+def review_result(run, expected=None, through=None, *, withdraw=False):
+    from datetime import date
+    from .assets import today
+    from .storage import matches, safe_dir
+    from pathlib import Path
+    with registry() as db:
+        db.execute("""CREATE TABLE IF NOT EXISTS result_reviews(
+            seq INTEGER PRIMARY KEY, lookup TEXT NOT NULL, source TEXT REFERENCES tasks(id),
+            artifact TEXT NOT NULL, through_date TEXT NOT NULL, allowed INTEGER NOT NULL)""")
+        db.execute("CREATE INDEX IF NOT EXISTS exact_results ON result_reviews(lookup,seq)")
+        for op in ("UPDATE", "DELETE"):
+            db.execute(f"""CREATE TRIGGER IF NOT EXISTS immutable_review_{op} BEFORE {op} ON result_reviews
+                           BEGIN SELECT RAISE(ABORT,'immutable review'); END""")
+        row = db.execute("SELECT spec FROM tasks WHERE id=?", (run,)).fetchone()
+        require(row, "unknown run")
+        t = parse(row[0])
+        name, binding = contract(t)
+        selected = db.execute("SELECT version FROM active WHERE node=?", (name,)).fetchone()
+        require(selected, "no active expression")
+        body = read(db, name, selected[0])
+        seq = activation(db, body)
+        require(body["binding"] == binding and body["effect"] == "pure", "scope")
+        artifact = _prior(db, run, t, body, seq)
+        key = _review_key(t, body, seq)
+        if withdraw:
+            old = db.execute("SELECT source,allowed FROM result_reviews WHERE lookup=? ORDER BY seq DESC LIMIT 1",
+                             (key,)).fetchone()
+            require(old == (run, 1), "not the active confirmation")
+            through = today().isoformat()
+        else:
+            fields(expected, "value")
+            check(expected["value"])
+            require(type(through) is str and date.fromisoformat(through) >= today(), "expired confirmation")
+            require(digest(expected) == artifact and
+                    matches(safe_dir(Path(".axi/objects")) / artifact, canonical(expected).encode()),
+                    "expected result mismatch")
+        db.execute("INSERT INTO result_reviews(lookup,source,artifact,through_date,allowed) VALUES(?,?,?,?,?)",
+                   (key, run, artifact, through, int(not withdraw)))
+        return dict(status="WITHDRAWN" if withdraw else "CONFIRMED", run_id=run, through=through)
+
+
+def confirmed(db, t, body, seq):
+    from datetime import date
+    from .assets import today
+    from .storage import matches, safe_dir
+    from .node import bounded
+    from pathlib import Path
+    if not db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='result_reviews'").fetchone():
+        return None
+    key = _review_key(t, body, seq)
+    row = db.execute("""SELECT seq,source,artifact,through_date,allowed FROM result_reviews
+                        WHERE lookup=? ORDER BY seq DESC LIMIT 1""", (key,)).fetchone()
+    if not row or row[4] != 1 or date.fromisoformat(row[3]) < today():
+        return None
+    review, previous, checksum, through, _ = row
+    require(re.fullmatch("[0-9a-f]{64}", checksum) and _prior(db, previous, t, body, seq) == checksum,
+            "confirmation mismatch")
+    path = safe_dir(Path(".axi/objects")) / checksum
+    raw = bounded(path, 1048576)
+    result = parse(raw)
+    require(digest(result) == checksum and matches(path, canonical(result).encode()), "result corruption")
+    return result, dict(review=review, source=previous, through=through, artifact=checksum)
+
+
+def lookup(t, *, automatic=False):
     node, binding = contract(t)
     with registry() as db:
         row = db.execute("SELECT version FROM active WHERE node=?", (node,)).fetchone()
         if not row:
-            return None
+            return (None, None, None) if automatic else None
         body = read(db, node, row[0])
         require(body["binding"] == binding and state(db, node, row[0]) == "promoted",
                 "inactive transform")
+        if automatic:
+            seq = activation(db, body)
+            return body, seq, confirmed(db, t, body, seq)
         return body
 
 
@@ -67,11 +161,20 @@ def propose(t, model, failure=None):
     return source, origin
 
 
-def run(t, model=None, supplied=None, approved=None):
+def run(t, model=None, supplied=None, approved=None, *, automatic=False):
     node, binding = contract(t)
     start = time.perf_counter_ns()
     body = approved
-    if body is not None:
+    seq = None
+    if automatic:
+        require(approved is None and supplied is None, "explicit override")
+        body, seq, hit = lookup(t, automatic=True)
+        if hit is not None:
+            result, proof = hit
+            return result, dict(route="L0", model_calls=0, usage=[], node=node, version=body["version"],
+                                digest=digest(body), binding=digest(binding), activation=seq, reuse=proof,
+                                elapsed_ns=time.perf_counter_ns()-start, assessment="operator-confirmed")
+    elif body is not None:
         require(body["node"] == node and body["binding"] == binding, "package scope")
     elif supplied is None:
         body = lookup(t)
@@ -112,6 +215,8 @@ def run(t, model=None, supplied=None, approved=None):
                    assessment="operator-validated" if body else "unverified")
     if recovery:
         metrics["recovery"] = recovery
+    if body and seq is not None:
+        metrics["activation"] = seq
     if body:
         metrics.update(node=node, version=body["version"], digest=digest(body))
     return {"value": value}, metrics

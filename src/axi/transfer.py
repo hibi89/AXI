@@ -33,7 +33,7 @@ def export_run(run, include_result=False):
         asset = metrics["asset_lock"]
         dependencies.append(dict(kind="asset", id=asset["asset_id"], version=asset["version"],
                                  sha256=asset["metadata_sha256"]))
-    if metrics.get("route") in ("AXNODE", "L2"):
+    if metrics.get("route") in ("AXNODE", "L2", "L0"):
         ref = metrics.get("lock", metrics)
         dependencies.append(dict(kind="node", id=ref["node"], version=ref["version"],
                                  sha256=ref.get("source_sha256", ref.get("digest"))))

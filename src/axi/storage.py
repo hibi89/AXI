@@ -142,6 +142,7 @@ def _authority(db, binding):
             ("changes", "seq,node,version,action,evidence", "seq"),
             ("active", "node,version", "node"),
             ("assets", "asset,version,metadata,hash", "asset,version"),
+            ("result_reviews", "seq,lookup,source,artifact,through_date,allowed", "seq"),
             ("withdrawn", "asset,version", "asset,version")):
         if table not in tables:
             continue
@@ -300,13 +301,22 @@ def _claimed(db, run, solve, model, resume, lock, select_model):
             db.execute("BEGIN IMMEDIATE")
             if asset_lock:
                 require(digest(authorize(db, task)) == asset_lock["metadata_sha256"], "asset changed")
-            if metrics["route"] in ("L2", "AXNODE"):
+            if metrics["route"] in ("L0", "L2", "AXNODE"):
                 from .registry import read, state
                 ref = metrics.get("lock", metrics)
                 body = read(db, ref["node"], ref["version"])
                 if (state(db, body["node"], body["version"]) != "promoted" or
                         digest(body) != ref.get("source_sha256", ref.get("digest"))):
                     raise PermissionError("experience changed before output")
+                if "activation" in metrics:
+                    from .transform import activation, confirmed
+                    seq = activation(db, body)
+                    if seq != metrics["activation"]:
+                        raise RouteHold("approval_changed")
+                    if metrics["route"] == "L0":
+                        hit = confirmed(db, task, body, seq)
+                        if not hit or hit[1] != metrics["reuse"] or digest(result) != hit[1]["artifact"]:
+                            raise RouteHold("confirmation_changed")
             path = task["output_schema"]["path"]
             raw = canonical(result).encode()
             try:

@@ -166,7 +166,7 @@ def details(node, version):
         history = db.execute("SELECT action,at,evidence FROM changes WHERE node=? AND version=? "
                              "ORDER BY seq DESC", (node, version))
         events = [dict(action=a, utc=t, evidence=parse(e)) for a, t, e in history]
-        costs = {"source": None, "uses": 0, "holds": 0, "steps_reused": 0}
+        costs = {"source": None, "uses": 0, "holds": 0, "steps_reused": 0, "results_reused": 0}
         # NULL denotes incomplete historical coverage, including missing token counters.
         totals = dict(solve_ns=0, attempt_ns=0, calls=0, prompt_tokens=0, eval_tokens=0)
         db.execute("CREATE INDEX IF NOT EXISTS receipt_run_seq ON receipts(id,seq)")
@@ -180,7 +180,7 @@ def details(node, version):
             metrics = parse(raw)
             ref = metrics.get("lock", metrics)
             source = run == body["source_run"]
-            if not source and (metrics.get("route") not in ("AXNODE", "L2")
+            if not source and (metrics.get("route") not in ("AXNODE", "L2", "L0")
                                or ref.get("node") != node or ref.get("version") != version
                                or ref.get("source_sha256", ref.get("digest")) != checksum):
                 continue
@@ -196,6 +196,7 @@ def details(node, version):
                 costs["source"] = row
                 continue
             costs["uses"] += 1
+            costs["results_reused"] += int(metrics.get("route") == "L0")
             costs["holds"] += int(outcome == "HOLD")
             costs["steps_reused"] += sum(bool(s.get("reused_run")) for s in metrics.get("steps", []))
             for key, value in row.items():

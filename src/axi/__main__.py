@@ -48,13 +48,17 @@ def automatic(run_id, fallback=""):
             reason = "settlement_rule"
         else:
             try:
-                value, metrics = solve(task, model)
+                if family == "backend.transform":
+                    from .transform import run
+                    value, metrics = run(task, model, automatic=True)
+                else:
+                    value, metrics = solve(task, model)
             except NotImplementedError as exc:
                 raise RouteHold("no_approved_expression_or_model" if family == "backend.transform"
                                 else "unsupported_contract") from exc
             except ModelError as exc:
                 raise RouteHold("fallback_" + str(exc)) from exc
-            reason = {"L1": "local_rule", "L2": "approved_expression",
+            reason = {"L0": "confirmed_result", "L1": "local_rule", "L2": "approved_expression",
                       "L3": "repair_candidate" if metrics.get("recovery") else "new_candidate"}[metrics["route"]]
         metrics.update(selection="auto.v1", selection_reason=reason)
         return value, metrics
@@ -107,6 +111,11 @@ def main(argv=None):
     bench.add_argument("--corpus", type=Path, default=Path("benchmarks/backend40"))
     bench.add_argument("--source", default="UNVERIFIED")
     exp = commands.add_parser("experience").add_subparsers(dest="op", required=True)
+    confirm = exp.add_parser("confirm-result")
+    confirm.add_argument("run_id")
+    confirm.add_argument("--expected", type=Path, required=True)
+    confirm.add_argument("--through", required=True)
+    exp.add_parser("withdraw-result").add_argument("run_id")
     extract = exp.add_parser("extract")
     extract.add_argument("run_id")
     extract.add_argument("--strategy", choices=["split.v1", "compact.v2"], default="split.v1")
@@ -227,7 +236,12 @@ def main(argv=None):
                 result = withdraw(args.name, args.version)
         elif args.command == "experience":
             from . import registry
-            if args.op == "extract":
+            if args.op in ("confirm-result", "withdraw-result"):
+                from .node import bounded
+                from .transform import review_result
+                result = (review_result(args.run_id, withdraw=True) if args.op == "withdraw-result" else
+                          review_result(args.run_id, parse(bounded(args.expected, 1048576)), args.through))
+            elif args.op == "extract":
                 result = registry.extract(args.run_id, args.strategy)
             elif args.op == "details":
                 result = registry.details(args.node, args.version)
