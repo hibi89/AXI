@@ -35,7 +35,7 @@ def build(label):
 
 
 def _verify_activation(body):
-    from .storage import ledger
+    from axi.storage import ledger
     with ledger() as db:
         db.execute("BEGIN")
         if db.execute("SELECT version FROM active WHERE node=?", (body["node"],)).fetchone() != (body["version"],):
@@ -44,8 +44,8 @@ def _verify_activation(body):
 
 
 def _baseline_lookup(task, db):
-    from .registry import route
-    from .transform import lookup
+    from axi.registry import route
+    from axi.transform import lookup
     body = lookup(task) if task["family"] == "backend.transform" else route(task)
     if body is not None:
         _verify_activation(body)
