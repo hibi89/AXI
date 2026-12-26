@@ -158,6 +158,7 @@ def _lookup(db, t, automatic):
     body = read(db, node, row[0])
     require(body["binding"] == binding and state(db, node, row[0]) == "promoted",
             "inactive transform")
+    check_induced_scope(body, t["case"])
     if automatic:
         seq = activation(db, body)
         return body, seq, confirmed(db, t, body, seq)
@@ -227,6 +228,7 @@ def run(t, model=None, supplied=None, approved=None, *, automatic=False, connect
     elif supplied is None:
         body = lookup(t)
     if body:
+        check_induced_scope(body, t["case"])
         source = body["plan"]["expression"]
         origin = body["origin"]
         route = "AXNODE" if approved else "L2"
@@ -270,6 +272,86 @@ def run(t, model=None, supplied=None, approved=None, *, automatic=False, connect
     return {"value": value}, metrics
 
 
+def _example_scope(schema, values):
+    if not compatible(schema, values) or sorted(schema.values()) != ["int", "list"]:
+        return False
+    for name, kind in schema.items():
+        items = values[name] if kind == "list" else [values[name]]
+        if not all(type(n) is int and n >= 0 for n in items):
+            return False
+    return True
+
+
+def check_induced_scope(body, inputs):
+    if "induction" in body and not _example_scope(body["binding"]["schema"], inputs):
+        from .storage import RouteHold
+        raise RouteHold("outside_example_scope")
+
+
+def induce(task, examples, approve=None):
+    """Find a unique program in a fixed grammar. Only a matching receipt may create a draft."""
+    from .task import validate
+    from .storage import submit, execute
+    started = time.perf_counter_ns()
+    validate(task)
+    node, binding = contract(task)
+    schema = binding["schema"]
+    require(task["approved_capabilities"] == ["scratch-write"], "write approval required")
+    if not _example_scope(schema, task["case"]):
+        return dict(status="HOLD", reason="outside_example_scope")
+    if type(examples) is not list or not 3 <= len(examples) <= 32:
+        return dict(status="HOLD", reason="example_count")
+    pairs = {}
+    for pair in examples:
+        if type(pair) is not list or len(pair) != 2:
+            return dict(status="HOLD", reason="invalid_example")
+        inputs, expected = pair
+        check(inputs)
+        check(expected)
+        if type(expected) is not int or not _example_scope(schema, inputs):
+            return dict(status="HOLD", reason="outside_example_scope")
+        key = digest(inputs)
+        if key in pairs:
+            return dict(status="HOLD", reason="duplicate_example")
+        pairs[key] = digest(pair)
+    if digest(task["case"]) not in pairs or len({y for _, y in examples}) < 2:
+        return dict(status="HOLD", reason="insufficient_examples")
+    names = {kind: name for name, kind in schema.items()}
+    number = names["int"]
+    candidates = []
+    for fn in ("sum", "len"):
+        base = f"{fn}({names['list']})"
+        candidates.extend([base, f"{base}+{number}", f"{base}-{number}",
+                           f"max(0,{base}-{number})", f"{base}*{number}", f"min({base},{number})"])
+    matches = [expr for expr in candidates if not score(Program(expr), examples)[1]]
+    if len(matches) != 1:
+        return dict(status="HOLD", reason="ambiguous_rule" if matches else "no_matching_rule",
+                    candidates=len(candidates), matches=len(matches), model_calls=0)
+    plan = dict(expression=matches[0])
+    provenance = dict(grammar="nonnegative-list.v1", pairs=pairs, candidates=len(candidates))
+    receipt = digest([task, plan, provenance])
+    summary = dict(plan=plan, evidence=receipt, node=node, examples=len(pairs),
+                   grammar=provenance["grammar"], candidates=len(candidates), model_calls=0)
+    if approve is None:
+        return dict(summary, status="PROPOSED")
+    if approve != receipt:
+        return dict(status="HOLD", reason="proposal_changed")
+
+    def solve(t):
+        require(digest(t) == digest(task), "input changed")
+        result, metrics = run(t, supplied=plan)
+        require(pairs[digest(t["case"])] == digest([t["case"], result["value"]]), "source mismatch")
+        metrics.update(origin=provenance["grammar"], induction=provenance, proposal=receipt)
+        return result, metrics
+
+    run_id = submit(task)
+    trace = execute(run_id, solve)["events"]
+    require(trace[-1]["state"] == "COMPLETED", "source did not complete")
+    with registry() as db:
+        body = draft(db, task, trace, run_id, started=started)
+    return dict(summary, status="DRAFT", version=body["version"], source_run=run_id)
+
+
 def draft(db, t, trace, run_id, *, started=None):
     node, binding = contract(t)
     receipt = trace[-2]["detail"]
@@ -283,6 +365,10 @@ def draft(db, t, trace, run_id, *, started=None):
     body = dict(node=node, version=version, family=FAMILY, name="transform.axnode",
                 plan=receipt["plan"], source_run=run_id, binding=binding, evaluator=EVALUATOR,
                 policy=POLICY, effect="pure", origin=receipt["origin"])
+    if "induction" in receipt:
+        require(digest([t, body["plan"], receipt["induction"]]) == receipt["proposal"],
+                "induction trace mismatch")
+        body["induction"] = receipt["induction"]
     if "recovery" in receipt:
         body["recovery"] = receipt["recovery"]
     db.execute("INSERT INTO versions VALUES(?,?,?,?)", (node, version, canonical(body), digest(body)))
@@ -344,6 +430,8 @@ def verify(db, body, probes, *, started=None):
         inputs, expected = pair
         check(inputs)
         check(expected)
+        require("induction" not in body or (_example_scope(body["binding"]["schema"], inputs)
+                and type(expected) is int), "outside example scope")
         require(compatible(body["binding"]["schema"], inputs) and digest(inputs) not in prior,
                 "validation inputs must be independent and compatible")
         key = digest(inputs)
@@ -352,6 +440,8 @@ def verify(db, body, probes, *, started=None):
             matched[key] = digest(pair)
         prior.add(key)
         targets.add(digest(expected))
+    trained = set(body.get("induction", {}).get("pairs", {}))
+    require(not ((prior & trained) - set(required)) or "synthesis" in body, "training input in validation")
     require(required == matched, "include the recorded counterexamples with their original targets")
     require(len(prior - set(required) - {source_key}) >= 3, "include three independent cases")
     if "synthesis" in body:
@@ -395,6 +485,7 @@ def revalidate(node, version, original, probes):
         spec, _ = checked_spec(db, body["source_run"])
         seen = {digest(spec["case"]), *(digest(pair[0]) for pair in original)}
         seen.update(body.get("synthesis", {}).get("excluded", []))
+        seen.update(body.get("induction", {}).get("pairs", {}))
         for (raw,) in db.execute("SELECT evidence FROM changes WHERE node=? AND version=? AND action='promoted'",
                                  (node, version)):
             seen.update(parse(raw).get("new_inputs", []))
@@ -405,6 +496,8 @@ def revalidate(node, version, original, probes):
             check(inputs)
             check(expected)
             key = digest(inputs)
+            require("induction" not in body or (_example_scope(body["binding"]["schema"], inputs)
+                    and type(expected) is int), "outside example scope")
             require(compatible(body["binding"]["schema"], inputs) and key not in seen,
                     "provide unseen compatible inputs")
             additions.append(key)
@@ -595,6 +688,7 @@ def _repair_context(db, node, version, original, corrections, failed_checks):
             "all registered counterexamples required")
     latest = db.execute("SELECT max(seq) FROM changes WHERE node=?", (node,)).fetchone()[0]
     excluded = set(body.get("synthesis", {}).get("excluded", []))
+    excluded.update(body.get("induction", {}).get("pairs", {}))
     for (raw,) in db.execute("SELECT evidence FROM changes WHERE node=? AND version=? AND action='promoted'",
                              (node, version)):
         excluded.update(parse(raw).get("new_inputs", []))

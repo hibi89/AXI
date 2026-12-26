@@ -601,3 +601,27 @@ IDENTICAL은 두 백업 인벤토리가 같은 경우다. 최신 상태나 실�
 ### 모델 요청 보류와 평가 결과
 
 공개 정산 및 Backend40 평가에서 다른 요청이 모델을 사용 중이거나 동시 요청 제어를 사용할 수 없으면 생성 전 보류를 NOT_RUN으로 남긴다. 해당 행의 usage는 null이다. 한 번이라도 생성한 뒤 재시도가 보류되면 FAILED로 집계하고 사용량을 보존한다. 전체 분모와 미실행 수를 함께 확인한다. 한쪽이라도 미실행인 쌍은 관측 쌍에서 제외한다.
+
+## 입력과 정답으로 계산 규칙 후보 찾기
+
+Windows PowerShell에서 새 합성 작업 폴더로 압축을 푼 후 아래 예제를 실행한다. 현재 지원 범위는 0 이상의 정수 목록 하나와 정수 한 개다. 목록의 합계 또는 길이에 더하기·빼기·곱하기·상한 적용 등을 조합한 12개 식을 대조한다. 임의의 코드를 실행하거나 모델을 부르지 않는다.
+
+    $Examples = '[[{"prices":[50,90],"discount":10},130],[{"prices":[3,7],"discount":14},0],[{"prices":[8,11,1],"discount":4},16]]'
+    $File = "training-" + [guid]::NewGuid().ToString("N") + ".json"
+    $Examples | Set-Content -Encoding ascii $File
+    $P = python -I axi.pyz experience induce --spec fixtures/cart.json --examples $File | ConvertFrom-Json
+    $P
+
+PROPOSED는 이 예제에 일치하는 후보가 위 문법에서 하나라는 뜻이다. 표시된 plan과 원래 요구사항을 검토한다. 여러 후보가 남으면 HOLD가 나온다. 이때는 서로 다른 답이 나오는 입력과 검토한 정답을 추가한다. 할인액이 합계보다 클 때 음수를 허용하는지가 한 예다.
+
+제안을 받아들이기로 결정한 경우에만 다음 두 명령을 실행한다. 첫 명령은 명세에 있는 합성 입력을 실행해 초안을 만들고, 두 번째는 훈련에 쓰지 않은 확인 자료를 대조한다.
+
+    $D = python -I axi.pyz experience induce --spec fixtures/cart.json --examples $File --approve $P.evidence | ConvertFrom-Json
+    python -I axi.pyz experience verify $D.node $D.version --checks fixtures/cart-validation.json
+
+validated를 확인한 뒤 적용 범위와 기존 활성 버전 교체 여부를 검토한다. 승격을 결정한 경우에만 실행한다.
+
+    python -I axi.pyz experience promote $D.node $D.version --reason synthetic
+    python -I axi.pyz node export $D.node
+
+초안·검증·승격은 따로 수행한다. 파일만 복사하면 로컬 승인은 따라가지 않는다. 새 위치에서는 백업 검증과 복원 승인을 거친다. 이전 버전의 AXI에는 이 규칙의 입력 제한이 없을 수 있으므로 같은 버전으로 옮긴다.

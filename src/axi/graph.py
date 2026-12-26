@@ -330,7 +330,7 @@ def run_pipeline(task, run):
     from .expression import Program, check
     from .registry import registry
     from .storage import RouteHold
-    from .transform import compatible
+    from .transform import compatible, check_induced_scope
     from .backend40 import ERRORS
     order = pipeline_order(task)
     if not run or "scratch-write" not in task["approved_capabilities"]:
@@ -361,6 +361,7 @@ def run_pipeline(task, run):
             if not compatible(body["binding"]["schema"], args):
                 raise RouteHold("pipeline_type_mismatch")
             check(args)
+            check_induced_scope(body, args)
             lineage[key] = digest([spec, seq, parents])
             signature = digest(["pipeline.v1", scope, key, lineage[key], args])
             with db:

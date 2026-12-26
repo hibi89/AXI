@@ -218,6 +218,10 @@ def main(argv=None):
     bench.add_argument("--corpus", type=Path, default=Path("benchmarks/backend40"))
     bench.add_argument("--source", default="UNVERIFIED")
     exp = commands.add_parser("experience").add_subparsers(dest="op", required=True)
+    induce_cmd = exp.add_parser("induce")
+    induce_cmd.add_argument("--spec", type=Path, required=True)
+    induce_cmd.add_argument("--examples", type=Path, required=True)
+    induce_cmd.add_argument("--approve", metavar="EVIDENCE")
     retest = exp.add_parser("revalidate")
     retest.add_argument("node")
     retest.add_argument("version", type=int)
@@ -473,6 +477,13 @@ def main(argv=None):
                 result = withdraw(args.name, args.version)
         elif args.command == "experience":
             from . import registry
+            if args.op == "induce":
+                from .transform import induce
+                from .node import bounded
+                result = induce(parse(bounded(args.spec, 65536)), parse(bounded(args.examples, 65536)),
+                                approve=args.approve)
+                print(json.dumps(result))
+                return 3 if result["status"] == "HOLD" else 0
             if args.op == "repair":
                 from .transform import repair
                 from .node import bounded
