@@ -47,6 +47,12 @@ def legacy_doctor(case, root):
         print("LEGACY_DOCTOR", json.dumps(dict(blocked="socket.gethostname")), flush=True)
         # Old immutable ZIP only. Supply a synthetic name to test remaining fields.
         proc = execute("import socket; socket.gethostname = lambda: 'synthetic-only'\n" + driver)
+        if proc.returncode == 98:
+            case.assertEqual(proc.stderr.strip(), b"subprocess.Popen")
+            case.assertFalse(proc.stdout)
+            print("LEGACY_PLATFORM", json.dumps(dict(blocked="subprocess.Popen")), flush=True)
+            # Only the two fixed historical archives take this branch.
+            proc = execute("import platform; platform.system = lambda: 'Windows'\n" + driver)
         case.assertNotIn(b"synthetic-only", proc.stdout)
     return proc
 
