@@ -482,6 +482,12 @@ def matches(path, data):
             and info.st_size == len(data) and path.read_bytes() == data)
 
 
+def execute_package(run, solve, *, resume, lock):
+    """Give the built-in AXNODE solver the current ledger, never a model or external program."""
+    with exclusive(run), ledger() as db:
+        return _claimed(db, run, lambda task: solve(task, db), None, resume, lock, None)
+
+
 def execute(run, solve, model=None, *, resume=False, lock=None, select_model=None):
     require(select_model is None or (model is None and not resume and lock is None),
             "automatic routing cannot override a pinned execution")

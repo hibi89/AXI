@@ -160,17 +160,21 @@ def search(term):
 
 
 def route(task):
-    node = "settlement." + task["case"]["identity"]
     with registry() as db:
-        row = db.execute("SELECT version FROM active WHERE node=?", (node,)).fetchone()
-        if row is None:
-            return None
-        body = read(db, node, row[0])
-        require(state(db, node, row[0]) == "promoted", "inactive")
-        if (body["family"] != task["family"] or body["evaluator"] != task["evaluator_version"]
-                or body["conflict"] != task["case"]["conflict"] or body["policy"] != "synthetic-v1"):
-            return None
-        return body
+        return _route(db, task)
+
+
+def _route(db, task):
+    node = "settlement." + task["case"]["identity"]
+    row = db.execute("SELECT version FROM active WHERE node=?", (node,)).fetchone()
+    if row is None:
+        return None
+    body = read(db, node, row[0])
+    require(state(db, node, row[0]) == "promoted", "inactive")
+    if (body["family"] != task["family"] or body["evaluator"] != task["evaluator_version"]
+            or body["conflict"] != task["case"]["conflict"] or body["policy"] != "synthetic-v1"):
+        return None
+    return body
 
 
 def details(node, version):
