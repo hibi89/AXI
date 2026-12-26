@@ -1,3 +1,9 @@
+## 2026-12-26 22:30 KST · 검증 ZIP에서 Windows 휴대 폴더 구성
+
+[검증 ZIP](packaging/AXI-6ada893.zip) · [검사와 한계](reports/51953550425/summary.md)
+
+소스 6ada8937292210f9cba3da149db0ae73e0467286, 패키지 1d0af8d63da48b6f09f8c286657d89b8d71f8ab6. windows-2022 510건 통과·1건 생략, ubuntu-24.04 434건 통과·77건 생략. 두 준비 방식과 세 Windows 호스트에서 프로그램 목록 해시가 같았다. 준비 PC의 Python과 Tk는 필요하다.
+
 ## 2026-12-26 22:26 KST · 오프라인 재고 표 중복 제거와 수량 합산
 
 [검증 ZIP](packaging/AXI-54c28bc.zip) · [검사와 한계](reports/51952858411/summary.md)
