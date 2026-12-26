@@ -46,3 +46,6 @@ def exercise(case,archive=None):
 class TableMemory(unittest.TestCase):
     def test_mem_source(self):
         exercise(self)
+
+    def test_mem_package(self):
+        exercise(self,("AXI-ebd2a12.zip","82efdd734348220091c6c27d321aa46a657011004448afcc577ab0c6d2bee643"))
