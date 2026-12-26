@@ -1,3 +1,11 @@
+## 2026-12-26 13:13 KST · S16·S19·S20 · 재검증 파일로 두 차례 연속 교정
+
+[Windows용 Python 3.11 ZIP](packaging/AXI-ff15cc5.zip) · [사용법](packaging/OFFLINE.md) · [시험 기록](reports/51894536026/summary.md) · [자동 검사](https://github.com/hibi89/AXI/actions/runs/51894536026)
+
+소스 ff15cc52ee1cc674e190df243d0195d7c85fdeac, ZIP과 시험 785dc587f193225c4aaa3be6da14e37c40037d48. windows-2022 257건 통과, ubuntu-24.04 234건 통과·23건 생략. 별도 오답 실행 ID가 없어도 최초 검증 파일과 격리 당시 재검증 전체 파일을 대조해 수정 후보를 찾는다. 공개 계산식 하나에서 서로 다른 입력 6개를 비교해 최초 2개, 1차 4개, 2차 6개를 맞혔다. 최종 자동 실행의 모델 호출은 0회였다. 새 초안과 승격에는 각각 승인이 필요하다.
+
+백업을 새 폴더에 복원한 뒤에는 이전 승인값이 거절됐고 새 승인으로 완료했다. [네 분야의 개별 판정과 처리 시간](reports/51894536026/domains.md)도 집계했다. [서비스 중단 기본 인수 조건](docs/offline/ACCEPTANCE.md)을 우선한다. 모델 없이 한국어 자료를 찾고 로컬 모델로 질문하는 경로를 분리해 검증한다. 실제 모델 품질, 목표 GPU 실측, 물리 USB 인수와 독립 검수는 미확인이다. 아래는 이전 기록이다.
+
 ## 2026-12-26 13:02 KST · S16·S19·S20 · 자동 수정 후보의 조건 분기 검증
 
 [Windows용 Python 3.11 ZIP](packaging/AXI-100372a.zip) · [사용법](packaging/OFFLINE.md) · [시험 기록](reports/51893498877/summary.md) · [자동 검사](https://github.com/hibi89/AXI/actions/runs/51893498877)

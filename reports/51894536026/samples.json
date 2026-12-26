@@ -1,0 +1,151 @@
+{
+  "run": 51894536026,
+  "source": "ff15cc52ee1cc674e190df243d0195d7c85fdeac",
+  "commit": "785dc587f193225c4aaa3be6da14e37c40037d48",
+  "zip": "9053eb47757136641908215d80f4486a3c7e4cf2729bf9abfbf8695c16a07721",
+  "initialFailure": 51894162297,
+  "samples": [
+    {
+      "runner": "windows-2022",
+      "job": 160443494061,
+      "passed": 257,
+      "skipped": 0,
+      "seconds": 313.669,
+      "trial": {
+        "rows": [
+          [
+            false,
+            false,
+            true
+          ],
+          [
+            false,
+            true,
+            true
+          ],
+          [
+            false,
+            true,
+            true
+          ],
+          [
+            false,
+            false,
+            true
+          ],
+          [
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true
+          ]
+        ],
+        "totals": [
+          2,
+          4,
+          6
+        ],
+        "lost": 0,
+        "calls": 0,
+        "probes": [
+          {
+            "n": 6,
+            "candidates": 11,
+            "eligible": 1,
+            "ns": 2847000
+          },
+          {
+            "n": 12,
+            "candidates": 11,
+            "eligible": 1,
+            "ns": 3663200
+          }
+        ],
+        "final_checks": 15
+      },
+      "packaged": {
+        "prior": "HOLD",
+        "promoted": 3,
+        "checks": 15,
+        "audit": "CLEAN",
+        "restored": "BOUND",
+        "stale_rejected": true
+      }
+    },
+    {
+      "runner": "ubuntu-24.04",
+      "job": 160443494369,
+      "passed": 234,
+      "skipped": 23,
+      "seconds": 53.651,
+      "trial": {
+        "rows": [
+          [
+            false,
+            false,
+            true
+          ],
+          [
+            false,
+            true,
+            true
+          ],
+          [
+            false,
+            true,
+            true
+          ],
+          [
+            false,
+            false,
+            true
+          ],
+          [
+            true,
+            true,
+            true
+          ],
+          [
+            true,
+            true,
+            true
+          ]
+        ],
+        "totals": [
+          2,
+          4,
+          6
+        ],
+        "lost": 0,
+        "calls": 0,
+        "probes": [
+          {
+            "n": 6,
+            "candidates": 11,
+            "eligible": 1,
+            "ns": 2003411
+          },
+          {
+            "n": 12,
+            "candidates": 11,
+            "eligible": 1,
+            "ns": 2629046
+          }
+        ],
+        "final_checks": 15
+      },
+      "packaged": {
+        "prior": "HOLD",
+        "promoted": 3,
+        "checks": 15,
+        "audit": "CLEAN",
+        "restored": "BOUND",
+        "stale_rejected": true
+      }
+    }
+  ]
+}
