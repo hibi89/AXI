@@ -117,3 +117,10 @@ class InferredCap(unittest.TestCase):
     @unittest.skipUnless(sys.platform=="win32","Windows desktop")
     def test_guess_window(self):
         exercise(self,mode="window")
+
+    def test_guess_package(self):
+        exercise(self,("AXI-c47f5c1.zip","56010ca31e0130dc89adc35f373769f201b7b67a3974b828c226d6d0bb99a327"))
+
+    @unittest.skipUnless(sys.platform=="win32","Windows desktop")
+    def test_guess_package_window(self):
+        exercise(self,("AXI-c47f5c1.zip","56010ca31e0130dc89adc35f373769f201b7b67a3974b828c226d6d0bb99a327"),mode="window")
