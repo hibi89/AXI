@@ -20,6 +20,8 @@ TEAL = "#00655b"
 
 
 _model_wait = {
+    "short_limit": "짧은 문맥의 입력 한도를 초과했습니다. 질문을 줄이거나 새 대화에서 설정을 바꾸세요.",
+    "context_exceeded": "서버가 보고한 토큰 수가 요청 한도를 넘었습니다.",
     "model_busy": "다른 AXI 요청이 로컬 모델을 사용 중입니다. 끝난 뒤 다시 질문하세요.",
     "model_slot_unavailable": "모델 사용 여부를 확인할 수 없어 요청을 보류했습니다. 원문 조회는 가능합니다.",
 }
@@ -62,6 +64,10 @@ class LocalChat:
         self.reset.pack(side="right")
         self.probe = ttk.Button(header, text="대화 점검", command=self.check)
         self.probe.pack(side="right", padx=5)
+        self.short = tk.BooleanVar(master=win, value=False)
+        self.short_option = ttk.Checkbutton(panel, variable=self.short,
+            text="짧은 대화 요청 · 문맥 2048 요청, 입력 1536바이트 · 오래된 문답 생략")
+        self.short_option.pack(anchor="w", pady=(0,4))
         self.status = tk.StringVar(value="외부 연결이 없는 로컬 모델인지 확인한 뒤 시작하세요.")
         ttk.Label(panel, textvariable=self.status, wraplength=530).pack(side="bottom", anchor="w", pady=4)
         row = ttk.Frame(panel)
@@ -97,6 +103,7 @@ class LocalChat:
 
     def picker_state(self):
         available = not self.pending and not self.chat
+        self.short_option.configure(state="normal" if available else "disabled")
         self.kit.configure(state="disabled" if self.pending else "normal")
         self.refresh.configure(state="normal" if available else "disabled")
         self.choices.configure(state="readonly" if available and self.candidates else "disabled")
@@ -214,11 +221,16 @@ class LocalChat:
             self.status.set("모델 ID와 1~2048자의 질문을 입력하세요.")
             return "break"
         if not self.chat:
+            short = self.short.get()
             if not messagebox.askyesno("로컬 대화 시작",
                     "현재 질문과 이 창의 최근 문답을 로컬 Ollama에 보냅니다. 서버는 별도로 기록할 수 있습니다. "
-                    "대화를 시작할까요?", parent=self.win, default="no"):
+                    + ("짧은 문맥으로 " if short else "") + "대화를 시작할까요?", parent=self.win, default="no"):
                 return "break"
-            self.chat = Conversation(model)
+            if (self.short.get() != short or self.model.get().strip() != model or
+                    self.question.get("1.0", "end-1c").strip() != question):
+                self.status.set("입력이 바뀌었습니다. 다시 확인하세요.")
+                return "break"
+            self.chat = Conversation(model, short_context=True) if short else Conversation(model)
             self.model.configure(state="disabled")
         self.status.set("답변을 기다리고 있습니다.")
         for w in (self.send_button, self.reset, self.question, self.probe):

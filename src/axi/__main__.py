@@ -72,9 +72,9 @@ def automatic(run_id, fallback=""):
 
 
 
-def chat_loop(model):
+def chat_loop(model, *, short_context=False):
     from .model import Conversation
-    chat = Conversation(model)
+    chat = Conversation(model, short_context=True) if short_context else Conversation(model)
     interactive = sys.stdin.isatty() and sys.stdout.isatty()
     held = False
     try:
@@ -152,7 +152,9 @@ def main(argv=None):
     commands.add_parser("kit-check").add_argument("--model", default="")
     commands.add_parser("local-models")
     commands.add_parser("chat-check").add_argument("--model", required=True)
-    commands.add_parser("chat").add_argument("--model", required=True)
+    chat = commands.add_parser("chat")
+    chat.add_argument("--model",required=True)
+    chat.add_argument("--short-context",action="store_true")
     commands.add_parser("offline-check").add_argument("--model", default="")
     ask = commands.add_parser("ask")
     ask.add_argument("--question")
@@ -330,7 +332,7 @@ def main(argv=None):
             print(json.dumps(result))
             return 0 if result["status"] == "PROBES_PASS" else 3
         if args.command == "chat":
-            return chat_loop(args.model)
+            return chat_loop(args.model, short_context=args.short_context)
         if args.command == "offline-check":
             from .model import offline_check
             result = offline_check(args.model)

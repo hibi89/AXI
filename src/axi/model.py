@@ -190,10 +190,12 @@ class Ollama:
     timeout: float = 30
     transport: object = request
     session: object = None
+    short_context: bool = False
     pinned: dict = field(default=None, init=False)
     history: list = field(default_factory=list, init=False)
 
     def __post_init__(self):
+        require(type(self.short_context) is bool, "context setting")
         require(re.fullmatch(r"[A-Za-z0-9._:/-]{1,128}(?:@sha256:[0-9a-f]{64})?", self.model)
                 and type(self.limit) is int and 1 <= self.limit <= 8
                 and 0 < self.timeout <= 300, "model configuration")
@@ -207,7 +209,7 @@ class Ollama:
     def _generate(self, prompt):
         if len(self.history) >= self.limit:
             raise ModelError("budget")
-        require(len(prompt.encode()) <= 32768, "prompt budget")
+        require(len(prompt.encode()) <= (1536 if self.short_context else 32768), "prompt budget")
         entry = {"prompt_tokens": None, "eval_tokens": None, "status": "failed"}
         start = time.monotonic()
         target = self.model
@@ -225,9 +227,12 @@ class Ollama:
             raise ModelError("timeout")
         self.history.append(entry)
         try:
+            options = dict(seed=42, temperature=0, num_predict=256)
+            if self.short_context:
+                options["num_ctx"] = 2048
             response = self.transport(dict(model=target, prompt=prompt, stream=False,
-                                           format="json", options=dict(seed=42, temperature=0,
-                                                                       num_predict=256)), remaining if self.transport is request else self.timeout)
+                                           format="json", options=options),
+                                      remaining if self.transport is request else self.timeout)
             if time.monotonic() - start > self.timeout:
                 raise TimeoutError()
             if not isinstance(response, dict) or response.get("done") is not True or "error" in response:
@@ -251,6 +256,10 @@ class Ollama:
                 if time.monotonic() - start > self.timeout:
                     raise TimeoutError()
                 entry["identity_verified"] = True
+            if self.short_context:
+                inputs, outputs = entry["prompt_tokens"], entry["eval_tokens"]
+                if (outputs or 0) > 256 or (inputs or 0) + (outputs or 0) > 2048:
+                    raise ModelError("context_exceeded")
             if response.get("done_reason") == "length":
                 raise ModelError("generation_limit")
             result = parse(response["response"])
@@ -645,8 +654,12 @@ class Conversation:
     max_pairs = 8
     max_bytes = 12288
 
-    def __init__(self, model):
+    def __init__(self, model, *, short_context=False):
         from threading import Lock
+        require(type(short_context) is bool, "context setting")
+        self._short = short_context
+        if short_context:
+            self.max_bytes = 1536
         self._lock = Lock()
         self._model = model
         self._pairs = []
@@ -688,10 +701,10 @@ class Conversation:
             prompt = self._prompt(pairs, question)
             while len(prompt.encode()) > self.max_bytes:
                 if not pairs:
-                    return dict(status="HOLD", reason="question_limit")
+                    return dict(status="HOLD", reason="short_limit" if self._short else "question_limit")
                 pairs.pop(0)
                 prompt = self._prompt(pairs, question)
-            engine = Ollama(self._model, timeout=120)
+            engine = Ollama(self._model, timeout=120, short_context=True) if self._short else Ollama(self._model, timeout=120)
             engine.pinned = pinned
             if _metrics is not None:
                 _metrics.update(prompt_bytes=len(prompt.encode()), prepared_pairs=len(pairs))
