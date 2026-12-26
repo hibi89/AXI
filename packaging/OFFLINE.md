@@ -216,3 +216,24 @@ python -I axi.pyz run $Run.run_id --resume-pipeline
 연결 작업이 완료되면 1024바이트 이상의 같은 JSON 중간값을 원장 안에 한 번만 저장한다. 기존에 값 전체를 저장한 기록은 그대로 읽는다. 큰 값은 zlib 압축으로 128바이트를 초과해 절약되는 경우에만 압축한다. 읽을 때는 압축 해제 후 32768바이트 한도와 원본 확인값을 대조한다. 과거 기록을 삭제하거나 자동으로 변환하지 않는다. 새 형식으로 기록한 작업공간을 이전 실행본에서 열지 않는다. 다운그레이드 전에는 기존 버전으로 보관한 사본을 사용한다.
 
 `python -I axi.pyz audit`의 pipeline_storage에서 logical_bytes는 중간값을 모두 펼친 크기, stored_bytes는 저장된 본문(압축 포함)과 참조 문자열 크기다. SQLite 색인, 다른 원장 자료와 파일시스템 사용량은 빠진다. 참조가 끊기거나 공유한 원본이 손상된 경우 해당 합계는 미확인으로 남기고 검수를 보류한다.
+
+## 다른 폴더로 작업공간 옮기기
+
+다른 AXI 실행과 파일 편집을 멈춘다. 원본 폴더에서 작업공간 메뉴의 백업 만들기를 누르거나 아래 명령을 실행한다.
+
+```powershell
+python -I axi.pyz snapshot create
+```
+
+CREATED 결과의 folder 전체를 복사한다. evidence와 최신 authority는 백업과 분리해 신뢰할 수 있는 곳에 보관한다. 권한 변경 후에는 다시 백업한다. 예전 백업과 예전 확인값을 함께 쓰면 이후의 승인 철회를 알 수 없다. 중단되어 CREATED를 받지 못한 폴더는 사용하지 않는다.
+
+백업에는 .axi 작업 데이터만 들어간다. 암호화와 전자서명이 없으므로 민감한 자료를 넣지 않는다. 동일 버전 프로그램과 Python, 외부 모델은 별도로 준비한다. 원본과 복사본을 동시에 운영하지 않는다. 복원 공간을 확보하고 신뢰하는 개인 폴더에서만 실행한다. 목록은 최대 16 MiB이며 링크 파일은 허용하지 않는다.
+
+작업공간 메뉴의 백업 대조로 복사본을 검사할 수 있다. 복원은 .axi가 없는 새 프로그램 폴더에서 일반 작업대를 열기 전에 실행한다. 아래 예시의 경로와 두 확인값을 실제 값으로 바꾼다.
+
+```powershell
+python -I axi.pyz snapshot verify "D:\AXI-backup-예시" --evidence 확인값 --authority 최신권한값
+python -I axi.pyz snapshot restore "D:\AXI-backup-예시" --evidence 확인값 --authority 최신권한값 --approve
+```
+
+VERIFIED를 확인하고 복원한다. 그래픽 화면에서 복원하려면 위 두 명령 대신 `python -I axi.pyz ui --restore-snapshot`을 실행한다. BOUND 이후 새 authority를 따로 보관하고 새 위치에서 다시 백업한다. 대조 실패 시 원본과 최신 확인값을 확인한다. 기존 .axi는 삭제하지 않는다.

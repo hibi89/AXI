@@ -98,7 +98,7 @@ def main(argv=None):
     inspect.add_argument("file", type=Path)
     inspect.add_argument("--spec", type=Path)
     commands.add_parser("doctor").add_argument("--model")
-    commands.add_parser("ui")
+    commands.add_parser("ui").add_argument("--restore-snapshot", action="store_true")
     commands.add_parser("audit")
     task = commands.add_parser("task")
     task.add_argument("action", choices=["submit"])
@@ -249,8 +249,7 @@ def main(argv=None):
             return 0 if result["status"] == "CLEAN" else 3
         if args.command == "ui":
             from .ui import start
-            start()
-            return 0
+            return start(restore=args.restore_snapshot)
         if args.command == "doctor":
             with sqlite3.connect(":memory:") as db:
                 db.execute("SELECT 1")

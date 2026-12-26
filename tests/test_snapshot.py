@@ -110,3 +110,30 @@ class Snapshots(unittest.TestCase):
         with patch("axi.storage._tree", changed), self.assertRaisesRegex(ValueError, "source changed"):
             self.make()
         self.assertFalse(list(Path.cwd().glob("AXI-backup-*/inventory.json")))
+
+    @unittest.skipUnless(os.name == "nt" or os.environ.get("DISPLAY"), "requires desktop")
+    def test_snapshot_ui(self):
+        from axi.ui import Desk, tk, backup_dialog, start
+        window = tk.Tk()
+        self.addCleanup(window.destroy)
+        self.addCleanup(window.update_idletasks)
+        desk = Desk(window)
+        self.addCleanup(desk.worker.shutdown)
+        with patch("axi.ui.messagebox.askyesno", return_value=True):
+            desk.transfer_menu.invoke(3)
+        receipt = json.loads(desk.view.get("1.0", "end"))
+        folder = str(self.source / receipt["folder"])
+        keys = [receipt["evidence"], receipt["authority"]]
+        with patch("axi.ui.filedialog.askdirectory", return_value=folder), \
+                patch("axi.ui.simpledialog.askstring", side_effect=keys):
+            desk.transfer_menu.invoke(4)
+        self.assertEqual(json.loads(desk.view.get("1.0", "end"))["status"], "VERIFIED")
+        os.chdir(self.target)
+        with patch("axi.ui.filedialog.askdirectory", return_value=""):
+            self.assertEqual(start(restore=True), 3)
+        self.assertFalse(Path(".axi").exists())
+        with patch("axi.ui.filedialog.askdirectory", return_value=folder), \
+                patch("axi.ui.simpledialog.askstring", side_effect=keys), \
+                patch("axi.ui.messagebox.askyesno", return_value=True):
+            self.assertEqual(backup_dialog(window, restore=True)["status"], "BOUND")
+        self.assertEqual(report(self.run), self.result)

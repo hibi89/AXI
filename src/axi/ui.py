@@ -99,7 +99,8 @@ class Desk:
         bar_menu = tk.Menu(window)
         self.transfer_menu = tk.Menu(bar_menu, tearoff=False)
         for label, method in [("권한 확인값 표시", self.authority), ("사본 복원 승인", self.restore),
-                              ("구버전 원본 등록", self.enroll)]:
+                              ("구버전 원본 등록", self.enroll), ("백업 만들기", self.backup),
+                              ("백업 대조", self.verify_backup)]:
             self.transfer_menu.add_command(label=label, command=lambda fn=method: self.guard(fn))
         bar_menu.add_cascade(label="작업공간", menu=self.transfer_menu)
         self.review_menu = tk.Menu(bar_menu, tearoff=False)
@@ -138,6 +139,22 @@ class Desk:
             self.show(review_result(run, withdraw=True))
             self.status.set("결과 재사용 철회 완료   ·   계산식 승인은 유지됩니다.")
 
+    def backup(self):
+        from .storage import snapshot_create
+        require(self.pending is None, "active worker")
+        if messagebox.askyesno("백업 만들기", "다른 실행을 종료했나요? 작업공간 전체를 현재 폴더에 복사합니다. "
+                               "백업은 암호화되지 않습니다.", parent=self.window, default="no"):
+            result = snapshot_create()
+            self.show(result)
+            self.status.set("백업 완료 · evidence와 authority를 백업 외부에 따로 보관하세요.")
+
+    def verify_backup(self):
+        require(self.pending is None, "active worker")
+        result = backup_dialog(self.window)
+        if result:
+            self.show(result)
+            self.status.set("백업 대조 완료 · 파일 목록과 확인값이 일치합니다.")
+
     def authority(self):
         require(self.pending is None, "active worker")
         self.show(workspace_authority())
@@ -172,6 +189,8 @@ class Desk:
             reasons = {"legacy_enrollment_required": "작업공간 메뉴에서 신뢰하는 구버전 원본만 등록하세요.",
                        "workspace_moved": "작업공간 메뉴에서 최신 확인값으로 사본 복원을 승인하세요.",
                        "authority_mismatch": "권한이 일치하지 않습니다. 최신 원본과 철회 내역을 확인하세요.",
+                       "snapshot_inventory_changed": "백업 목록이 보관한 확인값과 다릅니다.",
+                       "snapshot_contents_changed": "백업 파일이 누락되거나 변경되었습니다.",
                        "already_bound": "이미 승인된 작업공간입니다.",
                        "already_enrolled": "이미 등록된 원장입니다. 사본은 복원 승인이 필요합니다."}
             self.status.set("보류   ·   " + reasons.get(str(exc), "작업공간 확인이 필요합니다."))
@@ -531,7 +550,42 @@ class ExperienceManager:
             self.status.set("처리 보류   ·   " + type(exc).__name__)
 
 
-def start():
+def backup_dialog(window, *, restore=False):
+    from .storage import snapshot_check
+    folder = filedialog.askdirectory(parent=window, title="AXI 백업 폴더 선택", mustexist=True)
+    if not folder:
+        return None
+    proof = simpledialog.askstring("백업 대조", "별도로 보관한 백업 확인값 (evidence)", parent=window)
+    if not proof:
+        return None
+    authority = simpledialog.askstring("권한 대조", "신뢰하는 원본의 최신 권한 확인값 (authority)", parent=window)
+    if not authority:
+        return None
+    if restore and not messagebox.askyesno("백업 복원",
+            f"{Path.cwd()}에 작업공간을 복원합니다. 권한이 최신이며 원본 사용을 중단했나요?",
+            parent=window, default="no"):
+        return None
+    return snapshot_check(Path(folder), proof.strip(), authority.strip(), restore=restore)
+
+
+def start(*, restore=False):
     window = tk.Tk()
-    Desk(window)
+    result = None
+    if restore:
+        window.withdraw()
+        try:
+            result = backup_dialog(window, restore=True)
+        except Exception:
+            messagebox.showerror("복원 보류", "확인값과 백업 상태, 대상 폴더를 확인하세요. "
+                                 "기존 작업공간에는 복원할 수 없습니다.", parent=window)
+        if not result:
+            window.update_idletasks()
+            window.destroy()
+            return 3
+        window.deiconify()
+    desk = Desk(window)
+    if result:
+        desk.show(result)
+        desk.status.set("복원 완료 · 새 권한 확인값을 별도 보관하세요.")
     window.mainloop()
+    return 0
