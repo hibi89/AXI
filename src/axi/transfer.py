@@ -54,7 +54,7 @@ def export_run(run, include_result=False):
     return {"file": str(folder / filename), "sha256": digest(data), "result_included": include_result}
 
 
-def local_version(ref):
+def local_version(ref, exact_spec=None):
     asset = ref["kind"] == "asset"
     root = Path(".axi")
     path = root / "store.sqlite"
@@ -89,7 +89,12 @@ def local_version(ref):
             require(payload and digest(parse(payload[0])) == body["payload_sha256"], "local data damaged")
             return dict(body, sha256=row[1], revoked_at=row[2])
         active = db.execute("SELECT version FROM active WHERE node=?", (ref["id"],)).fetchone()
-        return dict(body, sha256=row[1], status=row[2] if active == (ref["version"],) else "inactive")
+        info = dict(body, sha256=row[1], status=row[2] if active == (ref["version"],) else "inactive")
+        if exact_spec is not None and info["status"] == "promoted" and body["family"] == "backend.transform":
+            from .transform import confirmed, activation
+            hit = confirmed(db, exact_spec, body, activation(db, body))
+            info["confirmed_result"] = hit[1]["artifact"] if hit else None
+        return info
     finally:
         db.close()
 
@@ -117,12 +122,15 @@ def inspect_export(path, spec=None):
         issues.append({"issue": "model_required"})
     if spec and spec["family"] == "backend.transform" and data["metrics"].get("route") == "L1":
         issues.append({"issue": "operator_program_required"})
+    exact = data["metrics"].get("route") == "L0"
+    if exact and len(data["dependencies"]) != 1:
+        issues.append({"issue": "missing_exact_reference"})
     for ref in data["dependencies"]:
         fields(ref, "kind id version sha256")
         require(ref["kind"] in ("asset", "node") and type(ref["id"]) is str
                 and type(ref["version"]) is int, "reference")
         asset = ref["kind"] == "asset"
-        found = local_version(ref)
+        found = local_version(ref, spec if exact and not issues else None)
         reason = None
         if not found:
             reason = "missing"
@@ -132,6 +140,8 @@ def inspect_export(path, spec=None):
             reason = "asset_unavailable"
         elif not asset and found["status"] != "promoted":
             reason = "no_approval"
+        elif exact and (not found.get("confirmed_result") or found["confirmed_result"] != data["artifact_sha256"]):
+            reason = "confirmation_required"
         if reason:
             issues.append(dict(reference=ref, issue=reason))
     return dict(status="HOLD" if issues else "REFERENCES_MATCH", trust="UNASSESSED",

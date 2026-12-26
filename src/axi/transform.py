@@ -114,7 +114,7 @@ def review_result(run, expected=None, through=None, *, withdraw=False):
 def confirmed(db, t, body, seq):
     from datetime import date
     from .assets import today
-    from .storage import matches, safe_dir
+    from .storage import matches
     from .node import bounded
     from pathlib import Path
     if not db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='result_reviews'").fetchone():
@@ -127,7 +127,10 @@ def confirmed(db, t, body, seq):
     review, previous, checksum, through, _ = row
     require(re.fullmatch("[0-9a-f]{64}", checksum) and _prior(db, previous, t, body, seq) == checksum,
             "confirmation mismatch")
-    path = safe_dir(Path(".axi/objects")) / checksum
+    folder = Path(".axi/objects")
+    require(folder.is_dir() and not folder.is_symlink() and
+            not getattr(folder.lstat(), "st_file_attributes", 0) & 1024, "unsafe object folder")
+    path = folder / checksum
     raw = bounded(path, 1048576)
     result = parse(raw)
     require(digest(result) == checksum and matches(path, canonical(result).encode()), "result corruption")

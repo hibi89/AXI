@@ -9,7 +9,7 @@ from unittest.mock import patch
 from axi.__main__ import automatic, solve
 from axi.registry import extract, verify, change, details
 from axi.storage import submit, execute, workspace_authority
-from axi.transfer import export_run
+from axi.transfer import export_run, inspect_export
 from axi.transform import review_result
 from axi.task import digest
 
@@ -55,13 +55,16 @@ class Exact(unittest.TestCase):
         self.assertEqual(details(self.node, 1)["costs"]["results_reused"], 1)
         out = Path(".axi/workspaces") / run / "out/result.json"
         self.assertEqual(json.loads(out.read_bytes()), self.value)
-        data = json.loads(Path(export_run(run)["file"]).read_bytes())["receipt"]
+        exported = Path(export_run(run)["file"])
+        data = json.loads(exported.read_bytes())["receipt"]
+        self.assertEqual(inspect_export(exported, self.task)["status"], "REFERENCES_MATCH")
         self.assertEqual(data["dependencies"][0]["id"], self.node)
         with self.assertRaises(ValueError):
             review_result(run, self.value, self.until)
         with patch("axi.assets.today", return_value=date(2100, 1, 1)):
             self.assertEqual(automatic(submit(self.task))["events"][-2]["detail"]["route"], "L2")
         review_result(self.first, withdraw=True)
+        self.assertEqual(inspect_export(exported, self.task)["issues"][0]["issue"], "confirmation_required")
         self.assertEqual(automatic(submit(self.task))["events"][-2]["detail"]["route"], "L2")
 
     def test_scope(self):
@@ -106,3 +109,60 @@ class Exact(unittest.TestCase):
         (Path(".axi/objects") / digest(self.value)).write_bytes(b"{}")
         with self.assertRaisesRegex(ValueError, "result corruption"):
             automatic(submit(self.task))
+
+    @unittest.skipUnless(os.name == "nt" or os.environ.get("DISPLAY"), "requires desktop")
+    def test_exact_menu(self):
+        from axi.ui import Desk, tk
+        window = tk.Tk()
+        self.addCleanup(window.destroy)
+        desk = Desk(window)
+        self.addCleanup(desk.worker.shutdown)
+        desk.refresh(self.first)
+        expected = Path("expected.json")
+        expected.write_text(json.dumps(self.value), encoding="utf8")
+        with patch("axi.ui.filedialog.askopenfilename", return_value=str(expected)), \
+                patch("axi.ui.simpledialog.askstring", return_value=self.until), \
+                patch("axi.ui.messagebox.askyesno", return_value=True):
+            desk.review_menu.invoke(0)
+            self.assertIn("CONFIRMED", desk.view.get("1.0", "end"))
+            self.assertEqual(automatic(submit(self.task))["events"][-2]["detail"]["route"], "L0")
+            desk.review_menu.invoke(1)
+            self.assertIn("WITHDRAWN", desk.view.get("1.0", "end"))
+            self.assertEqual(automatic(submit(self.task))["events"][-2]["detail"]["route"], "L2")
+
+    def test_exact_cost(self):
+        import time
+        for n in (2, 500):
+            task = fixture("cart")
+            task["objective"] = task["requirements"][0]["text"] = "Sum each price after a discount, floor each at zero."
+            expr = {"expression": "sum([max(0,x-discount) for x in prices])"}
+            if n == 2:
+                source = submit(task)
+                execute(source, lambda t: solve(t, supplied=expr))
+                name = extract(source)["node"]
+                checks = [[{"prices":[5], "discount":7}, 0], [{"prices":[9,7], "discount":1}, 14],
+                          [{"prices":[], "discount":0}, 0]]
+                verify(name, 1, checks)
+                change(name, 1, "promote", "cost")
+            task["case"] = {"prices": list(range(1, n+1)), "discount": 1}
+            expected = {"value": n*(n-1)//2}
+            original = submit(task)
+            automatic(original)
+            before = time.perf_counter_ns()
+            review_result(original, expected, self.until)
+            setup = time.perf_counter_ns()-before
+            pairs = []
+            for i in range(8):
+                pair = {}
+                for arm in (["L2", "L0"] if i % 2 else ["L0", "L2"]):
+                    run = submit(task)
+                    start = time.perf_counter_ns()
+                    result = automatic(run) if arm == "L0" else execute(run, solve)
+                    wall = time.perf_counter_ns() - start
+                    metrics, end = result["events"][-2:]
+                    self.assertEqual(metrics["detail"]["route"], arm)
+                    self.assertEqual(metrics["detail"]["model_calls"], 0)
+                    self.assertEqual(end["detail"]["artifact"], digest(expected))
+                    pair[arm] = [wall, metrics["detail"]["solve_ns"]]
+                pairs.append(pair)
+            print("EXACT_NS", json.dumps(dict(n=n, confirm=setup, pairs=pairs)), flush=True)

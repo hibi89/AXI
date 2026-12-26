@@ -89,8 +89,35 @@ class Desk:
                               ("구버전 원본 등록", self.enroll)]:
             self.transfer_menu.add_command(label=label, command=lambda fn=method: self.guard(fn))
         bar_menu.add_cascade(label="작업공간", menu=self.transfer_menu)
+        self.review_menu = tk.Menu(bar_menu, tearoff=False)
+        self.review_menu.add_command(label="정답 파일로 결과 확인", command=lambda: self.guard(self.confirm))
+        self.review_menu.add_command(label="결과 재사용 철회", command=lambda: self.guard(self.withdraw_result))
+        bar_menu.add_cascade(label="결과 재사용", menu=self.review_menu)
         window.configure(menu=bar_menu)
         self.guard(self.refresh)
+
+    def confirm(self):
+        from .transform import review_result
+        run = self.selected()
+        name = filedialog.askopenfilename(parent=self.window, title="별도로 검증한 정답 JSON 선택",
+                                          filetypes=[("JSON", "*.json")])
+        if not name:
+            return
+        expected = parse(bounded(Path(name), 1048576))
+        through = simpledialog.askstring("결과 확인", "재사용 만료일 (UTC, YYYY-MM-DD)", parent=self.window)
+        if through and messagebox.askyesno("결과 재사용 승인",
+                f"선택한 정답과 일치하면 {through}까지 동일한 요청에 이 결과를 재사용할까요?",
+                parent=self.window, default="no"):
+            self.show(review_result(run, expected, through.strip()))
+            self.status.set("결과 확인 완료   ·   백업용 권한 확인값을 갱신하세요.")
+
+    def withdraw_result(self):
+        from .transform import review_result
+        run = self.selected()
+        if messagebox.askyesno("결과 재사용 철회", "선택한 원본 실행의 결과 재사용을 중단할까요?",
+                               parent=self.window, default="no"):
+            self.show(review_result(run, withdraw=True))
+            self.status.set("결과 재사용 철회 완료   ·   계산식 승인은 유지됩니다.")
 
     def authority(self):
         require(self.pending is None, "active worker")
@@ -245,7 +272,7 @@ class Desk:
             events = handle.result()["events"]
             final = events[-1]
             reason = final["detail"].get("reason") or events[-2]["detail"].get("selection_reason")
-            labels = {"settlement_rule": "정산 규칙", "local_rule": "로컬 규칙",
+            labels = {"confirmed_result": "확인한 결과 재사용", "settlement_rule": "정산 규칙", "local_rule": "로컬 규칙",
                       "approved_expression": "승인된 계산식", "repair_candidate": "대체 후보 · 검증 필요",
                       "new_candidate": "신규 후보 · 검증 필요", "fallback_unavailable": "모델 서버 연결 불가",
                       "no_approved_expression_or_model": "승인된 계산식 또는 모델이 필요합니다"}
