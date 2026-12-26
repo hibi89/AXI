@@ -284,3 +284,54 @@ def verify(db, body, probes, *, started=None):
                     suite_digest=digest(probes), version_digest=digest(body))
     timed_event(db, body["node"], body["version"], result, evidence, started=started)
     return dict(state=result, **evidence)
+
+
+def revalidate(node, version, original, probes):
+    """Retest a live transform. Only fingerprints and outcomes enter its history."""
+    started = time.perf_counter_ns()
+    with registry() as db:
+        body = read(db, node, version)
+        require(body["family"] == FAMILY and body["evaluator"] == EVALUATOR
+                and body["policy"] == POLICY, "incompatible transform")
+        seq = activation(db, body)
+        row = db.execute("SELECT evidence FROM changes WHERE node=? AND version=? AND action='validated'",
+                         (node, version)).fetchone()
+        require(row, "missing validation history")
+        baseline = parse(row[0])
+        require(baseline["version_digest"] == digest(body) and baseline["checker"] == EVALUATOR
+                and baseline["suite_digest"] == digest(original), "original suite mismatch")
+        require(type(probes) is list and 3 <= len(probes) <= 64, "provide 3..64 new validation pairs")
+        source = db.execute("SELECT spec,hash FROM tasks WHERE id=?", (body["source_run"],)).fetchone()
+        spec = parse(source[0])
+        require(digest(spec) == source[1], "source mismatch")
+        seen = {digest(spec["case"]), *(digest(pair[0]) for pair in original)}
+        for (raw,) in db.execute("SELECT evidence FROM changes WHERE node=? AND version=? AND action='promoted'",
+                                 (node, version)):
+            seen.update(parse(raw).get("new_inputs", []))
+        additions = []
+        for pair in probes:
+            require(type(pair) is list and len(pair) == 2, "pair format")
+            inputs, expected = pair
+            check(inputs)
+            check(expected)
+            key = digest(inputs)
+            require(compatible(body["binding"]["schema"], inputs) and key not in seen,
+                    "provide unseen compatible inputs")
+            additions.append(key)
+            seen.add(key)
+        require(len({digest(pair[1]) for pair in probes}) >= 2, "no discriminating target")
+        program = Program(body["plan"]["expression"])
+        previous, old_errors = score(program, original)
+        passed, errors = score(program, probes)
+        ok = previous == len(original) and passed == len(probes)
+        result = "promoted" if ok else "quarantined"
+        evidence = dict(action="revalidate", checker=EVALUATOR, previous_activation=seq,
+                        version_digest=digest(body), original_digest=digest(original),
+                        original_passed=previous, original_n=len(original), original_errors=old_errors,
+                        suite_digest=digest(probes), new_inputs=additions,
+                        passed=passed, n=len(probes), errors=errors)
+        if not ok:
+            db.execute("DELETE FROM active WHERE node=? AND version=?", (node, version))
+        # A successful recheck also starts a new activation, expiring earlier result approvals.
+        timed_event(db, node, version, result, evidence, started=started)
+        return dict(state=result, **evidence)

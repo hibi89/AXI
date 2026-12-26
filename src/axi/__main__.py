@@ -115,6 +115,11 @@ def main(argv=None):
     bench.add_argument("--corpus", type=Path, default=Path("benchmarks/backend40"))
     bench.add_argument("--source", default="UNVERIFIED")
     exp = commands.add_parser("experience").add_subparsers(dest="op", required=True)
+    retest = exp.add_parser("revalidate")
+    retest.add_argument("node")
+    retest.add_argument("version", type=int)
+    retest.add_argument("--original", type=Path, required=True)
+    retest.add_argument("--checks", type=Path, required=True)
     confirm = exp.add_parser("confirm-result")
     confirm.add_argument("run_id")
     confirm.add_argument("--expected", type=Path, required=True)
@@ -261,6 +266,13 @@ def main(argv=None):
                 result = registry.details(args.node, args.version)
             elif args.op == "search":
                 result = registry.search(args.term)
+            elif args.op == "revalidate":
+                from .node import bounded
+                from .transform import revalidate
+                result = revalidate(args.node, args.version, parse(bounded(args.original, 65536)),
+                                    parse(bounded(args.checks, 65536)))
+                print(json.dumps(result))
+                return 0 if result["state"] == "promoted" else 3
             elif args.op == "verify":
                 from .node import bounded
                 probes = parse(bounded(args.checks, 65536)) if args.checks else None

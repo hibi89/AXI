@@ -344,7 +344,7 @@ class ExperienceManager:
         self.buttons = {}
         bar = ttk.Frame(self.win, padding=10)
         bar.pack(side="bottom", fill="x")
-        for action, label in (("verify", "검증"), ("promote", "승격"), ("rollback", "이전판 복귀"),
+        for action, label in (("verify", "검증"), ("revalidate", "재검증"), ("promote", "승격"), ("rollback", "이전판 복귀"),
                               ("revoke", "승인 철회"), ("export", "노드 내보내기")):
             self.buttons[action] = ttk.Button(bar, text=label, command=lambda op=action: self.handle(op))
             self.buttons[action].pack(side="left", padx=3)
@@ -384,7 +384,8 @@ class ExperienceManager:
         ids = self.list.selection()
         self.item = self.items[int(ids[0])] if ids else None
         for action, button in self.buttons.items():
-            states = {"verify": ["draft"], "promote": ["validated"], "rollback": ["retired"],
+            states = {"revalidate": ["promoted"] if self.item and self.item["family"] == "backend.transform" else [],
+                      "verify": ["draft"], "promote": ["validated"], "rollback": ["retired"],
                       "export": ["promoted"], "revoke": ["draft", "validated", "promoted", "retired"]}
             button.state(["!disabled" if self.item and self.item["status"] in states[action] else "disabled"])
         if not self.item:
@@ -400,7 +401,20 @@ class ExperienceManager:
             return
         name, version = self.item["node"], self.item["version"]
         try:
-            if action == "verify":
+            if action == "revalidate":
+                from .transform import revalidate
+                suites = []
+                for label in ("최초 검증에 사용한 JSON", "새 입력과 독립 정답 3~64쌍 JSON"):
+                    filename = filedialog.askopenfilename(parent=self.win, title=label,
+                                                          filetypes=[("Checks", "*.json")])
+                    if not filename:
+                        return
+                    suites.append(parse(bounded(Path(filename), 65536)))
+                if not messagebox.askyesno("재검증", "실패하면 이 버전을 격리합니다. 통과해도 이전 결과 재사용 "
+                                           "승인이 만료됩니다. 계속할까요?", parent=self.win):
+                    return
+                result = revalidate(name, version, *suites)
+            elif action == "verify":
                 probes = None
                 if self.item["family"] == "backend.transform":
                     filename = filedialog.askopenfilename(parent=self.win, filetypes=[("Checks", "*.json")])
@@ -421,6 +435,9 @@ class ExperienceManager:
                 result = change(name, version, action, reason)
             self.reload(self.item["sha256"])
             self.status.set(result.get("state", "내보내기 완료"))
+            if action == "revalidate":
+                self.status.set("재검증 통과 · 기존 결과 승인 만료" if result["state"] == "promoted"
+                                else "불일치 · 버전 격리 및 자동 사용 중단")
             if action == "export":
                 messagebox.showinfo("노드 내보내기", result["file"], parent=self.win)
         except Exception as exc:
