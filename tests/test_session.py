@@ -79,6 +79,18 @@ class Session(unittest.TestCase):
         self.assertFalse(rows[0]["usage"][0]["identity_verified"])
         self.assertEqual(result["counts"]["NOT_RUN"], 239)
 
+    def test_pin_disagreement_prevents_all_generations(self):
+        with patch("axi.model.http.client.HTTPConnection") as connection:
+            reply = connection.return_value.getresponse.return_value
+            reply.status = 200
+            reply.read.return_value = json.dumps(dict(models=[
+                dict(ITEM, details=dict(format="gguf", quantization_level="Q4"))])).encode()
+            result = run(ROOT, "model", "fake:latest@sha256:" + "2"*64, "compare", "test", repeats=1)
+            connection.return_value.request.assert_called_once_with("GET", "/api/tags")
+        self.assertEqual(result["hold"], "model_pin_mismatch")
+        self.assertEqual(result["counts"]["NOT_RUN"], 240)
+        self.assertFalse(result["model_identity_verified"])
+
     def test_unavailable(self):
         with patch("axi.model.local_model", side_effect=ModelError("unavailable")) as check:
             summary = run(ROOT, "model", "fake", "compare", "test", repeats=1)

@@ -195,7 +195,8 @@ def main(argv=None):
             if args.model:
                 from .model import local_model
                 try:
-                    result["inventory"] = local_model(args.model)
+                    info = result["inventory"] = local_model(args.model)
+                    result["model_pin"] = info["name"] + "@sha256:" + info["digest"]
                 except ModelError as exc:
                     result["hold"] = str(exc)
                     print(json.dumps(result))

@@ -65,6 +65,35 @@ class Inventory(unittest.TestCase):
             self.assertEqual(model.history[0]["eval_tokens"], 4)
             self.assertFalse(model.history[0]["identity_verified"])
 
+    def test_explicit_pin(self):
+        self.reply.read.return_value = self.inventory(self.item)
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            self.assertEqual(main(["doctor", "--model", "demo"]), 0)
+        pin = json.loads(out.getvalue())["model_pin"]
+        self.assertEqual(pin, "demo:latest@sha256:" + "1"*64)
+        with self.assertRaisesRegex(ModelError, "model_pin_mismatch"):
+            Ollama(pin.replace("1", "2")).generate("must not send")
+        with self.assertRaises(ValueError):
+            Ollama(pin[:-1])
+        self.assertTrue(all(c.args[0] == "GET" for c in self.client.request.call_args_list))
+        data = dict(done=True, model="demo:latest", response='{"value":12}')
+        self.reply.read.side_effect = [self.inventory(self.item), json.dumps(data).encode(),
+                                       self.inventory(self.item)]
+        self.assertEqual(Ollama(pin).generate("example"), {"value":12})
+        sent = self.client.request.call_args_list[-2].args
+        self.assertEqual(json.loads(sent[2])["model"], "demo:latest")
+
+    def test_clipped_json(self):
+        data = dict(done=True, model="demo:latest", response="{}", done_reason="length", eval_count=256)
+        self.reply.read.side_effect = [self.inventory(self.item), json.dumps(data).encode(),
+                                       self.inventory(self.item)]
+        model = Ollama("demo")
+        with self.assertRaisesRegex(ModelError, "generation_limit"):
+            model.generate("example")
+        self.assertEqual(model.history[0]["eval_tokens"], 256)
+        self.assertTrue(model.history[0]["identity_verified"])
+        self.assertEqual(model.history[0]["status"], "failed")
+
     def test_diagnostic(self):
         for items, code in (([], 3), ([self.item], 0)):
             self.reply.read.return_value = self.inventory(*items)

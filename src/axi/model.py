@@ -13,10 +13,17 @@ class ModelError(RuntimeError):
 
 def local_model(name, timeout=5):
     """Inspect only loopback metadata. Never pull a model or send a prompt here."""
-    if (not isinstance(name, str) or not re.fullmatch(r"[A-Za-z0-9._/-]+(?::[A-Za-z0-9._-]+)?", name)
+    if not isinstance(name, str):
+        raise ModelError("local_id_required")
+    name, separator, expected = name.partition("@")
+    if separator and not re.fullmatch(r"sha256:[0-9a-f]{64}", expected):
+        raise ModelError("invalid_model_pin")
+    if (not re.fullmatch(r"[A-Za-z0-9._/-]+(?::[A-Za-z0-9._-]+)?", name)
             or len(name) > 128 or "cloud" in name.casefold()):
         raise ModelError("local_id_required")
     target = name if ":" in name else name + ":latest"
+    if len(target) > 128:
+        raise ModelError("local_id_required")
     client = http.client.HTTPConnection("127.0.0.1", 11434, timeout=timeout)
     try:
         client.request("GET", "/api/tags")
@@ -36,6 +43,8 @@ def local_model(name, timeout=5):
                 or type(item.get("size")) is not int or item["size"] <= 0
                 or not re.fullmatch("[0-9a-f]{64}", item.get("digest", ""))):
             raise ModelError("local_weights_unconfirmed")
+        if separator and expected != "sha256:" + item["digest"]:
+            raise ModelError("model_pin_mismatch")
         quant = details.get("quantization_level")
         require(isinstance(quant, str) and re.fullmatch("[A-Za-z0-9._-]{1,48}", quant), "quantization")
         return dict(name=target, digest=item["digest"], size=item["size"], quantization=quant)
@@ -78,7 +87,7 @@ class Ollama:
     history: list = field(default_factory=list, init=False)
 
     def __post_init__(self):
-        require(re.fullmatch(r"[A-Za-z0-9._:/-]{1,128}", self.model)
+        require(re.fullmatch(r"[A-Za-z0-9._:/-]{1,128}(?:@sha256:[0-9a-f]{64})?", self.model)
                 and type(self.limit) is int and 1 <= self.limit <= 8
                 and 0 < self.timeout <= 300, "model configuration")
 
@@ -129,6 +138,8 @@ class Ollama:
                 if time.monotonic() - start > self.timeout:
                     raise TimeoutError()
                 entry["identity_verified"] = True
+            if response.get("done_reason") == "length":
+                raise ModelError("generation_limit")
             result = parse(response["response"])
             require(isinstance(result, dict), "model output")
             entry["status"] = "ok"

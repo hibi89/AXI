@@ -70,7 +70,7 @@ class Automatic(unittest.TestCase):
                 patch("axi.model.http.client.HTTPConnection") as conn:
             reply = conn.return_value.getresponse.return_value
             reply.status = 200
-            reply.read.return_value = json.dumps(dict(done=True, response=json.dumps(fixture("cart-expression")))).encode()
+            reply.read.return_value = json.dumps(dict(model="demo:latest", done=True, response=json.dumps(fixture("cart-expression")))).encode()
             result = automatic(submit(task), "demo")["events"]
             self.assertEqual(result[-2]["detail"]["selection_reason"], "new_candidate")
             self.assertEqual(result[-2]["detail"]["assessment"], "unverified")

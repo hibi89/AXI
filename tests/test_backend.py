@@ -61,12 +61,13 @@ class Backend(unittest.TestCase):
             reply.status = 200
             inventory = json.dumps({"models": [dict(name="fixture:latest", size=123,
                 digest="a"*64, details=dict(format="gguf", quantization_level="Q4"))]}).encode()
-            reply.read.side_effect = [inventory, json.dumps({"done": True, "response": json.dumps(self.plan)}).encode()]
+            reply.read.side_effect = [inventory, json.dumps({"model": "fixture:latest", "done": True,
+                                          "response": json.dumps(self.plan)}).encode(), inventory]
             result, metrics = solve_settlement(self.task, Ollama("fixture"))
             self.assertEqual(result["total_cents"], 150)
             self.assertEqual(metrics["model_calls"], 1)
             self.assertIsNone(metrics["usage"][0]["eval_tokens"])
-            self.assertEqual(conn.call_count, 2)
+            self.assertEqual(conn.call_count, 3)
             for call in conn.call_args_list:
                 self.assertEqual(call.args, ("127.0.0.1", 11434))
                 self.assertLessEqual(call.kwargs["timeout"], 30)
