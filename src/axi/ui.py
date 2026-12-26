@@ -19,6 +19,12 @@ TEAL = "#00655b"
 
 
 
+_model_wait = {
+    "model_busy": "다른 AXI 요청이 로컬 모델을 사용 중입니다. 끝난 뒤 다시 질문하세요.",
+    "model_slot_unavailable": "모델 사용 여부를 확인할 수 없어 요청을 보류했습니다. 원문 조회는 가능합니다.",
+}
+
+
 class LocalChat:
     def __init__(self, desk):
         from tkinter.scrolledtext import ScrolledText
@@ -252,7 +258,8 @@ class LocalChat:
             return
         result = pending.result()
         if result["status"] != "MODEL_DRAFT":
-            self.status.set("보류 · " + result["reason"] + " · 실패한 문답은 제외했습니다. 모델을 바꾸려면 대화를 지우세요.")
+            self.status.set(_model_wait.get(result["reason"],
+                            "보류 · " + result["reason"] + " · 실패한 문답은 제외했습니다. 모델을 바꾸려면 대화를 지우세요."))
             return
         question = self.question.get("1.0", "end-1c").strip()
         self.question.delete("1.0", "end")
@@ -397,7 +404,7 @@ class OfflineQuestions:
             lines.append("이 점검으로 기기의 외부망 차단 여부는 확인할 수 없습니다.")
             self.show("\n".join(lines))
             return
-        hints = {"inputs_changed": "질문, 파일 내용 또는 순서가 달라졌습니다. 새 조회는 질문하기를 누르세요.",
+        hints = {**_model_wait, "inputs_changed": "질문, 파일 내용 또는 순서가 달라졌습니다. 새 조회는 질문하기를 누르세요.",
                  "invalid_receipt": "이전 문서 확인값 64자를 붙여 넣으세요.",
                  "documents_required": "재확인할 문서를 이전 순서대로 선택하세요.",
                  "documents_unavailable": "파일을 읽지 못했습니다. 문서 위치와 크기를 확인하세요.",

@@ -1,4 +1,5 @@
 """A fixed loopback endpoint. Model output is data, never executable source."""
+from contextlib import contextmanager
 import http.client
 import re
 import time
@@ -115,6 +116,51 @@ def list_local_models():
     return dict(report, status="CANDIDATES")
 
 
+@contextmanager
+def _generation_slot():
+    """Fail fast across cooperating clients without writing a workspace or a lock file."""
+    import errno
+    import os
+    import sys
+    if sys.platform == "win32":
+        import ctypes
+        from ctypes import wintypes
+        kernel = ctypes.WinDLL("kernel32", use_last_error=True)
+        create = kernel.CreateEventW
+        create.argtypes = [ctypes.c_void_p, wintypes.BOOL, wintypes.BOOL, wintypes.LPCWSTR]
+        create.restype = wintypes.HANDLE
+        close = kernel.CloseHandle
+        close.argtypes = [wintypes.HANDLE]
+        close.restype = wintypes.BOOL
+        ctypes.set_last_error(0)
+        handle = create(None, False, False, r"Local\AXI.Ollama.Generation.11434.v1")
+        code = ctypes.get_last_error()
+        if not handle:
+            raise ModelError("model_slot_unavailable")
+        try:
+            if code == 183:  # ERROR_ALREADY_EXISTS
+                raise ModelError("model_busy")
+            yield
+        finally:
+            close(handle)
+    elif sys.platform == "linux":
+        import socket
+        # Abstract AF_UNIX address. No listener, network traffic or stale file.
+        try:
+            slot = socket.socket(socket.AF_UNIX, socket.SOCK_DGRAM)
+        except OSError as exc:
+            raise ModelError("model_slot_unavailable") from exc
+        with slot:
+            try:
+                slot.bind(f"\0axi.ollama.11434.v1.{os.getuid()}")
+            except OSError as exc:
+                reason = "model_busy" if exc.errno == errno.EADDRINUSE else "model_slot_unavailable"
+                raise ModelError(reason) from exc
+            yield
+    else:
+        raise ModelError("model_slot_unavailable")
+
+
 def request(payload, timeout):
     client = http.client.HTTPConnection("127.0.0.1", 11434, timeout=timeout)
     try:
@@ -149,6 +195,12 @@ class Ollama:
                 and 0 < self.timeout <= 300, "model configuration")
 
     def generate(self, prompt):
+        if self.transport is request:
+            with _generation_slot():
+                return self._generate(prompt)
+        return self._generate(prompt)
+
+    def _generate(self, prompt):
         if len(self.history) >= self.limit:
             raise ModelError("budget")
         require(len(prompt.encode()) <= 32768, "prompt budget")
