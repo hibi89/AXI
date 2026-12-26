@@ -1,3 +1,11 @@
+## 2026-12-26 14:57 KST · S05·S19·S20 · 승인한 백업 복사와 강제 종료 복구
+
+[Windows용 Python 3.11 ZIP](packaging/AXI-1028b53.zip) · [사용법](docs/offline/READINESS.md) · [실험 기록](reports/51905504071/summary.md) · [자동 검사](https://github.com/hibi89/AXI/actions/runs/51905504071)
+
+소스 1028b5372b6abacee31b5ae6dcc8e69377ea2ca3, ZIP 및 시험 24037f3ff6d33a45b5e96b7dec18de6c9e0da466. ubuntu-24.04 280건 통과·30건 생략, windows-2022 309건 통과·1건 생략. 작업공간 메뉴의 백업 복사 또는 snapshot copy를 사용한다. 세 시점에 복사 프로세스를 강제 종료하고 이전 정상 사본과 새로 재시도한 사본을 각각 복원했다. 중단된 임시 사본은 자동으로 삭제하거나 복원하지 않는다.
+
+같은 호스팅 실행기에서 합성 파일을 시험했다. 사본은 평문이다. 실제 USB 분리와 전원 차단, 여러 PC와 스마트폰, 실모델, GTX 1050 Ti, 망 분리 재부팅과 독립 검수는 미검증이다. 다음은 [이동한 AXNODE 실행 전 대조](docs/offline/node-preflight-v1.md) 구현이다. 아래는 이전 기록이다.
+
 ## 2026-12-26 14:48 KST · S05·S19·S20 · 오프라인 복원과 왕복 이동 전 원본 변경 검사
 
 [Windows용 Python 3.11 ZIP](packaging/AXI-6ce4908.zip) · [절차](docs/offline/READINESS.md) · [시험 기록](reports/51904548130/summary.md) · [자동 검사](https://github.com/hibi89/AXI/actions/runs/51904548130)

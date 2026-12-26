@@ -1,0 +1,72 @@
+{
+  "run": 51905504071,
+  "source": "1028b5372b6abacee31b5ae6dcc8e69377ea2ca3",
+  "commit": "24037f3ff6d33a45b5e96b7dec18de6c9e0da466",
+  "zip": "2217ac27055dce0945683ee5ea19867358e123eb134b471ea9209da1973332ee",
+  "samples": [
+    {
+      "runner": "ubuntu-24.04",
+      "job": 160478544605,
+      "passed": 280,
+      "skipped": 30,
+      "seconds": 95.108,
+      "gui": false,
+      "link": true,
+      "packaged": {
+        "crashes": {
+          "writing": {
+            "exit": 71,
+            "files": 1,
+            "published": false
+          },
+          "ready": {
+            "exit": 72,
+            "files": 5,
+            "published": false
+          },
+          "published": {
+            "exit": 73,
+            "files": 5,
+            "published": true
+          }
+        },
+        "retry": "COPIED",
+        "restored": 2,
+        "physical_usb": "NOT_RUN",
+        "power_loss": "NOT_RUN"
+      }
+    },
+    {
+      "runner": "windows-2022",
+      "job": 160478544897,
+      "passed": 309,
+      "skipped": 1,
+      "seconds": 288.442,
+      "gui": true,
+      "link": false,
+      "packaged": {
+        "crashes": {
+          "writing": {
+            "exit": 71,
+            "files": 1,
+            "published": false
+          },
+          "ready": {
+            "exit": 72,
+            "files": 5,
+            "published": false
+          },
+          "published": {
+            "exit": 73,
+            "files": 5,
+            "published": true
+          }
+        },
+        "retry": "COPIED",
+        "restored": 2,
+        "physical_usb": "NOT_RUN",
+        "power_loss": "NOT_RUN"
+      }
+    }
+  ]
+}
