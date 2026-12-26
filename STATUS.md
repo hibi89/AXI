@@ -1,3 +1,11 @@
+## 2026-12-26 14:19 KST · S05·S19·S20 · 독립된 한국어 대화 두 건과 문맥 없는 대조 질문
+
+[Windows용 Python 3.11 ZIP](packaging/AXI-ecf9f31.zip) · [사용법](packaging/OFFLINE.md) · [시험 기록](reports/51901574236/summary.md) · [자동 검사](https://github.com/hibi89/AXI/actions/runs/51901574236)
+
+소스 ecf9f31324e1f427126a72087a46f3f2bfa8517b, ZIP과 시험 a2b7004a3875117f8b5c611ded80cca3b56f431c. ubuntu-24.04 259건 통과·27건 생략, windows-2022 286건 통과. 로컬 대화 창의 대화 점검 또는 chat-check --model MODEL_ID로 최대 다섯 번의 생성 요청을 보낸다. 대조, 정답, 요청한 문맥 수, 모델 변경과 중단을 따로 기록한다. 두 환경의 모의 시험에서 문맥 없이도 지정 이름을 말한 경우에는 4개를 모두 맞혀도 보류했다. 사용자 대화는 점검에 넣지 않는다.
+
+로컬 모델이 설치된 승인 환경에서 실제 대화와 사용자 과제의 성공률을 측정해야 한다. 모의 결과만 확보했다. 다음은 [설치 모델 확인 절차](docs/offline/inventory-v1.md)에 따른 명시적 목록 조회 구현이다. 목표 GPU, 망 분리 재부팅, 물리 USB와 독립 검수도 남았다. 아래는 이전 기록이다.
+
 ## 2026-12-26 14:02 KST · S05·S19·S20 · 로컬 대화와 세션별 기록 지우기
 
 [Windows용 Python 3.11 ZIP](packaging/AXI-766b55e.zip) · [사용법](packaging/OFFLINE.md) · [시험 기록](reports/51899851116/summary.md) · [자동 검사](https://github.com/hibi89/AXI/actions/runs/51899851116)

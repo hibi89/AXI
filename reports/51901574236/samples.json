@@ -1,0 +1,178 @@
+{
+  "run": 51901574236,
+  "source": "ecf9f31324e1f427126a72087a46f3f2bfa8517b",
+  "commit": "a2b7004a3875117f8b5c611ded80cca3b56f431c",
+  "zip": "74ee073480f20c30f2c432ff03bdc0f8eb55b2fe1d2b9de66e6abeabed8aa653",
+  "samples": [
+    {
+      "runner": "ubuntu-24.04",
+      "job": 160466031274,
+      "passed": 259,
+      "skipped": 27,
+      "seconds": 99.174,
+      "basic": {
+        "status": "BASIC_ONLY",
+        "basic": true,
+        "checks": {
+          "settlement": {
+            "status": "PASS",
+            "ns": 30766
+          },
+          "conflict": {
+            "status": "PASS",
+            "ns": 14752
+          },
+          "review": {
+            "status": "PASS",
+            "ns": 103536
+          },
+          "lookup": {
+            "status": "PASS",
+            "ns": 271970
+          },
+          "unrelated": {
+            "status": "PASS",
+            "ns": 160682
+          }
+        },
+        "model": "NOT_RUN",
+        "model_calls": 0,
+        "generation": {},
+        "network_isolation": "NOT_VERIFIED"
+      },
+      "window": false,
+      "controls": {
+        "stub": true,
+        "interrupted": 1,
+        "incomplete": 1,
+        "changed": 1
+      },
+      "packaged": {
+        "stub": true,
+        "trials": [
+          {
+            "mode": "paired",
+            "correct": 4,
+            "calls": 5,
+            "held": false,
+            "skipped": 0
+          },
+          {
+            "mode": "constant",
+            "correct": 2,
+            "calls": 5,
+            "held": true,
+            "skipped": 0
+          },
+          {
+            "mode": "blind",
+            "correct": 4,
+            "calls": 5,
+            "held": true,
+            "skipped": 0
+          },
+          {
+            "mode": "switch",
+            "correct": 1,
+            "calls": 2,
+            "held": true,
+            "skipped": 2
+          },
+          {
+            "mode": "unavailable",
+            "correct": 0,
+            "calls": 0,
+            "held": true,
+            "skipped": 5
+          }
+        ],
+        "real_model": "NOT_RUN"
+      }
+    },
+    {
+      "runner": "windows-2022",
+      "job": 160466031568,
+      "passed": 286,
+      "skipped": 0,
+      "seconds": 219.229,
+      "basic": {
+        "status": "BASIC_ONLY",
+        "basic": true,
+        "checks": {
+          "settlement": {
+            "status": "PASS",
+            "ns": 23900
+          },
+          "conflict": {
+            "status": "PASS",
+            "ns": 11400
+          },
+          "review": {
+            "status": "PASS",
+            "ns": 93700
+          },
+          "lookup": {
+            "status": "PASS",
+            "ns": 225200
+          },
+          "unrelated": {
+            "status": "PASS",
+            "ns": 129800
+          }
+        },
+        "model": "NOT_RUN",
+        "model_calls": 0,
+        "generation": {},
+        "network_isolation": "NOT_VERIFIED"
+      },
+      "window": true,
+      "controls": {
+        "stub": true,
+        "interrupted": 1,
+        "incomplete": 1,
+        "changed": 1
+      },
+      "packaged": {
+        "stub": true,
+        "trials": [
+          {
+            "mode": "paired",
+            "correct": 4,
+            "calls": 5,
+            "held": false,
+            "skipped": 0
+          },
+          {
+            "mode": "constant",
+            "correct": 2,
+            "calls": 5,
+            "held": true,
+            "skipped": 0
+          },
+          {
+            "mode": "blind",
+            "correct": 4,
+            "calls": 5,
+            "held": true,
+            "skipped": 0
+          },
+          {
+            "mode": "switch",
+            "correct": 1,
+            "calls": 2,
+            "held": true,
+            "skipped": 2
+          },
+          {
+            "mode": "unavailable",
+            "correct": 0,
+            "calls": 0,
+            "held": true,
+            "skipped": 5
+          }
+        ],
+        "real_model": "NOT_RUN"
+      }
+    }
+  ]
+}
