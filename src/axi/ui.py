@@ -441,6 +441,20 @@ class OfflineQuestions:
         self.show("\n\n".join(lines))
 
 
+def resource_caption(values):
+    def pair(key):
+        item = values[key]
+        if item["status"] != "MEASURED":
+            return "미측정"
+        def gib(n):
+            if 0 < n < (1 << 30)/100:
+                return "<0.01"
+            return f"{n/(1 << 30):.2f}"
+        return gib(item["available_bytes"])+" / "+gib(item["total_bytes"])
+    return ("가용 / 전체 (GiB)    RAM  " + pair("host_ram") + "     작업 디스크  " +
+            pair("workspace_disk") + "     VRAM  " + pair("vram") + "    ·    새로고침 시 갱신")
+
+
 class Desk:
     def __init__(self, window):
         self.window = window
@@ -466,6 +480,9 @@ class Desk:
         self.questions.pack(side="left", padx=16)
         self.chat_button = ttk.Button(top, text="로컬 대화", command=lambda: LocalChat(self))
         self.chat_button.pack(side="left")
+        self.resources = tk.StringVar()
+        tk.Label(window, textvariable=self.resources, bg="#e1e8eb", fg=INK, anchor="w",
+                 padx=20, pady=5).pack(fill="x")
         self.status = tk.StringVar(value="작업 명세 JSON을 열어 검토한 후 실행하세요.")
         tk.Label(window, textvariable=self.status, anchor="w", bg=PAPER, fg=TEAL, padx=20,
                  pady=10).pack(side="bottom", fill="x")
@@ -768,6 +785,8 @@ class Desk:
         return self.queue.selection()[0]
 
     def refresh(self, select=None):
+        from .diagnostic import resource_snapshot
+        self.resources.set(resource_caption(resource_snapshot()))
         self.pages = [None]
         self.snapshot = None
         self.load_page(select)

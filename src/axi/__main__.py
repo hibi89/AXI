@@ -427,11 +427,12 @@ def main(argv=None):
             from .ui import start
             return start(restore=args.restore_snapshot)
         if args.command == "doctor":
+            from .diagnostic import resource_snapshot
             with sqlite3.connect(":memory:") as db:
                 db.execute("SELECT 1")
             db.close()
             result = dict(python=platform.python_version(), sqlite=sqlite3.sqlite_version,
-                          system=platform.system(), offline=True, model="NOT_RUN")
+                          system=platform.system(), offline=True, model="NOT_RUN", resources=resource_snapshot())
             if args.model:
                 from .model import local_model
                 try:

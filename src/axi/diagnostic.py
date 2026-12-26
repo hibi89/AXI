@@ -21,6 +21,67 @@ from .storage import safe_dir, execute, submit, report, publish, exclusive
 from .task import canonical, digest, require, parse
 
 
+def _host_memory():
+    if sys.platform == "win32":
+        from ctypes import wintypes
+
+        class Status(ctypes.Structure):
+            _fields_ = [("length", wintypes.DWORD), ("load", wintypes.DWORD),
+                        ("total", ctypes.c_uint64), ("available", ctypes.c_uint64),
+                        ("remaining", ctypes.c_uint64 * 5)]
+
+        status = Status()
+        status.length = ctypes.sizeof(status)
+        query = ctypes.WinDLL("kernel32.dll", winmode=0x800).GlobalMemoryStatusEx
+        query.argtypes = [ctypes.POINTER(Status)]
+        query.restype = wintypes.BOOL
+        if not query(ctypes.byref(status)):
+            raise OSError("memory probe")
+        return status.total, status.available
+    if sys.platform == "linux":
+        values = {}
+        with open("/proc/meminfo", "rt", encoding="ascii") as source:
+            for line in source:
+                if line.startswith(("MemTotal:", "MemAvailable:")):
+                    name, number, unit = line.split()
+                    if unit != "kB" or name in values:
+                        raise ValueError("memory unit")
+                    values[name] = int(number)*1024
+        return values["MemTotal:"], values["MemAvailable:"]
+    raise OSError("unsupported host")
+
+
+def _workspace_disk():
+    if os.name == "nt":
+        root = Path.cwd().anchor
+        if root.startswith("\\\\") or ctypes.windll.kernel32.GetDriveTypeW(root) not in (2, 3):
+            raise OSError("not a local volume")
+        free, total = ctypes.c_uint64(), ctypes.c_uint64()
+        query = ctypes.WinDLL("kernel32.dll", winmode=0x800).GetDiskFreeSpaceExW
+        query.argtypes = [ctypes.c_wchar_p, ctypes.POINTER(ctypes.c_uint64),
+                          ctypes.POINTER(ctypes.c_uint64), ctypes.POINTER(ctypes.c_uint64)]
+        query.restype = ctypes.c_int
+        if not query(".", ctypes.byref(free), ctypes.byref(total), None):
+            raise OSError("disk probe")
+        return total.value, free.value
+    usage = shutil.disk_usage(".")
+    return usage.total, usage.free
+
+
+def resource_snapshot():
+    """Host observations only. Never start a subprocess, contact a server or infer GPU data."""
+    def read(query):
+        try:
+            total, available = query()
+            if type(total) is int and type(available) is int and 0 <= available <= total < 2**64 and total:
+                return dict(status="MEASURED", total_bytes=total, available_bytes=available)
+        except (OSError, KeyError, ValueError, OverflowError, TypeError, AttributeError, ctypes.ArgumentError):
+            pass
+        return dict(status="UNMEASURED", total_bytes=None, available_bytes=None)
+    return dict(host_ram=read(_host_memory), workspace_disk=read(_workspace_disk),
+                vram=dict(status="UNMEASURED", total_bytes=None, available_bytes=None))
+
+
 def peak_bytes():
     if sys.platform == "linux":
         import resource
