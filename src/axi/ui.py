@@ -1380,33 +1380,52 @@ class LessonCheck:
             entry = ttk.Entry(frame, width=22)
             entry.grid(row=n,column=2,pady=4)
             self.fields.append(entry)
+        ttk.Label(frame, text="선택 사항 · 상한이나 예외가 적용되는 새 사례 한 건을 추가하세요. 목록은 쉼표로 구분합니다.",
+                  wraplength=560).grid(row=7,column=0,columnspan=3,sticky="w",pady=(10,4))
+        self.boundary = []
+        for i in range(3):
+            entry = ttk.Entry(frame, width=22)
+            entry.grid(row=8,column=i,sticky="ew",padx=(0,4))
+            self.boundary.append(entry)
         self.feedback = tk.StringVar(master=win, value="불일치하면 초안을 격리합니다. 통과해도 승격은 별도입니다.")
-        ttk.Label(frame,textvariable=self.feedback,wraplength=560).grid(row=7,column=0,columnspan=3,
+        ttk.Label(frame,textvariable=self.feedback,wraplength=560).grid(row=9,column=0,columnspan=3,
                                                                         sticky="w",pady=10)
         self.button = ttk.Button(frame,text="정답 저장 및 검증",command=self.submit)
-        self.button.grid(row=8,column=2,sticky="e")
+        self.button.grid(row=10,column=2,sticky="e")
         self.fields[0].focus_set()
 
     def submit(self):
         from .transform import check_lesson
-        original = [x.get() for x in self.fields]
+        original = [x.get() for x in self.fields + self.boundary]
         try:
-            answers = [RuleLesson.integer(x, signed=True) for x in original]
+            answers = [RuleLesson.integer(x, signed=True) for x in original[:4]]
             require(len(set(answers)) >= 2, "distinct answers")
         except ValueError:
             self.feedback.set("네 칸 모두 정수를 입력하세요. 서로 다른 정답이 두 개 이상 필요합니다.")
             return
-        if not messagebox.askyesno("별도 검증", "입력과 정답을 .axi/checks에 저장하고 확인합니다. "
+        extra = None
+        raw, number, target = (v.strip() for v in original[4:])
+        if raw or number or target:
+            try:
+                require(len(raw) <= 16384 and raw.count(",") < 512, "list limit")
+                items = [] if raw == "[]" else [RuleLesson.integer(v) for v in raw.split(",")]
+                case = {self.data["items"]:items, self.data["scalar"]:RuleLesson.integer(number)}
+                require(case not in self.data["cases"], "duplicate")
+                extra = [case, RuleLesson.integer(target, signed=True)]
+            except ValueError:
+                self.feedback.set("추가 사례는 새로운 목록과 정수, 정답을 모두 적거나 세 칸 모두 비우세요.")
+                return
+        if not messagebox.askyesno("별도 검증", f"입력과 정답 {5 if extra else 4}건을 .axi/checks에 저장하고 확인합니다. "
                                    "한 건이라도 다르면 이 초안을 격리합니다. 계속할까요?",
                                    parent=self.win, default="no"):
             return
-        if original != [x.get() for x in self.fields]:
+        if original != [x.get() for x in self.fields + self.boundary]:
             self.feedback.set("답이 변경됐습니다. 다시 확인하세요.")
             return
         try:
-            result = check_lesson(*self.ref, self.data, answers)
+            result = check_lesson(*self.ref, self.data, answers, extra=extra)
         except Exception:
-            self.feedback.set("검증 보류 · 초안 상태와 확인 자료의 저장 위치를 확인하세요.")
+            self.feedback.set("검증 보류 · 훈련 입력 중복, 초안 상태와 저장 위치를 확인하세요.")
             return
         self.win.destroy()
         self.manager.reload(self.ref[2])

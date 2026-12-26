@@ -485,7 +485,7 @@ def lesson_challenge(node, version, checksum):
         return _lesson_challenge(db, node, version, checksum)[0]
 
 
-def check_lesson(node, version, checksum, challenge, answers):
+def check_lesson(node, version, checksum, challenge, answers, *, extra=None):
     """Use only operator answers for the pinned draft. Preserve the checks for later review."""
     from pathlib import Path
     from .storage import safe_dir, publish
@@ -498,7 +498,17 @@ def check_lesson(node, version, checksum, challenge, answers):
         actual, body = _lesson_challenge(db, node, version, checksum)
         require(digest(actual) == digest(challenge), "questions changed")
         probes = [[case,y] for case,y in zip(actual["cases"], answers)]
+        if extra is not None:
+            require(type(extra) is list and len(extra) == 2, "one boundary pair")
+            case, answer = extra
+            check(case)
+            require(type(case) is dict and _example_scope(body["binding"]["schema"], case)
+                    and type(answer) is int and answer.bit_length() <= 96, "invalid boundary example")
+            require(case not in actual["cases"] and digest(case) not in body["induction"]["pairs"],
+                    "boundary input must be independent")
+            probes.append([case, answer])
         raw = canonical(probes).encode()
+        require(len(raw) <= 65536, "validation file too large")
         folder = safe_dir(safe_dir(Path(".axi")) / "checks")
         file = folder / (digest(probes) + ".json")
         try:
