@@ -1,3 +1,9 @@
+## 2026-12-26 21:18 KST · 단일 HTML 표 조회와 AXNODE 사본
+
+[AXI Pocket 1판](https://github.com/hibi89/AXI/blob/73d1f7b8ba5886644a42b720ec8c9d872115b162/packaging/AXI-Pocket.html) · [PC 대조와 화면 시험](reports/51946365966/summary.md) · [AXNODE 이동](reports/51945635837/summary.md)
+
+서버 없이 파일을 선택하는 표 조회 도구를 구현했다. 양쪽 OS에서 Python과 JavaScript의 32개 결과가 같았다. 휴대폰 실측은 미실행이다. 별도 시험에서 재교육한 AXNODE 25개를 내보내 복원한 뒤 새 입력 125개 결과를 대조했다. 사본의 철회는 원본에 전파되지 않았다.
+
 ## 2026-12-26 21:17 KST · 합계 구간과 상한을 명시해 25개 규칙 재교육
 
 [검증 ZIP](packaging/AXI-0cb76c4.zip) · [검사와 한계](reports/51945500777/summary.md)

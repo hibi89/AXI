@@ -1,0 +1,384 @@
+[
+ {
+  "job": 160608133332,
+  "runner": "compare (ubuntu-24.04)",
+  "cases": [
+   {
+    "name": "quoted",
+    "status": "LOCAL_VALUE",
+    "reason": null
+   },
+   {
+    "name": "digits",
+    "status": "LOCAL_VALUE",
+    "reason": null
+   },
+   {
+    "name": "two",
+    "status": "LOCAL_VALUE",
+    "reason": null
+   },
+   {
+    "name": "duplicate",
+    "status": "LOCAL_VALUE",
+    "reason": null
+   },
+   {
+    "name": "order",
+    "status": "LOCAL_VALUE",
+    "reason": null
+   },
+   {
+    "name": "eight",
+    "status": "LOCAL_VALUE",
+    "reason": null
+   },
+   {
+    "name": "late",
+    "status": "HOLD",
+    "reason": "conflicting_values"
+   },
+   {
+    "name": "many",
+    "status": "HOLD",
+    "reason": "conflicting_values"
+   },
+   {
+    "name": "inert",
+    "status": "LOCAL_VALUE",
+    "reason": null
+   },
+   {
+    "name": "escaped",
+    "status": "LOCAL_VALUE",
+    "reason": null
+   },
+   {
+    "name": "emoji",
+    "status": "LOCAL_VALUE",
+    "reason": null
+   },
+   {
+    "name": "missing",
+    "status": "HOLD",
+    "reason": "key_not_found"
+   },
+   {
+    "name": "query",
+    "status": "HOLD",
+    "reason": "table_query"
+   },
+   {
+    "name": "multi",
+    "status": "HOLD",
+    "reason": "table_query"
+   },
+   {
+    "name": "column",
+    "status": "HOLD",
+    "reason": "table_columns"
+   },
+   {
+    "name": "empty",
+    "status": "HOLD",
+    "reason": "table_format"
+   },
+   {
+    "name": "empty-cell",
+    "status": "HOLD",
+    "reason": "invalid_record"
+   },
+   {
+    "name": "blank-line",
+    "status": "HOLD",
+    "reason": "table_format"
+   },
+   {
+    "name": "extra-column",
+    "status": "HOLD",
+    "reason": "table_format"
+   },
+   {
+    "name": "long",
+    "status": "HOLD",
+    "reason": "table_format"
+   },
+   {
+    "name": "limit",
+    "status": "LOCAL_VALUE",
+    "reason": null
+   },
+   {
+    "name": "bad-bytes",
+    "status": "HOLD",
+    "reason": "table_format"
+   },
+   {
+    "name": "bad-quote",
+    "status": "HOLD",
+    "reason": "table_format"
+   },
+   {
+    "name": "bad-header",
+    "status": "HOLD",
+    "reason": "table_format"
+   },
+   {
+    "name": "tab",
+    "status": "HOLD",
+    "reason": "table_format"
+   },
+   {
+    "name": "line-join",
+    "status": "HOLD",
+    "reason": "table_format"
+   },
+   {
+    "name": "null",
+    "status": "HOLD",
+    "reason": "table_format"
+   },
+   {
+    "name": "crlf",
+    "status": "LOCAL_VALUE",
+    "reason": null
+   },
+   {
+    "name": "space",
+    "status": "HOLD",
+    "reason": "invalid_record"
+   },
+   {
+    "name": "control",
+    "status": "HOLD",
+    "reason": "table_format"
+   },
+   {
+    "name": "bom-only",
+    "status": "HOLD",
+    "reason": "table_format"
+   },
+   {
+    "name": "nonascii",
+    "status": "LOCAL_VALUE",
+    "reason": null
+   }
+  ],
+  "html": "a8ffd69978ca5187479550f67870900fe9e3b6134f9720b95df771d52a93dd6a",
+  "suite": "9270099c1c53ede590336c955d5aca93fe967c94a6a2c0557b6ee9e469fec36b",
+  "node": "v22.23.5",
+  "ui": {
+   "status": "PASS",
+   "chrome": "158.0.8127.88",
+   "data": [
+    {
+     "ok": true,
+     "width": 320
+    },
+    {
+     "ok": true,
+     "width": 390
+    },
+    {
+     "ok": true,
+     "width": 768
+    },
+    {
+     "ok": true,
+     "width": 1280
+    }
+   ]
+  }
+ },
+ {
+  "job": 160608133806,
+  "runner": "compare (windows-2022)",
+  "cases": [
+   {
+    "name": "quoted",
+    "status": "LOCAL_VALUE",
+    "reason": null
+   },
+   {
+    "name": "digits",
+    "status": "LOCAL_VALUE",
+    "reason": null
+   },
+   {
+    "name": "two",
+    "status": "LOCAL_VALUE",
+    "reason": null
+   },
+   {
+    "name": "duplicate",
+    "status": "LOCAL_VALUE",
+    "reason": null
+   },
+   {
+    "name": "order",
+    "status": "LOCAL_VALUE",
+    "reason": null
+   },
+   {
+    "name": "eight",
+    "status": "LOCAL_VALUE",
+    "reason": null
+   },
+   {
+    "name": "late",
+    "status": "HOLD",
+    "reason": "conflicting_values"
+   },
+   {
+    "name": "many",
+    "status": "HOLD",
+    "reason": "conflicting_values"
+   },
+   {
+    "name": "inert",
+    "status": "LOCAL_VALUE",
+    "reason": null
+   },
+   {
+    "name": "escaped",
+    "status": "LOCAL_VALUE",
+    "reason": null
+   },
+   {
+    "name": "emoji",
+    "status": "LOCAL_VALUE",
+    "reason": null
+   },
+   {
+    "name": "missing",
+    "status": "HOLD",
+    "reason": "key_not_found"
+   },
+   {
+    "name": "query",
+    "status": "HOLD",
+    "reason": "table_query"
+   },
+   {
+    "name": "multi",
+    "status": "HOLD",
+    "reason": "table_query"
+   },
+   {
+    "name": "column",
+    "status": "HOLD",
+    "reason": "table_columns"
+   },
+   {
+    "name": "empty",
+    "status": "HOLD",
+    "reason": "table_format"
+   },
+   {
+    "name": "empty-cell",
+    "status": "HOLD",
+    "reason": "invalid_record"
+   },
+   {
+    "name": "blank-line",
+    "status": "HOLD",
+    "reason": "table_format"
+   },
+   {
+    "name": "extra-column",
+    "status": "HOLD",
+    "reason": "table_format"
+   },
+   {
+    "name": "long",
+    "status": "HOLD",
+    "reason": "table_format"
+   },
+   {
+    "name": "limit",
+    "status": "LOCAL_VALUE",
+    "reason": null
+   },
+   {
+    "name": "bad-bytes",
+    "status": "HOLD",
+    "reason": "table_format"
+   },
+   {
+    "name": "bad-quote",
+    "status": "HOLD",
+    "reason": "table_format"
+   },
+   {
+    "name": "bad-header",
+    "status": "HOLD",
+    "reason": "table_format"
+   },
+   {
+    "name": "tab",
+    "status": "HOLD",
+    "reason": "table_format"
+   },
+   {
+    "name": "line-join",
+    "status": "HOLD",
+    "reason": "table_format"
+   },
+   {
+    "name": "null",
+    "status": "HOLD",
+    "reason": "table_format"
+   },
+   {
+    "name": "crlf",
+    "status": "LOCAL_VALUE",
+    "reason": null
+   },
+   {
+    "name": "space",
+    "status": "HOLD",
+    "reason": "invalid_record"
+   },
+   {
+    "name": "control",
+    "status": "HOLD",
+    "reason": "table_format"
+   },
+   {
+    "name": "bom-only",
+    "status": "HOLD",
+    "reason": "table_format"
+   },
+   {
+    "name": "nonascii",
+    "status": "LOCAL_VALUE",
+    "reason": null
+   }
+  ],
+  "html": "e17899ce88db33c4124109174742810441eb5bee9eeb5b518cc6f72c6431feaf",
+  "suite": "9270099c1c53ede590336c955d5aca93fe967c94a6a2c0557b6ee9e469fec36b",
+  "node": "v22.24.0",
+  "ui": {
+   "status": "PASS",
+   "chrome": "159.0.8154.59",
+   "data": [
+    {
+     "ok": true,
+     "width": 320
+    },
+    {
+     "ok": true,
+     "width": 390
+    },
+    {
+     "ok": true,
+     "width": 768
+    },
+    {
+     "ok": true,
+     "width": 1280
+    }
+   ]
+  }
+ }
+]
