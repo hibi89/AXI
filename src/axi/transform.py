@@ -288,19 +288,24 @@ def check_induced_scope(body, inputs):
         raise RouteHold("outside_example_scope")
 
 
-def _separating_input(names, matches, known):
+def _separating_input(names, matches, known, repeated=None):
     """Choose a small synthetic input with the most distinct answers, without suggesting one."""
-    best, groups = None, 1
+    best, rank = None, (0, 1)
     programs = [Program(expr) for expr in matches]
     for items in ([1], [2, 3], [], [0], [3, 1, 2]):
         for value in (1, 2, 0, 4, 7):
             inputs = {names["list"]: items, names["int"]: value}
             if digest(inputs) in known:
                 continue
-            count = len({canonical(p.run(inputs)) for p in programs})
-            if count > groups:
-                best, groups = inputs, count
-                if count == len(programs):
+            values = [p.run(inputs) for p in programs]
+            count = len({canonical(v) for v in values})
+            # A repeated answer keeps the example gate closed, even for one candidate.
+            differing = 0 if repeated is None else sum(v != repeated for v in values)
+            if repeated is not None and not differing:
+                continue
+            if (differing, count) > rank:
+                best, rank = inputs, (differing, count)
+                if count == len(programs) and (repeated is None or differing == len(programs)):
                     return best
     return best
 
@@ -346,11 +351,9 @@ def induce(task, examples, approve=None):
         hold = dict(status="HOLD", reason="insufficient_examples",
                     candidates=len(candidates), matches=len(matches), model_calls=0)
         if matches and len(examples) < 32:
-            for items, value in (([2,3],4),([1],2)):
-                case = {names["list"]:items, names["int"]:value}
-                if digest(case) not in pairs:
-                    hold["next_input"] = case
-                    break
+            example = _separating_input(names, matches, pairs, repeated=examples[0][1])
+            if example is not None:
+                hold["next_input"] = example
         return hold
     if len(matches) != 1:
         hold = dict(status="HOLD", reason="ambiguous_rule" if matches else "no_matching_rule",
