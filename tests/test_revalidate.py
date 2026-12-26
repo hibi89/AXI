@@ -77,6 +77,38 @@ class Retest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 change(node, 1, op, "test")
 
+    def test_replacement_must_address_known_failures(self):
+        node = self.install(True)
+        src = details(node, 1)["version"]["source_run"]
+        for version in (2, 3):
+            extract(src)
+            verify(node, version, self.original)
+        change(node, 2, "promote", "test")
+        result = revalidate(node, 2, self.original, NEW)
+        self.assertEqual(result["state"], "quarantined")
+        for v, op in ((1, "rollback"), (3, "promote")):
+            with self.assertRaisesRegex(ValueError, "counterexamples"):
+                change(node, v, op, "test")
+        extract(src)
+        with self.assertRaisesRegex(ValueError, "counterexamples"):
+            verify(node, 4, self.original)
+        with self.assertRaisesRegex(ValueError, "counterexamples"):
+            verify(node, 4, self.original + [[NEW[0][0], 0]])
+        suite = self.original + NEW[:1]
+        self.assertEqual(verify(node, 4, suite)["state"], "quarantined")
+        repaired = submit(self.task)
+        execute(repaired, lambda t: solve(t, supplied=read("cart-expression")))
+        extract(repaired)
+        self.assertEqual(verify(node, 5, suite)["state"], "validated")
+        change(node, 5, "promote", "corrected")
+        from axi.task import digest
+        events = automatic(submit(dict(self.task, case=NEW[0][0])))["events"]
+        self.assertEqual(events[-2]["detail"]["version"], 5)
+        self.assertEqual(events[-1]["detail"]["artifact"], digest({"value": 8}))
+        print("AXI_REGRESSION", json.dumps(dict(prior_passed=result["original_passed"],
+              fresh_passed=result["passed"], failing=result["errors"], corrected=8,
+              recheck_ns=details(node, 2)["events"][0]["evidence"]["operation_ns"])), flush=True)
+
     def test_abort(self):
         node = self.install(True)
         with patch("axi.registry.event", side_effect=RuntimeError("interrupted")):

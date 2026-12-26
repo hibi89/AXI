@@ -258,12 +258,33 @@ def draft(db, t, trace, run_id, *, started=None):
     return body
 
 
+def regressions(db, node):
+    """Keep raw private cases outside the registry, bind both input and expected value."""
+    required = {}
+    for (raw,) in db.execute("SELECT evidence FROM changes WHERE node=? AND action='quarantined'", (node,)):
+        for key, pair in parse(raw).get("regressions", {}).items():
+            require(required.setdefault(key, pair) == pair, "conflicting regression evidence")
+    return required
+
+
+def require_regressions(db, node, version):
+    required = regressions(db, node)
+    if required:
+        row = db.execute("SELECT evidence FROM changes WHERE node=? AND version=? AND action='validated'",
+                         (node, version)).fetchone()
+        require(row and required.items() <= parse(row[0]).get("regressions", {}).items(),
+                "new counterexamples require a newly verified draft")
+
+
 def verify(db, body, probes, *, started=None):
-    require(type(probes) is list and 3 <= len(probes) <= 64, "provide 3..64 validation pairs")
+    required = regressions(db, body["node"])
+    require(type(probes) is list and 3 <= len(probes) <= min(512, 64 + len(required)),
+            "provide 3..64 validation pairs plus recorded counterexamples")
     source_spec = parse(db.execute("SELECT spec FROM tasks WHERE id=?", (body["source_run"],)).fetchone()[0])
     source_key = digest(source_spec["case"])
     repair = "recovery" in body
-    prior = set() if repair else {source_key}
+    prior = set()
+    matched = {}
     targets = set()
     for pair in probes:
         require(type(pair) is list and len(pair) == 2, "pair format")
@@ -272,8 +293,14 @@ def verify(db, body, probes, *, started=None):
         check(expected)
         require(compatible(body["binding"]["schema"], inputs) and digest(inputs) not in prior,
                 "validation inputs must be independent and compatible")
-        prior.add(digest(inputs))
+        key = digest(inputs)
+        require(key != source_key or repair or key in required, "source case is not independent")
+        if key in required:
+            matched[key] = digest(pair)
+        prior.add(key)
         targets.add(digest(expected))
+    require(required == matched, "include the recorded counterexamples with their original targets")
+    require(len(prior - set(required) - {source_key}) >= 3, "include three independent cases")
     if repair:
         require(source_key in prior and len(prior) >= 4, "include failed input and three independent pairs")
     require(len(targets) >= 2, "no discriminating target")
@@ -281,7 +308,7 @@ def verify(db, body, probes, *, started=None):
     count, errors = score(program, probes)
     result = "validated" if count == len(probes) else "quarantined"
     evidence = dict(checker=EVALUATOR, passed=count, n=len(probes), errors=errors,
-                    suite_digest=digest(probes), version_digest=digest(body))
+                    suite_digest=digest(probes), version_digest=digest(body), regressions=matched)
     timed_event(db, body["node"], body["version"], result, evidence, started=started)
     return dict(state=result, **evidence)
 
@@ -331,6 +358,9 @@ def revalidate(node, version, original, probes):
                         suite_digest=digest(probes), new_inputs=additions,
                         passed=passed, n=len(probes), errors=errors)
         if not ok:
+            evidence["regressions"] = {digest(suite[i][0]): digest(suite[i])
+                                       for suite, failures in ((original, old_errors), (probes, errors))
+                                       for i, _ in failures}
             db.execute("DELETE FROM active WHERE node=? AND version=?", (node, version))
         # A successful recheck also starts a new activation, expiring earlier result approvals.
         timed_event(db, node, version, result, evidence, started=started)

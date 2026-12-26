@@ -122,7 +122,7 @@ def change(node, version, action, reason):
     started = perf_counter_ns()
     label(reason)
     with registry() as db:
-        read(db, node, version)
+        body = read(db, node, version)
         current = db.execute("SELECT version FROM active WHERE node=?", (node,)).fetchone()
         previous = current[0] if current else None
         status = state(db, node, version)
@@ -133,6 +133,9 @@ def change(node, version, action, reason):
         else:
             require((action == "promote" and status == "validated")
                     or (action == "rollback" and status == "retired"), "not eligible")
+            if body["family"] == "backend.transform":
+                from .transform import require_regressions
+                require_regressions(db, node, version)
             if current:
                 event(db, node, previous, "retired", {"replacement": version})
             db.execute("INSERT INTO active VALUES(?,?) ON CONFLICT(node) DO UPDATE SET version=excluded.version",
