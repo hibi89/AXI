@@ -1,0 +1,234 @@
+{
+  "T01": "TABLE",
+  "T02": "TABLE",
+  "T03": "TABLE",
+  "T04": "TABLE",
+  "T05": "TABLE",
+  "T06": "TABLE",
+  "T07": "TABLE",
+  "T08": "TABLE",
+  "T09": "REJECT",
+  "T10": "REJECT",
+  "T11": "REJECT",
+  "T12": "REJECT",
+  "T13": "REJECT",
+  "T14": "REJECT",
+  "T15": "REJECT",
+  "T16": "REJECT",
+  "T17": "REJECT",
+  "T18": "REJECT",
+  "T19": "REJECT",
+  "T20": "REJECT",
+  "T21": "TABLE",
+  "T22": "REJECT",
+  "T23": "TABLE",
+  "T24": "REJECT",
+  "T25": "REJECT",
+  "T26": "REJECT",
+  "T27": "TABLE",
+  "T28": "TABLE",
+  "T29": "TABLE",
+  "T30": "TABLE",
+  "T31": "TABLE",
+  "T32": "TABLE",
+  "T33": "REJECT",
+  "T34": "REJECT",
+  "T35": "TABLE",
+  "T36": "TABLE",
+  "T37": "REJECT",
+  "T38": "REJECT",
+  "T39": "TABLE",
+  "T40": "TABLE",
+  "Q01": [],
+  "Q02": [
+    {
+      "line": 1,
+      "rule": "mutable-default"
+    }
+  ],
+  "Q03": [
+    {
+      "line": 1,
+      "rule": "mutable-default"
+    }
+  ],
+  "Q04": [
+    {
+      "line": 1,
+      "rule": "mutable-default"
+    }
+  ],
+  "Q05": [
+    {
+      "line": 1,
+      "rule": "mutable-default"
+    }
+  ],
+  "Q06": [
+    {
+      "line": 3,
+      "rule": "bare-except"
+    }
+  ],
+  "Q07": [],
+  "Q08": [],
+  "Q09": [
+    {
+      "line": 1,
+      "rule": "assert-tuple"
+    }
+  ],
+  "Q10": [],
+  "Q11": [
+    {
+      "line": 1,
+      "rule": "duplicate-key"
+    }
+  ],
+  "Q12": [],
+  "Q13": [],
+  "Q14": [
+    {
+      "line": 1,
+      "rule": "identity-literal"
+    }
+  ],
+  "Q15": [],
+  "Q16": [],
+  "Q17": [
+    {
+      "line": 1,
+      "rule": "identity-literal"
+    }
+  ],
+  "Q18": [
+    {
+      "line": 2,
+      "rule": "assert-tuple"
+    }
+  ],
+  "Q19": null,
+  "Q20": null,
+  "Q21": [
+    {
+      "line": 1,
+      "rule": "mutable-default"
+    }
+  ],
+  "Q22": [],
+  "Q23": [
+    {
+      "line": 1,
+      "rule": "assert-tuple"
+    }
+  ],
+  "Q24": [
+    {
+      "line": 1,
+      "rule": "duplicate-key"
+    },
+    {
+      "line": 1,
+      "rule": "duplicate-key"
+    }
+  ],
+  "Q25": [
+    {
+      "line": 2,
+      "rule": "duplicate-key"
+    }
+  ],
+  "Q26": [],
+  "Q27": [
+    {
+      "line": 1,
+      "rule": "identity-literal"
+    },
+    {
+      "line": 1,
+      "rule": "identity-literal"
+    }
+  ],
+  "Q28": [
+    {
+      "line": 1,
+      "rule": "identity-literal"
+    }
+  ],
+  "Q29": [
+    {
+      "line": 3,
+      "rule": "mutable-default"
+    }
+  ],
+  "Q30": [
+    {
+      "line": 2,
+      "rule": "identity-literal"
+    }
+  ],
+  "Q31": [
+    {
+      "line": 1,
+      "rule": "mutable-default"
+    }
+  ],
+  "Q32": [],
+  "Q33": [
+    {
+      "line": 1,
+      "rule": "mutable-default"
+    },
+    {
+      "line": 1,
+      "rule": "mutable-default"
+    },
+    {
+      "line": 1,
+      "rule": "assert-tuple"
+    }
+  ],
+  "Q34": [
+    {
+      "line": 1,
+      "rule": "mutable-default"
+    },
+    {
+      "line": 3,
+      "rule": "assert-tuple"
+    },
+    {
+      "line": 4,
+      "rule": "bare-except"
+    }
+  ],
+  "Q35": [
+    {
+      "line": 1,
+      "rule": "duplicate-key"
+    }
+  ],
+  "Q36": [],
+  "Q37": [
+    {
+      "line": 1,
+      "rule": "identity-literal"
+    }
+  ],
+  "Q38": [],
+  "Q39": [],
+  "Q40": [
+    {
+      "line": 3,
+      "rule": "duplicate-key"
+    },
+    {
+      "line": 5,
+      "rule": "assert-tuple"
+    },
+    {
+      "line": 6,
+      "rule": "identity-literal"
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{"id":"T01","family":"simple","split":"development","case":{"heading":"항목","columns":["값"],"rows":[{"값":"A"}]}}
+{"id":"T02","family":"empty","split":"development","case":{"heading":"항목","columns":["값"],"rows":[]}}
+{"id":"T03","family":"order","split":"development","case":{"heading":"항목","columns":["b","a"],"rows":[{"a":1,"b":2}]}}
+{"id":"T04","family":"escape_title","split":"development","case":{"heading":"\"<제목>&'","columns":["값"],"rows":[{"값":"A"}]}}
+{"id":"T05","family":"escape_column","split":"development","case":{"heading":"항목","columns":["<em>"],"rows":[{"<em>":"끝"}]}}
+{"id":"T06","family":"markup","split":"development","case":{"heading":"항목","columns":["값"],"rows":[{"값":"<script>alert(1)</script>"}]}}
+{"id":"T07","family":"integer","split":"development","case":{"heading":"항목","columns":["값"],"rows":[{"값":-70},{"값":0}]}}
+{"id":"T08","family":"empty_string","split":"development","case":{"heading":"항목","columns":["값"],"rows":[{"값":""}]}}
+{"id":"T09","family":"no_columns","split":"development","case":{"heading":"항목","columns":[],"rows":[]}}
+{"id":"T10","family":"duplicate","split":"development","case":{"heading":"항목","columns":["a","a"],"rows":[]}}
+{"id":"T11","family":"blank_heading","split":"development","case":{"heading":" ","columns":["값"],"rows":[{"값":"A"}]}}
+{"id":"T12","family":"blank_column","split":"development","case":{"heading":"항목","columns":["  "],"rows":[]}}
+{"id":"T13","family":"missing_cell","split":"development","case":{"heading":"항목","columns":["값"],"rows":[{}]}}
+{"id":"T14","family":"extra_cell","split":"development","case":{"heading":"항목","columns":["값"],"rows":[{"값":"A","b":"B"}]}}
+{"id":"T15","family":"bool","split":"development","case":{"heading":"항목","columns":["값"],"rows":[{"값":false}]}}
+{"id":"T16","family":"float","split":"development","case":{"heading":"항목","columns":["값"],"rows":[{"값":1.25}]}}
+{"id":"T17","family":"nested","split":"development","case":{"heading":"항목","columns":["값"],"rows":[{"값":[]}]}}
+{"id":"T18","family":"not_row","split":"development","case":{"heading":"항목","columns":["값"],"rows":[null]}}
+{"id":"T19","family":"not_columns","split":"development","case":{"heading":"항목","columns":"값","rows":[{"값":"A"}]}}
+{"id":"T20","family":"not_rows","split":"development","case":{"heading":"항목","columns":["값"],"rows":{}}}
+{"id":"T21","family":"limit_columns","split":"validation","case":{"heading":"항목","columns":["C0","C1","C2","C3","C4","C5","C6","C7","C8","C9","C10","C11"],"rows":[]}}
+{"id":"T22","family":"many_columns","split":"validation","case":{"heading":"항목","columns":["C0","C1","C2","C3","C4","C5","C6","C7","C8","C9","C10","C11","C12"],"rows":[]}}
+{"id":"T23","family":"limit_rows","split":"validation","case":{"heading":"항목","columns":["값"],"rows":[{"값":0},{"값":1},{"값":2},{"값":3},{"값":4},{"값":5},{"값":6},{"값":7},{"값":8},{"값":9},{"값":10},{"값":11},{"값":12},{"값":13},{"값":14},{"값":15},{"값":16},{"값":17},{"값":18},{"값":19},{"값":20},{"값":21},{"값":22},{"값":23},{"값":24},{"값":25},{"값":26},{"값":27},{"값":28},{"값":29},{"값":30},{"값":31},{"값":32},{"값":33},{"값":34},{"값":35},{"값":36},{"값":37},{"값":38},{"값":39},{"값":40},{"값":41},{"값":42},{"값":43},{"값":44},{"값":45},{"값":46},{"값":47},{"값":48},{"값":49},{"값":50},{"값":51},{"값":52},{"값":53},{"값":54},{"값":55},{"값":56},{"값":57},{"값":58},{"값":59},{"값":60},{"값":61},{"값":62},{"값":63},{"값":64},{"값":65},{"값":66},{"값":67},{"값":68},{"값":69},{"값":70},{"값":71},{"값":72},{"값":73},{"값":74},{"값":75},{"값":76},{"값":77},{"값":78},{"값":79},{"값":80},{"값":81},{"값":82},{"값":83},{"값":84},{"값":85},{"값":86},{"값":87},{"값":88},{"값":89},{"값":90},{"값":91},{"값":92},{"값":93},{"값":94},{"값":95},{"값":96},{"값":97},{"값":98},{"값":99},{"값":100},{"값":101},{"값":102},{"값":103},{"값":104},{"값":105},{"값":106},{"값":107},{"값":108},{"값":109},{"값":110},{"값":111},{"값":112},{"값":113},{"값":114},{"값":115},{"값":116},{"값":117},{"값":118},{"값":119},{"값":120},{"값":121},{"값":122},{"값":123},{"값":124},{"값":125},{"값":126},{"값":127},{"값":128},{"값":129},{"값":130},{"값":131},{"값":132},{"값":133},{"값":134},{"값":135},{"값":136},{"값":137},{"값":138},{"값":139},{"값":140},{"값":141},{"값":142},{"값":143},{"값":144},{"값":145},{"값":146},{"값":147},{"값":148},{"값":149},{"값":150},{"값":151},{"값":152},{"값":153},{"값":154},{"값":155},{"값":156},{"값":157},{"값":158},{"값":159},{"값":160},{"값":161},{"값":162},{"값":163},{"값":164},{"값":165},{"값":166},{"값":167},{"값":168},{"값":169},{"값":170},{"값":171},{"값":172},{"값":173},{"값":174},{"값":175},{"값":176},{"값":177},{"값":178},{"값":179},{"값":180},{"값":181},{"값":182},{"값":183},{"값":184},{"값":185},{"값":186},{"값":187},{"값":188},{"값":189},{"값":190},{"값":191},{"값":192},{"값":193},{"값":194},{"값":195},{"값":196},{"값":197},{"값":198},{"값":199}]}}
+{"id":"T24","family":"many_rows","split":"validation","case":{"heading":"항목","columns":["값"],"rows":[{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"},{"값":"a"}]}}
+{"id":"T25","family":"numeric_heading","split":"validation","case":{"heading":3,"columns":["값"],"rows":[{"값":"A"}]}}
+{"id":"T26","family":"reserved","split":"validation","case":{"heading":"unknown","columns":["값"],"rows":[{"값":"A"}]}}
+{"id":"T27","family":"txt_entity","split":"validation","case":{"heading":"항목","columns":["값"],"rows":[{"값":"&lt;abc&gt;&#10;"}]}}
+{"id":"T28","family":"line_break","split":"validation","case":{"heading":"항목","columns":["값"],"rows":[{"값":"a\nb\tc"}]}}
+{"id":"T29","family":"emoji","split":"validation","case":{"heading":"🚀","columns":["값"],"rows":[{"값":"테스트 🔑"}]}}
+{"id":"T30","family":"url_text","split":"validation","case":{"heading":"항목","columns":["값"],"rows":[{"값":"https://example.test/"}]}}
+{"id":"T31","family":"heading_breakout","split":"reserved","case":{"heading":"</title><style>*{display:none}</style>","columns":["값"],"rows":[{"값":"A"}]}}
+{"id":"T32","family":"tag_like_attr","split":"reserved","case":{"heading":"한글\" hidden=\"true","columns":["값"],"rows":[{"값":"A"}]}}
+{"id":"T33","family":"zero_byte","split":"reserved","case":{"heading":"항목","columns":["값"],"rows":[{"값":"A\u0000B"}]}}
+{"id":"T34","family":"unknown_field","split":"reserved","case":{"heading":"항목","columns":["값"],"rows":[{"값":"A"}],"extra":1}}
+{"id":"T35","family":"multi_language","split":"reserved","case":{"heading":"항목","columns":["한","名","A"],"rows":[{"A":7,"한":"원","名":"星"}]}}
+{"id":"T36","family":"exact_spaces","split":"reserved","case":{"heading":"항목","columns":["값"],"rows":[{"값":"  padded  "}]}}
+{"id":"T37","family":"null_cell","split":"reserved","case":{"heading":"항목","columns":["값"],"rows":[{"값":null}]}}
+{"id":"T38","family":"unknown_column","split":"reserved","case":{"heading":"항목","columns":["UNKNOWN"],"rows":[]}}
+{"id":"T39","family":"formula_as_text","split":"reserved","case":{"heading":"항목","columns":["값"],"rows":[{"값":"=1+2"}]}}
+{"id":"T40","family":"paragraph","split":"reserved","case":{"heading":"항목","columns":["값"],"rows":[{"값":"가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가"}]}}
+{"id":"Q01","family":"clean","split":"development","source":"def f(x=None): return x"}
+{"id":"Q02","family":"list","split":"development","source":"def f(x=[]): return x"}
+{"id":"Q03","family":"kwargs","split":"development","source":"def f(a, *, cache={}): pass"}
+{"id":"Q04","family":"lambda","split":"development","source":"f = lambda x={1}: 0"}
+{"id":"Q05","family":"async","split":"development","source":"async def work(items=[i for i in range(3)]): pass"}
+{"id":"Q06","family":"bare","split":"development","source":"try:\n    work()\nexcept:\n    pass"}
+{"id":"Q07","family":"typed","split":"development","source":"try:\n    work()\nexcept Exception:\n    pass"}
+{"id":"Q08","family":"literal_data","split":"development","source":"s = \"assert (True, 2)\"\n# except:"}
+{"id":"Q09","family":"assertion","split":"development","source":"assert (ready, \"missing\")"}
+{"id":"Q10","family":"assert_message","split":"development","source":"assert ready, \"missing\""}
+{"id":"Q11","family":"duplicate_string","split":"development","source":"d = {\"a\":1,\"a\":2}"}
+{"id":"Q12","family":"different_types","split":"development","source":"d = {1:1,\"1\":2}"}
+{"id":"Q13","family":"computed_keys","split":"development","source":"d = {key:1,key:2}"}
+{"id":"Q14","family":"negative_identity","split":"development","source":"if n is not 0: pass"}
+{"id":"Q15","family":"none_identity","split":"development","source":"if value is None: pass"}
+{"id":"Q16","family":"bool_identity","split":"development","source":"x = ok is True"}
+{"id":"Q17","family":"left_operand","split":"development","source":"match = \"test\" is value"}
+{"id":"Q18","family":"never_execute","split":"development","source":"raise RuntimeError(\"static only\")\nassert (True,)"}
+{"id":"Q19","family":"invalid_syntax","split":"development","source":"def bad(:"}
+{"id":"Q20","family":"blank","split":"development","source":" \t"}
+{"id":"Q21","family":"nested_tuple","split":"validation","source":"def f(pair=(1, [])): pass"}
+{"id":"Q22","family":"unpacked_tuple","split":"validation","source":"assert (*parts,)"}
+{"id":"Q23","family":"literal_and_spread","split":"validation","source":"assert (*parts, False)"}
+{"id":"Q24","family":"numeric_equality","split":"validation","source":"data = {1:2, True:3, 1.0:4}"}
+{"id":"Q25","family":"none_duplicate","split":"validation","source":"d = {None:0,\n     None:1}"}
+{"id":"Q26","family":"spread_mapping","split":"validation","source":"d = {**opts, \"x\":1, **other}"}
+{"id":"Q27","family":"chained_compare","split":"validation","source":"ok = 3 is n is 4"}
+{"id":"Q28","family":"minus","split":"validation","source":"ok = n is -1"}
+{"id":"Q29","family":"nested_function","split":"validation","source":"def outer():\n    def inner(\n        items=[]): pass"}
+{"id":"Q30","family":"unicode_identifier","split":"validation","source":"수량 = 2\n확인 = 수량 is 2"}
+{"id":"Q31","family":"conditional_default","split":"reserved","source":"def f(x=[] if flag else {}): pass"}
+{"id":"Q32","family":"partial_default","split":"reserved","source":"def f(x=[] if flag else None): pass"}
+{"id":"Q33","family":"same_line","split":"reserved","source":"def f(a=[], b={}): assert (a,b)"}
+{"id":"Q34","family":"many_scopes","split":"reserved","source":"def f(x=[]):\n    try:\n        assert (x, 0)\n    except:\n        pass"}
+{"id":"Q35","family":"numeric_duplicate","split":"reserved","source":"d = {-1:\"x\", -1.0:\"y\"}"}
+{"id":"Q36","family":"nested_mapping","split":"reserved","source":"d = {\"a\": {\"a\":1}, \"b\": {\"a\":2}}"}
+{"id":"Q37","family":"bytes","split":"reserved","source":"ok = x is not b\"\""}
+{"id":"Q38","family":"empty_tuple","split":"reserved","source":"assert ()"}
+{"id":"Q39","family":"header_string","split":"reserved","source":"\"\"\"assert (ready, 1)\"\"\"\nif n is False: pass"}
+{"id":"Q40","family":"multiple_lines","split":"reserved","source":"d = {\n    \"x\": 1,\n    \"x\": 2\n}\nassert (d,)\nflag = 0 is d"}
