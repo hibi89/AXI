@@ -1,3 +1,11 @@
+## 2026-12-28 00:55 KST · BASE01과 공개 정산 대조, 프로젝트 A 복구 시험
+
+[후보와 24쌍 대조](reports/52133118367/summary.md) · [프로그램 수정·복구](reports/52133390698/summary.md) · [다음 BASE04-01](docs/backlog/BASE.md#base04)
+
+고정 ZIP c2ad53a의 L1·AXNODE 각 24건이 Windows와 Ubuntu에서 일치했다. 반대 키는 파일을 남기지 않았으나 FAILED / ValueError로 기록됐다. APP03에서 실행 전 거절 사유를 보강한다. 합성 프로그램의 고정 수정 전후 D03은 150 → 250, 첫 파일 교체 직후 종료와 두 파일 복귀를 확인했다.
+
+시험 커밋 4b7ebd31b45ad149f38d96d6b921eaecbfa51647 및 fee947b950a6d6d851c159e742aae6bff5035258. 기존 실행 소스·ZIP은 변경하지 않았다. SMAX 소스판과 따로 집계했다. 실제 모델·GPU·범용 프로젝트 격리·최종 인수는 미실행이다. BASE04 → APP03, BASE06 → APP04 순으로 연결한다.
+
 ## 2026-12-26 23:17 KST · 향후 개발 작업 분해
 
 **[중단 지점과 다음 작업](docs/backlog/LOG.md) · [9개 분야 전체 작업표](docs/backlog/README.md) · [BASE01-01](docs/backlog/BASE.md#base01)**

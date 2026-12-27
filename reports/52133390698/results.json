@@ -1,0 +1,566 @@
+[
+  {
+    "id": 161204916033,
+    "run": 52133281445,
+    "commit": "ecd375a74351fdfcaa4482956e80bb5df55981d3",
+    "name": "compare (windows-2022)",
+    "before": {
+      "settle.py": "5f6193824cfa9f85451a75b1275b2fb9ddc85983a34c3c68e35bea58bdb31dd7",
+      "policy.txt": "6afd9c1cbf495f9221fe5f9d03d4f0e962babd83fd293c696e69686510611a63"
+    },
+    "after": {
+      "settle.py": "41c1eb4f84b21591e450dae370047df35a5adfc0cbcfa87a725bdeaf2cec7e0f",
+      "policy.txt": "9981fac5571a272ca78a032c0820de4e8fdbc976c9261dbffc68c2142d24988c"
+    },
+    "edits": [
+      {
+        "file": "settle.py",
+        "requirement": "P04",
+        "before": "5f6193824cfa9f85451a75b1275b2fb9ddc85983a34c3c68e35bea58bdb31dd7",
+        "span": [
+          192,
+          212
+        ],
+        "old": "key = row[\"receipt\"]",
+        "new": "key = (row[\"vendor\"], row[\"receipt\"])"
+      },
+      {
+        "file": "policy.txt",
+        "requirement": "P04",
+        "before": "6afd9c1cbf495f9221fe5f9d03d4f0e962babd83fd293c696e69686510611a63",
+        "span": [
+          0,
+          8
+        ],
+        "old": "receipt\n",
+        "new": "vendor_receipt\n"
+      }
+    ],
+    "results": {
+      "D01": [
+        [
+          "OK",
+          150,
+          2
+        ],
+        [
+          "OK",
+          150,
+          2
+        ]
+      ],
+      "D02": [
+        [
+          "OK",
+          150,
+          2
+        ],
+        [
+          "OK",
+          250,
+          3
+        ]
+      ],
+      "D03": [
+        [
+          "OK",
+          150,
+          2
+        ],
+        [
+          "OK",
+          250,
+          3
+        ]
+      ],
+      "D04": [
+        [
+          "HOLD",
+          null,
+          null
+        ],
+        [
+          "OK",
+          270,
+          3
+        ]
+      ],
+      "D05": [
+        [
+          "HOLD",
+          null,
+          null
+        ],
+        [
+          "OK",
+          270,
+          3
+        ]
+      ],
+      "D06": [
+        [
+          "HOLD",
+          null,
+          null
+        ],
+        [
+          "HOLD",
+          null,
+          null
+        ]
+      ],
+      "D07": [
+        [
+          "OK",
+          150,
+          2
+        ],
+        [
+          "OK",
+          150,
+          2
+        ]
+      ],
+      "D08": [
+        [
+          "HOLD",
+          null,
+          null
+        ],
+        [
+          "OK",
+          150,
+          3
+        ]
+      ]
+    },
+    "test_data": "d65ed01c5f3ebca4852b08b9c783bbfec5002a4124cc10b81b17ae61e2050c2c",
+    "crash": 83,
+    "restored": true,
+    "conflict_preserved": true
+  },
+  {
+    "id": 161204916422,
+    "run": 52133281445,
+    "commit": "ecd375a74351fdfcaa4482956e80bb5df55981d3",
+    "name": "compare (ubuntu-24.04)",
+    "before": {
+      "settle.py": "5f6193824cfa9f85451a75b1275b2fb9ddc85983a34c3c68e35bea58bdb31dd7",
+      "policy.txt": "6afd9c1cbf495f9221fe5f9d03d4f0e962babd83fd293c696e69686510611a63"
+    },
+    "after": {
+      "settle.py": "41c1eb4f84b21591e450dae370047df35a5adfc0cbcfa87a725bdeaf2cec7e0f",
+      "policy.txt": "9981fac5571a272ca78a032c0820de4e8fdbc976c9261dbffc68c2142d24988c"
+    },
+    "edits": [
+      {
+        "file": "settle.py",
+        "requirement": "P04",
+        "before": "5f6193824cfa9f85451a75b1275b2fb9ddc85983a34c3c68e35bea58bdb31dd7",
+        "span": [
+          192,
+          212
+        ],
+        "old": "key = row[\"receipt\"]",
+        "new": "key = (row[\"vendor\"], row[\"receipt\"])"
+      },
+      {
+        "file": "policy.txt",
+        "requirement": "P04",
+        "before": "6afd9c1cbf495f9221fe5f9d03d4f0e962babd83fd293c696e69686510611a63",
+        "span": [
+          0,
+          8
+        ],
+        "old": "receipt\n",
+        "new": "vendor_receipt\n"
+      }
+    ],
+    "results": {
+      "D01": [
+        [
+          "OK",
+          150,
+          2
+        ],
+        [
+          "OK",
+          150,
+          2
+        ]
+      ],
+      "D02": [
+        [
+          "OK",
+          150,
+          2
+        ],
+        [
+          "OK",
+          250,
+          3
+        ]
+      ],
+      "D03": [
+        [
+          "OK",
+          150,
+          2
+        ],
+        [
+          "OK",
+          250,
+          3
+        ]
+      ],
+      "D04": [
+        [
+          "HOLD",
+          null,
+          null
+        ],
+        [
+          "OK",
+          270,
+          3
+        ]
+      ],
+      "D05": [
+        [
+          "HOLD",
+          null,
+          null
+        ],
+        [
+          "OK",
+          270,
+          3
+        ]
+      ],
+      "D06": [
+        [
+          "HOLD",
+          null,
+          null
+        ],
+        [
+          "HOLD",
+          null,
+          null
+        ]
+      ],
+      "D07": [
+        [
+          "OK",
+          150,
+          2
+        ],
+        [
+          "OK",
+          150,
+          2
+        ]
+      ],
+      "D08": [
+        [
+          "HOLD",
+          null,
+          null
+        ],
+        [
+          "OK",
+          150,
+          3
+        ]
+      ]
+    },
+    "test_data": "9111170022ed1b960fcf8376c9d39b981452e802d14a9e832eac14e6ae23075d",
+    "crash": 83,
+    "restored": true,
+    "conflict_preserved": true
+  },
+  {
+    "id": 161205272158,
+    "run": 52133390698,
+    "commit": "fee947b950a6d6d851c159e742aae6bff5035258",
+    "name": "compare (windows-2022)",
+    "before": {
+      "settle.py": "5f6193824cfa9f85451a75b1275b2fb9ddc85983a34c3c68e35bea58bdb31dd7",
+      "policy.txt": "6afd9c1cbf495f9221fe5f9d03d4f0e962babd83fd293c696e69686510611a63"
+    },
+    "after": {
+      "settle.py": "41c1eb4f84b21591e450dae370047df35a5adfc0cbcfa87a725bdeaf2cec7e0f",
+      "policy.txt": "9981fac5571a272ca78a032c0820de4e8fdbc976c9261dbffc68c2142d24988c"
+    },
+    "edits": [
+      {
+        "file": "settle.py",
+        "requirement": "P04",
+        "before": "5f6193824cfa9f85451a75b1275b2fb9ddc85983a34c3c68e35bea58bdb31dd7",
+        "span": [
+          192,
+          212
+        ],
+        "old": "key = row[\"receipt\"]",
+        "new": "key = (row[\"vendor\"], row[\"receipt\"])"
+      },
+      {
+        "file": "policy.txt",
+        "requirement": "P04",
+        "before": "6afd9c1cbf495f9221fe5f9d03d4f0e962babd83fd293c696e69686510611a63",
+        "span": [
+          0,
+          8
+        ],
+        "old": "receipt\n",
+        "new": "vendor_receipt\n"
+      }
+    ],
+    "results": {
+      "D01": [
+        [
+          "OK",
+          150,
+          2
+        ],
+        [
+          "OK",
+          150,
+          2
+        ]
+      ],
+      "D02": [
+        [
+          "OK",
+          150,
+          2
+        ],
+        [
+          "OK",
+          250,
+          3
+        ]
+      ],
+      "D03": [
+        [
+          "OK",
+          150,
+          2
+        ],
+        [
+          "OK",
+          250,
+          3
+        ]
+      ],
+      "D04": [
+        [
+          "HOLD",
+          null,
+          null
+        ],
+        [
+          "OK",
+          270,
+          3
+        ]
+      ],
+      "D05": [
+        [
+          "HOLD",
+          null,
+          null
+        ],
+        [
+          "OK",
+          270,
+          3
+        ]
+      ],
+      "D06": [
+        [
+          "HOLD",
+          null,
+          null
+        ],
+        [
+          "HOLD",
+          null,
+          null
+        ]
+      ],
+      "D07": [
+        [
+          "OK",
+          150,
+          2
+        ],
+        [
+          "OK",
+          150,
+          2
+        ]
+      ],
+      "D08": [
+        [
+          "HOLD",
+          null,
+          null
+        ],
+        [
+          "OK",
+          150,
+          3
+        ]
+      ]
+    },
+    "test_data": "d65ed01c5f3ebca4852b08b9c783bbfec5002a4124cc10b81b17ae61e2050c2c",
+    "lf_sha256": "9111170022ed1b960fcf8376c9d39b981452e802d14a9e832eac14e6ae23075d",
+    "crlf_count": 177,
+    "crash": 83,
+    "restored": true,
+    "conflict_preserved": true
+  },
+  {
+    "id": 161205272672,
+    "run": 52133390698,
+    "commit": "fee947b950a6d6d851c159e742aae6bff5035258",
+    "name": "compare (ubuntu-24.04)",
+    "before": {
+      "settle.py": "5f6193824cfa9f85451a75b1275b2fb9ddc85983a34c3c68e35bea58bdb31dd7",
+      "policy.txt": "6afd9c1cbf495f9221fe5f9d03d4f0e962babd83fd293c696e69686510611a63"
+    },
+    "after": {
+      "settle.py": "41c1eb4f84b21591e450dae370047df35a5adfc0cbcfa87a725bdeaf2cec7e0f",
+      "policy.txt": "9981fac5571a272ca78a032c0820de4e8fdbc976c9261dbffc68c2142d24988c"
+    },
+    "edits": [
+      {
+        "file": "settle.py",
+        "requirement": "P04",
+        "before": "5f6193824cfa9f85451a75b1275b2fb9ddc85983a34c3c68e35bea58bdb31dd7",
+        "span": [
+          192,
+          212
+        ],
+        "old": "key = row[\"receipt\"]",
+        "new": "key = (row[\"vendor\"], row[\"receipt\"])"
+      },
+      {
+        "file": "policy.txt",
+        "requirement": "P04",
+        "before": "6afd9c1cbf495f9221fe5f9d03d4f0e962babd83fd293c696e69686510611a63",
+        "span": [
+          0,
+          8
+        ],
+        "old": "receipt\n",
+        "new": "vendor_receipt\n"
+      }
+    ],
+    "results": {
+      "D01": [
+        [
+          "OK",
+          150,
+          2
+        ],
+        [
+          "OK",
+          150,
+          2
+        ]
+      ],
+      "D02": [
+        [
+          "OK",
+          150,
+          2
+        ],
+        [
+          "OK",
+          250,
+          3
+        ]
+      ],
+      "D03": [
+        [
+          "OK",
+          150,
+          2
+        ],
+        [
+          "OK",
+          250,
+          3
+        ]
+      ],
+      "D04": [
+        [
+          "HOLD",
+          null,
+          null
+        ],
+        [
+          "OK",
+          270,
+          3
+        ]
+      ],
+      "D05": [
+        [
+          "HOLD",
+          null,
+          null
+        ],
+        [
+          "OK",
+          270,
+          3
+        ]
+      ],
+      "D06": [
+        [
+          "HOLD",
+          null,
+          null
+        ],
+        [
+          "HOLD",
+          null,
+          null
+        ]
+      ],
+      "D07": [
+        [
+          "OK",
+          150,
+          2
+        ],
+        [
+          "OK",
+          150,
+          2
+        ]
+      ],
+      "D08": [
+        [
+          "HOLD",
+          null,
+          null
+        ],
+        [
+          "OK",
+          150,
+          3
+        ]
+      ]
+    },
+    "test_data": "9111170022ed1b960fcf8376c9d39b981452e802d14a9e832eac14e6ae23075d",
+    "lf_sha256": "9111170022ed1b960fcf8376c9d39b981452e802d14a9e832eac14e6ae23075d",
+    "crlf_count": 0,
+    "crash": 83,
+    "restored": true,
+    "conflict_preserved": true
+  }
+]

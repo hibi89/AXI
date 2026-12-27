@@ -1,17 +1,17 @@
 # AXI · 중단 지점과 재개 기록
 
-**다음 한 건 — [BASE01-01](BASE.md#base01)** · [전체 작업표](README.md) · [첫 통합 시험](../FIRST_MISSION.md) · [코드 인계](../../HANDOFF.md)
+**다음 한 건 — [BASE04-01](BASE.md#base04)** · [전체 작업표](README.md) · [첫 통합 시험](../FIRST_MISSION.md) · [코드 인계](../../HANDOFF.md)
 
 ## 현재 위치
 
-- 상태는 개발 중지, 작업표 준비 완료다. 새 구현 요청을 받으면 아래의 첫 작업부터 확인한다. 현재 실행을 기다리는 작업은 없다.
+- BASE01·APP01·APP02를 확인했다. 다음은 BASE04-01 명세 왕복과 영수증 대조다. BASE02와 BASE05도 독립 진행 가능하다. [공개 비교](../../reports/52133118367/summary.md) · [프로젝트 A 선행 시험](../../reports/52133390698/summary.md)
 - 기준 브랜치는 [dev/axi-v1](https://github.com/hibi89/AXI/tree/dev/axi-v1)이다. 분해 기준은 [10905d3](https://github.com/hibi89/AXI/commit/10905d3e53c83bcee8416923f7bd9478529a3b9e)이다. 재개 시 원격 HEAD를 새로 확인한다.
 - 실행 코드 [c2ad53a](https://github.com/hibi89/AXI/commit/c2ad53abd186beec8141d7f8c8aef42babdf5ae1) · [ZIP 추가 9a7c9d2](https://github.com/hibi89/AXI/commit/9a7c9d20c8f5d7488606e6896a01b35b2ebf089f) · [AXI-c2ad53a.zip](../../packaging/AXI-c2ad53a.zip)
 - SHA-256 `8c49dce09eac00e8ca8883f1894513a7f79ea14dc1238b50cada80f13b664b25`
 - [기존 회귀](../../reports/51955560403/summary.md)는 Windows 513건 통과·1건 생략, Ubuntu 437건 통과·77건 생략이다. [60분 복구 64주기](../../reports/51951347549/endurance.md)는 AXI-ebd2a12.zip 기록이다. 두 버전의 성과를 합치지 않는다.
 - 이번 체크 목록은 향후 확인할 범위다. 기존 성과는 [실험 기록](../EXPERIMENT_INDEX.md)에 그대로 남아 있다.
 
-## 첫 세션에서 남길 표
+## 첫 세션의 조사 기준
 
 먼저 [지침](../../AGENTS.md)과 [클라우드 절차](../CLOUD_RUNBOOK.md)를 읽고 현재 후보의 증거를 분리한다. 아래는 조사 출발점이다. 재실행 전에 원격 버전과 대조한다.
 
@@ -34,5 +34,6 @@
 |KST|ID|작업 상태 / 판정|소스·실행·근거|미해결 / 재개 조건|다음 ID|작업시간|
 |---|---|---|---|---|---|---|
 |2026-12-26|계획|정리 완료 / 구현 미착수|[분해 기준](../ULTIMATE_BLUEPRINT.md) · [첫 시험](../FIRST_MISSION.md)|R4 후보별 증거 분리|BASE01-01|미집계|
+|2026-12-28|BASE01·APP01~02|완료 / 공개 대조 PASS|[48건씩](../../reports/52133118367/summary.md) · [수정·복귀](../../reports/52133390698/summary.md)|반대 키 오류 분류와 실제 편집기 연동 필요|BASE04-01|미집계|
 
 작업 상태는 대기·진행·완료·보류로, 시험 판정은 PASS·FAIL·HOLD·NOT_RUN으로 구분한다. 자료나 환경 때문에 보류하면 그 조건이 해소된 뒤 시작할 정확한 ID를 남긴다. 현재 작업표의 체크 상태와 이력에 차이가 있으면 실제 증거부터 다시 확인한다.

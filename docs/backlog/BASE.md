@@ -16,6 +16,8 @@
 |[BASE06](BASE.md#base06)|쓰기 경계와 격리|[BASE04](BASE.md#base04)|기본|5|
 |[BASE07](BASE.md#base07)|Windows 복구와 후보 동결|[BASE03](BASE.md#base03) · [BASE04](BASE.md#base04) · [BASE05](BASE.md#base05) · [BASE06](BASE.md#base06)|Windows|6|
 
+[고정 ZIP 대조와 근거](../../reports/52133118367/summary.md) · [프로젝트 A 선행 시험](../../reports/52133390698/summary.md)
+
 ## BASE01
 
 **기준본과 기존 증거 분리** · S01 S03 · 기본
@@ -24,12 +26,12 @@
 검토 위치 [RESUME.md](../../docs/RESUME.md) · [results.json](../../reports/51955560403/results.json) · [test_execution_scope.py](../../tests/test_execution_scope.py) · [test_upgrade.py](../../tests/test_upgrade.py)  
 남길 증거 — 후보별 시험 목록과 미확인 사유
 
-- [ ] `BASE01-01` 원격 dev/axi-v1 HEAD와 10905d3 이후 차이를 확인해 코드·패키지·문서 변경을 구분한다. 진행 중인 실행은 번호를 보존한다.
-- [ ] `BASE01-02` 후보 소스 c2ad53a와 ZIP 추가 커밋 9a7c9d2의 관계를 확인한다. 새 소스가 있으면 별도 후보 행을 만든다.
-- [ ] `BASE01-03` AXI-c2ad53a.zip의 SHA-256을 보고서와 대조한다. 다른 바이트이면 설치하지 않고 출처부터 조사한다.
-- [ ] `BASE01-04` tests와 ci에서 ZIP 이름·해시·소스 빌드 참조를 수집한다. 고정본, 동적 빌드, 소스 전용으로 나눈다.
-- [ ] `BASE01-05` 기존 양쪽 OS 결과를 시험 이름으로 대조한다. Windows 513+1, Ubuntu 437+77은 이전 관측값으로 보존한다.
-- [ ] `BASE01-06` 각 생략에 OS·화면·권한·도구 등 실제 사유를 붙인다. 대응 환경에서도 한 번도 실행되지 않은 항목을 뽑는다.
+- [x] `BASE01-01` 원격 dev/axi-v1 HEAD와 10905d3 이후 차이를 확인해 코드·패키지·문서 변경을 구분한다. 진행 중인 실행은 번호를 보존한다.
+- [x] `BASE01-02` 후보 소스 c2ad53a와 ZIP 추가 커밋 9a7c9d2의 관계를 확인한다. 새 소스가 있으면 별도 후보 행을 만든다.
+- [x] `BASE01-03` AXI-c2ad53a.zip의 SHA-256을 보고서와 대조한다. 다른 바이트이면 설치하지 않고 출처부터 조사한다.
+- [x] `BASE01-04` tests와 ci에서 ZIP 이름·해시·소스 빌드 참조를 수집한다. 고정본, 동적 빌드, 소스 전용으로 나눈다.
+- [x] `BASE01-05` 기존 양쪽 OS 결과를 시험 이름으로 대조한다. Windows 513+1, Ubuntu 437+77은 이전 관측값으로 보존한다.
+- [x] `BASE01-06` 각 생략에 OS·화면·권한·도구 등 실제 사유를 붙인다. 대응 환경에서도 한 번도 실행되지 않은 항목을 뽑는다.
 
 ## BASE02
 
