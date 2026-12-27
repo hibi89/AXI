@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import runpy
+import sqlite3
 import sys
 import tempfile
 from contextlib import chdir
@@ -50,7 +51,12 @@ def check(task):
         rid = storage.submit(task)
         with storage.ledger() as db:
             with db:
-                db.execute(query, (rid,))
+                try:
+                    db.execute(query, (rid,))
+                except sqlite3.IntegrityError as exc:
+                    assert "receipts" in query and str(exc) == "immutable receipt"
+                    assert storage.checked_spec(db,rid)[0] == task
+                    continue
         try:
             automatic(rid)
         except ValueError:
