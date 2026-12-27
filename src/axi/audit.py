@@ -367,7 +367,10 @@ _FAMILIES = ("backend.transform", "backend.settlement", "backend.pipeline",
              "contract.audit", "qa.python", "frontend.table", "research.evidence", "workflow.events")
 _STATES = ("QUEUED", "PRECHECK", "RUNNING", "PAUSE_REQUESTED", "PAUSED", "SUSPENDED",
            "CANCEL_REQUESTED", "EVALUATING", "HOLD", "FAILED", "CANCELLED", "COMPLETED")
-_REASONS = ("preflight_result_changed", "retry_plan_changed", "missing_write_grant", "no_approved_expression_or_model", "unsupported_contract",
+_REASONS = ("settlement_identity_mismatch", "invalid_envelope", "invalid_metadata",
+            "envelope_mismatch", "package_mismatch", "contract_changed", "family_changed",
+            "missing_registry", "missing_version", "inactive_version", "output_changed", "environment_changed",
+            "preflight_result_changed", "retry_plan_changed", "missing_write_grant", "no_approved_expression_or_model", "unsupported_contract",
             "approval_changed", "confirmation_changed", "ValueError", "PermissionError",
             "SyntaxError", "IndentationError", "TabError", "FileNotFoundError", "OSError",
             "FileExistsError", "NotImplementedError", "TimeoutError", "timeout", "oom",

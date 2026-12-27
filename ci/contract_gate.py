@@ -70,6 +70,10 @@ def check(task):
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("assertions required")
+    import test_package_decision
+    suite = unittest.defaultTestLoader.loadTestsFromModule(test_package_decision)
+    if not unittest.TextTestRunner().run(suite).wasSuccessful():
+        raise SystemExit(1)
     data = runpy.run_path(str(ROOT/"packaging/build.py"))["build"]()
     print("CANDIDATE",hashlib.sha256(data).hexdigest())
     with tempfile.TemporaryDirectory() as tmp:

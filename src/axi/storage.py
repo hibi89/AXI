@@ -111,6 +111,10 @@ class RouteHold(PermissionError):
     """A local route was unavailable. Persist a reason without fabricating output."""
 
 
+class PackageInvalid(ValueError):
+    """A specific AXNODE file or metadata check failed."""
+
+
 class PackageHold(PermissionError):
     """The AXNODE approval is no longer the one recorded at the start."""
 
@@ -494,10 +498,15 @@ def matches(path, data):
             and info.st_size == len(data) and path.read_bytes() == data)
 
 
-def execute_package(run, solve, *, resume, lock):
+def execute_package(run, solve, *, resume, lock, precheck=None):
     """Give the built-in AXNODE solver the current ledger, never a model or external program."""
     with exclusive(run), ledger() as db:
-        return _claimed(db, run, solve, None, resume, lock, None, package=True)
+        result = _claimed(db, run, solve, None, resume, lock, None, package=True,
+                          precheck=precheck)
+        # Raise only after the transaction containing the refusal has committed.
+        if isinstance(result, (PackageHold, PackageInvalid)):
+            raise result
+        return result
 
 
 def execute(run, solve, model=None, *, resume=False, lock=None, select_model=None):
@@ -523,7 +532,7 @@ def _package_epoch(db, lock):
     return row[0] if row else None
 
 
-def _claimed(db, run, solve, model, resume, lock, select_model, *, package=False):
+def _claimed(db, run, solve, model, resume, lock, select_model, *, package=False, precheck=None):
     with db:
         db.execute("BEGIN IMMEDIATE")
         task, checksum = checked_spec(db, run)
@@ -549,6 +558,15 @@ def _claimed(db, run, solve, model, resume, lock, select_model, *, package=False
         else:
             require(state == "QUEUED", "run already claimed")
         record(db, run, "PRECHECK", {"policy": "synthetic-v1"})
+        if package and precheck is not None and not resume:
+            check_start = time.perf_counter_ns()
+            try:
+                precheck(db, task)
+            except (PackageHold, PackageInvalid) as exc:
+                record(db, run, "HOLD" if isinstance(exc, PackageHold) else "FAILED",
+                       dict(reason=str(exc), selection="AXNODE", stage="PRECHECK",
+                            model_calls=0, usage=[], attempt_ns=time.perf_counter_ns()-check_start))
+                return exc
         running = {"package": digest(lock) if lock else None}
         if package:
             epoch = parse(original[0]).get("node_activation") if resume else _package_epoch(db, lock)

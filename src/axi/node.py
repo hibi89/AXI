@@ -355,6 +355,55 @@ def inspect_file(path, *, verify=False):
     return result
 
 
+def _read_run_pair(path):
+    from .storage import PackageInvalid
+    try:
+        data = bounded(path, MAX_SIZE)
+        checksum = Container(data).verify()
+    except (ValueError, struct.error, OverflowError) as exc:
+        raise PackageInvalid("invalid_envelope") from exc
+    try:
+        meta = parse(bounded(path.with_name(path.name + ".axi.json"), 65536))
+        require(type(meta) is dict and type(meta.get("node")) is str
+                and 0 < len(meta["node"]) <= 256 and meta["node"].isascii()
+                and type(meta.get("version")) is int and 0 < meta["version"] < 2**63,
+                "metadata fields")
+    except (ValueError, RecursionError, OverflowError) as exc:
+        raise PackageInvalid("invalid_metadata") from exc
+    if meta.get("binary_sha256") != checksum:
+        raise PackageInvalid("envelope_mismatch")
+    return data, meta
+
+
+def _check_run_scope(db, task, data, meta):
+    """Authenticate the selected pair before interpreting its applicability."""
+    from .registry import read, state, source_mismatch
+    from .storage import PackageHold, PackageInvalid
+    key = meta["node"], meta["version"]
+    if not db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='versions'").fetchone():
+        raise PackageHold("missing_registry")
+    if not db.execute("SELECT 1 FROM versions WHERE node=? AND version=?", key).fetchone():
+        raise PackageHold("missing_version")
+    body = read(db, *key)
+    expected, metadata = export(body)
+    if data != expected or canonical(meta) != canonical(metadata):
+        raise PackageInvalid("package_mismatch")
+    if state(db, *key) != "promoted" or db.execute(
+            "SELECT version FROM active WHERE node=?", key[:1]).fetchone() != key[1:]:
+        raise PackageHold("inactive_version")
+    if task["family"] != body["family"]:
+        raise PackageHold("family_changed")
+    mismatch = source_mismatch(db, body, task)
+    if mismatch:
+        raise PackageHold(mismatch)
+    if task["family"] == "backend.settlement" and task["case"]["identity"] != body["identity"]:
+        raise PackageHold("settlement_identity_mismatch")
+    if task["family"] == "backend.transform":
+        from .transform import contract
+        if contract(task)[0] != body["node"]:
+            raise PackageHold("contract_changed")
+
+
 def operate(args):
     from .backend import check_contract
     from .graph import run_graph
@@ -367,10 +416,20 @@ def operate(args):
     if args.op in ("inspect", "validate"):
         return inspect_file(args.file, verify=args.op == "validate")
     require(args.op == "run", "operation")
-    data = bounded(args.file, MAX_SIZE)
-    Container(data)
-    sidecar = args.file.with_name(args.file.name + ".axi.json")
-    meta = parse(bounded(sidecar, 65536))
+    from .storage import PackageInvalid
+    issue = None
+    try:
+        data, meta = _read_run_pair(args.file)
+    except PackageInvalid as exc:
+        if getattr(args, "resume", False):
+            raise
+        issue = exc
+        data, meta = None, None
+
+    def check(db, task):
+        if issue is not None:
+            raise issue
+        _check_run_scope(db, task, data, meta)
 
     def solve(task, db, epoch):
         def current_body(message):
@@ -397,4 +456,4 @@ def operate(args):
         value, steps = run_graph(args.run_id, task, plan, control, dict(meta, activation=epoch))
         return value, {"route": "AXNODE", "model_calls": 0, "plan": plan,
                        "decision": value["status"], "lock": meta, "activation": epoch, "steps": steps}
-    return execute_package(args.run_id, solve, resume=getattr(args, "resume", False), lock=meta)
+    return execute_package(args.run_id, solve, resume=getattr(args, "resume", False), lock=meta, precheck=check)
