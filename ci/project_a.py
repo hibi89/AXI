@@ -205,7 +205,8 @@ def main():
         assert snapshot(dest) == snapshot(other) == snapshot(original) == BASE
         print("PATCH_OK", json.dumps(dict(before=hashes(BASE), after=hashes(TARGET),
               edits=edits, results=results, test_data=hashlib.sha256(raw).hexdigest(),
-              crash=crash.returncode, restored=True, conflict_preserved=True)))
+              lf_sha256=hashlib.sha256(raw.replace(b"\r\n", b"\n")).hexdigest(),
+              crlf_count=raw.count(b"\r\n"), crash=crash.returncode, restored=True, conflict_preserved=True)))
 
 
 if __name__ == "__main__":
