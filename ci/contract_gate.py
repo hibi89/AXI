@@ -96,8 +96,8 @@ def check_candidate(candidate):
                 assert (uid,mode) not in results
                 results[uid,mode] = item
             print(line)
-        assert sorted(refused) == [[k,"HOLD","settlement_identity_mismatch"]
-                                   for k in ("receipt","vendor_receipt")]
+        assert sorted(refused) == ([[k,"HOLD","settlement_identity_mismatch"]
+                                   for k in ("receipt","vendor_receipt")] if mode == "AXNODE" else [])
     for t in tasks:
         uid = t["task_id"]
         compact = json.dumps(t, sort_keys=True, separators=(",", ":")).encode()
