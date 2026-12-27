@@ -114,7 +114,9 @@ if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("assertions required")
     import test_package_decision
-    suite = unittest.defaultTestLoader.loadTestsFromModule(test_package_decision)
+    suite = unittest.defaultTestLoader.loadTestsFromNames([
+        "test_package_decision", "test_envelope_wire.Envelope.test_read_only",
+        "test_activation_cost.ActivationCost.test_gates", "test_assets.Assets.test_version_matrix"])
     if not unittest.TextTestRunner().run(suite).wasSuccessful():
         raise SystemExit(1)
     data = runpy.run_path(str(ROOT/"packaging/build.py"))["build"]()

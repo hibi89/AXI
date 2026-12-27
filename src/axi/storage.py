@@ -111,6 +111,10 @@ class RouteHold(PermissionError):
     """A local route was unavailable. Persist a reason without fabricating output."""
 
 
+class ReplacedPackage(ValueError):
+    """Valid package superseded by another active version of the same node."""
+
+
 class PackageInvalid(ValueError):
     """A specific AXNODE file or metadata check failed."""
 
@@ -504,7 +508,7 @@ def execute_package(run, solve, *, resume, lock, precheck=None):
         result = _claimed(db, run, solve, None, resume, lock, None, package=True,
                           precheck=precheck)
         # Raise only after the transaction containing the refusal has committed.
-        if isinstance(result, (PackageHold, PackageInvalid)):
+        if isinstance(result, (PackageHold, PackageInvalid, ReplacedPackage)):
             raise result
         return result
 
@@ -562,8 +566,8 @@ def _claimed(db, run, solve, model, resume, lock, select_model, *, package=False
             check_start = time.perf_counter_ns()
             try:
                 precheck(db, task)
-            except (PackageHold, PackageInvalid) as exc:
-                record(db, run, "HOLD" if isinstance(exc, PackageHold) else "FAILED",
+            except (PackageHold, PackageInvalid, ReplacedPackage) as exc:
+                record(db, run, "FAILED" if isinstance(exc, PackageInvalid) else "HOLD",
                        dict(reason=str(exc), selection="AXNODE", stage="PRECHECK",
                             model_calls=0, usage=[], attempt_ns=time.perf_counter_ns()-check_start))
                 return exc

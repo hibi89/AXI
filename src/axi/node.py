@@ -388,8 +388,11 @@ def _check_run_scope(db, task, data, meta):
     expected, metadata = export(body)
     if data != expected or canonical(meta) != canonical(metadata):
         raise PackageInvalid("package_mismatch")
-    if state(db, *key) != "promoted" or db.execute(
-            "SELECT version FROM active WHERE node=?", key[:1]).fetchone() != key[1:]:
+    active = db.execute("SELECT version FROM active WHERE node=?", key[:1]).fetchone()
+    if active and active != key[1:]:
+        from .storage import ReplacedPackage
+        raise ReplacedPackage("version_replaced")
+    if state(db, *key) != "promoted" or not active:
         raise PackageHold("inactive_version")
     if task["family"] != body["family"]:
         raise PackageHold("family_changed")
@@ -421,7 +424,8 @@ def operate(args):
     try:
         data, meta = _read_run_pair(args.file)
     except PackageInvalid as exc:
-        if getattr(args, "resume", False):
+        from pathlib import Path
+        if getattr(args, "resume", False) or not Path(".axi/store.sqlite").is_file():
             raise
         issue = exc
         data, meta = None, None
