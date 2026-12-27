@@ -1,3 +1,9 @@
+## 2026-12-28 01:17 KST · BASE04와 APP03 지정 파일 판정
+
+[실험·실패·회귀](reports/52134748269/summary.md) · [호출 경로와 계획 형식](docs/APP03_PREVIEW.md) · [다음 APP03-03](docs/backlog/APP.md#app03)
+
+후보 5f500501874591bd0e99d529da784ea12eb1177b에서 적용 불일치는 실행 전 HOLD, 손상은 FAILED, 금액 충돌은 결과 객체가 있는 HOLD로 구분했다. 임시 ZIP에서 OS별 공개 24쌍 일치, 전체 검사 Windows 514건 통과·1건 생략, Ubuntu 438건 통과·77건 생략. 기존 고정 ZIP은 그대로다. 두 입력 직렬화 해시는 따로 남겼다. SMAX·실기기·실모델은 별도다. 동명 후보와 공통 미리보기, 작업대 사유 표시를 확인한 뒤 BASE06과 APP04로 연결한다.
+
 ## 2026-12-28 00:55 KST · BASE01과 공개 정산 대조, 프로젝트 A 복구 시험
 
 [후보와 24쌍 대조](reports/52133118367/summary.md) · [프로그램 수정·복구](reports/52133390698/summary.md) · [다음 BASE04-01](docs/backlog/BASE.md#base04)

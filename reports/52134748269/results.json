@@ -1,0 +1,1056 @@
+{
+ "source": "5f500501874591bd0e99d529da784ea12eb1177b",
+ "run": 52134748269,
+ "zip_sha256": "ce9079ba30ce5ef886ffa0aaf61e3aab11b836b7853cdbeeeeb1a71cd686b6f5",
+ "jobs": [
+  {
+   "job": 161209582242,
+   "runner": "compare (ubuntu-24.04)",
+   "decisions": [
+    "HOLD settlement_identity_mismatch",
+    "HOLD settlement_identity_mismatch",
+    "FAILED invalid_envelope",
+    "FAILED invalid_envelope",
+    "FAILED invalid_metadata",
+    "FAILED envelope_mismatch",
+    "HOLD settlement_identity_mismatch",
+    "HOLD settlement_identity_mismatch",
+    "FAILED invalid_envelope",
+    "FAILED invalid_envelope",
+    "FAILED invalid_metadata",
+    "FAILED envelope_mismatch"
+   ],
+   "setup": [
+    [
+     "settlement.receipt",
+     "2fdc99d592ad2c239e2b69e71fb87db91558bc07bd7ebbe76a49ae3488a4bc2e",
+     28692349
+    ],
+    [
+     "settlement.vendor_receipt",
+     "d80699d702e7416fcce3ea3fb4ce985d9e6a55a6d15267133a2e99e6f0721182",
+     9196087
+    ]
+   ]
+  },
+  {
+   "job": 161209582496,
+   "runner": "compare (windows-2022)",
+   "decisions": [
+    "HOLD settlement_identity_mismatch",
+    "HOLD settlement_identity_mismatch",
+    "FAILED invalid_envelope",
+    "FAILED invalid_envelope",
+    "FAILED invalid_metadata",
+    "FAILED envelope_mismatch",
+    "HOLD settlement_identity_mismatch",
+    "HOLD settlement_identity_mismatch",
+    "FAILED invalid_envelope",
+    "FAILED invalid_envelope",
+    "FAILED invalid_metadata",
+    "FAILED envelope_mismatch"
+   ],
+   "setup": [
+    [
+     "settlement.receipt",
+     "2fdc99d592ad2c239e2b69e71fb87db91558bc07bd7ebbe76a49ae3488a4bc2e",
+     223130800
+    ],
+    [
+     "settlement.vendor_receipt",
+     "d80699d702e7416fcce3ea3fb4ce985d9e6a55a6d15267133a2e99e6f0721182",
+     148484900
+    ]
+   ]
+  }
+ ],
+ "scope": [
+  {
+   "environment": "same",
+   "steps": 0,
+   "reused": 0,
+   "kind": "formula",
+   "variant": "same",
+   "mode": "file",
+   "status": "COMPLETED",
+   "selection": null,
+   "reason": null,
+   "route": "AXNODE",
+   "reported": "compatible",
+   "published": true
+  },
+  {
+   "environment": "same",
+   "steps": 0,
+   "reused": 0,
+   "kind": "formula",
+   "variant": "same",
+   "mode": "auto",
+   "status": "COMPLETED",
+   "selection": null,
+   "reason": null,
+   "route": "L2",
+   "reported": "compatible",
+   "published": true
+  },
+  {
+   "environment": null,
+   "steps": 0,
+   "reused": 0,
+   "kind": "formula",
+   "variant": "output",
+   "mode": "file",
+   "status": "HOLD",
+   "selection": "AXNODE",
+   "reason": "output_changed",
+   "route": null,
+   "reported": "output_changed",
+   "published": false
+  },
+  {
+   "environment": null,
+   "steps": 0,
+   "reused": 0,
+   "kind": "formula",
+   "variant": "output",
+   "mode": "auto",
+   "status": "HOLD",
+   "selection": "auto.v1",
+   "reason": "output_changed",
+   "route": null,
+   "reported": "output_changed",
+   "published": false
+  },
+  {
+   "environment": null,
+   "steps": 0,
+   "reused": 0,
+   "kind": "formula",
+   "variant": "environment",
+   "mode": "file",
+   "status": "HOLD",
+   "selection": "AXNODE",
+   "reason": "environment_changed",
+   "route": null,
+   "reported": "environment_changed",
+   "published": false
+  },
+  {
+   "environment": null,
+   "steps": 0,
+   "reused": 0,
+   "kind": "formula",
+   "variant": "environment",
+   "mode": "auto",
+   "status": "HOLD",
+   "selection": "auto.v1",
+   "reason": "no_approved_expression_or_model",
+   "route": null,
+   "reported": "environment_changed",
+   "published": false
+  },
+  {
+   "environment": "same",
+   "steps": 5,
+   "reused": 0,
+   "kind": "settlement",
+   "variant": "same",
+   "mode": "file",
+   "status": "COMPLETED",
+   "selection": null,
+   "reason": null,
+   "route": "AXNODE",
+   "reported": "compatible",
+   "published": true
+  },
+  {
+   "environment": null,
+   "steps": 0,
+   "reused": 0,
+   "kind": "settlement",
+   "variant": "output",
+   "mode": "file",
+   "status": "HOLD",
+   "selection": "AXNODE",
+   "reason": "output_changed",
+   "route": null,
+   "reported": "output_changed",
+   "published": false
+  },
+  {
+   "environment": "changed",
+   "steps": 5,
+   "reused": 0,
+   "kind": "settlement",
+   "variant": "environment",
+   "mode": "file",
+   "status": "COMPLETED",
+   "selection": null,
+   "reason": null,
+   "route": "AXNODE",
+   "reported": "compatible",
+   "published": true
+  }
+ ],
+ "pairs": [
+  {
+   "case": "D01-raw",
+   "route": "L1",
+   "task": "6aaedece4b9e79739782e3296e73c36c20b859f364a3356556721231104bf2a3",
+   "input": "c4749936e4997ba965fc8bd2899d3ed51b4f07b7ec699e810919c47309377c2b",
+   "output": "02411707f58f589d11aca4ba77ff518230ee3a8640520e5b218b0fc4c7bd1c1f",
+   "value": {
+    "count": 2,
+    "status": "OK",
+    "total_cents": 150
+   },
+   "state": "COMPLETED",
+   "activation": null,
+   "version": null
+  },
+  {
+   "case": "D01-reverse",
+   "route": "L1",
+   "task": "89c35b2eb335105d1880e0a8513416c183a05e3b7a0cbf3675887b311ab5349d",
+   "input": "be50e7b9e9633cd5dceff63c2cf418c53b50cecf2f95a2cf9981231e4743d0d3",
+   "output": "02411707f58f589d11aca4ba77ff518230ee3a8640520e5b218b0fc4c7bd1c1f",
+   "value": {
+    "count": 2,
+    "status": "OK",
+    "total_cents": 150
+   },
+   "state": "COMPLETED",
+   "activation": null,
+   "version": null
+  },
+  {
+   "case": "D01-repeat",
+   "route": "L1",
+   "task": "e7ac48cb4b4d66dfa29b498f2f2d02c4cbca20d2bb2e8d91571c6425b18f8e32",
+   "input": "ff1f1ed678e5fe1e42b19a8a9b6c1a4d886795d35d03281131a532c592cede12",
+   "output": "02411707f58f589d11aca4ba77ff518230ee3a8640520e5b218b0fc4c7bd1c1f",
+   "value": {
+    "count": 2,
+    "status": "OK",
+    "total_cents": 150
+   },
+   "state": "COMPLETED",
+   "activation": null,
+   "version": null
+  },
+  {
+   "case": "D02-raw",
+   "route": "L1",
+   "task": "d6c19037dd3237deee1dc2c5bd1ea2f49f209c5a2fbd2a239e7df4d85cec12c7",
+   "input": "5caf5813dadc8efbe328beb42ad3c0e6ee4182a7dc965e98e7aa1ab3d8115275",
+   "output": "02411707f58f589d11aca4ba77ff518230ee3a8640520e5b218b0fc4c7bd1c1f",
+   "value": {
+    "count": 2,
+    "status": "OK",
+    "total_cents": 150
+   },
+   "state": "COMPLETED",
+   "activation": null,
+   "version": null
+  },
+  {
+   "case": "D02-reverse",
+   "route": "L1",
+   "task": "c7e6b8812d1faac72221781d99b63ca6d42b6c31322f36b6df580bdb66f28bdc",
+   "input": "f5977cbba09147b0c34e670c78d0cf6cae66f99b327c7740995be5d65a1e2bed",
+   "output": "02411707f58f589d11aca4ba77ff518230ee3a8640520e5b218b0fc4c7bd1c1f",
+   "value": {
+    "count": 2,
+    "status": "OK",
+    "total_cents": 150
+   },
+   "state": "COMPLETED",
+   "activation": null,
+   "version": null
+  },
+  {
+   "case": "D02-repeat",
+   "route": "L1",
+   "task": "0975a973b68ca9da16ba56a715bfdb372d32c76289202e01f6c2e9ff39858eec",
+   "input": "9b80a520fdc8274d65b0fc765c79865aa87f3ae03696fee3543b78c923435fe8",
+   "output": "02411707f58f589d11aca4ba77ff518230ee3a8640520e5b218b0fc4c7bd1c1f",
+   "value": {
+    "count": 2,
+    "status": "OK",
+    "total_cents": 150
+   },
+   "state": "COMPLETED",
+   "activation": null,
+   "version": null
+  },
+  {
+   "case": "D03-raw",
+   "route": "L1",
+   "task": "4bf245980bb3dea884cc64dfb75459cefe98e9840775076b40f24099228ee5a7",
+   "input": "d78d8d8f29081f0f206e49351cbba6fee806a4af92be20e4ad3f1ec8e861d4c8",
+   "output": "55a1fd960a6f208863e17e794cf9fc048e799275590889bcd80f203fb39073f5",
+   "value": {
+    "count": 3,
+    "status": "OK",
+    "total_cents": 250
+   },
+   "state": "COMPLETED",
+   "activation": null,
+   "version": null
+  },
+  {
+   "case": "D03-reverse",
+   "route": "L1",
+   "task": "147733386ea802ddc23157c3e12dfc53125deaf087b7bfa43408ad17d3a40738",
+   "input": "da9b035f4611f6f16dcc46eb41feaf81d792eb5e728ec28ef997b0502d36b201",
+   "output": "55a1fd960a6f208863e17e794cf9fc048e799275590889bcd80f203fb39073f5",
+   "value": {
+    "count": 3,
+    "status": "OK",
+    "total_cents": 250
+   },
+   "state": "COMPLETED",
+   "activation": null,
+   "version": null
+  },
+  {
+   "case": "D03-repeat",
+   "route": "L1",
+   "task": "77c6fbe39f87db8b3223a2b31ad07bcceeed65be1c9b01800b31767196cb0ff2",
+   "input": "27600cb54e146afd1249a83694beb4a971ea21580d9a6e8b45d2f53c7c4ae6cf",
+   "output": "55a1fd960a6f208863e17e794cf9fc048e799275590889bcd80f203fb39073f5",
+   "value": {
+    "count": 3,
+    "status": "OK",
+    "total_cents": 250
+   },
+   "state": "COMPLETED",
+   "activation": null,
+   "version": null
+  },
+  {
+   "case": "D04-raw",
+   "route": "L1",
+   "task": "ec37d2377db8c2b7dccc41202bf0338f3582a9db4b77626abddcdccb1aaa1b02",
+   "input": "20ac23f7bfb2bdb15275f86755438455aa78ebd62dfff928e8af8a4ae41eaf15",
+   "output": "5637850e8757396c4c335ac8a31fc924698d9eb2a4f3e40179b7f55c25f03124",
+   "value": {
+    "count": null,
+    "status": "HOLD",
+    "total_cents": null
+   },
+   "state": "HOLD",
+   "activation": null,
+   "version": null
+  },
+  {
+   "case": "D04-reverse",
+   "route": "L1",
+   "task": "30cf06a6e88a2d3d9a983d6b255158d1328064dd32b222bf90647a173086f610",
+   "input": "8efc9a5637df9ad9b53da63d044663bd31bc16a9da0165eba53b08348c7b0f8e",
+   "output": "5637850e8757396c4c335ac8a31fc924698d9eb2a4f3e40179b7f55c25f03124",
+   "value": {
+    "count": null,
+    "status": "HOLD",
+    "total_cents": null
+   },
+   "state": "HOLD",
+   "activation": null,
+   "version": null
+  },
+  {
+   "case": "D04-repeat",
+   "route": "L1",
+   "task": "f7627c1fcbdd456021eed811aad2f1b24bbd1efd7ad20c751ab5a3607812ff6d",
+   "input": "49b1183d3fbb091e4e6b1324250669635fb2ec1d8a64d3d94701cce667a31c0a",
+   "output": "5637850e8757396c4c335ac8a31fc924698d9eb2a4f3e40179b7f55c25f03124",
+   "value": {
+    "count": null,
+    "status": "HOLD",
+    "total_cents": null
+   },
+   "state": "HOLD",
+   "activation": null,
+   "version": null
+  },
+  {
+   "case": "D05-raw",
+   "route": "L1",
+   "task": "784a5d49cda397d9f487318a3b875aa24fd9ff17424b1a2b4b1cd1a9d40e90d8",
+   "input": "1b9ac32bec7041a96a88b94fe32d75f2aa48fc8643178c26055863ed9f2c274e",
+   "output": "f90b7abf58bca72d9a73ec4faeccd09fb6fd11ad76d68cadf9f1d698a7318087",
+   "value": {
+    "count": 3,
+    "status": "OK",
+    "total_cents": 270
+   },
+   "state": "COMPLETED",
+   "activation": null,
+   "version": null
+  },
+  {
+   "case": "D05-reverse",
+   "route": "L1",
+   "task": "428fc7f31de741c7741b46b79036d7ab96e8ad6c88d1c1b07d4d5491e0314fca",
+   "input": "e9a3375b9d00b253bf3a8271f01217b8fd2d4e033264dee301392dff59b9d33d",
+   "output": "f90b7abf58bca72d9a73ec4faeccd09fb6fd11ad76d68cadf9f1d698a7318087",
+   "value": {
+    "count": 3,
+    "status": "OK",
+    "total_cents": 270
+   },
+   "state": "COMPLETED",
+   "activation": null,
+   "version": null
+  },
+  {
+   "case": "D05-repeat",
+   "route": "L1",
+   "task": "212c5528375d39b04bd766aaf54cae458cffa95ca5fdd3d263728cee29e60ebb",
+   "input": "ad7227de0202de45f9eb0749e92c78be8d140aec4df4e17445b649c399ddb564",
+   "output": "f90b7abf58bca72d9a73ec4faeccd09fb6fd11ad76d68cadf9f1d698a7318087",
+   "value": {
+    "count": 3,
+    "status": "OK",
+    "total_cents": 270
+   },
+   "state": "COMPLETED",
+   "activation": null,
+   "version": null
+  },
+  {
+   "case": "D06-raw",
+   "route": "L1",
+   "task": "aa918d27b6f5266c5f0a9ce96b9701691f3b8188d23720ff89477ac7b3d02dc3",
+   "input": "af6aa21dd8e6974167a807642bb3fafc9366ce7c12af12ec00907679828916b8",
+   "output": "5637850e8757396c4c335ac8a31fc924698d9eb2a4f3e40179b7f55c25f03124",
+   "value": {
+    "count": null,
+    "status": "HOLD",
+    "total_cents": null
+   },
+   "state": "HOLD",
+   "activation": null,
+   "version": null
+  },
+  {
+   "case": "D06-reverse",
+   "route": "L1",
+   "task": "794912b2efce488e4bc01919f16cc7ee86b0131571b308dbf00253b83b3e05e7",
+   "input": "de409a2d95c2cfbf3043745c05ea2b4c9f760baca492a325f2bb5270531a2195",
+   "output": "5637850e8757396c4c335ac8a31fc924698d9eb2a4f3e40179b7f55c25f03124",
+   "value": {
+    "count": null,
+    "status": "HOLD",
+    "total_cents": null
+   },
+   "state": "HOLD",
+   "activation": null,
+   "version": null
+  },
+  {
+   "case": "D06-repeat",
+   "route": "L1",
+   "task": "509551492a9e0e7fd735f6d10f1763c35ee8bbad81679f04d204ac083585a115",
+   "input": "e02014e20277c6bd65d5f736d527bfe03f18e959fccde0f6d56a8dc9ef4056a5",
+   "output": "5637850e8757396c4c335ac8a31fc924698d9eb2a4f3e40179b7f55c25f03124",
+   "value": {
+    "count": null,
+    "status": "HOLD",
+    "total_cents": null
+   },
+   "state": "HOLD",
+   "activation": null,
+   "version": null
+  },
+  {
+   "case": "D07-raw",
+   "route": "L1",
+   "task": "39233a45543be86ffd9ac8e5775f0650de6aa6954beba2bf5b46be0313bbdb48",
+   "input": "82f9e3f123a75094218f6ef7258dd2acdfb9b1613172845c446d4113a2327463",
+   "output": "02411707f58f589d11aca4ba77ff518230ee3a8640520e5b218b0fc4c7bd1c1f",
+   "value": {
+    "count": 2,
+    "status": "OK",
+    "total_cents": 150
+   },
+   "state": "COMPLETED",
+   "activation": null,
+   "version": null
+  },
+  {
+   "case": "D07-reverse",
+   "route": "L1",
+   "task": "061b6c916daf05dbc6d9e2ddeab4fe9432df626942112103569ea025ec4cc587",
+   "input": "68564bba5511a1c4950b6681224379789caec09657972a53e8b0eab12301512e",
+   "output": "02411707f58f589d11aca4ba77ff518230ee3a8640520e5b218b0fc4c7bd1c1f",
+   "value": {
+    "count": 2,
+    "status": "OK",
+    "total_cents": 150
+   },
+   "state": "COMPLETED",
+   "activation": null,
+   "version": null
+  },
+  {
+   "case": "D07-repeat",
+   "route": "L1",
+   "task": "ed5abf97257d24989f54489ac3b7d146c93100a2635f51ebaa0f67bc1c2588dc",
+   "input": "8177af4901453d48b33e8dfc5e94b3acfce1034b8b1ff35b0ed6daf830e49ad5",
+   "output": "02411707f58f589d11aca4ba77ff518230ee3a8640520e5b218b0fc4c7bd1c1f",
+   "value": {
+    "count": 2,
+    "status": "OK",
+    "total_cents": 150
+   },
+   "state": "COMPLETED",
+   "activation": null,
+   "version": null
+  },
+  {
+   "case": "D08-raw",
+   "route": "L1",
+   "task": "15e9d5b68e811c94e175bc0d7444f29f2bc002ba430ad81867aa6b34aa1c903f",
+   "input": "1e0d5c5e9c715c1792892a8288ec2b6a7daef3e730915ffda3776027efa476e6",
+   "output": "f82e011b085018a43b512c0eafdae0f69ed0af19f7a7a78752e6472773fe29a4",
+   "value": {
+    "count": 3,
+    "status": "OK",
+    "total_cents": 150
+   },
+   "state": "COMPLETED",
+   "activation": null,
+   "version": null
+  },
+  {
+   "case": "D08-reverse",
+   "route": "L1",
+   "task": "155f507e7e7ae97742405c10c85d0e162b5a51bc30a85bb9ee5a6f1e46221fa1",
+   "input": "a4159890a03a653dcf993e1886e2d1f9e0295f9ed8f325187e81b845b95b89b3",
+   "output": "f82e011b085018a43b512c0eafdae0f69ed0af19f7a7a78752e6472773fe29a4",
+   "value": {
+    "count": 3,
+    "status": "OK",
+    "total_cents": 150
+   },
+   "state": "COMPLETED",
+   "activation": null,
+   "version": null
+  },
+  {
+   "case": "D08-repeat",
+   "route": "L1",
+   "task": "7267f26cb312f96831f919593370a427d3a444bc73924dc768cf0d01c474002a",
+   "input": "36a0be6629a1dc9a5150348022e1147d22bc1adb52f5ed93d5180d0d93bbcbbe",
+   "output": "f82e011b085018a43b512c0eafdae0f69ed0af19f7a7a78752e6472773fe29a4",
+   "value": {
+    "count": 3,
+    "status": "OK",
+    "total_cents": 150
+   },
+   "state": "COMPLETED",
+   "activation": null,
+   "version": null
+  },
+  {
+   "case": "D01-raw",
+   "route": "AXNODE",
+   "task": "6aaedece4b9e79739782e3296e73c36c20b859f364a3356556721231104bf2a3",
+   "input": "c4749936e4997ba965fc8bd2899d3ed51b4f07b7ec699e810919c47309377c2b",
+   "output": "02411707f58f589d11aca4ba77ff518230ee3a8640520e5b218b0fc4c7bd1c1f",
+   "value": {
+    "count": 2,
+    "status": "OK",
+    "total_cents": 150
+   },
+   "state": "COMPLETED",
+   "activation": 3,
+   "version": 1
+  },
+  {
+   "case": "D01-reverse",
+   "route": "AXNODE",
+   "task": "89c35b2eb335105d1880e0a8513416c183a05e3b7a0cbf3675887b311ab5349d",
+   "input": "be50e7b9e9633cd5dceff63c2cf418c53b50cecf2f95a2cf9981231e4743d0d3",
+   "output": "02411707f58f589d11aca4ba77ff518230ee3a8640520e5b218b0fc4c7bd1c1f",
+   "value": {
+    "count": 2,
+    "status": "OK",
+    "total_cents": 150
+   },
+   "state": "COMPLETED",
+   "activation": 3,
+   "version": 1
+  },
+  {
+   "case": "D01-repeat",
+   "route": "AXNODE",
+   "task": "e7ac48cb4b4d66dfa29b498f2f2d02c4cbca20d2bb2e8d91571c6425b18f8e32",
+   "input": "ff1f1ed678e5fe1e42b19a8a9b6c1a4d886795d35d03281131a532c592cede12",
+   "output": "02411707f58f589d11aca4ba77ff518230ee3a8640520e5b218b0fc4c7bd1c1f",
+   "value": {
+    "count": 2,
+    "status": "OK",
+    "total_cents": 150
+   },
+   "state": "COMPLETED",
+   "activation": 3,
+   "version": 1
+  },
+  {
+   "case": "D02-raw",
+   "route": "AXNODE",
+   "task": "d6c19037dd3237deee1dc2c5bd1ea2f49f209c5a2fbd2a239e7df4d85cec12c7",
+   "input": "5caf5813dadc8efbe328beb42ad3c0e6ee4182a7dc965e98e7aa1ab3d8115275",
+   "output": "02411707f58f589d11aca4ba77ff518230ee3a8640520e5b218b0fc4c7bd1c1f",
+   "value": {
+    "count": 2,
+    "status": "OK",
+    "total_cents": 150
+   },
+   "state": "COMPLETED",
+   "activation": 3,
+   "version": 1
+  },
+  {
+   "case": "D02-reverse",
+   "route": "AXNODE",
+   "task": "c7e6b8812d1faac72221781d99b63ca6d42b6c31322f36b6df580bdb66f28bdc",
+   "input": "f5977cbba09147b0c34e670c78d0cf6cae66f99b327c7740995be5d65a1e2bed",
+   "output": "02411707f58f589d11aca4ba77ff518230ee3a8640520e5b218b0fc4c7bd1c1f",
+   "value": {
+    "count": 2,
+    "status": "OK",
+    "total_cents": 150
+   },
+   "state": "COMPLETED",
+   "activation": 3,
+   "version": 1
+  },
+  {
+   "case": "D02-repeat",
+   "route": "AXNODE",
+   "task": "0975a973b68ca9da16ba56a715bfdb372d32c76289202e01f6c2e9ff39858eec",
+   "input": "9b80a520fdc8274d65b0fc765c79865aa87f3ae03696fee3543b78c923435fe8",
+   "output": "02411707f58f589d11aca4ba77ff518230ee3a8640520e5b218b0fc4c7bd1c1f",
+   "value": {
+    "count": 2,
+    "status": "OK",
+    "total_cents": 150
+   },
+   "state": "COMPLETED",
+   "activation": 3,
+   "version": 1
+  },
+  {
+   "case": "D03-raw",
+   "route": "AXNODE",
+   "task": "4bf245980bb3dea884cc64dfb75459cefe98e9840775076b40f24099228ee5a7",
+   "input": "d78d8d8f29081f0f206e49351cbba6fee806a4af92be20e4ad3f1ec8e861d4c8",
+   "output": "55a1fd960a6f208863e17e794cf9fc048e799275590889bcd80f203fb39073f5",
+   "value": {
+    "count": 3,
+    "status": "OK",
+    "total_cents": 250
+   },
+   "state": "COMPLETED",
+   "activation": 6,
+   "version": 1
+  },
+  {
+   "case": "D03-reverse",
+   "route": "AXNODE",
+   "task": "147733386ea802ddc23157c3e12dfc53125deaf087b7bfa43408ad17d3a40738",
+   "input": "da9b035f4611f6f16dcc46eb41feaf81d792eb5e728ec28ef997b0502d36b201",
+   "output": "55a1fd960a6f208863e17e794cf9fc048e799275590889bcd80f203fb39073f5",
+   "value": {
+    "count": 3,
+    "status": "OK",
+    "total_cents": 250
+   },
+   "state": "COMPLETED",
+   "activation": 6,
+   "version": 1
+  },
+  {
+   "case": "D03-repeat",
+   "route": "AXNODE",
+   "task": "77c6fbe39f87db8b3223a2b31ad07bcceeed65be1c9b01800b31767196cb0ff2",
+   "input": "27600cb54e146afd1249a83694beb4a971ea21580d9a6e8b45d2f53c7c4ae6cf",
+   "output": "55a1fd960a6f208863e17e794cf9fc048e799275590889bcd80f203fb39073f5",
+   "value": {
+    "count": 3,
+    "status": "OK",
+    "total_cents": 250
+   },
+   "state": "COMPLETED",
+   "activation": 6,
+   "version": 1
+  },
+  {
+   "case": "D04-raw",
+   "route": "AXNODE",
+   "task": "ec37d2377db8c2b7dccc41202bf0338f3582a9db4b77626abddcdccb1aaa1b02",
+   "input": "20ac23f7bfb2bdb15275f86755438455aa78ebd62dfff928e8af8a4ae41eaf15",
+   "output": "5637850e8757396c4c335ac8a31fc924698d9eb2a4f3e40179b7f55c25f03124",
+   "value": {
+    "count": null,
+    "status": "HOLD",
+    "total_cents": null
+   },
+   "state": "HOLD",
+   "activation": 3,
+   "version": 1
+  },
+  {
+   "case": "D04-reverse",
+   "route": "AXNODE",
+   "task": "30cf06a6e88a2d3d9a983d6b255158d1328064dd32b222bf90647a173086f610",
+   "input": "8efc9a5637df9ad9b53da63d044663bd31bc16a9da0165eba53b08348c7b0f8e",
+   "output": "5637850e8757396c4c335ac8a31fc924698d9eb2a4f3e40179b7f55c25f03124",
+   "value": {
+    "count": null,
+    "status": "HOLD",
+    "total_cents": null
+   },
+   "state": "HOLD",
+   "activation": 3,
+   "version": 1
+  },
+  {
+   "case": "D04-repeat",
+   "route": "AXNODE",
+   "task": "f7627c1fcbdd456021eed811aad2f1b24bbd1efd7ad20c751ab5a3607812ff6d",
+   "input": "49b1183d3fbb091e4e6b1324250669635fb2ec1d8a64d3d94701cce667a31c0a",
+   "output": "5637850e8757396c4c335ac8a31fc924698d9eb2a4f3e40179b7f55c25f03124",
+   "value": {
+    "count": null,
+    "status": "HOLD",
+    "total_cents": null
+   },
+   "state": "HOLD",
+   "activation": 3,
+   "version": 1
+  },
+  {
+   "case": "D05-raw",
+   "route": "AXNODE",
+   "task": "784a5d49cda397d9f487318a3b875aa24fd9ff17424b1a2b4b1cd1a9d40e90d8",
+   "input": "1b9ac32bec7041a96a88b94fe32d75f2aa48fc8643178c26055863ed9f2c274e",
+   "output": "f90b7abf58bca72d9a73ec4faeccd09fb6fd11ad76d68cadf9f1d698a7318087",
+   "value": {
+    "count": 3,
+    "status": "OK",
+    "total_cents": 270
+   },
+   "state": "COMPLETED",
+   "activation": 6,
+   "version": 1
+  },
+  {
+   "case": "D05-reverse",
+   "route": "AXNODE",
+   "task": "428fc7f31de741c7741b46b79036d7ab96e8ad6c88d1c1b07d4d5491e0314fca",
+   "input": "e9a3375b9d00b253bf3a8271f01217b8fd2d4e033264dee301392dff59b9d33d",
+   "output": "f90b7abf58bca72d9a73ec4faeccd09fb6fd11ad76d68cadf9f1d698a7318087",
+   "value": {
+    "count": 3,
+    "status": "OK",
+    "total_cents": 270
+   },
+   "state": "COMPLETED",
+   "activation": 6,
+   "version": 1
+  },
+  {
+   "case": "D05-repeat",
+   "route": "AXNODE",
+   "task": "212c5528375d39b04bd766aaf54cae458cffa95ca5fdd3d263728cee29e60ebb",
+   "input": "ad7227de0202de45f9eb0749e92c78be8d140aec4df4e17445b649c399ddb564",
+   "output": "f90b7abf58bca72d9a73ec4faeccd09fb6fd11ad76d68cadf9f1d698a7318087",
+   "value": {
+    "count": 3,
+    "status": "OK",
+    "total_cents": 270
+   },
+   "state": "COMPLETED",
+   "activation": 6,
+   "version": 1
+  },
+  {
+   "case": "D06-raw",
+   "route": "AXNODE",
+   "task": "aa918d27b6f5266c5f0a9ce96b9701691f3b8188d23720ff89477ac7b3d02dc3",
+   "input": "af6aa21dd8e6974167a807642bb3fafc9366ce7c12af12ec00907679828916b8",
+   "output": "5637850e8757396c4c335ac8a31fc924698d9eb2a4f3e40179b7f55c25f03124",
+   "value": {
+    "count": null,
+    "status": "HOLD",
+    "total_cents": null
+   },
+   "state": "HOLD",
+   "activation": 6,
+   "version": 1
+  },
+  {
+   "case": "D06-reverse",
+   "route": "AXNODE",
+   "task": "794912b2efce488e4bc01919f16cc7ee86b0131571b308dbf00253b83b3e05e7",
+   "input": "de409a2d95c2cfbf3043745c05ea2b4c9f760baca492a325f2bb5270531a2195",
+   "output": "5637850e8757396c4c335ac8a31fc924698d9eb2a4f3e40179b7f55c25f03124",
+   "value": {
+    "count": null,
+    "status": "HOLD",
+    "total_cents": null
+   },
+   "state": "HOLD",
+   "activation": 6,
+   "version": 1
+  },
+  {
+   "case": "D06-repeat",
+   "route": "AXNODE",
+   "task": "509551492a9e0e7fd735f6d10f1763c35ee8bbad81679f04d204ac083585a115",
+   "input": "e02014e20277c6bd65d5f736d527bfe03f18e959fccde0f6d56a8dc9ef4056a5",
+   "output": "5637850e8757396c4c335ac8a31fc924698d9eb2a4f3e40179b7f55c25f03124",
+   "value": {
+    "count": null,
+    "status": "HOLD",
+    "total_cents": null
+   },
+   "state": "HOLD",
+   "activation": 6,
+   "version": 1
+  },
+  {
+   "case": "D07-raw",
+   "route": "AXNODE",
+   "task": "39233a45543be86ffd9ac8e5775f0650de6aa6954beba2bf5b46be0313bbdb48",
+   "input": "82f9e3f123a75094218f6ef7258dd2acdfb9b1613172845c446d4113a2327463",
+   "output": "02411707f58f589d11aca4ba77ff518230ee3a8640520e5b218b0fc4c7bd1c1f",
+   "value": {
+    "count": 2,
+    "status": "OK",
+    "total_cents": 150
+   },
+   "state": "COMPLETED",
+   "activation": 3,
+   "version": 1
+  },
+  {
+   "case": "D07-reverse",
+   "route": "AXNODE",
+   "task": "061b6c916daf05dbc6d9e2ddeab4fe9432df626942112103569ea025ec4cc587",
+   "input": "68564bba5511a1c4950b6681224379789caec09657972a53e8b0eab12301512e",
+   "output": "02411707f58f589d11aca4ba77ff518230ee3a8640520e5b218b0fc4c7bd1c1f",
+   "value": {
+    "count": 2,
+    "status": "OK",
+    "total_cents": 150
+   },
+   "state": "COMPLETED",
+   "activation": 3,
+   "version": 1
+  },
+  {
+   "case": "D07-repeat",
+   "route": "AXNODE",
+   "task": "ed5abf97257d24989f54489ac3b7d146c93100a2635f51ebaa0f67bc1c2588dc",
+   "input": "8177af4901453d48b33e8dfc5e94b3acfce1034b8b1ff35b0ed6daf830e49ad5",
+   "output": "02411707f58f589d11aca4ba77ff518230ee3a8640520e5b218b0fc4c7bd1c1f",
+   "value": {
+    "count": 2,
+    "status": "OK",
+    "total_cents": 150
+   },
+   "state": "COMPLETED",
+   "activation": 3,
+   "version": 1
+  },
+  {
+   "case": "D08-raw",
+   "route": "AXNODE",
+   "task": "15e9d5b68e811c94e175bc0d7444f29f2bc002ba430ad81867aa6b34aa1c903f",
+   "input": "1e0d5c5e9c715c1792892a8288ec2b6a7daef3e730915ffda3776027efa476e6",
+   "output": "f82e011b085018a43b512c0eafdae0f69ed0af19f7a7a78752e6472773fe29a4",
+   "value": {
+    "count": 3,
+    "status": "OK",
+    "total_cents": 150
+   },
+   "state": "COMPLETED",
+   "activation": 6,
+   "version": 1
+  },
+  {
+   "case": "D08-reverse",
+   "route": "AXNODE",
+   "task": "155f507e7e7ae97742405c10c85d0e162b5a51bc30a85bb9ee5a6f1e46221fa1",
+   "input": "a4159890a03a653dcf993e1886e2d1f9e0295f9ed8f325187e81b845b95b89b3",
+   "output": "f82e011b085018a43b512c0eafdae0f69ed0af19f7a7a78752e6472773fe29a4",
+   "value": {
+    "count": 3,
+    "status": "OK",
+    "total_cents": 150
+   },
+   "state": "COMPLETED",
+   "activation": 6,
+   "version": 1
+  },
+  {
+   "case": "D08-repeat",
+   "route": "AXNODE",
+   "task": "7267f26cb312f96831f919593370a427d3a444bc73924dc768cf0d01c474002a",
+   "input": "36a0be6629a1dc9a5150348022e1147d22bc1adb52f5ed93d5180d0d93bbcbbe",
+   "output": "f82e011b085018a43b512c0eafdae0f69ed0af19f7a7a78752e6472773fe29a4",
+   "value": {
+    "count": 3,
+    "status": "OK",
+    "total_cents": 150
+   },
+   "state": "COMPLETED",
+   "activation": 6,
+   "version": 1
+  }
+ ],
+ "refusals": [
+  [
+   "receipt",
+   "HOLD",
+   "settlement_identity_mismatch"
+  ],
+  [
+   "vendor_receipt",
+   "HOLD",
+   "settlement_identity_mismatch"
+  ]
+ ],
+ "hash_columns": [
+  "task_id",
+  "compact_sha256",
+  "spaced_sha256"
+ ],
+ "hashes": [
+  [
+   "D01-raw",
+   "6aaedece4b9e79739782e3296e73c36c20b859f364a3356556721231104bf2a3",
+   "21f66bae8c8eb141a5d238455e5ae708f5742cf7b0101b215d328530e66cf8d0"
+  ],
+  [
+   "D01-reverse",
+   "89c35b2eb335105d1880e0a8513416c183a05e3b7a0cbf3675887b311ab5349d",
+   "bcc12571d19585411bf9385e577b66374700dece442c5da73efb5de4b8191c00"
+  ],
+  [
+   "D01-repeat",
+   "e7ac48cb4b4d66dfa29b498f2f2d02c4cbca20d2bb2e8d91571c6425b18f8e32",
+   "ce9fd86aa2062275923737c0665072b5264b6e8f89eb4dc51116495c319dfe0c"
+  ],
+  [
+   "D02-raw",
+   "d6c19037dd3237deee1dc2c5bd1ea2f49f209c5a2fbd2a239e7df4d85cec12c7",
+   "5f2b7370c93735f4ed2cd0330983bdf37bb6cde424acd20c53bc5d99d8ca0448"
+  ],
+  [
+   "D02-reverse",
+   "c7e6b8812d1faac72221781d99b63ca6d42b6c31322f36b6df580bdb66f28bdc",
+   "d57f9a7a99b2d07ee31898e5c4d781df0fb4a5f60adc1001f38379d69ab2aae9"
+  ],
+  [
+   "D02-repeat",
+   "0975a973b68ca9da16ba56a715bfdb372d32c76289202e01f6c2e9ff39858eec",
+   "69f4bf660175f940a86a80b68f6ac89764ba6c70a8e3fee3ffc41eb635b72b37"
+  ],
+  [
+   "D03-raw",
+   "4bf245980bb3dea884cc64dfb75459cefe98e9840775076b40f24099228ee5a7",
+   "2c0434f6a68c1d3f55f833b28eaae76a535944d3f156a2ae2882051244b41caf"
+  ],
+  [
+   "D03-reverse",
+   "147733386ea802ddc23157c3e12dfc53125deaf087b7bfa43408ad17d3a40738",
+   "477131e9b7ce9d2cf85a92b0856de5a7da2a81962ed7e2aa5494e3fc68ef4618"
+  ],
+  [
+   "D03-repeat",
+   "77c6fbe39f87db8b3223a2b31ad07bcceeed65be1c9b01800b31767196cb0ff2",
+   "664c3930ede34e89762a26c47d0ebb1ae5da37f4da883bbbb41d1c46b79ef814"
+  ],
+  [
+   "D04-raw",
+   "ec37d2377db8c2b7dccc41202bf0338f3582a9db4b77626abddcdccb1aaa1b02",
+   "dac9f65c1d6500161902f811c428c114eb16f4d5f84923019768ed94a136cbbf"
+  ],
+  [
+   "D04-reverse",
+   "30cf06a6e88a2d3d9a983d6b255158d1328064dd32b222bf90647a173086f610",
+   "e227bc3863507b93433d1114d7c3bdffb43a7f3eb480b1edf58e383ee5763cb7"
+  ],
+  [
+   "D04-repeat",
+   "f7627c1fcbdd456021eed811aad2f1b24bbd1efd7ad20c751ab5a3607812ff6d",
+   "33947863fc4a6a430676ee839efbe208f3934fa9d42594f8762f42a34042ee48"
+  ],
+  [
+   "D05-raw",
+   "784a5d49cda397d9f487318a3b875aa24fd9ff17424b1a2b4b1cd1a9d40e90d8",
+   "cd31f90036c65c4e1bff7c4ca2e04b1798133b34b3a83130fba2753a3fa321bc"
+  ],
+  [
+   "D05-reverse",
+   "428fc7f31de741c7741b46b79036d7ab96e8ad6c88d1c1b07d4d5491e0314fca",
+   "4fbfa844efc4e42a251fdcbf3ad3f5adedde063f39a4f349548cce318e903229"
+  ],
+  [
+   "D05-repeat",
+   "212c5528375d39b04bd766aaf54cae458cffa95ca5fdd3d263728cee29e60ebb",
+   "68cc1430fffd408235014875a0695698666a9187960461c5b41b4cf36e69393b"
+  ],
+  [
+   "D06-raw",
+   "aa918d27b6f5266c5f0a9ce96b9701691f3b8188d23720ff89477ac7b3d02dc3",
+   "0f8ee939dbf4e6a75b8b4916f326658db72a3f05b5382696f8363415e1782dac"
+  ],
+  [
+   "D06-reverse",
+   "794912b2efce488e4bc01919f16cc7ee86b0131571b308dbf00253b83b3e05e7",
+   "8b626e49fe8594681b9739ccb3a89e601c0d813be85e03bd48f880033392073e"
+  ],
+  [
+   "D06-repeat",
+   "509551492a9e0e7fd735f6d10f1763c35ee8bbad81679f04d204ac083585a115",
+   "be7e0c89371364209fb50f5c2dc698afef9563111d7f6d91cd651cf3a4c2fbba"
+  ],
+  [
+   "D07-raw",
+   "39233a45543be86ffd9ac8e5775f0650de6aa6954beba2bf5b46be0313bbdb48",
+   "f27ee3b34d333e77f6782c0230d4886d878f8d332c387be13cd2601cfb04d618"
+  ],
+  [
+   "D07-reverse",
+   "061b6c916daf05dbc6d9e2ddeab4fe9432df626942112103569ea025ec4cc587",
+   "fc33fe51065036dd298472af89d0a87f2bcdf1bfe11bd2576d04b49549eeffb1"
+  ],
+  [
+   "D07-repeat",
+   "ed5abf97257d24989f54489ac3b7d146c93100a2635f51ebaa0f67bc1c2588dc",
+   "ef363a2510772e3246176d981fc6e43388300a5bdc28e77d13f31b47b3b5e6fb"
+  ],
+  [
+   "D08-raw",
+   "15e9d5b68e811c94e175bc0d7444f29f2bc002ba430ad81867aa6b34aa1c903f",
+   "dfa05e56bb26fe1ef68a8cca986e2f23b7c8d999aee4ec620761bf954125d9a6"
+  ],
+  [
+   "D08-reverse",
+   "155f507e7e7ae97742405c10c85d0e162b5a51bc30a85bb9ee5a6f1e46221fa1",
+   "3c793a044eb49ed0e0748afa01ef7a060ce20f802d78e02884c7532dcee5ef1c"
+  ],
+  [
+   "D08-repeat",
+   "7267f26cb312f96831f919593370a427d3a444bc73924dc768cf0d01c474002a",
+   "f1f7353226b8ed657b28c27114651376adc98eae3a295c79ab96737e7d3a8354"
+  ]
+ ]
+}
