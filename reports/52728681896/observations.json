@@ -1,0 +1,65 @@
+{
+  "commit": "49943ed08e4d5e729a292fff951606ded0251abb",
+  "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/52728681896",
+  "jobs": [
+    {
+      "name": "compare (windows-2022)",
+      "id": 163192376686,
+      "conclusion": "success",
+      "observations": [
+        {
+          "method": "windows_model_not_run",
+          "missed": 0,
+          "tested": 0
+        }
+      ]
+    },
+    {
+      "name": "compare (ubuntu-24.04)",
+      "id": 163192377001,
+      "conclusion": "success",
+      "observations": [
+        {
+          "accepted": true,
+          "cold_ms": 1803.83,
+          "expression": "24546ec956bed4ce6e115ecb393767f35770a8b77992fb69e2aba49830e7eb2c",
+          "method": "cli_01",
+          "missed": 0,
+          "tested": 397
+        },
+        {
+          "accepted": true,
+          "cold_ms": 1518.42,
+          "expression": "bc842ff7b62f4e2cca79282ac69b438d299b79fd514cc1fd3ab4c824caa2f29e",
+          "method": "cli_00",
+          "missed": 0,
+          "tested": 397
+        },
+        {
+          "accepted": true,
+          "cold_ms": 1492.56,
+          "expression": "06d4e68d1e078e16a832e660a5597e412f5b3391f6ebbbce28f072e41c7bfee0",
+          "method": "cli_11",
+          "missed": 0,
+          "tested": 397
+        },
+        {
+          "accepted": true,
+          "cold_ms": 1507.08,
+          "expression": "79cd61b5f534f312f6ea8814af460ff9a4f979a987e3341715d8d717f12b1a3e",
+          "method": "cli_10",
+          "missed": 0,
+          "tested": 397
+        },
+        {
+          "method": "restarted",
+          "missed": 0,
+          "model_calls": 0,
+          "ms": 173.24,
+          "packages": 4,
+          "tested": 24
+        }
+      ]
+    }
+  ]
+}
