@@ -1,0 +1,380 @@
+{
+  "commit": "6d8c72175c3d28dffcfa53c0c63e0eeaf75cea9e",
+  "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/52713447108",
+  "jobs": [
+    {
+      "name": "compare (ubuntu-24.04)",
+      "id": 163141091273,
+      "conclusion": "success",
+      "observations": [
+        {
+          "calls_us": {
+            "direct": [
+              128,
+              241
+            ],
+            "full": [
+              4686,
+              80368
+            ],
+            "lru": [
+              32,
+              211
+            ]
+          },
+          "distinct": 32,
+          "method": "hot128",
+          "missed": 0,
+          "tested": 128
+        },
+        {
+          "calls_us": {
+            "direct": [
+              4096,
+              6643
+            ],
+            "full": [
+              4686,
+              142936
+            ],
+            "lru": [
+              32,
+              5650
+            ]
+          },
+          "distinct": 32,
+          "method": "hot4096",
+          "missed": 0,
+          "tested": 4096
+        },
+        {
+          "calls_us": {
+            "direct": [
+              16384,
+              26270
+            ],
+            "full": [
+              4686,
+              342130
+            ],
+            "lru": [
+              32,
+              21995
+            ]
+          },
+          "distinct": 32,
+          "method": "hot16384",
+          "missed": 0,
+          "tested": 16384
+        },
+        {
+          "calls_us": {
+            "direct": [
+              128,
+              217
+            ],
+            "full": [
+              4686,
+              74550
+            ],
+            "lru": [
+              67,
+              240
+            ]
+          },
+          "distinct": 67,
+          "method": "mixed128",
+          "missed": 0,
+          "tested": 128
+        },
+        {
+          "calls_us": {
+            "direct": [
+              4096,
+              6519
+            ],
+            "full": [
+              4686,
+              149045
+            ],
+            "lru": [
+              427,
+              5990
+            ]
+          },
+          "distinct": 423,
+          "method": "mixed4096",
+          "missed": 0,
+          "tested": 4096
+        },
+        {
+          "calls_us": {
+            "direct": [
+              16384,
+              26522
+            ],
+            "full": [
+              4686,
+              341114
+            ],
+            "lru": [
+              1580,
+              23931
+            ]
+          },
+          "distinct": 1398,
+          "method": "mixed16384",
+          "missed": 0,
+          "tested": 16384
+        },
+        {
+          "calls_us": {
+            "direct": [
+              128,
+              231
+            ],
+            "full": [
+              4686,
+              73637
+            ],
+            "lru": [
+              128,
+              273
+            ]
+          },
+          "distinct": 128,
+          "method": "sweep128",
+          "missed": 0,
+          "tested": 128
+        },
+        {
+          "calls_us": {
+            "direct": [
+              4096,
+              6697
+            ],
+            "full": [
+              4686,
+              142412
+            ],
+            "lru": [
+              4096,
+              9255
+            ]
+          },
+          "distinct": 4096,
+          "method": "sweep4096",
+          "missed": 0,
+          "tested": 4096
+        },
+        {
+          "calls_us": {
+            "direct": [
+              16384,
+              26761
+            ],
+            "full": [
+              4686,
+              351094
+            ],
+            "lru": [
+              16384,
+              36708
+            ]
+          },
+          "distinct": 4686,
+          "method": "sweep16384",
+          "missed": 0,
+          "tested": 16384
+        }
+      ]
+    },
+    {
+      "name": "compare (windows-2022)",
+      "id": 163141091761,
+      "conclusion": "success",
+      "observations": [
+        {
+          "calls_us": {
+            "direct": [
+              128,
+              199
+            ],
+            "full": [
+              4686,
+              61897
+            ],
+            "lru": [
+              32,
+              175
+            ]
+          },
+          "distinct": 32,
+          "method": "hot128",
+          "missed": 0,
+          "tested": 128
+        },
+        {
+          "calls_us": {
+            "direct": [
+              4096,
+              5346
+            ],
+            "full": [
+              4686,
+              117758
+            ],
+            "lru": [
+              32,
+              4431
+            ]
+          },
+          "distinct": 32,
+          "method": "hot4096",
+          "missed": 0,
+          "tested": 4096
+        },
+        {
+          "calls_us": {
+            "direct": [
+              16384,
+              21314
+            ],
+            "full": [
+              4686,
+              290659
+            ],
+            "lru": [
+              32,
+              17663
+            ]
+          },
+          "distinct": 32,
+          "method": "hot16384",
+          "missed": 0,
+          "tested": 16384
+        },
+        {
+          "calls_us": {
+            "direct": [
+              128,
+              187
+            ],
+            "full": [
+              4686,
+              62107
+            ],
+            "lru": [
+              67,
+              205
+            ]
+          },
+          "distinct": 67,
+          "method": "mixed128",
+          "missed": 0,
+          "tested": 128
+        },
+        {
+          "calls_us": {
+            "direct": [
+              4096,
+              5627
+            ],
+            "full": [
+              4686,
+              118041
+            ],
+            "lru": [
+              427,
+              4917
+            ]
+          },
+          "distinct": 423,
+          "method": "mixed4096",
+          "missed": 0,
+          "tested": 4096
+        },
+        {
+          "calls_us": {
+            "direct": [
+              16384,
+              21684
+            ],
+            "full": [
+              4686,
+              291333
+            ],
+            "lru": [
+              1580,
+              19583
+            ]
+          },
+          "distinct": 1398,
+          "method": "mixed16384",
+          "missed": 0,
+          "tested": 16384
+        },
+        {
+          "calls_us": {
+            "direct": [
+              128,
+              193
+            ],
+            "full": [
+              4686,
+              62194
+            ],
+            "lru": [
+              128,
+              237
+            ]
+          },
+          "distinct": 128,
+          "method": "sweep128",
+          "missed": 0,
+          "tested": 128
+        },
+        {
+          "calls_us": {
+            "direct": [
+              4096,
+              5886
+            ],
+            "full": [
+              4686,
+              119816
+            ],
+            "lru": [
+              4096,
+              8091
+            ]
+          },
+          "distinct": 4096,
+          "method": "sweep4096",
+          "missed": 0,
+          "tested": 4096
+        },
+        {
+          "calls_us": {
+            "direct": [
+              16384,
+              22760
+            ],
+            "full": [
+              4686,
+              296419
+            ],
+            "lru": [
+              16384,
+              30542
+            ]
+          },
+          "distinct": 4686,
+          "method": "sweep16384",
+          "missed": 0,
+          "tested": 16384
+        }
+      ]
+    }
+  ]
+}
