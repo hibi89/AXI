@@ -1,0 +1,320 @@
+{
+  "commit": "e1b7509799635d6151165a835c66b52847d12bc6",
+  "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/52729949997",
+  "jobs": [
+    {
+      "name": "compare (ubuntu-24.04)",
+      "id": 163196656124,
+      "conclusion": "success",
+      "observations": [
+        {
+          "binary": "716803084e565fe779bc2d01ea576c418be141f8fabac97509bc6d7c3cd786b2",
+          "cpu_only": true,
+          "method": "environment",
+          "missed": 0,
+          "os": "linux",
+          "socket_deny": "PASS",
+          "tested": 0,
+          "weights": "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031"
+        },
+        {
+          "columns": "input_sha,echo_matches,diagnostic_matches,tokens,token_sha,replacement_out,replacement_err",
+          "method": "en_framed",
+          "missed": 0,
+          "rows": [
+            [
+              "054a46c63edcc053a79068febcf96a8730795316e553b990cc3d4453be0f5649",
+              true,
+              true,
+              10,
+              "30228792696ac947e4c0135303a3e2cd3ede7ab03d441942677b5275e196d775",
+              0,
+              0
+            ],
+            [
+              "3935712344bdf0450f69d441b1edb1b1f00fa6340dcafc64755a44a58e002e92",
+              true,
+              true,
+              10,
+              "61e35a2ec19fa1e87b289df6494e8b59613833d71d5ca4d995cf172f1047e01d",
+              0,
+              0
+            ],
+            [
+              "950e7a4181ab4ff3d03e953b9ae9355f71e3f34034cc56fb86b08e0c5bd284c4",
+              true,
+              true,
+              10,
+              "fb022ff86aaa51fa0175bdac0c5baa5ac8b932b0be0e5cd3eac35c8f27538176",
+              0,
+              0
+            ]
+          ],
+          "tested": 3
+        },
+        {
+          "columns": "input_sha,echo_matches,diagnostic_matches,tokens,token_sha,replacement_out,replacement_err",
+          "method": "ko_framed",
+          "missed": 0,
+          "rows": [
+            [
+              "4ce1395d2b154844d07f32976024f7b1b4b57690b430a2bc10a9f355aac0a699",
+              true,
+              true,
+              17,
+              "105ca5da02332183295e60122a859dd9a4320187f31d651128565da6c2ecf6f8",
+              0,
+              4
+            ],
+            [
+              "d1ad36a740a269bcd6d9d69acb5810757b1447f34eaa65a3f42fbac463c9e49e",
+              true,
+              true,
+              17,
+              "1cca0fb606ebf537e54b4a72651f4f882b5a74341ecbf13406a7441af0f36e6d",
+              0,
+              4
+            ],
+            [
+              "4d6b9b3403ce2a274cfc6226615cdbf8abbba5e3b3607a24558f7a05f2376bcd",
+              true,
+              true,
+              17,
+              "fbaf4cba2555381886d63c956e6864f40d8f91f98dd7dca5e9c153d2c7a2bc5c",
+              0,
+              4
+            ]
+          ],
+          "tested": 3
+        },
+        {
+          "columns": "input_sha,echo_matches,diagnostic_matches,tokens,token_sha,replacement_out,replacement_err",
+          "method": "path_framed",
+          "missed": 0,
+          "rows": [
+            [
+              "bafd4ac7d0a1054514edd5615898ae48c529f1f082c1e36d5265b06f71a90728",
+              true,
+              true,
+              9,
+              "714cd9f0e2f987edbaab937d8c806c6973ba1a1aee6e02bffd628195e824b5d7",
+              0,
+              0
+            ],
+            [
+              "e173c5ccdfadd8359720d69d7f0c2318cfa92e2b6478ff9a971fb362269fc2e2",
+              true,
+              true,
+              10,
+              "7237ce83151ffe13837c22605e0d4d78a4ee7c1a0833b9be845a9e8d64b5e88a",
+              0,
+              0
+            ],
+            [
+              "c6fcb832763aa79a1f288382519678cf17179bba47ff79d74d9a706955aa9a39",
+              true,
+              true,
+              10,
+              "349e0eab51cc3644a6f079314d78cafefda645fae20bb23aeaa60e8e5d62df2f",
+              0,
+              0
+            ]
+          ],
+          "tested": 3
+        },
+        {
+          "columns": "input_sha,echo_matches,diagnostic_matches,tokens,token_sha,replacement_out,replacement_err",
+          "method": "unicode_framed",
+          "missed": 0,
+          "rows": [
+            [
+              "a9a4df2fca8d3bb365ddcabc1438c41464a97fee3ac7b938a1bdc107e51f8475",
+              true,
+              true,
+              8,
+              "94e45a073984f7414eba5c9c3813508c8cc49ea084f157a0e43479bba15f2d62",
+              0,
+              4
+            ],
+            [
+              "08933988fe44f0c5f80a0b5e5c500c78374cbbfa11b93605e8b581861c02ba5d",
+              true,
+              true,
+              9,
+              "2e903b1af50945f18cb3000abd440f6a6e74121d40a4440d2eeed5dc8f10e023",
+              0,
+              4
+            ],
+            [
+              "ce556525b2c7c4f49df791a64fe86af99ab6d41ae3dbe6b8d0a9dbe978416f24",
+              true,
+              true,
+              9,
+              "ed8dbd90b5e0e80d7e4ae33aaedfb15a30f3a0f6f621c912886989d2b280b14c",
+              0,
+              4
+            ]
+          ],
+          "tested": 3
+        }
+      ]
+    },
+    {
+      "name": "compare (windows-2022)",
+      "id": 163196656551,
+      "conclusion": "success",
+      "observations": [
+        {
+          "binary": "73e00267e852e666a6fce2c3fb7a2603dd1934a37259f3f45c2c1b6983fa605a",
+          "cpu_only": true,
+          "method": "environment",
+          "missed": 0,
+          "os": "win32",
+          "socket_deny": "NOT_RUN",
+          "tested": 0,
+          "weights": "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031"
+        },
+        {
+          "columns": "input_sha,echo_matches,diagnostic_matches,tokens,token_sha,replacement_out,replacement_err",
+          "method": "en_framed",
+          "missed": 0,
+          "rows": [
+            [
+              "054a46c63edcc053a79068febcf96a8730795316e553b990cc3d4453be0f5649",
+              true,
+              true,
+              10,
+              "30228792696ac947e4c0135303a3e2cd3ede7ab03d441942677b5275e196d775",
+              0,
+              0
+            ],
+            [
+              "3935712344bdf0450f69d441b1edb1b1f00fa6340dcafc64755a44a58e002e92",
+              true,
+              true,
+              10,
+              "61e35a2ec19fa1e87b289df6494e8b59613833d71d5ca4d995cf172f1047e01d",
+              0,
+              0
+            ],
+            [
+              "950e7a4181ab4ff3d03e953b9ae9355f71e3f34034cc56fb86b08e0c5bd284c4",
+              true,
+              true,
+              10,
+              "fb022ff86aaa51fa0175bdac0c5baa5ac8b932b0be0e5cd3eac35c8f27538176",
+              0,
+              0
+            ]
+          ],
+          "tested": 3
+        },
+        {
+          "columns": "input_sha,echo_matches,diagnostic_matches,tokens,token_sha,replacement_out,replacement_err",
+          "method": "ko_framed",
+          "missed": 0,
+          "rows": [
+            [
+              "4ce1395d2b154844d07f32976024f7b1b4b57690b430a2bc10a9f355aac0a699",
+              true,
+              true,
+              17,
+              "105ca5da02332183295e60122a859dd9a4320187f31d651128565da6c2ecf6f8",
+              0,
+              4
+            ],
+            [
+              "d1ad36a740a269bcd6d9d69acb5810757b1447f34eaa65a3f42fbac463c9e49e",
+              true,
+              true,
+              17,
+              "1cca0fb606ebf537e54b4a72651f4f882b5a74341ecbf13406a7441af0f36e6d",
+              0,
+              4
+            ],
+            [
+              "4d6b9b3403ce2a274cfc6226615cdbf8abbba5e3b3607a24558f7a05f2376bcd",
+              true,
+              true,
+              17,
+              "fbaf4cba2555381886d63c956e6864f40d8f91f98dd7dca5e9c153d2c7a2bc5c",
+              0,
+              4
+            ]
+          ],
+          "tested": 3
+        },
+        {
+          "columns": "input_sha,echo_matches,diagnostic_matches,tokens,token_sha,replacement_out,replacement_err",
+          "method": "path_framed",
+          "missed": 0,
+          "rows": [
+            [
+              "bafd4ac7d0a1054514edd5615898ae48c529f1f082c1e36d5265b06f71a90728",
+              true,
+              true,
+              9,
+              "714cd9f0e2f987edbaab937d8c806c6973ba1a1aee6e02bffd628195e824b5d7",
+              0,
+              0
+            ],
+            [
+              "e173c5ccdfadd8359720d69d7f0c2318cfa92e2b6478ff9a971fb362269fc2e2",
+              true,
+              true,
+              10,
+              "7237ce83151ffe13837c22605e0d4d78a4ee7c1a0833b9be845a9e8d64b5e88a",
+              0,
+              0
+            ],
+            [
+              "c6fcb832763aa79a1f288382519678cf17179bba47ff79d74d9a706955aa9a39",
+              true,
+              true,
+              10,
+              "349e0eab51cc3644a6f079314d78cafefda645fae20bb23aeaa60e8e5d62df2f",
+              0,
+              0
+            ]
+          ],
+          "tested": 3
+        },
+        {
+          "columns": "input_sha,echo_matches,diagnostic_matches,tokens,token_sha,replacement_out,replacement_err",
+          "method": "unicode_framed",
+          "missed": 0,
+          "rows": [
+            [
+              "a9a4df2fca8d3bb365ddcabc1438c41464a97fee3ac7b938a1bdc107e51f8475",
+              true,
+              true,
+              8,
+              "94e45a073984f7414eba5c9c3813508c8cc49ea084f157a0e43479bba15f2d62",
+              0,
+              4
+            ],
+            [
+              "08933988fe44f0c5f80a0b5e5c500c78374cbbfa11b93605e8b581861c02ba5d",
+              true,
+              true,
+              9,
+              "2e903b1af50945f18cb3000abd440f6a6e74121d40a4440d2eeed5dc8f10e023",
+              0,
+              4
+            ],
+            [
+              "ce556525b2c7c4f49df791a64fe86af99ab6d41ae3dbe6b8d0a9dbe978416f24",
+              true,
+              true,
+              9,
+              "ed8dbd90b5e0e80d7e4ae33aaedfb15a30f3a0f6f621c912886989d2b280b14c",
+              0,
+              4
+            ]
+          ],
+          "tested": 3
+        }
+      ]
+    }
+  ]
+}
