@@ -42,9 +42,11 @@ def evidence():
     return dict(scope,current="receipt",as_of="2026-12-30",sources=[source])
 
 
-def flow(reason,trace,runner=perform):
+def flow(reason,trace,runner=perform,amount=100):
     data = evidence()
     sample = parse((ROOT/"ci/axi_review_data.json").read_bytes())
+    for row in sample["rows"]:
+        row["금액"] = amount
     source = data["sources"][0]
     if reason=="stale":
         source["expires"]="2026-12-20"
@@ -97,7 +99,7 @@ def flow(reason,trace,runner=perform):
         return "CANCELLED"
     page = execute("frontend.table","v1",dict(heading="합성 검토 <B>",columns=["건수","합계"],
                    rows=[{"건수":value["count"],"합계":value["total_cents"]}]),trace,runner)
-    assert "&lt;B&gt;" in page["html"] and "<td>200</td>" in page["html"]
+    assert "&lt;B&gt;" in page["html"] and f"<td>{2*amount}</td>" in page["html"]
     return "REPORT"
 
 

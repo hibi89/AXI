@@ -1,0 +1,60 @@
+{
+  "commit": "b31a3ea2e3982c4bb874fb0538482a12d183011a",
+  "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/52715575360",
+  "jobs": [
+    {
+      "name": "compare (ubuntu-24.04)",
+      "id": 163148222853,
+      "conclusion": "success",
+      "observations": [
+        {
+          "changed": "refused",
+          "method": "session",
+          "missed": 0,
+          "rows": [
+            {
+              "calls": 32,
+              "elapsed_us": 306749,
+              "hits": 0,
+              "trace": "8dc5cf3be808b1a194095182e8aa4e517b3f2af342f55c0fb8d1e19ceb9dc627"
+            },
+            {
+              "calls": 22,
+              "elapsed_us": 212634,
+              "hits": 10,
+              "trace": "8dc5cf3be808b1a194095182e8aa4e517b3f2af342f55c0fb8d1e19ceb9dc627"
+            }
+          ],
+          "tested": 12
+        }
+      ]
+    },
+    {
+      "name": "compare (windows-2022)",
+      "id": 163148223283,
+      "conclusion": "success",
+      "observations": [
+        {
+          "changed": "refused",
+          "method": "session",
+          "missed": 0,
+          "rows": [
+            {
+              "calls": 32,
+              "elapsed_us": 5292577,
+              "hits": 0,
+              "trace": "8dc5cf3be808b1a194095182e8aa4e517b3f2af342f55c0fb8d1e19ceb9dc627"
+            },
+            {
+              "calls": 22,
+              "elapsed_us": 1727273,
+              "hits": 10,
+              "trace": "8dc5cf3be808b1a194095182e8aa4e517b3f2af342f55c0fb8d1e19ceb9dc627"
+            }
+          ],
+          "tested": 12
+        }
+      ]
+    }
+  ]
+}
