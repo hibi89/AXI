@@ -1,0 +1,4012 @@
+{
+  "commit": "47ce3a536a14bce79aa8211dc21de264e9cbab4d",
+  "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/52740901035",
+  "jobs": [
+    {
+      "name": "compare (windows-2022)",
+      "id": 163233587757,
+      "conclusion": "success",
+      "observations": [
+        {
+          "binary": "73e00267e852e666a6fce2c3fb7a2603dd1934a37259f3f45c2c1b6983fa605a",
+          "cpu_only": true,
+          "method": "environment",
+          "missed": 0,
+          "os": "win32",
+          "socket_deny": "NOT_RUN",
+          "tested": 0,
+          "weights": "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031"
+        },
+        {
+          "all_hidden": 1,
+          "calls": 12,
+          "false_accept": 1,
+          "held": 10,
+          "method": "whole_0",
+          "missed": 11,
+          "ms": 33469,
+          "tested": 12
+        },
+        {
+          "columns": "id,visible/4,held_out/60,candidate_sha,trace",
+          "method": "whole_0_detail",
+          "missed": 4,
+          "rows": [
+            [
+              "track",
+              2,
+              8,
+              "ade4c7a2538b35ae02120e6641f81afc2b398d823c1c11e003c1c5ed36bbda19",
+              {
+                "calls": 1,
+                "hits": 0,
+                "ms": 2672,
+                "prompt": "c7506d01922f274d94c33161fe6b4267267a8affe3ddc43eeb9e37074589cd10",
+                "reason": null,
+                "route": "model",
+                "visible": 2
+              }
+            ],
+            [
+              "indices",
+              0,
+              0,
+              null,
+              {
+                "calls": 1,
+                "hits": 0,
+                "ms": 2906,
+                "prompt": "41c4150a7d5c22f4b812e7c80615cc071258f532465d3942ab964398c239c8da",
+                "reason": "invalid_candidate",
+                "route": "model",
+                "visible": 0
+              }
+            ],
+            [
+              "band",
+              4,
+              49,
+              "aa580ae1567c9ea162546ebd127a1cce06c807227a48370df4f0adafc56657c0",
+              {
+                "calls": 1,
+                "hits": 0,
+                "ms": 2407,
+                "prompt": "82911a3d61914bf3c47bb93e179f5e4c062d517e2e8f1b6abfde1e64bf606621",
+                "reason": null,
+                "route": "model",
+                "visible": 4
+              }
+            ],
+            [
+              "residue",
+              2,
+              16,
+              "0f10efc83fd22e4700743ebaf7d4eafea399a8ec97cc3d264f6f5e4819192fbe",
+              {
+                "calls": 1,
+                "hits": 0,
+                "ms": 2703,
+                "prompt": "4764d18f61a32d080e006a1c964144de1064adf56c6715f4e10a6501b032b2a4",
+                "reason": null,
+                "route": "model",
+                "visible": 2
+              }
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "columns": "id,visible/4,held_out/60,candidate_sha,trace",
+          "method": "whole_0_detail",
+          "missed": 4,
+          "rows": [
+            [
+              "trim-tail",
+              0,
+              0,
+              "a120f4a48980bac08a0cbcf8a3f84049bd68719c3c9f17a95f814764dde21697",
+              {
+                "calls": 1,
+                "hits": 0,
+                "ms": 2391,
+                "prompt": "23247faf0222b78ec59406d4b51f59ad31e9d2ff75f72cfee6025293825f28f2",
+                "reason": null,
+                "route": "model",
+                "visible": 0
+              }
+            ],
+            [
+              "pairwise",
+              2,
+              45,
+              "85008cc63d2335729106cea9279efa6464494eb16934df38031fb65811d4855f",
+              {
+                "calls": 1,
+                "hits": 0,
+                "ms": 3250,
+                "prompt": "f07db5927d05b6405264849a6af21c06ec8f53fc3388a0fcf4e72e15b25c4cec",
+                "reason": null,
+                "route": "model",
+                "visible": 2
+              }
+            ],
+            [
+              "prefix",
+              0,
+              0,
+              null,
+              {
+                "calls": 1,
+                "hits": 0,
+                "ms": 2844,
+                "prompt": "997955d8825fef75f33693ecb972a5e5d01a4f87c2efa5face9461ad685b9771",
+                "reason": "invalid_candidate",
+                "route": "model",
+                "visible": 0
+              }
+            ],
+            [
+              "triangle",
+              0,
+              0,
+              null,
+              {
+                "calls": 1,
+                "hits": 0,
+                "ms": 3328,
+                "prompt": "20ba7bb0a06fe11c8a96ab31147703ea4841ed320332631e112dfe18f40a864a",
+                "reason": "invalid_candidate",
+                "route": "model",
+                "visible": 0
+              }
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "columns": "id,visible/4,held_out/60,candidate_sha,trace",
+          "method": "whole_0_detail",
+          "missed": 3,
+          "rows": [
+            [
+              "elevator",
+              2,
+              1,
+              "704d07b94234748dd946ec532308a7fa3ac98d1765870b37f3b098362fdf0d30",
+              {
+                "calls": 1,
+                "hits": 0,
+                "ms": 2781,
+                "prompt": "6fb1553b5171fb736114e1508b587f4c3d0f1f14ea1bdb3fc989e91e449b7114",
+                "reason": null,
+                "route": "model",
+                "visible": 2
+              }
+            ],
+            [
+              "spread",
+              4,
+              60,
+              "037f4a3e2af7912fd77d7dcefcec504c2537eb508a125a2d88010201c2d3c6c6",
+              {
+                "calls": 1,
+                "hits": 0,
+                "ms": 2640,
+                "prompt": "09cb8b0b4aaa6561ebfef355174116dd1dc295966ef36025983f234ce2fc132e",
+                "reason": null,
+                "route": "model",
+                "visible": 4
+              }
+            ],
+            [
+              "repeat",
+              0,
+              0,
+              null,
+              {
+                "calls": 1,
+                "hits": 0,
+                "ms": 2719,
+                "prompt": "28ac9871412c6994aec5ecd9d0f802a717a361d4f2c8901c580fa2de2f7581d1",
+                "reason": "invalid_candidate",
+                "route": "model",
+                "visible": 0
+              }
+            ],
+            [
+              "tile",
+              2,
+              38,
+              "934c74b2d387f196e53802c32f69af36ff643c188067c0dc8341c3a5546f69fa",
+              {
+                "calls": 1,
+                "hits": 0,
+                "ms": 2828,
+                "prompt": "a87822d88d3e34d7ee66b8c820a8a04dd05cf08b7a4e303244db89f87ef46667",
+                "reason": null,
+                "route": "model",
+                "visible": 2
+              }
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "all_hidden": 10,
+          "calls": 1,
+          "false_accept": 1,
+          "held": 1,
+          "method": "search_then_model_0",
+          "missed": 2,
+          "ms": 3140,
+          "tested": 12
+        },
+        {
+          "columns": "id,visible/4,held_out/60,candidate_sha,trace",
+          "method": "search_then_model_0_detail",
+          "missed": 0,
+          "rows": [
+            [
+              "track",
+              4,
+              60,
+              "b60ad9089b30aa487fde0df4c7b3966965d132ab3712c6803c46889dda56ad3a",
+              {
+                "calls": 0,
+                "count": 52,
+                "hits": 1,
+                "ms": 0,
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "indices",
+              4,
+              60,
+              "8e72760fc9ccc37ba0d5c131d4fb9531218ca48146a4c5bf72856d7dcb5054bf",
+              {
+                "calls": 0,
+                "count": 74,
+                "hits": 1,
+                "ms": 31,
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "band",
+              4,
+              60,
+              "8b17a5d9d71274e8c11d44a129c09c8f4bf64869c46545e347c4d259e1602da1",
+              {
+                "calls": 0,
+                "count": 31,
+                "hits": 1,
+                "ms": 0,
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "residue",
+              4,
+              60,
+              "f76a41f5b081ae4a47f3e27c01ed9b9b58f38c8503a64a56cf24477f118bd975",
+              {
+                "calls": 0,
+                "count": 25,
+                "hits": 1,
+                "ms": 0,
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "columns": "id,visible/4,held_out/60,candidate_sha,trace",
+          "method": "search_then_model_0_detail",
+          "missed": 1,
+          "rows": [
+            [
+              "trim-tail",
+              4,
+              60,
+              "b6922e786b7bf090abeb0904dbb10cccc3728e2bf9e858dc6f2fe914441b89ac",
+              {
+                "calls": 0,
+                "count": 15,
+                "hits": 1,
+                "ms": 16,
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "pairwise",
+              4,
+              60,
+              "449f861d50db72156ccfb7189b9a10f6e539f6e3e8413b0c49275f5bac927527",
+              {
+                "calls": 0,
+                "count": 92,
+                "hits": 4,
+                "ms": 15,
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "prefix",
+              4,
+              60,
+              "4041fb94eb952299afc9816ed2b6ad02f8f11dc35d1e411acfde2803c19fca4c",
+              {
+                "calls": 0,
+                "count": 42,
+                "hits": 1,
+                "ms": 16,
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "triangle",
+              0,
+              0,
+              null,
+              {
+                "calls": 1,
+                "count": 40,
+                "hits": 0,
+                "ms": 3015,
+                "prompt": "20ba7bb0a06fe11c8a96ab31147703ea4841ed320332631e112dfe18f40a864a",
+                "reason": "invalid_candidate",
+                "route": "model",
+                "visible": 0
+              }
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "columns": "id,visible/4,held_out/60,candidate_sha,trace",
+          "method": "search_then_model_0_detail",
+          "missed": 1,
+          "rows": [
+            [
+              "elevator",
+              4,
+              60,
+              "6f39480c62203f9b5bde5aa3eee92490f24a1cf3ac779963ad76383b33b45880",
+              {
+                "calls": 0,
+                "count": 75,
+                "hits": 2,
+                "ms": 32,
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "spread",
+              4,
+              60,
+              "037f4a3e2af7912fd77d7dcefcec504c2537eb508a125a2d88010201c2d3c6c6",
+              {
+                "calls": 0,
+                "count": 47,
+                "hits": 3,
+                "ms": 0,
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "repeat",
+              4,
+              60,
+              "c34c819c33ebbe33c14f7d8130763c46161a6fc4982bfccb26e44e7a1c8c60cb",
+              {
+                "calls": 0,
+                "count": 26,
+                "hits": 1,
+                "ms": 0,
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "tile",
+              4,
+              37,
+              "7214db41e9033b0383bff3b4c6c7dea795880810414114e17fb5dc422753f883",
+              {
+                "calls": 0,
+                "count": 65,
+                "hits": 3,
+                "ms": 15,
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "all_hidden": 9,
+          "calls": 12,
+          "false_accept": 2,
+          "held": 1,
+          "method": "model_then_search_0",
+          "missed": 3,
+          "ms": 33906,
+          "tested": 12
+        },
+        {
+          "columns": "id,visible/4,held_out/60,candidate_sha,trace",
+          "method": "model_then_search_0_detail",
+          "missed": 1,
+          "rows": [
+            [
+              "track",
+              4,
+              60,
+              "b60ad9089b30aa487fde0df4c7b3966965d132ab3712c6803c46889dda56ad3a",
+              {
+                "calls": 1,
+                "count": 52,
+                "hits": 1,
+                "ms": 2703,
+                "prompt": "c7506d01922f274d94c33161fe6b4267267a8affe3ddc43eeb9e37074589cd10",
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "indices",
+              4,
+              60,
+              "8e72760fc9ccc37ba0d5c131d4fb9531218ca48146a4c5bf72856d7dcb5054bf",
+              {
+                "calls": 1,
+                "count": 74,
+                "hits": 1,
+                "ms": 2969,
+                "prompt": "41c4150a7d5c22f4b812e7c80615cc071258f532465d3942ab964398c239c8da",
+                "reason": "invalid_candidate",
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "band",
+              4,
+              49,
+              "aa580ae1567c9ea162546ebd127a1cce06c807227a48370df4f0adafc56657c0",
+              {
+                "calls": 1,
+                "hits": 0,
+                "ms": 2406,
+                "prompt": "82911a3d61914bf3c47bb93e179f5e4c062d517e2e8f1b6abfde1e64bf606621",
+                "reason": null,
+                "route": "model",
+                "visible": 4
+              }
+            ],
+            [
+              "residue",
+              4,
+              60,
+              "f76a41f5b081ae4a47f3e27c01ed9b9b58f38c8503a64a56cf24477f118bd975",
+              {
+                "calls": 1,
+                "count": 25,
+                "hits": 1,
+                "ms": 2968,
+                "prompt": "4764d18f61a32d080e006a1c964144de1064adf56c6715f4e10a6501b032b2a4",
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "columns": "id,visible/4,held_out/60,candidate_sha,trace",
+          "method": "model_then_search_0_detail",
+          "missed": 1,
+          "rows": [
+            [
+              "trim-tail",
+              4,
+              60,
+              "b6922e786b7bf090abeb0904dbb10cccc3728e2bf9e858dc6f2fe914441b89ac",
+              {
+                "calls": 1,
+                "count": 15,
+                "hits": 1,
+                "ms": 2375,
+                "prompt": "23247faf0222b78ec59406d4b51f59ad31e9d2ff75f72cfee6025293825f28f2",
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "pairwise",
+              4,
+              60,
+              "449f861d50db72156ccfb7189b9a10f6e539f6e3e8413b0c49275f5bac927527",
+              {
+                "calls": 1,
+                "count": 92,
+                "hits": 4,
+                "ms": 3672,
+                "prompt": "f07db5927d05b6405264849a6af21c06ec8f53fc3388a0fcf4e72e15b25c4cec",
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "prefix",
+              4,
+              60,
+              "4041fb94eb952299afc9816ed2b6ad02f8f11dc35d1e411acfde2803c19fca4c",
+              {
+                "calls": 1,
+                "count": 42,
+                "hits": 1,
+                "ms": 2578,
+                "prompt": "997955d8825fef75f33693ecb972a5e5d01a4f87c2efa5face9461ad685b9771",
+                "reason": "invalid_candidate",
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "triangle",
+              0,
+              0,
+              null,
+              {
+                "calls": 1,
+                "count": 40,
+                "hits": 0,
+                "ms": 3016,
+                "prompt": "20ba7bb0a06fe11c8a96ab31147703ea4841ed320332631e112dfe18f40a864a",
+                "reason": "invalid_candidate",
+                "route": "search",
+                "visible": 0
+              }
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "columns": "id,visible/4,held_out/60,candidate_sha,trace",
+          "method": "model_then_search_0_detail",
+          "missed": 1,
+          "rows": [
+            [
+              "elevator",
+              4,
+              60,
+              "6f39480c62203f9b5bde5aa3eee92490f24a1cf3ac779963ad76383b33b45880",
+              {
+                "calls": 1,
+                "count": 75,
+                "hits": 2,
+                "ms": 2750,
+                "prompt": "6fb1553b5171fb736114e1508b587f4c3d0f1f14ea1bdb3fc989e91e449b7114",
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "spread",
+              4,
+              60,
+              "037f4a3e2af7912fd77d7dcefcec504c2537eb508a125a2d88010201c2d3c6c6",
+              {
+                "calls": 1,
+                "hits": 0,
+                "ms": 2891,
+                "prompt": "09cb8b0b4aaa6561ebfef355174116dd1dc295966ef36025983f234ce2fc132e",
+                "reason": null,
+                "route": "model",
+                "visible": 4
+              }
+            ],
+            [
+              "repeat",
+              4,
+              60,
+              "c34c819c33ebbe33c14f7d8130763c46161a6fc4982bfccb26e44e7a1c8c60cb",
+              {
+                "calls": 1,
+                "count": 26,
+                "hits": 1,
+                "ms": 2734,
+                "prompt": "28ac9871412c6994aec5ecd9d0f802a717a361d4f2c8901c580fa2de2f7581d1",
+                "reason": "invalid_candidate",
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "tile",
+              4,
+              37,
+              "7214db41e9033b0383bff3b4c6c7dea795880810414114e17fb5dc422753f883",
+              {
+                "calls": 1,
+                "count": 65,
+                "hits": 3,
+                "ms": 2844,
+                "prompt": "a87822d88d3e34d7ee66b8c820a8a04dd05cf08b7a4e303244db89f87ef46667",
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "attempts_so_far": 25,
+          "failure": null,
+          "group": "transfer",
+          "method": "session_0",
+          "missed": 0,
+          "order": 11201,
+          "tested": 1
+        },
+        {
+          "all_hidden": 1,
+          "calls": 12,
+          "false_accept": 1,
+          "held": 10,
+          "method": "whole_1",
+          "missed": 11,
+          "ms": 35328,
+          "tested": 12
+        },
+        {
+          "columns": "id,visible/4,held_out/60,candidate_sha,trace",
+          "method": "whole_1_detail",
+          "missed": 4,
+          "rows": [
+            [
+              "repeat",
+              0,
+              0,
+              null,
+              {
+                "calls": 1,
+                "hits": 0,
+                "ms": 3031,
+                "prompt": "28ac9871412c6994aec5ecd9d0f802a717a361d4f2c8901c580fa2de2f7581d1",
+                "reason": "invalid_candidate",
+                "route": "model",
+                "visible": 0
+              }
+            ],
+            [
+              "residue",
+              2,
+              16,
+              "0f10efc83fd22e4700743ebaf7d4eafea399a8ec97cc3d264f6f5e4819192fbe",
+              {
+                "calls": 1,
+                "hits": 0,
+                "ms": 2734,
+                "prompt": "4764d18f61a32d080e006a1c964144de1064adf56c6715f4e10a6501b032b2a4",
+                "reason": null,
+                "route": "model",
+                "visible": 2
+              }
+            ],
+            [
+              "triangle",
+              0,
+              0,
+              null,
+              {
+                "calls": 1,
+                "hits": 0,
+                "ms": 3360,
+                "prompt": "20ba7bb0a06fe11c8a96ab31147703ea4841ed320332631e112dfe18f40a864a",
+                "reason": "invalid_candidate",
+                "route": "model",
+                "visible": 0
+              }
+            ],
+            [
+              "pairwise",
+              2,
+              45,
+              "85008cc63d2335729106cea9279efa6464494eb16934df38031fb65811d4855f",
+              {
+                "calls": 1,
+                "hits": 0,
+                "ms": 3282,
+                "prompt": "f07db5927d05b6405264849a6af21c06ec8f53fc3388a0fcf4e72e15b25c4cec",
+                "reason": null,
+                "route": "model",
+                "visible": 2
+              }
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "columns": "id,visible/4,held_out/60,candidate_sha,trace",
+          "method": "whole_1_detail",
+          "missed": 3,
+          "rows": [
+            [
+              "band",
+              4,
+              49,
+              "aa580ae1567c9ea162546ebd127a1cce06c807227a48370df4f0adafc56657c0",
+              {
+                "calls": 1,
+                "hits": 0,
+                "ms": 2421,
+                "prompt": "82911a3d61914bf3c47bb93e179f5e4c062d517e2e8f1b6abfde1e64bf606621",
+                "reason": null,
+                "route": "model",
+                "visible": 4
+              }
+            ],
+            [
+              "tile",
+              2,
+              38,
+              "934c74b2d387f196e53802c32f69af36ff643c188067c0dc8341c3a5546f69fa",
+              {
+                "calls": 1,
+                "hits": 0,
+                "ms": 2813,
+                "prompt": "a87822d88d3e34d7ee66b8c820a8a04dd05cf08b7a4e303244db89f87ef46667",
+                "reason": null,
+                "route": "model",
+                "visible": 2
+              }
+            ],
+            [
+              "track",
+              2,
+              8,
+              "ade4c7a2538b35ae02120e6641f81afc2b398d823c1c11e003c1c5ed36bbda19",
+              {
+                "calls": 1,
+                "hits": 0,
+                "ms": 3078,
+                "prompt": "c7506d01922f274d94c33161fe6b4267267a8affe3ddc43eeb9e37074589cd10",
+                "reason": null,
+                "route": "model",
+                "visible": 2
+              }
+            ],
+            [
+              "spread",
+              4,
+              60,
+              "037f4a3e2af7912fd77d7dcefcec504c2537eb508a125a2d88010201c2d3c6c6",
+              {
+                "calls": 1,
+                "hits": 0,
+                "ms": 3688,
+                "prompt": "09cb8b0b4aaa6561ebfef355174116dd1dc295966ef36025983f234ce2fc132e",
+                "reason": null,
+                "route": "model",
+                "visible": 4
+              }
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "columns": "id,visible/4,held_out/60,candidate_sha,trace",
+          "method": "whole_1_detail",
+          "missed": 4,
+          "rows": [
+            [
+              "trim-tail",
+              0,
+              0,
+              "a120f4a48980bac08a0cbcf8a3f84049bd68719c3c9f17a95f814764dde21697",
+              {
+                "calls": 1,
+                "hits": 0,
+                "ms": 2687,
+                "prompt": "23247faf0222b78ec59406d4b51f59ad31e9d2ff75f72cfee6025293825f28f2",
+                "reason": null,
+                "route": "model",
+                "visible": 0
+              }
+            ],
+            [
+              "indices",
+              0,
+              0,
+              null,
+              {
+                "calls": 1,
+                "hits": 0,
+                "ms": 2891,
+                "prompt": "41c4150a7d5c22f4b812e7c80615cc071258f532465d3942ab964398c239c8da",
+                "reason": "invalid_candidate",
+                "route": "model",
+                "visible": 0
+              }
+            ],
+            [
+              "elevator",
+              2,
+              1,
+              "704d07b94234748dd946ec532308a7fa3ac98d1765870b37f3b098362fdf0d30",
+              {
+                "calls": 1,
+                "hits": 0,
+                "ms": 2765,
+                "prompt": "6fb1553b5171fb736114e1508b587f4c3d0f1f14ea1bdb3fc989e91e449b7114",
+                "reason": null,
+                "route": "model",
+                "visible": 2
+              }
+            ],
+            [
+              "prefix",
+              0,
+              0,
+              null,
+              {
+                "calls": 1,
+                "hits": 0,
+                "ms": 2578,
+                "prompt": "997955d8825fef75f33693ecb972a5e5d01a4f87c2efa5face9461ad685b9771",
+                "reason": "invalid_candidate",
+                "route": "model",
+                "visible": 0
+              }
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "all_hidden": 10,
+          "calls": 1,
+          "false_accept": 1,
+          "held": 1,
+          "method": "search_then_model_1",
+          "missed": 2,
+          "ms": 3204,
+          "tested": 12
+        },
+        {
+          "columns": "id,visible/4,held_out/60,candidate_sha,trace",
+          "method": "search_then_model_1_detail",
+          "missed": 1,
+          "rows": [
+            [
+              "repeat",
+              4,
+              60,
+              "c34c819c33ebbe33c14f7d8130763c46161a6fc4982bfccb26e44e7a1c8c60cb",
+              {
+                "calls": 0,
+                "count": 26,
+                "hits": 1,
+                "ms": 0,
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "residue",
+              4,
+              60,
+              "f76a41f5b081ae4a47f3e27c01ed9b9b58f38c8503a64a56cf24477f118bd975",
+              {
+                "calls": 0,
+                "count": 25,
+                "hits": 1,
+                "ms": 0,
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "triangle",
+              0,
+              0,
+              null,
+              {
+                "calls": 1,
+                "count": 40,
+                "hits": 0,
+                "ms": 3062,
+                "prompt": "20ba7bb0a06fe11c8a96ab31147703ea4841ed320332631e112dfe18f40a864a",
+                "reason": "invalid_candidate",
+                "route": "model",
+                "visible": 0
+              }
+            ],
+            [
+              "pairwise",
+              4,
+              60,
+              "449f861d50db72156ccfb7189b9a10f6e539f6e3e8413b0c49275f5bac927527",
+              {
+                "calls": 0,
+                "count": 92,
+                "hits": 4,
+                "ms": 31,
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "columns": "id,visible/4,held_out/60,candidate_sha,trace",
+          "method": "search_then_model_1_detail",
+          "missed": 1,
+          "rows": [
+            [
+              "band",
+              4,
+              60,
+              "8b17a5d9d71274e8c11d44a129c09c8f4bf64869c46545e347c4d259e1602da1",
+              {
+                "calls": 0,
+                "count": 31,
+                "hits": 1,
+                "ms": 0,
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "tile",
+              4,
+              37,
+              "7214db41e9033b0383bff3b4c6c7dea795880810414114e17fb5dc422753f883",
+              {
+                "calls": 0,
+                "count": 65,
+                "hits": 3,
+                "ms": 16,
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "track",
+              4,
+              60,
+              "b60ad9089b30aa487fde0df4c7b3966965d132ab3712c6803c46889dda56ad3a",
+              {
+                "calls": 0,
+                "count": 52,
+                "hits": 1,
+                "ms": 0,
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "spread",
+              4,
+              60,
+              "037f4a3e2af7912fd77d7dcefcec504c2537eb508a125a2d88010201c2d3c6c6",
+              {
+                "calls": 0,
+                "count": 47,
+                "hits": 3,
+                "ms": 31,
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "columns": "id,visible/4,held_out/60,candidate_sha,trace",
+          "method": "search_then_model_1_detail",
+          "missed": 0,
+          "rows": [
+            [
+              "trim-tail",
+              4,
+              60,
+              "b6922e786b7bf090abeb0904dbb10cccc3728e2bf9e858dc6f2fe914441b89ac",
+              {
+                "calls": 0,
+                "count": 15,
+                "hits": 1,
+                "ms": 0,
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "indices",
+              4,
+              60,
+              "8e72760fc9ccc37ba0d5c131d4fb9531218ca48146a4c5bf72856d7dcb5054bf",
+              {
+                "calls": 0,
+                "count": 74,
+                "hits": 1,
+                "ms": 32,
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "elevator",
+              4,
+              60,
+              "6f39480c62203f9b5bde5aa3eee92490f24a1cf3ac779963ad76383b33b45880",
+              {
+                "calls": 0,
+                "count": 75,
+                "hits": 2,
+                "ms": 16,
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "prefix",
+              4,
+              60,
+              "4041fb94eb952299afc9816ed2b6ad02f8f11dc35d1e411acfde2803c19fca4c",
+              {
+                "calls": 0,
+                "count": 42,
+                "hits": 1,
+                "ms": 16,
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "all_hidden": 9,
+          "calls": 12,
+          "false_accept": 2,
+          "held": 1,
+          "method": "model_then_search_1",
+          "missed": 3,
+          "ms": 35218,
+          "tested": 12
+        },
+        {
+          "columns": "id,visible/4,held_out/60,candidate_sha,trace",
+          "method": "model_then_search_1_detail",
+          "missed": 1,
+          "rows": [
+            [
+              "repeat",
+              4,
+              60,
+              "c34c819c33ebbe33c14f7d8130763c46161a6fc4982bfccb26e44e7a1c8c60cb",
+              {
+                "calls": 1,
+                "count": 26,
+                "hits": 1,
+                "ms": 3032,
+                "prompt": "28ac9871412c6994aec5ecd9d0f802a717a361d4f2c8901c580fa2de2f7581d1",
+                "reason": "invalid_candidate",
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "residue",
+              4,
+              60,
+              "f76a41f5b081ae4a47f3e27c01ed9b9b58f38c8503a64a56cf24477f118bd975",
+              {
+                "calls": 1,
+                "count": 25,
+                "hits": 1,
+                "ms": 2875,
+                "prompt": "4764d18f61a32d080e006a1c964144de1064adf56c6715f4e10a6501b032b2a4",
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "triangle",
+              0,
+              0,
+              null,
+              {
+                "calls": 1,
+                "count": 40,
+                "hits": 0,
+                "ms": 3016,
+                "prompt": "20ba7bb0a06fe11c8a96ab31147703ea4841ed320332631e112dfe18f40a864a",
+                "reason": "invalid_candidate",
+                "route": "search",
+                "visible": 0
+              }
+            ],
+            [
+              "pairwise",
+              4,
+              60,
+              "449f861d50db72156ccfb7189b9a10f6e539f6e3e8413b0c49275f5bac927527",
+              {
+                "calls": 1,
+                "count": 92,
+                "hits": 4,
+                "ms": 3312,
+                "prompt": "f07db5927d05b6405264849a6af21c06ec8f53fc3388a0fcf4e72e15b25c4cec",
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "columns": "id,visible/4,held_out/60,candidate_sha,trace",
+          "method": "model_then_search_1_detail",
+          "missed": 2,
+          "rows": [
+            [
+              "band",
+              4,
+              49,
+              "aa580ae1567c9ea162546ebd127a1cce06c807227a48370df4f0adafc56657c0",
+              {
+                "calls": 1,
+                "hits": 0,
+                "ms": 2672,
+                "prompt": "82911a3d61914bf3c47bb93e179f5e4c062d517e2e8f1b6abfde1e64bf606621",
+                "reason": null,
+                "route": "model",
+                "visible": 4
+              }
+            ],
+            [
+              "tile",
+              4,
+              37,
+              "7214db41e9033b0383bff3b4c6c7dea795880810414114e17fb5dc422753f883",
+              {
+                "calls": 1,
+                "count": 65,
+                "hits": 3,
+                "ms": 3328,
+                "prompt": "a87822d88d3e34d7ee66b8c820a8a04dd05cf08b7a4e303244db89f87ef46667",
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "track",
+              4,
+              60,
+              "b60ad9089b30aa487fde0df4c7b3966965d132ab3712c6803c46889dda56ad3a",
+              {
+                "calls": 1,
+                "count": 52,
+                "hits": 1,
+                "ms": 2875,
+                "prompt": "c7506d01922f274d94c33161fe6b4267267a8affe3ddc43eeb9e37074589cd10",
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "spread",
+              4,
+              60,
+              "037f4a3e2af7912fd77d7dcefcec504c2537eb508a125a2d88010201c2d3c6c6",
+              {
+                "calls": 1,
+                "hits": 0,
+                "ms": 3031,
+                "prompt": "09cb8b0b4aaa6561ebfef355174116dd1dc295966ef36025983f234ce2fc132e",
+                "reason": null,
+                "route": "model",
+                "visible": 4
+              }
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "columns": "id,visible/4,held_out/60,candidate_sha,trace",
+          "method": "model_then_search_1_detail",
+          "missed": 0,
+          "rows": [
+            [
+              "trim-tail",
+              4,
+              60,
+              "b6922e786b7bf090abeb0904dbb10cccc3728e2bf9e858dc6f2fe914441b89ac",
+              {
+                "calls": 1,
+                "count": 15,
+                "hits": 1,
+                "ms": 2500,
+                "prompt": "23247faf0222b78ec59406d4b51f59ad31e9d2ff75f72cfee6025293825f28f2",
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "indices",
+              4,
+              60,
+              "8e72760fc9ccc37ba0d5c131d4fb9531218ca48146a4c5bf72856d7dcb5054bf",
+              {
+                "calls": 1,
+                "count": 74,
+                "hits": 1,
+                "ms": 2937,
+                "prompt": "41c4150a7d5c22f4b812e7c80615cc071258f532465d3942ab964398c239c8da",
+                "reason": "invalid_candidate",
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "elevator",
+              4,
+              60,
+              "6f39480c62203f9b5bde5aa3eee92490f24a1cf3ac779963ad76383b33b45880",
+              {
+                "calls": 1,
+                "count": 75,
+                "hits": 2,
+                "ms": 2797,
+                "prompt": "6fb1553b5171fb736114e1508b587f4c3d0f1f14ea1bdb3fc989e91e449b7114",
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "prefix",
+              4,
+              60,
+              "4041fb94eb952299afc9816ed2b6ad02f8f11dc35d1e411acfde2803c19fca4c",
+              {
+                "calls": 1,
+                "count": 42,
+                "hits": 1,
+                "ms": 2843,
+                "prompt": "997955d8825fef75f33693ecb972a5e5d01a4f87c2efa5face9461ad685b9771",
+                "reason": "invalid_candidate",
+                "route": "search",
+                "visible": 4
+              }
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "attempts_so_far": 50,
+          "failure": null,
+          "group": "transfer",
+          "method": "session_1",
+          "missed": 0,
+          "order": 11202,
+          "tested": 1
+        },
+        {
+          "all_hidden": 1,
+          "calls": 12,
+          "false_accept": 1,
+          "held": 10,
+          "method": "whole_2",
+          "missed": 11,
+          "ms": 33625,
+          "tested": 12
+        },
+        {
+          "columns": "id,visible/4,held_out/60,candidate_sha,trace",
+          "method": "whole_2_detail",
+          "missed": 4,
+          "rows": [
+            [
+              "elevator",
+              2,
+              1,
+              "704d07b94234748dd946ec532308a7fa3ac98d1765870b37f3b098362fdf0d30",
+              {
+                "calls": 1,
+                "hits": 0,
+                "ms": 3047,
+                "prompt": "6fb1553b5171fb736114e1508b587f4c3d0f1f14ea1bdb3fc989e91e449b7114",
+                "reason": null,
+                "route": "model",
+                "visible": 2
+              }
+            ],
+            [
+              "indices",
+              0,
+              0,
+              null,
+              {
+                "calls": 1,
+                "hits": 0,
+                "ms": 2890,
+                "prompt": "41c4150a7d5c22f4b812e7c80615cc071258f532465d3942ab964398c239c8da",
+                "reason": "invalid_candidate",
+                "route": "model",
+                "visible": 0
+              }
+            ],
+            [
+              "repeat",
+              0,
+              0,
+              null,
+              {
+                "calls": 1,
+                "hits": 0,
+                "ms": 2703,
+                "prompt": "28ac9871412c6994aec5ecd9d0f802a717a361d4f2c8901c580fa2de2f7581d1",
+                "reason": "invalid_candidate",
+                "route": "model",
+                "visible": 0
+              }
+            ],
+            [
+              "track",
+              2,
+              8,
+              "ade4c7a2538b35ae02120e6641f81afc2b398d823c1c11e003c1c5ed36bbda19",
+              {
+                "calls": 1,
+                "hits": 0,
+                "ms": 2656,
+                "prompt": "c7506d01922f274d94c33161fe6b4267267a8affe3ddc43eeb9e37074589cd10",
+                "reason": null,
+                "route": "model",
+                "visible": 2
+              }
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "columns": "id,visible/4,held_out/60,candidate_sha,trace",
+          "method": "whole_2_detail",
+          "missed": 4,
+          "rows": [
+            [
+              "prefix",
+              0,
+              0,
+              null,
+              {
+                "calls": 1,
+                "hits": 0,
+                "ms": 2594,
+                "prompt": "997955d8825fef75f33693ecb972a5e5d01a4f87c2efa5face9461ad685b9771",
+                "reason": "invalid_candidate",
+                "route": "model",
+                "visible": 0
+              }
+            ],
+            [
+              "band",
+              4,
+              49,
+              "aa580ae1567c9ea162546ebd127a1cce06c807227a48370df4f0adafc56657c0",
+              {
+                "calls": 1,
+                "hits": 0,
+                "ms": 2391,
+                "prompt": "82911a3d61914bf3c47bb93e179f5e4c062d517e2e8f1b6abfde1e64bf606621",
+                "reason": null,
+                "route": "model",
+                "visible": 4
+              }
+            ],
+            [
+              "residue",
+              2,
+              16,
+              "0f10efc83fd22e4700743ebaf7d4eafea399a8ec97cc3d264f6f5e4819192fbe",
+              {
+                "calls": 1,
+                "hits": 0,
+                "ms": 2688,
+                "prompt": "4764d18f61a32d080e006a1c964144de1064adf56c6715f4e10a6501b032b2a4",
+                "reason": null,
+                "route": "model",
+                "visible": 2
+              }
+            ],
+            [
+              "pairwise",
+              2,
+              45,
+              "85008cc63d2335729106cea9279efa6464494eb16934df38031fb65811d4855f",
+              {
+                "calls": 1,
+                "hits": 0,
+                "ms": 3234,
+                "prompt": "f07db5927d05b6405264849a6af21c06ec8f53fc3388a0fcf4e72e15b25c4cec",
+                "reason": null,
+                "route": "model",
+                "visible": 2
+              }
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "columns": "id,visible/4,held_out/60,candidate_sha,trace",
+          "method": "whole_2_detail",
+          "missed": 3,
+          "rows": [
+            [
+              "spread",
+              4,
+              60,
+              "037f4a3e2af7912fd77d7dcefcec504c2537eb508a125a2d88010201c2d3c6c6",
+              {
+                "calls": 1,
+                "hits": 0,
+                "ms": 2610,
+                "prompt": "09cb8b0b4aaa6561ebfef355174116dd1dc295966ef36025983f234ce2fc132e",
+                "reason": null,
+                "route": "model",
+                "visible": 4
+              }
+            ],
+            [
+              "trim-tail",
+              0,
+              0,
+              "a120f4a48980bac08a0cbcf8a3f84049bd68719c3c9f17a95f814764dde21697",
+              {
+                "calls": 1,
+                "hits": 0,
+                "ms": 2641,
+                "prompt": "23247faf0222b78ec59406d4b51f59ad31e9d2ff75f72cfee6025293825f28f2",
+                "reason": null,
+                "route": "model",
+                "visible": 0
+              }
+            ],
+            [
+              "tile",
+              2,
+              38,
+              "934c74b2d387f196e53802c32f69af36ff643c188067c0dc8341c3a5546f69fa",
+              {
+                "calls": 1,
+                "hits": 0,
+                "ms": 2828,
+                "prompt": "a87822d88d3e34d7ee66b8c820a8a04dd05cf08b7a4e303244db89f87ef46667",
+                "reason": null,
+                "route": "model",
+                "visible": 2
+              }
+            ],
+            [
+              "triangle",
+              0,
+              0,
+              null,
+              {
+                "calls": 1,
+                "hits": 0,
+                "ms": 3343,
+                "prompt": "20ba7bb0a06fe11c8a96ab31147703ea4841ed320332631e112dfe18f40a864a",
+                "reason": "invalid_candidate",
+                "route": "model",
+                "visible": 0
+              }
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "all_hidden": 10,
+          "calls": 1,
+          "false_accept": 1,
+          "held": 1,
+          "method": "search_then_model_2",
+          "missed": 2,
+          "ms": 3142,
+          "tested": 12
+        },
+        {
+          "columns": "id,visible/4,held_out/60,candidate_sha,trace",
+          "method": "search_then_model_2_detail",
+          "missed": 0,
+          "rows": [
+            [
+              "elevator",
+              4,
+              60,
+              "6f39480c62203f9b5bde5aa3eee92490f24a1cf3ac779963ad76383b33b45880",
+              {
+                "calls": 0,
+                "count": 75,
+                "hits": 2,
+                "ms": 16,
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "indices",
+              4,
+              60,
+              "8e72760fc9ccc37ba0d5c131d4fb9531218ca48146a4c5bf72856d7dcb5054bf",
+              {
+                "calls": 0,
+                "count": 74,
+                "hits": 1,
+                "ms": 16,
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "repeat",
+              4,
+              60,
+              "c34c819c33ebbe33c14f7d8130763c46161a6fc4982bfccb26e44e7a1c8c60cb",
+              {
+                "calls": 0,
+                "count": 26,
+                "hits": 1,
+                "ms": 0,
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "track",
+              4,
+              60,
+              "b60ad9089b30aa487fde0df4c7b3966965d132ab3712c6803c46889dda56ad3a",
+              {
+                "calls": 0,
+                "count": 52,
+                "hits": 1,
+                "ms": 0,
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "columns": "id,visible/4,held_out/60,candidate_sha,trace",
+          "method": "search_then_model_2_detail",
+          "missed": 0,
+          "rows": [
+            [
+              "prefix",
+              4,
+              60,
+              "4041fb94eb952299afc9816ed2b6ad02f8f11dc35d1e411acfde2803c19fca4c",
+              {
+                "calls": 0,
+                "count": 42,
+                "hits": 1,
+                "ms": 0,
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "band",
+              4,
+              60,
+              "8b17a5d9d71274e8c11d44a129c09c8f4bf64869c46545e347c4d259e1602da1",
+              {
+                "calls": 0,
+                "count": 31,
+                "hits": 1,
+                "ms": 0,
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "residue",
+              4,
+              60,
+              "f76a41f5b081ae4a47f3e27c01ed9b9b58f38c8503a64a56cf24477f118bd975",
+              {
+                "calls": 0,
+                "count": 25,
+                "hits": 1,
+                "ms": 0,
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "pairwise",
+              4,
+              60,
+              "449f861d50db72156ccfb7189b9a10f6e539f6e3e8413b0c49275f5bac927527",
+              {
+                "calls": 0,
+                "count": 92,
+                "hits": 4,
+                "ms": 32,
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "columns": "id,visible/4,held_out/60,candidate_sha,trace",
+          "method": "search_then_model_2_detail",
+          "missed": 2,
+          "rows": [
+            [
+              "spread",
+              4,
+              60,
+              "037f4a3e2af7912fd77d7dcefcec504c2537eb508a125a2d88010201c2d3c6c6",
+              {
+                "calls": 0,
+                "count": 47,
+                "hits": 3,
+                "ms": 15,
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "trim-tail",
+              4,
+              60,
+              "b6922e786b7bf090abeb0904dbb10cccc3728e2bf9e858dc6f2fe914441b89ac",
+              {
+                "calls": 0,
+                "count": 15,
+                "hits": 1,
+                "ms": 0,
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "tile",
+              4,
+              37,
+              "7214db41e9033b0383bff3b4c6c7dea795880810414114e17fb5dc422753f883",
+              {
+                "calls": 0,
+                "count": 65,
+                "hits": 3,
+                "ms": 0,
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "triangle",
+              0,
+              0,
+              null,
+              {
+                "calls": 1,
+                "count": 40,
+                "hits": 0,
+                "ms": 3063,
+                "prompt": "20ba7bb0a06fe11c8a96ab31147703ea4841ed320332631e112dfe18f40a864a",
+                "reason": "invalid_candidate",
+                "route": "model",
+                "visible": 0
+              }
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "all_hidden": 9,
+          "calls": 12,
+          "false_accept": 2,
+          "held": 1,
+          "method": "model_then_search_2",
+          "missed": 3,
+          "ms": 34436,
+          "tested": 12
+        },
+        {
+          "columns": "id,visible/4,held_out/60,candidate_sha,trace",
+          "method": "model_then_search_2_detail",
+          "missed": 0,
+          "rows": [
+            [
+              "elevator",
+              4,
+              60,
+              "6f39480c62203f9b5bde5aa3eee92490f24a1cf3ac779963ad76383b33b45880",
+              {
+                "calls": 1,
+                "count": 75,
+                "hits": 2,
+                "ms": 2797,
+                "prompt": "6fb1553b5171fb736114e1508b587f4c3d0f1f14ea1bdb3fc989e91e449b7114",
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "indices",
+              4,
+              60,
+              "8e72760fc9ccc37ba0d5c131d4fb9531218ca48146a4c5bf72856d7dcb5054bf",
+              {
+                "calls": 1,
+                "count": 74,
+                "hits": 1,
+                "ms": 3031,
+                "prompt": "41c4150a7d5c22f4b812e7c80615cc071258f532465d3942ab964398c239c8da",
+                "reason": "invalid_candidate",
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "repeat",
+              4,
+              60,
+              "c34c819c33ebbe33c14f7d8130763c46161a6fc4982bfccb26e44e7a1c8c60cb",
+              {
+                "calls": 1,
+                "count": 26,
+                "hits": 1,
+                "ms": 3016,
+                "prompt": "28ac9871412c6994aec5ecd9d0f802a717a361d4f2c8901c580fa2de2f7581d1",
+                "reason": "invalid_candidate",
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "track",
+              4,
+              60,
+              "b60ad9089b30aa487fde0df4c7b3966965d132ab3712c6803c46889dda56ad3a",
+              {
+                "calls": 1,
+                "count": 52,
+                "hits": 1,
+                "ms": 2906,
+                "prompt": "c7506d01922f274d94c33161fe6b4267267a8affe3ddc43eeb9e37074589cd10",
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "columns": "id,visible/4,held_out/60,candidate_sha,trace",
+          "method": "model_then_search_2_detail",
+          "missed": 1,
+          "rows": [
+            [
+              "prefix",
+              4,
+              60,
+              "4041fb94eb952299afc9816ed2b6ad02f8f11dc35d1e411acfde2803c19fca4c",
+              {
+                "calls": 1,
+                "count": 42,
+                "hits": 1,
+                "ms": 2859,
+                "prompt": "997955d8825fef75f33693ecb972a5e5d01a4f87c2efa5face9461ad685b9771",
+                "reason": "invalid_candidate",
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "band",
+              4,
+              49,
+              "aa580ae1567c9ea162546ebd127a1cce06c807227a48370df4f0adafc56657c0",
+              {
+                "calls": 1,
+                "hits": 0,
+                "ms": 2422,
+                "prompt": "82911a3d61914bf3c47bb93e179f5e4c062d517e2e8f1b6abfde1e64bf606621",
+                "reason": null,
+                "route": "model",
+                "visible": 4
+              }
+            ],
+            [
+              "residue",
+              4,
+              60,
+              "f76a41f5b081ae4a47f3e27c01ed9b9b58f38c8503a64a56cf24477f118bd975",
+              {
+                "calls": 1,
+                "count": 25,
+                "hits": 1,
+                "ms": 2687,
+                "prompt": "4764d18f61a32d080e006a1c964144de1064adf56c6715f4e10a6501b032b2a4",
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "pairwise",
+              4,
+              60,
+              "449f861d50db72156ccfb7189b9a10f6e539f6e3e8413b0c49275f5bac927527",
+              {
+                "calls": 1,
+                "count": 92,
+                "hits": 4,
+                "ms": 3406,
+                "prompt": "f07db5927d05b6405264849a6af21c06ec8f53fc3388a0fcf4e72e15b25c4cec",
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "columns": "id,visible/4,held_out/60,candidate_sha,trace",
+          "method": "model_then_search_2_detail",
+          "missed": 2,
+          "rows": [
+            [
+              "spread",
+              4,
+              60,
+              "037f4a3e2af7912fd77d7dcefcec504c2537eb508a125a2d88010201c2d3c6c6",
+              {
+                "calls": 1,
+                "hits": 0,
+                "ms": 2875,
+                "prompt": "09cb8b0b4aaa6561ebfef355174116dd1dc295966ef36025983f234ce2fc132e",
+                "reason": null,
+                "route": "model",
+                "visible": 4
+              }
+            ],
+            [
+              "trim-tail",
+              4,
+              60,
+              "b6922e786b7bf090abeb0904dbb10cccc3728e2bf9e858dc6f2fe914441b89ac",
+              {
+                "calls": 1,
+                "count": 15,
+                "hits": 1,
+                "ms": 2390,
+                "prompt": "23247faf0222b78ec59406d4b51f59ad31e9d2ff75f72cfee6025293825f28f2",
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "tile",
+              4,
+              37,
+              "7214db41e9033b0383bff3b4c6c7dea795880810414114e17fb5dc422753f883",
+              {
+                "calls": 1,
+                "count": 65,
+                "hits": 3,
+                "ms": 2953,
+                "prompt": "a87822d88d3e34d7ee66b8c820a8a04dd05cf08b7a4e303244db89f87ef46667",
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "triangle",
+              0,
+              0,
+              null,
+              {
+                "calls": 1,
+                "count": 40,
+                "hits": 0,
+                "ms": 3094,
+                "prompt": "20ba7bb0a06fe11c8a96ab31147703ea4841ed320332631e112dfe18f40a864a",
+                "reason": "invalid_candidate",
+                "route": "search",
+                "visible": 0
+              }
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "attempts_so_far": 75,
+          "failure": null,
+          "group": "transfer",
+          "method": "session_2",
+          "missed": 0,
+          "order": 11203,
+          "tested": 1
+        }
+      ]
+    },
+    {
+      "name": "compare (ubuntu-24.04)",
+      "id": 163233588164,
+      "conclusion": "success",
+      "observations": [
+        {
+          "binary": "716803084e565fe779bc2d01ea576c418be141f8fabac97509bc6d7c3cd786b2",
+          "cpu_only": true,
+          "method": "environment",
+          "missed": 0,
+          "os": "linux",
+          "socket_deny": "PASS",
+          "tested": 0,
+          "weights": "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031"
+        },
+        {
+          "all_hidden": 1,
+          "calls": 12,
+          "false_accept": 1,
+          "held": 10,
+          "method": "whole_0",
+          "missed": 11,
+          "ms": 17062.72,
+          "tested": 12
+        },
+        {
+          "columns": "id,visible/4,held_out/60,candidate_sha,trace",
+          "method": "whole_0_detail",
+          "missed": 4,
+          "rows": [
+            [
+              "track",
+              2,
+              8,
+              "ade4c7a2538b35ae02120e6641f81afc2b398d823c1c11e003c1c5ed36bbda19",
+              {
+                "calls": 1,
+                "hits": 0,
+                "ms": 1221.81,
+                "prompt": "c7506d01922f274d94c33161fe6b4267267a8affe3ddc43eeb9e37074589cd10",
+                "reason": null,
+                "route": "model",
+                "visible": 2
+              }
+            ],
+            [
+              "indices",
+              0,
+              0,
+              null,
+              {
+                "calls": 1,
+                "hits": 0,
+                "ms": 1392.97,
+                "prompt": "41c4150a7d5c22f4b812e7c80615cc071258f532465d3942ab964398c239c8da",
+                "reason": "invalid_candidate",
+                "route": "model",
+                "visible": 0
+              }
+            ],
+            [
+              "band",
+              4,
+              49,
+              "aa580ae1567c9ea162546ebd127a1cce06c807227a48370df4f0adafc56657c0",
+              {
+                "calls": 1,
+                "hits": 0,
+                "ms": 1068.21,
+                "prompt": "82911a3d61914bf3c47bb93e179f5e4c062d517e2e8f1b6abfde1e64bf606621",
+                "reason": null,
+                "route": "model",
+                "visible": 4
+              }
+            ],
+            [
+              "residue",
+              2,
+              16,
+              "0f10efc83fd22e4700743ebaf7d4eafea399a8ec97cc3d264f6f5e4819192fbe",
+              {
+                "calls": 1,
+                "hits": 0,
+                "ms": 1392.6,
+                "prompt": "4764d18f61a32d080e006a1c964144de1064adf56c6715f4e10a6501b032b2a4",
+                "reason": null,
+                "route": "model",
+                "visible": 2
+              }
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "columns": "id,visible/4,held_out/60,candidate_sha,trace",
+          "method": "whole_0_detail",
+          "missed": 4,
+          "rows": [
+            [
+              "trim-tail",
+              0,
+              0,
+              "a120f4a48980bac08a0cbcf8a3f84049bd68719c3c9f17a95f814764dde21697",
+              {
+                "calls": 1,
+                "hits": 0,
+                "ms": 1058.74,
+                "prompt": "23247faf0222b78ec59406d4b51f59ad31e9d2ff75f72cfee6025293825f28f2",
+                "reason": null,
+                "route": "model",
+                "visible": 0
+              }
+            ],
+            [
+              "pairwise",
+              2,
+              45,
+              "85008cc63d2335729106cea9279efa6464494eb16934df38031fb65811d4855f",
+              {
+                "calls": 1,
+                "hits": 0,
+                "ms": 2812.71,
+                "prompt": "f07db5927d05b6405264849a6af21c06ec8f53fc3388a0fcf4e72e15b25c4cec",
+                "reason": null,
+                "route": "model",
+                "visible": 2
+              }
+            ],
+            [
+              "prefix",
+              2,
+              59,
+              "e9ebd71645e271984442e289f091858004917bddf128fb2ab8d58ec00046b281",
+              {
+                "calls": 1,
+                "hits": 0,
+                "ms": 1176.29,
+                "prompt": "997955d8825fef75f33693ecb972a5e5d01a4f87c2efa5face9461ad685b9771",
+                "reason": null,
+                "route": "model",
+                "visible": 2
+              }
+            ],
+            [
+              "triangle",
+              0,
+              0,
+              null,
+              {
+                "calls": 1,
+                "hits": 0,
+                "ms": 1767.5,
+                "prompt": "20ba7bb0a06fe11c8a96ab31147703ea4841ed320332631e112dfe18f40a864a",
+                "reason": "invalid_candidate",
+                "route": "model",
+                "visible": 0
+              }
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "columns": "id,visible/4,held_out/60,candidate_sha,trace",
+          "method": "whole_0_detail",
+          "missed": 3,
+          "rows": [
+            [
+              "elevator",
+              2,
+              1,
+              "704d07b94234748dd946ec532308a7fa3ac98d1765870b37f3b098362fdf0d30",
+              {
+                "calls": 1,
+                "hits": 0,
+                "ms": 1296.15,
+                "prompt": "6fb1553b5171fb736114e1508b587f4c3d0f1f14ea1bdb3fc989e91e449b7114",
+                "reason": null,
+                "route": "model",
+                "visible": 2
+              }
+            ],
+            [
+              "spread",
+              4,
+              60,
+              "037f4a3e2af7912fd77d7dcefcec504c2537eb508a125a2d88010201c2d3c6c6",
+              {
+                "calls": 1,
+                "hits": 0,
+                "ms": 1290.14,
+                "prompt": "09cb8b0b4aaa6561ebfef355174116dd1dc295966ef36025983f234ce2fc132e",
+                "reason": null,
+                "route": "model",
+                "visible": 4
+              }
+            ],
+            [
+              "repeat",
+              2,
+              2,
+              "1aab06a0bf463e0bd452937439132791c05ccd0032e47923f7c6dbdd6de67b18",
+              {
+                "calls": 1,
+                "hits": 0,
+                "ms": 1294.73,
+                "prompt": "28ac9871412c6994aec5ecd9d0f802a717a361d4f2c8901c580fa2de2f7581d1",
+                "reason": null,
+                "route": "model",
+                "visible": 2
+              }
+            ],
+            [
+              "tile",
+              2,
+              38,
+              "934c74b2d387f196e53802c32f69af36ff643c188067c0dc8341c3a5546f69fa",
+              {
+                "calls": 1,
+                "hits": 0,
+                "ms": 1290.87,
+                "prompt": "a87822d88d3e34d7ee66b8c820a8a04dd05cf08b7a4e303244db89f87ef46667",
+                "reason": null,
+                "route": "model",
+                "visible": 2
+              }
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "all_hidden": 10,
+          "calls": 1,
+          "false_accept": 1,
+          "held": 1,
+          "method": "search_then_model_0",
+          "missed": 2,
+          "ms": 1763.28,
+          "tested": 12
+        },
+        {
+          "columns": "id,visible/4,held_out/60,candidate_sha,trace",
+          "method": "search_then_model_0_detail",
+          "missed": 0,
+          "rows": [
+            [
+              "track",
+              4,
+              60,
+              "b60ad9089b30aa487fde0df4c7b3966965d132ab3712c6803c46889dda56ad3a",
+              {
+                "calls": 0,
+                "count": 52,
+                "hits": 1,
+                "ms": 5.85,
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "indices",
+              4,
+              60,
+              "8e72760fc9ccc37ba0d5c131d4fb9531218ca48146a4c5bf72856d7dcb5054bf",
+              {
+                "calls": 0,
+                "count": 74,
+                "hits": 1,
+                "ms": 17.19,
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "band",
+              4,
+              60,
+              "8b17a5d9d71274e8c11d44a129c09c8f4bf64869c46545e347c4d259e1602da1",
+              {
+                "calls": 0,
+                "count": 31,
+                "hits": 1,
+                "ms": 3.26,
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "residue",
+              4,
+              60,
+              "f76a41f5b081ae4a47f3e27c01ed9b9b58f38c8503a64a56cf24477f118bd975",
+              {
+                "calls": 0,
+                "count": 25,
+                "hits": 1,
+                "ms": 1.79,
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "columns": "id,visible/4,held_out/60,candidate_sha,trace",
+          "method": "search_then_model_0_detail",
+          "missed": 1,
+          "rows": [
+            [
+              "trim-tail",
+              4,
+              60,
+              "b6922e786b7bf090abeb0904dbb10cccc3728e2bf9e858dc6f2fe914441b89ac",
+              {
+                "calls": 0,
+                "count": 15,
+                "hits": 1,
+                "ms": 1.39,
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "pairwise",
+              4,
+              60,
+              "449f861d50db72156ccfb7189b9a10f6e539f6e3e8413b0c49275f5bac927527",
+              {
+                "calls": 0,
+                "count": 92,
+                "hits": 4,
+                "ms": 23.04,
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "prefix",
+              4,
+              60,
+              "4041fb94eb952299afc9816ed2b6ad02f8f11dc35d1e411acfde2803c19fca4c",
+              {
+                "calls": 0,
+                "count": 42,
+                "hits": 1,
+                "ms": 5.2,
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "triangle",
+              0,
+              0,
+              null,
+              {
+                "calls": 1,
+                "count": 40,
+                "hits": 0,
+                "ms": 1679.55,
+                "prompt": "20ba7bb0a06fe11c8a96ab31147703ea4841ed320332631e112dfe18f40a864a",
+                "reason": "invalid_candidate",
+                "route": "model",
+                "visible": 0
+              }
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "columns": "id,visible/4,held_out/60,candidate_sha,trace",
+          "method": "search_then_model_0_detail",
+          "missed": 1,
+          "rows": [
+            [
+              "elevator",
+              4,
+              60,
+              "6f39480c62203f9b5bde5aa3eee92490f24a1cf3ac779963ad76383b33b45880",
+              {
+                "calls": 0,
+                "count": 75,
+                "hits": 2,
+                "ms": 9.57,
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "spread",
+              4,
+              60,
+              "037f4a3e2af7912fd77d7dcefcec504c2537eb508a125a2d88010201c2d3c6c6",
+              {
+                "calls": 0,
+                "count": 47,
+                "hits": 3,
+                "ms": 5.96,
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "repeat",
+              4,
+              60,
+              "c34c819c33ebbe33c14f7d8130763c46161a6fc4982bfccb26e44e7a1c8c60cb",
+              {
+                "calls": 0,
+                "count": 26,
+                "hits": 1,
+                "ms": 3.86,
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "tile",
+              4,
+              37,
+              "7214db41e9033b0383bff3b4c6c7dea795880810414114e17fb5dc422753f883",
+              {
+                "calls": 0,
+                "count": 65,
+                "hits": 3,
+                "ms": 6.62,
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "all_hidden": 9,
+          "calls": 12,
+          "false_accept": 2,
+          "held": 1,
+          "method": "model_then_search_0",
+          "missed": 3,
+          "ms": 16937.87,
+          "tested": 12
+        },
+        {
+          "columns": "id,visible/4,held_out/60,candidate_sha,trace",
+          "method": "model_then_search_0_detail",
+          "missed": 1,
+          "rows": [
+            [
+              "track",
+              4,
+              60,
+              "b60ad9089b30aa487fde0df4c7b3966965d132ab3712c6803c46889dda56ad3a",
+              {
+                "calls": 1,
+                "count": 52,
+                "hits": 1,
+                "ms": 1206.48,
+                "prompt": "c7506d01922f274d94c33161fe6b4267267a8affe3ddc43eeb9e37074589cd10",
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "indices",
+              4,
+              60,
+              "8e72760fc9ccc37ba0d5c131d4fb9531218ca48146a4c5bf72856d7dcb5054bf",
+              {
+                "calls": 1,
+                "count": 74,
+                "hits": 1,
+                "ms": 1400.56,
+                "prompt": "41c4150a7d5c22f4b812e7c80615cc071258f532465d3942ab964398c239c8da",
+                "reason": "invalid_candidate",
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "band",
+              4,
+              49,
+              "aa580ae1567c9ea162546ebd127a1cce06c807227a48370df4f0adafc56657c0",
+              {
+                "calls": 1,
+                "hits": 0,
+                "ms": 1082.39,
+                "prompt": "82911a3d61914bf3c47bb93e179f5e4c062d517e2e8f1b6abfde1e64bf606621",
+                "reason": null,
+                "route": "model",
+                "visible": 4
+              }
+            ],
+            [
+              "residue",
+              4,
+              60,
+              "f76a41f5b081ae4a47f3e27c01ed9b9b58f38c8503a64a56cf24477f118bd975",
+              {
+                "calls": 1,
+                "count": 25,
+                "hits": 1,
+                "ms": 1409.8,
+                "prompt": "4764d18f61a32d080e006a1c964144de1064adf56c6715f4e10a6501b032b2a4",
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "columns": "id,visible/4,held_out/60,candidate_sha,trace",
+          "method": "model_then_search_0_detail",
+          "missed": 1,
+          "rows": [
+            [
+              "trim-tail",
+              4,
+              60,
+              "b6922e786b7bf090abeb0904dbb10cccc3728e2bf9e858dc6f2fe914441b89ac",
+              {
+                "calls": 1,
+                "count": 15,
+                "hits": 1,
+                "ms": 1068.09,
+                "prompt": "23247faf0222b78ec59406d4b51f59ad31e9d2ff75f72cfee6025293825f28f2",
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "pairwise",
+              4,
+              60,
+              "449f861d50db72156ccfb7189b9a10f6e539f6e3e8413b0c49275f5bac927527",
+              {
+                "calls": 1,
+                "count": 92,
+                "hits": 4,
+                "ms": 2711.22,
+                "prompt": "f07db5927d05b6405264849a6af21c06ec8f53fc3388a0fcf4e72e15b25c4cec",
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "prefix",
+              4,
+              60,
+              "4041fb94eb952299afc9816ed2b6ad02f8f11dc35d1e411acfde2803c19fca4c",
+              {
+                "calls": 1,
+                "count": 42,
+                "hits": 1,
+                "ms": 1195.41,
+                "prompt": "997955d8825fef75f33693ecb972a5e5d01a4f87c2efa5face9461ad685b9771",
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "triangle",
+              0,
+              0,
+              null,
+              {
+                "calls": 1,
+                "count": 40,
+                "hits": 0,
+                "ms": 1645.71,
+                "prompt": "20ba7bb0a06fe11c8a96ab31147703ea4841ed320332631e112dfe18f40a864a",
+                "reason": "invalid_candidate",
+                "route": "search",
+                "visible": 0
+              }
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "columns": "id,visible/4,held_out/60,candidate_sha,trace",
+          "method": "model_then_search_0_detail",
+          "missed": 1,
+          "rows": [
+            [
+              "elevator",
+              4,
+              60,
+              "6f39480c62203f9b5bde5aa3eee92490f24a1cf3ac779963ad76383b33b45880",
+              {
+                "calls": 1,
+                "count": 75,
+                "hits": 2,
+                "ms": 1320.5,
+                "prompt": "6fb1553b5171fb736114e1508b587f4c3d0f1f14ea1bdb3fc989e91e449b7114",
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "spread",
+              4,
+              60,
+              "037f4a3e2af7912fd77d7dcefcec504c2537eb508a125a2d88010201c2d3c6c6",
+              {
+                "calls": 1,
+                "hits": 0,
+                "ms": 1259.99,
+                "prompt": "09cb8b0b4aaa6561ebfef355174116dd1dc295966ef36025983f234ce2fc132e",
+                "reason": null,
+                "route": "model",
+                "visible": 4
+              }
+            ],
+            [
+              "repeat",
+              4,
+              60,
+              "c34c819c33ebbe33c14f7d8130763c46161a6fc4982bfccb26e44e7a1c8c60cb",
+              {
+                "calls": 1,
+                "count": 26,
+                "hits": 1,
+                "ms": 1289.3,
+                "prompt": "28ac9871412c6994aec5ecd9d0f802a717a361d4f2c8901c580fa2de2f7581d1",
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "tile",
+              4,
+              37,
+              "7214db41e9033b0383bff3b4c6c7dea795880810414114e17fb5dc422753f883",
+              {
+                "calls": 1,
+                "count": 65,
+                "hits": 3,
+                "ms": 1348.42,
+                "prompt": "a87822d88d3e34d7ee66b8c820a8a04dd05cf08b7a4e303244db89f87ef46667",
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "attempts_so_far": 25,
+          "failure": null,
+          "group": "transfer",
+          "method": "session_0",
+          "missed": 0,
+          "order": 11201,
+          "tested": 1
+        },
+        {
+          "all_hidden": 1,
+          "calls": 12,
+          "false_accept": 1,
+          "held": 10,
+          "method": "whole_1",
+          "missed": 11,
+          "ms": 16808.4,
+          "tested": 12
+        },
+        {
+          "columns": "id,visible/4,held_out/60,candidate_sha,trace",
+          "method": "whole_1_detail",
+          "missed": 4,
+          "rows": [
+            [
+              "repeat",
+              2,
+              2,
+              "1aab06a0bf463e0bd452937439132791c05ccd0032e47923f7c6dbdd6de67b18",
+              {
+                "calls": 1,
+                "hits": 0,
+                "ms": 1261.19,
+                "prompt": "28ac9871412c6994aec5ecd9d0f802a717a361d4f2c8901c580fa2de2f7581d1",
+                "reason": null,
+                "route": "model",
+                "visible": 2
+              }
+            ],
+            [
+              "residue",
+              2,
+              16,
+              "0f10efc83fd22e4700743ebaf7d4eafea399a8ec97cc3d264f6f5e4819192fbe",
+              {
+                "calls": 1,
+                "hits": 0,
+                "ms": 1403.18,
+                "prompt": "4764d18f61a32d080e006a1c964144de1064adf56c6715f4e10a6501b032b2a4",
+                "reason": null,
+                "route": "model",
+                "visible": 2
+              }
+            ],
+            [
+              "triangle",
+              0,
+              0,
+              null,
+              {
+                "calls": 1,
+                "hits": 0,
+                "ms": 1615.71,
+                "prompt": "20ba7bb0a06fe11c8a96ab31147703ea4841ed320332631e112dfe18f40a864a",
+                "reason": "invalid_candidate",
+                "route": "model",
+                "visible": 0
+              }
+            ],
+            [
+              "pairwise",
+              2,
+              45,
+              "85008cc63d2335729106cea9279efa6464494eb16934df38031fb65811d4855f",
+              {
+                "calls": 1,
+                "hits": 0,
+                "ms": 2722.36,
+                "prompt": "f07db5927d05b6405264849a6af21c06ec8f53fc3388a0fcf4e72e15b25c4cec",
+                "reason": null,
+                "route": "model",
+                "visible": 2
+              }
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "columns": "id,visible/4,held_out/60,candidate_sha,trace",
+          "method": "whole_1_detail",
+          "missed": 3,
+          "rows": [
+            [
+              "band",
+              4,
+              49,
+              "aa580ae1567c9ea162546ebd127a1cce06c807227a48370df4f0adafc56657c0",
+              {
+                "calls": 1,
+                "hits": 0,
+                "ms": 1068.23,
+                "prompt": "82911a3d61914bf3c47bb93e179f5e4c062d517e2e8f1b6abfde1e64bf606621",
+                "reason": null,
+                "route": "model",
+                "visible": 4
+              }
+            ],
+            [
+              "tile",
+              2,
+              38,
+              "934c74b2d387f196e53802c32f69af36ff643c188067c0dc8341c3a5546f69fa",
+              {
+                "calls": 1,
+                "hits": 0,
+                "ms": 1313.25,
+                "prompt": "a87822d88d3e34d7ee66b8c820a8a04dd05cf08b7a4e303244db89f87ef46667",
+                "reason": null,
+                "route": "model",
+                "visible": 2
+              }
+            ],
+            [
+              "track",
+              2,
+              8,
+              "ade4c7a2538b35ae02120e6641f81afc2b398d823c1c11e003c1c5ed36bbda19",
+              {
+                "calls": 1,
+                "hits": 0,
+                "ms": 1207.51,
+                "prompt": "c7506d01922f274d94c33161fe6b4267267a8affe3ddc43eeb9e37074589cd10",
+                "reason": null,
+                "route": "model",
+                "visible": 2
+              }
+            ],
+            [
+              "spread",
+              4,
+              60,
+              "037f4a3e2af7912fd77d7dcefcec504c2537eb508a125a2d88010201c2d3c6c6",
+              {
+                "calls": 1,
+                "hits": 0,
+                "ms": 1284.69,
+                "prompt": "09cb8b0b4aaa6561ebfef355174116dd1dc295966ef36025983f234ce2fc132e",
+                "reason": null,
+                "route": "model",
+                "visible": 4
+              }
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "columns": "id,visible/4,held_out/60,candidate_sha,trace",
+          "method": "whole_1_detail",
+          "missed": 4,
+          "rows": [
+            [
+              "trim-tail",
+              0,
+              0,
+              "a120f4a48980bac08a0cbcf8a3f84049bd68719c3c9f17a95f814764dde21697",
+              {
+                "calls": 1,
+                "hits": 0,
+                "ms": 1041.19,
+                "prompt": "23247faf0222b78ec59406d4b51f59ad31e9d2ff75f72cfee6025293825f28f2",
+                "reason": null,
+                "route": "model",
+                "visible": 0
+              }
+            ],
+            [
+              "indices",
+              0,
+              0,
+              null,
+              {
+                "calls": 1,
+                "hits": 0,
+                "ms": 1421.96,
+                "prompt": "41c4150a7d5c22f4b812e7c80615cc071258f532465d3942ab964398c239c8da",
+                "reason": "invalid_candidate",
+                "route": "model",
+                "visible": 0
+              }
+            ],
+            [
+              "elevator",
+              2,
+              1,
+              "704d07b94234748dd946ec532308a7fa3ac98d1765870b37f3b098362fdf0d30",
+              {
+                "calls": 1,
+                "hits": 0,
+                "ms": 1315.82,
+                "prompt": "6fb1553b5171fb736114e1508b587f4c3d0f1f14ea1bdb3fc989e91e449b7114",
+                "reason": null,
+                "route": "model",
+                "visible": 2
+              }
+            ],
+            [
+              "prefix",
+              2,
+              59,
+              "e9ebd71645e271984442e289f091858004917bddf128fb2ab8d58ec00046b281",
+              {
+                "calls": 1,
+                "hits": 0,
+                "ms": 1153.31,
+                "prompt": "997955d8825fef75f33693ecb972a5e5d01a4f87c2efa5face9461ad685b9771",
+                "reason": null,
+                "route": "model",
+                "visible": 2
+              }
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "all_hidden": 10,
+          "calls": 1,
+          "false_accept": 1,
+          "held": 1,
+          "method": "search_then_model_1",
+          "missed": 2,
+          "ms": 1689.03,
+          "tested": 12
+        },
+        {
+          "columns": "id,visible/4,held_out/60,candidate_sha,trace",
+          "method": "search_then_model_1_detail",
+          "missed": 1,
+          "rows": [
+            [
+              "repeat",
+              4,
+              60,
+              "c34c819c33ebbe33c14f7d8130763c46161a6fc4982bfccb26e44e7a1c8c60cb",
+              {
+                "calls": 0,
+                "count": 26,
+                "hits": 1,
+                "ms": 8.43,
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "residue",
+              4,
+              60,
+              "f76a41f5b081ae4a47f3e27c01ed9b9b58f38c8503a64a56cf24477f118bd975",
+              {
+                "calls": 0,
+                "count": 25,
+                "hits": 1,
+                "ms": 1.78,
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "triangle",
+              0,
+              0,
+              null,
+              {
+                "calls": 1,
+                "count": 40,
+                "hits": 0,
+                "ms": 1601.27,
+                "prompt": "20ba7bb0a06fe11c8a96ab31147703ea4841ed320332631e112dfe18f40a864a",
+                "reason": "invalid_candidate",
+                "route": "model",
+                "visible": 0
+              }
+            ],
+            [
+              "pairwise",
+              4,
+              60,
+              "449f861d50db72156ccfb7189b9a10f6e539f6e3e8413b0c49275f5bac927527",
+              {
+                "calls": 0,
+                "count": 92,
+                "hits": 4,
+                "ms": 22.51,
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "columns": "id,visible/4,held_out/60,candidate_sha,trace",
+          "method": "search_then_model_1_detail",
+          "missed": 1,
+          "rows": [
+            [
+              "band",
+              4,
+              60,
+              "8b17a5d9d71274e8c11d44a129c09c8f4bf64869c46545e347c4d259e1602da1",
+              {
+                "calls": 0,
+                "count": 31,
+                "hits": 1,
+                "ms": 3.18,
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "tile",
+              4,
+              37,
+              "7214db41e9033b0383bff3b4c6c7dea795880810414114e17fb5dc422753f883",
+              {
+                "calls": 0,
+                "count": 65,
+                "hits": 3,
+                "ms": 6.74,
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "track",
+              4,
+              60,
+              "b60ad9089b30aa487fde0df4c7b3966965d132ab3712c6803c46889dda56ad3a",
+              {
+                "calls": 0,
+                "count": 52,
+                "hits": 1,
+                "ms": 5.86,
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "spread",
+              4,
+              60,
+              "037f4a3e2af7912fd77d7dcefcec504c2537eb508a125a2d88010201c2d3c6c6",
+              {
+                "calls": 0,
+                "count": 47,
+                "hits": 3,
+                "ms": 5.97,
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "columns": "id,visible/4,held_out/60,candidate_sha,trace",
+          "method": "search_then_model_1_detail",
+          "missed": 0,
+          "rows": [
+            [
+              "trim-tail",
+              4,
+              60,
+              "b6922e786b7bf090abeb0904dbb10cccc3728e2bf9e858dc6f2fe914441b89ac",
+              {
+                "calls": 0,
+                "count": 15,
+                "hits": 1,
+                "ms": 1.46,
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "indices",
+              4,
+              60,
+              "8e72760fc9ccc37ba0d5c131d4fb9531218ca48146a4c5bf72856d7dcb5054bf",
+              {
+                "calls": 0,
+                "count": 74,
+                "hits": 1,
+                "ms": 17.24,
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "elevator",
+              4,
+              60,
+              "6f39480c62203f9b5bde5aa3eee92490f24a1cf3ac779963ad76383b33b45880",
+              {
+                "calls": 0,
+                "count": 75,
+                "hits": 2,
+                "ms": 9.45,
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "prefix",
+              4,
+              60,
+              "4041fb94eb952299afc9816ed2b6ad02f8f11dc35d1e411acfde2803c19fca4c",
+              {
+                "calls": 0,
+                "count": 42,
+                "hits": 1,
+                "ms": 5.14,
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "all_hidden": 9,
+          "calls": 12,
+          "false_accept": 2,
+          "held": 1,
+          "method": "model_then_search_1",
+          "missed": 3,
+          "ms": 16993.18,
+          "tested": 12
+        },
+        {
+          "columns": "id,visible/4,held_out/60,candidate_sha,trace",
+          "method": "model_then_search_1_detail",
+          "missed": 1,
+          "rows": [
+            [
+              "repeat",
+              4,
+              60,
+              "c34c819c33ebbe33c14f7d8130763c46161a6fc4982bfccb26e44e7a1c8c60cb",
+              {
+                "calls": 1,
+                "count": 26,
+                "hits": 1,
+                "ms": 1272.75,
+                "prompt": "28ac9871412c6994aec5ecd9d0f802a717a361d4f2c8901c580fa2de2f7581d1",
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "residue",
+              4,
+              60,
+              "f76a41f5b081ae4a47f3e27c01ed9b9b58f38c8503a64a56cf24477f118bd975",
+              {
+                "calls": 1,
+                "count": 25,
+                "hits": 1,
+                "ms": 1397.98,
+                "prompt": "4764d18f61a32d080e006a1c964144de1064adf56c6715f4e10a6501b032b2a4",
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "triangle",
+              0,
+              0,
+              null,
+              {
+                "calls": 1,
+                "count": 40,
+                "hits": 0,
+                "ms": 1617.21,
+                "prompt": "20ba7bb0a06fe11c8a96ab31147703ea4841ed320332631e112dfe18f40a864a",
+                "reason": "invalid_candidate",
+                "route": "search",
+                "visible": 0
+              }
+            ],
+            [
+              "pairwise",
+              4,
+              60,
+              "449f861d50db72156ccfb7189b9a10f6e539f6e3e8413b0c49275f5bac927527",
+              {
+                "calls": 1,
+                "count": 92,
+                "hits": 4,
+                "ms": 2747.65,
+                "prompt": "f07db5927d05b6405264849a6af21c06ec8f53fc3388a0fcf4e72e15b25c4cec",
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "columns": "id,visible/4,held_out/60,candidate_sha,trace",
+          "method": "model_then_search_1_detail",
+          "missed": 2,
+          "rows": [
+            [
+              "band",
+              4,
+              49,
+              "aa580ae1567c9ea162546ebd127a1cce06c807227a48370df4f0adafc56657c0",
+              {
+                "calls": 1,
+                "hits": 0,
+                "ms": 1069.78,
+                "prompt": "82911a3d61914bf3c47bb93e179f5e4c062d517e2e8f1b6abfde1e64bf606621",
+                "reason": null,
+                "route": "model",
+                "visible": 4
+              }
+            ],
+            [
+              "tile",
+              4,
+              37,
+              "7214db41e9033b0383bff3b4c6c7dea795880810414114e17fb5dc422753f883",
+              {
+                "calls": 1,
+                "count": 65,
+                "hits": 3,
+                "ms": 1437.3,
+                "prompt": "a87822d88d3e34d7ee66b8c820a8a04dd05cf08b7a4e303244db89f87ef46667",
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "track",
+              4,
+              60,
+              "b60ad9089b30aa487fde0df4c7b3966965d132ab3712c6803c46889dda56ad3a",
+              {
+                "calls": 1,
+                "count": 52,
+                "hits": 1,
+                "ms": 1221.95,
+                "prompt": "c7506d01922f274d94c33161fe6b4267267a8affe3ddc43eeb9e37074589cd10",
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "spread",
+              4,
+              60,
+              "037f4a3e2af7912fd77d7dcefcec504c2537eb508a125a2d88010201c2d3c6c6",
+              {
+                "calls": 1,
+                "hits": 0,
+                "ms": 1250.86,
+                "prompt": "09cb8b0b4aaa6561ebfef355174116dd1dc295966ef36025983f234ce2fc132e",
+                "reason": null,
+                "route": "model",
+                "visible": 4
+              }
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "columns": "id,visible/4,held_out/60,candidate_sha,trace",
+          "method": "model_then_search_1_detail",
+          "missed": 0,
+          "rows": [
+            [
+              "trim-tail",
+              4,
+              60,
+              "b6922e786b7bf090abeb0904dbb10cccc3728e2bf9e858dc6f2fe914441b89ac",
+              {
+                "calls": 1,
+                "count": 15,
+                "hits": 1,
+                "ms": 1040.31,
+                "prompt": "23247faf0222b78ec59406d4b51f59ad31e9d2ff75f72cfee6025293825f28f2",
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "indices",
+              4,
+              60,
+              "8e72760fc9ccc37ba0d5c131d4fb9531218ca48146a4c5bf72856d7dcb5054bf",
+              {
+                "calls": 1,
+                "count": 74,
+                "hits": 1,
+                "ms": 1438.39,
+                "prompt": "41c4150a7d5c22f4b812e7c80615cc071258f532465d3942ab964398c239c8da",
+                "reason": "invalid_candidate",
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "elevator",
+              4,
+              60,
+              "6f39480c62203f9b5bde5aa3eee92490f24a1cf3ac779963ad76383b33b45880",
+              {
+                "calls": 1,
+                "count": 75,
+                "hits": 2,
+                "ms": 1315.08,
+                "prompt": "6fb1553b5171fb736114e1508b587f4c3d0f1f14ea1bdb3fc989e91e449b7114",
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "prefix",
+              4,
+              60,
+              "4041fb94eb952299afc9816ed2b6ad02f8f11dc35d1e411acfde2803c19fca4c",
+              {
+                "calls": 1,
+                "count": 42,
+                "hits": 1,
+                "ms": 1183.92,
+                "prompt": "997955d8825fef75f33693ecb972a5e5d01a4f87c2efa5face9461ad685b9771",
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "attempts_so_far": 50,
+          "failure": null,
+          "group": "transfer",
+          "method": "session_1",
+          "missed": 0,
+          "order": 11202,
+          "tested": 1
+        },
+        {
+          "all_hidden": 1,
+          "calls": 12,
+          "false_accept": 1,
+          "held": 10,
+          "method": "whole_2",
+          "missed": 11,
+          "ms": 16753.89,
+          "tested": 12
+        },
+        {
+          "columns": "id,visible/4,held_out/60,candidate_sha,trace",
+          "method": "whole_2_detail",
+          "missed": 4,
+          "rows": [
+            [
+              "elevator",
+              2,
+              1,
+              "704d07b94234748dd946ec532308a7fa3ac98d1765870b37f3b098362fdf0d30",
+              {
+                "calls": 1,
+                "hits": 0,
+                "ms": 1275.69,
+                "prompt": "6fb1553b5171fb736114e1508b587f4c3d0f1f14ea1bdb3fc989e91e449b7114",
+                "reason": null,
+                "route": "model",
+                "visible": 2
+              }
+            ],
+            [
+              "indices",
+              0,
+              0,
+              null,
+              {
+                "calls": 1,
+                "hits": 0,
+                "ms": 1430.89,
+                "prompt": "41c4150a7d5c22f4b812e7c80615cc071258f532465d3942ab964398c239c8da",
+                "reason": "invalid_candidate",
+                "route": "model",
+                "visible": 0
+              }
+            ],
+            [
+              "repeat",
+              2,
+              2,
+              "1aab06a0bf463e0bd452937439132791c05ccd0032e47923f7c6dbdd6de67b18",
+              {
+                "calls": 1,
+                "hits": 0,
+                "ms": 1280.23,
+                "prompt": "28ac9871412c6994aec5ecd9d0f802a717a361d4f2c8901c580fa2de2f7581d1",
+                "reason": null,
+                "route": "model",
+                "visible": 2
+              }
+            ],
+            [
+              "track",
+              2,
+              8,
+              "ade4c7a2538b35ae02120e6641f81afc2b398d823c1c11e003c1c5ed36bbda19",
+              {
+                "calls": 1,
+                "hits": 0,
+                "ms": 1198.19,
+                "prompt": "c7506d01922f274d94c33161fe6b4267267a8affe3ddc43eeb9e37074589cd10",
+                "reason": null,
+                "route": "model",
+                "visible": 2
+              }
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "columns": "id,visible/4,held_out/60,candidate_sha,trace",
+          "method": "whole_2_detail",
+          "missed": 4,
+          "rows": [
+            [
+              "prefix",
+              2,
+              59,
+              "e9ebd71645e271984442e289f091858004917bddf128fb2ab8d58ec00046b281",
+              {
+                "calls": 1,
+                "hits": 0,
+                "ms": 1182.47,
+                "prompt": "997955d8825fef75f33693ecb972a5e5d01a4f87c2efa5face9461ad685b9771",
+                "reason": null,
+                "route": "model",
+                "visible": 2
+              }
+            ],
+            [
+              "band",
+              4,
+              49,
+              "aa580ae1567c9ea162546ebd127a1cce06c807227a48370df4f0adafc56657c0",
+              {
+                "calls": 1,
+                "hits": 0,
+                "ms": 1056.47,
+                "prompt": "82911a3d61914bf3c47bb93e179f5e4c062d517e2e8f1b6abfde1e64bf606621",
+                "reason": null,
+                "route": "model",
+                "visible": 4
+              }
+            ],
+            [
+              "residue",
+              2,
+              16,
+              "0f10efc83fd22e4700743ebaf7d4eafea399a8ec97cc3d264f6f5e4819192fbe",
+              {
+                "calls": 1,
+                "hits": 0,
+                "ms": 1416.29,
+                "prompt": "4764d18f61a32d080e006a1c964144de1064adf56c6715f4e10a6501b032b2a4",
+                "reason": null,
+                "route": "model",
+                "visible": 2
+              }
+            ],
+            [
+              "pairwise",
+              2,
+              45,
+              "85008cc63d2335729106cea9279efa6464494eb16934df38031fb65811d4855f",
+              {
+                "calls": 1,
+                "hits": 0,
+                "ms": 2695.75,
+                "prompt": "f07db5927d05b6405264849a6af21c06ec8f53fc3388a0fcf4e72e15b25c4cec",
+                "reason": null,
+                "route": "model",
+                "visible": 2
+              }
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "columns": "id,visible/4,held_out/60,candidate_sha,trace",
+          "method": "whole_2_detail",
+          "missed": 3,
+          "rows": [
+            [
+              "spread",
+              4,
+              60,
+              "037f4a3e2af7912fd77d7dcefcec504c2537eb508a125a2d88010201c2d3c6c6",
+              {
+                "calls": 1,
+                "hits": 0,
+                "ms": 1277.13,
+                "prompt": "09cb8b0b4aaa6561ebfef355174116dd1dc295966ef36025983f234ce2fc132e",
+                "reason": null,
+                "route": "model",
+                "visible": 4
+              }
+            ],
+            [
+              "trim-tail",
+              0,
+              0,
+              "a120f4a48980bac08a0cbcf8a3f84049bd68719c3c9f17a95f814764dde21697",
+              {
+                "calls": 1,
+                "hits": 0,
+                "ms": 1060.36,
+                "prompt": "23247faf0222b78ec59406d4b51f59ad31e9d2ff75f72cfee6025293825f28f2",
+                "reason": null,
+                "route": "model",
+                "visible": 0
+              }
+            ],
+            [
+              "tile",
+              2,
+              38,
+              "934c74b2d387f196e53802c32f69af36ff643c188067c0dc8341c3a5546f69fa",
+              {
+                "calls": 1,
+                "hits": 0,
+                "ms": 1284.86,
+                "prompt": "a87822d88d3e34d7ee66b8c820a8a04dd05cf08b7a4e303244db89f87ef46667",
+                "reason": null,
+                "route": "model",
+                "visible": 2
+              }
+            ],
+            [
+              "triangle",
+              0,
+              0,
+              null,
+              {
+                "calls": 1,
+                "hits": 0,
+                "ms": 1595.56,
+                "prompt": "20ba7bb0a06fe11c8a96ab31147703ea4841ed320332631e112dfe18f40a864a",
+                "reason": "invalid_candidate",
+                "route": "model",
+                "visible": 0
+              }
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "all_hidden": 10,
+          "calls": 1,
+          "false_accept": 1,
+          "held": 1,
+          "method": "search_then_model_2",
+          "missed": 2,
+          "ms": 1705.84,
+          "tested": 12
+        },
+        {
+          "columns": "id,visible/4,held_out/60,candidate_sha,trace",
+          "method": "search_then_model_2_detail",
+          "missed": 0,
+          "rows": [
+            [
+              "elevator",
+              4,
+              60,
+              "6f39480c62203f9b5bde5aa3eee92490f24a1cf3ac779963ad76383b33b45880",
+              {
+                "calls": 0,
+                "count": 75,
+                "hits": 2,
+                "ms": 9.48,
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "indices",
+              4,
+              60,
+              "8e72760fc9ccc37ba0d5c131d4fb9531218ca48146a4c5bf72856d7dcb5054bf",
+              {
+                "calls": 0,
+                "count": 74,
+                "hits": 1,
+                "ms": 17.39,
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "repeat",
+              4,
+              60,
+              "c34c819c33ebbe33c14f7d8130763c46161a6fc4982bfccb26e44e7a1c8c60cb",
+              {
+                "calls": 0,
+                "count": 26,
+                "hits": 1,
+                "ms": 3.68,
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "track",
+              4,
+              60,
+              "b60ad9089b30aa487fde0df4c7b3966965d132ab3712c6803c46889dda56ad3a",
+              {
+                "calls": 0,
+                "count": 52,
+                "hits": 1,
+                "ms": 5.74,
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "columns": "id,visible/4,held_out/60,candidate_sha,trace",
+          "method": "search_then_model_2_detail",
+          "missed": 0,
+          "rows": [
+            [
+              "prefix",
+              4,
+              60,
+              "4041fb94eb952299afc9816ed2b6ad02f8f11dc35d1e411acfde2803c19fca4c",
+              {
+                "calls": 0,
+                "count": 42,
+                "hits": 1,
+                "ms": 5.27,
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "band",
+              4,
+              60,
+              "8b17a5d9d71274e8c11d44a129c09c8f4bf64869c46545e347c4d259e1602da1",
+              {
+                "calls": 0,
+                "count": 31,
+                "hits": 1,
+                "ms": 3.09,
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "residue",
+              4,
+              60,
+              "f76a41f5b081ae4a47f3e27c01ed9b9b58f38c8503a64a56cf24477f118bd975",
+              {
+                "calls": 0,
+                "count": 25,
+                "hits": 1,
+                "ms": 1.79,
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "pairwise",
+              4,
+              60,
+              "449f861d50db72156ccfb7189b9a10f6e539f6e3e8413b0c49275f5bac927527",
+              {
+                "calls": 0,
+                "count": 92,
+                "hits": 4,
+                "ms": 22.64,
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "columns": "id,visible/4,held_out/60,candidate_sha,trace",
+          "method": "search_then_model_2_detail",
+          "missed": 2,
+          "rows": [
+            [
+              "spread",
+              4,
+              60,
+              "037f4a3e2af7912fd77d7dcefcec504c2537eb508a125a2d88010201c2d3c6c6",
+              {
+                "calls": 0,
+                "count": 47,
+                "hits": 3,
+                "ms": 5.74,
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "trim-tail",
+              4,
+              60,
+              "b6922e786b7bf090abeb0904dbb10cccc3728e2bf9e858dc6f2fe914441b89ac",
+              {
+                "calls": 0,
+                "count": 15,
+                "hits": 1,
+                "ms": 1.42,
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "tile",
+              4,
+              37,
+              "7214db41e9033b0383bff3b4c6c7dea795880810414114e17fb5dc422753f883",
+              {
+                "calls": 0,
+                "count": 65,
+                "hits": 3,
+                "ms": 6.73,
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "triangle",
+              0,
+              0,
+              null,
+              {
+                "calls": 1,
+                "count": 40,
+                "hits": 0,
+                "ms": 1622.87,
+                "prompt": "20ba7bb0a06fe11c8a96ab31147703ea4841ed320332631e112dfe18f40a864a",
+                "reason": "invalid_candidate",
+                "route": "model",
+                "visible": 0
+              }
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "all_hidden": 9,
+          "calls": 12,
+          "false_accept": 2,
+          "held": 1,
+          "method": "model_then_search_2",
+          "missed": 3,
+          "ms": 16810.04,
+          "tested": 12
+        },
+        {
+          "columns": "id,visible/4,held_out/60,candidate_sha,trace",
+          "method": "model_then_search_2_detail",
+          "missed": 0,
+          "rows": [
+            [
+              "elevator",
+              4,
+              60,
+              "6f39480c62203f9b5bde5aa3eee92490f24a1cf3ac779963ad76383b33b45880",
+              {
+                "calls": 1,
+                "count": 75,
+                "hits": 2,
+                "ms": 1306.74,
+                "prompt": "6fb1553b5171fb736114e1508b587f4c3d0f1f14ea1bdb3fc989e91e449b7114",
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "indices",
+              4,
+              60,
+              "8e72760fc9ccc37ba0d5c131d4fb9531218ca48146a4c5bf72856d7dcb5054bf",
+              {
+                "calls": 1,
+                "count": 74,
+                "hits": 1,
+                "ms": 1412.95,
+                "prompt": "41c4150a7d5c22f4b812e7c80615cc071258f532465d3942ab964398c239c8da",
+                "reason": "invalid_candidate",
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "repeat",
+              4,
+              60,
+              "c34c819c33ebbe33c14f7d8130763c46161a6fc4982bfccb26e44e7a1c8c60cb",
+              {
+                "calls": 1,
+                "count": 26,
+                "hits": 1,
+                "ms": 1288.81,
+                "prompt": "28ac9871412c6994aec5ecd9d0f802a717a361d4f2c8901c580fa2de2f7581d1",
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "track",
+              4,
+              60,
+              "b60ad9089b30aa487fde0df4c7b3966965d132ab3712c6803c46889dda56ad3a",
+              {
+                "calls": 1,
+                "count": 52,
+                "hits": 1,
+                "ms": 1205.9,
+                "prompt": "c7506d01922f274d94c33161fe6b4267267a8affe3ddc43eeb9e37074589cd10",
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "columns": "id,visible/4,held_out/60,candidate_sha,trace",
+          "method": "model_then_search_2_detail",
+          "missed": 1,
+          "rows": [
+            [
+              "prefix",
+              4,
+              60,
+              "4041fb94eb952299afc9816ed2b6ad02f8f11dc35d1e411acfde2803c19fca4c",
+              {
+                "calls": 1,
+                "count": 42,
+                "hits": 1,
+                "ms": 1159.63,
+                "prompt": "997955d8825fef75f33693ecb972a5e5d01a4f87c2efa5face9461ad685b9771",
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "band",
+              4,
+              49,
+              "aa580ae1567c9ea162546ebd127a1cce06c807227a48370df4f0adafc56657c0",
+              {
+                "calls": 1,
+                "hits": 0,
+                "ms": 1080.83,
+                "prompt": "82911a3d61914bf3c47bb93e179f5e4c062d517e2e8f1b6abfde1e64bf606621",
+                "reason": null,
+                "route": "model",
+                "visible": 4
+              }
+            ],
+            [
+              "residue",
+              4,
+              60,
+              "f76a41f5b081ae4a47f3e27c01ed9b9b58f38c8503a64a56cf24477f118bd975",
+              {
+                "calls": 1,
+                "count": 25,
+                "hits": 1,
+                "ms": 1388.79,
+                "prompt": "4764d18f61a32d080e006a1c964144de1064adf56c6715f4e10a6501b032b2a4",
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "pairwise",
+              4,
+              60,
+              "449f861d50db72156ccfb7189b9a10f6e539f6e3e8413b0c49275f5bac927527",
+              {
+                "calls": 1,
+                "count": 92,
+                "hits": 4,
+                "ms": 2741.71,
+                "prompt": "f07db5927d05b6405264849a6af21c06ec8f53fc3388a0fcf4e72e15b25c4cec",
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "columns": "id,visible/4,held_out/60,candidate_sha,trace",
+          "method": "model_then_search_2_detail",
+          "missed": 2,
+          "rows": [
+            [
+              "spread",
+              4,
+              60,
+              "037f4a3e2af7912fd77d7dcefcec504c2537eb508a125a2d88010201c2d3c6c6",
+              {
+                "calls": 1,
+                "hits": 0,
+                "ms": 1258.18,
+                "prompt": "09cb8b0b4aaa6561ebfef355174116dd1dc295966ef36025983f234ce2fc132e",
+                "reason": null,
+                "route": "model",
+                "visible": 4
+              }
+            ],
+            [
+              "trim-tail",
+              4,
+              60,
+              "b6922e786b7bf090abeb0904dbb10cccc3728e2bf9e858dc6f2fe914441b89ac",
+              {
+                "calls": 1,
+                "count": 15,
+                "hits": 1,
+                "ms": 1031.39,
+                "prompt": "23247faf0222b78ec59406d4b51f59ad31e9d2ff75f72cfee6025293825f28f2",
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "tile",
+              4,
+              37,
+              "7214db41e9033b0383bff3b4c6c7dea795880810414114e17fb5dc422753f883",
+              {
+                "calls": 1,
+                "count": 65,
+                "hits": 3,
+                "ms": 1298.05,
+                "prompt": "a87822d88d3e34d7ee66b8c820a8a04dd05cf08b7a4e303244db89f87ef46667",
+                "reason": null,
+                "route": "search",
+                "visible": 4
+              }
+            ],
+            [
+              "triangle",
+              0,
+              0,
+              null,
+              {
+                "calls": 1,
+                "count": 40,
+                "hits": 0,
+                "ms": 1637.06,
+                "prompt": "20ba7bb0a06fe11c8a96ab31147703ea4841ed320332631e112dfe18f40a864a",
+                "reason": "invalid_candidate",
+                "route": "search",
+                "visible": 0
+              }
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "attempts_so_far": 75,
+          "failure": null,
+          "group": "transfer",
+          "method": "session_2",
+          "missed": 0,
+          "order": 11203,
+          "tested": 1
+        }
+      ]
+    }
+  ]
+}
