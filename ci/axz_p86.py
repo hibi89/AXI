@@ -50,6 +50,7 @@ def learn(t,expr,checks):
 def replay(record):
     assert not Path("model.gguf").exists() and not Path("llama-cli").exists()
     name,ver,path,bounds = record
+    path = Path(path)
     t = contract(N,bounds)
     for i in range(4):
         x = sample(N,[-6,-5,-2,0,0,1],t=17+i,w=5)
