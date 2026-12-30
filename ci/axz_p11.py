@@ -62,7 +62,7 @@ def exercise(tasks):
     edits = project.propose(base)
     assert project.preview(base,edits)==project.TARGET
     assert project.snapshot(original)==base and not Path(".axi").exists()
-    work = Path("source")
+    work = Path.cwd()/"source"
     work.mkdir()
     for k,v in base.items():
         project.put(work/k,v)
