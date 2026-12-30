@@ -1,0 +1,120 @@
+{
+  "commit": "d4a313423037b215dc77de00fc469912058c55a3",
+  "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/52743999125",
+  "jobs": [
+    {
+      "name": "compare (ubuntu-24.04)",
+      "id": 163244027917,
+      "conclusion": "success",
+      "observations": [
+        {
+          "audit": [],
+          "bytes": 688,
+          "excluded": [
+            "link",
+            "link",
+            "outside_allowlist",
+            "private_or_cache",
+            "private_or_cache"
+          ],
+          "hashes": {
+            "input.csv": "473a6ae9ae725a5671c2d41fb1a0065d69130be4ceeaec0df467f3c28808d1d2",
+            "policy.txt": "6afd9c1cbf495f9221fe5f9d03d4f0e962babd83fd293c696e69686510611a63",
+            "settle.py": "5f6193824cfa9f85451a75b1275b2fb9ddc85983a34c3c68e35bea58bdb31dd7",
+            "single.json": "76056a012b53c7678ecf2867b2ee0b85dcfd01453c5d4742bb67b64b1860a755"
+          },
+          "method": "A",
+          "missed": 0,
+          "selected": [
+            "input.csv",
+            "policy.txt",
+            "settle.py",
+            "single.json"
+          ],
+          "tested": 13
+        },
+        {
+          "audit": [],
+          "bytes": 598,
+          "excluded": [
+            "link",
+            "link",
+            "outside_allowlist",
+            "private_or_cache",
+            "private_or_cache"
+          ],
+          "hashes": {
+            "imports/invoices.json": "4ee61c38c92dfb716e9ca2b4540c85276f32be79909cc84861e77f33d987bd4a",
+            "lib/reconcile.py": "e093313d701b07842e18fd2209e129efb7cc767110649192ff60678c9518e290",
+            "single.json": "76056a012b53c7678ecf2867b2ee0b85dcfd01453c5d4742bb67b64b1860a755"
+          },
+          "method": "B",
+          "missed": 0,
+          "selected": [
+            "imports/invoices.json",
+            "lib/reconcile.py",
+            "single.json"
+          ],
+          "tested": 13
+        }
+      ]
+    },
+    {
+      "name": "compare (windows-2022)",
+      "id": 163244028249,
+      "conclusion": "success",
+      "observations": [
+        {
+          "audit": [],
+          "bytes": 688,
+          "excluded": [
+            "link",
+            "link",
+            "outside_allowlist",
+            "private_or_cache",
+            "private_or_cache"
+          ],
+          "hashes": {
+            "input.csv": "473a6ae9ae725a5671c2d41fb1a0065d69130be4ceeaec0df467f3c28808d1d2",
+            "policy.txt": "6afd9c1cbf495f9221fe5f9d03d4f0e962babd83fd293c696e69686510611a63",
+            "settle.py": "5f6193824cfa9f85451a75b1275b2fb9ddc85983a34c3c68e35bea58bdb31dd7",
+            "single.json": "76056a012b53c7678ecf2867b2ee0b85dcfd01453c5d4742bb67b64b1860a755"
+          },
+          "method": "A",
+          "missed": 0,
+          "selected": [
+            "input.csv",
+            "policy.txt",
+            "settle.py",
+            "single.json"
+          ],
+          "tested": 13
+        },
+        {
+          "audit": [],
+          "bytes": 598,
+          "excluded": [
+            "link",
+            "link",
+            "outside_allowlist",
+            "private_or_cache",
+            "private_or_cache"
+          ],
+          "hashes": {
+            "imports/invoices.json": "4ee61c38c92dfb716e9ca2b4540c85276f32be79909cc84861e77f33d987bd4a",
+            "lib/reconcile.py": "e093313d701b07842e18fd2209e129efb7cc767110649192ff60678c9518e290",
+            "single.json": "76056a012b53c7678ecf2867b2ee0b85dcfd01453c5d4742bb67b64b1860a755"
+          },
+          "method": "B",
+          "missed": 0,
+          "selected": [
+            "imports/invoices.json",
+            "lib/reconcile.py",
+            "single.json"
+          ],
+          "tested": 13
+        }
+      ]
+    }
+  ]
+}
