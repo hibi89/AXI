@@ -36,7 +36,21 @@ def compare(method,reader):
         assert reader(root)["status"]=="VERIFIED"
         with closing(sqlite3.connect(":memory:")) as base:
             with closing(sqlite3.connect(file)) as db:
-                db.backup(base)
+                # Build a minimal synthetic read-model fixture from row values.
+                # The source ledger retains all its normal integrity constraints.
+                for table,cols in (("lab_steps","slot,run"),("tasks","id,spec,hash"),
+                                   ("receipts","seq,id,state,detail")):
+                    base.execute(f"CREATE TABLE {table} ({cols})")
+                    placeholders = ",".join("?" for _ in cols.split(","))
+                    base.executemany(f"INSERT INTO {table} VALUES ({placeholders})",
+                                     db.execute(f"SELECT {cols} FROM {table}"))
+                base.commit()
+            fixture = root/"fixture"
+            (fixture/".axi").mkdir(parents=True)
+            import shutil
+            for folder in ("objects","workspaces"):
+                shutil.copytree(root/".axi"/folder,fixture/".axi"/folder)
+            file = fixture/".axi/store.sqlite"
             for key,commands in MUTATIONS.items():
                 with closing(sqlite3.connect(file)) as db:
                     base.backup(db)
@@ -44,12 +58,13 @@ def compare(method,reader):
                         for command in commands:
                             db.execute(command,(runs[2],) if "?" in command else ())
                 try:
-                    result = reader(root)
+                    result = reader(fixture)
                     cases[key] = result["status"]
                 except (sqlite3.Error, ValueError, KeyError, TypeError) as exc:
                     cases[key] = "ERROR_"+type(exc).__name__
             with closing(sqlite3.connect(file)) as db:
                 base.backup(db)
+        assert reader(fixture)["status"]=="VERIFIED"
         assert reader(root)["status"]=="VERIFIED"
     missed = sum(x=="VERIFIED" or x.startswith("ERROR") for x in cases.values())
     print("LAB_RESULT "+json.dumps(dict(method=method,tested=len(cases),missed=missed,
