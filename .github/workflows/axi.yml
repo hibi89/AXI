@@ -2,14 +2,18 @@ name: AXI cloud checks
 on:
   push:
     branches: [dev/axi-v1]
-    paths: ['src/**', 'ci/demo_a.py', 'ci/project_a.py', 'ci/public_mission.py', 'docs/settlement_cases.v1.json', 'tests/**', 'benchmarks/**', 'fixtures/**', 'pyproject.toml', '.github/workflows/axi.yml', 'packaging/**']
+    paths: ['src/**', 'ci/demo_a.py', 'mvp.py', 'MVP.md', 'ci/check_mvp.py', 'mvp-dist/**', 'AXI-MVP.cmd', 'ci/project_a.py', 'ci/public_mission.py', 'docs/settlement_cases.v1.json', 'tests/**', 'benchmarks/**', 'fixtures/**', 'pyproject.toml', '.github/workflows/axi.yml', 'packaging/**']
 permissions:
   contents: read
 jobs:
   demo-a:
     if: github.event.repository.private == false
-    runs-on: ubuntu-24.04
-    timeout-minutes: 3
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2022]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 4
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -17,8 +21,8 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.11'
-      - name: Offline synthetic repair and transfer
-        run: python -I -B ci/demo_a.py
+      - name: Verify and run the extracted offline MVP
+        run: python -I -B -X utf8 ci/check_mvp.py
   check:
     if: github.event.repository.private == false
     strategy:
