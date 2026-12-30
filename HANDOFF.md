@@ -1,3 +1,16 @@
+## 2026-12-30 KST · DEMO-A 오프라인 MVP
+
+[ZIP 다운로드](https://github.com/hibi89/IL-LABS-VonNeumann/raw/de4d81d1bbf60d0c0b10fc3a036c996a920f65a6/mvp-dist/AXI-MVP.zip) · [사용 안내](MVP.md) · [실험·실패·재검증](reports/52701717516/summary.md)
+
+후보 `de4d81d1bbf60d0c0b10fc3a036c996a920f65a6`. Windows Server 2022와 Ubuntu 24.04에서 동일한 ZIP을 풀어 두 합성 프로젝트와 보고서 생성을 확인했다. 각 환경 24건 중 정상 18건과 충돌 보류 6건이 기대값과 일치했다. 현재 범위는 합성 MVP까지다. 임의 사용자 프로젝트·실모델·목표 GPU·독립 검수는 미실행이다.
+
+### 사용자 요청으로 MVP에서 인계
+
+1. Python 3.11 환경에서 압축을 풀고 `python -I -B -X utf8 mvp.py`를 실행한다. 출력 폴더의 report.html과 evidence.json을 함께 확인한다. 기존 고정 ZIP은 덮어쓰지 않았다.
+2. [동명 후보 미리보기](docs/APP03_PREVIEW.md), [수정안](src/axi/repair.py), [A 관찰과 B 실행](ci/demo_a.py), [압축본 검증](ci/check_mvp.py)을 읽는다.
+3. 새로 개발을 요청받으면 APP03-05~06부터 작업대의 후보 비교 결과를 실제 실행에 고정하고, 선택 직후 판본이 바뀐 경우와 재개 시 변경을 재현한다. 이후 BASE06과 APP04로 사본 범위를 확장한다. 기존 합성 승인과 외부 파일 승인은 구분한다.
+4. 소스 변경 후 ZIP을 갱신할 때 검사기는 [포함 파일과 줄바꿈](ci/check_mvp.py)을 기준으로 다시 빌드한 바이트를 확인한다. 다른 판본의 성공을 이어받지 않는다.
+
 ## 2026-12-30 KST · 최종 사용 장면에서 역추적하는 설계 v1.2
 
 **2026-12-30 · [설계 v1.2](docs/ULTIMATE_BLUEPRINT.md)**　다음 개발은 DEMO-A이다. 두 번째 프로젝트의 최종 결과에서 거꾸로 추적해 선택·수정·복구·경험 전이를 한 사본에서 연결한다. APP03-03은 이 시연의 선택 시험이다. 기존 번호와 의존성은 증거 추적과 실제 인수에 사용한다.

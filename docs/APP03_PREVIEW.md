@@ -2,6 +2,18 @@
 
 [회귀 기록](../reports/52134748269/summary.md) · [작업표](backlog/APP.md#app03) · [명세](../src/axi/task.py)
 
+## DEMO-A 사용 예
+
+Python 패키지 설치 후 정산 명세와 현재 작업공간에서 승인된 파일 사본으로 다음 명령을 실행한다.
+
+```sh
+axi experience preview --spec task.json --select 정산 first/backend.axnode second/backend.axnode
+```
+
+작업대에서는 작업공간 → 정산 AXNODE 후보 비교를 사용한다. [동일한 함수](../src/axi/preview.py)가 직접 입력한 합성 정산 명세와 최대 16개 파일을 대조한다. 외부 자료 참조나 다른 가족은 이 미리보기에서 지원하지 않는다. 같은 ID가 여럿이거나 기준이 없으면 CHOOSE로 돌려준다. 파일 손상과 비활성 판본, 기준 불일치는 별개다.
+
+새 작업을 별도로 제출한 후 `axi node run FILE RUN_ID --expect-preview BINDING`에 READY의 selected.binding을 전달하면 실행 직전 원장에서 재계산해 변경을 거절한다. 권한은 그대로 재확인한다. 재개는 원래 실행 회차를 쓰므로 이 옵션과 함께 쓰지 않는다. 자동 경로와 작업대 일반 실행은 별도로 동작한다.
+
 ## 현재 호출 경로
 
 |작업|CLI|작업대|공유하는 처리|
@@ -20,7 +32,7 @@
 3. 거절하면 QUEUED → PRECHECK → HOLD 또는 FAILED만 기록한다. 결과와 실행 폴더를 만들지 않는다. 승인된 작업의 실행·확정 시 기존 재검사도 유지한다.
 4. 계산 후 금액 충돌은 검수 가능한 결과가 있는 HOLD다. 임의 ValueError는 적용 보류로 분류하지 않는다. 예외 처리는 파일 검증 경계에서 정한 오류에만 적용한다.
 
-## 계획 형식 고정 · 아직 공통 UI에 연결하지 않음
+## 계획 형식과 MVP의 정산 파일 경로
 
 다음은 계약 예시다. 실제 수치와 해시는 요청에서 계산하며 예시 ID에 실행 권한이 없다.
 

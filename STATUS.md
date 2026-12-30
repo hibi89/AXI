@@ -1,3 +1,9 @@
+## 2026-12-30 KST · DEMO-A 오프라인 MVP
+
+[ZIP 다운로드](https://github.com/hibi89/IL-LABS-VonNeumann/raw/de4d81d1bbf60d0c0b10fc3a036c996a920f65a6/mvp-dist/AXI-MVP.zip) · [사용 안내](MVP.md) · [실험·실패·재검증](reports/52701717516/summary.md)
+
+후보 `de4d81d1bbf60d0c0b10fc3a036c996a920f65a6`. Windows Server 2022와 Ubuntu 24.04에서 동일한 ZIP을 풀어 두 합성 프로젝트와 보고서 생성을 확인했다. 각 환경 24건 중 정상 18건과 충돌 보류 6건이 기대값과 일치했다. 현재 범위는 합성 MVP까지다. 임의 사용자 프로젝트·실모델·목표 GPU·독립 검수는 미실행이다.
+
 ## 2026-12-30 KST · 최종 사용 장면에서 역추적하는 설계 v1.2
 
 **2026-12-30 · [설계 v1.2](docs/ULTIMATE_BLUEPRINT.md)**　다음 개발은 DEMO-A이다. 두 번째 프로젝트의 최종 결과에서 거꾸로 추적해 선택·수정·복구·경험 전이를 한 사본에서 연결한다. APP03-03은 이 시연의 선택 시험이다. 기존 번호와 의존성은 증거 추적과 실제 인수에 사용한다.

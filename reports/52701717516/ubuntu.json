@@ -1,0 +1,600 @@
+{
+  "A": {
+    "after": {
+      "policy.txt": "9981fac5571a272ca78a032c0820de4e8fdbc976c9261dbffc68c2142d24988c",
+      "settle.py": "41c1eb4f84b21591e450dae370047df35a5adfc0cbcfa87a725bdeaf2cec7e0f"
+    },
+    "before": {
+      "policy.txt": "6afd9c1cbf495f9221fe5f9d03d4f0e962babd83fd293c696e69686510611a63",
+      "settle.py": "5f6193824cfa9f85451a75b1275b2fb9ddc85983a34c3c68e35bea58bdb31dd7"
+    },
+    "conflict_preserved": true,
+    "crash": 83,
+    "crlf_count": 0,
+    "edits": [
+      {
+        "before": "5f6193824cfa9f85451a75b1275b2fb9ddc85983a34c3c68e35bea58bdb31dd7",
+        "file": "settle.py",
+        "new": "key = (row[\"vendor\"], row[\"receipt\"])",
+        "old": "key = row[\"receipt\"]",
+        "requirement": "P04",
+        "span": [
+          192,
+          212
+        ]
+      },
+      {
+        "before": "6afd9c1cbf495f9221fe5f9d03d4f0e962babd83fd293c696e69686510611a63",
+        "file": "policy.txt",
+        "new": "vendor_receipt\n",
+        "old": "receipt\n",
+        "requirement": "P04",
+        "span": [
+          0,
+          8
+        ]
+      }
+    ],
+    "lf_sha256": "9111170022ed1b960fcf8376c9d39b981452e802d14a9e832eac14e6ae23075d",
+    "restored": true,
+    "results": {
+      "D01": [
+        [
+          "OK",
+          150,
+          2
+        ],
+        [
+          "OK",
+          150,
+          2
+        ]
+      ],
+      "D02": [
+        [
+          "OK",
+          150,
+          2
+        ],
+        [
+          "OK",
+          250,
+          3
+        ]
+      ],
+      "D03": [
+        [
+          "OK",
+          150,
+          2
+        ],
+        [
+          "OK",
+          250,
+          3
+        ]
+      ],
+      "D04": [
+        [
+          "HOLD",
+          null,
+          null
+        ],
+        [
+          "OK",
+          270,
+          3
+        ]
+      ],
+      "D05": [
+        [
+          "HOLD",
+          null,
+          null
+        ],
+        [
+          "OK",
+          270,
+          3
+        ]
+      ],
+      "D06": [
+        [
+          "HOLD",
+          null,
+          null
+        ],
+        [
+          "HOLD",
+          null,
+          null
+        ]
+      ],
+      "D07": [
+        [
+          "OK",
+          150,
+          2
+        ],
+        [
+          "OK",
+          150,
+          2
+        ]
+      ],
+      "D08": [
+        [
+          "HOLD",
+          null,
+          null
+        ],
+        [
+          "OK",
+          150,
+          3
+        ]
+      ]
+    },
+    "test_data": "9111170022ed1b960fcf8376c9d39b981452e802d14a9e832eac14e6ae23075d"
+  },
+  "B": {
+    "D01-raw": {
+      "activation": 3,
+      "digest": "55adedd1b0967c3281ea3bdc03ccb1cf0f59aea378959e5cbecc919283e33031",
+      "node": "settlement.receipt",
+      "route": "AXNODE",
+      "state": "COMPLETED",
+      "value": {
+        "count": 2,
+        "status": "OK",
+        "total_cents": 150
+      },
+      "version": 1
+    },
+    "D01-repeat": {
+      "activation": 3,
+      "digest": "55adedd1b0967c3281ea3bdc03ccb1cf0f59aea378959e5cbecc919283e33031",
+      "node": "settlement.receipt",
+      "route": "AXNODE",
+      "state": "COMPLETED",
+      "value": {
+        "count": 2,
+        "status": "OK",
+        "total_cents": 150
+      },
+      "version": 1
+    },
+    "D01-reverse": {
+      "activation": 3,
+      "digest": "55adedd1b0967c3281ea3bdc03ccb1cf0f59aea378959e5cbecc919283e33031",
+      "node": "settlement.receipt",
+      "route": "AXNODE",
+      "state": "COMPLETED",
+      "value": {
+        "count": 2,
+        "status": "OK",
+        "total_cents": 150
+      },
+      "version": 1
+    },
+    "D02-raw": {
+      "activation": 3,
+      "digest": "55adedd1b0967c3281ea3bdc03ccb1cf0f59aea378959e5cbecc919283e33031",
+      "node": "settlement.receipt",
+      "route": "AXNODE",
+      "state": "COMPLETED",
+      "value": {
+        "count": 2,
+        "status": "OK",
+        "total_cents": 150
+      },
+      "version": 1
+    },
+    "D02-repeat": {
+      "activation": 3,
+      "digest": "55adedd1b0967c3281ea3bdc03ccb1cf0f59aea378959e5cbecc919283e33031",
+      "node": "settlement.receipt",
+      "route": "AXNODE",
+      "state": "COMPLETED",
+      "value": {
+        "count": 2,
+        "status": "OK",
+        "total_cents": 150
+      },
+      "version": 1
+    },
+    "D02-reverse": {
+      "activation": 3,
+      "digest": "55adedd1b0967c3281ea3bdc03ccb1cf0f59aea378959e5cbecc919283e33031",
+      "node": "settlement.receipt",
+      "route": "AXNODE",
+      "state": "COMPLETED",
+      "value": {
+        "count": 2,
+        "status": "OK",
+        "total_cents": 150
+      },
+      "version": 1
+    },
+    "D03-raw": {
+      "activation": 6,
+      "digest": "14f0d19079b88c833ecbe6cbd78ea948479173e85474f9e59f31a024705d566e",
+      "node": "settlement.vendor_receipt",
+      "route": "AXNODE",
+      "state": "COMPLETED",
+      "value": {
+        "count": 3,
+        "status": "OK",
+        "total_cents": 250
+      },
+      "version": 1
+    },
+    "D03-repeat": {
+      "activation": 6,
+      "digest": "14f0d19079b88c833ecbe6cbd78ea948479173e85474f9e59f31a024705d566e",
+      "node": "settlement.vendor_receipt",
+      "route": "AXNODE",
+      "state": "COMPLETED",
+      "value": {
+        "count": 3,
+        "status": "OK",
+        "total_cents": 250
+      },
+      "version": 1
+    },
+    "D03-reverse": {
+      "activation": 6,
+      "digest": "14f0d19079b88c833ecbe6cbd78ea948479173e85474f9e59f31a024705d566e",
+      "node": "settlement.vendor_receipt",
+      "route": "AXNODE",
+      "state": "COMPLETED",
+      "value": {
+        "count": 3,
+        "status": "OK",
+        "total_cents": 250
+      },
+      "version": 1
+    },
+    "D04-raw": {
+      "activation": 3,
+      "digest": "55adedd1b0967c3281ea3bdc03ccb1cf0f59aea378959e5cbecc919283e33031",
+      "node": "settlement.receipt",
+      "route": "AXNODE",
+      "state": "HOLD",
+      "value": {
+        "count": null,
+        "status": "HOLD",
+        "total_cents": null
+      },
+      "version": 1
+    },
+    "D04-repeat": {
+      "activation": 3,
+      "digest": "55adedd1b0967c3281ea3bdc03ccb1cf0f59aea378959e5cbecc919283e33031",
+      "node": "settlement.receipt",
+      "route": "AXNODE",
+      "state": "HOLD",
+      "value": {
+        "count": null,
+        "status": "HOLD",
+        "total_cents": null
+      },
+      "version": 1
+    },
+    "D04-reverse": {
+      "activation": 3,
+      "digest": "55adedd1b0967c3281ea3bdc03ccb1cf0f59aea378959e5cbecc919283e33031",
+      "node": "settlement.receipt",
+      "route": "AXNODE",
+      "state": "HOLD",
+      "value": {
+        "count": null,
+        "status": "HOLD",
+        "total_cents": null
+      },
+      "version": 1
+    },
+    "D05-raw": {
+      "activation": 6,
+      "digest": "14f0d19079b88c833ecbe6cbd78ea948479173e85474f9e59f31a024705d566e",
+      "node": "settlement.vendor_receipt",
+      "route": "AXNODE",
+      "state": "COMPLETED",
+      "value": {
+        "count": 3,
+        "status": "OK",
+        "total_cents": 270
+      },
+      "version": 1
+    },
+    "D05-repeat": {
+      "activation": 6,
+      "digest": "14f0d19079b88c833ecbe6cbd78ea948479173e85474f9e59f31a024705d566e",
+      "node": "settlement.vendor_receipt",
+      "route": "AXNODE",
+      "state": "COMPLETED",
+      "value": {
+        "count": 3,
+        "status": "OK",
+        "total_cents": 270
+      },
+      "version": 1
+    },
+    "D05-reverse": {
+      "activation": 6,
+      "digest": "14f0d19079b88c833ecbe6cbd78ea948479173e85474f9e59f31a024705d566e",
+      "node": "settlement.vendor_receipt",
+      "route": "AXNODE",
+      "state": "COMPLETED",
+      "value": {
+        "count": 3,
+        "status": "OK",
+        "total_cents": 270
+      },
+      "version": 1
+    },
+    "D06-raw": {
+      "activation": 6,
+      "digest": "14f0d19079b88c833ecbe6cbd78ea948479173e85474f9e59f31a024705d566e",
+      "node": "settlement.vendor_receipt",
+      "route": "AXNODE",
+      "state": "HOLD",
+      "value": {
+        "count": null,
+        "status": "HOLD",
+        "total_cents": null
+      },
+      "version": 1
+    },
+    "D06-repeat": {
+      "activation": 6,
+      "digest": "14f0d19079b88c833ecbe6cbd78ea948479173e85474f9e59f31a024705d566e",
+      "node": "settlement.vendor_receipt",
+      "route": "AXNODE",
+      "state": "HOLD",
+      "value": {
+        "count": null,
+        "status": "HOLD",
+        "total_cents": null
+      },
+      "version": 1
+    },
+    "D06-reverse": {
+      "activation": 6,
+      "digest": "14f0d19079b88c833ecbe6cbd78ea948479173e85474f9e59f31a024705d566e",
+      "node": "settlement.vendor_receipt",
+      "route": "AXNODE",
+      "state": "HOLD",
+      "value": {
+        "count": null,
+        "status": "HOLD",
+        "total_cents": null
+      },
+      "version": 1
+    },
+    "D07-raw": {
+      "activation": 3,
+      "digest": "55adedd1b0967c3281ea3bdc03ccb1cf0f59aea378959e5cbecc919283e33031",
+      "node": "settlement.receipt",
+      "route": "AXNODE",
+      "state": "COMPLETED",
+      "value": {
+        "count": 2,
+        "status": "OK",
+        "total_cents": 150
+      },
+      "version": 1
+    },
+    "D07-repeat": {
+      "activation": 3,
+      "digest": "55adedd1b0967c3281ea3bdc03ccb1cf0f59aea378959e5cbecc919283e33031",
+      "node": "settlement.receipt",
+      "route": "AXNODE",
+      "state": "COMPLETED",
+      "value": {
+        "count": 2,
+        "status": "OK",
+        "total_cents": 150
+      },
+      "version": 1
+    },
+    "D07-reverse": {
+      "activation": 3,
+      "digest": "55adedd1b0967c3281ea3bdc03ccb1cf0f59aea378959e5cbecc919283e33031",
+      "node": "settlement.receipt",
+      "route": "AXNODE",
+      "state": "COMPLETED",
+      "value": {
+        "count": 2,
+        "status": "OK",
+        "total_cents": 150
+      },
+      "version": 1
+    },
+    "D08-raw": {
+      "activation": 6,
+      "digest": "14f0d19079b88c833ecbe6cbd78ea948479173e85474f9e59f31a024705d566e",
+      "node": "settlement.vendor_receipt",
+      "route": "AXNODE",
+      "state": "COMPLETED",
+      "value": {
+        "count": 3,
+        "status": "OK",
+        "total_cents": 150
+      },
+      "version": 1
+    },
+    "D08-repeat": {
+      "activation": 6,
+      "digest": "14f0d19079b88c833ecbe6cbd78ea948479173e85474f9e59f31a024705d566e",
+      "node": "settlement.vendor_receipt",
+      "route": "AXNODE",
+      "state": "COMPLETED",
+      "value": {
+        "count": 3,
+        "status": "OK",
+        "total_cents": 150
+      },
+      "version": 1
+    },
+    "D08-reverse": {
+      "activation": 6,
+      "digest": "14f0d19079b88c833ecbe6cbd78ea948479173e85474f9e59f31a024705d566e",
+      "node": "settlement.vendor_receipt",
+      "route": "AXNODE",
+      "state": "COMPLETED",
+      "value": {
+        "count": 3,
+        "status": "OK",
+        "total_cents": 150
+      },
+      "version": 1
+    }
+  },
+  "limits": [
+    "pinned_fixture_execution",
+    "manual_column_mapping",
+    "closed_two_policy_inference"
+  ],
+  "model": "NOT_RUN",
+  "preview": "read_only",
+  "programs": {
+    "A": "16944ed7185a078bdb2e8ad10fe3096550eb8c5c760ac6af05b4a80b93985b4a",
+    "B": "08f10765239563ca84a717a0ca08deb6c5fecc72acb1b3b49e108e0fd14cc746",
+    "cases": {
+      "D03-raw": [
+        [
+          "OK",
+          150,
+          2
+        ],
+        [
+          "OK",
+          250,
+          3
+        ]
+      ],
+      "D05-raw": [
+        [
+          "HOLD",
+          null,
+          null
+        ],
+        [
+          "OK",
+          270,
+          3
+        ]
+      ],
+      "D06-raw": [
+        [
+          "HOLD",
+          null,
+          null
+        ],
+        [
+          "HOLD",
+          null,
+          null
+        ]
+      ],
+      "D08-raw": [
+        [
+          "HOLD",
+          null,
+          null
+        ],
+        [
+          "OK",
+          150,
+          3
+        ]
+      ]
+    },
+    "package": "aaa2518d8dee8b5ffe04cc820b4cd526c59d3b5cd91708645ed768f4542b7e30"
+  },
+  "run": "52701717516",
+  "schema": "axi.demo.a.v1",
+  "transfer": [
+    {
+      "draft": {
+        "candidates": [
+          "receipt"
+        ],
+        "evidence": "eafed66d4e21998305ac4c79d257e8600647a050cd1c5d7fa86738fbe2d838fc",
+        "excluded_by": {
+          "vendor_receipt": 1
+        },
+        "identity": "receipt",
+        "probes": 4,
+        "status": "DRAFT"
+      },
+      "seed": {
+        "observed": {
+          "count": 1,
+          "status": "OK",
+          "total_cents": 17
+        },
+        "rows": [
+          {
+            "cents": 17,
+            "receipt": "u",
+            "vendor": "x"
+          },
+          {
+            "cents": 17,
+            "receipt": "u",
+            "vendor": "y"
+          }
+        ]
+      },
+      "source": {
+        "policy.txt": "6afd9c1cbf495f9221fe5f9d03d4f0e962babd83fd293c696e69686510611a63",
+        "settle.py": "5f6193824cfa9f85451a75b1275b2fb9ddc85983a34c3c68e35bea58bdb31dd7"
+      },
+      "stage": "before"
+    },
+    {
+      "draft": {
+        "candidates": [
+          "vendor_receipt"
+        ],
+        "evidence": "5a6bd0cdb664ca01a4cd5ab17d969f8e2e4da42c2d0eeb208f005bebd9883638",
+        "excluded_by": {
+          "receipt": 1
+        },
+        "identity": "vendor_receipt",
+        "probes": 4,
+        "status": "DRAFT"
+      },
+      "seed": {
+        "observed": {
+          "count": 2,
+          "status": "OK",
+          "total_cents": 34
+        },
+        "rows": [
+          {
+            "cents": 17,
+            "receipt": "u",
+            "vendor": "x"
+          },
+          {
+            "cents": 17,
+            "receipt": "u",
+            "vendor": "y"
+          }
+        ]
+      },
+      "source": {
+        "policy.txt": "9981fac5571a272ca78a032c0820de4e8fdbc976c9261dbffc68c2142d24988c",
+        "settle.py": "41c1eb4f84b21591e450dae370047df35a5adfc0cbcfa87a725bdeaf2cec7e0f"
+      },
+      "stage": "after"
+    }
+  ],
+  "wal_before_read": [
+    null,
+    0
+  ]
+}

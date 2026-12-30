@@ -12,8 +12,9 @@
 **인터넷이 끊겨도 내 PC에서 프로그램을 고치고, 시험하고, 안전하게 되돌릴 수 있는 개인용 AI**를 목표로 한다. AXI는 독립 실행을 우선한다. 다른 제품의 설치나 통합 일정은 완성 조건에 넣지 않는다.
 
 - [완성 기준](docs/ULTIMATE_BLUEPRINT.md) · [현재 검증 범위](STATUS.md) · [개발 인계](HANDOFF.md)
-- [가장 최근에 시험한 소스](reports/52134748269/summary.md)는 `5f50050`이다. 저장된 연구용 ZIP은 `c2ad53a` 기반이다. 두 판본의 차이는 [작업 기록](docs/backlog/LOG.md)에 남겼다.
-**2026-12-30 · [설계 v1.2](docs/ULTIMATE_BLUEPRINT.md)**　다음 개발은 DEMO-A이다. 두 번째 프로젝트의 최종 결과에서 거꾸로 추적해 선택·수정·복구·경험 전이를 한 사본에서 연결한다. APP03-03은 이 시연의 선택 시험이다. 기존 번호와 의존성은 증거 추적과 실제 인수에 사용한다.
+- **[AXI 오프라인 MVP 받기](https://github.com/hibi89/IL-LABS-VonNeumann/raw/de4d81d1bbf60d0c0b10fc3a036c996a920f65a6/mvp-dist/AXI-MVP.zip)** · [실행 방법](MVP.md) · [검증 기록](reports/52701717516/summary.md)
+- Windows에서 Python 3.11 이상이 설치돼 있으면 ZIP 전체를 풀고 `AXI-MVP.cmd`를 실행한다. 합성 사례의 변경 비교와 복구 결과를 로컬 HTML로 확인할 수 있다.
+- 이 판본은 정해진 요청으로 합성 프로그램 두 개를 다루는 연구용 MVP다. 실모델·GPU·범용 프로젝트 편집은 미검증이다. [기존 ZIP과 이력](docs/backlog/LOG.md)은 별도로 보존한다.
 
 ## 연구 질문
 Windows 11 Pro, GTX 1050 Ti 4GB, RAM 16GB, Python 3.11, 로컬 Ollama Qwen3-4B-Instruct 환경에서 경험 기반 판단 재사용, 동적인 연산 배분 및 AXNODE 섹터 실행을 결합하면 클라우드 고성능 AI에 얼마나 접근할 수 있는가? 최초 해법의 발견 비용까지 포함해서 검증한다.
