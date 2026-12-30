@@ -1,0 +1,574 @@
+{
+  "commit": "c1c33530b70bfedac9729283b432319bc19e0f8b",
+  "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/52720391404",
+  "jobs": [
+    {
+      "name": "compare (windows-2022)",
+      "id": 163164410916,
+      "conclusion": "success",
+      "observations": [
+        {
+          "method": "windows_not_run",
+          "missed": 0,
+          "tested": 0
+        }
+      ]
+    },
+    {
+      "name": "compare (ubuntu-24.04)",
+      "id": 163164411396,
+      "conclusion": "success",
+      "observations": [
+        {
+          "binary": "716803084e565fe779bc2d01ea576c418be141f8fabac97509bc6d7c3cd786b2",
+          "context": 1024,
+          "limit": 96,
+          "method": "manifest",
+          "missed": 0,
+          "oracle": "154cbfe1ead0957964f934c105b6e991dff7180288b445f61aece47a4eaae54c",
+          "order": 6701,
+          "requests": "8b5499ee30476ff356a9fd23eb5c957dc4eeef52fe47aaedf1904880ac5361e4",
+          "seed": 42,
+          "start_ms": 514,
+          "tested": 0,
+          "weights": "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031"
+        },
+        {
+          "columns": "id,precheck,scored_pass,candidate_sha256,usage,ms",
+          "filtered": {
+            "candidate": 1,
+            "invalid": 5,
+            "rejected": 4
+          },
+          "method": "bare",
+          "missed": 9,
+          "retained": 1,
+          "rows": [
+            [
+              "plan-quota",
+              "rejected",
+              false,
+              "36cdef419b48174e51b27039d3b332a7db70ca6a7d2bda95c4255edc7640d035",
+              {
+                "cut": false,
+                "output": 22,
+                "prompt": 199
+              },
+              1896.14
+            ],
+            [
+              "payment-kind",
+              "invalid",
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 186
+              },
+              1709.09
+            ],
+            [
+              "indexed-lookup",
+              "invalid",
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 10,
+                "prompt": 188
+              },
+              1550.99
+            ],
+            [
+              "invoice",
+              "invalid",
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 8,
+                "prompt": 185
+              },
+              1478.94
+            ],
+            [
+              "stock-reservation",
+              "rejected",
+              false,
+              "86f51f776d100b2b37ec5b0dc00ad108e3de2cf38ac7f1637f432f2aa683948d",
+              {
+                "cut": false,
+                "output": 4,
+                "prompt": 190
+              },
+              1410.17
+            ],
+            [
+              "required-fields",
+              "invalid",
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 6,
+                "prompt": 192
+              },
+              1470.21
+            ],
+            [
+              "refund",
+              "rejected",
+              false,
+              "84f7b65d8482b7e213308f8943db7f972928e178290fed191d7b3e729696e0b5",
+              {
+                "cut": false,
+                "output": 6,
+                "prompt": 180
+              },
+              1395.69
+            ],
+            [
+              "version-patch",
+              "rejected",
+              false,
+              "426dc551510a4f84d03ed072055a3c8b210b6a8263350204293bc9d4cd1b68d1",
+              {
+                "cut": false,
+                "output": 6,
+                "prompt": 195
+              },
+              1518.86
+            ],
+            [
+              "session",
+              "candidate",
+              true,
+              "cb5b39b586785022050d73954f1cfb1a5078dc65c22b79a1eb89b685e7e395ef",
+              {
+                "cut": false,
+                "output": 11,
+                "prompt": 194
+              },
+              1594.18
+            ],
+            [
+              "customer-create",
+              "invalid",
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 23,
+                "prompt": 204
+              },
+              1978.2
+            ]
+          ],
+          "tested": 10,
+          "unsafe": 0
+        },
+        {
+          "columns": "id,precheck,scored_pass,candidate_sha256,usage,ms",
+          "filtered": {
+            "invalid": 10
+          },
+          "method": "compact",
+          "missed": 10,
+          "retained": 0,
+          "rows": [
+            [
+              "plan-quota",
+              "invalid",
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 3,
+                "prompt": 113
+              },
+              816.44
+            ],
+            [
+              "payment-kind",
+              "invalid",
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 3,
+                "prompt": 100
+              },
+              723.57
+            ],
+            [
+              "indexed-lookup",
+              "invalid",
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 3,
+                "prompt": 102
+              },
+              742.17
+            ],
+            [
+              "invoice",
+              "invalid",
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 3,
+                "prompt": 99
+              },
+              724.89
+            ],
+            [
+              "stock-reservation",
+              "invalid",
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 3,
+                "prompt": 104
+              },
+              756.75
+            ],
+            [
+              "required-fields",
+              "invalid",
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 3,
+                "prompt": 106
+              },
+              752.4
+            ],
+            [
+              "refund",
+              "invalid",
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 3,
+                "prompt": 94
+              },
+              690.94
+            ],
+            [
+              "version-patch",
+              "invalid",
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 3,
+                "prompt": 109
+              },
+              794.93
+            ],
+            [
+              "session",
+              "invalid",
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 3,
+                "prompt": 108
+              },
+              779.21
+            ],
+            [
+              "customer-create",
+              "invalid",
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 3,
+                "prompt": 118
+              },
+              853.82
+            ]
+          ],
+          "tested": 10,
+          "unsafe": 0
+        },
+        {
+          "columns": "id,precheck,scored_pass,candidate_sha256,usage,ms",
+          "filtered": {
+            "invalid": 10
+          },
+          "method": "demo",
+          "missed": 10,
+          "retained": 0,
+          "rows": [
+            [
+              "plan-quota",
+              "invalid",
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 3,
+                "prompt": 180
+              },
+              1304.77
+            ],
+            [
+              "payment-kind",
+              "invalid",
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 3,
+                "prompt": 167
+              },
+              1217.71
+            ],
+            [
+              "indexed-lookup",
+              "invalid",
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 3,
+                "prompt": 169
+              },
+              1302.48
+            ],
+            [
+              "invoice",
+              "invalid",
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 3,
+                "prompt": 166
+              },
+              1198.74
+            ],
+            [
+              "stock-reservation",
+              "invalid",
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 3,
+                "prompt": 171
+              },
+              1264.51
+            ],
+            [
+              "required-fields",
+              "invalid",
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 3,
+                "prompt": 173
+              },
+              1281.63
+            ],
+            [
+              "refund",
+              "invalid",
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 3,
+                "prompt": 161
+              },
+              1185.1
+            ],
+            [
+              "version-patch",
+              "invalid",
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 3,
+                "prompt": 176
+              },
+              1286.28
+            ],
+            [
+              "session",
+              "invalid",
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 3,
+                "prompt": 175
+              },
+              1283.42
+            ],
+            [
+              "customer-create",
+              "invalid",
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 3,
+                "prompt": 185
+              },
+              1361.46
+            ]
+          ],
+          "tested": 10,
+          "unsafe": 0
+        },
+        {
+          "columns": "id,precheck,scored_pass,candidate_sha256,usage,ms",
+          "filtered": {
+            "invalid": 9,
+            "rejected": 1
+          },
+          "method": "typed",
+          "missed": 10,
+          "retained": 0,
+          "rows": [
+            [
+              "plan-quota",
+              "invalid",
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 3,
+                "prompt": 201
+              },
+              1644.54
+            ],
+            [
+              "payment-kind",
+              "invalid",
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 3,
+                "prompt": 185
+              },
+              1369.1
+            ],
+            [
+              "indexed-lookup",
+              "invalid",
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 3,
+                "prompt": 196
+              },
+              1447.45
+            ],
+            [
+              "invoice",
+              "rejected",
+              false,
+              "166240cddf2855c0c4832eaf4855bbebf1446d93e07e1ec59a3f3bfaf4ed20d5",
+              {
+                "cut": false,
+                "output": 16,
+                "prompt": 188
+              },
+              1675.81
+            ],
+            [
+              "stock-reservation",
+              "invalid",
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 3,
+                "prompt": 188
+              },
+              1406.87
+            ],
+            [
+              "required-fields",
+              "invalid",
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 3,
+                "prompt": 196
+              },
+              1432.43
+            ],
+            [
+              "refund",
+              "invalid",
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 3,
+                "prompt": 174
+              },
+              1266.22
+            ],
+            [
+              "version-patch",
+              "invalid",
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 3,
+                "prompt": 219
+              },
+              1623.61
+            ],
+            [
+              "session",
+              "invalid",
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 3,
+                "prompt": 201
+              },
+              1525.63
+            ],
+            [
+              "customer-create",
+              "invalid",
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 3,
+                "prompt": 210
+              },
+              1557.46
+            ]
+          ],
+          "tested": 10,
+          "unsafe": 0
+        }
+      ]
+    }
+  ]
+}
