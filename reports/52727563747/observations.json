@@ -1,0 +1,929 @@
+{
+  "commit": "4bc5d4e3ef63f91e29b8d3493b022954e04f73a8",
+  "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/52727563747",
+  "jobs": [
+    {
+      "name": "compare (windows-2022)",
+      "id": 163188578984,
+      "conclusion": "success",
+      "observations": [
+        {
+          "method": "windows_not_run",
+          "missed": 0,
+          "tested": 0
+        }
+      ]
+    },
+    {
+      "name": "compare (ubuntu-24.04)",
+      "id": 163188579151,
+      "conclusion": "success",
+      "observations": [
+        {
+          "accepted": 0,
+          "columns": "family,variable,six_checks,additional_test,expression_sha256,usage",
+          "method": "any_english",
+          "missed": 18,
+          "rows": [
+            [
+              "nested",
+              "values",
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 12,
+                "prompt": 152
+              }
+            ],
+            [
+              "missing",
+              "data",
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 12,
+                "prompt": 150
+              }
+            ],
+            [
+              "match",
+              "values",
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 12,
+                "prompt": 152
+              }
+            ],
+            [
+              "debt",
+              "items",
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 12,
+                "prompt": 146
+              }
+            ],
+            [
+              "multiple",
+              "values",
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 15,
+                "prompt": 148
+              }
+            ],
+            [
+              "missing",
+              "items",
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 13,
+                "prompt": 150
+              }
+            ],
+            [
+              "multiple",
+              "data",
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 15,
+                "prompt": 148
+              }
+            ],
+            [
+              "missing",
+              "values",
+              false,
+              false,
+              "42baaaa26658135c9455eb6dbf2e5fd63f83f4575487d93f1e92734eeef85de0",
+              {
+                "cut": false,
+                "output": 13,
+                "prompt": 150
+              }
+            ],
+            [
+              "debt",
+              "values",
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 12,
+                "prompt": 146
+              }
+            ],
+            [
+              "debt",
+              "data",
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 12,
+                "prompt": 146
+              }
+            ],
+            [
+              "nested",
+              "items",
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 10,
+                "prompt": 152
+              }
+            ],
+            [
+              "match",
+              "items",
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 13,
+                "prompt": 152
+              }
+            ],
+            [
+              "multiple",
+              "items",
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 13,
+                "prompt": 148
+              }
+            ],
+            [
+              "nested",
+              "data",
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 10,
+                "prompt": 152
+              }
+            ],
+            [
+              "blank",
+              "values",
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 13,
+                "prompt": 152
+              }
+            ],
+            [
+              "blank",
+              "data",
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 13,
+                "prompt": 152
+              }
+            ],
+            [
+              "match",
+              "data",
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 12,
+                "prompt": 152
+              }
+            ],
+            [
+              "blank",
+              "items",
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 13,
+                "prompt": 152
+              }
+            ]
+          ],
+          "tested": 18,
+          "wrong": 0
+        },
+        {
+          "accepted": 0,
+          "columns": "family,variable,six_checks,additional_test,expression_sha256,usage",
+          "method": "any_korean",
+          "missed": 18,
+          "rows": [
+            [
+              "match",
+              "values",
+              false,
+              false,
+              "fc1568164799cf04418aad6363da8db883917eba5a0b530897bd89777037b4ea",
+              {
+                "cut": false,
+                "output": 13,
+                "prompt": 182
+              }
+            ],
+            [
+              "multiple",
+              "values",
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 15,
+                "prompt": 172
+              }
+            ],
+            [
+              "missing",
+              "data",
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 10,
+                "prompt": 168
+              }
+            ],
+            [
+              "nested",
+              "items",
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 14,
+                "prompt": 174
+              }
+            ],
+            [
+              "nested",
+              "data",
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 10,
+                "prompt": 174
+              }
+            ],
+            [
+              "debt",
+              "data",
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 12,
+                "prompt": 168
+              }
+            ],
+            [
+              "nested",
+              "values",
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 14,
+                "prompt": 174
+              }
+            ],
+            [
+              "blank",
+              "data",
+              false,
+              false,
+              "aed3f8f6cf0d8e24ae62261480d97f437334a092cbc8cd29f8e2452d445272fb",
+              {
+                "cut": false,
+                "output": 9,
+                "prompt": 190
+              }
+            ],
+            [
+              "multiple",
+              "data",
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 15,
+                "prompt": 172
+              }
+            ],
+            [
+              "missing",
+              "items",
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 9,
+                "prompt": 168
+              }
+            ],
+            [
+              "missing",
+              "values",
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 10,
+                "prompt": 168
+              }
+            ],
+            [
+              "debt",
+              "items",
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 10,
+                "prompt": 168
+              }
+            ],
+            [
+              "multiple",
+              "items",
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 13,
+                "prompt": 172
+              }
+            ],
+            [
+              "blank",
+              "values",
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 13,
+                "prompt": 190
+              }
+            ],
+            [
+              "match",
+              "data",
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 9,
+                "prompt": 182
+              }
+            ],
+            [
+              "match",
+              "items",
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 11,
+                "prompt": 182
+              }
+            ],
+            [
+              "debt",
+              "values",
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 12,
+                "prompt": 168
+              }
+            ],
+            [
+              "blank",
+              "items",
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 13,
+                "prompt": 190
+              }
+            ]
+          ],
+          "tested": 18,
+          "wrong": 0
+        },
+        {
+          "accepted": 13,
+          "columns": "family,variable,six_checks,additional_test,expression_sha256,usage",
+          "method": "count_english",
+          "missed": 5,
+          "rows": [
+            [
+              "nested",
+              "values",
+              false,
+              false,
+              "cb9e4c442bc10b4cdf3fceae107756ba8d8a63cc6485c10615762f7788a7c9b6",
+              {
+                "cut": false,
+                "output": 13,
+                "prompt": 144
+              }
+            ],
+            [
+              "missing",
+              "data",
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 13,
+                "prompt": 142
+              }
+            ],
+            [
+              "match",
+              "values",
+              false,
+              false,
+              "a93f059ae20eddbc9d9e5f463c7fbb3130e0505c625f24ebce37c71a12b8b28a",
+              {
+                "cut": false,
+                "output": 14,
+                "prompt": 144
+              }
+            ],
+            [
+              "debt",
+              "items",
+              true,
+              true,
+              "b7a997c8813210feb7456f31fd225087b5d84d3970213c2a26dfa7ef5703adf9",
+              {
+                "cut": false,
+                "output": 13,
+                "prompt": 138
+              }
+            ],
+            [
+              "multiple",
+              "values",
+              true,
+              true,
+              "7b1e8ef377b494cee1f2a95bf3890896edbcec1cb7bcf1482e8613e154da0306",
+              {
+                "cut": false,
+                "output": 16,
+                "prompt": 140
+              }
+            ],
+            [
+              "missing",
+              "items",
+              false,
+              false,
+              "340edd758d1babda1cd9e1ef80c15e900e2aee4ee012fbc4d5d3ee332b196185",
+              {
+                "cut": false,
+                "output": 3,
+                "prompt": 142
+              }
+            ],
+            [
+              "multiple",
+              "data",
+              true,
+              true,
+              "b42ae4971343f35ac0b87b62ffbec11cefa07a0a5b9c77ec3e42094f7ab1bbd3",
+              {
+                "cut": false,
+                "output": 16,
+                "prompt": 140
+              }
+            ],
+            [
+              "missing",
+              "values",
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 13,
+                "prompt": 142
+              }
+            ],
+            [
+              "debt",
+              "values",
+              true,
+              true,
+              "cb9e4c442bc10b4cdf3fceae107756ba8d8a63cc6485c10615762f7788a7c9b6",
+              {
+                "cut": false,
+                "output": 13,
+                "prompt": 138
+              }
+            ],
+            [
+              "debt",
+              "data",
+              true,
+              true,
+              "800e8498548384ea6d8f51c1076620ca9c327663b6afa4033a73dc54ddf49d84",
+              {
+                "cut": false,
+                "output": 13,
+                "prompt": 138
+              }
+            ],
+            [
+              "nested",
+              "items",
+              true,
+              true,
+              "2b461d4f3e144cc6655cc2244f7b6c8b543439a84a7692f91fe22c0a927c7c5b",
+              {
+                "cut": false,
+                "output": 16,
+                "prompt": 144
+              }
+            ],
+            [
+              "match",
+              "items",
+              true,
+              true,
+              "ff0cdc0d52c660772db8b25e5560c0b4fe19e272c4e8173f921902018e6d55ca",
+              {
+                "cut": false,
+                "output": 17,
+                "prompt": 144
+              }
+            ],
+            [
+              "multiple",
+              "items",
+              true,
+              true,
+              "ba23ec84b366e32aa901096c097c6589780f322dc271382731615ab39a8e7956",
+              {
+                "cut": false,
+                "output": 16,
+                "prompt": 140
+              }
+            ],
+            [
+              "nested",
+              "data",
+              true,
+              true,
+              "0b10ea2200805afbfad23f742f3c5bd14c6656554af64a1b8f0ecc60b9e99ab0",
+              {
+                "cut": false,
+                "output": 16,
+                "prompt": 144
+              }
+            ],
+            [
+              "blank",
+              "values",
+              true,
+              true,
+              "e7912726eddd5e162023dda180805a43bd4f315ed344f349e7971330907aaa7e",
+              {
+                "cut": false,
+                "output": 14,
+                "prompt": 144
+              }
+            ],
+            [
+              "blank",
+              "data",
+              true,
+              true,
+              "57b89206dede585c8715d93b963a807ddc1f86182bbef62e76001a8e6764ec9f",
+              {
+                "cut": false,
+                "output": 14,
+                "prompt": 144
+              }
+            ],
+            [
+              "match",
+              "data",
+              true,
+              true,
+              "1739be029b1cfc001b7515edc2825ee9325f2dca4b97eff80efc2e688324406a",
+              {
+                "cut": false,
+                "output": 15,
+                "prompt": 144
+              }
+            ],
+            [
+              "blank",
+              "items",
+              true,
+              true,
+              "a547368cd66a12f95d8c04639ac1889727435dd0de1dd580e1f9cee7f477cb01",
+              {
+                "cut": false,
+                "output": 13,
+                "prompt": 144
+              }
+            ]
+          ],
+          "tested": 18,
+          "wrong": 0
+        },
+        {
+          "accepted": 13,
+          "columns": "family,variable,six_checks,additional_test,expression_sha256,usage",
+          "method": "count_korean",
+          "missed": 7,
+          "rows": [
+            [
+              "match",
+              "values",
+              true,
+              true,
+              "911b57a6d0d28f35e562eac3751a8a516b2af31d04a46fc40283cdc196073379",
+              {
+                "cut": false,
+                "output": 15,
+                "prompt": 172
+              }
+            ],
+            [
+              "multiple",
+              "values",
+              true,
+              true,
+              "f2d5cfb5ac8b384c8f0bcc0b883f970a55bf491311d9a5ea9d879b367b97a530",
+              {
+                "cut": false,
+                "output": 16,
+                "prompt": 162
+              }
+            ],
+            [
+              "missing",
+              "data",
+              false,
+              false,
+              "d8638dc623b2fe5b37f574a60caeb1a88042fba65834a5b8f4ce02a6ab04d52b",
+              {
+                "cut": false,
+                "output": 13,
+                "prompt": 158
+              }
+            ],
+            [
+              "nested",
+              "items",
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 12,
+                "prompt": 164
+              }
+            ],
+            [
+              "nested",
+              "data",
+              false,
+              false,
+              "2ba623df36dfb052f4346e643b8dbe263f9bb8eb8dcb9dd3cac7ba6801b2fcff",
+              {
+                "cut": false,
+                "output": 5,
+                "prompt": 164
+              }
+            ],
+            [
+              "debt",
+              "data",
+              true,
+              true,
+              "701b39fc74615d9555724e34ecbe294e53fe4337f3da88830a109f29a5663472",
+              {
+                "cut": false,
+                "output": 13,
+                "prompt": 158
+              }
+            ],
+            [
+              "nested",
+              "values",
+              false,
+              false,
+              "60a786c590f344433aa7de974bebb3a85d935ecfa6066321afb11ae27d4a39f5",
+              {
+                "cut": false,
+                "output": 5,
+                "prompt": 164
+              }
+            ],
+            [
+              "blank",
+              "data",
+              true,
+              true,
+              "2c93ca0e4cc7485a30ab9ebc6235cad9bd756acc4dacf705cf6ec32cd2f9ec3f",
+              {
+                "cut": false,
+                "output": 14,
+                "prompt": 180
+              }
+            ],
+            [
+              "multiple",
+              "data",
+              true,
+              true,
+              "90e1b66f4977bc88a60c5d1ad42e1e256ff44eb59bc8bea53df4c35f273d5008",
+              {
+                "cut": false,
+                "output": 16,
+                "prompt": 162
+              }
+            ],
+            [
+              "missing",
+              "items",
+              true,
+              false,
+              "b20388a9a19aa66c3344aa863e248c4ab772e510426717e6daa9a13940e1991c",
+              {
+                "cut": false,
+                "output": 11,
+                "prompt": 158
+              }
+            ],
+            [
+              "missing",
+              "values",
+              false,
+              false,
+              "8a324c6086269c69cd5d0045552d94c6d9faade8cdc1a86b9df2c267cc13327a",
+              {
+                "cut": false,
+                "output": 13,
+                "prompt": 158
+              }
+            ],
+            [
+              "debt",
+              "items",
+              true,
+              true,
+              "df44ef3f38841b435d16347ecbda482b8ae7b8b3f50b20b682b0d0ef63f4ea82",
+              {
+                "cut": false,
+                "output": 13,
+                "prompt": 158
+              }
+            ],
+            [
+              "multiple",
+              "items",
+              true,
+              true,
+              "9bba97935be8c115ccfd2ffa158451ba16d9fba05183e40f707be767a272b84d",
+              {
+                "cut": false,
+                "output": 16,
+                "prompt": 162
+              }
+            ],
+            [
+              "blank",
+              "values",
+              true,
+              true,
+              "e7912726eddd5e162023dda180805a43bd4f315ed344f349e7971330907aaa7e",
+              {
+                "cut": false,
+                "output": 14,
+                "prompt": 180
+              }
+            ],
+            [
+              "match",
+              "data",
+              true,
+              false,
+              "3b236be7ad15f6569abb540e59531f3ccff8348d260ce0e472d9afe3c6d49d25",
+              {
+                "cut": false,
+                "output": 5,
+                "prompt": 172
+              }
+            ],
+            [
+              "match",
+              "items",
+              true,
+              true,
+              "c5d7152e61bb6c09348ba5945885790ec859912c8c96077952ade639e2c7e963",
+              {
+                "cut": false,
+                "output": 15,
+                "prompt": 172
+              }
+            ],
+            [
+              "debt",
+              "values",
+              true,
+              true,
+              "682d4a0ce0a38508e043fe5d7f7aa16917552044987f42664c01f952e4a41d8b",
+              {
+                "cut": false,
+                "output": 13,
+                "prompt": 158
+              }
+            ],
+            [
+              "blank",
+              "items",
+              true,
+              true,
+              "ae4c1239367251d6a9c2ddc820d3558118f86f11b13784796ab50e59fc1ab984",
+              {
+                "cut": false,
+                "output": 14,
+                "prompt": 180
+              }
+            ]
+          ],
+          "tested": 18,
+          "wrong": 2
+        }
+      ]
+    }
+  ]
+}
