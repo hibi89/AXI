@@ -1,0 +1,42 @@
+{
+  "commit": "c194917f01b5110fae3680c85a72ffa0b9ebe3f1",
+  "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/52728117065",
+  "jobs": [
+    {
+      "name": "compare (windows-2022)",
+      "id": 163190469995,
+      "conclusion": "success",
+      "observations": [
+        {
+          "method": "windows_filter_not_run",
+          "tested": 0,
+          "missed": 0
+        }
+      ]
+    },
+    {
+      "name": "compare (ubuntu-24.04)",
+      "id": 163190470565,
+      "conclusion": "success",
+      "observations": [
+        {
+          "method": "linux_deny_sockets",
+          "tested": 7,
+          "missed": 0,
+          "assets": {
+            "axi_window_example.json": "a337086839f578316c86812b10c2145d3a34b17fdb9da913d2bfe6b7a6e37369",
+            "axi_review_data.json": "f70f5a1ec9039b5913b16ae474f2ff450a6449aa8643bdb3cde731756e35e171",
+            "axi_window.py": "b65248a5f3d568b3d13edeb635fdee600c81c2f39d1041f60d190afbea7f53a9",
+            "axi_review.py": "081c8860c2c8480f8c81d3e325e67575449f606534e274bb01f45670f6556212"
+          },
+          "outputs": [
+            "e9ac16455749501dd4a17bcbf227158b70b28f1638c8554b329d68d250a8b248",
+            "e9ac16455749501dd4a17bcbf227158b70b28f1638c8554b329d68d250a8b248",
+            "425e26c4f8fb23f370ddfa1d0c7cc55d23bf11d46bba78a4d6fe7ec4b3a8600a",
+            "425e26c4f8fb23f370ddfa1d0c7cc55d23bf11d46bba78a4d6fe7ec4b3a8600a"
+          ]
+        }
+      ]
+    }
+  ]
+}
