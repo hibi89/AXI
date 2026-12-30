@@ -26,7 +26,9 @@ def infer(t):
     start = monotonic()
     with prompt_args(message,Path.cwd()) as args:
         p = subprocess.run(cmd+args,stdin=subprocess.DEVNULL,capture_output=True,timeout=60)
-    assert p.returncode==0 and not Path(args[-1]).exists()
+    assert not Path(args[-1]).exists(),"prompt still present"
+    if p.returncode:
+        raise RuntimeError((p.returncode,p.stderr[-350:].decode(errors="replace")))
     ms = round((monotonic()-start)*1000,2)
     lines = p.stdout.decode().strip().removesuffix("[end of text]").strip().splitlines()
     try:
