@@ -1,0 +1,44 @@
+{
+  "commit": "6bb5bfd5e1ded158f6b9dfaf4c9324d854b6de30",
+  "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/52729085855",
+  "jobs": [
+    {
+      "name": "compare (ubuntu-24.04)",
+      "id": 163193732914,
+      "conclusion": "success",
+      "observations": [
+        {
+          "assets": [
+            [
+              "llama-b6500-bin-win-cpu-x64.zip",
+              "sha256:73e00267e852e666a6fce2c3fb7a2603dd1934a37259f3f45c2c1b6983fa605a",
+              13992302
+            ]
+          ],
+          "method": "linux",
+          "missed": 0,
+          "tested": 1
+        }
+      ]
+    },
+    {
+      "name": "compare (windows-2022)",
+      "id": 163193733607,
+      "conclusion": "success",
+      "observations": [
+        {
+          "assets": [
+            [
+              "llama-b6500-bin-win-cpu-x64.zip",
+              "sha256:73e00267e852e666a6fce2c3fb7a2603dd1934a37259f3f45c2c1b6983fa605a",
+              13992302
+            ]
+          ],
+          "method": "win32",
+          "missed": 0,
+          "tested": 1
+        }
+      ]
+    }
+  ]
+}
