@@ -1,0 +1,60 @@
+{
+  "commit": "e4fdd04efead6503525ebfae234729fbb5a0413f",
+  "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/52739527515",
+  "jobs": [
+    {
+      "name": "compare (windows-2022)",
+      "id": 163228969688,
+      "conclusion": "success",
+      "observations": [
+        {
+          "code": "ec172009adc3fecdfd95fa79acb70ec71cd2ed399021972515af19305fd07dac",
+          "failed_before": 12,
+          "held": "6e6569c22e12a183d2232ad40c48f4f1685f303cbcc5e0b700b9f597e6d5c805",
+          "method": "properties",
+          "missed": 0,
+          "probes": 720,
+          "requests": "9882d1a46f2680d241474c79831dd0f6b208dd167ef5ebdbf47ec047a0ede3e1",
+          "tested": 12
+        },
+        {
+          "code": "ec172009adc3fecdfd95fa79acb70ec71cd2ed399021972515af19305fd07dac",
+          "failed_before": 12,
+          "held": "eb5e02414eb3298b833dd723465730b5b39b7c1d53b7f773a9706477f0f89f07",
+          "method": "transfer",
+          "missed": 0,
+          "probes": 720,
+          "requests": "54bae171bf57aa3ccf1fcf73e97a09d1017504a8ae9e2f0aebdba6c6a017eaa6",
+          "tested": 12
+        }
+      ]
+    },
+    {
+      "name": "compare (ubuntu-24.04)",
+      "id": 163228970109,
+      "conclusion": "success",
+      "observations": [
+        {
+          "code": "ec172009adc3fecdfd95fa79acb70ec71cd2ed399021972515af19305fd07dac",
+          "failed_before": 12,
+          "held": "6e6569c22e12a183d2232ad40c48f4f1685f303cbcc5e0b700b9f597e6d5c805",
+          "method": "properties",
+          "missed": 0,
+          "probes": 720,
+          "requests": "9882d1a46f2680d241474c79831dd0f6b208dd167ef5ebdbf47ec047a0ede3e1",
+          "tested": 12
+        },
+        {
+          "code": "ec172009adc3fecdfd95fa79acb70ec71cd2ed399021972515af19305fd07dac",
+          "failed_before": 12,
+          "held": "eb5e02414eb3298b833dd723465730b5b39b7c1d53b7f773a9706477f0f89f07",
+          "method": "transfer",
+          "missed": 0,
+          "probes": 720,
+          "requests": "54bae171bf57aa3ccf1fcf73e97a09d1017504a8ae9e2f0aebdba6c6a017eaa6",
+          "tested": 12
+        }
+      ]
+    }
+  ]
+}
