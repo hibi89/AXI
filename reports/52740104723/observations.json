@@ -1,0 +1,1636 @@
+{
+  "commit": "37bc23ae204d0a51fff07052b7779482d6cd4498",
+  "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/52740104723",
+  "jobs": [
+    {
+      "name": "compare (windows-2022)",
+      "id": 163230886050,
+      "conclusion": "success",
+      "observations": [
+        {
+          "all_hidden": 8,
+          "calls": 0,
+          "false_accept": 0,
+          "held": 4,
+          "method": "minimal_first",
+          "missed": 4,
+          "ms": 32,
+          "tested": 12
+        },
+        {
+          "columns": "id,visible/4,held_out/60,candidate_sha,trace",
+          "method": "minimal_first_detail",
+          "missed": 1,
+          "rows": [
+            [
+              "kiln",
+              4,
+              60,
+              "2e01fa6dc0c28f1f850a710677203befe3a934aafdfcb36713bd27621020d19f",
+              {
+                "calls": 0,
+                "change": "call",
+                "count": 11,
+                "matches": 7,
+                "ms": 0,
+                "visible": 4
+              }
+            ],
+            [
+              "fence",
+              4,
+              60,
+              "c46d2554eaa2e4918618c658e7c674f598448b22254d7b0696066ac4b91525c1",
+              {
+                "calls": 0,
+                "change": "arith",
+                "count": 15,
+                "matches": 1,
+                "ms": 0,
+                "visible": 4
+              }
+            ],
+            [
+              "seats",
+              0,
+              0,
+              null,
+              {
+                "calls": 0,
+                "change": null,
+                "count": 7,
+                "matches": 0,
+                "ms": 0,
+                "visible": 0
+              }
+            ],
+            [
+              "signal",
+              4,
+              60,
+              "e809d05e611856bac5987348e35eb92dcc52c3f2a7f1e8493ccdd0612ec20c2d",
+              {
+                "calls": 0,
+                "change": "compare",
+                "count": 15,
+                "matches": 2,
+                "ms": 0,
+                "visible": 4
+              }
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "columns": "id,visible/4,held_out/60,candidate_sha,trace",
+          "method": "minimal_first_detail",
+          "missed": 2,
+          "rows": [
+            [
+              "offset",
+              4,
+              60,
+              "f64ae797adf0c401bca142eda507cd38d58544c64bc784296baec9e07a806aa2",
+              {
+                "calls": 0,
+                "change": "arith",
+                "count": 17,
+                "matches": 1,
+                "ms": 16,
+                "visible": 4
+              }
+            ],
+            [
+              "align",
+              4,
+              60,
+              "523c9381ebbb1b48f20637e45a86e04eb53a271caccacdb42a89a5f3285a8f02",
+              {
+                "calls": 0,
+                "change": "call",
+                "count": 19,
+                "matches": 6,
+                "ms": 0,
+                "visible": 4
+              }
+            ],
+            [
+              "splice",
+              0,
+              0,
+              null,
+              {
+                "calls": 0,
+                "change": null,
+                "count": 3,
+                "matches": 0,
+                "ms": 0,
+                "visible": 0
+              }
+            ],
+            [
+              "mirror",
+              0,
+              0,
+              null,
+              {
+                "calls": 0,
+                "change": null,
+                "count": 8,
+                "matches": 0,
+                "ms": 0,
+                "visible": 0
+              }
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "columns": "id,visible/4,held_out/60,candidate_sha,trace",
+          "method": "minimal_first_detail",
+          "missed": 1,
+          "rows": [
+            [
+              "badge",
+              4,
+              60,
+              "a19c560c463ecfe99191a8361dd8b25cdc5884902b87593c370a6766296ef3df",
+              {
+                "calls": 0,
+                "change": "constant",
+                "count": 3,
+                "matches": 1,
+                "ms": 0,
+                "visible": 4
+              }
+            ],
+            [
+              "ramp",
+              4,
+              60,
+              "cdfd0ab86d4163e0b6d2055365ed1f75bec98543e530ba6cff797059347c7d38",
+              {
+                "calls": 0,
+                "change": "swap",
+                "count": 14,
+                "matches": 1,
+                "ms": 0,
+                "visible": 4
+              }
+            ],
+            [
+              "odd-squares",
+              4,
+              60,
+              "43bbfb4894ce31cb03268ae951313eb366f46db207407f3293311d5a26c44fe0",
+              {
+                "calls": 0,
+                "change": "compare",
+                "count": 20,
+                "matches": 3,
+                "ms": 16,
+                "visible": 4
+              }
+            ],
+            [
+              "rotate",
+              0,
+              0,
+              null,
+              {
+                "calls": 0,
+                "change": null,
+                "count": 9,
+                "matches": 0,
+                "ms": 0,
+                "visible": 0
+              }
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "all_hidden": 4,
+          "calls": 0,
+          "false_accept": 0,
+          "held": 8,
+          "method": "minimal_unique",
+          "missed": 8,
+          "ms": 16,
+          "tested": 12
+        },
+        {
+          "columns": "id,visible/4,held_out/60,candidate_sha,trace",
+          "method": "minimal_unique_detail",
+          "missed": 3,
+          "rows": [
+            [
+              "kiln",
+              0,
+              0,
+              null,
+              {
+                "calls": 0,
+                "change": null,
+                "count": 11,
+                "matches": 7,
+                "ms": 0,
+                "visible": 0
+              }
+            ],
+            [
+              "fence",
+              4,
+              60,
+              "c46d2554eaa2e4918618c658e7c674f598448b22254d7b0696066ac4b91525c1",
+              {
+                "calls": 0,
+                "change": "arith",
+                "count": 15,
+                "matches": 1,
+                "ms": 0,
+                "visible": 4
+              }
+            ],
+            [
+              "seats",
+              0,
+              0,
+              null,
+              {
+                "calls": 0,
+                "change": null,
+                "count": 7,
+                "matches": 0,
+                "ms": 0,
+                "visible": 0
+              }
+            ],
+            [
+              "signal",
+              0,
+              0,
+              null,
+              {
+                "calls": 0,
+                "change": null,
+                "count": 15,
+                "matches": 2,
+                "ms": 0,
+                "visible": 0
+              }
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "columns": "id,visible/4,held_out/60,candidate_sha,trace",
+          "method": "minimal_unique_detail",
+          "missed": 3,
+          "rows": [
+            [
+              "offset",
+              4,
+              60,
+              "f64ae797adf0c401bca142eda507cd38d58544c64bc784296baec9e07a806aa2",
+              {
+                "calls": 0,
+                "change": "arith",
+                "count": 17,
+                "matches": 1,
+                "ms": 0,
+                "visible": 4
+              }
+            ],
+            [
+              "align",
+              0,
+              0,
+              null,
+              {
+                "calls": 0,
+                "change": null,
+                "count": 19,
+                "matches": 6,
+                "ms": 0,
+                "visible": 0
+              }
+            ],
+            [
+              "splice",
+              0,
+              0,
+              null,
+              {
+                "calls": 0,
+                "change": null,
+                "count": 3,
+                "matches": 0,
+                "ms": 0,
+                "visible": 0
+              }
+            ],
+            [
+              "mirror",
+              0,
+              0,
+              null,
+              {
+                "calls": 0,
+                "change": null,
+                "count": 8,
+                "matches": 0,
+                "ms": 0,
+                "visible": 0
+              }
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "columns": "id,visible/4,held_out/60,candidate_sha,trace",
+          "method": "minimal_unique_detail",
+          "missed": 2,
+          "rows": [
+            [
+              "badge",
+              4,
+              60,
+              "a19c560c463ecfe99191a8361dd8b25cdc5884902b87593c370a6766296ef3df",
+              {
+                "calls": 0,
+                "change": "constant",
+                "count": 3,
+                "matches": 1,
+                "ms": 16,
+                "visible": 4
+              }
+            ],
+            [
+              "ramp",
+              4,
+              60,
+              "cdfd0ab86d4163e0b6d2055365ed1f75bec98543e530ba6cff797059347c7d38",
+              {
+                "calls": 0,
+                "change": "swap",
+                "count": 14,
+                "matches": 1,
+                "ms": 0,
+                "visible": 4
+              }
+            ],
+            [
+              "odd-squares",
+              0,
+              0,
+              null,
+              {
+                "calls": 0,
+                "change": null,
+                "count": 20,
+                "matches": 3,
+                "ms": 0,
+                "visible": 0
+              }
+            ],
+            [
+              "rotate",
+              0,
+              0,
+              null,
+              {
+                "calls": 0,
+                "change": null,
+                "count": 9,
+                "matches": 0,
+                "ms": 0,
+                "visible": 0
+              }
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "all_hidden": 9,
+          "calls": 0,
+          "false_accept": 0,
+          "held": 3,
+          "method": "extended_first",
+          "missed": 3,
+          "ms": 109,
+          "tested": 12
+        },
+        {
+          "columns": "id,visible/4,held_out/60,candidate_sha,trace",
+          "method": "extended_first_detail",
+          "missed": 0,
+          "rows": [
+            [
+              "kiln",
+              4,
+              60,
+              "2e01fa6dc0c28f1f850a710677203befe3a934aafdfcb36713bd27621020d19f",
+              {
+                "calls": 0,
+                "change": "call",
+                "count": 35,
+                "matches": 9,
+                "ms": 0,
+                "visible": 4
+              }
+            ],
+            [
+              "fence",
+              4,
+              60,
+              "c46d2554eaa2e4918618c658e7c674f598448b22254d7b0696066ac4b91525c1",
+              {
+                "calls": 0,
+                "change": "arith",
+                "count": 39,
+                "matches": 1,
+                "ms": 0,
+                "visible": 4
+              }
+            ],
+            [
+              "seats",
+              4,
+              60,
+              "66f4f3f1a27e6331177377dc5ec2ddb3c42e40746f5998add0846fddc4ce540b",
+              {
+                "calls": 0,
+                "change": "round_up",
+                "count": 26,
+                "matches": 1,
+                "ms": 15,
+                "visible": 4
+              }
+            ],
+            [
+              "signal",
+              4,
+              60,
+              "e809d05e611856bac5987348e35eb92dcc52c3f2a7f1e8493ccdd0612ec20c2d",
+              {
+                "calls": 0,
+                "change": "compare",
+                "count": 33,
+                "matches": 3,
+                "ms": 0,
+                "visible": 4
+              }
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "columns": "id,visible/4,held_out/60,candidate_sha,trace",
+          "method": "extended_first_detail",
+          "missed": 2,
+          "rows": [
+            [
+              "offset",
+              4,
+              60,
+              "f64ae797adf0c401bca142eda507cd38d58544c64bc784296baec9e07a806aa2",
+              {
+                "calls": 0,
+                "change": "arith",
+                "count": 41,
+                "matches": 2,
+                "ms": 0,
+                "visible": 4
+              }
+            ],
+            [
+              "align",
+              4,
+              60,
+              "523c9381ebbb1b48f20637e45a86e04eb53a271caccacdb42a89a5f3285a8f02",
+              {
+                "calls": 0,
+                "change": "call",
+                "count": 71,
+                "matches": 7,
+                "ms": 16,
+                "visible": 4
+              }
+            ],
+            [
+              "splice",
+              0,
+              0,
+              null,
+              {
+                "calls": 0,
+                "change": null,
+                "count": 21,
+                "matches": 0,
+                "ms": 0,
+                "visible": 0
+              }
+            ],
+            [
+              "mirror",
+              0,
+              0,
+              null,
+              {
+                "calls": 0,
+                "change": null,
+                "count": 26,
+                "matches": 0,
+                "ms": 0,
+                "visible": 0
+              }
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "columns": "id,visible/4,held_out/60,candidate_sha,trace",
+          "method": "extended_first_detail",
+          "missed": 1,
+          "rows": [
+            [
+              "badge",
+              4,
+              60,
+              "5faf4502fe9f6454325c15e7cd12dd4c2b30c7482412e987558341484ecc51fe",
+              {
+                "calls": 0,
+                "change": "edge",
+                "count": 35,
+                "matches": 2,
+                "ms": 15,
+                "visible": 4
+              }
+            ],
+            [
+              "ramp",
+              4,
+              60,
+              "cdfd0ab86d4163e0b6d2055365ed1f75bec98543e530ba6cff797059347c7d38",
+              {
+                "calls": 0,
+                "change": "swap",
+                "count": 84,
+                "matches": 2,
+                "ms": 32,
+                "visible": 4
+              }
+            ],
+            [
+              "odd-squares",
+              4,
+              60,
+              "43bbfb4894ce31cb03268ae951313eb366f46db207407f3293311d5a26c44fe0",
+              {
+                "calls": 0,
+                "change": "compare",
+                "count": 62,
+                "matches": 6,
+                "ms": 31,
+                "visible": 4
+              }
+            ],
+            [
+              "rotate",
+              0,
+              0,
+              null,
+              {
+                "calls": 0,
+                "change": null,
+                "count": 51,
+                "matches": 0,
+                "ms": 0,
+                "visible": 0
+              }
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "all_hidden": 2,
+          "calls": 0,
+          "false_accept": 0,
+          "held": 10,
+          "method": "extended_unique",
+          "missed": 10,
+          "ms": 109,
+          "tested": 12
+        },
+        {
+          "columns": "id,visible/4,held_out/60,candidate_sha,trace",
+          "method": "extended_unique_detail",
+          "missed": 2,
+          "rows": [
+            [
+              "kiln",
+              0,
+              0,
+              null,
+              {
+                "calls": 0,
+                "change": null,
+                "count": 35,
+                "matches": 9,
+                "ms": 15,
+                "visible": 0
+              }
+            ],
+            [
+              "fence",
+              4,
+              60,
+              "c46d2554eaa2e4918618c658e7c674f598448b22254d7b0696066ac4b91525c1",
+              {
+                "calls": 0,
+                "change": "arith",
+                "count": 39,
+                "matches": 1,
+                "ms": 0,
+                "visible": 4
+              }
+            ],
+            [
+              "seats",
+              4,
+              60,
+              "66f4f3f1a27e6331177377dc5ec2ddb3c42e40746f5998add0846fddc4ce540b",
+              {
+                "calls": 0,
+                "change": "round_up",
+                "count": 26,
+                "matches": 1,
+                "ms": 0,
+                "visible": 4
+              }
+            ],
+            [
+              "signal",
+              0,
+              0,
+              null,
+              {
+                "calls": 0,
+                "change": null,
+                "count": 33,
+                "matches": 3,
+                "ms": 0,
+                "visible": 0
+              }
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "columns": "id,visible/4,held_out/60,candidate_sha,trace",
+          "method": "extended_unique_detail",
+          "missed": 4,
+          "rows": [
+            [
+              "offset",
+              0,
+              0,
+              null,
+              {
+                "calls": 0,
+                "change": null,
+                "count": 41,
+                "matches": 2,
+                "ms": 16,
+                "visible": 0
+              }
+            ],
+            [
+              "align",
+              0,
+              0,
+              null,
+              {
+                "calls": 0,
+                "change": null,
+                "count": 71,
+                "matches": 7,
+                "ms": 15,
+                "visible": 0
+              }
+            ],
+            [
+              "splice",
+              0,
+              0,
+              null,
+              {
+                "calls": 0,
+                "change": null,
+                "count": 21,
+                "matches": 0,
+                "ms": 0,
+                "visible": 0
+              }
+            ],
+            [
+              "mirror",
+              0,
+              0,
+              null,
+              {
+                "calls": 0,
+                "change": null,
+                "count": 26,
+                "matches": 0,
+                "ms": 0,
+                "visible": 0
+              }
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "columns": "id,visible/4,held_out/60,candidate_sha,trace",
+          "method": "extended_unique_detail",
+          "missed": 4,
+          "rows": [
+            [
+              "badge",
+              0,
+              0,
+              null,
+              {
+                "calls": 0,
+                "change": null,
+                "count": 35,
+                "matches": 2,
+                "ms": 0,
+                "visible": 0
+              }
+            ],
+            [
+              "ramp",
+              0,
+              0,
+              null,
+              {
+                "calls": 0,
+                "change": null,
+                "count": 84,
+                "matches": 2,
+                "ms": 32,
+                "visible": 0
+              }
+            ],
+            [
+              "odd-squares",
+              0,
+              0,
+              null,
+              {
+                "calls": 0,
+                "change": null,
+                "count": 62,
+                "matches": 6,
+                "ms": 15,
+                "visible": 0
+              }
+            ],
+            [
+              "rotate",
+              0,
+              0,
+              null,
+              {
+                "calls": 0,
+                "change": null,
+                "count": 51,
+                "matches": 0,
+                "ms": 16,
+                "visible": 0
+              }
+            ]
+          ],
+          "tested": 4
+        }
+      ]
+    },
+    {
+      "name": "compare (ubuntu-24.04)",
+      "id": 163230886385,
+      "conclusion": "success",
+      "observations": [
+        {
+          "all_hidden": 8,
+          "calls": 0,
+          "false_accept": 0,
+          "held": 4,
+          "method": "minimal_first",
+          "missed": 4,
+          "ms": 18.99,
+          "tested": 12
+        },
+        {
+          "columns": "id,visible/4,held_out/60,candidate_sha,trace",
+          "method": "minimal_first_detail",
+          "missed": 1,
+          "rows": [
+            [
+              "kiln",
+              4,
+              60,
+              "2e01fa6dc0c28f1f850a710677203befe3a934aafdfcb36713bd27621020d19f",
+              {
+                "calls": 0,
+                "change": "call",
+                "count": 11,
+                "matches": 7,
+                "ms": 1.21,
+                "visible": 4
+              }
+            ],
+            [
+              "fence",
+              4,
+              60,
+              "c46d2554eaa2e4918618c658e7c674f598448b22254d7b0696066ac4b91525c1",
+              {
+                "calls": 0,
+                "change": "arith",
+                "count": 15,
+                "matches": 1,
+                "ms": 1.22,
+                "visible": 4
+              }
+            ],
+            [
+              "seats",
+              0,
+              0,
+              null,
+              {
+                "calls": 0,
+                "change": null,
+                "count": 7,
+                "matches": 0,
+                "ms": 0.42,
+                "visible": 0
+              }
+            ],
+            [
+              "signal",
+              4,
+              60,
+              "e809d05e611856bac5987348e35eb92dcc52c3f2a7f1e8493ccdd0612ec20c2d",
+              {
+                "calls": 0,
+                "change": "compare",
+                "count": 15,
+                "matches": 2,
+                "ms": 1.26,
+                "visible": 4
+              }
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "columns": "id,visible/4,held_out/60,candidate_sha,trace",
+          "method": "minimal_first_detail",
+          "missed": 2,
+          "rows": [
+            [
+              "offset",
+              4,
+              60,
+              "f64ae797adf0c401bca142eda507cd38d58544c64bc784296baec9e07a806aa2",
+              {
+                "calls": 0,
+                "change": "arith",
+                "count": 17,
+                "matches": 1,
+                "ms": 1.37,
+                "visible": 4
+              }
+            ],
+            [
+              "align",
+              4,
+              60,
+              "523c9381ebbb1b48f20637e45a86e04eb53a271caccacdb42a89a5f3285a8f02",
+              {
+                "calls": 0,
+                "change": "call",
+                "count": 19,
+                "matches": 6,
+                "ms": 2.5,
+                "visible": 4
+              }
+            ],
+            [
+              "splice",
+              0,
+              0,
+              null,
+              {
+                "calls": 0,
+                "change": null,
+                "count": 3,
+                "matches": 0,
+                "ms": 0.22,
+                "visible": 0
+              }
+            ],
+            [
+              "mirror",
+              0,
+              0,
+              null,
+              {
+                "calls": 0,
+                "change": null,
+                "count": 8,
+                "matches": 0,
+                "ms": 0.82,
+                "visible": 0
+              }
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "columns": "id,visible/4,held_out/60,candidate_sha,trace",
+          "method": "minimal_first_detail",
+          "missed": 1,
+          "rows": [
+            [
+              "badge",
+              4,
+              60,
+              "a19c560c463ecfe99191a8361dd8b25cdc5884902b87593c370a6766296ef3df",
+              {
+                "calls": 0,
+                "change": "constant",
+                "count": 3,
+                "matches": 1,
+                "ms": 0.54,
+                "visible": 4
+              }
+            ],
+            [
+              "ramp",
+              4,
+              60,
+              "cdfd0ab86d4163e0b6d2055365ed1f75bec98543e530ba6cff797059347c7d38",
+              {
+                "calls": 0,
+                "change": "swap",
+                "count": 14,
+                "matches": 1,
+                "ms": 3.49,
+                "visible": 4
+              }
+            ],
+            [
+              "odd-squares",
+              4,
+              60,
+              "43bbfb4894ce31cb03268ae951313eb366f46db207407f3293311d5a26c44fe0",
+              {
+                "calls": 0,
+                "change": "compare",
+                "count": 20,
+                "matches": 3,
+                "ms": 4.87,
+                "visible": 4
+              }
+            ],
+            [
+              "rotate",
+              0,
+              0,
+              null,
+              {
+                "calls": 0,
+                "change": null,
+                "count": 9,
+                "matches": 0,
+                "ms": 1.07,
+                "visible": 0
+              }
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "all_hidden": 4,
+          "calls": 0,
+          "false_accept": 0,
+          "held": 8,
+          "method": "minimal_unique",
+          "missed": 8,
+          "ms": 18.26,
+          "tested": 12
+        },
+        {
+          "columns": "id,visible/4,held_out/60,candidate_sha,trace",
+          "method": "minimal_unique_detail",
+          "missed": 3,
+          "rows": [
+            [
+              "kiln",
+              0,
+              0,
+              null,
+              {
+                "calls": 0,
+                "change": null,
+                "count": 11,
+                "matches": 7,
+                "ms": 1.09,
+                "visible": 0
+              }
+            ],
+            [
+              "fence",
+              4,
+              60,
+              "c46d2554eaa2e4918618c658e7c674f598448b22254d7b0696066ac4b91525c1",
+              {
+                "calls": 0,
+                "change": "arith",
+                "count": 15,
+                "matches": 1,
+                "ms": 1.23,
+                "visible": 4
+              }
+            ],
+            [
+              "seats",
+              0,
+              0,
+              null,
+              {
+                "calls": 0,
+                "change": null,
+                "count": 7,
+                "matches": 0,
+                "ms": 0.42,
+                "visible": 0
+              }
+            ],
+            [
+              "signal",
+              0,
+              0,
+              null,
+              {
+                "calls": 0,
+                "change": null,
+                "count": 15,
+                "matches": 2,
+                "ms": 1.22,
+                "visible": 0
+              }
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "columns": "id,visible/4,held_out/60,candidate_sha,trace",
+          "method": "minimal_unique_detail",
+          "missed": 3,
+          "rows": [
+            [
+              "offset",
+              4,
+              60,
+              "f64ae797adf0c401bca142eda507cd38d58544c64bc784296baec9e07a806aa2",
+              {
+                "calls": 0,
+                "change": "arith",
+                "count": 17,
+                "matches": 1,
+                "ms": 1.36,
+                "visible": 4
+              }
+            ],
+            [
+              "align",
+              0,
+              0,
+              null,
+              {
+                "calls": 0,
+                "change": null,
+                "count": 19,
+                "matches": 6,
+                "ms": 2.49,
+                "visible": 0
+              }
+            ],
+            [
+              "splice",
+              0,
+              0,
+              null,
+              {
+                "calls": 0,
+                "change": null,
+                "count": 3,
+                "matches": 0,
+                "ms": 0.23,
+                "visible": 0
+              }
+            ],
+            [
+              "mirror",
+              0,
+              0,
+              null,
+              {
+                "calls": 0,
+                "change": null,
+                "count": 8,
+                "matches": 0,
+                "ms": 0.8,
+                "visible": 0
+              }
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "columns": "id,visible/4,held_out/60,candidate_sha,trace",
+          "method": "minimal_unique_detail",
+          "missed": 2,
+          "rows": [
+            [
+              "badge",
+              4,
+              60,
+              "a19c560c463ecfe99191a8361dd8b25cdc5884902b87593c370a6766296ef3df",
+              {
+                "calls": 0,
+                "change": "constant",
+                "count": 3,
+                "matches": 1,
+                "ms": 0.55,
+                "visible": 4
+              }
+            ],
+            [
+              "ramp",
+              4,
+              60,
+              "cdfd0ab86d4163e0b6d2055365ed1f75bec98543e530ba6cff797059347c7d38",
+              {
+                "calls": 0,
+                "change": "swap",
+                "count": 14,
+                "matches": 1,
+                "ms": 3.55,
+                "visible": 4
+              }
+            ],
+            [
+              "odd-squares",
+              0,
+              0,
+              null,
+              {
+                "calls": 0,
+                "change": null,
+                "count": 20,
+                "matches": 3,
+                "ms": 4.36,
+                "visible": 0
+              }
+            ],
+            [
+              "rotate",
+              0,
+              0,
+              null,
+              {
+                "calls": 0,
+                "change": null,
+                "count": 9,
+                "matches": 0,
+                "ms": 0.96,
+                "visible": 0
+              }
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "all_hidden": 9,
+          "calls": 0,
+          "false_accept": 0,
+          "held": 3,
+          "method": "extended_first",
+          "missed": 3,
+          "ms": 72.06,
+          "tested": 12
+        },
+        {
+          "columns": "id,visible/4,held_out/60,candidate_sha,trace",
+          "method": "extended_first_detail",
+          "missed": 0,
+          "rows": [
+            [
+              "kiln",
+              4,
+              60,
+              "2e01fa6dc0c28f1f850a710677203befe3a934aafdfcb36713bd27621020d19f",
+              {
+                "calls": 0,
+                "change": "call",
+                "count": 35,
+                "matches": 9,
+                "ms": 3.73,
+                "visible": 4
+              }
+            ],
+            [
+              "fence",
+              4,
+              60,
+              "c46d2554eaa2e4918618c658e7c674f598448b22254d7b0696066ac4b91525c1",
+              {
+                "calls": 0,
+                "change": "arith",
+                "count": 39,
+                "matches": 1,
+                "ms": 3.33,
+                "visible": 4
+              }
+            ],
+            [
+              "seats",
+              4,
+              60,
+              "66f4f3f1a27e6331177377dc5ec2ddb3c42e40746f5998add0846fddc4ce540b",
+              {
+                "calls": 0,
+                "change": "round_up",
+                "count": 26,
+                "matches": 1,
+                "ms": 1.8,
+                "visible": 4
+              }
+            ],
+            [
+              "signal",
+              4,
+              60,
+              "e809d05e611856bac5987348e35eb92dcc52c3f2a7f1e8493ccdd0612ec20c2d",
+              {
+                "calls": 0,
+                "change": "compare",
+                "count": 33,
+                "matches": 3,
+                "ms": 2.8,
+                "visible": 4
+              }
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "columns": "id,visible/4,held_out/60,candidate_sha,trace",
+          "method": "extended_first_detail",
+          "missed": 2,
+          "rows": [
+            [
+              "offset",
+              4,
+              60,
+              "f64ae797adf0c401bca142eda507cd38d58544c64bc784296baec9e07a806aa2",
+              {
+                "calls": 0,
+                "change": "arith",
+                "count": 41,
+                "matches": 2,
+                "ms": 3.45,
+                "visible": 4
+              }
+            ],
+            [
+              "align",
+              4,
+              60,
+              "523c9381ebbb1b48f20637e45a86e04eb53a271caccacdb42a89a5f3285a8f02",
+              {
+                "calls": 0,
+                "change": "call",
+                "count": 71,
+                "matches": 7,
+                "ms": 9.6,
+                "visible": 4
+              }
+            ],
+            [
+              "splice",
+              0,
+              0,
+              null,
+              {
+                "calls": 0,
+                "change": null,
+                "count": 21,
+                "matches": 0,
+                "ms": 1.67,
+                "visible": 0
+              }
+            ],
+            [
+              "mirror",
+              0,
+              0,
+              null,
+              {
+                "calls": 0,
+                "change": null,
+                "count": 26,
+                "matches": 0,
+                "ms": 2.7,
+                "visible": 0
+              }
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "columns": "id,visible/4,held_out/60,candidate_sha,trace",
+          "method": "extended_first_detail",
+          "missed": 1,
+          "rows": [
+            [
+              "badge",
+              4,
+              60,
+              "5faf4502fe9f6454325c15e7cd12dd4c2b30c7482412e987558341484ecc51fe",
+              {
+                "calls": 0,
+                "change": "edge",
+                "count": 35,
+                "matches": 2,
+                "ms": 5.52,
+                "visible": 4
+              }
+            ],
+            [
+              "ramp",
+              4,
+              60,
+              "cdfd0ab86d4163e0b6d2055365ed1f75bec98543e530ba6cff797059347c7d38",
+              {
+                "calls": 0,
+                "change": "swap",
+                "count": 84,
+                "matches": 2,
+                "ms": 18.51,
+                "visible": 4
+              }
+            ],
+            [
+              "odd-squares",
+              4,
+              60,
+              "43bbfb4894ce31cb03268ae951313eb366f46db207407f3293311d5a26c44fe0",
+              {
+                "calls": 0,
+                "change": "compare",
+                "count": 62,
+                "matches": 6,
+                "ms": 13.06,
+                "visible": 4
+              }
+            ],
+            [
+              "rotate",
+              0,
+              0,
+              null,
+              {
+                "calls": 0,
+                "change": null,
+                "count": 51,
+                "matches": 0,
+                "ms": 5.89,
+                "visible": 0
+              }
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "all_hidden": 2,
+          "calls": 0,
+          "false_accept": 0,
+          "held": 10,
+          "method": "extended_unique",
+          "missed": 10,
+          "ms": 71.5,
+          "tested": 12
+        },
+        {
+          "columns": "id,visible/4,held_out/60,candidate_sha,trace",
+          "method": "extended_unique_detail",
+          "missed": 2,
+          "rows": [
+            [
+              "kiln",
+              0,
+              0,
+              null,
+              {
+                "calls": 0,
+                "change": null,
+                "count": 35,
+                "matches": 9,
+                "ms": 3.31,
+                "visible": 0
+              }
+            ],
+            [
+              "fence",
+              4,
+              60,
+              "c46d2554eaa2e4918618c658e7c674f598448b22254d7b0696066ac4b91525c1",
+              {
+                "calls": 0,
+                "change": "arith",
+                "count": 39,
+                "matches": 1,
+                "ms": 3.3,
+                "visible": 4
+              }
+            ],
+            [
+              "seats",
+              4,
+              60,
+              "66f4f3f1a27e6331177377dc5ec2ddb3c42e40746f5998add0846fddc4ce540b",
+              {
+                "calls": 0,
+                "change": "round_up",
+                "count": 26,
+                "matches": 1,
+                "ms": 1.78,
+                "visible": 4
+              }
+            ],
+            [
+              "signal",
+              0,
+              0,
+              null,
+              {
+                "calls": 0,
+                "change": null,
+                "count": 33,
+                "matches": 3,
+                "ms": 2.82,
+                "visible": 0
+              }
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "columns": "id,visible/4,held_out/60,candidate_sha,trace",
+          "method": "extended_unique_detail",
+          "missed": 4,
+          "rows": [
+            [
+              "offset",
+              0,
+              0,
+              null,
+              {
+                "calls": 0,
+                "change": null,
+                "count": 41,
+                "matches": 2,
+                "ms": 3.45,
+                "visible": 0
+              }
+            ],
+            [
+              "align",
+              0,
+              0,
+              null,
+              {
+                "calls": 0,
+                "change": null,
+                "count": 71,
+                "matches": 7,
+                "ms": 9.54,
+                "visible": 0
+              }
+            ],
+            [
+              "splice",
+              0,
+              0,
+              null,
+              {
+                "calls": 0,
+                "change": null,
+                "count": 21,
+                "matches": 0,
+                "ms": 1.64,
+                "visible": 0
+              }
+            ],
+            [
+              "mirror",
+              0,
+              0,
+              null,
+              {
+                "calls": 0,
+                "change": null,
+                "count": 26,
+                "matches": 0,
+                "ms": 2.5,
+                "visible": 0
+              }
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "columns": "id,visible/4,held_out/60,candidate_sha,trace",
+          "method": "extended_unique_detail",
+          "missed": 4,
+          "rows": [
+            [
+              "badge",
+              0,
+              0,
+              null,
+              {
+                "calls": 0,
+                "change": null,
+                "count": 35,
+                "matches": 2,
+                "ms": 5.6,
+                "visible": 0
+              }
+            ],
+            [
+              "ramp",
+              0,
+              0,
+              null,
+              {
+                "calls": 0,
+                "change": null,
+                "count": 84,
+                "matches": 2,
+                "ms": 18.5,
+                "visible": 0
+              }
+            ],
+            [
+              "odd-squares",
+              0,
+              0,
+              null,
+              {
+                "calls": 0,
+                "change": null,
+                "count": 62,
+                "matches": 6,
+                "ms": 13.22,
+                "visible": 0
+              }
+            ],
+            [
+              "rotate",
+              0,
+              0,
+              null,
+              {
+                "calls": 0,
+                "change": null,
+                "count": 51,
+                "matches": 0,
+                "ms": 5.84,
+                "visible": 0
+              }
+            ]
+          ],
+          "tested": 4
+        }
+      ]
+    }
+  ]
+}
