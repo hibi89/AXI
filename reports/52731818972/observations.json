@@ -1,0 +1,32 @@
+{
+  "commit": "75934cdfe3d250df0729d6de711e281c6845291e",
+  "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/52731818972",
+  "jobs": [
+    {
+      "name": "compare (ubuntu-24.04)",
+      "id": 163202981613,
+      "conclusion": "success",
+      "observations": [
+        {
+          "method": "committed_kit",
+          "missed": 0,
+          "sha256": "353a8de9742cab35ce5387d0b2e3a3e9b14378602c34e66613e7b0ecb688ebe4",
+          "tested": 6
+        }
+      ]
+    },
+    {
+      "name": "compare (windows-2022)",
+      "id": 163202981893,
+      "conclusion": "success",
+      "observations": [
+        {
+          "method": "committed_kit",
+          "missed": 0,
+          "sha256": "353a8de9742cab35ce5387d0b2e3a3e9b14378602c34e66613e7b0ecb688ebe4",
+          "tested": 6
+        }
+      ]
+    }
+  ]
+}
