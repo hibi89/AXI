@@ -1,0 +1,2449 @@
+{
+  "commit": "8fd366642a03d40869b6e78a1128b3f92df3dbb3",
+  "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/52725830203",
+  "jobs": [
+    {
+      "name": "compare (windows-2022)",
+      "id": 163182768890,
+      "conclusion": "success",
+      "observations": [
+        {
+          "method": "windows_not_run",
+          "missed": 0,
+          "tested": 0
+        }
+      ]
+    },
+    {
+      "name": "compare (ubuntu-24.04)",
+      "id": 163182769517,
+      "conclusion": "success",
+      "observations": [
+        {
+          "accepted": 0,
+          "columns": "style,series,bounds,six_checks,additional_test,expression_sha256,usage",
+          "method": "any_symbol",
+          "missed": 12,
+          "rows": [
+            [
+              "symbol",
+              "visits",
+              [
+                false,
+                true
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 15,
+                "prompt": 168
+              }
+            ],
+            [
+              "symbol",
+              "pings",
+              [
+                true,
+                false
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 17,
+                "prompt": 172
+              }
+            ],
+            [
+              "symbol",
+              "visits",
+              [
+                true,
+                false
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 15,
+                "prompt": 168
+              }
+            ],
+            [
+              "symbol",
+              "pings",
+              [
+                false,
+                false
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 17,
+                "prompt": 172
+              }
+            ],
+            [
+              "symbol",
+              "pings",
+              [
+                true,
+                true
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 17,
+                "prompt": 172
+              }
+            ],
+            [
+              "symbol",
+              "times",
+              [
+                true,
+                false
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 15,
+                "prompt": 166
+              }
+            ],
+            [
+              "symbol",
+              "times",
+              [
+                false,
+                true
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 15,
+                "prompt": 166
+              }
+            ],
+            [
+              "symbol",
+              "pings",
+              [
+                false,
+                true
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 17,
+                "prompt": 172
+              }
+            ],
+            [
+              "symbol",
+              "times",
+              [
+                true,
+                true
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 15,
+                "prompt": 166
+              }
+            ],
+            [
+              "symbol",
+              "visits",
+              [
+                true,
+                true
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 15,
+                "prompt": 168
+              }
+            ],
+            [
+              "symbol",
+              "visits",
+              [
+                false,
+                false
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 15,
+                "prompt": 168
+              }
+            ],
+            [
+              "symbol",
+              "times",
+              [
+                false,
+                false
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 17,
+                "prompt": 166
+              }
+            ]
+          ],
+          "tested": 12,
+          "wrong": 0
+        },
+        {
+          "accepted": 0,
+          "columns": "style,series,bounds,six_checks,additional_test,expression_sha256,usage",
+          "method": "any_english",
+          "missed": 12,
+          "rows": [
+            [
+              "english",
+              "pings",
+              [
+                false,
+                false
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 17,
+                "prompt": 170
+              }
+            ],
+            [
+              "english",
+              "times",
+              [
+                false,
+                false
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 15,
+                "prompt": 166
+              }
+            ],
+            [
+              "english",
+              "times",
+              [
+                true,
+                true
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 15,
+                "prompt": 174
+              }
+            ],
+            [
+              "english",
+              "pings",
+              [
+                false,
+                true
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 17,
+                "prompt": 174
+              }
+            ],
+            [
+              "english",
+              "times",
+              [
+                false,
+                true
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 15,
+                "prompt": 170
+              }
+            ],
+            [
+              "english",
+              "visits",
+              [
+                false,
+                false
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 15,
+                "prompt": 168
+              }
+            ],
+            [
+              "english",
+              "visits",
+              [
+                true,
+                true
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 2,
+                "prompt": 176
+              }
+            ],
+            [
+              "english",
+              "pings",
+              [
+                true,
+                false
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 17,
+                "prompt": 174
+              }
+            ],
+            [
+              "english",
+              "visits",
+              [
+                false,
+                true
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 2,
+                "prompt": 172
+              }
+            ],
+            [
+              "english",
+              "visits",
+              [
+                true,
+                false
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 2,
+                "prompt": 172
+              }
+            ],
+            [
+              "english",
+              "pings",
+              [
+                true,
+                true
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 17,
+                "prompt": 178
+              }
+            ],
+            [
+              "english",
+              "times",
+              [
+                true,
+                false
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 15,
+                "prompt": 170
+              }
+            ]
+          ],
+          "tested": 12,
+          "wrong": 0
+        },
+        {
+          "accepted": 0,
+          "columns": "style,series,bounds,six_checks,additional_test,expression_sha256,usage",
+          "method": "any_korean",
+          "missed": 12,
+          "rows": [
+            [
+              "korean",
+              "times",
+              [
+                true,
+                false
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 15,
+                "prompt": 184
+              }
+            ],
+            [
+              "korean",
+              "visits",
+              [
+                false,
+                true
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 16,
+                "prompt": 188
+              }
+            ],
+            [
+              "korean",
+              "visits",
+              [
+                false,
+                false
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 38,
+                "prompt": 188
+              }
+            ],
+            [
+              "korean",
+              "pings",
+              [
+                false,
+                false
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 17,
+                "prompt": 190
+              }
+            ],
+            [
+              "korean",
+              "times",
+              [
+                false,
+                true
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 16,
+                "prompt": 186
+              }
+            ],
+            [
+              "korean",
+              "times",
+              [
+                true,
+                true
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 13,
+                "prompt": 184
+              }
+            ],
+            [
+              "korean",
+              "times",
+              [
+                false,
+                false
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 23,
+                "prompt": 186
+              }
+            ],
+            [
+              "korean",
+              "pings",
+              [
+                true,
+                false
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 17,
+                "prompt": 188
+              }
+            ],
+            [
+              "korean",
+              "pings",
+              [
+                false,
+                true
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 17,
+                "prompt": 190
+              }
+            ],
+            [
+              "korean",
+              "visits",
+              [
+                true,
+                false
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 24,
+                "prompt": 186
+              }
+            ],
+            [
+              "korean",
+              "pings",
+              [
+                true,
+                true
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 32,
+                "prompt": 188
+              }
+            ],
+            [
+              "korean",
+              "visits",
+              [
+                true,
+                true
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 15,
+                "prompt": 186
+              }
+            ]
+          ],
+          "tested": 12,
+          "wrong": 0
+        },
+        {
+          "accepted": 0,
+          "columns": "style,series,bounds,six_checks,additional_test,expression_sha256,usage",
+          "method": "explicit_symbol",
+          "missed": 12,
+          "rows": [
+            [
+              "symbol",
+              "visits",
+              [
+                false,
+                true
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 15,
+                "prompt": 194
+              }
+            ],
+            [
+              "symbol",
+              "pings",
+              [
+                true,
+                false
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 16,
+                "prompt": 198
+              }
+            ],
+            [
+              "symbol",
+              "visits",
+              [
+                true,
+                false
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 15,
+                "prompt": 194
+              }
+            ],
+            [
+              "symbol",
+              "pings",
+              [
+                false,
+                false
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 16,
+                "prompt": 198
+              }
+            ],
+            [
+              "symbol",
+              "pings",
+              [
+                true,
+                true
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 16,
+                "prompt": 198
+              }
+            ],
+            [
+              "symbol",
+              "times",
+              [
+                true,
+                false
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 15,
+                "prompt": 192
+              }
+            ],
+            [
+              "symbol",
+              "times",
+              [
+                false,
+                true
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 15,
+                "prompt": 192
+              }
+            ],
+            [
+              "symbol",
+              "pings",
+              [
+                false,
+                true
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 16,
+                "prompt": 198
+              }
+            ],
+            [
+              "symbol",
+              "times",
+              [
+                true,
+                true
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 15,
+                "prompt": 192
+              }
+            ],
+            [
+              "symbol",
+              "visits",
+              [
+                true,
+                true
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 15,
+                "prompt": 194
+              }
+            ],
+            [
+              "symbol",
+              "visits",
+              [
+                false,
+                false
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 15,
+                "prompt": 194
+              }
+            ],
+            [
+              "symbol",
+              "times",
+              [
+                false,
+                false
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 15,
+                "prompt": 192
+              }
+            ]
+          ],
+          "tested": 12,
+          "wrong": 0
+        },
+        {
+          "accepted": 0,
+          "columns": "style,series,bounds,six_checks,additional_test,expression_sha256,usage",
+          "method": "explicit_english",
+          "missed": 12,
+          "rows": [
+            [
+              "english",
+              "pings",
+              [
+                false,
+                false
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 16,
+                "prompt": 196
+              }
+            ],
+            [
+              "english",
+              "times",
+              [
+                false,
+                false
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 15,
+                "prompt": 192
+              }
+            ],
+            [
+              "english",
+              "times",
+              [
+                true,
+                true
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 15,
+                "prompt": 200
+              }
+            ],
+            [
+              "english",
+              "pings",
+              [
+                false,
+                true
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 17,
+                "prompt": 200
+              }
+            ],
+            [
+              "english",
+              "times",
+              [
+                false,
+                true
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 15,
+                "prompt": 196
+              }
+            ],
+            [
+              "english",
+              "visits",
+              [
+                false,
+                false
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 15,
+                "prompt": 194
+              }
+            ],
+            [
+              "english",
+              "visits",
+              [
+                true,
+                true
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 15,
+                "prompt": 202
+              }
+            ],
+            [
+              "english",
+              "pings",
+              [
+                true,
+                false
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 17,
+                "prompt": 200
+              }
+            ],
+            [
+              "english",
+              "visits",
+              [
+                false,
+                true
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 15,
+                "prompt": 198
+              }
+            ],
+            [
+              "english",
+              "visits",
+              [
+                true,
+                false
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 15,
+                "prompt": 198
+              }
+            ],
+            [
+              "english",
+              "pings",
+              [
+                true,
+                true
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 16,
+                "prompt": 204
+              }
+            ],
+            [
+              "english",
+              "times",
+              [
+                true,
+                false
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 15,
+                "prompt": 196
+              }
+            ]
+          ],
+          "tested": 12,
+          "wrong": 0
+        },
+        {
+          "accepted": 1,
+          "columns": "style,series,bounds,six_checks,additional_test,expression_sha256,usage",
+          "method": "explicit_korean",
+          "missed": 11,
+          "rows": [
+            [
+              "korean",
+              "times",
+              [
+                true,
+                false
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 2,
+                "prompt": 238
+              }
+            ],
+            [
+              "korean",
+              "visits",
+              [
+                false,
+                true
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 15,
+                "prompt": 242
+              }
+            ],
+            [
+              "korean",
+              "visits",
+              [
+                false,
+                false
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 11,
+                "prompt": 242
+              }
+            ],
+            [
+              "korean",
+              "pings",
+              [
+                false,
+                false
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 16,
+                "prompt": 244
+              }
+            ],
+            [
+              "korean",
+              "times",
+              [
+                false,
+                true
+              ],
+              false,
+              false,
+              "49698a6815f56d082a04635b074dc40625a430b699a23ec8456c80ff50d5ec38",
+              {
+                "cut": false,
+                "output": 16,
+                "prompt": 240
+              }
+            ],
+            [
+              "korean",
+              "times",
+              [
+                true,
+                true
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 2,
+                "prompt": 238
+              }
+            ],
+            [
+              "korean",
+              "times",
+              [
+                false,
+                false
+              ],
+              true,
+              true,
+              "c409540d41649a7b13d3b1c05da60faf1097822c2b465bab1c59e06f5d200acd",
+              {
+                "cut": false,
+                "output": 16,
+                "prompt": 240
+              }
+            ],
+            [
+              "korean",
+              "pings",
+              [
+                true,
+                false
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 22,
+                "prompt": 242
+              }
+            ],
+            [
+              "korean",
+              "pings",
+              [
+                false,
+                true
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 16,
+                "prompt": 244
+              }
+            ],
+            [
+              "korean",
+              "visits",
+              [
+                true,
+                false
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 16,
+                "prompt": 240
+              }
+            ],
+            [
+              "korean",
+              "pings",
+              [
+                true,
+                true
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 16,
+                "prompt": 242
+              }
+            ],
+            [
+              "korean",
+              "visits",
+              [
+                true,
+                true
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 15,
+                "prompt": 240
+              }
+            ]
+          ],
+          "tested": 12,
+          "wrong": 0
+        },
+        {
+          "accepted": 11,
+          "columns": "style,series,bounds,six_checks,additional_test,expression_sha256,usage",
+          "method": "count_symbol",
+          "missed": 1,
+          "rows": [
+            [
+              "symbol",
+              "visits",
+              [
+                false,
+                true
+              ],
+              true,
+              true,
+              "1ae13c020c328275f95f30adeaf8002ee5a0f7416a6b06b608d16b7fd66420a7",
+              {
+                "cut": false,
+                "output": 16,
+                "prompt": 160
+              }
+            ],
+            [
+              "symbol",
+              "pings",
+              [
+                true,
+                false
+              ],
+              true,
+              true,
+              "631979f40ccdb7c9ae0ab4be4ddc9f2ca98fdc1f82a9d684f8f0b06636df77da",
+              {
+                "cut": false,
+                "output": 17,
+                "prompt": 164
+              }
+            ],
+            [
+              "symbol",
+              "visits",
+              [
+                true,
+                false
+              ],
+              true,
+              true,
+              "88019c3d07add1ca5d5134f5ad12ce36bb9f63a7b73857ca5075729553fcb718",
+              {
+                "cut": false,
+                "output": 16,
+                "prompt": 160
+              }
+            ],
+            [
+              "symbol",
+              "pings",
+              [
+                false,
+                false
+              ],
+              true,
+              true,
+              "f333ee3f279c10e358f4daa0bd4510888cbc6b7f7be6769c85bdec31dbba49c6",
+              {
+                "cut": false,
+                "output": 17,
+                "prompt": 164
+              }
+            ],
+            [
+              "symbol",
+              "pings",
+              [
+                true,
+                true
+              ],
+              true,
+              true,
+              "6462f3ff5bef4492fa32ee89f524c793c37be8b960a50d84ac51f5a970a86e5c",
+              {
+                "cut": false,
+                "output": 17,
+                "prompt": 164
+              }
+            ],
+            [
+              "symbol",
+              "times",
+              [
+                true,
+                false
+              ],
+              true,
+              true,
+              "2db739b49bfc7eb6475d099f4d8fce6cac1a366f40d5212c36f33c997fb7f645",
+              {
+                "cut": false,
+                "output": 16,
+                "prompt": 158
+              }
+            ],
+            [
+              "symbol",
+              "times",
+              [
+                false,
+                true
+              ],
+              true,
+              true,
+              "8ab99f19697d05bf6e56c46c92d7586cfe499e756b582cf27d3b8c52f9bcd4c6",
+              {
+                "cut": false,
+                "output": 16,
+                "prompt": 158
+              }
+            ],
+            [
+              "symbol",
+              "pings",
+              [
+                false,
+                true
+              ],
+              true,
+              true,
+              "d28cce2ab5f6a51efc941b8bed157987dc73bd4de0d430ec427bb793847ce92c",
+              {
+                "cut": false,
+                "output": 17,
+                "prompt": 164
+              }
+            ],
+            [
+              "symbol",
+              "times",
+              [
+                true,
+                true
+              ],
+              true,
+              true,
+              "1a71d8e5698a21907e560117369e0354faebd7992efe4b873e2fda391d0cc9e1",
+              {
+                "cut": false,
+                "output": 16,
+                "prompt": 158
+              }
+            ],
+            [
+              "symbol",
+              "visits",
+              [
+                true,
+                true
+              ],
+              true,
+              true,
+              "41fa5253e82db06383bd43a43b9776c2e1ac2009894000cf2e276dd00ea04bf0",
+              {
+                "cut": false,
+                "output": 16,
+                "prompt": 160
+              }
+            ],
+            [
+              "symbol",
+              "visits",
+              [
+                false,
+                false
+              ],
+              false,
+              false,
+              "41fa5253e82db06383bd43a43b9776c2e1ac2009894000cf2e276dd00ea04bf0",
+              {
+                "cut": false,
+                "output": 16,
+                "prompt": 160
+              }
+            ],
+            [
+              "symbol",
+              "times",
+              [
+                false,
+                false
+              ],
+              true,
+              true,
+              "ba65080a765cfdfb8723e81ea403e14c9ba95a7daf72693e36270e0d94c95869",
+              {
+                "cut": false,
+                "output": 16,
+                "prompt": 158
+              }
+            ]
+          ],
+          "tested": 12,
+          "wrong": 0
+        },
+        {
+          "accepted": 11,
+          "columns": "style,series,bounds,six_checks,additional_test,expression_sha256,usage",
+          "method": "count_english",
+          "missed": 1,
+          "rows": [
+            [
+              "english",
+              "pings",
+              [
+                false,
+                false
+              ],
+              true,
+              true,
+              "f4df9c702ce5b0b409d8eb1f71dba7671c57e87f646d8f6800a38a81f4445dd5",
+              {
+                "cut": false,
+                "output": 19,
+                "prompt": 162
+              }
+            ],
+            [
+              "english",
+              "times",
+              [
+                false,
+                false
+              ],
+              false,
+              false,
+              "c8311cd0349e51c6bcd8b6101bbaea131f4a6274a6f657e51dd4a97c206a9795",
+              {
+                "cut": false,
+                "output": 16,
+                "prompt": 158
+              }
+            ],
+            [
+              "english",
+              "times",
+              [
+                true,
+                true
+              ],
+              true,
+              true,
+              "0af5dffbbe0eea58ea695f4d0536a10e856fb31b6a56d5a1b24f272e27d5cb6f",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 166
+              }
+            ],
+            [
+              "english",
+              "pings",
+              [
+                false,
+                true
+              ],
+              true,
+              true,
+              "be7bf47a9d14d6fb634e4e3355f62e4036bb42565bf0a56f4075eb7b25d50a41",
+              {
+                "cut": false,
+                "output": 19,
+                "prompt": 166
+              }
+            ],
+            [
+              "english",
+              "times",
+              [
+                false,
+                true
+              ],
+              true,
+              true,
+              "9a3a80431b82ed7638ba7edc9e44630868b05b88ebacf2a854373eaa617013a8",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 162
+              }
+            ],
+            [
+              "english",
+              "visits",
+              [
+                false,
+                false
+              ],
+              true,
+              true,
+              "1aa662f9010684fc2745219d40bde79767e97d36b7666aa79d30ee3e06e8503c",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 160
+              }
+            ],
+            [
+              "english",
+              "visits",
+              [
+                true,
+                true
+              ],
+              true,
+              true,
+              "b0bb303cedf8b9964fd09a5c1473e98a3a6ed37c4b3767f5b2b1622743cdbdfb",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 168
+              }
+            ],
+            [
+              "english",
+              "pings",
+              [
+                true,
+                false
+              ],
+              true,
+              true,
+              "9865af509d066ec1f0a6c920c755b831e7ff9353038a0421b51b81d5e82afefb",
+              {
+                "cut": false,
+                "output": 19,
+                "prompt": 166
+              }
+            ],
+            [
+              "english",
+              "visits",
+              [
+                false,
+                true
+              ],
+              true,
+              true,
+              "e23352257aed77c672c63356d74f59643086816c1e90ea789917f642c9d2ef42",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 164
+              }
+            ],
+            [
+              "english",
+              "visits",
+              [
+                true,
+                false
+              ],
+              true,
+              true,
+              "0edf277b31e74023d5946044af73b3cb011be375679c93d642a2d7734dda3888",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 164
+              }
+            ],
+            [
+              "english",
+              "pings",
+              [
+                true,
+                true
+              ],
+              true,
+              true,
+              "9f8444d368e241a12f82c7264786f3fb44abe39caf9c073a3dcb372e7bdd10ea",
+              {
+                "cut": false,
+                "output": 19,
+                "prompt": 170
+              }
+            ],
+            [
+              "english",
+              "times",
+              [
+                true,
+                false
+              ],
+              true,
+              true,
+              "042ad49342a47883e9c168a3734bb09bad75efc054ad535fb4a947c7de606c43",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 162
+              }
+            ]
+          ],
+          "tested": 12,
+          "wrong": 0
+        },
+        {
+          "accepted": 2,
+          "columns": "style,series,bounds,six_checks,additional_test,expression_sha256,usage",
+          "method": "count_korean",
+          "missed": 10,
+          "rows": [
+            [
+              "korean",
+              "times",
+              [
+                true,
+                false
+              ],
+              false,
+              false,
+              "ba76956cc3f0f03c760c059c052fbc4bb9bf9a6da85e496c6a7a79dfc91fedfb",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 172
+              }
+            ],
+            [
+              "korean",
+              "visits",
+              [
+                false,
+                true
+              ],
+              false,
+              false,
+              "77a96d5a4f0009bd4326cb08dba0b7f470acbc01495dd1edd3cd7b0019d06bda",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 176
+              }
+            ],
+            [
+              "korean",
+              "visits",
+              [
+                false,
+                false
+              ],
+              false,
+              false,
+              "fec4fa1d10796bf035d9533f53cf17c8b2dcc02a513dc06884ce74fc16cce236",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 176
+              }
+            ],
+            [
+              "korean",
+              "pings",
+              [
+                false,
+                false
+              ],
+              true,
+              true,
+              "75683351a41ffc639cd37c53623b3eb69a3a84015d74d2d4bcea8af0ea083720",
+              {
+                "cut": false,
+                "output": 19,
+                "prompt": 178
+              }
+            ],
+            [
+              "korean",
+              "times",
+              [
+                false,
+                true
+              ],
+              false,
+              false,
+              "5b4c66b9a41c4d3391a49619320b9df9254fe3f56906c9858514b325ef097dc4",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 174
+              }
+            ],
+            [
+              "korean",
+              "times",
+              [
+                true,
+                true
+              ],
+              false,
+              false,
+              "8dfa2a21171be29ce6ecd45b11cce87c90fc1fb81670b94cd9f7034d4f733b47",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 172
+              }
+            ],
+            [
+              "korean",
+              "times",
+              [
+                false,
+                false
+              ],
+              true,
+              true,
+              "928d69b784c4ea1a4586913690dc7555581b7816640826d2ee52ee3c692bb325",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 174
+              }
+            ],
+            [
+              "korean",
+              "pings",
+              [
+                true,
+                false
+              ],
+              false,
+              false,
+              "570d32708fde05669ef26d36415e067e3b207ff76819981264ef8ca23f102690",
+              {
+                "cut": false,
+                "output": 19,
+                "prompt": 176
+              }
+            ],
+            [
+              "korean",
+              "pings",
+              [
+                false,
+                true
+              ],
+              false,
+              false,
+              "9a8cc4bc6826a0eb450af89d40695152945f7b0c0d9baa3c7e77489fd63ac41b",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 178
+              }
+            ],
+            [
+              "korean",
+              "visits",
+              [
+                true,
+                false
+              ],
+              false,
+              false,
+              "fec4fa1d10796bf035d9533f53cf17c8b2dcc02a513dc06884ce74fc16cce236",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 174
+              }
+            ],
+            [
+              "korean",
+              "pings",
+              [
+                true,
+                true
+              ],
+              false,
+              false,
+              "05c0ed6a292d234cc2c9a54a3e73d64203ca5956fe537aa38ae98c1c23d6de98",
+              {
+                "cut": false,
+                "output": 19,
+                "prompt": 176
+              }
+            ],
+            [
+              "korean",
+              "visits",
+              [
+                true,
+                true
+              ],
+              false,
+              false,
+              "22d1897b9c97ecae30ebacec973a814b8fdb809ea44f988b81d3c01a8c8b538a",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 174
+              }
+            ]
+          ],
+          "tested": 12,
+          "wrong": 0
+        },
+        {
+          "accepted": 3,
+          "columns": "style,series,bounds,six_checks,additional_test,expression_sha256,usage",
+          "method": "keep_symbol",
+          "missed": 9,
+          "rows": [
+            [
+              "symbol",
+              "visits",
+              [
+                false,
+                true
+              ],
+              false,
+              false,
+              "d94fa97316e09dac7bf7722a3ad3718c604b7c85bd0b6722d51993aa3b257ec2",
+              {
+                "cut": false,
+                "output": 15,
+                "prompt": 166
+              }
+            ],
+            [
+              "symbol",
+              "pings",
+              [
+                true,
+                false
+              ],
+              false,
+              false,
+              "63b6fda1e728998d0b18eb2a80663c3c3ca86536394cc7b5c6b6b86c4f2a2599",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 170
+              }
+            ],
+            [
+              "symbol",
+              "visits",
+              [
+                true,
+                false
+              ],
+              false,
+              false,
+              "d94fa97316e09dac7bf7722a3ad3718c604b7c85bd0b6722d51993aa3b257ec2",
+              {
+                "cut": false,
+                "output": 15,
+                "prompt": 166
+              }
+            ],
+            [
+              "symbol",
+              "pings",
+              [
+                false,
+                false
+              ],
+              false,
+              false,
+              "af7b9b768361795d7ec903410c87cdae37e6a2de1ae3f3ccc2977323d08ae471",
+              {
+                "cut": false,
+                "output": 16,
+                "prompt": 170
+              }
+            ],
+            [
+              "symbol",
+              "pings",
+              [
+                true,
+                true
+              ],
+              false,
+              false,
+              "873bcda392b797a9f59ead06413c00b00c204f9216e355089f412cfbdc2ced4b",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 170
+              }
+            ],
+            [
+              "symbol",
+              "times",
+              [
+                true,
+                false
+              ],
+              true,
+              true,
+              "452166b08fad77d2644fbb8da5e5ecc6ff094d42401ffe3f556afecad1bb9760",
+              {
+                "cut": false,
+                "output": 15,
+                "prompt": 164
+              }
+            ],
+            [
+              "symbol",
+              "times",
+              [
+                false,
+                true
+              ],
+              false,
+              false,
+              "7ac0d3116a1de0eb94bbdea98b78e3c69969732a3c215db26a640d4c029d536b",
+              {
+                "cut": false,
+                "output": 15,
+                "prompt": 164
+              }
+            ],
+            [
+              "symbol",
+              "pings",
+              [
+                false,
+                true
+              ],
+              false,
+              false,
+              "82da597e56bf41d12dc893a7e576daa7e0ce0f28fd36e70745f824c4650edfbb",
+              {
+                "cut": false,
+                "output": 16,
+                "prompt": 170
+              }
+            ],
+            [
+              "symbol",
+              "times",
+              [
+                true,
+                true
+              ],
+              true,
+              true,
+              "7ac0d3116a1de0eb94bbdea98b78e3c69969732a3c215db26a640d4c029d536b",
+              {
+                "cut": false,
+                "output": 15,
+                "prompt": 164
+              }
+            ],
+            [
+              "symbol",
+              "visits",
+              [
+                true,
+                true
+              ],
+              true,
+              true,
+              "d94fa97316e09dac7bf7722a3ad3718c604b7c85bd0b6722d51993aa3b257ec2",
+              {
+                "cut": false,
+                "output": 15,
+                "prompt": 166
+              }
+            ],
+            [
+              "symbol",
+              "visits",
+              [
+                false,
+                false
+              ],
+              false,
+              false,
+              "ad46b25d100d0ac1ddbd00803ff9d9d5d684f015b82cd3448f538656e674856d",
+              {
+                "cut": false,
+                "output": 17,
+                "prompt": 166
+              }
+            ],
+            [
+              "symbol",
+              "times",
+              [
+                false,
+                false
+              ],
+              false,
+              false,
+              "452166b08fad77d2644fbb8da5e5ecc6ff094d42401ffe3f556afecad1bb9760",
+              {
+                "cut": false,
+                "output": 15,
+                "prompt": 164
+              }
+            ]
+          ],
+          "tested": 12,
+          "wrong": 0
+        },
+        {
+          "accepted": 10,
+          "columns": "style,series,bounds,six_checks,additional_test,expression_sha256,usage",
+          "method": "keep_english",
+          "missed": 2,
+          "rows": [
+            [
+              "english",
+              "pings",
+              [
+                false,
+                false
+              ],
+              false,
+              false,
+              "873bcda392b797a9f59ead06413c00b00c204f9216e355089f412cfbdc2ced4b",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 168
+              }
+            ],
+            [
+              "english",
+              "times",
+              [
+                false,
+                false
+              ],
+              true,
+              true,
+              "9cd5079948e52c4dbbb373bf9c0053e1685ad919daba1ef91e2e15705fc4056e",
+              {
+                "cut": false,
+                "output": 17,
+                "prompt": 164
+              }
+            ],
+            [
+              "english",
+              "times",
+              [
+                true,
+                true
+              ],
+              true,
+              true,
+              "d2666d3906c480df820c42a5ac273dc4c9296b331dcc7a00035278e4ee7adcd6",
+              {
+                "cut": false,
+                "output": 17,
+                "prompt": 172
+              }
+            ],
+            [
+              "english",
+              "pings",
+              [
+                false,
+                true
+              ],
+              true,
+              true,
+              "873bcda392b797a9f59ead06413c00b00c204f9216e355089f412cfbdc2ced4b",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 172
+              }
+            ],
+            [
+              "english",
+              "times",
+              [
+                false,
+                true
+              ],
+              true,
+              true,
+              "724e7f9d14baf6433c6fe85f4546f4c5a06108f247aed8f0124ec2d6fb5a426d",
+              {
+                "cut": false,
+                "output": 17,
+                "prompt": 168
+              }
+            ],
+            [
+              "english",
+              "visits",
+              [
+                false,
+                false
+              ],
+              false,
+              false,
+              "ad46b25d100d0ac1ddbd00803ff9d9d5d684f015b82cd3448f538656e674856d",
+              {
+                "cut": false,
+                "output": 17,
+                "prompt": 166
+              }
+            ],
+            [
+              "english",
+              "visits",
+              [
+                true,
+                true
+              ],
+              true,
+              true,
+              "110ed19562df7973cbcbaddda4a4eec5ae8582513d903b47000680c75781c77e",
+              {
+                "cut": false,
+                "output": 17,
+                "prompt": 174
+              }
+            ],
+            [
+              "english",
+              "pings",
+              [
+                true,
+                false
+              ],
+              true,
+              true,
+              "e7913f3cec1b46709e0a7ce1bb0fdde1b2e9ce8d55e71c6613373a4008f42083",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 172
+              }
+            ],
+            [
+              "english",
+              "visits",
+              [
+                false,
+                true
+              ],
+              true,
+              true,
+              "ad46b25d100d0ac1ddbd00803ff9d9d5d684f015b82cd3448f538656e674856d",
+              {
+                "cut": false,
+                "output": 17,
+                "prompt": 170
+              }
+            ],
+            [
+              "english",
+              "visits",
+              [
+                true,
+                false
+              ],
+              true,
+              true,
+              "30ee7433ed36d3d45302ef6c341ba36739dc7af239187e4063ad5230172da7aa",
+              {
+                "cut": false,
+                "output": 17,
+                "prompt": 170
+              }
+            ],
+            [
+              "english",
+              "pings",
+              [
+                true,
+                true
+              ],
+              true,
+              true,
+              "2a4421e2b1a607580332713e35c03d7b8d28d851ef184fdc8037b36ed663180e",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 176
+              }
+            ],
+            [
+              "english",
+              "times",
+              [
+                true,
+                false
+              ],
+              true,
+              true,
+              "72bb616377aea127a2aa8f1fd4d3c1058900580b051011f832630d7f31aa7307",
+              {
+                "cut": false,
+                "output": 17,
+                "prompt": 168
+              }
+            ]
+          ],
+          "tested": 12,
+          "wrong": 0
+        },
+        {
+          "accepted": 2,
+          "columns": "style,series,bounds,six_checks,additional_test,expression_sha256,usage",
+          "method": "keep_korean",
+          "missed": 10,
+          "rows": [
+            [
+              "korean",
+              "times",
+              [
+                true,
+                false
+              ],
+              false,
+              false,
+              "213ba6bf1fc6a47fffb86344fe3fb85d0d2f5fdc49af018df557c7954e3f8b7a",
+              {
+                "cut": false,
+                "output": 17,
+                "prompt": 182
+              }
+            ],
+            [
+              "korean",
+              "visits",
+              [
+                false,
+                true
+              ],
+              false,
+              false,
+              "0c7819fd95957f963979ddea803f4e28b28cead1cc8957252f8d5e8bb3beedd4",
+              {
+                "cut": false,
+                "output": 17,
+                "prompt": 186
+              }
+            ],
+            [
+              "korean",
+              "visits",
+              [
+                false,
+                false
+              ],
+              true,
+              true,
+              "f58726426ec66887bb8fd637c72df23e551bcdbb63f9eeb965f5ce89992a5fdb",
+              {
+                "cut": false,
+                "output": 17,
+                "prompt": 186
+              }
+            ],
+            [
+              "korean",
+              "pings",
+              [
+                false,
+                false
+              ],
+              false,
+              false,
+              "478c151ffdd65937820c6903055d35429625bea1ef6f05f10bfbb3e49a3e79f3",
+              {
+                "cut": false,
+                "output": 27,
+                "prompt": 188
+              }
+            ],
+            [
+              "korean",
+              "times",
+              [
+                false,
+                true
+              ],
+              false,
+              false,
+              "351d4bd2ecc5368aee0d986f70b1632ff0721fe40daeb1f0fdf5e35429adb28e",
+              {
+                "cut": false,
+                "output": 17,
+                "prompt": 184
+              }
+            ],
+            [
+              "korean",
+              "times",
+              [
+                true,
+                true
+              ],
+              false,
+              false,
+              "f70a21369d5d86b58e988628d3be9fb811adb05ba677afd402c5eb717f45fc85",
+              {
+                "cut": false,
+                "output": 17,
+                "prompt": 182
+              }
+            ],
+            [
+              "korean",
+              "times",
+              [
+                false,
+                false
+              ],
+              true,
+              true,
+              "daa600f06755be63b308b9ae178a6d166457bdbeca8d031ffa3e254d9d0b78a9",
+              {
+                "cut": false,
+                "output": 17,
+                "prompt": 184
+              }
+            ],
+            [
+              "korean",
+              "pings",
+              [
+                true,
+                false
+              ],
+              false,
+              false,
+              "599d3c923fe26897a03fdbad7ebd03b7dd9c76c57b0dc2d16599165a348eee81",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 186
+              }
+            ],
+            [
+              "korean",
+              "pings",
+              [
+                false,
+                true
+              ],
+              false,
+              false,
+              "44b9ab63437aba0fa245cc7e470c50bd98666778a6ff3791ab918e046a1bdd60",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 188
+              }
+            ],
+            [
+              "korean",
+              "visits",
+              [
+                true,
+                false
+              ],
+              false,
+              false,
+              "6bd0307cf20ee5cb7ff5ab37948fbd6282af64331ed82022955327c47fdbcc5a",
+              {
+                "cut": false,
+                "output": 17,
+                "prompt": 184
+              }
+            ],
+            [
+              "korean",
+              "pings",
+              [
+                true,
+                true
+              ],
+              false,
+              false,
+              "599d3c923fe26897a03fdbad7ebd03b7dd9c76c57b0dc2d16599165a348eee81",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 186
+              }
+            ],
+            [
+              "korean",
+              "visits",
+              [
+                true,
+                true
+              ],
+              false,
+              false,
+              "b800f7771a7997041db09101250c214c8ed82897dfd799360b4bf82f0b74c6a8",
+              {
+                "cut": false,
+                "output": 17,
+                "prompt": 184
+              }
+            ]
+          ],
+          "tested": 12,
+          "wrong": 0
+        }
+      ]
+    }
+  ]
+}
