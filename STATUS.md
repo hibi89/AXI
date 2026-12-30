@@ -2,6 +2,8 @@
 
 [ZIP 다운로드](https://github.com/hibi89/IL-LABS-VonNeumann/raw/de4d81d1bbf60d0c0b10fc3a036c996a920f65a6/mvp-dist/AXI-MVP.zip) · [사용 안내](MVP.md) · [실험·실패·재검증](reports/52701717516/summary.md)
 
+전체 회귀는 Windows 518건 통과·1건 생략, Ubuntu 442건 통과·77건 생략이다. 실패 0건. [생략 사유](reports/52701717516/skips.json)
+
 후보 `de4d81d1bbf60d0c0b10fc3a036c996a920f65a6`. Windows Server 2022와 Ubuntu 24.04에서 동일한 ZIP을 풀어 두 합성 프로젝트와 보고서 생성을 확인했다. 각 환경 24건 중 정상 18건과 충돌 보류 6건이 기대값과 일치했다. 현재 범위는 합성 MVP까지다. 임의 사용자 프로젝트·실모델·목표 GPU·독립 검수는 미실행이다.
 
 ## 2026-12-30 KST · 최종 사용 장면에서 역추적하는 설계 v1.2

@@ -4,7 +4,14 @@
 
 ## 전체 회귀
 
-같은 커밋의 압축본 시험 두 건은 통과했다. 전체 회귀는 실행 52701717516에서 별도 집계한다.
+동일 후보 de4d81d · Python 3.11 · [생략한 시험과 사유](skips.json)
+
+|실행|검사 수|통과|생략|실패|
+|---|---:|---:|---:|---:|
+|[Windows Server 2022](https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/52701717516/job/163102478296)|519|518|1|0|
+|[Ubuntu 24.04](https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/52701717516/job/163102478348)|519|442|77|0|
+
+Windows에서는 심볼릭 링크 생성 권한 차이로 한 건을 생략했다. Ubuntu의 데스크톱·Windows 전용 검사 등은 별도 목록으로 남겼다. 두 환경의 합성 ZIP 실행과 전체 회귀 작업 4개가 모두 성공했다.
 
 ## 재현
 
