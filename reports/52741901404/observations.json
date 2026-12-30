@@ -1,0 +1,236 @@
+{
+  "commit": "44c8dea2229346e6ebdfca08ba10bbbd869656a9",
+  "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/52741901404",
+  "jobs": [
+    {
+      "name": "compare (windows-2022)",
+      "id": 163236936062,
+      "conclusion": "success",
+      "observations": [
+        {
+          "failures": {
+            "tile": 31
+          },
+          "held": 209,
+          "method": "diverse1",
+          "missed": 31,
+          "passed": 912,
+          "pools": 48,
+          "queries": 960,
+          "tested": 1152
+        },
+        {
+          "failures": {
+            "tile": 10
+          },
+          "held": 230,
+          "method": "diverse2",
+          "missed": 10,
+          "passed": 912,
+          "pools": 48,
+          "queries": 1903,
+          "tested": 1152
+        },
+        {
+          "failures": {
+            "tile": 5
+          },
+          "held": 235,
+          "method": "diverse4",
+          "missed": 5,
+          "passed": 912,
+          "pools": 48,
+          "queries": 3744,
+          "tested": 1152
+        },
+        {
+          "failures": {
+            "tile": 48
+          },
+          "held": 192,
+          "method": "none",
+          "missed": 48,
+          "passed": 912,
+          "pools": 48,
+          "queries": 0,
+          "tested": 1152
+        },
+        {
+          "failures": {
+            "tile": 31
+          },
+          "held": 209,
+          "method": "random1",
+          "missed": 31,
+          "passed": 912,
+          "pools": 48,
+          "queries": 960,
+          "tested": 1152
+        },
+        {
+          "failures": {
+            "tile": 16
+          },
+          "held": 224,
+          "method": "random2",
+          "missed": 16,
+          "passed": 912,
+          "pools": 48,
+          "queries": 1903,
+          "tested": 1152
+        },
+        {
+          "failures": {
+            "tile": 4
+          },
+          "held": 236,
+          "method": "random4",
+          "missed": 4,
+          "passed": 912,
+          "pools": 48,
+          "queries": 3750,
+          "tested": 1152
+        },
+        {
+          "failures": {
+            "tile": 48
+          },
+          "held": 192,
+          "method": "split_only",
+          "missed": 48,
+          "passed": 912,
+          "pools": 48,
+          "queries": 144,
+          "tested": 1152
+        },
+        {
+          "failures": {
+            "tile": 31
+          },
+          "held": 209,
+          "method": "split_plus",
+          "missed": 31,
+          "passed": 912,
+          "pools": 48,
+          "queries": 1104,
+          "tested": 1152
+        }
+      ]
+    },
+    {
+      "name": "compare (ubuntu-24.04)",
+      "id": 163236936681,
+      "conclusion": "success",
+      "observations": [
+        {
+          "failures": {
+            "tile": 31
+          },
+          "held": 209,
+          "method": "diverse1",
+          "missed": 31,
+          "passed": 912,
+          "pools": 48,
+          "queries": 960,
+          "tested": 1152
+        },
+        {
+          "failures": {
+            "tile": 10
+          },
+          "held": 230,
+          "method": "diverse2",
+          "missed": 10,
+          "passed": 912,
+          "pools": 48,
+          "queries": 1903,
+          "tested": 1152
+        },
+        {
+          "failures": {
+            "tile": 5
+          },
+          "held": 235,
+          "method": "diverse4",
+          "missed": 5,
+          "passed": 912,
+          "pools": 48,
+          "queries": 3744,
+          "tested": 1152
+        },
+        {
+          "failures": {
+            "tile": 48
+          },
+          "held": 192,
+          "method": "none",
+          "missed": 48,
+          "passed": 912,
+          "pools": 48,
+          "queries": 0,
+          "tested": 1152
+        },
+        {
+          "failures": {
+            "tile": 31
+          },
+          "held": 209,
+          "method": "random1",
+          "missed": 31,
+          "passed": 912,
+          "pools": 48,
+          "queries": 960,
+          "tested": 1152
+        },
+        {
+          "failures": {
+            "tile": 16
+          },
+          "held": 224,
+          "method": "random2",
+          "missed": 16,
+          "passed": 912,
+          "pools": 48,
+          "queries": 1903,
+          "tested": 1152
+        },
+        {
+          "failures": {
+            "tile": 4
+          },
+          "held": 236,
+          "method": "random4",
+          "missed": 4,
+          "passed": 912,
+          "pools": 48,
+          "queries": 3750,
+          "tested": 1152
+        },
+        {
+          "failures": {
+            "tile": 48
+          },
+          "held": 192,
+          "method": "split_only",
+          "missed": 48,
+          "passed": 912,
+          "pools": 48,
+          "queries": 144,
+          "tested": 1152
+        },
+        {
+          "failures": {
+            "tile": 31
+          },
+          "held": 209,
+          "method": "split_plus",
+          "missed": 31,
+          "passed": 912,
+          "pools": 48,
+          "queries": 1104,
+          "tested": 1152
+        }
+      ]
+    }
+  ]
+}
