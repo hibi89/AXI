@@ -1,0 +1,90 @@
+{
+  "commit": "b8ae7bc43281d3adde82e50aa0307c63924dd77a",
+  "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/52718609648",
+  "jobs": [
+    {
+      "name": "compare (windows-2022)",
+      "id": 163158436662,
+      "conclusion": "success",
+      "observations": [
+        {
+          "method": "windows_not_run",
+          "tested": 0,
+          "missed": 0
+        }
+      ]
+    },
+    {
+      "name": "compare (ubuntu-24.04)",
+      "id": 163158436713,
+      "conclusion": "success",
+      "observations": [
+        {
+          "calls": 48,
+          "correct": 12,
+          "counts": {
+            "AD": 12,
+            "BD": 12,
+            "CD": 12,
+            "DD": 12
+          },
+          "elapsed_ms": 39899.83,
+          "input_digest": "b551c545a69710049ca9482722dd6867c33af904f484459e32542bc83a526bb6",
+          "method": "constrained",
+          "missed": 0,
+          "predictions": "DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD",
+          "shared_server_peak_kib": 811512,
+          "tested": 48,
+          "tokens": {
+            "predicted_n": 48,
+            "prompt_n": 6114
+          }
+        },
+        {
+          "calls": 48,
+          "correct": 12,
+          "counts": {
+            "AD": 12,
+            "BD": 12,
+            "CD": 12,
+            "DD": 12
+          },
+          "elapsed_ms": 39692.22,
+          "input_digest": "b551c545a69710049ca9482722dd6867c33af904f484459e32542bc83a526bb6",
+          "method": "reversed",
+          "missed": 0,
+          "predictions": "DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD",
+          "shared_server_peak_kib": 811512,
+          "tested": 48,
+          "tokens": {
+            "predicted_n": 48,
+            "prompt_n": 6114
+          }
+        },
+        {
+          "calls": 48,
+          "correct": 12,
+          "counts": {
+            "AA": 12,
+            "BA": 7,
+            "BD": 5,
+            "CA": 6,
+            "CD": 6,
+            "DA": 12
+          },
+          "elapsed_ms": 27424.57,
+          "input_digest": "b551c545a69710049ca9482722dd6867c33af904f484459e32542bc83a526bb6",
+          "method": "english",
+          "missed": 25,
+          "predictions": "AAADDDAAAAADDAAAAAADDDAAAAADDAAAAAAAAAAAAAADAAAA",
+          "shared_server_peak_kib": 811512,
+          "tested": 48,
+          "tokens": {
+            "predicted_n": 48,
+            "prompt_n": 4242
+          }
+        }
+      ]
+    }
+  ]
+}
