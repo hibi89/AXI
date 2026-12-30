@@ -1,0 +1,118 @@
+{
+  "commit": "bde1a0634f3dd7bd97b852868050e7575624320d",
+  "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/52718291082",
+  "jobs": [
+    {
+      "name": "compare (ubuntu-24.04)",
+      "id": 163157383986,
+      "conclusion": "success",
+      "observations": [
+        {
+          "calls": 48,
+          "correct": 11,
+          "counts": {
+            "AD": 12,
+            "BD": 12,
+            "CD": 12,
+            "DA": 1,
+            "DD": 11
+          },
+          "elapsed_ms": 13237.04,
+          "input_digest": "b551c545a69710049ca9482722dd6867c33af904f484459e32542bc83a526bb6",
+          "method": "model",
+          "missed": 1,
+          "predictions": "DDDDDDDADDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD",
+          "shared_server_peak_kib": 1500252,
+          "tested": 48,
+          "tokens": {
+            "predicted_n": 96,
+            "prompt_n": 6114
+          }
+        },
+        {
+          "calls": 0,
+          "correct": 24,
+          "counts": {
+            "AA": 6,
+            "AD": 6,
+            "BB": 6,
+            "BD": 6,
+            "CD": 12,
+            "DD": 12
+          },
+          "elapsed_ms": 6.4,
+          "input_digest": "b551c545a69710049ca9482722dd6867c33af904f484459e32542bc83a526bb6",
+          "method": "rules",
+          "missed": 0,
+          "predictions": "ADBDDDDDADBDDDDDADBDDDDDADBDDDDDADBDDDDDADBDDDDD",
+          "shared_server_peak_kib": 1500252,
+          "tested": 48,
+          "tokens": {
+            "predicted_n": 0,
+            "prompt_n": 0
+          }
+        },
+        {
+          "calls": 36,
+          "correct": 23,
+          "counts": {
+            "AA": 6,
+            "AD": 6,
+            "BB": 6,
+            "BD": 6,
+            "CD": 12,
+            "DA": 1,
+            "DD": 11
+          },
+          "elapsed_ms": 10266.09,
+          "input_digest": "b551c545a69710049ca9482722dd6867c33af904f484459e32542bc83a526bb6",
+          "method": "hybrid",
+          "missed": 1,
+          "predictions": "ADBDDDDAADBDDDDDADBDDDDDADBDDDDDADBDDDDDADBDDDDD",
+          "shared_server_peak_kib": 1500252,
+          "tested": 48,
+          "tokens": {
+            "predicted_n": 72,
+            "prompt_n": 4614
+          }
+        },
+        {
+          "calls": 36,
+          "correct": 23,
+          "counts": {
+            "AA": 6,
+            "AD": 6,
+            "BB": 6,
+            "BD": 6,
+            "CD": 12,
+            "DC": 1,
+            "DD": 11
+          },
+          "elapsed_ms": 10241.25,
+          "input_digest": "b551c545a69710049ca9482722dd6867c33af904f484459e32542bc83a526bb6",
+          "method": "question",
+          "missed": 0,
+          "predictions": "ADBDDDDCADBDDDDDADBDDDDDADBDDDDDADBDDDDDADBDDDDD",
+          "shared_server_peak_kib": 1500252,
+          "tested": 48,
+          "tokens": {
+            "predicted_n": 72,
+            "prompt_n": 4614
+          }
+        }
+      ]
+    },
+    {
+      "name": "compare (windows-2022)",
+      "id": 163157384616,
+      "conclusion": "success",
+      "observations": [
+        {
+          "method": "windows_not_run",
+          "tested": 0,
+          "missed": 0
+        }
+      ]
+    }
+  ]
+}
