@@ -410,6 +410,12 @@ def _check_run_scope(db, task, data, meta):
             raise PackageHold("contract_changed")
 
 
+def preview_binding(task, key, version, checksum, activation):
+    """Change detector only. The registry still determines authority."""
+    return digest(dict(schema="axi.binding.v1", task=digest(task), node=key,
+                       version=version, body=checksum, activation=activation))
+
+
 def operate(args):
     from .backend import check_contract
     from .graph import run_graph
@@ -422,6 +428,8 @@ def operate(args):
     if args.op in ("inspect", "validate"):
         return inspect_file(args.file, verify=args.op == "validate")
     require(args.op == "run", "operation")
+    require(not (getattr(args, "resume", False) and getattr(args, "expect_preview", None)
+                 is not None), "resume uses the original activation")
     from .storage import PackageInvalid
     issue = None
     try:
@@ -437,6 +445,14 @@ def operate(args):
         if issue is not None:
             raise issue
         _check_run_scope(db, task, data, meta)
+        expected = getattr(args, "expect_preview", None)
+        if expected is not None:
+            from .registry import read
+            body = read(db, meta["node"], meta["version"])
+            current = preview_binding(task, meta["node"], meta["version"],
+                                      digest(body), _approval_history(db, body))
+            if current != expected:
+                raise PackageHold("preview_changed")
 
     def solve(task, db, epoch):
         def current_body(message):

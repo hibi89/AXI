@@ -31,7 +31,10 @@ def plan(task, files, select=None):
     for index, path in enumerate(files):
         info = node.preflight(path, include_binding=True)
         identity = info.get("identity")
-        row = dict(index=index, alias=path.stem, node=info.get("node"),
+        aliases = [path.stem]
+        if info.get("family") == "backend.settlement":
+            aliases += ["정산", "settlement"]
+        row = dict(index=index, alias=path.stem, aliases=aliases, node=info.get("node"),
                    identity=identity, fields=KEYS.get(identity, []),
                    version=info.get("version"), activation=info.get("activation"),
                    body_digest=info.get("body_digest"), file_digest=info.get("envelope_sha256"),
@@ -57,12 +60,12 @@ def plan(task, files, select=None):
     matches = rows
     if select is not None:
         exact = [r for r in rows if r["node"] == select]
-        matches = exact or [r for r in rows if r["alias"] == select]
-    if not matches:
-        return stop("HOLD", "selection_not_found")
+        matches = exact or [r for r in rows if select in r["aliases"]]
     for row in rows:
         if row["reason"] in DAMAGED:
             return stop("FAILED", row["reason"])
+    if not matches:
+        return stop("HOLD", "selection_not_found")
     if not task["approved_capabilities"]:
         return stop("HOLD", "write_grant_missing")
     if missing and any(r["reason"] == "identity_required" for r in matches):
@@ -72,5 +75,8 @@ def plan(task, files, select=None):
         return stop("HOLD", matches[0]["reason"] if len(matches) == 1 else "no_compatible_candidate")
     if len(ready) != 1:
         return stop("CHOOSE", "ambiguous_selection")
-    return dict(out, decision="READY", selected=dict(ready[0], route="AXNODE"),
+    chosen = ready[0]
+    binding = node.preview_binding(task, chosen["node"], chosen["version"],
+                                   chosen["body_digest"], chosen["activation"])
+    return dict(out, decision="READY", selected=dict(chosen, route="AXNODE", binding=binding),
                 allowed_effects=[task["output_schema"]["path"]])

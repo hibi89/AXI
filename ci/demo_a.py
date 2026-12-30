@@ -140,7 +140,7 @@ def exercise(tasks, lessons):
         selected = choice["selected"]
         rid = storage.submit(spec)
         trace = node.operate(SimpleNamespace(op="run", file=files[selected["index"]],
-                                            run_id=rid))["events"]
+                                            expect_preview=selected["binding"], run_id=rid))["events"]
         detail = trace[-2]["detail"]
         assert detail["route"] == "AXNODE" and detail["model_calls"] == 0
         assert detail["activation"] == selected["activation"]
@@ -149,6 +149,31 @@ def exercise(tasks, lessons):
         results[name] = dict(value=value, state=trace[-1]["state"], node=selected["node"],
                              version=selected["version"], activation=selected["activation"],
                              digest=selected["body_digest"], route=detail["route"])
+    # A rollback may restore identical bytes, but never the previous approval epoch.
+    prior = plan(b, files, "정산")["selected"]
+    key = prior["node"]
+    rid = storage.submit(b)
+    assert automatic(rid)["events"][-1]["state"] == "COMPLETED"
+    replacement = registry.extract(rid)
+    assert replacement["node"] == key and replacement["version"] == 2
+    assert registry.verify(key, 2)["state"] == "validated"
+    registry.change(key, 2, "promote", "synthetic")
+    registry.change(key, 1, "rollback", "synthetic")
+    refreshed = plan(b, files)["selected"]
+    assert prior["activation"] != refreshed["activation"]
+    assert prior["body_digest"] == refreshed["body_digest"]
+    for target, binding in [(b, prior["binding"]),
+                            (dict(b, task_id="different"), refreshed["binding"])]:
+        rid = storage.submit(target)
+        try:
+            node.operate(SimpleNamespace(op="run", file=files[prior["index"]],
+                                         expect_preview=binding, run_id=rid))
+        except storage.PackageHold as exc:
+            assert str(exc) == "preview_changed"
+        else:
+            raise AssertionError("stale approval accepted")
+        assert storage.report(rid)["events"][-1]["state"] == "HOLD"
+        assert not Path(".axi/workspaces", rid).exists()
     for path, lesson in zip(files, lessons, strict=True):
         key = "settlement." + lesson["draft"]["identity"]
         registry.change(key, 1, "revoke", "synthetic")

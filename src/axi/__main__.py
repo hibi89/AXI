@@ -307,6 +307,7 @@ def main(argv=None):
         if action == "run":
             sub.add_argument("run_id")
             sub.add_argument("--resume", action="store_true")
+            sub.add_argument("--expect-preview", help="require the selected preview binding")
     assets = commands.add_parser("asset").add_subparsers(dest="op", required=True)
     assets.add_parser("list")
     add = assets.add_parser("register")
