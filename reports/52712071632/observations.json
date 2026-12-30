@@ -1,0 +1,100 @@
+{
+  "commit": "c16aac14eeb67c0710679ec1de290c9047668e0a",
+  "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/52712071632",
+  "jobs": [
+    {
+      "name": "compare (ubuntu-24.04)",
+      "id": 163136542764,
+      "conclusion": "success",
+      "observations": [
+        {
+          "failed_before": 96,
+          "method": "direct",
+          "missed": 0,
+          "output": "463104cf1dc81322ab8c14af949550b250c43549694445285d64bd0319809975",
+          "tested": 192
+        },
+        {
+          "failed_before": 96,
+          "method": "amount",
+          "missed": 0,
+          "output": "463104cf1dc81322ab8c14af949550b250c43549694445285d64bd0319809975",
+          "tested": 192
+        },
+        {
+          "failed_before": 96,
+          "method": "default",
+          "missed": 0,
+          "output": "463104cf1dc81322ab8c14af949550b250c43549694445285d64bd0319809975",
+          "tested": 192
+        },
+        {
+          "effects": [],
+          "extra": 17,
+          "method": "label_check",
+          "mismatches": [],
+          "missed": 0,
+          "tested": 118
+        },
+        {
+          "cli": 9,
+          "counts": {
+            "HOLD": 192,
+            "NO_CHANGE": 12,
+            "REVIEW": 12
+          },
+          "method": "offline_preview",
+          "missed": 0,
+          "tested": 216
+        }
+      ]
+    },
+    {
+      "name": "compare (windows-2022)",
+      "id": 163136543149,
+      "conclusion": "success",
+      "observations": [
+        {
+          "failed_before": 96,
+          "method": "direct",
+          "missed": 0,
+          "output": "463104cf1dc81322ab8c14af949550b250c43549694445285d64bd0319809975",
+          "tested": 192
+        },
+        {
+          "failed_before": 96,
+          "method": "amount",
+          "missed": 0,
+          "output": "463104cf1dc81322ab8c14af949550b250c43549694445285d64bd0319809975",
+          "tested": 192
+        },
+        {
+          "failed_before": 96,
+          "method": "default",
+          "missed": 0,
+          "output": "463104cf1dc81322ab8c14af949550b250c43549694445285d64bd0319809975",
+          "tested": 192
+        },
+        {
+          "effects": [],
+          "extra": 17,
+          "method": "label_check",
+          "mismatches": [],
+          "missed": 0,
+          "tested": 118
+        },
+        {
+          "cli": 9,
+          "counts": {
+            "HOLD": 192,
+            "NO_CHANGE": 12,
+            "REVIEW": 12
+          },
+          "method": "offline_preview",
+          "missed": 0,
+          "tested": 216
+        }
+      ]
+    }
+  ]
+}
