@@ -1,0 +1,404 @@
+{
+  "commit": "42f5bd55fa7db6d943fe5510cb2f57499620a9d7",
+  "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/52716366058",
+  "jobs": [
+    {
+      "name": "compare (ubuntu-24.04)",
+      "id": 163150910524,
+      "conclusion": "success",
+      "observations": [
+        {
+          "median_us": [
+            183705,
+            150281
+          ],
+          "method": "fixed",
+          "missed": 0,
+          "pairs": [
+            {
+              "full": {
+                "calls": 32,
+                "hits": 0,
+                "trace": "d3bda64bc634c5d326f8db828fa66c5507fe7ab1f2c4ab95df75c3c18307cac3",
+                "us": 204303
+              },
+              "selected": {
+                "calls": 22,
+                "hits": 10,
+                "trace": "d3bda64bc634c5d326f8db828fa66c5507fe7ab1f2c4ab95df75c3c18307cac3",
+                "us": 150415
+              }
+            },
+            {
+              "full": {
+                "calls": 32,
+                "hits": 0,
+                "trace": "baf428d622aa5ba890fe307ba02c406e871316d0d0ecf6ddd96104ef2f41bc09",
+                "us": 194728
+              },
+              "selected": {
+                "calls": 22,
+                "hits": 10,
+                "trace": "baf428d622aa5ba890fe307ba02c406e871316d0d0ecf6ddd96104ef2f41bc09",
+                "us": 150147
+              }
+            },
+            {
+              "full": {
+                "calls": 32,
+                "hits": 0,
+                "trace": "25f73efd68e33330c0e61cbd180ad690a6951239baa8a834d7864a33424dd14b",
+                "us": 190754
+              },
+              "selected": {
+                "calls": 22,
+                "hits": 10,
+                "trace": "25f73efd68e33330c0e61cbd180ad690a6951239baa8a834d7864a33424dd14b",
+                "us": 209776
+              }
+            },
+            {
+              "full": {
+                "calls": 32,
+                "hits": 0,
+                "trace": "272b04682b9df8c2b91525d9c59736f65d4ac5bf422671bd037cf026809ee122",
+                "us": 176656
+              },
+              "selected": {
+                "calls": 22,
+                "hits": 10,
+                "trace": "272b04682b9df8c2b91525d9c59736f65d4ac5bf422671bd037cf026809ee122",
+                "us": 146332
+              }
+            },
+            {
+              "full": {
+                "calls": 32,
+                "hits": 0,
+                "trace": "0a9e7b1fc11a929a5cfb5b2b92abbd7bdbcf2e96e2353e0e0f68a4ee2549eac4",
+                "us": 175702
+              },
+              "selected": {
+                "calls": 22,
+                "hits": 10,
+                "trace": "0a9e7b1fc11a929a5cfb5b2b92abbd7bdbcf2e96e2353e0e0f68a4ee2549eac4",
+                "us": 163458
+              }
+            },
+            {
+              "full": {
+                "calls": 32,
+                "hits": 0,
+                "trace": "91ec6ac8e548b4ef785e50281e52833eff4d57123bd4e34a18db04b0e4091f82",
+                "us": 173256
+              },
+              "selected": {
+                "calls": 22,
+                "hits": 10,
+                "trace": "91ec6ac8e548b4ef785e50281e52833eff4d57123bd4e34a18db04b0e4091f82",
+                "us": 143206
+              }
+            }
+          ],
+          "tested": 72,
+          "wins": 5
+        },
+        {
+          "median_us": [
+            179789.5,
+            158139
+          ],
+          "method": "changing",
+          "missed": 0,
+          "pairs": [
+            {
+              "full": {
+                "calls": 32,
+                "hits": 0,
+                "trace": "c4aa4d07b8593d3694555de1d4e787da1096896cc6af98779f4d3ea0e15255e1",
+                "us": 179999
+              },
+              "selected": {
+                "calls": 27,
+                "hits": 5,
+                "trace": "c4aa4d07b8593d3694555de1d4e787da1096896cc6af98779f4d3ea0e15255e1",
+                "us": 159155
+              }
+            },
+            {
+              "full": {
+                "calls": 32,
+                "hits": 0,
+                "trace": "8737bc17b9275653871d4fe490647ca6bc933ff25c53ba996bf7fcfb7b60223e",
+                "us": 172957
+              },
+              "selected": {
+                "calls": 27,
+                "hits": 5,
+                "trace": "8737bc17b9275653871d4fe490647ca6bc933ff25c53ba996bf7fcfb7b60223e",
+                "us": 177807
+              }
+            },
+            {
+              "full": {
+                "calls": 32,
+                "hits": 0,
+                "trace": "06299ee16bc632eb0b08c68f5d5212a767dc310d8fb4e85739016e53878bb2c8",
+                "us": 184669
+              },
+              "selected": {
+                "calls": 27,
+                "hits": 5,
+                "trace": "06299ee16bc632eb0b08c68f5d5212a767dc310d8fb4e85739016e53878bb2c8",
+                "us": 169072
+              }
+            },
+            {
+              "full": {
+                "calls": 32,
+                "hits": 0,
+                "trace": "06bd0cce77c8b739d81f4fd7bf30f529c4717ff5b8d4a0c35e849f18153501f3",
+                "us": 185085
+              },
+              "selected": {
+                "calls": 27,
+                "hits": 5,
+                "trace": "06bd0cce77c8b739d81f4fd7bf30f529c4717ff5b8d4a0c35e849f18153501f3",
+                "us": 155748
+              }
+            },
+            {
+              "full": {
+                "calls": 32,
+                "hits": 0,
+                "trace": "031e218137046823be620ea48df35202edeb1e34bb0add3062a6f75bdfcd6889",
+                "us": 178316
+              },
+              "selected": {
+                "calls": 27,
+                "hits": 5,
+                "trace": "031e218137046823be620ea48df35202edeb1e34bb0add3062a6f75bdfcd6889",
+                "us": 157123
+              }
+            },
+            {
+              "full": {
+                "calls": 32,
+                "hits": 0,
+                "trace": "38d2f47c6a31dc5320565004b471e16335da9bdf83e05bf29ce58a28b94038f9",
+                "us": 179580
+              },
+              "selected": {
+                "calls": 27,
+                "hits": 5,
+                "trace": "38d2f47c6a31dc5320565004b471e16335da9bdf83e05bf29ce58a28b94038f9",
+                "us": 151414
+              }
+            }
+          ],
+          "tested": 72,
+          "wins": 5
+        }
+      ]
+    },
+    {
+      "name": "compare (windows-2022)",
+      "id": 163150911007,
+      "conclusion": "success",
+      "observations": [
+        {
+          "median_us": [
+            2911796.5,
+            1666889.5
+          ],
+          "method": "fixed",
+          "missed": 0,
+          "pairs": [
+            {
+              "full": {
+                "calls": 32,
+                "hits": 0,
+                "trace": "d3bda64bc634c5d326f8db828fa66c5507fe7ab1f2c4ab95df75c3c18307cac3",
+                "us": 2896599
+              },
+              "selected": {
+                "calls": 22,
+                "hits": 10,
+                "trace": "d3bda64bc634c5d326f8db828fa66c5507fe7ab1f2c4ab95df75c3c18307cac3",
+                "us": 1596475
+              }
+            },
+            {
+              "full": {
+                "calls": 32,
+                "hits": 0,
+                "trace": "baf428d622aa5ba890fe307ba02c406e871316d0d0ecf6ddd96104ef2f41bc09",
+                "us": 3173845
+              },
+              "selected": {
+                "calls": 22,
+                "hits": 10,
+                "trace": "baf428d622aa5ba890fe307ba02c406e871316d0d0ecf6ddd96104ef2f41bc09",
+                "us": 1477828
+              }
+            },
+            {
+              "full": {
+                "calls": 32,
+                "hits": 0,
+                "trace": "25f73efd68e33330c0e61cbd180ad690a6951239baa8a834d7864a33424dd14b",
+                "us": 2111585
+              },
+              "selected": {
+                "calls": 22,
+                "hits": 10,
+                "trace": "25f73efd68e33330c0e61cbd180ad690a6951239baa8a834d7864a33424dd14b",
+                "us": 1884374
+              }
+            },
+            {
+              "full": {
+                "calls": 32,
+                "hits": 0,
+                "trace": "272b04682b9df8c2b91525d9c59736f65d4ac5bf422671bd037cf026809ee122",
+                "us": 2608230
+              },
+              "selected": {
+                "calls": 22,
+                "hits": 10,
+                "trace": "272b04682b9df8c2b91525d9c59736f65d4ac5bf422671bd037cf026809ee122",
+                "us": 1737304
+              }
+            },
+            {
+              "full": {
+                "calls": 32,
+                "hits": 0,
+                "trace": "0a9e7b1fc11a929a5cfb5b2b92abbd7bdbcf2e96e2353e0e0f68a4ee2549eac4",
+                "us": 3621864
+              },
+              "selected": {
+                "calls": 22,
+                "hits": 10,
+                "trace": "0a9e7b1fc11a929a5cfb5b2b92abbd7bdbcf2e96e2353e0e0f68a4ee2549eac4",
+                "us": 1594788
+              }
+            },
+            {
+              "full": {
+                "calls": 32,
+                "hits": 0,
+                "trace": "91ec6ac8e548b4ef785e50281e52833eff4d57123bd4e34a18db04b0e4091f82",
+                "us": 2926994
+              },
+              "selected": {
+                "calls": 22,
+                "hits": 10,
+                "trace": "91ec6ac8e548b4ef785e50281e52833eff4d57123bd4e34a18db04b0e4091f82",
+                "us": 2119793
+              }
+            }
+          ],
+          "tested": 72,
+          "wins": 6
+        },
+        {
+          "median_us": [
+            2473257,
+            2722399.5
+          ],
+          "method": "changing",
+          "missed": 0,
+          "pairs": [
+            {
+              "full": {
+                "calls": 32,
+                "hits": 0,
+                "trace": "c4aa4d07b8593d3694555de1d4e787da1096896cc6af98779f4d3ea0e15255e1",
+                "us": 2400200
+              },
+              "selected": {
+                "calls": 27,
+                "hits": 5,
+                "trace": "c4aa4d07b8593d3694555de1d4e787da1096896cc6af98779f4d3ea0e15255e1",
+                "us": 2477353
+              }
+            },
+            {
+              "full": {
+                "calls": 32,
+                "hits": 0,
+                "trace": "8737bc17b9275653871d4fe490647ca6bc933ff25c53ba996bf7fcfb7b60223e",
+                "us": 2546314
+              },
+              "selected": {
+                "calls": 27,
+                "hits": 5,
+                "trace": "8737bc17b9275653871d4fe490647ca6bc933ff25c53ba996bf7fcfb7b60223e",
+                "us": 2264212
+              }
+            },
+            {
+              "full": {
+                "calls": 32,
+                "hits": 0,
+                "trace": "06299ee16bc632eb0b08c68f5d5212a767dc310d8fb4e85739016e53878bb2c8",
+                "us": 2347783
+              },
+              "selected": {
+                "calls": 27,
+                "hits": 5,
+                "trace": "06299ee16bc632eb0b08c68f5d5212a767dc310d8fb4e85739016e53878bb2c8",
+                "us": 3448561
+              }
+            },
+            {
+              "full": {
+                "calls": 32,
+                "hits": 0,
+                "trace": "06bd0cce77c8b739d81f4fd7bf30f529c4717ff5b8d4a0c35e849f18153501f3",
+                "us": 2289343
+              },
+              "selected": {
+                "calls": 27,
+                "hits": 5,
+                "trace": "06bd0cce77c8b739d81f4fd7bf30f529c4717ff5b8d4a0c35e849f18153501f3",
+                "us": 2967446
+              }
+            },
+            {
+              "full": {
+                "calls": 32,
+                "hits": 0,
+                "trace": "031e218137046823be620ea48df35202edeb1e34bb0add3062a6f75bdfcd6889",
+                "us": 2839603
+              },
+              "selected": {
+                "calls": 27,
+                "hits": 5,
+                "trace": "031e218137046823be620ea48df35202edeb1e34bb0add3062a6f75bdfcd6889",
+                "us": 5654247
+              }
+            },
+            {
+              "full": {
+                "calls": 32,
+                "hits": 0,
+                "trace": "38d2f47c6a31dc5320565004b471e16335da9bdf83e05bf29ce58a28b94038f9",
+                "us": 8917297
+              },
+              "selected": {
+                "calls": 27,
+                "hits": 5,
+                "trace": "38d2f47c6a31dc5320565004b471e16335da9bdf83e05bf29ce58a28b94038f9",
+                "us": 2408101
+              }
+            }
+          ],
+          "tested": 72,
+          "wins": 2
+        }
+      ]
+    }
+  ]
+}
