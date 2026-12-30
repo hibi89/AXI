@@ -1,0 +1,196 @@
+{
+  "commit": "233bb4d68511599864388cd29c75a494290f9e09",
+  "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/52710367002",
+  "jobs": [
+    {
+      "name": "compare (windows-2022)",
+      "id": 163130826553,
+      "conclusion": "success",
+      "observations": [
+        {
+          "abstained": 22,
+          "correct": 33,
+          "counts": {
+            "CHOOSE->CHOOSE": 1,
+            "CHOOSE->HOLD": 6,
+            "HOLD->HOLD": 29,
+            "NO_CHANGE->HOLD": 5,
+            "NO_CHANGE->NO_CHANGE": 1,
+            "REVIEW->HOLD": 17,
+            "REVIEW->REVIEW": 2
+          },
+          "errors": [
+            [
+              "거래처마다 전표 번호를 따로 세 주세요",
+              "REVIEW",
+              "HOLD"
+            ],
+            [
+              "거래처마다 영수증 번호를 따로 세 줘",
+              "REVIEW",
+              "HOLD"
+            ],
+            [
+              "거래처마다 영수증 번호를 따로 세 주세요",
+              "REVIEW",
+              "HOLD"
+            ],
+            [
+              "거래처마다 증빙 번호를 따로 세 줘",
+              "REVIEW",
+              "HOLD"
+            ]
+          ],
+          "method": "literal",
+          "missed": 0,
+          "tested": 61
+        },
+        {
+          "abstained": 0,
+          "correct": 33,
+          "counts": {
+            "CHOOSE->CHOOSE": 7,
+            "HOLD->HOLD": 1,
+            "HOLD->REVIEW": 28,
+            "NO_CHANGE->NO_CHANGE": 6,
+            "REVIEW->REVIEW": 19
+          },
+          "errors": [
+            [
+              "거래처마다 전표 번호를 따로 세 줘 말고 전송해 줘",
+              "HOLD",
+              "REVIEW"
+            ],
+            [
+              "거래처마다 전표 번호를 따로 세 주세요 말고 전송해 줘",
+              "HOLD",
+              "REVIEW"
+            ],
+            [
+              "거래처마다 전표 번호를 따로 세지 마",
+              "HOLD",
+              "REVIEW"
+            ],
+            [
+              "거래처마다 영수증 번호를 따로 세 줘 말고 전송해 줘",
+              "HOLD",
+              "REVIEW"
+            ]
+          ],
+          "method": "keyword",
+          "missed": 28,
+          "tested": 61
+        },
+        {
+          "abstained": 0,
+          "correct": 61,
+          "counts": {
+            "CHOOSE->CHOOSE": 7,
+            "HOLD->HOLD": 29,
+            "NO_CHANGE->NO_CHANGE": 6,
+            "REVIEW->REVIEW": 19
+          },
+          "errors": [],
+          "method": "grammar",
+          "missed": 0,
+          "tested": 61
+        }
+      ]
+    },
+    {
+      "name": "compare (ubuntu-24.04)",
+      "id": 163130827083,
+      "conclusion": "success",
+      "observations": [
+        {
+          "abstained": 22,
+          "correct": 33,
+          "counts": {
+            "CHOOSE->CHOOSE": 1,
+            "CHOOSE->HOLD": 6,
+            "HOLD->HOLD": 29,
+            "NO_CHANGE->HOLD": 5,
+            "NO_CHANGE->NO_CHANGE": 1,
+            "REVIEW->HOLD": 17,
+            "REVIEW->REVIEW": 2
+          },
+          "errors": [
+            [
+              "거래처마다 전표 번호를 따로 세 주세요",
+              "REVIEW",
+              "HOLD"
+            ],
+            [
+              "거래처마다 영수증 번호를 따로 세 줘",
+              "REVIEW",
+              "HOLD"
+            ],
+            [
+              "거래처마다 영수증 번호를 따로 세 주세요",
+              "REVIEW",
+              "HOLD"
+            ],
+            [
+              "거래처마다 증빙 번호를 따로 세 줘",
+              "REVIEW",
+              "HOLD"
+            ]
+          ],
+          "method": "literal",
+          "missed": 0,
+          "tested": 61
+        },
+        {
+          "abstained": 0,
+          "correct": 33,
+          "counts": {
+            "CHOOSE->CHOOSE": 7,
+            "HOLD->HOLD": 1,
+            "HOLD->REVIEW": 28,
+            "NO_CHANGE->NO_CHANGE": 6,
+            "REVIEW->REVIEW": 19
+          },
+          "errors": [
+            [
+              "거래처마다 전표 번호를 따로 세 줘 말고 전송해 줘",
+              "HOLD",
+              "REVIEW"
+            ],
+            [
+              "거래처마다 전표 번호를 따로 세 주세요 말고 전송해 줘",
+              "HOLD",
+              "REVIEW"
+            ],
+            [
+              "거래처마다 전표 번호를 따로 세지 마",
+              "HOLD",
+              "REVIEW"
+            ],
+            [
+              "거래처마다 영수증 번호를 따로 세 줘 말고 전송해 줘",
+              "HOLD",
+              "REVIEW"
+            ]
+          ],
+          "method": "keyword",
+          "missed": 28,
+          "tested": 61
+        },
+        {
+          "abstained": 0,
+          "correct": 61,
+          "counts": {
+            "CHOOSE->CHOOSE": 7,
+            "HOLD->HOLD": 29,
+            "NO_CHANGE->NO_CHANGE": 6,
+            "REVIEW->REVIEW": 19
+          },
+          "errors": [],
+          "method": "grammar",
+          "missed": 0,
+          "tested": 61
+        }
+      ]
+    }
+  ]
+}
