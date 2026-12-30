@@ -19,6 +19,12 @@ def perform(spec):
     return rid,automatic(rid)["events"]
 
 
+def consume(runner,rid,events):
+    if hasattr(runner,"consume"):
+        return runner.consume(rid,events)
+    return parse(Path(".axi/workspaces",rid,"out/result.json").read_bytes())
+
+
 def execute(family,version,case,trace,runner=perform):
     spec = task(case)
     name = family+"."+version
@@ -28,8 +34,7 @@ def execute(family,version,case,trace,runner=perform):
     assert events[-1]["state"] in ("COMPLETED","HOLD"),events[-1]["state"]
     meta = events[-2]["detail"]
     assert meta["route"]=="L1" and meta["model_calls"]==0
-    path = Path(".axi/workspaces",rid,"out/result.json")
-    parsed = parse(path.read_bytes())
+    parsed = consume(runner,rid,events)
     trace.append(dict(family=family,value=digest(parsed),state=events[-1]["state"]))
     return parsed
 
@@ -83,7 +88,7 @@ def flow(reason,trace,runner=perform,amount=100):
     t["case"].update(identity=proposal["identity"],rows=rows)
     rid,events = runner(t)
     assert events[-2]["detail"]["model_calls"]==0
-    value = parse(Path(".axi/workspaces",rid,"out/result.json").read_bytes())
+    value = consume(runner,rid,events)
     assert value==proposal["sample"]["after"]
     trace.append(dict(family=t["family"],value=digest(value),state=events[-1]["state"]))
     if value["status"]=="HOLD":

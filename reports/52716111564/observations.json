@@ -1,0 +1,118 @@
+{
+  "commit": "8eaca26eeeebf588749cc2b9271dff3ac601dc12",
+  "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/52716111564",
+  "jobs": [
+    {
+      "name": "compare (ubuntu-24.04)",
+      "id": 163150034515,
+      "conclusion": "success",
+      "observations": [
+        {
+          "failures": [
+            [
+              "backend.settlement",
+              "edit"
+            ],
+            [
+              "backend.settlement",
+              "cancel"
+            ],
+            [
+              "backend.settlement",
+              "revoke"
+            ],
+            [
+              "frontend.table",
+              "edit"
+            ],
+            [
+              "frontend.table",
+              "cancel"
+            ],
+            [
+              "frontend.table",
+              "revoke"
+            ],
+            [
+              "qa.python",
+              "edit"
+            ],
+            [
+              "qa.python",
+              "cancel"
+            ],
+            [
+              "qa.python",
+              "revoke"
+            ]
+          ],
+          "method": "reopen",
+          "missed": 9,
+          "tested": 12
+        },
+        {
+          "failures": [],
+          "method": "held_bytes",
+          "missed": 0,
+          "tested": 12
+        }
+      ]
+    },
+    {
+      "name": "compare (windows-2022)",
+      "id": 163150034901,
+      "conclusion": "success",
+      "observations": [
+        {
+          "failures": [
+            [
+              "backend.settlement",
+              "edit"
+            ],
+            [
+              "backend.settlement",
+              "cancel"
+            ],
+            [
+              "backend.settlement",
+              "revoke"
+            ],
+            [
+              "frontend.table",
+              "edit"
+            ],
+            [
+              "frontend.table",
+              "cancel"
+            ],
+            [
+              "frontend.table",
+              "revoke"
+            ],
+            [
+              "qa.python",
+              "edit"
+            ],
+            [
+              "qa.python",
+              "cancel"
+            ],
+            [
+              "qa.python",
+              "revoke"
+            ]
+          ],
+          "method": "reopen",
+          "missed": 9,
+          "tested": 12
+        },
+        {
+          "failures": [],
+          "method": "held_bytes",
+          "missed": 0,
+          "tested": 12
+        }
+      ]
+    }
+  ]
+}
