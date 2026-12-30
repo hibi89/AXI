@@ -1,0 +1,156 @@
+{
+  "commit": "2020bdc934f4051c9850fe07b5dc3ac736118552",
+  "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/52710655940",
+  "jobs": [
+    {
+      "name": "compare (windows-2022)",
+      "id": 163131796132,
+      "conclusion": "success",
+      "observations": [
+        {
+          "correct": 61,
+          "method": "development",
+          "missed": 0,
+          "questions": 7,
+          "simulated_recovered": 0,
+          "tested": 61,
+          "witness": {
+            "answers": [
+              {
+                "count": 1,
+                "status": "OK",
+                "total_cents": 100
+              },
+              {
+                "count": 2,
+                "status": "OK",
+                "total_cents": 200
+              }
+            ],
+            "rows": [
+              {
+                "cents": 100,
+                "receipt": "001",
+                "vendor": "가"
+              },
+              {
+                "cents": 100,
+                "receipt": "001",
+                "vendor": "나"
+              }
+            ]
+          }
+        },
+        {
+          "correct": 32,
+          "method": "adapted",
+          "missed": 0,
+          "questions": 19,
+          "simulated_recovered": 11,
+          "tested": 32,
+          "witness": {
+            "answers": [
+              {
+                "count": 1,
+                "status": "OK",
+                "total_cents": 100
+              },
+              {
+                "count": 2,
+                "status": "OK",
+                "total_cents": 200
+              }
+            ],
+            "rows": [
+              {
+                "cents": 100,
+                "receipt": "001",
+                "vendor": "가"
+              },
+              {
+                "cents": 100,
+                "receipt": "001",
+                "vendor": "나"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "compare (ubuntu-24.04)",
+      "id": 163131796682,
+      "conclusion": "success",
+      "observations": [
+        {
+          "correct": 61,
+          "method": "development",
+          "missed": 0,
+          "questions": 7,
+          "simulated_recovered": 0,
+          "tested": 61,
+          "witness": {
+            "answers": [
+              {
+                "count": 1,
+                "status": "OK",
+                "total_cents": 100
+              },
+              {
+                "count": 2,
+                "status": "OK",
+                "total_cents": 200
+              }
+            ],
+            "rows": [
+              {
+                "cents": 100,
+                "receipt": "001",
+                "vendor": "가"
+              },
+              {
+                "cents": 100,
+                "receipt": "001",
+                "vendor": "나"
+              }
+            ]
+          }
+        },
+        {
+          "correct": 32,
+          "method": "adapted",
+          "missed": 0,
+          "questions": 19,
+          "simulated_recovered": 11,
+          "tested": 32,
+          "witness": {
+            "answers": [
+              {
+                "count": 1,
+                "status": "OK",
+                "total_cents": 100
+              },
+              {
+                "count": 2,
+                "status": "OK",
+                "total_cents": 200
+              }
+            ],
+            "rows": [
+              {
+                "cents": 100,
+                "receipt": "001",
+                "vendor": "가"
+              },
+              {
+                "cents": 100,
+                "receipt": "001",
+                "vendor": "나"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
