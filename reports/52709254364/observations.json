@@ -1,0 +1,62 @@
+{
+  "commit": "c59fe3806820255c1b3a38dc4ae5099078ce5b15",
+  "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/52709254364",
+  "jobs": [
+    {
+      "name": "compare (windows-2022)",
+      "id": 163127152975,
+      "conclusion": "success",
+      "observations": [
+        {
+          "approved_copy": "039ab82b608cd8947fa78025cf6f3df714f3d5b35f65af254849b166d27356ac",
+          "method": "review",
+          "missed": 0,
+          "states": {
+            "ambiguous": "CHOOSE",
+            "approve_no_ticket": "HOLD",
+            "bad_source": "HOLD",
+            "cancel_no_ticket": "CANCELLED",
+            "extra": "HOLD",
+            "flag": "HOLD",
+            "mapping": "HOLD",
+            "none": "NO_CHANGE",
+            "outside": "HOLD",
+            "project": "HOLD",
+            "revision": "HOLD",
+            "skip_no_ticket": "HOLD",
+            "source": "HOLD"
+          },
+          "tested": 14
+        }
+      ]
+    },
+    {
+      "name": "compare (ubuntu-24.04)",
+      "id": 163127153467,
+      "conclusion": "success",
+      "observations": [
+        {
+          "approved_copy": "039ab82b608cd8947fa78025cf6f3df714f3d5b35f65af254849b166d27356ac",
+          "method": "review",
+          "missed": 0,
+          "states": {
+            "ambiguous": "CHOOSE",
+            "approve_no_ticket": "HOLD",
+            "bad_source": "HOLD",
+            "cancel_no_ticket": "CANCELLED",
+            "extra": "HOLD",
+            "flag": "HOLD",
+            "mapping": "HOLD",
+            "none": "NO_CHANGE",
+            "outside": "HOLD",
+            "project": "HOLD",
+            "revision": "HOLD",
+            "skip_no_ticket": "HOLD",
+            "source": "HOLD"
+          },
+          "tested": 14
+        }
+      ]
+    }
+  ]
+}
