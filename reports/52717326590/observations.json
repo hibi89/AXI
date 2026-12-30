@@ -1,0 +1,326 @@
+{
+  "commit": "093b650f5b9f1113109c21e4387497fc1339d4a8",
+  "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/52717326590",
+  "jobs": [
+    {
+      "name": "compare (ubuntu-24.04)",
+      "id": 163154133160,
+      "conclusion": "success",
+      "observations": [
+        {
+          "median_us": 204763.5,
+          "method": "full",
+          "missed": 0,
+          "rows": [
+            {
+              "cache": 0,
+              "calls": 52,
+              "hits": 0,
+              "trace": "b6293e9e86d1a4d56bdc04b660b1a35bffca2d442c0a0c73dccb0e2da0cbacc4",
+              "us": 237850
+            },
+            {
+              "cache": 0,
+              "calls": 52,
+              "hits": 0,
+              "trace": "b927b1a3ce98eacabdca115cb7a40ff201ad8d5823b66c2caac8c733ddc68cc9",
+              "us": 216698
+            },
+            {
+              "cache": 0,
+              "calls": 52,
+              "hits": 0,
+              "trace": "9f83f953bb924ca0a75db1d49ae09943fed7d2ffcad0470a24a3e98597143a8e",
+              "us": 200405
+            },
+            {
+              "cache": 0,
+              "calls": 52,
+              "hits": 0,
+              "trace": "b520438644e9394f531280bfb1934f14fa3764d18e6e25fed72a96c1fa178d70",
+              "us": 206445
+            },
+            {
+              "cache": 0,
+              "calls": 52,
+              "hits": 0,
+              "trace": "9f1d6b2c0ab81b92ec0907f9a789f30a5ca9f59eb16e800c1a59d82c974c1472",
+              "us": 203082
+            },
+            {
+              "cache": 0,
+              "calls": 52,
+              "hits": 0,
+              "trace": "66c6cf2bc70f115488cc4c84b58c4ce238ae967afb8a1fafe0551fc0483c91d9",
+              "us": 196957
+            }
+          ],
+          "tested": 96,
+          "wins": 0
+        },
+        {
+          "median_us": 173843,
+          "method": "prior",
+          "missed": 0,
+          "rows": [
+            {
+              "cache": 12,
+              "calls": 38,
+              "hits": 14,
+              "trace": "b6293e9e86d1a4d56bdc04b660b1a35bffca2d442c0a0c73dccb0e2da0cbacc4",
+              "us": 190439
+            },
+            {
+              "cache": 15,
+              "calls": 41,
+              "hits": 11,
+              "trace": "b927b1a3ce98eacabdca115cb7a40ff201ad8d5823b66c2caac8c733ddc68cc9",
+              "us": 200587
+            },
+            {
+              "cache": 13,
+              "calls": 39,
+              "hits": 13,
+              "trace": "9f83f953bb924ca0a75db1d49ae09943fed7d2ffcad0470a24a3e98597143a8e",
+              "us": 170548
+            },
+            {
+              "cache": 16,
+              "calls": 42,
+              "hits": 10,
+              "trace": "b520438644e9394f531280bfb1934f14fa3764d18e6e25fed72a96c1fa178d70",
+              "us": 173868
+            },
+            {
+              "cache": 15,
+              "calls": 41,
+              "hits": 11,
+              "trace": "9f1d6b2c0ab81b92ec0907f9a789f30a5ca9f59eb16e800c1a59d82c974c1472",
+              "us": 168931
+            },
+            {
+              "cache": 15,
+              "calls": 41,
+              "hits": 11,
+              "trace": "66c6cf2bc70f115488cc4c84b58c4ce238ae967afb8a1fafe0551fc0483c91d9",
+              "us": 173818
+            }
+          ],
+          "tested": 96,
+          "wins": 6
+        },
+        {
+          "median_us": 172939.5,
+          "method": "recent",
+          "missed": 0,
+          "rows": [
+            {
+              "cache": 4,
+              "calls": 39,
+              "hits": 13,
+              "trace": "b6293e9e86d1a4d56bdc04b660b1a35bffca2d442c0a0c73dccb0e2da0cbacc4",
+              "us": 179943
+            },
+            {
+              "cache": 4,
+              "calls": 43,
+              "hits": 9,
+              "trace": "b927b1a3ce98eacabdca115cb7a40ff201ad8d5823b66c2caac8c733ddc68cc9",
+              "us": 190782
+            },
+            {
+              "cache": 4,
+              "calls": 41,
+              "hits": 11,
+              "trace": "9f83f953bb924ca0a75db1d49ae09943fed7d2ffcad0470a24a3e98597143a8e",
+              "us": 174564
+            },
+            {
+              "cache": 4,
+              "calls": 43,
+              "hits": 9,
+              "trace": "b520438644e9394f531280bfb1934f14fa3764d18e6e25fed72a96c1fa178d70",
+              "us": 166760
+            },
+            {
+              "cache": 4,
+              "calls": 43,
+              "hits": 9,
+              "trace": "9f1d6b2c0ab81b92ec0907f9a789f30a5ca9f59eb16e800c1a59d82c974c1472",
+              "us": 168380
+            },
+            {
+              "cache": 4,
+              "calls": 43,
+              "hits": 9,
+              "trace": "66c6cf2bc70f115488cc4c84b58c4ce238ae967afb8a1fafe0551fc0483c91d9",
+              "us": 171315
+            }
+          ],
+          "tested": 96,
+          "wins": 6
+        }
+      ]
+    },
+    {
+      "name": "compare (windows-2022)",
+      "id": 163154133550,
+      "conclusion": "success",
+      "observations": [
+        {
+          "median_us": 4213660.5,
+          "method": "full",
+          "missed": 0,
+          "rows": [
+            {
+              "cache": 0,
+              "calls": 52,
+              "hits": 0,
+              "trace": "b6293e9e86d1a4d56bdc04b660b1a35bffca2d442c0a0c73dccb0e2da0cbacc4",
+              "us": 4203414
+            },
+            {
+              "cache": 0,
+              "calls": 52,
+              "hits": 0,
+              "trace": "b927b1a3ce98eacabdca115cb7a40ff201ad8d5823b66c2caac8c733ddc68cc9",
+              "us": 4223907
+            },
+            {
+              "cache": 0,
+              "calls": 52,
+              "hits": 0,
+              "trace": "9f83f953bb924ca0a75db1d49ae09943fed7d2ffcad0470a24a3e98597143a8e",
+              "us": 4242211
+            },
+            {
+              "cache": 0,
+              "calls": 52,
+              "hits": 0,
+              "trace": "b520438644e9394f531280bfb1934f14fa3764d18e6e25fed72a96c1fa178d70",
+              "us": 4257063
+            },
+            {
+              "cache": 0,
+              "calls": 52,
+              "hits": 0,
+              "trace": "9f1d6b2c0ab81b92ec0907f9a789f30a5ca9f59eb16e800c1a59d82c974c1472",
+              "us": 4156305
+            },
+            {
+              "cache": 0,
+              "calls": 52,
+              "hits": 0,
+              "trace": "66c6cf2bc70f115488cc4c84b58c4ce238ae967afb8a1fafe0551fc0483c91d9",
+              "us": 4173700
+            }
+          ],
+          "tested": 96,
+          "wins": 0
+        },
+        {
+          "median_us": 3392921,
+          "method": "prior",
+          "missed": 0,
+          "rows": [
+            {
+              "cache": 12,
+              "calls": 38,
+              "hits": 14,
+              "trace": "b6293e9e86d1a4d56bdc04b660b1a35bffca2d442c0a0c73dccb0e2da0cbacc4",
+              "us": 3115489
+            },
+            {
+              "cache": 15,
+              "calls": 41,
+              "hits": 11,
+              "trace": "b927b1a3ce98eacabdca115cb7a40ff201ad8d5823b66c2caac8c733ddc68cc9",
+              "us": 3514222
+            },
+            {
+              "cache": 13,
+              "calls": 39,
+              "hits": 13,
+              "trace": "9f83f953bb924ca0a75db1d49ae09943fed7d2ffcad0470a24a3e98597143a8e",
+              "us": 3218548
+            },
+            {
+              "cache": 16,
+              "calls": 42,
+              "hits": 10,
+              "trace": "b520438644e9394f531280bfb1934f14fa3764d18e6e25fed72a96c1fa178d70",
+              "us": 3577239
+            },
+            {
+              "cache": 15,
+              "calls": 41,
+              "hits": 11,
+              "trace": "9f1d6b2c0ab81b92ec0907f9a789f30a5ca9f59eb16e800c1a59d82c974c1472",
+              "us": 3439233
+            },
+            {
+              "cache": 15,
+              "calls": 41,
+              "hits": 11,
+              "trace": "66c6cf2bc70f115488cc4c84b58c4ce238ae967afb8a1fafe0551fc0483c91d9",
+              "us": 3346609
+            }
+          ],
+          "tested": 96,
+          "wins": 6
+        },
+        {
+          "median_us": 3517645,
+          "method": "recent",
+          "missed": 0,
+          "rows": [
+            {
+              "cache": 4,
+              "calls": 39,
+              "hits": 13,
+              "trace": "b6293e9e86d1a4d56bdc04b660b1a35bffca2d442c0a0c73dccb0e2da0cbacc4",
+              "us": 3199527
+            },
+            {
+              "cache": 4,
+              "calls": 43,
+              "hits": 9,
+              "trace": "b927b1a3ce98eacabdca115cb7a40ff201ad8d5823b66c2caac8c733ddc68cc9",
+              "us": 3662837
+            },
+            {
+              "cache": 4,
+              "calls": 41,
+              "hits": 11,
+              "trace": "9f83f953bb924ca0a75db1d49ae09943fed7d2ffcad0470a24a3e98597143a8e",
+              "us": 3390564
+            },
+            {
+              "cache": 4,
+              "calls": 43,
+              "hits": 9,
+              "trace": "b520438644e9394f531280bfb1934f14fa3764d18e6e25fed72a96c1fa178d70",
+              "us": 3579786
+            },
+            {
+              "cache": 4,
+              "calls": 43,
+              "hits": 9,
+              "trace": "9f1d6b2c0ab81b92ec0907f9a789f30a5ca9f59eb16e800c1a59d82c974c1472",
+              "us": 3500165
+            },
+            {
+              "cache": 4,
+              "calls": 43,
+              "hits": 9,
+              "trace": "66c6cf2bc70f115488cc4c84b58c4ce238ae967afb8a1fafe0551fc0483c91d9",
+              "us": 3535125
+            }
+          ],
+          "tested": 96,
+          "wins": 6
+        }
+      ]
+    }
+  ]
+}
