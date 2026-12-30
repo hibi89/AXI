@@ -1,0 +1,146 @@
+{
+  "commit": "ed28232e884a689cc459b0412b27946aa18fd91e",
+  "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/52711248953",
+  "jobs": [
+    {
+      "name": "compare (windows-2022)",
+      "id": 163133756219,
+      "conclusion": "success",
+      "observations": [
+        {
+          "counts": {
+            "CHOOSE->CHOOSE": 7,
+            "CHOOSE->HOLD": 1,
+            "HOLD->CHOOSE": 6,
+            "HOLD->HOLD": 68,
+            "receipt->CHOOSE": 15,
+            "receipt->HOLD": 3,
+            "receipt->receipt": 9,
+            "vendor_receipt->CHOOSE": 5,
+            "vendor_receipt->HOLD": 22,
+            "vendor_receipt->vendor_receipt": 18
+          },
+          "direct": 27,
+          "method": "prior_bounded",
+          "missed": 0,
+          "noisy": 6,
+          "tested": 154
+        },
+        {
+          "counts": {
+            "CHOOSE->CHOOSE": 6,
+            "CHOOSE->HOLD": 2,
+            "HOLD->HOLD": 74,
+            "receipt->receipt": 27,
+            "vendor_receipt->CHOOSE": 9,
+            "vendor_receipt->vendor_receipt": 36
+          },
+          "direct": 63,
+          "method": "prior_strict",
+          "missed": 0,
+          "noisy": 0,
+          "tested": 154
+        },
+        {
+          "counts": {
+            "HOLD->CHOOSE": 40,
+            "HOLD->HOLD": 128,
+            "receipt->CHOOSE": 5,
+            "receipt->HOLD": 19,
+            "vendor_receipt->CHOOSE": 13,
+            "vendor_receipt->HOLD": 11
+          },
+          "direct": 0,
+          "method": "held_bounded",
+          "missed": 0,
+          "noisy": 40,
+          "tested": 216
+        },
+        {
+          "counts": {
+            "HOLD->HOLD": 168,
+            "receipt->HOLD": 12,
+            "receipt->receipt": 12,
+            "vendor_receipt->HOLD": 12,
+            "vendor_receipt->vendor_receipt": 12
+          },
+          "direct": 24,
+          "method": "held_strict",
+          "missed": 0,
+          "noisy": 0,
+          "tested": 216
+        }
+      ]
+    },
+    {
+      "name": "compare (ubuntu-24.04)",
+      "id": 163133756474,
+      "conclusion": "success",
+      "observations": [
+        {
+          "counts": {
+            "CHOOSE->CHOOSE": 7,
+            "CHOOSE->HOLD": 1,
+            "HOLD->CHOOSE": 6,
+            "HOLD->HOLD": 68,
+            "receipt->CHOOSE": 15,
+            "receipt->HOLD": 3,
+            "receipt->receipt": 9,
+            "vendor_receipt->CHOOSE": 5,
+            "vendor_receipt->HOLD": 22,
+            "vendor_receipt->vendor_receipt": 18
+          },
+          "direct": 27,
+          "method": "prior_bounded",
+          "missed": 0,
+          "noisy": 6,
+          "tested": 154
+        },
+        {
+          "counts": {
+            "CHOOSE->CHOOSE": 6,
+            "CHOOSE->HOLD": 2,
+            "HOLD->HOLD": 74,
+            "receipt->receipt": 27,
+            "vendor_receipt->CHOOSE": 9,
+            "vendor_receipt->vendor_receipt": 36
+          },
+          "direct": 63,
+          "method": "prior_strict",
+          "missed": 0,
+          "noisy": 0,
+          "tested": 154
+        },
+        {
+          "counts": {
+            "HOLD->CHOOSE": 40,
+            "HOLD->HOLD": 128,
+            "receipt->CHOOSE": 5,
+            "receipt->HOLD": 19,
+            "vendor_receipt->CHOOSE": 13,
+            "vendor_receipt->HOLD": 11
+          },
+          "direct": 0,
+          "method": "held_bounded",
+          "missed": 0,
+          "noisy": 40,
+          "tested": 216
+        },
+        {
+          "counts": {
+            "HOLD->HOLD": 168,
+            "receipt->HOLD": 12,
+            "receipt->receipt": 12,
+            "vendor_receipt->HOLD": 12,
+            "vendor_receipt->vendor_receipt": 12
+          },
+          "direct": 24,
+          "method": "held_strict",
+          "missed": 0,
+          "noisy": 0,
+          "tested": 216
+        }
+      ]
+    }
+  ]
+}
