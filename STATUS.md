@@ -1,3 +1,9 @@
+## 2026-12-30 19:30 KST · AXZ-P75~94 두 OS 실모델 검증과 재시작
+
+[최근 실험](reports/52730658504/summary.md) · [방법과 실패 이력](docs/AXI_METHOD_LAB.md)
+
+[실모델부터 모델 없는 재시작](reports/52730418607/summary.md)과 [UTF-8 입력 보정](reports/52729949997/summary.md)을 확인했다. Windows와 Linux에서 Qwen3 CPU가 검증한 계산식 4개를 임시 등록한 후 모델과 CLI를 치우고 각각 16회 재사용, 8회 거부했다. Windows는 소켓 차단을 확인하지 않았다. P94 고정 구간 지시는 48/48, 한국어 12/48이다. 미등록 과제 전반은 미달이고 후속은 P95 두 검토기 휴대 사본이다. 19:56 KST까지 진행 중이다. 독립 검수·목표 GPU·물리 USB는 미실행.
+
 ## 2026-12-30 18:46 KST · AXZ-P66~74 기존 경로 실모델 대조 3회
 
 [최근 실험](reports/52723273933/summary.md) · [방법과 실패 이력](docs/AXI_METHOD_LAB.md)

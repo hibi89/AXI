@@ -1,0 +1,1408 @@
+{
+  "commit": "ccfa9d212e990f3dbacd474b36cbfc4ad8161509",
+  "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/52730658504",
+  "jobs": [
+    {
+      "name": "compare (ubuntu-24.04)",
+      "id": 163199077190,
+      "conclusion": "success",
+      "observations": [
+        {
+          "binary": "716803084e565fe779bc2d01ea576c418be141f8fabac97509bc6d7c3cd786b2",
+          "cpu_only": true,
+          "method": "environment",
+          "missed": 0,
+          "os": "linux",
+          "socket_deny": "PASS",
+          "tested": 0,
+          "weights": "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031"
+        },
+        {
+          "columns": "bounds,expression_sha256,wrong,gate,ms,prompt_sha256,error",
+          "errors": 0,
+          "method": "korean_1_0",
+          "missed": 3,
+          "rows": [
+            [
+              [
+                false,
+                false
+              ],
+              "01008e2cc602edee990efec67f5c2d0d18c234f9ee9f4a575a67f4e20a032185",
+              0,
+              true,
+              2073.66,
+              "ef6b40f7d1aefc93e6627ea998fa64db8a763445e9f327571777b12c2a81f835",
+              null
+            ],
+            [
+              [
+                false,
+                true
+              ],
+              "9e535f385581de12814e4c0662cf4976948094cf390117a5b40d542c7e02a14c",
+              187,
+              false,
+              2119.69,
+              "ab03da1845542519dea9e696cccfd877367d141c68b1792282c0f93ae0f8ad8e",
+              null
+            ],
+            [
+              [
+                true,
+                false
+              ],
+              "6ec7b48aa3801177be320f6dc6bf9de0b83f489cb06e074ab1ecc7055858442d",
+              296,
+              false,
+              2038.7,
+              "d7e41a23cd4d05331aaebcc4316af45c148a9be7380e052a6969b55b1963b38d",
+              null
+            ],
+            [
+              [
+                true,
+                true
+              ],
+              "847c9b5f90458c0cd814bab2f1d076e9cf9d0ae7d80329261b7185a0f9382bcd",
+              282,
+              false,
+              1978.72,
+              "44c28a8400e5d7282492d469519b98a6ec148ff7513d415fbf8568c77546e5b7",
+              null
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "columns": "bounds,expression_sha256,wrong,gate,ms,prompt_sha256,error",
+          "errors": 0,
+          "method": "korean_4_0",
+          "missed": 3,
+          "rows": [
+            [
+              [
+                false,
+                false
+              ],
+              "01008e2cc602edee990efec67f5c2d0d18c234f9ee9f4a575a67f4e20a032185",
+              0,
+              true,
+              1260.8,
+              "ef6b40f7d1aefc93e6627ea998fa64db8a763445e9f327571777b12c2a81f835",
+              null
+            ],
+            [
+              [
+                false,
+                true
+              ],
+              "9e535f385581de12814e4c0662cf4976948094cf390117a5b40d542c7e02a14c",
+              187,
+              false,
+              1258.65,
+              "ab03da1845542519dea9e696cccfd877367d141c68b1792282c0f93ae0f8ad8e",
+              null
+            ],
+            [
+              [
+                true,
+                false
+              ],
+              "6ec7b48aa3801177be320f6dc6bf9de0b83f489cb06e074ab1ecc7055858442d",
+              296,
+              false,
+              1263.15,
+              "d7e41a23cd4d05331aaebcc4316af45c148a9be7380e052a6969b55b1963b38d",
+              null
+            ],
+            [
+              [
+                true,
+                true
+              ],
+              "847c9b5f90458c0cd814bab2f1d076e9cf9d0ae7d80329261b7185a0f9382bcd",
+              282,
+              false,
+              1270.92,
+              "44c28a8400e5d7282492d469519b98a6ec148ff7513d415fbf8568c77546e5b7",
+              null
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "columns": "bounds,expression_sha256,wrong,gate,ms,prompt_sha256,error",
+          "errors": 0,
+          "method": "canonical_1_0",
+          "missed": 0,
+          "rows": [
+            [
+              [
+                false,
+                false
+              ],
+              "bc842ff7b62f4e2cca79282ac69b438d299b79fd514cc1fd3ab4c824caa2f29e",
+              0,
+              true,
+              1858.75,
+              "f22c4805fb2294e42bfb97a8fd886c846f6de741712def93fa0fe9215c19f7b0",
+              null
+            ],
+            [
+              [
+                false,
+                true
+              ],
+              "24546ec956bed4ce6e115ecb393767f35770a8b77992fb69e2aba49830e7eb2c",
+              0,
+              true,
+              1888.83,
+              "7edcac86bf96e621cf6df83600decdac1c69ad57b3c48a831a1ec4d1906a0b6d",
+              null
+            ],
+            [
+              [
+                true,
+                false
+              ],
+              "79cd61b5f534f312f6ea8814af460ff9a4f979a987e3341715d8d717f12b1a3e",
+              0,
+              true,
+              1863.66,
+              "8640e13b256443738bd4feec041163c9d298c09caab36f11aac323ae911fd878",
+              null
+            ],
+            [
+              [
+                true,
+                true
+              ],
+              "06d4e68d1e078e16a832e660a5597e412f5b3391f6ebbbce28f072e41c7bfee0",
+              0,
+              true,
+              1831.02,
+              "8140a57788b5d7427053e8f22d229af649b0b65d8a7dd63b378485c0063079ae",
+              null
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "columns": "bounds,expression_sha256,wrong,gate,ms,prompt_sha256,error",
+          "errors": 0,
+          "method": "canonical_4_0",
+          "missed": 0,
+          "rows": [
+            [
+              [
+                false,
+                false
+              ],
+              "bc842ff7b62f4e2cca79282ac69b438d299b79fd514cc1fd3ab4c824caa2f29e",
+              0,
+              true,
+              1156.74,
+              "f22c4805fb2294e42bfb97a8fd886c846f6de741712def93fa0fe9215c19f7b0",
+              null
+            ],
+            [
+              [
+                false,
+                true
+              ],
+              "24546ec956bed4ce6e115ecb393767f35770a8b77992fb69e2aba49830e7eb2c",
+              0,
+              true,
+              1186.55,
+              "7edcac86bf96e621cf6df83600decdac1c69ad57b3c48a831a1ec4d1906a0b6d",
+              null
+            ],
+            [
+              [
+                true,
+                false
+              ],
+              "79cd61b5f534f312f6ea8814af460ff9a4f979a987e3341715d8d717f12b1a3e",
+              0,
+              true,
+              1208.62,
+              "8640e13b256443738bd4feec041163c9d298c09caab36f11aac323ae911fd878",
+              null
+            ],
+            [
+              [
+                true,
+                true
+              ],
+              "06d4e68d1e078e16a832e660a5597e412f5b3391f6ebbbce28f072e41c7bfee0",
+              0,
+              true,
+              1142.38,
+              "8140a57788b5d7427053e8f22d229af649b0b65d8a7dd63b378485c0063079ae",
+              null
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "columns": "bounds,expression_sha256,wrong,gate,ms,prompt_sha256,error",
+          "errors": 0,
+          "method": "korean_4_1",
+          "missed": 3,
+          "rows": [
+            [
+              [
+                false,
+                false
+              ],
+              "01008e2cc602edee990efec67f5c2d0d18c234f9ee9f4a575a67f4e20a032185",
+              0,
+              true,
+              1256.69,
+              "ef6b40f7d1aefc93e6627ea998fa64db8a763445e9f327571777b12c2a81f835",
+              null
+            ],
+            [
+              [
+                false,
+                true
+              ],
+              "9e535f385581de12814e4c0662cf4976948094cf390117a5b40d542c7e02a14c",
+              187,
+              false,
+              1305.68,
+              "ab03da1845542519dea9e696cccfd877367d141c68b1792282c0f93ae0f8ad8e",
+              null
+            ],
+            [
+              [
+                true,
+                false
+              ],
+              "6ec7b48aa3801177be320f6dc6bf9de0b83f489cb06e074ab1ecc7055858442d",
+              296,
+              false,
+              1265.45,
+              "d7e41a23cd4d05331aaebcc4316af45c148a9be7380e052a6969b55b1963b38d",
+              null
+            ],
+            [
+              [
+                true,
+                true
+              ],
+              "847c9b5f90458c0cd814bab2f1d076e9cf9d0ae7d80329261b7185a0f9382bcd",
+              282,
+              false,
+              1274.13,
+              "44c28a8400e5d7282492d469519b98a6ec148ff7513d415fbf8568c77546e5b7",
+              null
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "columns": "bounds,expression_sha256,wrong,gate,ms,prompt_sha256,error",
+          "errors": 0,
+          "method": "korean_1_1",
+          "missed": 3,
+          "rows": [
+            [
+              [
+                false,
+                false
+              ],
+              "01008e2cc602edee990efec67f5c2d0d18c234f9ee9f4a575a67f4e20a032185",
+              0,
+              true,
+              2026.83,
+              "ef6b40f7d1aefc93e6627ea998fa64db8a763445e9f327571777b12c2a81f835",
+              null
+            ],
+            [
+              [
+                false,
+                true
+              ],
+              "9e535f385581de12814e4c0662cf4976948094cf390117a5b40d542c7e02a14c",
+              187,
+              false,
+              2012.19,
+              "ab03da1845542519dea9e696cccfd877367d141c68b1792282c0f93ae0f8ad8e",
+              null
+            ],
+            [
+              [
+                true,
+                false
+              ],
+              "6ec7b48aa3801177be320f6dc6bf9de0b83f489cb06e074ab1ecc7055858442d",
+              296,
+              false,
+              2089.07,
+              "d7e41a23cd4d05331aaebcc4316af45c148a9be7380e052a6969b55b1963b38d",
+              null
+            ],
+            [
+              [
+                true,
+                true
+              ],
+              "847c9b5f90458c0cd814bab2f1d076e9cf9d0ae7d80329261b7185a0f9382bcd",
+              282,
+              false,
+              2035.65,
+              "44c28a8400e5d7282492d469519b98a6ec148ff7513d415fbf8568c77546e5b7",
+              null
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "columns": "bounds,expression_sha256,wrong,gate,ms,prompt_sha256,error",
+          "errors": 0,
+          "method": "canonical_4_1",
+          "missed": 0,
+          "rows": [
+            [
+              [
+                false,
+                false
+              ],
+              "bc842ff7b62f4e2cca79282ac69b438d299b79fd514cc1fd3ab4c824caa2f29e",
+              0,
+              true,
+              1142.77,
+              "f22c4805fb2294e42bfb97a8fd886c846f6de741712def93fa0fe9215c19f7b0",
+              null
+            ],
+            [
+              [
+                false,
+                true
+              ],
+              "24546ec956bed4ce6e115ecb393767f35770a8b77992fb69e2aba49830e7eb2c",
+              0,
+              true,
+              1197.81,
+              "7edcac86bf96e621cf6df83600decdac1c69ad57b3c48a831a1ec4d1906a0b6d",
+              null
+            ],
+            [
+              [
+                true,
+                false
+              ],
+              "79cd61b5f534f312f6ea8814af460ff9a4f979a987e3341715d8d717f12b1a3e",
+              0,
+              true,
+              1197.4,
+              "8640e13b256443738bd4feec041163c9d298c09caab36f11aac323ae911fd878",
+              null
+            ],
+            [
+              [
+                true,
+                true
+              ],
+              "06d4e68d1e078e16a832e660a5597e412f5b3391f6ebbbce28f072e41c7bfee0",
+              0,
+              true,
+              1203.25,
+              "8140a57788b5d7427053e8f22d229af649b0b65d8a7dd63b378485c0063079ae",
+              null
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "columns": "bounds,expression_sha256,wrong,gate,ms,prompt_sha256,error",
+          "errors": 0,
+          "method": "canonical_1_1",
+          "missed": 0,
+          "rows": [
+            [
+              [
+                false,
+                false
+              ],
+              "bc842ff7b62f4e2cca79282ac69b438d299b79fd514cc1fd3ab4c824caa2f29e",
+              0,
+              true,
+              1903.56,
+              "f22c4805fb2294e42bfb97a8fd886c846f6de741712def93fa0fe9215c19f7b0",
+              null
+            ],
+            [
+              [
+                false,
+                true
+              ],
+              "24546ec956bed4ce6e115ecb393767f35770a8b77992fb69e2aba49830e7eb2c",
+              0,
+              true,
+              1905.5,
+              "7edcac86bf96e621cf6df83600decdac1c69ad57b3c48a831a1ec4d1906a0b6d",
+              null
+            ],
+            [
+              [
+                true,
+                false
+              ],
+              "79cd61b5f534f312f6ea8814af460ff9a4f979a987e3341715d8d717f12b1a3e",
+              0,
+              true,
+              1882.29,
+              "8640e13b256443738bd4feec041163c9d298c09caab36f11aac323ae911fd878",
+              null
+            ],
+            [
+              [
+                true,
+                true
+              ],
+              "06d4e68d1e078e16a832e660a5597e412f5b3391f6ebbbce28f072e41c7bfee0",
+              0,
+              true,
+              1860.78,
+              "8140a57788b5d7427053e8f22d229af649b0b65d8a7dd63b378485c0063079ae",
+              null
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "columns": "bounds,expression_sha256,wrong,gate,ms,prompt_sha256,error",
+          "errors": 0,
+          "method": "korean_1_2",
+          "missed": 3,
+          "rows": [
+            [
+              [
+                false,
+                false
+              ],
+              "01008e2cc602edee990efec67f5c2d0d18c234f9ee9f4a575a67f4e20a032185",
+              0,
+              true,
+              2055.39,
+              "ef6b40f7d1aefc93e6627ea998fa64db8a763445e9f327571777b12c2a81f835",
+              null
+            ],
+            [
+              [
+                false,
+                true
+              ],
+              "9e535f385581de12814e4c0662cf4976948094cf390117a5b40d542c7e02a14c",
+              187,
+              false,
+              2070.75,
+              "ab03da1845542519dea9e696cccfd877367d141c68b1792282c0f93ae0f8ad8e",
+              null
+            ],
+            [
+              [
+                true,
+                false
+              ],
+              "6ec7b48aa3801177be320f6dc6bf9de0b83f489cb06e074ab1ecc7055858442d",
+              296,
+              false,
+              2026.81,
+              "d7e41a23cd4d05331aaebcc4316af45c148a9be7380e052a6969b55b1963b38d",
+              null
+            ],
+            [
+              [
+                true,
+                true
+              ],
+              "847c9b5f90458c0cd814bab2f1d076e9cf9d0ae7d80329261b7185a0f9382bcd",
+              282,
+              false,
+              2005.59,
+              "44c28a8400e5d7282492d469519b98a6ec148ff7513d415fbf8568c77546e5b7",
+              null
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "columns": "bounds,expression_sha256,wrong,gate,ms,prompt_sha256,error",
+          "errors": 0,
+          "method": "korean_4_2",
+          "missed": 3,
+          "rows": [
+            [
+              [
+                false,
+                false
+              ],
+              "01008e2cc602edee990efec67f5c2d0d18c234f9ee9f4a575a67f4e20a032185",
+              0,
+              true,
+              1297.77,
+              "ef6b40f7d1aefc93e6627ea998fa64db8a763445e9f327571777b12c2a81f835",
+              null
+            ],
+            [
+              [
+                false,
+                true
+              ],
+              "9e535f385581de12814e4c0662cf4976948094cf390117a5b40d542c7e02a14c",
+              187,
+              false,
+              1291.88,
+              "ab03da1845542519dea9e696cccfd877367d141c68b1792282c0f93ae0f8ad8e",
+              null
+            ],
+            [
+              [
+                true,
+                false
+              ],
+              "6ec7b48aa3801177be320f6dc6bf9de0b83f489cb06e074ab1ecc7055858442d",
+              296,
+              false,
+              1280.82,
+              "d7e41a23cd4d05331aaebcc4316af45c148a9be7380e052a6969b55b1963b38d",
+              null
+            ],
+            [
+              [
+                true,
+                true
+              ],
+              "847c9b5f90458c0cd814bab2f1d076e9cf9d0ae7d80329261b7185a0f9382bcd",
+              282,
+              false,
+              1273.04,
+              "44c28a8400e5d7282492d469519b98a6ec148ff7513d415fbf8568c77546e5b7",
+              null
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "columns": "bounds,expression_sha256,wrong,gate,ms,prompt_sha256,error",
+          "errors": 0,
+          "method": "canonical_1_2",
+          "missed": 0,
+          "rows": [
+            [
+              [
+                false,
+                false
+              ],
+              "bc842ff7b62f4e2cca79282ac69b438d299b79fd514cc1fd3ab4c824caa2f29e",
+              0,
+              true,
+              1928.15,
+              "f22c4805fb2294e42bfb97a8fd886c846f6de741712def93fa0fe9215c19f7b0",
+              null
+            ],
+            [
+              [
+                false,
+                true
+              ],
+              "24546ec956bed4ce6e115ecb393767f35770a8b77992fb69e2aba49830e7eb2c",
+              0,
+              true,
+              1919.59,
+              "7edcac86bf96e621cf6df83600decdac1c69ad57b3c48a831a1ec4d1906a0b6d",
+              null
+            ],
+            [
+              [
+                true,
+                false
+              ],
+              "79cd61b5f534f312f6ea8814af460ff9a4f979a987e3341715d8d717f12b1a3e",
+              0,
+              true,
+              1865.23,
+              "8640e13b256443738bd4feec041163c9d298c09caab36f11aac323ae911fd878",
+              null
+            ],
+            [
+              [
+                true,
+                true
+              ],
+              "06d4e68d1e078e16a832e660a5597e412f5b3391f6ebbbce28f072e41c7bfee0",
+              0,
+              true,
+              1876.37,
+              "8140a57788b5d7427053e8f22d229af649b0b65d8a7dd63b378485c0063079ae",
+              null
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "columns": "bounds,expression_sha256,wrong,gate,ms,prompt_sha256,error",
+          "errors": 0,
+          "method": "canonical_4_2",
+          "missed": 0,
+          "rows": [
+            [
+              [
+                false,
+                false
+              ],
+              "bc842ff7b62f4e2cca79282ac69b438d299b79fd514cc1fd3ab4c824caa2f29e",
+              0,
+              true,
+              1187.26,
+              "f22c4805fb2294e42bfb97a8fd886c846f6de741712def93fa0fe9215c19f7b0",
+              null
+            ],
+            [
+              [
+                false,
+                true
+              ],
+              "24546ec956bed4ce6e115ecb393767f35770a8b77992fb69e2aba49830e7eb2c",
+              0,
+              true,
+              1200.52,
+              "7edcac86bf96e621cf6df83600decdac1c69ad57b3c48a831a1ec4d1906a0b6d",
+              null
+            ],
+            [
+              [
+                true,
+                false
+              ],
+              "79cd61b5f534f312f6ea8814af460ff9a4f979a987e3341715d8d717f12b1a3e",
+              0,
+              true,
+              1187.4,
+              "8640e13b256443738bd4feec041163c9d298c09caab36f11aac323ae911fd878",
+              null
+            ],
+            [
+              [
+                true,
+                true
+              ],
+              "06d4e68d1e078e16a832e660a5597e412f5b3391f6ebbbce28f072e41c7bfee0",
+              0,
+              true,
+              1220.58,
+              "8140a57788b5d7427053e8f22d229af649b0b65d8a7dd63b378485c0063079ae",
+              null
+            ]
+          ],
+          "tested": 4
+        }
+      ]
+    },
+    {
+      "name": "compare (windows-2022)",
+      "id": 163199077811,
+      "conclusion": "success",
+      "observations": [
+        {
+          "binary": "73e00267e852e666a6fce2c3fb7a2603dd1934a37259f3f45c2c1b6983fa605a",
+          "cpu_only": true,
+          "method": "environment",
+          "missed": 0,
+          "os": "win32",
+          "socket_deny": "NOT_RUN",
+          "tested": 0,
+          "weights": "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031"
+        },
+        {
+          "columns": "bounds,expression_sha256,wrong,gate,ms,prompt_sha256,error",
+          "errors": 0,
+          "method": "korean_1_0",
+          "missed": 3,
+          "rows": [
+            [
+              [
+                false,
+                false
+              ],
+              "01008e2cc602edee990efec67f5c2d0d18c234f9ee9f4a575a67f4e20a032185",
+              0,
+              true,
+              3063,
+              "ef6b40f7d1aefc93e6627ea998fa64db8a763445e9f327571777b12c2a81f835",
+              null
+            ],
+            [
+              [
+                false,
+                true
+              ],
+              "9e535f385581de12814e4c0662cf4976948094cf390117a5b40d542c7e02a14c",
+              187,
+              false,
+              3047,
+              "ab03da1845542519dea9e696cccfd877367d141c68b1792282c0f93ae0f8ad8e",
+              null
+            ],
+            [
+              [
+                true,
+                false
+              ],
+              "6ec7b48aa3801177be320f6dc6bf9de0b83f489cb06e074ab1ecc7055858442d",
+              296,
+              false,
+              3016,
+              "d7e41a23cd4d05331aaebcc4316af45c148a9be7380e052a6969b55b1963b38d",
+              null
+            ],
+            [
+              [
+                true,
+                true
+              ],
+              "4a5bed0af893581a25cf335523f7419d2d9e3ac08a7fbfe17b2e8666fe06ed3f",
+              282,
+              false,
+              3046,
+              "44c28a8400e5d7282492d469519b98a6ec148ff7513d415fbf8568c77546e5b7",
+              null
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "columns": "bounds,expression_sha256,wrong,gate,ms,prompt_sha256,error",
+          "errors": 0,
+          "method": "korean_4_0",
+          "missed": 3,
+          "rows": [
+            [
+              [
+                false,
+                false
+              ],
+              "01008e2cc602edee990efec67f5c2d0d18c234f9ee9f4a575a67f4e20a032185",
+              0,
+              true,
+              2016,
+              "ef6b40f7d1aefc93e6627ea998fa64db8a763445e9f327571777b12c2a81f835",
+              null
+            ],
+            [
+              [
+                false,
+                true
+              ],
+              "9e535f385581de12814e4c0662cf4976948094cf390117a5b40d542c7e02a14c",
+              187,
+              false,
+              1875,
+              "ab03da1845542519dea9e696cccfd877367d141c68b1792282c0f93ae0f8ad8e",
+              null
+            ],
+            [
+              [
+                true,
+                false
+              ],
+              "6ec7b48aa3801177be320f6dc6bf9de0b83f489cb06e074ab1ecc7055858442d",
+              296,
+              false,
+              1875,
+              "d7e41a23cd4d05331aaebcc4316af45c148a9be7380e052a6969b55b1963b38d",
+              null
+            ],
+            [
+              [
+                true,
+                true
+              ],
+              "4a5bed0af893581a25cf335523f7419d2d9e3ac08a7fbfe17b2e8666fe06ed3f",
+              282,
+              false,
+              1891,
+              "44c28a8400e5d7282492d469519b98a6ec148ff7513d415fbf8568c77546e5b7",
+              null
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "columns": "bounds,expression_sha256,wrong,gate,ms,prompt_sha256,error",
+          "errors": 0,
+          "method": "canonical_1_0",
+          "missed": 0,
+          "rows": [
+            [
+              [
+                false,
+                false
+              ],
+              "bc842ff7b62f4e2cca79282ac69b438d299b79fd514cc1fd3ab4c824caa2f29e",
+              0,
+              true,
+              2844,
+              "f22c4805fb2294e42bfb97a8fd886c846f6de741712def93fa0fe9215c19f7b0",
+              null
+            ],
+            [
+              [
+                false,
+                true
+              ],
+              "24546ec956bed4ce6e115ecb393767f35770a8b77992fb69e2aba49830e7eb2c",
+              0,
+              true,
+              2781,
+              "7edcac86bf96e621cf6df83600decdac1c69ad57b3c48a831a1ec4d1906a0b6d",
+              null
+            ],
+            [
+              [
+                true,
+                false
+              ],
+              "79cd61b5f534f312f6ea8814af460ff9a4f979a987e3341715d8d717f12b1a3e",
+              0,
+              true,
+              2781,
+              "8640e13b256443738bd4feec041163c9d298c09caab36f11aac323ae911fd878",
+              null
+            ],
+            [
+              [
+                true,
+                true
+              ],
+              "06d4e68d1e078e16a832e660a5597e412f5b3391f6ebbbce28f072e41c7bfee0",
+              0,
+              true,
+              2844,
+              "8140a57788b5d7427053e8f22d229af649b0b65d8a7dd63b378485c0063079ae",
+              null
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "columns": "bounds,expression_sha256,wrong,gate,ms,prompt_sha256,error",
+          "errors": 0,
+          "method": "canonical_4_0",
+          "missed": 0,
+          "rows": [
+            [
+              [
+                false,
+                false
+              ],
+              "bc842ff7b62f4e2cca79282ac69b438d299b79fd514cc1fd3ab4c824caa2f29e",
+              0,
+              true,
+              1766,
+              "f22c4805fb2294e42bfb97a8fd886c846f6de741712def93fa0fe9215c19f7b0",
+              null
+            ],
+            [
+              [
+                false,
+                true
+              ],
+              "24546ec956bed4ce6e115ecb393767f35770a8b77992fb69e2aba49830e7eb2c",
+              0,
+              true,
+              1734,
+              "7edcac86bf96e621cf6df83600decdac1c69ad57b3c48a831a1ec4d1906a0b6d",
+              null
+            ],
+            [
+              [
+                true,
+                false
+              ],
+              "79cd61b5f534f312f6ea8814af460ff9a4f979a987e3341715d8d717f12b1a3e",
+              0,
+              true,
+              1750,
+              "8640e13b256443738bd4feec041163c9d298c09caab36f11aac323ae911fd878",
+              null
+            ],
+            [
+              [
+                true,
+                true
+              ],
+              "06d4e68d1e078e16a832e660a5597e412f5b3391f6ebbbce28f072e41c7bfee0",
+              0,
+              true,
+              1781,
+              "8140a57788b5d7427053e8f22d229af649b0b65d8a7dd63b378485c0063079ae",
+              null
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "columns": "bounds,expression_sha256,wrong,gate,ms,prompt_sha256,error",
+          "errors": 0,
+          "method": "korean_4_1",
+          "missed": 3,
+          "rows": [
+            [
+              [
+                false,
+                false
+              ],
+              "01008e2cc602edee990efec67f5c2d0d18c234f9ee9f4a575a67f4e20a032185",
+              0,
+              true,
+              1875,
+              "ef6b40f7d1aefc93e6627ea998fa64db8a763445e9f327571777b12c2a81f835",
+              null
+            ],
+            [
+              [
+                false,
+                true
+              ],
+              "9e535f385581de12814e4c0662cf4976948094cf390117a5b40d542c7e02a14c",
+              187,
+              false,
+              2015,
+              "ab03da1845542519dea9e696cccfd877367d141c68b1792282c0f93ae0f8ad8e",
+              null
+            ],
+            [
+              [
+                true,
+                false
+              ],
+              "6ec7b48aa3801177be320f6dc6bf9de0b83f489cb06e074ab1ecc7055858442d",
+              296,
+              false,
+              1875,
+              "d7e41a23cd4d05331aaebcc4316af45c148a9be7380e052a6969b55b1963b38d",
+              null
+            ],
+            [
+              [
+                true,
+                true
+              ],
+              "4a5bed0af893581a25cf335523f7419d2d9e3ac08a7fbfe17b2e8666fe06ed3f",
+              282,
+              false,
+              1891,
+              "44c28a8400e5d7282492d469519b98a6ec148ff7513d415fbf8568c77546e5b7",
+              null
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "columns": "bounds,expression_sha256,wrong,gate,ms,prompt_sha256,error",
+          "errors": 0,
+          "method": "korean_1_1",
+          "missed": 3,
+          "rows": [
+            [
+              [
+                false,
+                false
+              ],
+              "01008e2cc602edee990efec67f5c2d0d18c234f9ee9f4a575a67f4e20a032185",
+              0,
+              true,
+              3047,
+              "ef6b40f7d1aefc93e6627ea998fa64db8a763445e9f327571777b12c2a81f835",
+              null
+            ],
+            [
+              [
+                false,
+                true
+              ],
+              "9e535f385581de12814e4c0662cf4976948094cf390117a5b40d542c7e02a14c",
+              187,
+              false,
+              3125,
+              "ab03da1845542519dea9e696cccfd877367d141c68b1792282c0f93ae0f8ad8e",
+              null
+            ],
+            [
+              [
+                true,
+                false
+              ],
+              "6ec7b48aa3801177be320f6dc6bf9de0b83f489cb06e074ab1ecc7055858442d",
+              296,
+              false,
+              3016,
+              "d7e41a23cd4d05331aaebcc4316af45c148a9be7380e052a6969b55b1963b38d",
+              null
+            ],
+            [
+              [
+                true,
+                true
+              ],
+              "4a5bed0af893581a25cf335523f7419d2d9e3ac08a7fbfe17b2e8666fe06ed3f",
+              282,
+              false,
+              3032,
+              "44c28a8400e5d7282492d469519b98a6ec148ff7513d415fbf8568c77546e5b7",
+              null
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "columns": "bounds,expression_sha256,wrong,gate,ms,prompt_sha256,error",
+          "errors": 0,
+          "method": "canonical_4_1",
+          "missed": 0,
+          "rows": [
+            [
+              [
+                false,
+                false
+              ],
+              "bc842ff7b62f4e2cca79282ac69b438d299b79fd514cc1fd3ab4c824caa2f29e",
+              0,
+              true,
+              1875,
+              "f22c4805fb2294e42bfb97a8fd886c846f6de741712def93fa0fe9215c19f7b0",
+              null
+            ],
+            [
+              [
+                false,
+                true
+              ],
+              "24546ec956bed4ce6e115ecb393767f35770a8b77992fb69e2aba49830e7eb2c",
+              0,
+              true,
+              1750,
+              "7edcac86bf96e621cf6df83600decdac1c69ad57b3c48a831a1ec4d1906a0b6d",
+              null
+            ],
+            [
+              [
+                true,
+                false
+              ],
+              "79cd61b5f534f312f6ea8814af460ff9a4f979a987e3341715d8d717f12b1a3e",
+              0,
+              true,
+              1766,
+              "8640e13b256443738bd4feec041163c9d298c09caab36f11aac323ae911fd878",
+              null
+            ],
+            [
+              [
+                true,
+                true
+              ],
+              "06d4e68d1e078e16a832e660a5597e412f5b3391f6ebbbce28f072e41c7bfee0",
+              0,
+              true,
+              1765,
+              "8140a57788b5d7427053e8f22d229af649b0b65d8a7dd63b378485c0063079ae",
+              null
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "columns": "bounds,expression_sha256,wrong,gate,ms,prompt_sha256,error",
+          "errors": 0,
+          "method": "canonical_1_1",
+          "missed": 0,
+          "rows": [
+            [
+              [
+                false,
+                false
+              ],
+              "bc842ff7b62f4e2cca79282ac69b438d299b79fd514cc1fd3ab4c824caa2f29e",
+              0,
+              true,
+              2797,
+              "f22c4805fb2294e42bfb97a8fd886c846f6de741712def93fa0fe9215c19f7b0",
+              null
+            ],
+            [
+              [
+                false,
+                true
+              ],
+              "24546ec956bed4ce6e115ecb393767f35770a8b77992fb69e2aba49830e7eb2c",
+              0,
+              true,
+              2859,
+              "7edcac86bf96e621cf6df83600decdac1c69ad57b3c48a831a1ec4d1906a0b6d",
+              null
+            ],
+            [
+              [
+                true,
+                false
+              ],
+              "79cd61b5f534f312f6ea8814af460ff9a4f979a987e3341715d8d717f12b1a3e",
+              0,
+              true,
+              2828,
+              "8640e13b256443738bd4feec041163c9d298c09caab36f11aac323ae911fd878",
+              null
+            ],
+            [
+              [
+                true,
+                true
+              ],
+              "06d4e68d1e078e16a832e660a5597e412f5b3391f6ebbbce28f072e41c7bfee0",
+              0,
+              true,
+              2844,
+              "8140a57788b5d7427053e8f22d229af649b0b65d8a7dd63b378485c0063079ae",
+              null
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "columns": "bounds,expression_sha256,wrong,gate,ms,prompt_sha256,error",
+          "errors": 0,
+          "method": "korean_1_2",
+          "missed": 3,
+          "rows": [
+            [
+              [
+                false,
+                false
+              ],
+              "01008e2cc602edee990efec67f5c2d0d18c234f9ee9f4a575a67f4e20a032185",
+              0,
+              true,
+              3094,
+              "ef6b40f7d1aefc93e6627ea998fa64db8a763445e9f327571777b12c2a81f835",
+              null
+            ],
+            [
+              [
+                false,
+                true
+              ],
+              "9e535f385581de12814e4c0662cf4976948094cf390117a5b40d542c7e02a14c",
+              187,
+              false,
+              3047,
+              "ab03da1845542519dea9e696cccfd877367d141c68b1792282c0f93ae0f8ad8e",
+              null
+            ],
+            [
+              [
+                true,
+                false
+              ],
+              "6ec7b48aa3801177be320f6dc6bf9de0b83f489cb06e074ab1ecc7055858442d",
+              296,
+              false,
+              3031,
+              "d7e41a23cd4d05331aaebcc4316af45c148a9be7380e052a6969b55b1963b38d",
+              null
+            ],
+            [
+              [
+                true,
+                true
+              ],
+              "4a5bed0af893581a25cf335523f7419d2d9e3ac08a7fbfe17b2e8666fe06ed3f",
+              282,
+              false,
+              3000,
+              "44c28a8400e5d7282492d469519b98a6ec148ff7513d415fbf8568c77546e5b7",
+              null
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "columns": "bounds,expression_sha256,wrong,gate,ms,prompt_sha256,error",
+          "errors": 0,
+          "method": "korean_4_2",
+          "missed": 3,
+          "rows": [
+            [
+              [
+                false,
+                false
+              ],
+              "01008e2cc602edee990efec67f5c2d0d18c234f9ee9f4a575a67f4e20a032185",
+              0,
+              true,
+              1907,
+              "ef6b40f7d1aefc93e6627ea998fa64db8a763445e9f327571777b12c2a81f835",
+              null
+            ],
+            [
+              [
+                false,
+                true
+              ],
+              "9e535f385581de12814e4c0662cf4976948094cf390117a5b40d542c7e02a14c",
+              187,
+              false,
+              1891,
+              "ab03da1845542519dea9e696cccfd877367d141c68b1792282c0f93ae0f8ad8e",
+              null
+            ],
+            [
+              [
+                true,
+                false
+              ],
+              "6ec7b48aa3801177be320f6dc6bf9de0b83f489cb06e074ab1ecc7055858442d",
+              296,
+              false,
+              1890,
+              "d7e41a23cd4d05331aaebcc4316af45c148a9be7380e052a6969b55b1963b38d",
+              null
+            ],
+            [
+              [
+                true,
+                true
+              ],
+              "4a5bed0af893581a25cf335523f7419d2d9e3ac08a7fbfe17b2e8666fe06ed3f",
+              282,
+              false,
+              1860,
+              "44c28a8400e5d7282492d469519b98a6ec148ff7513d415fbf8568c77546e5b7",
+              null
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "columns": "bounds,expression_sha256,wrong,gate,ms,prompt_sha256,error",
+          "errors": 0,
+          "method": "canonical_1_2",
+          "missed": 0,
+          "rows": [
+            [
+              [
+                false,
+                false
+              ],
+              "bc842ff7b62f4e2cca79282ac69b438d299b79fd514cc1fd3ab4c824caa2f29e",
+              0,
+              true,
+              2844,
+              "f22c4805fb2294e42bfb97a8fd886c846f6de741712def93fa0fe9215c19f7b0",
+              null
+            ],
+            [
+              [
+                false,
+                true
+              ],
+              "24546ec956bed4ce6e115ecb393767f35770a8b77992fb69e2aba49830e7eb2c",
+              0,
+              true,
+              2812,
+              "7edcac86bf96e621cf6df83600decdac1c69ad57b3c48a831a1ec4d1906a0b6d",
+              null
+            ],
+            [
+              [
+                true,
+                false
+              ],
+              "79cd61b5f534f312f6ea8814af460ff9a4f979a987e3341715d8d717f12b1a3e",
+              0,
+              true,
+              2828,
+              "8640e13b256443738bd4feec041163c9d298c09caab36f11aac323ae911fd878",
+              null
+            ],
+            [
+              [
+                true,
+                true
+              ],
+              "06d4e68d1e078e16a832e660a5597e412f5b3391f6ebbbce28f072e41c7bfee0",
+              0,
+              true,
+              2781,
+              "8140a57788b5d7427053e8f22d229af649b0b65d8a7dd63b378485c0063079ae",
+              null
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "columns": "bounds,expression_sha256,wrong,gate,ms,prompt_sha256,error",
+          "errors": 0,
+          "method": "canonical_4_2",
+          "missed": 0,
+          "rows": [
+            [
+              [
+                false,
+                false
+              ],
+              "bc842ff7b62f4e2cca79282ac69b438d299b79fd514cc1fd3ab4c824caa2f29e",
+              0,
+              true,
+              1765,
+              "f22c4805fb2294e42bfb97a8fd886c846f6de741712def93fa0fe9215c19f7b0",
+              null
+            ],
+            [
+              [
+                false,
+                true
+              ],
+              "24546ec956bed4ce6e115ecb393767f35770a8b77992fb69e2aba49830e7eb2c",
+              0,
+              true,
+              1781,
+              "7edcac86bf96e621cf6df83600decdac1c69ad57b3c48a831a1ec4d1906a0b6d",
+              null
+            ],
+            [
+              [
+                true,
+                false
+              ],
+              "79cd61b5f534f312f6ea8814af460ff9a4f979a987e3341715d8d717f12b1a3e",
+              0,
+              true,
+              1750,
+              "8640e13b256443738bd4feec041163c9d298c09caab36f11aac323ae911fd878",
+              null
+            ],
+            [
+              [
+                true,
+                true
+              ],
+              "06d4e68d1e078e16a832e660a5597e412f5b3391f6ebbbce28f072e41c7bfee0",
+              0,
+              true,
+              1750,
+              "8140a57788b5d7427053e8f22d229af649b0b65d8a7dd63b378485c0063079ae",
+              null
+            ]
+          ],
+          "tested": 4
+        }
+      ]
+    }
+  ]
+}
