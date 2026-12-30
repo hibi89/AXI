@@ -1,0 +1,84 @@
+{
+  "commit": "aef44c747abc0b20de6ec8db0cfb7d59dad045c5",
+  "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/52712848718",
+  "jobs": [
+    {
+      "name": "compare (windows-2022)",
+      "id": 163139105422,
+      "conclusion": "success",
+      "observations": [
+        {
+          "calls": [
+            "REVIEW",
+            "REVIEW",
+            "HOLD",
+            "CHOOSE",
+            "HOLD",
+            "REVIEW",
+            "CHOOSE",
+            "REVIEW",
+            "HOLD",
+            "HOLD",
+            "NO_CHANGE"
+          ],
+          "example": {
+            "after": {
+              "count": 2,
+              "status": "OK",
+              "total_cents": 200
+            },
+            "before": {
+              "count": 1,
+              "status": "OK",
+              "total_cents": 100
+            },
+            "rows": 2
+          },
+          "method": "sample_cli",
+          "missed": 0,
+          "regression": 118,
+          "tested": 11
+        }
+      ]
+    },
+    {
+      "name": "compare (ubuntu-24.04)",
+      "id": 163139105968,
+      "conclusion": "success",
+      "observations": [
+        {
+          "calls": [
+            "REVIEW",
+            "REVIEW",
+            "HOLD",
+            "CHOOSE",
+            "HOLD",
+            "REVIEW",
+            "CHOOSE",
+            "REVIEW",
+            "HOLD",
+            "HOLD",
+            "NO_CHANGE"
+          ],
+          "example": {
+            "after": {
+              "count": 2,
+              "status": "OK",
+              "total_cents": 200
+            },
+            "before": {
+              "count": 1,
+              "status": "OK",
+              "total_cents": 100
+            },
+            "rows": 2
+          },
+          "method": "sample_cli",
+          "missed": 0,
+          "regression": 118,
+          "tested": 11
+        }
+      ]
+    }
+  ]
+}
