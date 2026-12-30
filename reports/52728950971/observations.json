@@ -1,0 +1,94 @@
+{
+  "commit": "b483338d645e2cfc06898d7522f69340043d2e87",
+  "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/52728950971",
+  "jobs": [
+    {
+      "name": "compare (windows-2022)",
+      "id": 163193272448,
+      "conclusion": "success",
+      "observations": [
+        {
+          "local_denials": 8,
+          "local_replay": 16,
+          "method": "portable_approval",
+          "missed": 0,
+          "rows": [
+            [
+              0,
+              "missing_workspace",
+              "missing_metadata",
+              "invalid_envelope",
+              "package_mismatch"
+            ],
+            [
+              1,
+              "missing_version",
+              "missing_metadata",
+              "invalid_envelope",
+              "package_mismatch"
+            ],
+            [
+              2,
+              "missing_version",
+              "missing_metadata",
+              "invalid_envelope",
+              "package_mismatch"
+            ],
+            [
+              3,
+              "missing_version",
+              "missing_metadata",
+              "invalid_envelope",
+              "package_mismatch"
+            ]
+          ],
+          "tested": 4
+        }
+      ]
+    },
+    {
+      "name": "compare (ubuntu-24.04)",
+      "id": 163193272744,
+      "conclusion": "success",
+      "observations": [
+        {
+          "local_denials": 8,
+          "local_replay": 16,
+          "method": "portable_approval",
+          "missed": 0,
+          "rows": [
+            [
+              0,
+              "missing_workspace",
+              "missing_metadata",
+              "invalid_envelope",
+              "package_mismatch"
+            ],
+            [
+              1,
+              "missing_version",
+              "missing_metadata",
+              "invalid_envelope",
+              "package_mismatch"
+            ],
+            [
+              2,
+              "missing_version",
+              "missing_metadata",
+              "invalid_envelope",
+              "package_mismatch"
+            ],
+            [
+              3,
+              "missing_version",
+              "missing_metadata",
+              "invalid_envelope",
+              "package_mismatch"
+            ]
+          ],
+          "tested": 4
+        }
+      ]
+    }
+  ]
+}
