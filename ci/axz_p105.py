@@ -17,7 +17,7 @@ def read(n):
 
 def paired(group,known,repeats=2):
     by = {x["method"]:x for x in group}
-    for trial in (0,1):
+    for trial in range(repeats):
         ids = None
         for mode in ("model","hybrid"):
             name = mode+str(trial)
