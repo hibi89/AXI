@@ -1,0 +1,58 @@
+{
+  "commit": "d8dd1c323381e9da34505622c7ed938efa2b7594",
+  "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/52709976741",
+  "jobs": [
+    {
+      "name": "compare (windows-2022)",
+      "id": 163129527588,
+      "conclusion": "success",
+      "observations": [
+        {
+          "cases": {
+            "approved": "COPY",
+            "cancel": "CANCELLED",
+            "damaged_content": "INVALID",
+            "damaged_spec": "INVALID",
+            "damaged_state": "INVALID",
+            "damaged_ticket": "INVALID",
+            "later_approve": "CONFLICT",
+            "later_cancel": "COPY",
+            "missing": "MISSING",
+            "open": "REVIEW",
+            "wrong_diff": "INVALID",
+            "wrong_review": "INVALID"
+          },
+          "method": "state_report",
+          "missed": 0,
+          "tested": 12
+        }
+      ]
+    },
+    {
+      "name": "compare (ubuntu-24.04)",
+      "id": 163129528203,
+      "conclusion": "success",
+      "observations": [
+        {
+          "cases": {
+            "approved": "COPY",
+            "cancel": "CANCELLED",
+            "damaged_content": "INVALID",
+            "damaged_spec": "INVALID",
+            "damaged_state": "INVALID",
+            "damaged_ticket": "INVALID",
+            "later_approve": "CONFLICT",
+            "later_cancel": "COPY",
+            "missing": "MISSING",
+            "open": "REVIEW",
+            "wrong_diff": "INVALID",
+            "wrong_review": "INVALID"
+          },
+          "method": "state_report",
+          "missed": 0,
+          "tested": 12
+        }
+      ]
+    }
+  ]
+}
