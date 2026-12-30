@@ -1,0 +1,140 @@
+{
+  "commit": "aedcc606db875e0cedb68d8764ceb34c195104a7",
+  "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/52709398669",
+  "jobs": [
+    {
+      "name": "compare (windows-2022)",
+      "id": 163127624884,
+      "conclusion": "success",
+      "observations": [
+        {
+          "method": "outbox",
+          "missed": 0,
+          "races": [
+            "COPY",
+            "CANCELLED",
+            "COPY"
+          ],
+          "tested": 11,
+          "trials": [
+            [
+              "approve",
+              0,
+              "REVIEW",
+              "COPY"
+            ],
+            [
+              "approve",
+              1,
+              "REVIEW",
+              "COPY"
+            ],
+            [
+              "approve",
+              2,
+              "REVIEW",
+              "COPY"
+            ],
+            [
+              "approve",
+              3,
+              "COPY",
+              "COPY"
+            ],
+            [
+              "cancel",
+              0,
+              "REVIEW",
+              "CANCELLED"
+            ],
+            [
+              "cancel",
+              1,
+              "REVIEW",
+              "CANCELLED"
+            ],
+            [
+              "cancel",
+              2,
+              "REVIEW",
+              "CANCELLED"
+            ],
+            [
+              "cancel",
+              3,
+              "CANCELLED",
+              "CANCELLED"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "compare (ubuntu-24.04)",
+      "id": 163127625366,
+      "conclusion": "success",
+      "observations": [
+        {
+          "method": "outbox",
+          "missed": 0,
+          "races": [
+            "COPY",
+            "CANCELLED",
+            "CANCELLED"
+          ],
+          "tested": 11,
+          "trials": [
+            [
+              "approve",
+              0,
+              "REVIEW",
+              "COPY"
+            ],
+            [
+              "approve",
+              1,
+              "REVIEW",
+              "COPY"
+            ],
+            [
+              "approve",
+              2,
+              "REVIEW",
+              "COPY"
+            ],
+            [
+              "approve",
+              3,
+              "COPY",
+              "COPY"
+            ],
+            [
+              "cancel",
+              0,
+              "REVIEW",
+              "CANCELLED"
+            ],
+            [
+              "cancel",
+              1,
+              "REVIEW",
+              "CANCELLED"
+            ],
+            [
+              "cancel",
+              2,
+              "REVIEW",
+              "CANCELLED"
+            ],
+            [
+              "cancel",
+              3,
+              "CANCELLED",
+              "CANCELLED"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}
