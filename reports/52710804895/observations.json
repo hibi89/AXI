@@ -1,0 +1,154 @@
+{
+  "commit": "9f555a57e4340c3e000044a691017508a9515689",
+  "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/52710804895",
+  "jobs": [
+    {
+      "name": "compare (ubuntu-24.04)",
+      "id": 163132265065,
+      "conclusion": "success",
+      "observations": [
+        {
+          "abstained": 36,
+          "actions": 9,
+          "correct": 40,
+          "counts": {
+            "CHOOSE->CHOOSE": 2,
+            "CHOOSE->HOLD": 2,
+            "HOLD->HOLD": 29,
+            "receipt->HOLD": 18,
+            "vendor_receipt->HOLD": 18,
+            "vendor_receipt->vendor_receipt": 9
+          },
+          "errors": [
+            [
+              "공급사가 다르면 전표 번호가 같아도 별건으로 잡아 주십시오.",
+              "vendor_receipt",
+              "HOLD"
+            ],
+            [
+              "공급사 구분 없이 전표 번호가 같으면 한 건으로 세 줘요",
+              "receipt",
+              "HOLD"
+            ],
+            [
+              "공급사마다 전표 번호가 겹칠 때 두 건으로 처리해",
+              "vendor_receipt",
+              "HOLD"
+            ]
+          ],
+          "method": "narrow",
+          "missed": 0,
+          "tested": 78
+        },
+        {
+          "abstained": 18,
+          "actions": 18,
+          "correct": 58,
+          "counts": {
+            "CHOOSE->CHOOSE": 2,
+            "CHOOSE->HOLD": 2,
+            "HOLD->HOLD": 29,
+            "receipt->HOLD": 9,
+            "receipt->receipt": 9,
+            "vendor_receipt->HOLD": 9,
+            "vendor_receipt->vendor_receipt": 18
+          },
+          "errors": [
+            [
+              "공급사마다 전표 번호가 겹칠 때 두 건으로 처리해",
+              "vendor_receipt",
+              "HOLD"
+            ],
+            [
+              "전표 번호만 같으면 공급사에 관계없이 하나로 처리해",
+              "receipt",
+              "HOLD"
+            ],
+            [
+              "공급사마다 증빙 번호가 겹칠 때 두 건으로 처리해",
+              "vendor_receipt",
+              "HOLD"
+            ]
+          ],
+          "method": "extended",
+          "missed": 0,
+          "tested": 78
+        }
+      ]
+    },
+    {
+      "name": "compare (windows-2022)",
+      "id": 163132266316,
+      "conclusion": "success",
+      "observations": [
+        {
+          "abstained": 36,
+          "actions": 9,
+          "correct": 40,
+          "counts": {
+            "CHOOSE->CHOOSE": 2,
+            "CHOOSE->HOLD": 2,
+            "HOLD->HOLD": 29,
+            "receipt->HOLD": 18,
+            "vendor_receipt->HOLD": 18,
+            "vendor_receipt->vendor_receipt": 9
+          },
+          "errors": [
+            [
+              "공급사가 다르면 전표 번호가 같아도 별건으로 잡아 주십시오.",
+              "vendor_receipt",
+              "HOLD"
+            ],
+            [
+              "공급사 구분 없이 전표 번호가 같으면 한 건으로 세 줘요",
+              "receipt",
+              "HOLD"
+            ],
+            [
+              "공급사마다 전표 번호가 겹칠 때 두 건으로 처리해",
+              "vendor_receipt",
+              "HOLD"
+            ]
+          ],
+          "method": "narrow",
+          "missed": 0,
+          "tested": 78
+        },
+        {
+          "abstained": 18,
+          "actions": 18,
+          "correct": 58,
+          "counts": {
+            "CHOOSE->CHOOSE": 2,
+            "CHOOSE->HOLD": 2,
+            "HOLD->HOLD": 29,
+            "receipt->HOLD": 9,
+            "receipt->receipt": 9,
+            "vendor_receipt->HOLD": 9,
+            "vendor_receipt->vendor_receipt": 18
+          },
+          "errors": [
+            [
+              "공급사마다 전표 번호가 겹칠 때 두 건으로 처리해",
+              "vendor_receipt",
+              "HOLD"
+            ],
+            [
+              "전표 번호만 같으면 공급사에 관계없이 하나로 처리해",
+              "receipt",
+              "HOLD"
+            ],
+            [
+              "공급사마다 증빙 번호가 겹칠 때 두 건으로 처리해",
+              "vendor_receipt",
+              "HOLD"
+            ]
+          ],
+          "method": "extended",
+          "missed": 0,
+          "tested": 78
+        }
+      ]
+    }
+  ]
+}
