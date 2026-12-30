@@ -1,0 +1,248 @@
+{
+  "commit": "69d607c19864072b0b11dd63f62e55f2375122ca",
+  "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/52717069577",
+  "jobs": [
+    {
+      "name": "compare (ubuntu-24.04)",
+      "id": 163153266933,
+      "conclusion": "success",
+      "observations": [
+        {
+          "bytes": 590,
+          "median_us": {
+            "buffered": 31,
+            "whole": 27.5
+          },
+          "method": "package_0",
+          "missed": 0,
+          "revoked": "inactive_version",
+          "selected": 56,
+          "tested": 600,
+          "trials": {
+            "buffered": [
+              33,
+              31,
+              31,
+              31,
+              31,
+              44,
+              31,
+              31,
+              31,
+              33
+            ],
+            "whole": [
+              29,
+              28,
+              27,
+              27,
+              27,
+              28,
+              28,
+              27,
+              27,
+              28
+            ]
+          }
+        },
+        {
+          "bytes": 599,
+          "median_us": {
+            "buffered": 31,
+            "whole": 28
+          },
+          "method": "package_1",
+          "missed": 0,
+          "revoked": "inactive_version",
+          "selected": 65,
+          "tested": 600,
+          "trials": {
+            "buffered": [
+              32,
+              31,
+              31,
+              31,
+              31,
+              31,
+              32,
+              31,
+              31,
+              31
+            ],
+            "whole": [
+              28,
+              28,
+              27,
+              27,
+              27,
+              28,
+              28,
+              29,
+              28,
+              27
+            ]
+          }
+        },
+        {
+          "bytes": 299,
+          "median_us": {
+            "buffered": 30,
+            "whole": 27
+          },
+          "method": "package_2",
+          "missed": 0,
+          "revoked": "inactive_version",
+          "selected": 27,
+          "tested": 600,
+          "trials": {
+            "buffered": [
+              32,
+              31,
+              30,
+              30,
+              30,
+              31,
+              30,
+              30,
+              30,
+              30
+            ],
+            "whole": [
+              29,
+              27,
+              27,
+              28,
+              27,
+              28,
+              26,
+              27,
+              27,
+              27
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "compare (windows-2022)",
+      "id": 163153267294,
+      "conclusion": "success",
+      "observations": [
+        {
+          "bytes": 590,
+          "median_us": {
+            "buffered": 165,
+            "whole": 153.5
+          },
+          "method": "package_0",
+          "missed": 0,
+          "revoked": "inactive_version",
+          "selected": 56,
+          "tested": 600,
+          "trials": {
+            "buffered": [
+              168,
+              176,
+              169,
+              165,
+              165,
+              165,
+              164,
+              164,
+              162,
+              164
+            ],
+            "whole": [
+              158,
+              154,
+              153,
+              152,
+              155,
+              152,
+              159,
+              162,
+              150,
+              151
+            ]
+          }
+        },
+        {
+          "bytes": 599,
+          "median_us": {
+            "buffered": 162,
+            "whole": 150
+          },
+          "method": "package_1",
+          "missed": 0,
+          "revoked": "inactive_version",
+          "selected": 65,
+          "tested": 600,
+          "trials": {
+            "buffered": [
+              163,
+              161,
+              163,
+              163,
+              167,
+              161,
+              165,
+              161,
+              161,
+              160
+            ],
+            "whole": [
+              171,
+              155,
+              150,
+              150,
+              150,
+              150,
+              150,
+              150,
+              152,
+              152
+            ]
+          }
+        },
+        {
+          "bytes": 299,
+          "median_us": {
+            "buffered": 163,
+            "whole": 152
+          },
+          "method": "package_2",
+          "missed": 0,
+          "revoked": "inactive_version",
+          "selected": 27,
+          "tested": 600,
+          "trials": {
+            "buffered": [
+              165,
+              163,
+              163,
+              162,
+              163,
+              166,
+              168,
+              163,
+              165,
+              161
+            ],
+            "whole": [
+              158,
+              151,
+              153,
+              156,
+              152,
+              152,
+              152,
+              152,
+              150,
+              152
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
