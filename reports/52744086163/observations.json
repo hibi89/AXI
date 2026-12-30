@@ -1,0 +1,246 @@
+{
+  "commit": "e24276a4f5799492df373ecacb10efdcd098a596",
+  "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/52744086163",
+  "jobs": [
+    {
+      "name": "compare (ubuntu-24.04)",
+      "id": 163244322214,
+      "conclusion": "success",
+      "observations": [
+        {
+          "allowed": [],
+          "changes": [
+            {
+              "after": "41c1eb4f84b21591e450dae370047df35a5adfc0cbcfa87a725bdeaf2cec7e0f",
+              "before": "5f6193824cfa9f85451a75b1275b2fb9ddc85983a34c3c68e35bea58bdb31dd7",
+              "file": "settle.py",
+              "lines": [
+                8
+              ],
+              "patch": "--- a/settle.py\n+++ b/settle.py\n@@ -5,7 +5,7 @@\n     amounts = {}\n     with path.open(encoding=\"utf8\", newline=\"\") as stream:\n         for row in csv.DictReader(stream):\n-            key = row[\"receipt\"]\n+            key = (row[\"vendor\"], row[\"receipt\"])\n             amount = int(row[\"cents\"])\n             if amounts.setdefault(key, amount) != amount:\n                 return [\"HOLD\", None, None]\n",
+              "requirement": "P04",
+              "requirements": [
+                "R1",
+                "R2",
+                "R3"
+              ]
+            },
+            {
+              "after": "9981fac5571a272ca78a032c0820de4e8fdbc976c9261dbffc68c2142d24988c",
+              "before": "6afd9c1cbf495f9221fe5f9d03d4f0e962babd83fd293c696e69686510611a63",
+              "file": "policy.txt",
+              "lines": [
+                1
+              ],
+              "patch": "--- a/policy.txt\n+++ b/policy.txt\n@@ -1 +1 @@\n-receipt\n+vendor_receipt\n",
+              "requirement": "P04",
+              "requirements": [
+                "R1",
+                "R2",
+                "R3"
+              ]
+            }
+          ],
+          "delta": [
+            "changes",
+            "decision",
+            "identity",
+            "request",
+            "requirements",
+            "review"
+          ],
+          "example": {
+            "receipt": 150,
+            "vendor_receipt": 250
+          },
+          "method": "A",
+          "missed": 0,
+          "requirements": {
+            "R1": {
+              "file": "settle.py",
+              "goal": "deduplicate",
+              "identity": "vendor_receipt"
+            },
+            "R2": {
+              "amount": "cents",
+              "conflict": "hold"
+            },
+            "R3": {
+              "output": "review_patch"
+            }
+          },
+          "tested": 14
+        },
+        {
+          "allowed": [],
+          "changes": [
+            {
+              "after": "86b0e6bb6b553b2dbb928b1229a08376e726f17cc52e74c6125529da0a336cc5",
+              "before": "e093313d701b07842e18fd2209e129efb7cc767110649192ff60678c9518e290",
+              "file": "lib/reconcile.py",
+              "lines": [
+                7
+              ],
+              "patch": "--- a/lib/reconcile.py\n+++ b/lib/reconcile.py\n@@ -4,7 +4,7 @@\n def reconcile(items):\n     seen = {}\n     for item in items:\n-        reference = item[\"ref\"]\n+        reference = (item[\"shop\"], item[\"ref\"])\n         if reference in seen and seen[reference] != item[\"minor\"]:\n             return [\"HOLD\", None, None]\n         seen[reference] = item[\"minor\"]\n",
+              "requirement": "P04",
+              "requirements": [
+                "R1",
+                "R2",
+                "R3"
+              ]
+            }
+          ],
+          "delta": [
+            "changes",
+            "decision",
+            "identity",
+            "request",
+            "requirements",
+            "review"
+          ],
+          "example": {
+            "receipt": 150,
+            "vendor_receipt": 250
+          },
+          "method": "B",
+          "missed": 0,
+          "requirements": {
+            "R1": {
+              "file": "lib/reconcile.py",
+              "goal": "deduplicate",
+              "identity": "vendor_receipt"
+            },
+            "R2": {
+              "amount": "cents",
+              "conflict": "hold"
+            },
+            "R3": {
+              "output": "review_patch"
+            }
+          },
+          "tested": 14
+        }
+      ]
+    },
+    {
+      "name": "compare (windows-2022)",
+      "id": 163244322923,
+      "conclusion": "success",
+      "observations": [
+        {
+          "allowed": [],
+          "changes": [
+            {
+              "after": "41c1eb4f84b21591e450dae370047df35a5adfc0cbcfa87a725bdeaf2cec7e0f",
+              "before": "5f6193824cfa9f85451a75b1275b2fb9ddc85983a34c3c68e35bea58bdb31dd7",
+              "file": "settle.py",
+              "lines": [
+                8
+              ],
+              "patch": "--- a/settle.py\n+++ b/settle.py\n@@ -5,7 +5,7 @@\n     amounts = {}\n     with path.open(encoding=\"utf8\", newline=\"\") as stream:\n         for row in csv.DictReader(stream):\n-            key = row[\"receipt\"]\n+            key = (row[\"vendor\"], row[\"receipt\"])\n             amount = int(row[\"cents\"])\n             if amounts.setdefault(key, amount) != amount:\n                 return [\"HOLD\", None, None]\n",
+              "requirement": "P04",
+              "requirements": [
+                "R1",
+                "R2",
+                "R3"
+              ]
+            },
+            {
+              "after": "9981fac5571a272ca78a032c0820de4e8fdbc976c9261dbffc68c2142d24988c",
+              "before": "6afd9c1cbf495f9221fe5f9d03d4f0e962babd83fd293c696e69686510611a63",
+              "file": "policy.txt",
+              "lines": [
+                1
+              ],
+              "patch": "--- a/policy.txt\n+++ b/policy.txt\n@@ -1 +1 @@\n-receipt\n+vendor_receipt\n",
+              "requirement": "P04",
+              "requirements": [
+                "R1",
+                "R2",
+                "R3"
+              ]
+            }
+          ],
+          "delta": [
+            "changes",
+            "decision",
+            "identity",
+            "request",
+            "requirements",
+            "review"
+          ],
+          "example": {
+            "receipt": 150,
+            "vendor_receipt": 250
+          },
+          "method": "A",
+          "missed": 0,
+          "requirements": {
+            "R1": {
+              "file": "settle.py",
+              "goal": "deduplicate",
+              "identity": "vendor_receipt"
+            },
+            "R2": {
+              "amount": "cents",
+              "conflict": "hold"
+            },
+            "R3": {
+              "output": "review_patch"
+            }
+          },
+          "tested": 14
+        },
+        {
+          "allowed": [],
+          "changes": [
+            {
+              "after": "86b0e6bb6b553b2dbb928b1229a08376e726f17cc52e74c6125529da0a336cc5",
+              "before": "e093313d701b07842e18fd2209e129efb7cc767110649192ff60678c9518e290",
+              "file": "lib/reconcile.py",
+              "lines": [
+                7
+              ],
+              "patch": "--- a/lib/reconcile.py\n+++ b/lib/reconcile.py\n@@ -4,7 +4,7 @@\n def reconcile(items):\n     seen = {}\n     for item in items:\n-        reference = item[\"ref\"]\n+        reference = (item[\"shop\"], item[\"ref\"])\n         if reference in seen and seen[reference] != item[\"minor\"]:\n             return [\"HOLD\", None, None]\n         seen[reference] = item[\"minor\"]\n",
+              "requirement": "P04",
+              "requirements": [
+                "R1",
+                "R2",
+                "R3"
+              ]
+            }
+          ],
+          "delta": [
+            "changes",
+            "decision",
+            "identity",
+            "request",
+            "requirements",
+            "review"
+          ],
+          "example": {
+            "receipt": 150,
+            "vendor_receipt": 250
+          },
+          "method": "B",
+          "missed": 0,
+          "requirements": {
+            "R1": {
+              "file": "lib/reconcile.py",
+              "goal": "deduplicate",
+              "identity": "vendor_receipt"
+            },
+            "R2": {
+              "amount": "cents",
+              "conflict": "hold"
+            },
+            "R3": {
+              "output": "review_patch"
+            }
+          },
+          "tested": 14
+        }
+      ]
+    }
+  ]
+}
