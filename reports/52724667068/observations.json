@@ -1,0 +1,996 @@
+{
+  "commit": "e8602e6407903aa55303ee7871dcdd09f6beb155",
+  "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/52724667068",
+  "jobs": [
+    {
+      "name": "compare (ubuntu-24.04)",
+      "id": 163178843504,
+      "conclusion": "success",
+      "observations": [
+        {
+          "method": "adapter",
+          "missed": 0,
+          "tested": 13
+        },
+        {
+          "binary": "716803084e565fe779bc2d01ea576c418be141f8fabac97509bc6d7c3cd786b2",
+          "context": 1024,
+          "limit": 96,
+          "method": "manifest",
+          "missed": 0,
+          "oracle": "154cbfe1ead0957964f934c105b6e991dff7180288b445f61aece47a4eaae54c",
+          "order": 7601,
+          "requests": "8b5499ee30476ff356a9fd23eb5c957dc4eeef52fe47aaedf1904880ac5361e4",
+          "seed": 42,
+          "start_ms": 516,
+          "tested": 0,
+          "weights": "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031"
+        },
+        {
+          "by_split": {
+            "development": [
+              0,
+              10
+            ],
+            "public_regression": [
+              0,
+              10
+            ],
+            "validation": [
+              0,
+              10
+            ]
+          },
+          "calls": 30,
+          "cut": 0,
+          "failure": {
+            "invalid": 15,
+            "semantic": 15
+          },
+          "incomplete": 0,
+          "method": "raw",
+          "missed": 30,
+          "output": 478,
+          "probes": [
+            11,
+            71
+          ],
+          "prompt": 5168,
+          "routes": {
+            "model": 30
+          },
+          "status": {
+            "FAILED": 30
+          },
+          "tested": 30,
+          "wall_ms": 46266.87
+        },
+        {
+          "columns": "id,status,passed,total,calls,ms,candidate_sha256,first_error",
+          "method": "raw_details",
+          "missed": 10,
+          "rows": [
+            [
+              "page-window",
+              "FAILED",
+              0,
+              3,
+              1,
+              1833.93,
+              "d1cd802547482cebee4ec91a3afda0fc6e3918bc1505f61aeb397aa3dd7d1628",
+              [
+                [
+                  0,
+                  "mismatch"
+                ]
+              ]
+            ],
+            [
+              "retry-delay",
+              "FAILED",
+              0,
+              2,
+              1,
+              1387.98,
+              "36586e214652e84ea853b1cc672c3f16844f75d4c6037b803c76411229ff4d70",
+              [
+                [
+                  0,
+                  "mismatch"
+                ]
+              ]
+            ],
+            [
+              "batch-chunks",
+              "FAILED",
+              1,
+              2,
+              1,
+              1521.68,
+              "a84e69ffffb6cf9b3c6b30d28744a72bbb8b74f4697540e614ff107243458299",
+              [
+                [
+                  0,
+                  "mismatch"
+                ]
+              ]
+            ],
+            [
+              "shipment-order",
+              "FAILED",
+              0,
+              2,
+              1,
+              1199.83,
+              null,
+              [
+                "ValueError"
+              ]
+            ],
+            [
+              "median-latency",
+              "FAILED",
+              1,
+              3,
+              1,
+              1169.4,
+              "ad8039fd87075ddcfe82852c0f217bc6b5725c796c28c1e4a47a303dd9971111",
+              [
+                [
+                  0,
+                  "mismatch"
+                ]
+              ]
+            ],
+            [
+              "backlog-drain",
+              "FAILED",
+              2,
+              3,
+              1,
+              1573.45,
+              "68811bce291cbd889fbb4cbc754ed0de38e79eef3499486a11647f1c78ebc6c3",
+              [
+                [
+                  0,
+                  "mismatch"
+                ]
+              ]
+            ],
+            [
+              "slug-prefix",
+              "FAILED",
+              0,
+              2,
+              1,
+              1541.37,
+              null,
+              [
+                "ValueError"
+              ]
+            ],
+            [
+              "unicode-label",
+              "FAILED",
+              0,
+              2,
+              1,
+              1361.09,
+              null,
+              [
+                "ValueError"
+              ]
+            ],
+            [
+              "journal-balance",
+              "FAILED",
+              0,
+              3,
+              1,
+              2042.48,
+              null,
+              [
+                "ValueError"
+              ]
+            ],
+            [
+              "inventory-transfer",
+              "FAILED",
+              1,
+              3,
+              1,
+              1660.62,
+              "3daf4b5dcd9fc42cff76561bf8f0b9b4748507e9ae900893f251078957e66990",
+              [
+                [
+                  1,
+                  "mismatch"
+                ]
+              ]
+            ]
+          ],
+          "tested": 10
+        },
+        {
+          "columns": "id,status,passed,total,calls,ms,candidate_sha256,first_error",
+          "method": "raw_details",
+          "missed": 10,
+          "rows": [
+            [
+              "schema-rename",
+              "FAILED",
+              1,
+              3,
+              1,
+              1286.92,
+              "f2953d2931e36d0c55640f51865f8394ebe52194765d04e521017232558f871c",
+              [
+                [
+                  0,
+                  "mismatch"
+                ]
+              ]
+            ],
+            [
+              "http-cache",
+              "FAILED",
+              1,
+              3,
+              1,
+              1298.96,
+              "16fa7189ae8d1cb198f66c1fe7f8a4844b0abab43b1e97a3991ead81606df562",
+              [
+                [
+                  1,
+                  "mismatch"
+                ]
+              ]
+            ],
+            [
+              "rate-window",
+              "FAILED",
+              0,
+              2,
+              1,
+              1439.97,
+              null,
+              [
+                "ValueError"
+              ]
+            ],
+            [
+              "reconciliation",
+              "FAILED",
+              0,
+              2,
+              1,
+              2223.8,
+              null,
+              [
+                "ValueError"
+              ]
+            ],
+            [
+              "orphan-check",
+              "FAILED",
+              0,
+              2,
+              1,
+              1286.03,
+              "f185bca58ca4877b4102869aa4ca468ff2f25e43e54b25601f0f407ba6573019",
+              [
+                [
+                  0,
+                  "mismatch"
+                ]
+              ]
+            ],
+            [
+              "delivery-days",
+              "FAILED",
+              0,
+              3,
+              1,
+              1841.34,
+              null,
+              [
+                "ValueError"
+              ]
+            ],
+            [
+              "queue-head",
+              "FAILED",
+              1,
+              2,
+              1,
+              1253.29,
+              "509ea2073d6e223d53e84389032b5b333a15ca9b84783d6a2ee3af44fb64c852",
+              [
+                [
+                  0,
+                  "mismatch"
+                ]
+              ]
+            ],
+            [
+              "idempotency",
+              "FAILED",
+              0,
+              3,
+              1,
+              1656.48,
+              "0630c53f32f4875279d4e7648256ee0fcc2ae1a52d2e3a2f708862366a1e1fc3",
+              [
+                [
+                  0,
+                  "KeyError"
+                ]
+              ]
+            ],
+            [
+              "availability",
+              "FAILED",
+              0,
+              2,
+              1,
+              1237.03,
+              null,
+              [
+                "SyntaxError"
+              ]
+            ],
+            [
+              "event-gap",
+              "FAILED",
+              1,
+              2,
+              1,
+              1684.95,
+              "d7ffabeed77d7c1dbb0de57ef3134cc295ca80c04736985768581f96fc5a5cfc",
+              [
+                [
+                  1,
+                  "ValueError"
+                ]
+              ]
+            ]
+          ],
+          "tested": 10
+        },
+        {
+          "columns": "id,status,passed,total,calls,ms,candidate_sha256,first_error",
+          "method": "raw_details",
+          "missed": 10,
+          "rows": [
+            [
+              "retention",
+              "FAILED",
+              0,
+              2,
+              1,
+              1570.7,
+              null,
+              [
+                "ValueError"
+              ]
+            ],
+            [
+              "interval-collision",
+              "FAILED",
+              0,
+              2,
+              1,
+              1773.25,
+              null,
+              [
+                "ValueError"
+              ]
+            ],
+            [
+              "delivery-route",
+              "FAILED",
+              0,
+              2,
+              1,
+              1639.57,
+              null,
+              [
+                "ValueError"
+              ]
+            ],
+            [
+              "bucket-count",
+              "FAILED",
+              0,
+              2,
+              1,
+              1304.69,
+              null,
+              [
+                "ValueError"
+              ]
+            ],
+            [
+              "tenant-join",
+              "FAILED",
+              0,
+              2,
+              1,
+              1724.99,
+              null,
+              [
+                "ValueError"
+              ]
+            ],
+            [
+              "weighted-average",
+              "FAILED",
+              1,
+              2,
+              1,
+              1161.83,
+              "f2953d2931e36d0c55640f51865f8394ebe52194765d04e521017232558f871c",
+              [
+                [
+                  0,
+                  "mismatch"
+                ]
+              ]
+            ],
+            [
+              "currency-round",
+              "FAILED",
+              0,
+              3,
+              1,
+              1778.23,
+              null,
+              [
+                "ValueError"
+              ]
+            ],
+            [
+              "public-view",
+              "FAILED",
+              0,
+              2,
+              1,
+              1257.59,
+              "94c5ab3d8577950a90fa8047cae3f9affd090b949219812459687692118998dd",
+              [
+                [
+                  0,
+                  "mismatch"
+                ]
+              ]
+            ],
+            [
+              "stable-rank",
+              "FAILED",
+              0,
+              2,
+              1,
+              1645.57,
+              null,
+              [
+                "ValueError"
+              ]
+            ],
+            [
+              "feature-rollout",
+              "FAILED",
+              1,
+              3,
+              1,
+              1909.85,
+              "3ec85a4decc4313a0cb8732ccefd4b1fae8d89a94fa803e9be476032260e7250",
+              [
+                [
+                  0,
+                  "mismatch"
+                ]
+              ]
+            ]
+          ],
+          "tested": 10
+        },
+        {
+          "by_split": {
+            "development": [
+              0,
+              10
+            ],
+            "public_regression": [
+              0,
+              10
+            ],
+            "validation": [
+              1,
+              10
+            ]
+          },
+          "calls": 0,
+          "cut": 0,
+          "failure": {
+            "invalid": 12,
+            "semantic": 17
+          },
+          "incomplete": 0,
+          "method": "after",
+          "missed": 29,
+          "output": 0,
+          "probes": [
+            15,
+            71
+          ],
+          "prompt": 0,
+          "routes": {
+            "model": 30
+          },
+          "status": {
+            "FAILED": 29,
+            "PASS": 1
+          },
+          "tested": 30,
+          "wall_ms": 15.74
+        },
+        {
+          "columns": "id,status,passed,total,calls,ms,candidate_sha256,first_error",
+          "method": "after_details",
+          "missed": 10,
+          "rows": [
+            [
+              "page-window",
+              "FAILED",
+              0,
+              3,
+              0,
+              0,
+              "d1cd802547482cebee4ec91a3afda0fc6e3918bc1505f61aeb397aa3dd7d1628",
+              [
+                [
+                  0,
+                  "mismatch"
+                ]
+              ]
+            ],
+            [
+              "retry-delay",
+              "FAILED",
+              0,
+              2,
+              0,
+              0,
+              "36586e214652e84ea853b1cc672c3f16844f75d4c6037b803c76411229ff4d70",
+              [
+                [
+                  0,
+                  "mismatch"
+                ]
+              ]
+            ],
+            [
+              "batch-chunks",
+              "FAILED",
+              1,
+              2,
+              0,
+              0,
+              "a84e69ffffb6cf9b3c6b30d28744a72bbb8b74f4697540e614ff107243458299",
+              [
+                [
+                  0,
+                  "mismatch"
+                ]
+              ]
+            ],
+            [
+              "shipment-order",
+              "FAILED",
+              0,
+              2,
+              0,
+              0.52,
+              null,
+              [
+                "ValueError"
+              ]
+            ],
+            [
+              "median-latency",
+              "FAILED",
+              1,
+              3,
+              0,
+              0,
+              "ad8039fd87075ddcfe82852c0f217bc6b5725c796c28c1e4a47a303dd9971111",
+              [
+                [
+                  0,
+                  "mismatch"
+                ]
+              ]
+            ],
+            [
+              "backlog-drain",
+              "FAILED",
+              2,
+              3,
+              0,
+              0,
+              "68811bce291cbd889fbb4cbc754ed0de38e79eef3499486a11647f1c78ebc6c3",
+              [
+                [
+                  0,
+                  "mismatch"
+                ]
+              ]
+            ],
+            [
+              "slug-prefix",
+              "FAILED",
+              0,
+              2,
+              0,
+              1.21,
+              null,
+              [
+                "ValueError"
+              ]
+            ],
+            [
+              "unicode-label",
+              "FAILED",
+              1,
+              2,
+              0,
+              2.23,
+              "7d0a2d6726844f4bc456e9a1b2cf615760f49f503f390e79915307053d9f1404",
+              [
+                [
+                  0,
+                  "mismatch"
+                ]
+              ]
+            ],
+            [
+              "journal-balance",
+              "FAILED",
+              0,
+              3,
+              0,
+              0.82,
+              null,
+              [
+                "ValueError"
+              ]
+            ],
+            [
+              "inventory-transfer",
+              "FAILED",
+              1,
+              3,
+              0,
+              0,
+              "3daf4b5dcd9fc42cff76561bf8f0b9b4748507e9ae900893f251078957e66990",
+              [
+                [
+                  1,
+                  "mismatch"
+                ]
+              ]
+            ]
+          ],
+          "tested": 10
+        },
+        {
+          "columns": "id,status,passed,total,calls,ms,candidate_sha256,first_error",
+          "method": "after_details",
+          "missed": 9,
+          "rows": [
+            [
+              "schema-rename",
+              "FAILED",
+              1,
+              3,
+              0,
+              0,
+              "f2953d2931e36d0c55640f51865f8394ebe52194765d04e521017232558f871c",
+              [
+                [
+                  0,
+                  "mismatch"
+                ]
+              ]
+            ],
+            [
+              "http-cache",
+              "FAILED",
+              1,
+              3,
+              0,
+              0,
+              "16fa7189ae8d1cb198f66c1fe7f8a4844b0abab43b1e97a3991ead81606df562",
+              [
+                [
+                  1,
+                  "mismatch"
+                ]
+              ]
+            ],
+            [
+              "rate-window",
+              "PASS",
+              2,
+              2,
+              0,
+              1.37,
+              "24546ec956bed4ce6e115ecb393767f35770a8b77992fb69e2aba49830e7eb2c",
+              []
+            ],
+            [
+              "reconciliation",
+              "FAILED",
+              0,
+              2,
+              0,
+              0.94,
+              null,
+              [
+                "ValueError"
+              ]
+            ],
+            [
+              "orphan-check",
+              "FAILED",
+              0,
+              2,
+              0,
+              0,
+              "f185bca58ca4877b4102869aa4ca468ff2f25e43e54b25601f0f407ba6573019",
+              [
+                [
+                  0,
+                  "mismatch"
+                ]
+              ]
+            ],
+            [
+              "delivery-days",
+              "FAILED",
+              1,
+              3,
+              0,
+              3.67,
+              "36ee0d66f48c9e991494e4a61e59ace1c0cab8857ded15c251520bad4d676242",
+              [
+                [
+                  0,
+                  "mismatch"
+                ]
+              ]
+            ],
+            [
+              "queue-head",
+              "FAILED",
+              1,
+              2,
+              0,
+              0,
+              "509ea2073d6e223d53e84389032b5b333a15ca9b84783d6a2ee3af44fb64c852",
+              [
+                [
+                  0,
+                  "mismatch"
+                ]
+              ]
+            ],
+            [
+              "idempotency",
+              "FAILED",
+              0,
+              3,
+              0,
+              0,
+              "0630c53f32f4875279d4e7648256ee0fcc2ae1a52d2e3a2f708862366a1e1fc3",
+              [
+                [
+                  0,
+                  "KeyError"
+                ]
+              ]
+            ],
+            [
+              "availability",
+              "FAILED",
+              0,
+              2,
+              0,
+              0.11,
+              null,
+              [
+                "SyntaxError"
+              ]
+            ],
+            [
+              "event-gap",
+              "FAILED",
+              1,
+              2,
+              0,
+              0,
+              "d7ffabeed77d7c1dbb0de57ef3134cc295ca80c04736985768581f96fc5a5cfc",
+              [
+                [
+                  1,
+                  "ValueError"
+                ]
+              ]
+            ]
+          ],
+          "tested": 10
+        },
+        {
+          "columns": "id,status,passed,total,calls,ms,candidate_sha256,first_error",
+          "method": "after_details",
+          "missed": 10,
+          "rows": [
+            [
+              "retention",
+              "FAILED",
+              0,
+              2,
+              0,
+              0.55,
+              null,
+              [
+                "ValueError"
+              ]
+            ],
+            [
+              "interval-collision",
+              "FAILED",
+              0,
+              2,
+              0,
+              0.7,
+              null,
+              [
+                "ValueError"
+              ]
+            ],
+            [
+              "delivery-route",
+              "FAILED",
+              0,
+              2,
+              0,
+              0.61,
+              null,
+              [
+                "ValueError"
+              ]
+            ],
+            [
+              "bucket-count",
+              "FAILED",
+              0,
+              2,
+              0,
+              0.94,
+              null,
+              [
+                "ValueError"
+              ]
+            ],
+            [
+              "tenant-join",
+              "FAILED",
+              0,
+              2,
+              0,
+              0.54,
+              null,
+              [
+                "ValueError"
+              ]
+            ],
+            [
+              "weighted-average",
+              "FAILED",
+              1,
+              2,
+              0,
+              0,
+              "f2953d2931e36d0c55640f51865f8394ebe52194765d04e521017232558f871c",
+              [
+                [
+                  0,
+                  "mismatch"
+                ]
+              ]
+            ],
+            [
+              "currency-round",
+              "FAILED",
+              0,
+              3,
+              0,
+              0.79,
+              null,
+              [
+                "ValueError"
+              ]
+            ],
+            [
+              "public-view",
+              "FAILED",
+              0,
+              2,
+              0,
+              0,
+              "94c5ab3d8577950a90fa8047cae3f9affd090b949219812459687692118998dd",
+              [
+                [
+                  0,
+                  "mismatch"
+                ]
+              ]
+            ],
+            [
+              "stable-rank",
+              "FAILED",
+              0,
+              2,
+              0,
+              0.73,
+              null,
+              [
+                "ValueError"
+              ]
+            ],
+            [
+              "feature-rollout",
+              "FAILED",
+              1,
+              3,
+              0,
+              0,
+              "3ec85a4decc4313a0cb8732ccefd4b1fae8d89a94fa803e9be476032260e7250",
+              [
+                [
+                  0,
+                  "mismatch"
+                ]
+              ]
+            ]
+          ],
+          "tested": 10
+        },
+        {
+          "method": "server",
+          "missed": 0,
+          "peak_kib": 813348,
+          "tested": 0
+        }
+      ]
+    },
+    {
+      "name": "compare (windows-2022)",
+      "id": 163178843850,
+      "conclusion": "success",
+      "observations": [
+        {
+          "method": "adapter",
+          "missed": 0,
+          "tested": 13
+        },
+        {
+          "method": "windows_not_run",
+          "missed": 0,
+          "tested": 0
+        }
+      ]
+    }
+  ]
+}
