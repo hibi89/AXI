@@ -1,0 +1,106 @@
+{
+  "commit": "cbf64ee69113752c9e05b24947f2a9afb9637826",
+  "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/52709115027",
+  "jobs": [
+    {
+      "name": "compare (windows-2022)",
+      "id": 163126701698,
+      "conclusion": "success",
+      "observations": [
+        {
+          "control": 64,
+          "failed_before": 64,
+          "method": "fixed_replay",
+          "missed": 0,
+          "outputs": "cbf2a4fdb14e1b8adae47736656e003139feb54ea7e63347d7208f742cbd79f3",
+          "review": "a2e5d1da4c4be536a4ed92e792fc68709519f9e46a3ab0b4c9c503d8c6d361a2",
+          "tested": 128,
+          "witness": [
+            [
+              {
+                "금액": 32840,
+                "업체": "가",
+                "증빙": "2"
+              },
+              {
+                "금액": 32840,
+                "업체": "가",
+                "증빙": "2"
+              },
+              {
+                "금액": -32840,
+                "업체": "나",
+                "증빙": "2"
+              },
+              {
+                "금액": 0,
+                "업체": "가",
+                "증빙": "별도"
+              }
+            ],
+            [
+              "HOLD",
+              null,
+              null
+            ],
+            [
+              "OK",
+              0,
+              3
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "compare (ubuntu-24.04)",
+      "id": 163126702068,
+      "conclusion": "success",
+      "observations": [
+        {
+          "control": 64,
+          "failed_before": 64,
+          "method": "fixed_replay",
+          "missed": 0,
+          "outputs": "cbf2a4fdb14e1b8adae47736656e003139feb54ea7e63347d7208f742cbd79f3",
+          "review": "a2e5d1da4c4be536a4ed92e792fc68709519f9e46a3ab0b4c9c503d8c6d361a2",
+          "tested": 128,
+          "witness": [
+            [
+              {
+                "금액": 32840,
+                "업체": "가",
+                "증빙": "2"
+              },
+              {
+                "금액": 32840,
+                "업체": "가",
+                "증빙": "2"
+              },
+              {
+                "금액": -32840,
+                "업체": "나",
+                "증빙": "2"
+              },
+              {
+                "금액": 0,
+                "업체": "가",
+                "증빙": "별도"
+              }
+            ],
+            [
+              "HOLD",
+              null,
+              null
+            ],
+            [
+              "OK",
+              0,
+              3
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}
