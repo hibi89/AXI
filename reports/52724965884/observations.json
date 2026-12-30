@@ -1,0 +1,305 @@
+{
+  "commit": "f6feeff318c9dd60d343a83f3083fd991ecf7342",
+  "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/52724965884",
+  "jobs": [
+    {
+      "name": "compare (ubuntu-24.04)",
+      "id": 163179854571,
+      "conclusion": "success",
+      "observations": [
+        {
+          "method": "two_answers",
+          "missed": 0,
+          "probes_total": 4764,
+          "rows": [
+            [
+              397,
+              0,
+              "f1a24c223988b409e479488f79c643dab6bda997ea56bad69a5e959e6310ad8e"
+            ],
+            [
+              397,
+              0,
+              "6d302ed30d76d19576ff923d8c6e215c6a10e54be97ea1912ec094a5b8e881b8"
+            ],
+            [
+              397,
+              0,
+              "c9505debf92978d121a28420da30372b3a1a0eb65f551c69a0cc3fcd8066097c"
+            ],
+            [
+              397,
+              0,
+              "fc6b973a22c380c060a038d0de70352780825a06b74ea8ca1a37a4f4bd80a864"
+            ],
+            [
+              397,
+              0,
+              "b06e02574bc5f9db158972bc4fe48d5e4490841a461a89c6f9d6a88f4f9d041b"
+            ],
+            [
+              397,
+              0,
+              "e57025e8589f0e9bae86a9aa80f2c7f5099901de4aed0ce68b1be562ed5a53ee"
+            ],
+            [
+              397,
+              0,
+              "759076b8e6e926763cb18c7335343d12d93b32fbe0caaa0cc4173764919feac5"
+            ],
+            [
+              397,
+              0,
+              "b353e147bfb97d98f903f7949fd534f6f28508606bb619aa2029eb8c006d3f18"
+            ],
+            [
+              397,
+              0,
+              "5d210c7283594a1b4c10545307f98c04aaeb8eb49bde263fe50a869805faa4ff"
+            ],
+            [
+              397,
+              0,
+              "5fe8a761f3626a4a5099a4c73c643e94cbc88c723415282457355367e688adde"
+            ],
+            [
+              397,
+              0,
+              "2f351a24d6ce4e8787b780dffcd013b92e7aa02c0d0a04577c0b130b949d854b"
+            ],
+            [
+              397,
+              0,
+              "67ebe506ac59b4e2e481fea9aaf626bd6c93def0a60b751e981d6c8c27a5415a"
+            ]
+          ],
+          "tested": 12
+        },
+        {
+          "accepted": 10,
+          "columns": "series,[lower included,upper included],total,wrong,expression_sha256,gate",
+          "false_accept": 0,
+          "method": "model",
+          "missed": 2,
+          "probe_misses": 584,
+          "probes_total": 4764,
+          "rows": [
+            [
+              "times",
+              [
+                false,
+                false
+              ],
+              397,
+              0,
+              "bc842ff7b62f4e2cca79282ac69b438d299b79fd514cc1fd3ab4c824caa2f29e",
+              true
+            ],
+            [
+              "times",
+              [
+                false,
+                true
+              ],
+              397,
+              0,
+              "24546ec956bed4ce6e115ecb393767f35770a8b77992fb69e2aba49830e7eb2c",
+              true
+            ],
+            [
+              "times",
+              [
+                true,
+                false
+              ],
+              397,
+              0,
+              "79cd61b5f534f312f6ea8814af460ff9a4f979a987e3341715d8d717f12b1a3e",
+              true
+            ],
+            [
+              "times",
+              [
+                true,
+                true
+              ],
+              397,
+              0,
+              "06d4e68d1e078e16a832e660a5597e412f5b3391f6ebbbce28f072e41c7bfee0",
+              true
+            ],
+            [
+              "visits",
+              [
+                false,
+                false
+              ],
+              397,
+              187,
+              "b2c89f46d5429ea80fe44f3f25f024f58d60237f8eb178f817c431dec9092aa1",
+              false
+            ],
+            [
+              "visits",
+              [
+                false,
+                true
+              ],
+              397,
+              0,
+              "b2c89f46d5429ea80fe44f3f25f024f58d60237f8eb178f817c431dec9092aa1",
+              true
+            ],
+            [
+              "visits",
+              [
+                true,
+                false
+              ],
+              397,
+              0,
+              "684604ef56fe3f205ef3bb31f874fdee7c6fc92b2d40aa731e20f258945ca2e8",
+              true
+            ],
+            [
+              "visits",
+              [
+                true,
+                true
+              ],
+              397,
+              0,
+              "f58324172379cbb772f20a3c2f64418979fc782750450c8026216a217d45c4e2",
+              true
+            ],
+            [
+              "pings",
+              [
+                false,
+                false
+              ],
+              397,
+              0,
+              "7717e72d3e6c6cea395bc04b151692f88d417b500c517f3bb2bb5bbb8fa9301b",
+              true
+            ],
+            [
+              "pings",
+              [
+                false,
+                true
+              ],
+              397,
+              397,
+              null,
+              false
+            ],
+            [
+              "pings",
+              [
+                true,
+                false
+              ],
+              397,
+              0,
+              "d92e5c5d4e4888be1005f28f96b0b2586c9109aaa2bf82b602444403aa7fdbcf",
+              true
+            ],
+            [
+              "pings",
+              [
+                true,
+                true
+              ],
+              397,
+              0,
+              "e65b00f5040947b1deffc9afe59414d782b6754fea7809a40c17c14e6e9471b0",
+              true
+            ]
+          ],
+          "tested": 12
+        }
+      ]
+    },
+    {
+      "name": "compare (windows-2022)",
+      "id": 163179855031,
+      "conclusion": "success",
+      "observations": [
+        {
+          "method": "two_answers",
+          "missed": 0,
+          "probes_total": 4764,
+          "rows": [
+            [
+              397,
+              0,
+              "f1a24c223988b409e479488f79c643dab6bda997ea56bad69a5e959e6310ad8e"
+            ],
+            [
+              397,
+              0,
+              "6d302ed30d76d19576ff923d8c6e215c6a10e54be97ea1912ec094a5b8e881b8"
+            ],
+            [
+              397,
+              0,
+              "c9505debf92978d121a28420da30372b3a1a0eb65f551c69a0cc3fcd8066097c"
+            ],
+            [
+              397,
+              0,
+              "fc6b973a22c380c060a038d0de70352780825a06b74ea8ca1a37a4f4bd80a864"
+            ],
+            [
+              397,
+              0,
+              "b06e02574bc5f9db158972bc4fe48d5e4490841a461a89c6f9d6a88f4f9d041b"
+            ],
+            [
+              397,
+              0,
+              "e57025e8589f0e9bae86a9aa80f2c7f5099901de4aed0ce68b1be562ed5a53ee"
+            ],
+            [
+              397,
+              0,
+              "759076b8e6e926763cb18c7335343d12d93b32fbe0caaa0cc4173764919feac5"
+            ],
+            [
+              397,
+              0,
+              "b353e147bfb97d98f903f7949fd534f6f28508606bb619aa2029eb8c006d3f18"
+            ],
+            [
+              397,
+              0,
+              "5d210c7283594a1b4c10545307f98c04aaeb8eb49bde263fe50a869805faa4ff"
+            ],
+            [
+              397,
+              0,
+              "5fe8a761f3626a4a5099a4c73c643e94cbc88c723415282457355367e688adde"
+            ],
+            [
+              397,
+              0,
+              "2f351a24d6ce4e8787b780dffcd013b92e7aa02c0d0a04577c0b130b949d854b"
+            ],
+            [
+              397,
+              0,
+              "67ebe506ac59b4e2e481fea9aaf626bd6c93def0a60b751e981d6c8c27a5415a"
+            ]
+          ],
+          "tested": 12
+        },
+        {
+          "method": "windows_not_run",
+          "missed": 0,
+          "tested": 0
+        }
+      ]
+    }
+  ]
+}
