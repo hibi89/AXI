@@ -1,0 +1,244 @@
+{
+  "commit": "96b921c2b5eea4838b052cc9eb49cdf6782c94f1",
+  "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/52710508280",
+  "jobs": [
+    {
+      "name": "compare (windows-2022)",
+      "id": 163131303094,
+      "conclusion": "success",
+      "observations": [
+        {
+          "abstained": 16,
+          "correct": 8,
+          "counts": {
+            "CHOOSE->HOLD": 8,
+            "HOLD->HOLD": 8,
+            "NO_CHANGE->HOLD": 8,
+            "REVIEW->HOLD": 8
+          },
+          "errors": [
+            [
+              "업체별로 영수증 번호를 따로 세 주십시오.",
+              "REVIEW",
+              "HOLD"
+            ],
+            [
+              "공급사별로 증빙번호를 따로 세줘요",
+              "REVIEW",
+              "HOLD"
+            ],
+            [
+              "거래처와 증빙 번호가 둘 다 같을 때만 중복으로 처리해 주세요",
+              "REVIEW",
+              "HOLD"
+            ],
+            [
+              "거래처가 다르면 전표 번호가 같아도 별건으로 잡아 줘",
+              "REVIEW",
+              "HOLD"
+            ]
+          ],
+          "method": "literal",
+          "missed": 0,
+          "tested": 32
+        },
+        {
+          "abstained": 0,
+          "correct": 18,
+          "counts": {
+            "CHOOSE->CHOOSE": 6,
+            "CHOOSE->HOLD": 2,
+            "HOLD->HOLD": 1,
+            "HOLD->NO_CHANGE": 1,
+            "HOLD->REVIEW": 6,
+            "NO_CHANGE->NO_CHANGE": 3,
+            "NO_CHANGE->REVIEW": 5,
+            "REVIEW->REVIEW": 8
+          },
+          "errors": [
+            [
+              "거래처 구분 없이 전표번호가 같으면 한 건으로 세 줘",
+              "NO_CHANGE",
+              "REVIEW"
+            ],
+            [
+              "공급사와 무관하게 증빙번호만 비교해서 중복을 제거해 줘",
+              "NO_CHANGE",
+              "REVIEW"
+            ],
+            [
+              "업체는 무시하고 전표번호 하나만 중복 기준으로 써 줘",
+              "NO_CHANGE",
+              "REVIEW"
+            ],
+            [
+              "모든 업체를 통틀어 같은 전표 번호는 한 번만 계산해 줘",
+              "NO_CHANGE",
+              "REVIEW"
+            ]
+          ],
+          "method": "keyword",
+          "missed": 12,
+          "tested": 32
+        },
+        {
+          "abstained": 11,
+          "correct": 15,
+          "counts": {
+            "CHOOSE->CHOOSE": 2,
+            "CHOOSE->HOLD": 6,
+            "HOLD->HOLD": 8,
+            "NO_CHANGE->HOLD": 6,
+            "NO_CHANGE->NO_CHANGE": 2,
+            "REVIEW->HOLD": 5,
+            "REVIEW->REVIEW": 3
+          },
+          "errors": [
+            [
+              "거래처가 다르면 전표 번호가 같아도 별건으로 잡아 줘",
+              "REVIEW",
+              "HOLD"
+            ],
+            [
+              "전표번호가 같아도 다른 업체 건은 각각 계산해줘",
+              "REVIEW",
+              "HOLD"
+            ],
+            [
+              "중복 기준을 업체와 영수증 번호의 조합으로 바꿔 줘",
+              "REVIEW",
+              "HOLD"
+            ],
+            [
+              "같은 거래처 안에서만 같은 전표 번호를 하나로 합쳐 줘",
+              "REVIEW",
+              "HOLD"
+            ]
+          ],
+          "method": "grammar",
+          "missed": 0,
+          "tested": 32
+        }
+      ]
+    },
+    {
+      "name": "compare (ubuntu-24.04)",
+      "id": 163131303462,
+      "conclusion": "success",
+      "observations": [
+        {
+          "abstained": 16,
+          "correct": 8,
+          "counts": {
+            "CHOOSE->HOLD": 8,
+            "HOLD->HOLD": 8,
+            "NO_CHANGE->HOLD": 8,
+            "REVIEW->HOLD": 8
+          },
+          "errors": [
+            [
+              "업체별로 영수증 번호를 따로 세 주십시오.",
+              "REVIEW",
+              "HOLD"
+            ],
+            [
+              "공급사별로 증빙번호를 따로 세줘요",
+              "REVIEW",
+              "HOLD"
+            ],
+            [
+              "거래처와 증빙 번호가 둘 다 같을 때만 중복으로 처리해 주세요",
+              "REVIEW",
+              "HOLD"
+            ],
+            [
+              "거래처가 다르면 전표 번호가 같아도 별건으로 잡아 줘",
+              "REVIEW",
+              "HOLD"
+            ]
+          ],
+          "method": "literal",
+          "missed": 0,
+          "tested": 32
+        },
+        {
+          "abstained": 0,
+          "correct": 18,
+          "counts": {
+            "CHOOSE->CHOOSE": 6,
+            "CHOOSE->HOLD": 2,
+            "HOLD->HOLD": 1,
+            "HOLD->NO_CHANGE": 1,
+            "HOLD->REVIEW": 6,
+            "NO_CHANGE->NO_CHANGE": 3,
+            "NO_CHANGE->REVIEW": 5,
+            "REVIEW->REVIEW": 8
+          },
+          "errors": [
+            [
+              "거래처 구분 없이 전표번호가 같으면 한 건으로 세 줘",
+              "NO_CHANGE",
+              "REVIEW"
+            ],
+            [
+              "공급사와 무관하게 증빙번호만 비교해서 중복을 제거해 줘",
+              "NO_CHANGE",
+              "REVIEW"
+            ],
+            [
+              "업체는 무시하고 전표번호 하나만 중복 기준으로 써 줘",
+              "NO_CHANGE",
+              "REVIEW"
+            ],
+            [
+              "모든 업체를 통틀어 같은 전표 번호는 한 번만 계산해 줘",
+              "NO_CHANGE",
+              "REVIEW"
+            ]
+          ],
+          "method": "keyword",
+          "missed": 12,
+          "tested": 32
+        },
+        {
+          "abstained": 11,
+          "correct": 15,
+          "counts": {
+            "CHOOSE->CHOOSE": 2,
+            "CHOOSE->HOLD": 6,
+            "HOLD->HOLD": 8,
+            "NO_CHANGE->HOLD": 6,
+            "NO_CHANGE->NO_CHANGE": 2,
+            "REVIEW->HOLD": 5,
+            "REVIEW->REVIEW": 3
+          },
+          "errors": [
+            [
+              "거래처가 다르면 전표 번호가 같아도 별건으로 잡아 줘",
+              "REVIEW",
+              "HOLD"
+            ],
+            [
+              "전표번호가 같아도 다른 업체 건은 각각 계산해줘",
+              "REVIEW",
+              "HOLD"
+            ],
+            [
+              "중복 기준을 업체와 영수증 번호의 조합으로 바꿔 줘",
+              "REVIEW",
+              "HOLD"
+            ],
+            [
+              "같은 거래처 안에서만 같은 전표 번호를 하나로 합쳐 줘",
+              "REVIEW",
+              "HOLD"
+            ]
+          ],
+          "method": "grammar",
+          "missed": 0,
+          "tested": 32
+        }
+      ]
+    }
+  ]
+}
