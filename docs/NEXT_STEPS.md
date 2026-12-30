@@ -1,5 +1,8 @@
 # AXI 재개 후 최종 인수까지
 
+**2026-12-30 · [설계 v1.2](ULTIMATE_BLUEPRINT.md)**　다음 개발은 DEMO-A이다. 두 번째 프로젝트의 최종 결과에서 거꾸로 추적해 선택·수정·복구·경험 전이를 한 사본에서 연결한다. APP03-03은 이 시연의 선택 시험이다. 기존 번호와 의존성은 증거 추적과 실제 인수에 사용한다.
+
+
 **[다음 한 건](backlog/LOG.md) · [409개 세부 작업과 선행 관계](backlog/README.md)**
 
 [현재 상태와 실행본](RESUME.md) · [실험 색인](EXPERIMENT_INDEX.md) · [원래 단계와 의존성](IMPLEMENTATION_PLAN.md) · [기존 점검표](ACCEPTANCE_QUEUE.md) · [실험 기준](EXPERIMENT_PROTOCOL.md)
@@ -8,7 +11,7 @@
 
 [완성 설계도](ULTIMATE_BLUEPRINT.md)에서 각 단계가 해결할 사용자 문제를 확인한다. [첫 통합 시험](FIRST_MISSION.md)은 R4와 함께 준비할 공개 대조군과 이후 S06~S16에서 구현할 프로젝트 수정·전이 시험을 구분한다.
 
-## 마감 후 재개 순서
+## 이전 재개안 · 12월 26일 기록
 
 [12월 26일 마감](CLOSE_2026-12-26.md) · [검증본과 실행법](RESUME.md) · [실험 목록](EXPERIMENT_INDEX.md)
 

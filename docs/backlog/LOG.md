@@ -1,8 +1,12 @@
 # AXI · 중단 지점과 재개 기록
 
-**다음 한 건 — [APP03-03](APP.md#app03)** · [전체 작업표](README.md) · [첫 통합 시험](../FIRST_MISSION.md) · [코드 인계](../../HANDOFF.md)
+**다음 시연 — [DEMO-A](../ULTIMATE_BLUEPRINT.md) · 선택 시험 [APP03-03](APP.md#app03)** · [전체 작업표](README.md) · [첫 통합 시험](../FIRST_MISSION.md) · [코드 인계](../../HANDOFF.md)
 
 ## 현재 위치
+
+- 2026-12-30 · DEMO-A에서 A의 수정·복구와 B의 정책 선택을 함께 연결한다. 이전의 APP03-03 단독 우선순위를 대체한다. 통합 실행 전이며 새 PASS는 없다.
+
+## 이전 기준 기록
 
 - 2026-12-30 · [AXI 독립 실행 기준](../ULTIMATE_BLUEPRINT.md)을 반영했다. 문서만 갱신했으며 작업 ID와 완료 표시는 유지한다. [다음 시험 입력과 판정](../../HANDOFF.md)을 확인한다.
 

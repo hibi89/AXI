@@ -1,5 +1,8 @@
 # AXI implementation & acceptance queue
-P0 설계만 기록된 상태. 아래 SWU는 제안된 구현 단위이며 실제 코드 및 최소 검사 통과 후 IMPLEMENTED_UNVERIFIED. 프로젝트별 phase gate와 현재 사용자 지시 우선. 공식 가중률 UNASSESSED. 브랜치 `dev/axi-v1`에서 구현하고 main 병합은 사용자 GO.
+
+**2026-12-30 · [설계 v1.2](ULTIMATE_BLUEPRINT.md)**　다음 개발은 DEMO-A이다. 두 번째 프로젝트의 최종 결과에서 거꾸로 추적해 선택·수정·복구·경험 전이를 한 사본에서 연결한다. APP03-03은 이 시연의 선택 시험이다. 기존 번호와 의존성은 증거 추적과 실제 인수에 사용한다.
+
+아래 표는 P0 당시의 기준선이다. 현재 상태는 [검증 기록](../STATUS.md)을 따른다. 아래 SWU는 제안된 구현 단위이며 실제 코드 및 최소 검사 통과 후 IMPLEMENTED_UNVERIFIED. 프로젝트별 phase gate와 현재 사용자 지시 우선. 공식 가중률 UNASSESSED. 브랜치 `dev/axi-v1`에서 구현하고 main 병합은 사용자 GO.
 | SWU | 기능 | 의존성 | 실제 수용 증거 |
 |---|---|---|---|
 | S01 | Python native package, doctor/CLI, config, .gitignore | - | Python 3.11 install, CLI, offline smoke, no secrets |
