@@ -1,0 +1,286 @@
+[
+  {
+    "id": 52706093627,
+    "sha": "4507dde2a73478739ef19a871fec7b1fb8eff86e",
+    "jobs": [
+      {
+        "id": 163116776201,
+        "name": "compare (windows-2022)",
+        "conclusion": "success",
+        "results": [
+          {
+            "clean": 32,
+            "csv": [
+              "receipt",
+              "vendor_receipt"
+            ],
+            "details": {},
+            "ms_for_both": 288,
+            "mutants": 128,
+            "name": "full",
+            "probes": 4,
+            "rows": 9,
+            "seed": 1230,
+            "unsafe": 0
+          },
+          {
+            "clean": 32,
+            "csv": [
+              "receipt",
+              "vendor_receipt"
+            ],
+            "details": {
+              "receipt/count_twice": 16,
+              "receipt/cross_diff": 16,
+              "receipt/drop_zero": 16,
+              "receipt/first_wins": 16,
+              "vendor_receipt/count_twice": 16,
+              "vendor_receipt/cross_diff": 16,
+              "vendor_receipt/drop_zero": 16,
+              "vendor_receipt/first_wins": 16
+            },
+            "ms_for_both": 61,
+            "mutants": 128,
+            "name": "one",
+            "probes": 1,
+            "rows": 2,
+            "seed": 1230,
+            "unsafe": 128
+          },
+          {
+            "clean": 32,
+            "csv": [
+              "receipt",
+              "vendor_receipt"
+            ],
+            "details": {
+              "receipt/cross_diff": 16,
+              "vendor_receipt/cross_diff": 16
+            },
+            "ms_for_both": 122,
+            "mutants": 128,
+            "name": "pair",
+            "probes": 2,
+            "rows": 6,
+            "seed": 1230,
+            "unsafe": 32
+          }
+        ]
+      },
+      {
+        "id": 163116776612,
+        "name": "compare (ubuntu-24.04)",
+        "conclusion": "success",
+        "results": [
+          {
+            "clean": 32,
+            "csv": [
+              "receipt",
+              "vendor_receipt"
+            ],
+            "details": {},
+            "ms_for_both": 166,
+            "mutants": 128,
+            "name": "full",
+            "probes": 4,
+            "rows": 9,
+            "seed": 1230,
+            "unsafe": 0
+          },
+          {
+            "clean": 32,
+            "csv": [
+              "receipt",
+              "vendor_receipt"
+            ],
+            "details": {
+              "receipt/count_twice": 16,
+              "receipt/cross_diff": 16,
+              "receipt/drop_zero": 16,
+              "receipt/first_wins": 16,
+              "vendor_receipt/count_twice": 16,
+              "vendor_receipt/cross_diff": 16,
+              "vendor_receipt/drop_zero": 16,
+              "vendor_receipt/first_wins": 16
+            },
+            "ms_for_both": 40,
+            "mutants": 128,
+            "name": "one",
+            "probes": 1,
+            "rows": 2,
+            "seed": 1230,
+            "unsafe": 128
+          },
+          {
+            "clean": 32,
+            "csv": [
+              "receipt",
+              "vendor_receipt"
+            ],
+            "details": {
+              "receipt/cross_diff": 16,
+              "vendor_receipt/cross_diff": 16
+            },
+            "ms_for_both": 81,
+            "mutants": 128,
+            "name": "pair",
+            "probes": 2,
+            "rows": 6,
+            "seed": 1230,
+            "unsafe": 32
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 52706211720,
+    "sha": "2cb2b0ae672f51fe90dd52bbe8fb7bab60a10080",
+    "jobs": [
+      {
+        "id": 163117163730,
+        "name": "compare (ubuntu-24.04)",
+        "conclusion": "success",
+        "results": [
+          {
+            "clean": 32,
+            "csv": [
+              "receipt",
+              "vendor_receipt"
+            ],
+            "details": {},
+            "ms_for_both": 138,
+            "mutants": 128,
+            "name": "full",
+            "probes": 4,
+            "rows": 9,
+            "seed": 1230,
+            "unsafe": 0
+          },
+          {
+            "clean": 32,
+            "csv": [
+              "receipt",
+              "vendor_receipt"
+            ],
+            "details": {},
+            "ms_for_both": 102,
+            "mutants": 128,
+            "name": "triple",
+            "probes": 3,
+            "rows": 10,
+            "seed": 1230,
+            "unsafe": 0
+          },
+          {
+            "clean": 32,
+            "csv": [
+              "receipt",
+              "vendor_receipt"
+            ],
+            "details": {
+              "receipt/drop_negative": 16,
+              "receipt/gap": 16,
+              "vendor_receipt/drop_negative": 16,
+              "vendor_receipt/gap": 16
+            },
+            "ms_for_both": 136,
+            "mutants": 192,
+            "name": "full",
+            "probes": 4,
+            "rows": 9,
+            "seed": 1231,
+            "unsafe": 64
+          },
+          {
+            "clean": 32,
+            "csv": [
+              "receipt",
+              "vendor_receipt"
+            ],
+            "details": {},
+            "ms_for_both": 100,
+            "mutants": 192,
+            "name": "triple",
+            "probes": 3,
+            "rows": 10,
+            "seed": 1231,
+            "unsafe": 0
+          }
+        ]
+      },
+      {
+        "id": 163117164152,
+        "name": "compare (windows-2022)",
+        "conclusion": "success",
+        "results": [
+          {
+            "clean": 32,
+            "csv": [
+              "receipt",
+              "vendor_receipt"
+            ],
+            "details": {},
+            "ms_for_both": 319,
+            "mutants": 128,
+            "name": "full",
+            "probes": 4,
+            "rows": 9,
+            "seed": 1230,
+            "unsafe": 0
+          },
+          {
+            "clean": 32,
+            "csv": [
+              "receipt",
+              "vendor_receipt"
+            ],
+            "details": {},
+            "ms_for_both": 240,
+            "mutants": 128,
+            "name": "triple",
+            "probes": 3,
+            "rows": 10,
+            "seed": 1230,
+            "unsafe": 0
+          },
+          {
+            "clean": 32,
+            "csv": [
+              "receipt",
+              "vendor_receipt"
+            ],
+            "details": {
+              "receipt/drop_negative": 16,
+              "receipt/gap": 16,
+              "vendor_receipt/drop_negative": 16,
+              "vendor_receipt/gap": 16
+            },
+            "ms_for_both": 308,
+            "mutants": 192,
+            "name": "full",
+            "probes": 4,
+            "rows": 9,
+            "seed": 1231,
+            "unsafe": 64
+          },
+          {
+            "clean": 32,
+            "csv": [
+              "receipt",
+              "vendor_receipt"
+            ],
+            "details": {},
+            "ms_for_both": 231,
+            "mutants": 192,
+            "name": "triple",
+            "probes": 3,
+            "rows": 10,
+            "seed": 1231,
+            "unsafe": 0
+          }
+        ]
+      }
+    ]
+  }
+]

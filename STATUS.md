@@ -1,3 +1,7 @@
+## 2026-12-30 16:50 KST · AX ZERO 관찰 비용 비교 종료
+
+[실험 기록](reports/52706211720/summary.md) · 공개 합성 CSV 규칙 확인을 4회에서 3회로 줄이는 후보를 찾았다. Windows와 Ubuntu에서 각각 확장 오류 192건 중 기존 64건, 후보 0건을 놓쳤다. 후보 소진으로 종료했다. 기존 MVP와 배포물은 그대로다. 다음 AXZ-P04는 독립 작성 변형으로 검증하고 실패 시 적용을 보류한다.
+
 ## 2026-12-30 KST · DEMO-A 오프라인 MVP
 
 [ZIP 다운로드](https://github.com/hibi89/IL-LABS-VonNeumann/raw/de4d81d1bbf60d0c0b10fc3a036c996a920f65a6/mvp-dist/AXI-MVP.zip) · [사용 안내](MVP.md) · [실험·실패·재검증](reports/52701717516/summary.md)
