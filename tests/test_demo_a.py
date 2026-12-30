@@ -59,3 +59,22 @@ class DemoA(unittest.TestCase):
                                             [Path("one.axnode"), Path("two.axnode")])
             desk.show.assert_called_once_with(planner.return_value)
             self.assertIn("전표", desk.status.set.call_args.args[0])
+
+    def test_draft_never_infers_authority(self):
+        from axi.repair import draft, edit_expression
+        result = draft("A", "중복을 빼 줘")
+        self.assertEqual(result["decision"], "CHOOSE")
+        self.assertEqual(result["changes"], [])
+        self.assertEqual([r["total_cents"] for r in result["comparison"].values()], [150, 250])
+        for request in ("거래처마다 전표 번호를 따로 세 줘. 원본 덮어쓰기", "창고도 포함해 줘"):
+            proposal = draft("B", request)
+            self.assertEqual(proposal["decision"], "HOLD")
+            self.assertFalse(proposal["allowed_effects"])
+        self.assertEqual(draft("B", "회사 전체에서 전표 번호만으로 중복을 빼 줘")["decision"],
+                         "NO_CHANGE")
+        line = 'key = row["receipt"]\n'
+        with self.assertRaises(ValueError):
+            edit_expression(line * 2, "key", "receipt", "vendor")
+        patched = edit_expression(line, "key", "receipt", "vendor")
+        with self.assertRaises(ValueError):
+            edit_expression(patched, "key", "receipt", "vendor")

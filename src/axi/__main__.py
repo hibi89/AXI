@@ -117,6 +117,9 @@ def chat_loop(model, *, short_context=False):
 def main(argv=None):
     cli = argparse.ArgumentParser(prog="axi")
     commands = cli.add_subparsers(dest="command", required=True)
+    repair_view = commands.add_parser("repair-preview", help="review a built-in synthetic repair")
+    repair_view.add_argument("project", choices=["A", "B"])
+    repair_view.add_argument("request")
     snapshots = commands.add_parser("snapshot").add_subparsers(dest="snapshot_action", required=True)
     snapshots.add_parser("create")
     compare = snapshots.add_parser("compare")
@@ -317,6 +320,11 @@ def main(argv=None):
     revoke.add_argument("version", type=int)
     args = cli.parse_args(argv)
     try:
+        if args.command == "repair-preview":
+            from .repair import draft
+            result = draft(args.project, args.request)
+            print(json.dumps(result, sort_keys=True))
+            return 3 if result["decision"] in ("CHOOSE", "HOLD") else 0
         if args.command == "kit-check":
             from .model import kit_check
             try:

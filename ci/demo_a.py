@@ -1,10 +1,13 @@
 """DEMO-A. Only closed, disposable fixtures; no user input or external models."""
 import contextlib
 import io
+import hashlib
 import json
 import os
 from pathlib import Path
 import shutil
+import subprocess
+import zipfile
 import sys
 import tempfile
 from types import SimpleNamespace
@@ -17,6 +20,7 @@ from axi import node, registry, storage, model
 from axi.__main__ import automatic, main as cli
 from axi.preview import plan
 from axi.task import digest, parse
+from axi import repair
 from axi.lesson_bridge import adapt_json, infer_identity
 
 
@@ -182,10 +186,55 @@ def exercise(tasks, lessons):
     return results, [initial, opened]
 
 
+def program_checks(tasks):
+    """Only execute independently pinned fixture texts, never arbitrary patches."""
+    request = "거래처마다 전표 번호를 따로 세 줘"
+    a = repair.draft("A", request)
+    b = repair.draft("B", request)
+    assert {c["file"]:c["after"] for c in a["changes"]} == project.hashes(project.TARGET)
+    assert {c["file"]:c["before"] for c in a["changes"]} == project.hashes(project.BASE)
+    assert len(b["changes"]) == 1
+    # Reference implementation is intentionally fixed and separate from the AST rewriter.
+    src = repair.JSON_PROGRAM
+    fixed = src.replace('reference = item["ref"]',
+                        'reference = (item["shop"], item["ref"])')
+    assert repair.checksum(fixed) == b["changes"][0]["after"]
+    assert src != fixed
+    with tempfile.TemporaryDirectory() as folder, contextlib.chdir(folder):
+        results = {}
+        for name in ("D03-raw", "D05-raw", "D06-raw", "D08-raw"):
+            renamed_input(tasks[name])
+            results[name] = []
+            for stage, program in (("original", src), ("candidate", fixed)):
+                file = Path("B", stage, "lib/reconcile.py").absolute()
+                file.parent.mkdir(parents=True, exist_ok=True)
+                project.put(file, program)
+                assert project.read(file) == program
+                value = subprocess.check_output([sys.executable, "-I", "-B", str(file)],
+                                                cwd="B", timeout=8)
+                results[name].append(json.loads(value))
+        assert results["D03-raw"] == [["OK", 150, 2], ["OK", 250, 3]]
+        sys.path.insert(0, str(ROOT / "packaging"))
+        import build
+        bundle = build.build()
+        with zipfile.ZipFile(io.BytesIO(bundle)) as archive:
+            Path("axi.pyz").write_bytes(archive.read("axi.pyz"))
+        code = [sys.executable, "-I", "-B", "axi.pyz", "repair-preview"]
+        for key, phrase, expected in (("A", request, 0), ("B", request, 0),
+                                      ("B", "중복을 빼 줘", 3), ("A", "보내 줘", 3)):
+            proc = subprocess.run(code + [key, phrase], capture_output=True, timeout=12)
+            assert proc.returncode == expected, proc.stderr
+            assert json.loads(proc.stdout) == repair.draft(key, phrase)
+        assert not Path(".axi").exists()
+    return dict(A=a["review_digest"], B=b["review_digest"], cases=results,
+                package=hashlib.sha256(bundle).hexdigest())
+
+
 def run():
     if not __debug__:
         raise RuntimeError("assertions required")
     tasks, oracle = public_mission.cases()
+    programs = program_checks({t["task_id"]:t for t in tasks})
     _, patch = capture(project.main)
     repair = json.loads(patch.split("PATCH_OK ", 1)[1])
     assert repair["restored"] and repair["conflict_preserved"]
@@ -199,11 +248,14 @@ def run():
         results, wal_sizes = exercise({t["task_id"]:t for t in tasks}, lessons)
     for name, row in results.items():
         assert row["value"] == oracle[name]
+    for name, (old, new) in programs["cases"].items():
+        expected = oracle[name]
+        assert new == [expected["status"], expected["total_cents"], expected["count"]]
     assert results["D06-raw"]["state"] == "HOLD"
     assert len(results) == 24
     return dict(schema="axi.demo.a.v1", run=os.environ.get("GITHUB_RUN_ID", "manual"),
-                A=repair, transfer=lessons, B=results, wal_before_read=wal_sizes, preview="read_only", model="NOT_RUN",
-                limits=["fixed_patch", "manual_column_mapping", "closed_two_policy_inference"])
+                A=repair, programs=programs, transfer=lessons, B=results, wal_before_read=wal_sizes, preview="read_only", model="NOT_RUN",
+                limits=["pinned_fixture_execution", "manual_column_mapping", "closed_two_policy_inference"])
 
 
 if __name__ == "__main__":
