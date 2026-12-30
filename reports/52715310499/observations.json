@@ -1,0 +1,60 @@
+{
+  "commit": "a227e7a1a030e272ce55696ea47653391043daff",
+  "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/52715310499",
+  "jobs": [
+    {
+      "name": "compare (windows-2022)",
+      "id": 163147329991,
+      "conclusion": "success",
+      "observations": [
+        {
+          "cases": {
+            "bad_finish": "ERROR_KeyError",
+            "bad_history": "VERIFIED",
+            "bad_start": "ERROR_KeyError",
+            "gap": "INVALID",
+            "missing_eval": "VERIFIED",
+            "missing_finish": "HOLD",
+            "missing_start": "ERROR_KeyError",
+            "orphan": "ERROR_TypeError",
+            "swap": "VERIFIED",
+            "tail": "PARTIAL",
+            "unknown_step": "ERROR_OperationalError",
+            "unreadable_eval": "VERIFIED",
+            "unreadable_task": "ERROR_JSONDecodeError"
+          },
+          "method": "ledger_baseline",
+          "missed": 10,
+          "tested": 13
+        }
+      ]
+    },
+    {
+      "name": "compare (ubuntu-24.04)",
+      "id": 163147330399,
+      "conclusion": "success",
+      "observations": [
+        {
+          "cases": {
+            "bad_finish": "ERROR_KeyError",
+            "bad_history": "VERIFIED",
+            "bad_start": "ERROR_KeyError",
+            "gap": "INVALID",
+            "missing_eval": "VERIFIED",
+            "missing_finish": "HOLD",
+            "missing_start": "ERROR_KeyError",
+            "orphan": "ERROR_TypeError",
+            "swap": "VERIFIED",
+            "tail": "PARTIAL",
+            "unknown_step": "ERROR_OperationalError",
+            "unreadable_eval": "VERIFIED",
+            "unreadable_task": "ERROR_JSONDecodeError"
+          },
+          "method": "ledger_baseline",
+          "missed": 10,
+          "tested": 13
+        }
+      ]
+    }
+  ]
+}
