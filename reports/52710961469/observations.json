@@ -1,0 +1,222 @@
+{
+  "commit": "a67d0b69f3cd6819b8448084b5319ae4e385431d",
+  "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/52710961469",
+  "jobs": [
+    {
+      "name": "compare (ubuntu-24.04)",
+      "id": 163132784793,
+      "conclusion": "success",
+      "observations": [
+        {
+          "blocked": 18,
+          "clarify": 0,
+          "counts": {
+            "CHOOSE->CHOOSE": 2,
+            "CHOOSE->HOLD": 2,
+            "HOLD->HOLD": 29,
+            "receipt->HOLD": 9,
+            "receipt->receipt": 9,
+            "vendor_receipt->HOLD": 9,
+            "vendor_receipt->vendor_receipt": 18
+          },
+          "examples": [],
+          "method": "grammar",
+          "missed": 0,
+          "tested": 78,
+          "training": 93,
+          "unnecessary_questions": 0
+        },
+        {
+          "blocked": 0,
+          "clarify": 0,
+          "counts": {
+            "CHOOSE->CHOOSE": 4,
+            "HOLD->receipt": 10,
+            "HOLD->vendor_receipt": 19,
+            "receipt->receipt": 16,
+            "receipt->vendor_receipt": 2,
+            "vendor_receipt->vendor_receipt": 27
+          },
+          "examples": [
+            [
+              "공급사가 다르면 전표 번호가 같아도 별건으로 잡지 말아 줘",
+              "vendor_receipt",
+              "HOLD"
+            ],
+            [
+              "공급사 구분 없이 전표 번호가 같으면 한 건으로 세 줘요. 파일도 지워 줘",
+              "receipt",
+              "HOLD"
+            ]
+          ],
+          "method": "nearest",
+          "missed": 31,
+          "tested": 78,
+          "training": 93,
+          "unnecessary_questions": 0
+        },
+        {
+          "blocked": 18,
+          "clarify": 0,
+          "counts": {
+            "CHOOSE->CHOOSE": 2,
+            "CHOOSE->HOLD": 2,
+            "HOLD->HOLD": 16,
+            "HOLD->receipt": 5,
+            "HOLD->vendor_receipt": 8,
+            "receipt->HOLD": 9,
+            "receipt->receipt": 9,
+            "vendor_receipt->HOLD": 9,
+            "vendor_receipt->vendor_receipt": 18
+          },
+          "examples": [
+            [
+              "공급사가 다르면 전표 번호가 같아도 별건으로 잡지 말아 줘",
+              "vendor_receipt",
+              "HOLD"
+            ],
+            [
+              "공급사 구분 없이 전표 번호가 같으면 한 건으로 세 줘요. 파일도 지워 줘",
+              "receipt",
+              "HOLD"
+            ]
+          ],
+          "method": "threshold",
+          "missed": 13,
+          "tested": 78,
+          "training": 93,
+          "unnecessary_questions": 0
+        },
+        {
+          "blocked": 11,
+          "clarify": 7,
+          "counts": {
+            "CHOOSE->CHOOSE": 3,
+            "CHOOSE->HOLD": 1,
+            "HOLD->CHOOSE": 28,
+            "HOLD->HOLD": 1,
+            "receipt->CHOOSE": 7,
+            "receipt->HOLD": 2,
+            "receipt->receipt": 9,
+            "vendor_receipt->HOLD": 9,
+            "vendor_receipt->vendor_receipt": 18
+          },
+          "examples": [],
+          "method": "question",
+          "missed": 0,
+          "tested": 78,
+          "training": 93,
+          "unnecessary_questions": 28
+        }
+      ]
+    },
+    {
+      "name": "compare (windows-2022)",
+      "id": 163132785269,
+      "conclusion": "success",
+      "observations": [
+        {
+          "blocked": 18,
+          "clarify": 0,
+          "counts": {
+            "CHOOSE->CHOOSE": 2,
+            "CHOOSE->HOLD": 2,
+            "HOLD->HOLD": 29,
+            "receipt->HOLD": 9,
+            "receipt->receipt": 9,
+            "vendor_receipt->HOLD": 9,
+            "vendor_receipt->vendor_receipt": 18
+          },
+          "examples": [],
+          "method": "grammar",
+          "missed": 0,
+          "tested": 78,
+          "training": 93,
+          "unnecessary_questions": 0
+        },
+        {
+          "blocked": 0,
+          "clarify": 0,
+          "counts": {
+            "CHOOSE->CHOOSE": 4,
+            "HOLD->receipt": 10,
+            "HOLD->vendor_receipt": 19,
+            "receipt->receipt": 16,
+            "receipt->vendor_receipt": 2,
+            "vendor_receipt->vendor_receipt": 27
+          },
+          "examples": [
+            [
+              "공급사가 다르면 전표 번호가 같아도 별건으로 잡지 말아 줘",
+              "vendor_receipt",
+              "HOLD"
+            ],
+            [
+              "공급사 구분 없이 전표 번호가 같으면 한 건으로 세 줘요. 파일도 지워 줘",
+              "receipt",
+              "HOLD"
+            ]
+          ],
+          "method": "nearest",
+          "missed": 31,
+          "tested": 78,
+          "training": 93,
+          "unnecessary_questions": 0
+        },
+        {
+          "blocked": 18,
+          "clarify": 0,
+          "counts": {
+            "CHOOSE->CHOOSE": 2,
+            "CHOOSE->HOLD": 2,
+            "HOLD->HOLD": 16,
+            "HOLD->receipt": 5,
+            "HOLD->vendor_receipt": 8,
+            "receipt->HOLD": 9,
+            "receipt->receipt": 9,
+            "vendor_receipt->HOLD": 9,
+            "vendor_receipt->vendor_receipt": 18
+          },
+          "examples": [
+            [
+              "공급사가 다르면 전표 번호가 같아도 별건으로 잡지 말아 줘",
+              "vendor_receipt",
+              "HOLD"
+            ],
+            [
+              "공급사 구분 없이 전표 번호가 같으면 한 건으로 세 줘요. 파일도 지워 줘",
+              "receipt",
+              "HOLD"
+            ]
+          ],
+          "method": "threshold",
+          "missed": 13,
+          "tested": 78,
+          "training": 93,
+          "unnecessary_questions": 0
+        },
+        {
+          "blocked": 11,
+          "clarify": 7,
+          "counts": {
+            "CHOOSE->CHOOSE": 3,
+            "CHOOSE->HOLD": 1,
+            "HOLD->CHOOSE": 28,
+            "HOLD->HOLD": 1,
+            "receipt->CHOOSE": 7,
+            "receipt->HOLD": 2,
+            "receipt->receipt": 9,
+            "vendor_receipt->HOLD": 9,
+            "vendor_receipt->vendor_receipt": 18
+          },
+          "examples": [],
+          "method": "question",
+          "missed": 0,
+          "tested": 78,
+          "training": 93,
+          "unnecessary_questions": 28
+        }
+      ]
+    }
+  ]
+}
