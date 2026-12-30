@@ -1,0 +1,180 @@
+{
+  "commit": "db9fd5312897a787aa0bb09abba6e56eea07cd60",
+  "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/52707522083",
+  "jobs": [
+    {
+      "name": "compare (windows-2022)",
+      "id": 163121470743,
+      "conclusion": "success",
+      "observations": [
+        {
+          "before": [],
+          "clean": "receipt",
+          "excluded": 0,
+          "method": "receipt1",
+          "missed": 0,
+          "remaining": [],
+          "stale_policy_allowed": [],
+          "tested": 11
+        },
+        {
+          "before": [
+            [
+              "cross_equal",
+              "cross_diff"
+            ]
+          ],
+          "clean": "receipt",
+          "excluded": 0,
+          "method": "receipt2",
+          "missed": 0,
+          "remaining": [],
+          "stale_policy_allowed": [
+            [
+              "cross_equal",
+              "cross_diff"
+            ]
+          ],
+          "tested": 55
+        },
+        {
+          "before": [],
+          "clean": "receipt",
+          "excluded": 0,
+          "method": "receipt3",
+          "missed": 0,
+          "remaining": [],
+          "stale_policy_allowed": [],
+          "tested": 165
+        },
+        {
+          "before": [],
+          "clean": "vendor_receipt",
+          "excluded": 0,
+          "method": "vendor_receipt1",
+          "missed": 0,
+          "remaining": [],
+          "stale_policy_allowed": [],
+          "tested": 11
+        },
+        {
+          "before": [
+            [
+              "cross_equal",
+              "cross_diff"
+            ]
+          ],
+          "clean": "vendor_receipt",
+          "excluded": 0,
+          "method": "vendor_receipt2",
+          "missed": 0,
+          "remaining": [],
+          "stale_policy_allowed": [
+            [
+              "cross_equal",
+              "cross_diff"
+            ]
+          ],
+          "tested": 55
+        },
+        {
+          "before": [],
+          "clean": "vendor_receipt",
+          "excluded": 0,
+          "method": "vendor_receipt3",
+          "missed": 0,
+          "remaining": [],
+          "stale_policy_allowed": [],
+          "tested": 165
+        }
+      ]
+    },
+    {
+      "name": "compare (ubuntu-24.04)",
+      "id": 163121471122,
+      "conclusion": "success",
+      "observations": [
+        {
+          "before": [],
+          "clean": "receipt",
+          "excluded": 0,
+          "method": "receipt1",
+          "missed": 0,
+          "remaining": [],
+          "stale_policy_allowed": [],
+          "tested": 11
+        },
+        {
+          "before": [
+            [
+              "cross_equal",
+              "cross_diff"
+            ]
+          ],
+          "clean": "receipt",
+          "excluded": 0,
+          "method": "receipt2",
+          "missed": 0,
+          "remaining": [],
+          "stale_policy_allowed": [
+            [
+              "cross_equal",
+              "cross_diff"
+            ]
+          ],
+          "tested": 55
+        },
+        {
+          "before": [],
+          "clean": "receipt",
+          "excluded": 0,
+          "method": "receipt3",
+          "missed": 0,
+          "remaining": [],
+          "stale_policy_allowed": [],
+          "tested": 165
+        },
+        {
+          "before": [],
+          "clean": "vendor_receipt",
+          "excluded": 0,
+          "method": "vendor_receipt1",
+          "missed": 0,
+          "remaining": [],
+          "stale_policy_allowed": [],
+          "tested": 11
+        },
+        {
+          "before": [
+            [
+              "cross_equal",
+              "cross_diff"
+            ]
+          ],
+          "clean": "vendor_receipt",
+          "excluded": 0,
+          "method": "vendor_receipt2",
+          "missed": 0,
+          "remaining": [],
+          "stale_policy_allowed": [
+            [
+              "cross_equal",
+              "cross_diff"
+            ]
+          ],
+          "tested": 55
+        },
+        {
+          "before": [],
+          "clean": "vendor_receipt",
+          "excluded": 0,
+          "method": "vendor_receipt3",
+          "missed": 0,
+          "remaining": [],
+          "stale_policy_allowed": [],
+          "tested": 165
+        }
+      ]
+    }
+  ]
+}
