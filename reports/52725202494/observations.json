@@ -1,0 +1,2473 @@
+{
+  "commit": "d22f0c111d747b729e79b046dbf84941f9997167",
+  "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/52725202494",
+  "jobs": [
+    {
+      "name": "compare (ubuntu-24.04)",
+      "id": 163180648153,
+      "conclusion": "success",
+      "observations": [
+        {
+          "columns": "series,bounds,two,six,additional_test,expression_sha256,usage",
+          "method": "english_any",
+          "missed": 12,
+          "rows": [
+            [
+              "visits",
+              [
+                true,
+                true
+              ],
+              false,
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 2,
+                "prompt": 176
+              }
+            ],
+            [
+              "visits",
+              [
+                true,
+                false
+              ],
+              false,
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 2,
+                "prompt": 172
+              }
+            ],
+            [
+              "pings",
+              [
+                false,
+                false
+              ],
+              false,
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 17,
+                "prompt": 170
+              }
+            ],
+            [
+              "pings",
+              [
+                true,
+                true
+              ],
+              false,
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 17,
+                "prompt": 178
+              }
+            ],
+            [
+              "visits",
+              [
+                false,
+                true
+              ],
+              false,
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 2,
+                "prompt": 172
+              }
+            ],
+            [
+              "visits",
+              [
+                false,
+                false
+              ],
+              false,
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 2,
+                "prompt": 168
+              }
+            ],
+            [
+              "pings",
+              [
+                true,
+                false
+              ],
+              false,
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 17,
+                "prompt": 174
+              }
+            ],
+            [
+              "times",
+              [
+                true,
+                true
+              ],
+              false,
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 15,
+                "prompt": 174
+              }
+            ],
+            [
+              "times",
+              [
+                false,
+                false
+              ],
+              false,
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 15,
+                "prompt": 166
+              }
+            ],
+            [
+              "times",
+              [
+                true,
+                false
+              ],
+              false,
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 15,
+                "prompt": 170
+              }
+            ],
+            [
+              "pings",
+              [
+                false,
+                true
+              ],
+              false,
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 17,
+                "prompt": 174
+              }
+            ],
+            [
+              "times",
+              [
+                false,
+                true
+              ],
+              false,
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 15,
+                "prompt": 170
+              }
+            ]
+          ],
+          "six": 0,
+          "tested": 12,
+          "two": 0,
+          "wrong_six": 0,
+          "wrong_two": 0
+        },
+        {
+          "columns": "series,bounds,two,six,additional_test,expression_sha256,usage",
+          "method": "english_count",
+          "missed": 1,
+          "rows": [
+            [
+              "pings",
+              [
+                true,
+                false
+              ],
+              true,
+              true,
+              true,
+              "c997c728a3e71897b2aa8d33bfe41364119adc4ab2bcf2126bf181794590ba36",
+              {
+                "cut": false,
+                "output": 19,
+                "prompt": 166
+              }
+            ],
+            [
+              "pings",
+              [
+                false,
+                true
+              ],
+              true,
+              true,
+              true,
+              "4923f5b4efb3920c84f5ba6b9acb1b65d6b7a548f6f4b2b9f7e57dd8c30ac4ec",
+              {
+                "cut": false,
+                "output": 19,
+                "prompt": 166
+              }
+            ],
+            [
+              "times",
+              [
+                true,
+                false
+              ],
+              true,
+              true,
+              true,
+              "be5e0f1dc54e533db31129317504ce11ad56303f34efcc9672c2a827a07747e9",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 162
+              }
+            ],
+            [
+              "visits",
+              [
+                false,
+                false
+              ],
+              true,
+              true,
+              true,
+              "9a1983a60587c7b329b3d93b33bb618544e89fd2a3481fdf06d119697de50c0e",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 160
+              }
+            ],
+            [
+              "times",
+              [
+                true,
+                true
+              ],
+              true,
+              true,
+              true,
+              "b96faa0b949ecdb0f374cfa2290c651551b96fecdaa175e85282646f3a2fadd8",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 166
+              }
+            ],
+            [
+              "times",
+              [
+                false,
+                true
+              ],
+              true,
+              true,
+              true,
+              "a3c32d594c6850e21c47935d78460322d337898eb8074c3dd16a0bf744fd0f3d",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 162
+              }
+            ],
+            [
+              "visits",
+              [
+                false,
+                true
+              ],
+              true,
+              true,
+              true,
+              "b2c89f46d5429ea80fe44f3f25f024f58d60237f8eb178f817c431dec9092aa1",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 164
+              }
+            ],
+            [
+              "visits",
+              [
+                true,
+                true
+              ],
+              true,
+              true,
+              true,
+              "f58324172379cbb772f20a3c2f64418979fc782750450c8026216a217d45c4e2",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 168
+              }
+            ],
+            [
+              "pings",
+              [
+                false,
+                false
+              ],
+              true,
+              true,
+              true,
+              "c57def0fc78c70da061b637c145493c6d871a099185bd2693d3edbc2d1f42c97",
+              {
+                "cut": false,
+                "output": 19,
+                "prompt": 162
+              }
+            ],
+            [
+              "times",
+              [
+                false,
+                false
+              ],
+              true,
+              false,
+              false,
+              "7e6098232d8a943f51f9710598d172683de9a58b04d6b9f53f910c62db3f2f37",
+              {
+                "cut": false,
+                "output": 16,
+                "prompt": 158
+              }
+            ],
+            [
+              "visits",
+              [
+                true,
+                false
+              ],
+              true,
+              true,
+              true,
+              "684604ef56fe3f205ef3bb31f874fdee7c6fc92b2d40aa731e20f258945ca2e8",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 164
+              }
+            ],
+            [
+              "pings",
+              [
+                true,
+                true
+              ],
+              true,
+              true,
+              true,
+              "7b730e271596db60ee2617dc9991836f4f99d1b6e68f75ca04835feeb9bbba36",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 170
+              }
+            ]
+          ],
+          "six": 11,
+          "tested": 12,
+          "two": 12,
+          "wrong_six": 0,
+          "wrong_two": 1
+        },
+        {
+          "columns": "series,bounds,two,six,additional_test,expression_sha256,usage",
+          "method": "english_keep",
+          "missed": 2,
+          "rows": [
+            [
+              "pings",
+              [
+                false,
+                true
+              ],
+              true,
+              true,
+              true,
+              "61a7ec0f6dcd38f52cb4cdab91a0114fc71e36d10239a48272a5f7c40b3c9390",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 172
+              }
+            ],
+            [
+              "times",
+              [
+                true,
+                true
+              ],
+              true,
+              true,
+              true,
+              "811b38390bda04ab0ceb2805c5c5fae879090444ff2918002e13290a55e44103",
+              {
+                "cut": false,
+                "output": 17,
+                "prompt": 172
+              }
+            ],
+            [
+              "times",
+              [
+                false,
+                false
+              ],
+              true,
+              true,
+              true,
+              "9cd2080d33cbec95ffed5d37acb02cd282d61edfd983dcdade16eb10f17810fd",
+              {
+                "cut": false,
+                "output": 17,
+                "prompt": 164
+              }
+            ],
+            [
+              "pings",
+              [
+                true,
+                true
+              ],
+              true,
+              true,
+              true,
+              "91ab24e89f20d5e97c5002bd5d6687c3f13e4b87fe451f6639bd4bc5924d376b",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 176
+              }
+            ],
+            [
+              "pings",
+              [
+                false,
+                false
+              ],
+              false,
+              false,
+              false,
+              "61a7ec0f6dcd38f52cb4cdab91a0114fc71e36d10239a48272a5f7c40b3c9390",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 168
+              }
+            ],
+            [
+              "visits",
+              [
+                true,
+                false
+              ],
+              true,
+              true,
+              true,
+              "7c1717f4e2f4627a2b38f71063b036078704d001afaf4046196fb64ad27792b3",
+              {
+                "cut": false,
+                "output": 17,
+                "prompt": 170
+              }
+            ],
+            [
+              "times",
+              [
+                true,
+                false
+              ],
+              true,
+              true,
+              true,
+              "55fa16705d6e11c8532201a53285f7d3936f521faf5a8b96ca87484510e3cba9",
+              {
+                "cut": false,
+                "output": 17,
+                "prompt": 168
+              }
+            ],
+            [
+              "visits",
+              [
+                false,
+                true
+              ],
+              true,
+              true,
+              true,
+              "cf5a232f18868f8c01bc9d7939766f618331259778b2408a2d131e5bf33c101d",
+              {
+                "cut": false,
+                "output": 17,
+                "prompt": 170
+              }
+            ],
+            [
+              "pings",
+              [
+                true,
+                false
+              ],
+              true,
+              true,
+              true,
+              "a83abcfc762ed1cde6f80a13161be4ac3ee306e68e9264c365245b242f9bdbb2",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 172
+              }
+            ],
+            [
+              "visits",
+              [
+                true,
+                true
+              ],
+              true,
+              true,
+              true,
+              "171f6932806f0434af46750b9918ed9e3f9aa89f8d69c35291d9765f2169a48f",
+              {
+                "cut": false,
+                "output": 17,
+                "prompt": 174
+              }
+            ],
+            [
+              "times",
+              [
+                false,
+                true
+              ],
+              true,
+              true,
+              true,
+              "b926b9401bc332a2d502755c6638221edc90a5bcf32b1f5eb99da815a290bb5a",
+              {
+                "cut": false,
+                "output": 17,
+                "prompt": 168
+              }
+            ],
+            [
+              "visits",
+              [
+                false,
+                false
+              ],
+              false,
+              false,
+              false,
+              "cf5a232f18868f8c01bc9d7939766f618331259778b2408a2d131e5bf33c101d",
+              {
+                "cut": false,
+                "output": 17,
+                "prompt": 166
+              }
+            ]
+          ],
+          "six": 10,
+          "tested": 12,
+          "two": 10,
+          "wrong_six": 0,
+          "wrong_two": 0
+        },
+        {
+          "columns": "series,bounds,two,six,additional_test,expression_sha256,usage",
+          "method": "english_sum",
+          "missed": 3,
+          "rows": [
+            [
+              "visits",
+              [
+                false,
+                true
+              ],
+              true,
+              true,
+              true,
+              "0bf52080b941a44e77f9afff595d875b6f67422421d9269062f06918448e3a98",
+              {
+                "cut": false,
+                "output": 17,
+                "prompt": 164
+              }
+            ],
+            [
+              "pings",
+              [
+                true,
+                true
+              ],
+              true,
+              true,
+              true,
+              "0bd7d3e804d6871a52b1d9ab5fb98fb6b6f4a27574360832c845f698cfbfc4a2",
+              {
+                "cut": false,
+                "output": 19,
+                "prompt": 170
+              }
+            ],
+            [
+              "times",
+              [
+                true,
+                false
+              ],
+              true,
+              true,
+              true,
+              "44da5213c740e51744042186fc50027670422b154e8c02c0c4fcc39feb807f45",
+              {
+                "cut": false,
+                "output": 17,
+                "prompt": 162
+              }
+            ],
+            [
+              "visits",
+              [
+                true,
+                true
+              ],
+              true,
+              true,
+              true,
+              "fc77a59e5754c8fa89c4bafc43df4c3d7146c477a0469edf22d52f4adb37a862",
+              {
+                "cut": false,
+                "output": 17,
+                "prompt": 168
+              }
+            ],
+            [
+              "pings",
+              [
+                false,
+                false
+              ],
+              false,
+              false,
+              false,
+              "a6f4e6ccbdbfa5b595c9dfc1c0736c1cfa030cb81fa8d0a306df78b42c8cd4a8",
+              {
+                "cut": false,
+                "output": 19,
+                "prompt": 162
+              }
+            ],
+            [
+              "pings",
+              [
+                false,
+                true
+              ],
+              true,
+              true,
+              true,
+              "af182007edc8e0a02352dde60d56620a0464429ea55cf2bfb0c342920ff40096",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 166
+              }
+            ],
+            [
+              "visits",
+              [
+                false,
+                false
+              ],
+              false,
+              false,
+              false,
+              "66afd3e468b5fcf77d85f3a02d91cdd888e65e8c4cfe2cef36ce67ebadd21522",
+              {
+                "cut": false,
+                "output": 17,
+                "prompt": 160
+              }
+            ],
+            [
+              "times",
+              [
+                false,
+                true
+              ],
+              true,
+              true,
+              true,
+              "7875efa1e0a5d6adf7751c9e17df1ba6022d314024a1a0bf36ddce86955668af",
+              {
+                "cut": false,
+                "output": 17,
+                "prompt": 162
+              }
+            ],
+            [
+              "times",
+              [
+                true,
+                true
+              ],
+              true,
+              true,
+              true,
+              "07625eeda57eff8a78833d7cd46dba4b40296d3e679054e5dd22597d4835d811",
+              {
+                "cut": false,
+                "output": 17,
+                "prompt": 166
+              }
+            ],
+            [
+              "times",
+              [
+                false,
+                false
+              ],
+              false,
+              false,
+              false,
+              "1dc796654257a4abc437bbf6f2427410b12f4cf7d9c4acbc54d0b75d428312fc",
+              {
+                "cut": false,
+                "output": 15,
+                "prompt": 158
+              }
+            ],
+            [
+              "visits",
+              [
+                true,
+                false
+              ],
+              true,
+              true,
+              true,
+              "0ea632e69adff88129128489e1b11d05f1d9c65c89dcb26719943c31b852250b",
+              {
+                "cut": false,
+                "output": 17,
+                "prompt": 164
+              }
+            ],
+            [
+              "pings",
+              [
+                true,
+                false
+              ],
+              true,
+              true,
+              true,
+              "364e01f1b0a492eae69cb9c6cc8a244ce3aeb0d533605df00116e20320c89419",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 166
+              }
+            ]
+          ],
+          "six": 9,
+          "tested": 12,
+          "two": 9,
+          "wrong_six": 0,
+          "wrong_two": 0
+        },
+        {
+          "columns": "series,bounds,two,six,additional_test,expression_sha256,usage",
+          "method": "korean_any",
+          "missed": 12,
+          "rows": [
+            [
+              "times",
+              [
+                false,
+                true
+              ],
+              false,
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 16,
+                "prompt": 186
+              }
+            ],
+            [
+              "times",
+              [
+                true,
+                false
+              ],
+              false,
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 15,
+                "prompt": 184
+              }
+            ],
+            [
+              "pings",
+              [
+                false,
+                false
+              ],
+              false,
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 17,
+                "prompt": 190
+              }
+            ],
+            [
+              "pings",
+              [
+                false,
+                true
+              ],
+              false,
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 17,
+                "prompt": 190
+              }
+            ],
+            [
+              "times",
+              [
+                true,
+                true
+              ],
+              false,
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 15,
+                "prompt": 184
+              }
+            ],
+            [
+              "visits",
+              [
+                true,
+                false
+              ],
+              false,
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 24,
+                "prompt": 186
+              }
+            ],
+            [
+              "pings",
+              [
+                true,
+                false
+              ],
+              false,
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 17,
+                "prompt": 188
+              }
+            ],
+            [
+              "times",
+              [
+                false,
+                false
+              ],
+              false,
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 23,
+                "prompt": 186
+              }
+            ],
+            [
+              "visits",
+              [
+                false,
+                false
+              ],
+              false,
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 38,
+                "prompt": 188
+              }
+            ],
+            [
+              "visits",
+              [
+                true,
+                true
+              ],
+              false,
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 16,
+                "prompt": 186
+              }
+            ],
+            [
+              "visits",
+              [
+                false,
+                true
+              ],
+              false,
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 16,
+                "prompt": 188
+              }
+            ],
+            [
+              "pings",
+              [
+                true,
+                true
+              ],
+              false,
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 32,
+                "prompt": 188
+              }
+            ]
+          ],
+          "six": 0,
+          "tested": 12,
+          "two": 0,
+          "wrong_six": 0,
+          "wrong_two": 0
+        },
+        {
+          "columns": "series,bounds,two,six,additional_test,expression_sha256,usage",
+          "method": "korean_count",
+          "missed": 9,
+          "rows": [
+            [
+              "visits",
+              [
+                true,
+                false
+              ],
+              false,
+              false,
+              false,
+              "027b76b81479abbc204f30d85a8e9f171587ac8c198024cf7dedecf382b78052",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 174
+              }
+            ],
+            [
+              "pings",
+              [
+                true,
+                false
+              ],
+              false,
+              false,
+              false,
+              "1ca2ea2ee2409bd08faa43dd5ceece0bed40e1681d9e4b6befc7a7a5f47f2a29",
+              {
+                "cut": false,
+                "output": 19,
+                "prompt": 176
+              }
+            ],
+            [
+              "times",
+              [
+                true,
+                true
+              ],
+              false,
+              false,
+              false,
+              "4a5bed0af893581a25cf335523f7419d2d9e3ac08a7fbfe17b2e8666fe06ed3f",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 172
+              }
+            ],
+            [
+              "times",
+              [
+                true,
+                false
+              ],
+              true,
+              true,
+              true,
+              "0bba7c9e4627b062281528c532abdeee949d00a9e93c6e3fd85f4eebdae12595",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 172
+              }
+            ],
+            [
+              "times",
+              [
+                false,
+                true
+              ],
+              false,
+              false,
+              false,
+              "9e535f385581de12814e4c0662cf4976948094cf390117a5b40d542c7e02a14c",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 174
+              }
+            ],
+            [
+              "visits",
+              [
+                false,
+                true
+              ],
+              false,
+              false,
+              false,
+              "cbb1babfbbec942493013e74edbe2e8a0bd84f0596e2912b2bb1c88d689d05b9",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 176
+              }
+            ],
+            [
+              "pings",
+              [
+                false,
+                true
+              ],
+              false,
+              false,
+              false,
+              "362a578023514a2985b98e69caa5b99a86d4ec0e77ba5cf26b7e00f26843d25e",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 178
+              }
+            ],
+            [
+              "pings",
+              [
+                true,
+                true
+              ],
+              false,
+              false,
+              false,
+              "94ec9059bd917eb749a057c5469b553f6fc51132136c734a485f3952098eddb4",
+              {
+                "cut": false,
+                "output": 19,
+                "prompt": 176
+              }
+            ],
+            [
+              "times",
+              [
+                false,
+                false
+              ],
+              true,
+              true,
+              true,
+              "01008e2cc602edee990efec67f5c2d0d18c234f9ee9f4a575a67f4e20a032185",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 174
+              }
+            ],
+            [
+              "pings",
+              [
+                false,
+                false
+              ],
+              true,
+              true,
+              true,
+              "2059d9d2e0b230195e4a47d9a5f2a840be907dc5017bb7ff26b60fc08cc487a8",
+              {
+                "cut": false,
+                "output": 19,
+                "prompt": 178
+              }
+            ],
+            [
+              "visits",
+              [
+                true,
+                true
+              ],
+              false,
+              false,
+              false,
+              "b3f072074c0d238a32eea18a8fc2b4f7a924576fb612e6a7a4d971ad04098b17",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 174
+              }
+            ],
+            [
+              "visits",
+              [
+                false,
+                false
+              ],
+              true,
+              false,
+              false,
+              "027b76b81479abbc204f30d85a8e9f171587ac8c198024cf7dedecf382b78052",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 176
+              }
+            ]
+          ],
+          "six": 3,
+          "tested": 12,
+          "two": 4,
+          "wrong_six": 0,
+          "wrong_two": 1
+        },
+        {
+          "columns": "series,bounds,two,six,additional_test,expression_sha256,usage",
+          "method": "korean_keep",
+          "missed": 9,
+          "rows": [
+            [
+              "times",
+              [
+                false,
+                false
+              ],
+              true,
+              true,
+              true,
+              "f2dda5e53f9b17ada79067349de5910eec2735f7192401934c92f402d5823ef4",
+              {
+                "cut": false,
+                "output": 17,
+                "prompt": 184
+              }
+            ],
+            [
+              "times",
+              [
+                false,
+                true
+              ],
+              false,
+              false,
+              false,
+              "4f2fdb94b275a7ce6a1dfa79e2142ab1e11166702a127c61852642c5e56d5fd6",
+              {
+                "cut": false,
+                "output": 17,
+                "prompt": 184
+              }
+            ],
+            [
+              "times",
+              [
+                true,
+                true
+              ],
+              true,
+              true,
+              true,
+              "811b38390bda04ab0ceb2805c5c5fae879090444ff2918002e13290a55e44103",
+              {
+                "cut": false,
+                "output": 17,
+                "prompt": 182
+              }
+            ],
+            [
+              "pings",
+              [
+                true,
+                false
+              ],
+              false,
+              false,
+              false,
+              "0336862b5c6c2f00f05580d839cacea7f6562fed26ce80b9f0591b43ea6352c7",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 186
+              }
+            ],
+            [
+              "visits",
+              [
+                false,
+                true
+              ],
+              false,
+              false,
+              false,
+              "1c19318aadb51c8ca2459ae66c1b7716d8618cdd22607221088f5af20be3723c",
+              {
+                "cut": false,
+                "output": 17,
+                "prompt": 186
+              }
+            ],
+            [
+              "visits",
+              [
+                true,
+                true
+              ],
+              false,
+              false,
+              false,
+              "68f1d6e9fa624904af899c2c6971a5ef752e296f684820792fc41142fac3c75d",
+              {
+                "cut": false,
+                "output": 17,
+                "prompt": 184
+              }
+            ],
+            [
+              "visits",
+              [
+                false,
+                false
+              ],
+              true,
+              true,
+              true,
+              "ade554b786d769144c5666e06f9ee5678310117e3720276ead80486e4098c64e",
+              {
+                "cut": false,
+                "output": 17,
+                "prompt": 186
+              }
+            ],
+            [
+              "times",
+              [
+                true,
+                false
+              ],
+              false,
+              false,
+              false,
+              "30d6547c2b58cdd0566539ffdb716f7fb767f182cec042315195ed899298db7b",
+              {
+                "cut": false,
+                "output": 17,
+                "prompt": 182
+              }
+            ],
+            [
+              "pings",
+              [
+                false,
+                true
+              ],
+              false,
+              false,
+              false,
+              "1be9a35b54540cc0ab42bf46ab1b9489ef22955e46d5c66f6550a684a524d8ed",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 188
+              }
+            ],
+            [
+              "pings",
+              [
+                true,
+                true
+              ],
+              false,
+              false,
+              false,
+              "0336862b5c6c2f00f05580d839cacea7f6562fed26ce80b9f0591b43ea6352c7",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 186
+              }
+            ],
+            [
+              "visits",
+              [
+                true,
+                false
+              ],
+              false,
+              false,
+              false,
+              "c5b23f2cfced908df3e16309e008382bd5740815449bfdc3f6a520034b64c8f7",
+              {
+                "cut": false,
+                "output": 17,
+                "prompt": 184
+              }
+            ],
+            [
+              "pings",
+              [
+                false,
+                false
+              ],
+              false,
+              false,
+              false,
+              "66dbfb774998c65e98539e867e747ef2fa72288fc6a36148cb84a1d6a81324e9",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 188
+              }
+            ]
+          ],
+          "six": 3,
+          "tested": 12,
+          "two": 3,
+          "wrong_six": 0,
+          "wrong_two": 0
+        },
+        {
+          "columns": "series,bounds,two,six,additional_test,expression_sha256,usage",
+          "method": "korean_sum",
+          "missed": 10,
+          "rows": [
+            [
+              "pings",
+              [
+                true,
+                true
+              ],
+              false,
+              false,
+              false,
+              "b0b3ac66de1f376031c492decf88eccedb579da2628807165ee6efa6948e3885",
+              {
+                "cut": false,
+                "output": 21,
+                "prompt": 178
+              }
+            ],
+            [
+              "times",
+              [
+                false,
+                false
+              ],
+              true,
+              true,
+              true,
+              "88d91123c1a4a0973b081f23f2aa2bc1261ab5db55cf993412392dc615e0fdd9",
+              {
+                "cut": false,
+                "output": 17,
+                "prompt": 176
+              }
+            ],
+            [
+              "times",
+              [
+                true,
+                false
+              ],
+              false,
+              false,
+              false,
+              "dcf6263f9214de1e36d6537a9c23a98814cc3035f47d35ff39fe4899c5ca2160",
+              {
+                "cut": false,
+                "output": 17,
+                "prompt": 174
+              }
+            ],
+            [
+              "times",
+              [
+                false,
+                true
+              ],
+              false,
+              false,
+              false,
+              "151866e8d01187d704ad3fe961628523745c6f6edbb279a218f3c6f7dae446f6",
+              {
+                "cut": false,
+                "output": 17,
+                "prompt": 176
+              }
+            ],
+            [
+              "times",
+              [
+                true,
+                true
+              ],
+              false,
+              false,
+              false,
+              "6f6210c8cc7019e9a45e44616269d809e6d2c7bff86b8970e4a994b745e2afe2",
+              {
+                "cut": false,
+                "output": 17,
+                "prompt": 174
+              }
+            ],
+            [
+              "pings",
+              [
+                true,
+                false
+              ],
+              false,
+              false,
+              false,
+              "5c766ecb6269729052150034c962b44e279a7738c3c90b5022599805f7e44788",
+              {
+                "cut": false,
+                "output": 24,
+                "prompt": 178
+              }
+            ],
+            [
+              "visits",
+              [
+                true,
+                false
+              ],
+              false,
+              false,
+              false,
+              "20ecf933b31273ea6908cc69bf185555c88859fc42a2dc7b99fd581beba5b964",
+              {
+                "cut": false,
+                "output": 17,
+                "prompt": 176
+              }
+            ],
+            [
+              "pings",
+              [
+                false,
+                false
+              ],
+              false,
+              false,
+              false,
+              "ff81bdd8df5dc5f0c4141a58c2a12547d8fb12e713063175e98062c2a913f42f",
+              {
+                "cut": false,
+                "output": 27,
+                "prompt": 180
+              }
+            ],
+            [
+              "visits",
+              [
+                false,
+                false
+              ],
+              true,
+              true,
+              true,
+              "21d4d4105430ca84579db5939d69512062f71e71cf6616ea69d1025694455bb2",
+              {
+                "cut": false,
+                "output": 17,
+                "prompt": 178
+              }
+            ],
+            [
+              "visits",
+              [
+                false,
+                true
+              ],
+              false,
+              false,
+              false,
+              "b5da679721807d9f88a6f49f0f24042121b28cff85ea251af4c32c2ad41f043f",
+              {
+                "cut": false,
+                "output": 17,
+                "prompt": 178
+              }
+            ],
+            [
+              "visits",
+              [
+                true,
+                true
+              ],
+              false,
+              false,
+              false,
+              "2f610c66881d35eb37fd4a3d40d93d1670ce909a7b2267d860b6b720ecf8b2ca",
+              {
+                "cut": false,
+                "output": 17,
+                "prompt": 176
+              }
+            ],
+            [
+              "pings",
+              [
+                false,
+                true
+              ],
+              false,
+              false,
+              false,
+              "fe97659f77fbed7407c99dd752026b1b855215377216266f89b34bc354294e63",
+              {
+                "cut": false,
+                "output": 19,
+                "prompt": 180
+              }
+            ]
+          ],
+          "six": 2,
+          "tested": 12,
+          "two": 2,
+          "wrong_six": 0,
+          "wrong_two": 0
+        },
+        {
+          "columns": "series,bounds,two,six,additional_test,expression_sha256,usage",
+          "method": "symbol_any",
+          "missed": 12,
+          "rows": [
+            [
+              "pings",
+              [
+                true,
+                true
+              ],
+              false,
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 17,
+                "prompt": 172
+              }
+            ],
+            [
+              "pings",
+              [
+                false,
+                false
+              ],
+              false,
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 17,
+                "prompt": 172
+              }
+            ],
+            [
+              "times",
+              [
+                true,
+                true
+              ],
+              false,
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 15,
+                "prompt": 166
+              }
+            ],
+            [
+              "visits",
+              [
+                true,
+                false
+              ],
+              false,
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 15,
+                "prompt": 168
+              }
+            ],
+            [
+              "visits",
+              [
+                false,
+                false
+              ],
+              false,
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 15,
+                "prompt": 168
+              }
+            ],
+            [
+              "visits",
+              [
+                true,
+                true
+              ],
+              false,
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 15,
+                "prompt": 168
+              }
+            ],
+            [
+              "pings",
+              [
+                false,
+                true
+              ],
+              false,
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 17,
+                "prompt": 172
+              }
+            ],
+            [
+              "times",
+              [
+                false,
+                true
+              ],
+              false,
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 15,
+                "prompt": 166
+              }
+            ],
+            [
+              "visits",
+              [
+                false,
+                true
+              ],
+              false,
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 15,
+                "prompt": 168
+              }
+            ],
+            [
+              "times",
+              [
+                false,
+                false
+              ],
+              false,
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 14,
+                "prompt": 166
+              }
+            ],
+            [
+              "pings",
+              [
+                true,
+                false
+              ],
+              false,
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 17,
+                "prompt": 172
+              }
+            ],
+            [
+              "times",
+              [
+                true,
+                false
+              ],
+              false,
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 15,
+                "prompt": 166
+              }
+            ]
+          ],
+          "six": 0,
+          "tested": 12,
+          "two": 0,
+          "wrong_six": 0,
+          "wrong_two": 0
+        },
+        {
+          "columns": "series,bounds,two,six,additional_test,expression_sha256,usage",
+          "method": "symbol_count",
+          "missed": 1,
+          "rows": [
+            [
+              "times",
+              [
+                true,
+                true
+              ],
+              true,
+              true,
+              true,
+              "06d4e68d1e078e16a832e660a5597e412f5b3391f6ebbbce28f072e41c7bfee0",
+              {
+                "cut": false,
+                "output": 16,
+                "prompt": 158
+              }
+            ],
+            [
+              "times",
+              [
+                false,
+                false
+              ],
+              true,
+              true,
+              true,
+              "bc842ff7b62f4e2cca79282ac69b438d299b79fd514cc1fd3ab4c824caa2f29e",
+              {
+                "cut": false,
+                "output": 16,
+                "prompt": 158
+              }
+            ],
+            [
+              "pings",
+              [
+                true,
+                false
+              ],
+              true,
+              true,
+              true,
+              "b201f526253b384ac9733df803e5a87e4cb9fd605c2fc6b15447ea81928fc0db",
+              {
+                "cut": false,
+                "output": 17,
+                "prompt": 164
+              }
+            ],
+            [
+              "visits",
+              [
+                false,
+                false
+              ],
+              false,
+              false,
+              false,
+              "fdf38d80ce9b3f798bcdaee49cfd32214bea96cbd50beb2f61289cb7097f42cf",
+              {
+                "cut": false,
+                "output": 16,
+                "prompt": 160
+              }
+            ],
+            [
+              "visits",
+              [
+                true,
+                false
+              ],
+              true,
+              true,
+              true,
+              "176e8c9383195e1017103ca8566d1ca549296e40b2ddfc45c93befa6a727618f",
+              {
+                "cut": false,
+                "output": 16,
+                "prompt": 160
+              }
+            ],
+            [
+              "times",
+              [
+                true,
+                false
+              ],
+              true,
+              true,
+              true,
+              "79cd61b5f534f312f6ea8814af460ff9a4f979a987e3341715d8d717f12b1a3e",
+              {
+                "cut": false,
+                "output": 16,
+                "prompt": 158
+              }
+            ],
+            [
+              "pings",
+              [
+                false,
+                true
+              ],
+              true,
+              true,
+              true,
+              "a3e5bfc162c6ebc8fa64bf9a329d1c5829c1320e026e6194b2eadbf5f9ccab67",
+              {
+                "cut": false,
+                "output": 17,
+                "prompt": 164
+              }
+            ],
+            [
+              "visits",
+              [
+                false,
+                true
+              ],
+              true,
+              true,
+              true,
+              "b2c89f46d5429ea80fe44f3f25f024f58d60237f8eb178f817c431dec9092aa1",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 160
+              }
+            ],
+            [
+              "times",
+              [
+                false,
+                true
+              ],
+              true,
+              true,
+              true,
+              "24546ec956bed4ce6e115ecb393767f35770a8b77992fb69e2aba49830e7eb2c",
+              {
+                "cut": false,
+                "output": 16,
+                "prompt": 158
+              }
+            ],
+            [
+              "pings",
+              [
+                false,
+                false
+              ],
+              true,
+              true,
+              true,
+              "c438d7b5b85705f3318d8e3a24ab1acf9e17e004993ae3d3537c67c3f888cb54",
+              {
+                "cut": false,
+                "output": 17,
+                "prompt": 164
+              }
+            ],
+            [
+              "visits",
+              [
+                true,
+                true
+              ],
+              true,
+              true,
+              true,
+              "fdf38d80ce9b3f798bcdaee49cfd32214bea96cbd50beb2f61289cb7097f42cf",
+              {
+                "cut": false,
+                "output": 16,
+                "prompt": 160
+              }
+            ],
+            [
+              "pings",
+              [
+                true,
+                true
+              ],
+              true,
+              true,
+              true,
+              "e65b00f5040947b1deffc9afe59414d782b6754fea7809a40c17c14e6e9471b0",
+              {
+                "cut": false,
+                "output": 17,
+                "prompt": 164
+              }
+            ]
+          ],
+          "six": 11,
+          "tested": 12,
+          "two": 11,
+          "wrong_six": 0,
+          "wrong_two": 0
+        },
+        {
+          "columns": "series,bounds,two,six,additional_test,expression_sha256,usage",
+          "method": "symbol_keep",
+          "missed": 9,
+          "rows": [
+            [
+              "times",
+              [
+                true,
+                false
+              ],
+              true,
+              true,
+              true,
+              "ec4d5ab09bc76b8e3c781eb347ad918c8642cb936e53bf16fd442aa15d340c5d",
+              {
+                "cut": false,
+                "output": 15,
+                "prompt": 164
+              }
+            ],
+            [
+              "visits",
+              [
+                true,
+                false
+              ],
+              false,
+              false,
+              false,
+              "27909c7a22eb93a6f98636cf0cb8dbe00925b07007b00be3d65cd00313a4d746",
+              {
+                "cut": false,
+                "output": 15,
+                "prompt": 166
+              }
+            ],
+            [
+              "pings",
+              [
+                false,
+                true
+              ],
+              false,
+              false,
+              false,
+              "95135ce42a2d6db3ab39bdf2d79fadfdc93a7e4e2857dc55a6b57d0f8bd6cad8",
+              {
+                "cut": false,
+                "output": 16,
+                "prompt": 170
+              }
+            ],
+            [
+              "visits",
+              [
+                false,
+                true
+              ],
+              false,
+              false,
+              false,
+              "27909c7a22eb93a6f98636cf0cb8dbe00925b07007b00be3d65cd00313a4d746",
+              {
+                "cut": false,
+                "output": 15,
+                "prompt": 166
+              }
+            ],
+            [
+              "pings",
+              [
+                true,
+                true
+              ],
+              false,
+              false,
+              false,
+              "61a7ec0f6dcd38f52cb4cdab91a0114fc71e36d10239a48272a5f7c40b3c9390",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 170
+              }
+            ],
+            [
+              "visits",
+              [
+                true,
+                true
+              ],
+              true,
+              true,
+              true,
+              "27909c7a22eb93a6f98636cf0cb8dbe00925b07007b00be3d65cd00313a4d746",
+              {
+                "cut": false,
+                "output": 15,
+                "prompt": 166
+              }
+            ],
+            [
+              "pings",
+              [
+                true,
+                false
+              ],
+              false,
+              false,
+              false,
+              "873be66a4181290fa66dd50aa459a27fd69af73b00395550fc92a2c473768586",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 170
+              }
+            ],
+            [
+              "times",
+              [
+                true,
+                true
+              ],
+              true,
+              true,
+              true,
+              "1c1f639f25143c253630f6699fd106b0eba368871585a2d7e2bdca4019db7ffc",
+              {
+                "cut": false,
+                "output": 15,
+                "prompt": 164
+              }
+            ],
+            [
+              "times",
+              [
+                false,
+                true
+              ],
+              false,
+              false,
+              false,
+              "1c1f639f25143c253630f6699fd106b0eba368871585a2d7e2bdca4019db7ffc",
+              {
+                "cut": false,
+                "output": 15,
+                "prompt": 164
+              }
+            ],
+            [
+              "pings",
+              [
+                false,
+                false
+              ],
+              false,
+              false,
+              false,
+              "698278e9f06b32efd9cc2ce31364b0609fa879144790bcf4d24a2fc227ef93c8",
+              {
+                "cut": false,
+                "output": 16,
+                "prompt": 170
+              }
+            ],
+            [
+              "times",
+              [
+                false,
+                false
+              ],
+              false,
+              false,
+              false,
+              "ec4d5ab09bc76b8e3c781eb347ad918c8642cb936e53bf16fd442aa15d340c5d",
+              {
+                "cut": false,
+                "output": 15,
+                "prompt": 164
+              }
+            ],
+            [
+              "visits",
+              [
+                false,
+                false
+              ],
+              false,
+              false,
+              false,
+              "27909c7a22eb93a6f98636cf0cb8dbe00925b07007b00be3d65cd00313a4d746",
+              {
+                "cut": false,
+                "output": 15,
+                "prompt": 166
+              }
+            ]
+          ],
+          "six": 3,
+          "tested": 12,
+          "two": 3,
+          "wrong_six": 0,
+          "wrong_two": 0
+        },
+        {
+          "columns": "series,bounds,two,six,additional_test,expression_sha256,usage",
+          "method": "symbol_sum",
+          "missed": 7,
+          "rows": [
+            [
+              "times",
+              [
+                true,
+                true
+              ],
+              true,
+              true,
+              true,
+              "8f58b80475b63c6a7aaa71de5de0951751844d567f3f1d491fe8219d05c7f023",
+              {
+                "cut": false,
+                "output": 15,
+                "prompt": 158
+              }
+            ],
+            [
+              "pings",
+              [
+                false,
+                true
+              ],
+              false,
+              false,
+              false,
+              "dbbcc0a82a45ce50198eddd005189b37bca88a36536e528d523c3ba45e5e5bd9",
+              {
+                "cut": false,
+                "output": 17,
+                "prompt": 164
+              }
+            ],
+            [
+              "pings",
+              [
+                false,
+                false
+              ],
+              false,
+              false,
+              false,
+              "a4a4b4046993021434e1f3db0f26eaca53b512bdcced95b0a44038298d411ecf",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 164
+              }
+            ],
+            [
+              "pings",
+              [
+                true,
+                false
+              ],
+              false,
+              false,
+              false,
+              "1992fb57c5b567dcbba4773b8e1fdb0c838b290423fc2b64dac4e715fc9804b7",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 164
+              }
+            ],
+            [
+              "times",
+              [
+                true,
+                false
+              ],
+              true,
+              true,
+              true,
+              "1dc796654257a4abc437bbf6f2427410b12f4cf7d9c4acbc54d0b75d428312fc",
+              {
+                "cut": false,
+                "output": 15,
+                "prompt": 158
+              }
+            ],
+            [
+              "times",
+              [
+                false,
+                false
+              ],
+              false,
+              false,
+              false,
+              "8f58b80475b63c6a7aaa71de5de0951751844d567f3f1d491fe8219d05c7f023",
+              {
+                "cut": false,
+                "output": 15,
+                "prompt": 158
+              }
+            ],
+            [
+              "pings",
+              [
+                true,
+                true
+              ],
+              true,
+              true,
+              true,
+              "dbbcc0a82a45ce50198eddd005189b37bca88a36536e528d523c3ba45e5e5bd9",
+              {
+                "cut": false,
+                "output": 17,
+                "prompt": 164
+              }
+            ],
+            [
+              "visits",
+              [
+                false,
+                false
+              ],
+              false,
+              false,
+              false,
+              "52e093111f7e0ea1bc8157fc041e83727f983c729097e033e5b8b25e9c3dc7d9",
+              {
+                "cut": false,
+                "output": 15,
+                "prompt": 160
+              }
+            ],
+            [
+              "visits",
+              [
+                true,
+                false
+              ],
+              true,
+              true,
+              true,
+              "eb9431be0ffc45237fef8cdf826e0d2fc6ba883039e374fff994bb251a2f1176",
+              {
+                "cut": false,
+                "output": 15,
+                "prompt": 160
+              }
+            ],
+            [
+              "visits",
+              [
+                false,
+                true
+              ],
+              false,
+              false,
+              false,
+              "52e093111f7e0ea1bc8157fc041e83727f983c729097e033e5b8b25e9c3dc7d9",
+              {
+                "cut": false,
+                "output": 15,
+                "prompt": 160
+              }
+            ],
+            [
+              "times",
+              [
+                false,
+                true
+              ],
+              false,
+              false,
+              false,
+              "8f58b80475b63c6a7aaa71de5de0951751844d567f3f1d491fe8219d05c7f023",
+              {
+                "cut": false,
+                "output": 15,
+                "prompt": 158
+              }
+            ],
+            [
+              "visits",
+              [
+                true,
+                true
+              ],
+              true,
+              true,
+              true,
+              "52e093111f7e0ea1bc8157fc041e83727f983c729097e033e5b8b25e9c3dc7d9",
+              {
+                "cut": false,
+                "output": 15,
+                "prompt": 160
+              }
+            ]
+          ],
+          "six": 5,
+          "tested": 12,
+          "two": 5,
+          "wrong_six": 0,
+          "wrong_two": 0
+        }
+      ]
+    },
+    {
+      "name": "compare (windows-2022)",
+      "id": 163180648672,
+      "conclusion": "success",
+      "observations": [
+        {
+          "method": "windows_not_run",
+          "missed": 0,
+          "tested": 0
+        }
+      ]
+    }
+  ]
+}
