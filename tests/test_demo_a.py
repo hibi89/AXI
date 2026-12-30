@@ -35,3 +35,27 @@ class DemoA(unittest.TestCase):
             count=2, total_cents=220, status="OK"))])
         self.assertEqual(unknown["status"], "HOLD")
         self.assertEqual(unknown["candidates"], [])
+
+    def test_workbench_cancel_and_compare(self):
+        from unittest.mock import Mock, patch
+        try:
+            from axi.ui import Desk
+        except ImportError as exc:
+            if exc.name not in ("tkinter", "_tkinter"):
+                raise
+            self.skipTest("tkinter unavailable")
+        desk = Mock(pending=None)
+        spec = Path(__file__).resolve().parents[1] / "fixtures" / "settlement.json"
+        with patch("axi.ui.filedialog.askopenfilename", side_effect=[
+                str(spec), "", str(spec), "one.axnode", "two.axnode"]), \
+                patch("axi.ui.messagebox.askyesno", side_effect=[True, False]), \
+                patch("axi.preview.plan", return_value=dict(
+                    decision="CHOOSE", reason="identity_required")) as planner:
+            Desk.preview_nodes(desk)
+            planner.assert_not_called()
+            desk.show.assert_not_called()
+            Desk.preview_nodes(desk)
+            planner.assert_called_once_with(json.loads(spec.read_bytes()),
+                                            [Path("one.axnode"), Path("two.axnode")])
+            desk.show.assert_called_once_with(planner.return_value)
+            self.assertIn("전표", desk.status.set.call_args.args[0])

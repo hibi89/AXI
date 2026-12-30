@@ -73,8 +73,17 @@ def renamed_input(task):
 
 
 def snapshot():
-    return {str(p): p.read_bytes() for p in Path(".axi").rglob("*") if p.is_file()
-            and not p.name.endswith("-shm")}
+    # Opening a WAL database in read-only mode can create an empty WAL
+    # and a shared-memory index. Compare logical records AND persistent bytes.
+    import sqlite3
+    ledger = Path(".axi/store.sqlite")
+    with contextlib.closing(sqlite3.connect(ledger.resolve().as_uri()+"?mode=ro", uri=True)) as db:
+        db.execute("PRAGMA query_only=ON")
+        db.execute("BEGIN")
+        records = tuple(db.iterdump())
+    files = {str(p): p.read_bytes() for p in Path(".axi").rglob("*") if p.is_file()
+             and p != ledger.with_name("store.sqlite-shm")}
+    return records, files
 
 
 def exercise(tasks, lessons):
@@ -95,7 +104,10 @@ def exercise(tasks, lessons):
     assert files[0].name == files[1].name
     a, b = tasks["D02-raw"], tasks["D03-raw"]
     assert a["case"]["rows"] == b["case"]["rows"]
+    wal = Path(".axi/store.sqlite-wal")
+    initial = wal.stat().st_size if wal.exists() else None
     before = snapshot()
+    opened = wal.stat().st_size if wal.exists() else None
     pending = dict(b, case={k:v for k,v in b["case"].items() if k != "identity"})
     question = plan(pending, files)
     assert question["decision"] == "CHOOSE" and not question["allowed_effects"]
@@ -116,7 +128,10 @@ def exercise(tasks, lessons):
     args = ["experience", "preview", "--spec", "spec.json", *map(str, files)]
     code, raw = capture(lambda: cli(args))
     assert code == 0 and json.loads(raw) == plan(b, files)
-    assert snapshot() == before, "preview modified workspace"
+    after = snapshot()
+    assert before[0] == after[0], "preview changed ledger records"
+    assert before[1] == after[1], [k for k in set(before[1]) | set(after[1])
+                                   if before[1].get(k) != after[1].get(k)]
     results = {}
     for name in tasks:
         spec = renamed_input(tasks[name])
@@ -139,7 +154,7 @@ def exercise(tasks, lessons):
         registry.change(key, 1, "revoke", "synthetic")
         stale = plan(b, [path])
         assert stale["decision"] == "HOLD" and stale["reason"] == "inactive_version"
-    return results
+    return results, [initial, opened]
 
 
 def run():
@@ -156,13 +171,13 @@ def run():
     sys.addaudithook(guard)
     model.Ollama.generate = lambda *a, **kw: sys.exit(97)
     with tempfile.TemporaryDirectory() as tmp, contextlib.chdir(tmp):
-        results = exercise({t["task_id"]:t for t in tasks}, lessons)
+        results, wal_sizes = exercise({t["task_id"]:t for t in tasks}, lessons)
     for name, row in results.items():
         assert row["value"] == oracle[name]
     assert results["D06-raw"]["state"] == "HOLD"
     assert len(results) == 24
     return dict(schema="axi.demo.a.v1", run=os.environ.get("GITHUB_RUN_ID", "manual"),
-                A=repair, transfer=lessons, B=results, preview="read_only", model="NOT_RUN",
+                A=repair, transfer=lessons, B=results, wal_before_read=wal_sizes, preview="read_only", model="NOT_RUN",
                 limits=["fixed_patch", "manual_column_mapping", "closed_two_policy_inference"])
 
 

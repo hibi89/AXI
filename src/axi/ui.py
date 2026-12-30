@@ -611,7 +611,8 @@ class Desk:
                               ("선택한 연구와 비교", self.compare_research),
                               ("두 백업 비교", self.compare_backups),
                               ("규칙 가르치기", self.teach),
-                              ("GPU 메모리 점검", self.check_gpu)]:
+                              ("GPU 메모리 점검", self.check_gpu),
+                              ("정산 AXNODE 후보 비교", self.preview_nodes)]:
             self.transfer_menu.add_command(label=label, command=lambda fn=method: self.guard(fn))
         bar_menu.add_cascade(label="작업공간", menu=self.transfer_menu)
         self.review_menu = tk.Menu(bar_menu, tearoff=False)
@@ -752,6 +753,41 @@ class Desk:
             self.show(result)
             self.status.set("복사와 대조 완료 · " + result["folder"])
         self.guard(finish)
+
+    def preview_nodes(self):
+        """Read-only comparison across folders, including identically named files."""
+        from .preview import plan
+        require(self.pending is None, "active worker")
+        spec = filedialog.askopenfilename(parent=self.window, title="실행 전 정산 명세 선택",
+                                          filetypes=[("JSON", "*.json")])
+        if not spec:
+            return
+        task = parse(bounded(Path(spec), 65536))
+        paths = []
+        while len(paths) < 16:
+            file = filedialog.askopenfilename(parent=self.window, title="비교할 AXNODE 선택",
+                                              filetypes=[("AXNODE", "*.axnode")])
+            if not file:
+                return
+            paths.append(Path(file))
+            if len(paths) == 16 or not messagebox.askyesno(
+                    "후보 비교", "다른 파일도 함께 비교할까요?", parent=self.window):
+                break
+        choice = plan(task, paths)
+        self.show(choice)
+        if choice["decision"] == "READY":
+            ref = choice["selected"]
+            self.status.set(f"후보 {ref['index']+1} · {ref['node']} v{ref['version']} · 실행 전 재확인 필요")
+        else:
+            why = choice["reason"]
+            self.status.set({
+                "identity_required": "전표 번호가 회사 전체에서 유일한가요, 거래처 안에서만 유일한가요?",
+                "ambiguous_selection": "여러 후보가 맞습니다. 사용할 파일 하나를 지정하세요.",
+                "settlement_identity_mismatch": "전표 구분 기준이 다릅니다. 명세와 판본을 확인하세요.",
+                "write_grant_missing": "사본 쓰기 권한이 없습니다.",
+                "inactive_version": "더 이상 활성 상태인 판본이 아닙니다.",
+                "invalid_envelope": "파일을 읽거나 검증할 수 없습니다.",
+            }.get(why, "실행하지 않음 · " + why))
 
     def node_preflight(self):
         from .node import preflight
