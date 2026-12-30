@@ -1,0 +1,118 @@
+{
+  "commit": "c86c89737ec725f85fc65cbf2ab12ce4880a24c2",
+  "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/52709826930",
+  "jobs": [
+    {
+      "name": "compare (windows-2022)",
+      "id": 163129043103,
+      "conclusion": "success",
+      "observations": [
+        {
+          "evidence": {
+            "after": [
+              "OK",
+              0,
+              3
+            ],
+            "before": [
+              "HOLD",
+              null,
+              null
+            ],
+            "copy": "039ab82b608cd8947fa78025cf6f3df714f3d5b35f65af254849b166d27356ac",
+            "diff": "--- \n+++ \n@@ -1,7 +1,7 @@\n def rollup(청구목록):\n     기록 = {}\n     for 청구 in 청구목록:\n-        번호 = 청구['증빙']\n+        번호 = (청구['업체'], 청구['증빙'])\n         if 번호 in 기록 and 기록[번호] != 청구['금액']:\n             return ['HOLD', None, None]\n         기록[번호] = 청구['금액']\n",
+            "job": "03f59170ee7647e5ac9486d8aacfde48",
+            "original": "2dc4d262646f613a78b4cb795ee6dcd9db34d974686c70e695e7ef010885242a",
+            "output": "cbf2a4fdb14e1b8adae47736656e003139feb54ea7e63347d7208f742cbd79f3",
+            "repaired": 64,
+            "request": "거래처마다 전표 번호를 따로 세 줘",
+            "review": "248bc4039de907f1a2149dac2c335308b9c19d4777dbd658cf527d80f0c7433a",
+            "tested": 128,
+            "witness": [
+              {
+                "금액": 32840,
+                "업체": "가",
+                "증빙": "2"
+              },
+              {
+                "금액": 32840,
+                "업체": "가",
+                "증빙": "2"
+              },
+              {
+                "금액": -32840,
+                "업체": "나",
+                "증빙": "2"
+              },
+              {
+                "금액": 0,
+                "업체": "가",
+                "증빙": "별도"
+              }
+            ]
+          },
+          "method": "review_page",
+          "missed": 0,
+          "page": "<!doctype html><html lang=\"ko\"><meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; style-src 'unsafe-inline'\">\n<title>AXI · 사본 검토 기록</title><style>\n*{box-sizing:border-box}body{max-width:850px;margin:auto;padding:32px 5%;color:#122d34;background:#f6f7f3;font:16px/1.65 system-ui,sans-serif;word-break:keep-all}\nheader,footer{color:#42605f;font-size:14px}header{border-bottom:2px solid #163b40;padding-bottom:12px}\nb{color:#006857}h1{font-size:clamp(24px,4vw,36px);line-height:1.3}h2{font-size:19px}\nsection{background:white;border:1px solid #d3dfdb;border-radius:12px;padding:18px;margin:16px 0}\npre,code{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-all;font-size:13px}\ntable{width:100%;border-collapse:collapse}td,th{padding:5px;text-align:left;border-bottom:1px solid #dde6e4}\ntd:last-child,th:last-child{text-align:right}summary{cursor:pointer;color:#075b53}\n</style><header>AXI　/　합성 프로젝트 B　·　오프라인 검토 기록</header>\n<main><h1>거래처마다 전표 번호를 따로 세 줘</h1>\n<p><b>사본 저장 완료</b>　원본은 그대로입니다.</p>\n<p>사본 저장 뒤에 취소 요청이 도착했습니다. 이미 저장한 사본은 삭제되지 않았습니다.</p>\n<section><h2>수정 전 오답 64건 → 수정 후 0건</h2>\n<p>전체 128건을 다시 실행했습니다. 기존 정상 64건도 모두 일치했습니다.</p>\n<details open><summary>변경 내용 보기</summary><pre>--- \n+++ \n@@ -1,7 +1,7 @@\n def rollup(청구목록):\n     기록 = {}\n     for 청구 in 청구목록:\n-        번호 = 청구[&#x27;증빙&#x27;]\n+        번호 = (청구[&#x27;업체&#x27;], 청구[&#x27;증빙&#x27;])\n         if 번호 in 기록 and 기록[번호] != 청구[&#x27;금액&#x27;]:\n             return [&#x27;HOLD&#x27;, None, None]\n         기록[번호] = 청구[&#x27;금액&#x27;]\n</pre></details></section>\n<section><h2>실패를 재현한 입력 한 건</h2>\n<table><thead><tr><th>업체</th><th>증빙</th><th>금액</th></tr></thead><tbody><tr><td>가</td><td>2</td><td>32840</td></tr><tr><td>가</td><td>2</td><td>32840</td></tr><tr><td>나</td><td>2</td><td>-32840</td></tr><tr><td>가</td><td>별도</td><td>0</td></tr></tbody></table>\n<p>수정 전 HOLD → 수정 후 OK · 합계 0 · 3건</p>\n<p>업체가 다르면 같은 증빙 번호를 따로 계산합니다. 같은 업체의 동일한 중복은 한 번만 셉니다.</p></section>\n<section><h2>재시작과 복구</h2><p>검토함을 다시 열어 저장한 사본 하나를 확인했습니다. 원본에 반영하지 않아 원본 복구는 필요하지 않았습니다.</p>\n<details><summary>작업 ID와 검증 지문</summary><pre>{\n  &quot;job&quot;: &quot;03f59170ee7647e5ac9486d8aacfde48&quot;,\n  &quot;review&quot;: &quot;248bc4039de907f1a2149dac2c335308b9c19d4777dbd658cf527d80f0c7433a&quot;,\n  &quot;output&quot;: &quot;cbf2a4fdb14e1b8adae47736656e003139feb54ea7e63347d7208f742cbd79f3&quot;,\n  &quot;original&quot;: &quot;2dc4d262646f613a78b4cb795ee6dcd9db34d974686c70e695e7ef010885242a&quot;,\n  &quot;copy&quot;: &quot;039ab82b608cd8947fa78025cf6f3df714f3d5b35f65af254849b166d27356ac&quot;\n}</pre></details></section></main>\n<footer>고정 합성 함수 한 쌍과 모의 승인으로 시험했습니다. 실모델과 실제 사용자 파일은 사용하지 않았습니다.</footer></html>",
+          "tested": 128
+        }
+      ]
+    },
+    {
+      "name": "compare (ubuntu-24.04)",
+      "id": 163129043500,
+      "conclusion": "success",
+      "observations": [
+        {
+          "evidence": {
+            "after": [
+              "OK",
+              0,
+              3
+            ],
+            "before": [
+              "HOLD",
+              null,
+              null
+            ],
+            "copy": "039ab82b608cd8947fa78025cf6f3df714f3d5b35f65af254849b166d27356ac",
+            "diff": "--- \n+++ \n@@ -1,7 +1,7 @@\n def rollup(청구목록):\n     기록 = {}\n     for 청구 in 청구목록:\n-        번호 = 청구['증빙']\n+        번호 = (청구['업체'], 청구['증빙'])\n         if 번호 in 기록 and 기록[번호] != 청구['금액']:\n             return ['HOLD', None, None]\n         기록[번호] = 청구['금액']\n",
+            "job": "d59be28b2fb34ab6a2504da1038711d5",
+            "original": "2dc4d262646f613a78b4cb795ee6dcd9db34d974686c70e695e7ef010885242a",
+            "output": "cbf2a4fdb14e1b8adae47736656e003139feb54ea7e63347d7208f742cbd79f3",
+            "repaired": 64,
+            "request": "거래처마다 전표 번호를 따로 세 줘",
+            "review": "c1336bf962b9d1914a341c04f76e0e01d73ebcc33d533365578cb0d645d31f45",
+            "tested": 128,
+            "witness": [
+              {
+                "금액": 32840,
+                "업체": "가",
+                "증빙": "2"
+              },
+              {
+                "금액": 32840,
+                "업체": "가",
+                "증빙": "2"
+              },
+              {
+                "금액": -32840,
+                "업체": "나",
+                "증빙": "2"
+              },
+              {
+                "금액": 0,
+                "업체": "가",
+                "증빙": "별도"
+              }
+            ]
+          },
+          "method": "review_page",
+          "missed": 0,
+          "page": "<!doctype html><html lang=\"ko\"><meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; style-src 'unsafe-inline'\">\n<title>AXI · 사본 검토 기록</title><style>\n*{box-sizing:border-box}body{max-width:850px;margin:auto;padding:32px 5%;color:#122d34;background:#f6f7f3;font:16px/1.65 system-ui,sans-serif;word-break:keep-all}\nheader,footer{color:#42605f;font-size:14px}header{border-bottom:2px solid #163b40;padding-bottom:12px}\nb{color:#006857}h1{font-size:clamp(24px,4vw,36px);line-height:1.3}h2{font-size:19px}\nsection{background:white;border:1px solid #d3dfdb;border-radius:12px;padding:18px;margin:16px 0}\npre,code{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-all;font-size:13px}\ntable{width:100%;border-collapse:collapse}td,th{padding:5px;text-align:left;border-bottom:1px solid #dde6e4}\ntd:last-child,th:last-child{text-align:right}summary{cursor:pointer;color:#075b53}\n</style><header>AXI　/　합성 프로젝트 B　·　오프라인 검토 기록</header>\n<main><h1>거래처마다 전표 번호를 따로 세 줘</h1>\n<p><b>사본 저장 완료</b>　원본은 그대로입니다.</p>\n<p>사본 저장 뒤에 취소 요청이 도착했습니다. 이미 저장한 사본은 삭제되지 않았습니다.</p>\n<section><h2>수정 전 오답 64건 → 수정 후 0건</h2>\n<p>전체 128건을 다시 실행했습니다. 기존 정상 64건도 모두 일치했습니다.</p>\n<details open><summary>변경 내용 보기</summary><pre>--- \n+++ \n@@ -1,7 +1,7 @@\n def rollup(청구목록):\n     기록 = {}\n     for 청구 in 청구목록:\n-        번호 = 청구[&#x27;증빙&#x27;]\n+        번호 = (청구[&#x27;업체&#x27;], 청구[&#x27;증빙&#x27;])\n         if 번호 in 기록 and 기록[번호] != 청구[&#x27;금액&#x27;]:\n             return [&#x27;HOLD&#x27;, None, None]\n         기록[번호] = 청구[&#x27;금액&#x27;]\n</pre></details></section>\n<section><h2>실패를 재현한 입력 한 건</h2>\n<table><thead><tr><th>업체</th><th>증빙</th><th>금액</th></tr></thead><tbody><tr><td>가</td><td>2</td><td>32840</td></tr><tr><td>가</td><td>2</td><td>32840</td></tr><tr><td>나</td><td>2</td><td>-32840</td></tr><tr><td>가</td><td>별도</td><td>0</td></tr></tbody></table>\n<p>수정 전 HOLD → 수정 후 OK · 합계 0 · 3건</p>\n<p>업체가 다르면 같은 증빙 번호를 따로 계산합니다. 같은 업체의 동일한 중복은 한 번만 셉니다.</p></section>\n<section><h2>재시작과 복구</h2><p>검토함을 다시 열어 저장한 사본 하나를 확인했습니다. 원본에 반영하지 않아 원본 복구는 필요하지 않았습니다.</p>\n<details><summary>작업 ID와 검증 지문</summary><pre>{\n  &quot;job&quot;: &quot;d59be28b2fb34ab6a2504da1038711d5&quot;,\n  &quot;review&quot;: &quot;c1336bf962b9d1914a341c04f76e0e01d73ebcc33d533365578cb0d645d31f45&quot;,\n  &quot;output&quot;: &quot;cbf2a4fdb14e1b8adae47736656e003139feb54ea7e63347d7208f742cbd79f3&quot;,\n  &quot;original&quot;: &quot;2dc4d262646f613a78b4cb795ee6dcd9db34d974686c70e695e7ef010885242a&quot;,\n  &quot;copy&quot;: &quot;039ab82b608cd8947fa78025cf6f3df714f3d5b35f65af254849b166d27356ac&quot;\n}</pre></details></section></main>\n<footer>고정 합성 함수 한 쌍과 모의 승인으로 시험했습니다. 실모델과 실제 사용자 파일은 사용하지 않았습니다.</footer></html>",
+          "tested": 128
+        }
+      ]
+    }
+  ]
+}
