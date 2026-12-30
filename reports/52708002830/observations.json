@@ -1,0 +1,128 @@
+{
+  "commit": "74919afed034662548ec20b0f6df717db190790a",
+  "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/52708002830",
+  "jobs": [
+    {
+      "name": "compare (windows-2022)",
+      "id": 163123027422,
+      "conclusion": "success",
+      "observations": [
+        {
+          "cases": {
+            "control": {
+              "lost": false,
+              "status": "RESTORED"
+            },
+            "during/policy.txt": {
+              "lost": true,
+              "status": "RESTORED"
+            },
+            "during/settle.py": {
+              "lost": true,
+              "status": "RESTORED"
+            },
+            "early/policy.txt": {
+              "lost": false,
+              "status": "HOLD"
+            },
+            "early/settle.py": {
+              "lost": false,
+              "status": "HOLD"
+            }
+          },
+          "method": "original",
+          "missed": 2,
+          "tested": 5
+        },
+        {
+          "cases": {
+            "control": {
+              "lost": false,
+              "status": "STAGED"
+            },
+            "during/policy.txt": {
+              "lost": false,
+              "status": "HOLD"
+            },
+            "during/settle.py": {
+              "lost": false,
+              "status": "HOLD"
+            },
+            "early/policy.txt": {
+              "lost": false,
+              "status": "HOLD"
+            },
+            "early/settle.py": {
+              "lost": false,
+              "status": "HOLD"
+            }
+          },
+          "method": "copy",
+          "missed": 0,
+          "tested": 5
+        }
+      ]
+    },
+    {
+      "name": "compare (ubuntu-24.04)",
+      "id": 163123028004,
+      "conclusion": "success",
+      "observations": [
+        {
+          "cases": {
+            "control": {
+              "lost": false,
+              "status": "RESTORED"
+            },
+            "during/policy.txt": {
+              "lost": true,
+              "status": "RESTORED"
+            },
+            "during/settle.py": {
+              "lost": true,
+              "status": "RESTORED"
+            },
+            "early/policy.txt": {
+              "lost": false,
+              "status": "HOLD"
+            },
+            "early/settle.py": {
+              "lost": false,
+              "status": "HOLD"
+            }
+          },
+          "method": "original",
+          "missed": 2,
+          "tested": 5
+        },
+        {
+          "cases": {
+            "control": {
+              "lost": false,
+              "status": "STAGED"
+            },
+            "during/policy.txt": {
+              "lost": false,
+              "status": "HOLD"
+            },
+            "during/settle.py": {
+              "lost": false,
+              "status": "HOLD"
+            },
+            "early/policy.txt": {
+              "lost": false,
+              "status": "HOLD"
+            },
+            "early/settle.py": {
+              "lost": false,
+              "status": "HOLD"
+            }
+          },
+          "method": "copy",
+          "missed": 0,
+          "tested": 5
+        }
+      ]
+    }
+  ]
+}

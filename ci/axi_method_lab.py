@@ -7,5 +7,5 @@ if not __debug__ or dt.datetime.now(dt.timezone.utc) >= dt.datetime(2026,12,30,1
     raise SystemExit("research window closed or assertions disabled")
 root = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(root / "ci"), str(root / "src")]
-import axz_p08
-axz_p08.run()
+import axz_p09
+axz_p09.run()
