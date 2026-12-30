@@ -1,0 +1,110 @@
+{
+  "commit": "78b4a8c02a9294bed29cf7a460e09e07d0496a00",
+  "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/52743893657",
+  "jobs": [
+    {
+      "name": "compare (windows-2022)",
+      "id": 163243688198,
+      "conclusion": "success",
+      "observations": [
+        {
+          "artifact": "02411707f58f589d11aca4ba77ff518230ee3a8640520e5b218b0fc4c7bd1c1f",
+          "method": "positive",
+          "missed": 0,
+          "tested": 1
+        },
+        {
+          "method": "scope",
+          "missed": 0,
+          "tested": 8
+        },
+        {
+          "method": "directory_link",
+          "missed": 0,
+          "tested": 1
+        },
+        {
+          "method": "occupied_hardlink",
+          "missed": 0,
+          "tested": 1
+        },
+        {
+          "method": "cancel",
+          "missed": 0,
+          "states": [
+            "QUEUED",
+            "PRECHECK",
+            "RUNNING",
+            "CANCEL_REQUESTED",
+            "CANCELLED"
+          ],
+          "tested": 1
+        },
+        {
+          "method": "quota",
+          "missed": 0,
+          "states": [
+            "QUEUED",
+            "PRECHECK",
+            "RUNNING",
+            "EVALUATING",
+            "FAILED"
+          ],
+          "tested": 1
+        }
+      ]
+    },
+    {
+      "name": "compare (ubuntu-24.04)",
+      "id": 163243688534,
+      "conclusion": "success",
+      "observations": [
+        {
+          "artifact": "02411707f58f589d11aca4ba77ff518230ee3a8640520e5b218b0fc4c7bd1c1f",
+          "method": "positive",
+          "missed": 0,
+          "tested": 1
+        },
+        {
+          "method": "scope",
+          "missed": 0,
+          "tested": 8
+        },
+        {
+          "method": "directory_link",
+          "missed": 0,
+          "tested": 1
+        },
+        {
+          "method": "occupied_hardlink",
+          "missed": 0,
+          "tested": 1
+        },
+        {
+          "method": "cancel",
+          "missed": 0,
+          "states": [
+            "QUEUED",
+            "PRECHECK",
+            "RUNNING",
+            "CANCEL_REQUESTED",
+            "CANCELLED"
+          ],
+          "tested": 1
+        },
+        {
+          "method": "quota",
+          "missed": 0,
+          "states": [
+            "QUEUED",
+            "PRECHECK",
+            "RUNNING",
+            "EVALUATING",
+            "FAILED"
+          ],
+          "tested": 1
+        }
+      ]
+    }
+  ]
+}
