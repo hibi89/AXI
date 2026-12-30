@@ -42,10 +42,10 @@ def scoped(t,raw,expected):
         return "INVALID"
     if not inside(t["case"]):
         return "OUTSIDE"
-    if digest(transform.contract(t))!=evidence["contract"]:
-        return "CONTRACT"
     if t["approved_capabilities"]!=["scratch-write"]:
         return "GRANT"
+    if digest(transform.contract(t))!=evidence["contract"]:
+        return "CONTRACT"
     try:
         result,meta = transform.run(t,automatic=True,expected_plan=evidence["plan"])
     except storage.RouteHold:
