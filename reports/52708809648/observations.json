@@ -1,0 +1,84 @@
+{
+  "commit": "5df26f24606d64cd655c5e76638400d6572ccb40",
+  "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/52708809648",
+  "jobs": [
+    {
+      "name": "compare (ubuntu-24.04)",
+      "id": 163125679574,
+      "conclusion": "success",
+      "observations": [
+        {
+          "cancel_or_change": 6,
+          "held": 6,
+          "lessons": [
+            {
+              "identity": "vendor_receipt",
+              "node": "settlement.vendor_receipt",
+              "observations": "ee210de67aea83393799cc115b0159a2e0eca2589aec609b37c3c888acf50580",
+              "source": {
+                "policy.txt": "9981fac5571a272ca78a032c0820de4e8fdbc976c9261dbffc68c2142d24988c",
+                "settle.py": "41c1eb4f84b21591e450dae370047df35a5adfc0cbcfa87a725bdeaf2cec7e0f"
+              },
+              "version": 1
+            },
+            {
+              "identity": "receipt",
+              "node": "settlement.receipt",
+              "observations": "dbe95bd41ba25a933d3093966df8338b56a774461e6d23d252e37a4a2580823d",
+              "source": {
+                "policy.txt": "6afd9c1cbf495f9221fe5f9d03d4f0e962babd83fd293c696e69686510611a63",
+                "settle.py": "5f6193824cfa9f85451a75b1275b2fb9ddc85983a34c3c68e35bea58bdb31dd7"
+              },
+              "version": 1
+            }
+          ],
+          "method": "end_to_end",
+          "missed": 0,
+          "original": "UNCHANGED",
+          "output": "87608eccf19e67c7a3a500cce38f26b5dea64d3cfc0a64df2d841a598199b176",
+          "recovery": "STAGED_REUSED",
+          "tested": 24
+        }
+      ]
+    },
+    {
+      "name": "compare (windows-2022)",
+      "id": 163125680076,
+      "conclusion": "success",
+      "observations": [
+        {
+          "cancel_or_change": 6,
+          "held": 6,
+          "lessons": [
+            {
+              "identity": "vendor_receipt",
+              "node": "settlement.vendor_receipt",
+              "observations": "ee210de67aea83393799cc115b0159a2e0eca2589aec609b37c3c888acf50580",
+              "source": {
+                "policy.txt": "9981fac5571a272ca78a032c0820de4e8fdbc976c9261dbffc68c2142d24988c",
+                "settle.py": "41c1eb4f84b21591e450dae370047df35a5adfc0cbcfa87a725bdeaf2cec7e0f"
+              },
+              "version": 1
+            },
+            {
+              "identity": "receipt",
+              "node": "settlement.receipt",
+              "observations": "dbe95bd41ba25a933d3093966df8338b56a774461e6d23d252e37a4a2580823d",
+              "source": {
+                "policy.txt": "6afd9c1cbf495f9221fe5f9d03d4f0e962babd83fd293c696e69686510611a63",
+                "settle.py": "5f6193824cfa9f85451a75b1275b2fb9ddc85983a34c3c68e35bea58bdb31dd7"
+              },
+              "version": 1
+            }
+          ],
+          "method": "end_to_end",
+          "missed": 0,
+          "original": "UNCHANGED",
+          "output": "87608eccf19e67c7a3a500cce38f26b5dea64d3cfc0a64df2d841a598199b176",
+          "recovery": "STAGED_REUSED",
+          "tested": 24
+        }
+      ]
+    }
+  ]
+}
