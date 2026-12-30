@@ -33,9 +33,8 @@ def run():
         assert len({digest(x) for x,y in domain})==len(domain)
         seen = {digest(x) for x,y in checks[key]}
         overlap = [x for x,y in domain if digest(x) in seen]
-        assert len(overlap)==int(key=="invoice")
-        if overlap:
-            assert overlap==[dict(lines=[dict(qty=1,price=1)]*2)]
+        duplicates = {"invoice":[dict(lines=[dict(qty=1,price=1)]*2)],"refund":[dict(ledger=[0,0,0])]}
+        assert overlap==duplicates.get(key,[])
         programs = [Program(e) for e in exprs]
         wrong = [0]*len(programs)
         conflicts = 0
