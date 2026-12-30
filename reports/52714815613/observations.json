@@ -1,0 +1,134 @@
+{
+  "commit": "ab9bf3e3630f8c273a3f52385aadbc8de238366a",
+  "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/52714815613",
+  "jobs": [
+    {
+      "name": "compare (windows-2022)",
+      "id": 163145672273,
+      "conclusion": "success",
+      "observations": [
+        {
+          "cases": [
+            [
+              0,
+              "pending",
+              "FAILED"
+            ],
+            [
+              0,
+              "completed",
+              "COMPLETED"
+            ],
+            [
+              1,
+              "pending",
+              "FAILED"
+            ],
+            [
+              1,
+              "completed",
+              "COMPLETED"
+            ],
+            [
+              2,
+              "pending",
+              "FAILED"
+            ],
+            [
+              2,
+              "completed",
+              "COMPLETED"
+            ],
+            [
+              3,
+              "pending",
+              "FAILED"
+            ],
+            [
+              3,
+              "completed",
+              "COMPLETED"
+            ],
+            [
+              4,
+              "pending",
+              "FAILED"
+            ],
+            [
+              4,
+              "completed",
+              "COMPLETED"
+            ]
+          ],
+          "method": "preserved",
+          "missed": 0,
+          "tested": 10
+        }
+      ]
+    },
+    {
+      "name": "compare (ubuntu-24.04)",
+      "id": 163145672781,
+      "conclusion": "success",
+      "observations": [
+        {
+          "cases": [
+            [
+              0,
+              "pending",
+              "FAILED"
+            ],
+            [
+              0,
+              "completed",
+              "COMPLETED"
+            ],
+            [
+              1,
+              "pending",
+              "FAILED"
+            ],
+            [
+              1,
+              "completed",
+              "COMPLETED"
+            ],
+            [
+              2,
+              "pending",
+              "FAILED"
+            ],
+            [
+              2,
+              "completed",
+              "COMPLETED"
+            ],
+            [
+              3,
+              "pending",
+              "FAILED"
+            ],
+            [
+              3,
+              "completed",
+              "COMPLETED"
+            ],
+            [
+              4,
+              "pending",
+              "FAILED"
+            ],
+            [
+              4,
+              "completed",
+              "COMPLETED"
+            ]
+          ],
+          "method": "preserved",
+          "missed": 0,
+          "tested": 10
+        }
+      ]
+    }
+  ]
+}
