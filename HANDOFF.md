@@ -1,3 +1,7 @@
+## 다음 개발 기준
+
+[남은 작업량과 최종 인수 기준](docs/AXI_COMPLETION_PLAN.md) · 다음 시작점은 DEMO-A/NEW-01이다. 최초 해결 실험 뒤 시간을 다시 산정한다. 이 문서 갱신에서 새 실행이나 예약은 하지 않았다.
+
 ## 2026-12-30 19:53 KST · AXZ-P04~106 방법 비교 종료
 
 [방법 결정과 수치](docs/AXI_METHOD_DECISION.md) · [연구용 파일](reports/52731637713/axi-review.pyz) · [사용법](docs/AXI_PORTABLE_REVIEW.md) · [최종 확인](reports/52734761312/summary.md)

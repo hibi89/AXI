@@ -1,5 +1,7 @@
 # AXI 완성 설계도 · 내 PC에서 문제를 끝까지 푸는 에이전트
 
+**[최신 완성 계획과 시간 산정](AXI_COMPLETION_PLAN.md)**
+
 **[다음 한 건](backlog/LOG.md) · [409개 세부 작업과 선행 관계](backlog/README.md)**
 
 2026-12-26 KST · [조사한 브랜치 상태](https://github.com/hibi89/AXI/tree/6249c2fef416d01599e42aeece7b144d2e447053) · [현재 실행본](RESUME.md) · [첫 통합 시험](FIRST_MISSION.md) · [S01~S20 작업표](NEXT_STEPS.md)
