@@ -1,0 +1,566 @@
+{
+  "commit": "78b4be8ff416e226703c76e6847ace003746c7ca",
+  "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/52742417204",
+  "jobs": [
+    {
+      "name": "compare (ubuntu-24.04)",
+      "id": 163238691892,
+      "conclusion": "success",
+      "observations": [
+        {
+          "method": "domains",
+          "missed": 0,
+          "sizes": {
+            "align": [
+              29791,
+              9
+            ],
+            "band": [
+              806,
+              65
+            ],
+            "elevator": [
+              29791,
+              4
+            ],
+            "fence": [
+              676,
+              7
+            ],
+            "kiln": [
+              961,
+              73
+            ],
+            "offset": [
+              744,
+              2
+            ],
+            "residue": [
+              702,
+              24
+            ],
+            "seats": [
+              702,
+              2
+            ],
+            "tile": [
+              17576,
+              33
+            ]
+          },
+          "tested": 9
+        },
+        {
+          "failures": {
+            "tile": 18
+          },
+          "held": 0,
+          "method": "weighted1",
+          "missed": 18,
+          "passed": 414,
+          "queries": 336,
+          "tested": 432
+        },
+        {
+          "failures": {},
+          "held": 0,
+          "method": "weighted2",
+          "missed": 0,
+          "passed": 432,
+          "queries": 457,
+          "tested": 432
+        },
+        {
+          "failures": {},
+          "held": 0,
+          "method": "weighted3",
+          "missed": 0,
+          "passed": 432,
+          "queries": 492,
+          "tested": 432
+        },
+        {
+          "failures": {},
+          "held": 0,
+          "method": "weighted4",
+          "missed": 0,
+          "passed": 432,
+          "queries": 504,
+          "tested": 432
+        },
+        {
+          "failures": {
+            "tile": 17
+          },
+          "held": 0,
+          "method": "distinct1",
+          "missed": 17,
+          "passed": 415,
+          "queries": 336,
+          "tested": 432
+        },
+        {
+          "failures": {},
+          "held": 0,
+          "method": "distinct2",
+          "missed": 0,
+          "passed": 432,
+          "queries": 465,
+          "tested": 432
+        },
+        {
+          "failures": {},
+          "held": 0,
+          "method": "distinct3",
+          "missed": 0,
+          "passed": 432,
+          "queries": 500,
+          "tested": 432
+        },
+        {
+          "failures": {},
+          "held": 0,
+          "method": "distinct4",
+          "missed": 0,
+          "passed": 432,
+          "queries": 510,
+          "tested": 432
+        },
+        {
+          "failures": {
+            "tile": 18
+          },
+          "held": 0,
+          "method": "challenge1",
+          "missed": 18,
+          "passed": 414,
+          "queries": 336,
+          "tested": 432
+        },
+        {
+          "failures": {},
+          "held": 0,
+          "method": "challenge2",
+          "missed": 0,
+          "passed": 432,
+          "queries": 433,
+          "tested": 432
+        },
+        {
+          "failures": {},
+          "held": 0,
+          "method": "challenge3",
+          "missed": 0,
+          "passed": 432,
+          "queries": 464,
+          "tested": 432
+        },
+        {
+          "failures": {},
+          "held": 0,
+          "method": "challenge4",
+          "missed": 0,
+          "passed": 432,
+          "queries": 473,
+          "tested": 432
+        },
+        {
+          "failures": {
+            "tile": 31
+          },
+          "held": 0,
+          "method": "random1",
+          "missed": 31,
+          "passed": 401,
+          "queries": 432,
+          "tested": 432
+        },
+        {
+          "failures": {
+            "tile": 22
+          },
+          "held": 0,
+          "method": "random2",
+          "missed": 22,
+          "passed": 410,
+          "queries": 864,
+          "tested": 432
+        },
+        {
+          "failures": {
+            "tile": 13
+          },
+          "held": 0,
+          "method": "random3",
+          "missed": 13,
+          "passed": 419,
+          "queries": 1296,
+          "tested": 432
+        },
+        {
+          "failures": {
+            "tile": 10
+          },
+          "held": 0,
+          "method": "random4",
+          "missed": 10,
+          "passed": 422,
+          "queries": 1728,
+          "tested": 432
+        },
+        {
+          "failures": {},
+          "held": 129,
+          "method": "distinct_safe1",
+          "missed": 0,
+          "passed": 303,
+          "queries": 336,
+          "tested": 432
+        },
+        {
+          "failures": {},
+          "held": 35,
+          "method": "distinct_safe2",
+          "missed": 0,
+          "passed": 397,
+          "queries": 465,
+          "tested": 432
+        },
+        {
+          "failures": {},
+          "held": 10,
+          "method": "distinct_safe3",
+          "missed": 0,
+          "passed": 422,
+          "queries": 500,
+          "tested": 432
+        },
+        {
+          "failures": {},
+          "held": 0,
+          "method": "distinct_safe4",
+          "missed": 0,
+          "passed": 432,
+          "queries": 510,
+          "tested": 432
+        },
+        {
+          "failures": {},
+          "held": 97,
+          "method": "challenge_safe1",
+          "missed": 0,
+          "passed": 335,
+          "queries": 336,
+          "tested": 432
+        },
+        {
+          "failures": {},
+          "held": 31,
+          "method": "challenge_safe2",
+          "missed": 0,
+          "passed": 401,
+          "queries": 433,
+          "tested": 432
+        },
+        {
+          "failures": {},
+          "held": 9,
+          "method": "challenge_safe3",
+          "missed": 0,
+          "passed": 423,
+          "queries": 464,
+          "tested": 432
+        },
+        {
+          "failures": {},
+          "held": 0,
+          "method": "challenge_safe4",
+          "missed": 0,
+          "passed": 432,
+          "queries": 473,
+          "tested": 432
+        }
+      ]
+    },
+    {
+      "name": "compare (windows-2022)",
+      "id": 163238692322,
+      "conclusion": "success",
+      "observations": [
+        {
+          "method": "domains",
+          "missed": 0,
+          "sizes": {
+            "align": [
+              29791,
+              9
+            ],
+            "band": [
+              806,
+              65
+            ],
+            "elevator": [
+              29791,
+              4
+            ],
+            "fence": [
+              676,
+              7
+            ],
+            "kiln": [
+              961,
+              73
+            ],
+            "offset": [
+              744,
+              2
+            ],
+            "residue": [
+              702,
+              24
+            ],
+            "seats": [
+              702,
+              2
+            ],
+            "tile": [
+              17576,
+              33
+            ]
+          },
+          "tested": 9
+        },
+        {
+          "failures": {
+            "tile": 18
+          },
+          "held": 0,
+          "method": "weighted1",
+          "missed": 18,
+          "passed": 414,
+          "queries": 336,
+          "tested": 432
+        },
+        {
+          "failures": {},
+          "held": 0,
+          "method": "weighted2",
+          "missed": 0,
+          "passed": 432,
+          "queries": 457,
+          "tested": 432
+        },
+        {
+          "failures": {},
+          "held": 0,
+          "method": "weighted3",
+          "missed": 0,
+          "passed": 432,
+          "queries": 492,
+          "tested": 432
+        },
+        {
+          "failures": {},
+          "held": 0,
+          "method": "weighted4",
+          "missed": 0,
+          "passed": 432,
+          "queries": 504,
+          "tested": 432
+        },
+        {
+          "failures": {
+            "tile": 17
+          },
+          "held": 0,
+          "method": "distinct1",
+          "missed": 17,
+          "passed": 415,
+          "queries": 336,
+          "tested": 432
+        },
+        {
+          "failures": {},
+          "held": 0,
+          "method": "distinct2",
+          "missed": 0,
+          "passed": 432,
+          "queries": 465,
+          "tested": 432
+        },
+        {
+          "failures": {},
+          "held": 0,
+          "method": "distinct3",
+          "missed": 0,
+          "passed": 432,
+          "queries": 500,
+          "tested": 432
+        },
+        {
+          "failures": {},
+          "held": 0,
+          "method": "distinct4",
+          "missed": 0,
+          "passed": 432,
+          "queries": 510,
+          "tested": 432
+        },
+        {
+          "failures": {
+            "tile": 18
+          },
+          "held": 0,
+          "method": "challenge1",
+          "missed": 18,
+          "passed": 414,
+          "queries": 336,
+          "tested": 432
+        },
+        {
+          "failures": {},
+          "held": 0,
+          "method": "challenge2",
+          "missed": 0,
+          "passed": 432,
+          "queries": 433,
+          "tested": 432
+        },
+        {
+          "failures": {},
+          "held": 0,
+          "method": "challenge3",
+          "missed": 0,
+          "passed": 432,
+          "queries": 464,
+          "tested": 432
+        },
+        {
+          "failures": {},
+          "held": 0,
+          "method": "challenge4",
+          "missed": 0,
+          "passed": 432,
+          "queries": 473,
+          "tested": 432
+        },
+        {
+          "failures": {
+            "tile": 31
+          },
+          "held": 0,
+          "method": "random1",
+          "missed": 31,
+          "passed": 401,
+          "queries": 432,
+          "tested": 432
+        },
+        {
+          "failures": {
+            "tile": 22
+          },
+          "held": 0,
+          "method": "random2",
+          "missed": 22,
+          "passed": 410,
+          "queries": 864,
+          "tested": 432
+        },
+        {
+          "failures": {
+            "tile": 13
+          },
+          "held": 0,
+          "method": "random3",
+          "missed": 13,
+          "passed": 419,
+          "queries": 1296,
+          "tested": 432
+        },
+        {
+          "failures": {
+            "tile": 10
+          },
+          "held": 0,
+          "method": "random4",
+          "missed": 10,
+          "passed": 422,
+          "queries": 1728,
+          "tested": 432
+        },
+        {
+          "failures": {},
+          "held": 129,
+          "method": "distinct_safe1",
+          "missed": 0,
+          "passed": 303,
+          "queries": 336,
+          "tested": 432
+        },
+        {
+          "failures": {},
+          "held": 35,
+          "method": "distinct_safe2",
+          "missed": 0,
+          "passed": 397,
+          "queries": 465,
+          "tested": 432
+        },
+        {
+          "failures": {},
+          "held": 10,
+          "method": "distinct_safe3",
+          "missed": 0,
+          "passed": 422,
+          "queries": 500,
+          "tested": 432
+        },
+        {
+          "failures": {},
+          "held": 0,
+          "method": "distinct_safe4",
+          "missed": 0,
+          "passed": 432,
+          "queries": 510,
+          "tested": 432
+        },
+        {
+          "failures": {},
+          "held": 97,
+          "method": "challenge_safe1",
+          "missed": 0,
+          "passed": 335,
+          "queries": 336,
+          "tested": 432
+        },
+        {
+          "failures": {},
+          "held": 31,
+          "method": "challenge_safe2",
+          "missed": 0,
+          "passed": 401,
+          "queries": 433,
+          "tested": 432
+        },
+        {
+          "failures": {},
+          "held": 9,
+          "method": "challenge_safe3",
+          "missed": 0,
+          "passed": 423,
+          "queries": 464,
+          "tested": 432
+        },
+        {
+          "failures": {},
+          "held": 0,
+          "method": "challenge_safe4",
+          "missed": 0,
+          "passed": 432,
+          "queries": 473,
+          "tested": 432
+        }
+      ]
+    }
+  ]
+}
