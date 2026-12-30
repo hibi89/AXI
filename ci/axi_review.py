@@ -360,15 +360,72 @@ def preview(spec,choice=None):
     return result
 
 
+def contract_for(spec):
+    return dict(project=spec["project"],revision=spec["revision"],mapping=spec["fields"],
+                unit="cents",roles={"vendor":"seller","receipt":"receipt","cents":"amount"})
+
+
+def sample_preview(spec,rows,contract,choice=None):
+    stop = dict(status="HOLD",effects=[])
+    base = preview(spec)
+    if base["status"]=="HOLD":
+        return dict(stop,reason="request_or_source")
+    if type(rows) is not list or len(rows)>500:
+        return dict(stop,reason="rows")
+    if not rows:
+        return dict(stop,reason="no_observation")
+    mapping = spec["fields"]
+    normalized = []
+    keys = set(mapping.values())
+    for index,row in enumerate(rows):
+        if type(row) is not dict or not keys.issubset(row):
+            return dict(stop,reason="missing_column",index=index)
+        value = {k:row[v] for k,v in mapping.items()}
+        try:
+            validate_case(dict(rows=[value],identity="receipt",conflict="hold"))
+        except ValueError:
+            return dict(stop,reason="invalid_value",index=index)
+        if any(not value[k].isprintable() or value[k]!=value[k].strip()
+               for k in ("vendor","receipt")):
+            return dict(stop,reason="unverified_label",index=index)
+        normalized.append(value)
+    if contract is None:
+        return dict(status="CHOOSE",reason="confirm_roles_and_unit",effects=[])
+    if type(contract) is not dict or digest(contract)!=digest(contract_for(spec)):
+        return dict(stop,reason="context_changed")
+    if base["status"]=="CHOOSE":
+        link = digest([spec,rows,contract,base["reference"]])
+        if choice is None:
+            return dict(base,reference=link)
+        if type(choice) is not dict or choice.get("reference")!=link:
+            return dict(stop,reason="question_changed")
+        base = preview(spec,dict(choice,reference=base["reference"]))
+    elif choice is not None:
+        return dict(stop,reason="unexpected_choice")
+    if base["status"] not in ("REVIEW","NO_CHANGE"):
+        return dict(stop,reason="decision")
+    comparison = {}
+    for rule in ("receipt",base["identity"]):
+        case = dict(identity=rule,rows=normalized,conflict="hold")
+        comparison[rule] = apply(case,compile_plan(case))
+    summary = dict(before=comparison["receipt"],after=comparison[base["identity"]],rows=len(rows))
+    return dict(base,sample=summary,evidence=digest([base["evidence"],contract,rows,summary]))
+
+
+def request_view(data):
+    if type(data) is not dict or "spec" not in data or not set(data)<={"spec","choice","rows","contract"}:
+        return dict(status="HOLD",effects=[])
+    if "rows" in data or "contract" in data:
+        return sample_preview(data["spec"],data.get("rows"),data.get("contract"),data.get("choice"))
+    return preview(data["spec"],data.get("choice"))
+
+
 def cli():
     raw = sys.stdin.buffer.read(65537)
     fail = dict(status="HOLD",effects=[])
     try:
         data = parse(raw) if len(raw)<=65536 else None
-        if type(data) is not dict or not {"spec"}<=set(data)<={"spec","choice"}:
-            result = fail
-        else:
-            result = preview(data["spec"],data.get("choice"))
+        result = request_view(data)
     except (ValueError,UnicodeError,RecursionError):
         result = fail
     print(json.dumps(result,sort_keys=True))

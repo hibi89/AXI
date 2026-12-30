@@ -1,0 +1,40 @@
+{
+  "spec": {
+    "project": "B",
+    "revision": 1,
+    "source": "def rollup(청구목록):\n    기록 = {}\n    for 청구 in 청구목록:\n        번호 = 청구['증빙']\n        if 번호 in 기록 and 기록[번호] != 청구['금액']:\n            return ['HOLD', None, None]\n        기록[번호] = 청구['금액']\n    return ['OK', sum(기록.values()), len(기록)]\n",
+    "fields": {
+      "vendor": "업체",
+      "receipt": "증빙",
+      "cents": "금액"
+    },
+    "request": "거래처마다 전표 번호를 따로 세 줘"
+  },
+  "rows": [
+    {
+      "업체": "가",
+      "증빙": "001",
+      "금액": 100
+    },
+    {
+      "업체": "나",
+      "증빙": "001",
+      "금액": 100
+    }
+  ],
+  "contract": {
+    "project": "B",
+    "revision": 1,
+    "mapping": {
+      "vendor": "업체",
+      "receipt": "증빙",
+      "cents": "금액"
+    },
+    "unit": "cents",
+    "roles": {
+      "vendor": "seller",
+      "receipt": "receipt",
+      "cents": "amount"
+    }
+  }
+}
