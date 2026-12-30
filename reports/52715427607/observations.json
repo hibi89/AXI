@@ -1,0 +1,70 @@
+{
+  "commit": "0cb467c6c30204ade8ce457ec0aa73f47f5f2445",
+  "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/52715427607",
+  "jobs": [
+    {
+      "name": "compare (windows-2022)",
+      "id": 163147722830,
+      "conclusion": "success",
+      "observations": [
+        {
+          "cases": {
+            "bad_finish": "INVALID",
+            "bad_history": "INVALID",
+            "bad_start": "INVALID",
+            "gap": "INVALID",
+            "missing_eval": "INVALID",
+            "missing_finish": "HOLD",
+            "missing_start": "INVALID",
+            "orphan": "INVALID",
+            "swap": "INVALID",
+            "tail": "INVALID",
+            "unknown_step": "INVALID",
+            "unreadable_eval": "INVALID",
+            "unreadable_task": "INVALID"
+          },
+          "method": "checked_history",
+          "missed": 0,
+          "tested": 13
+        },
+        {
+          "method": "resume_control",
+          "tested": 3,
+          "missed": 0
+        }
+      ]
+    },
+    {
+      "name": "compare (ubuntu-24.04)",
+      "id": 163147723301,
+      "conclusion": "success",
+      "observations": [
+        {
+          "cases": {
+            "bad_finish": "INVALID",
+            "bad_history": "INVALID",
+            "bad_start": "INVALID",
+            "gap": "INVALID",
+            "missing_eval": "INVALID",
+            "missing_finish": "HOLD",
+            "missing_start": "INVALID",
+            "orphan": "INVALID",
+            "swap": "INVALID",
+            "tail": "INVALID",
+            "unknown_step": "INVALID",
+            "unreadable_eval": "INVALID",
+            "unreadable_task": "INVALID"
+          },
+          "method": "checked_history",
+          "missed": 0,
+          "tested": 13
+        },
+        {
+          "method": "resume_control",
+          "tested": 3,
+          "missed": 0
+        }
+      ]
+    }
+  ]
+}
