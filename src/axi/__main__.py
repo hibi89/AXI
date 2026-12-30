@@ -239,6 +239,10 @@ def main(argv=None):
     retest.add_argument("version", type=int)
     retest.add_argument("--original", type=Path, required=True)
     retest.add_argument("--checks", type=Path, required=True)
+    preview = exp.add_parser("preview")
+    preview.add_argument("--spec", type=Path, required=True)
+    preview.add_argument("--select")
+    preview.add_argument("files", type=Path, nargs="+")
     assessment = exp.add_parser("assess")
     assessment.add_argument("node")
     assessment.add_argument("version",type=int)
@@ -522,6 +526,12 @@ def main(argv=None):
                                 approve=args.approve, ceiling=args.ceiling, band=args.band, infer_ceiling=args.infer_ceiling)
                 print(json.dumps(result))
                 return 3 if result["status"] == "HOLD" else 0
+            if args.op == "preview":
+                from .node import bounded
+                from .preview import plan
+                result = plan(parse(bounded(args.spec, 65536)), args.files, args.select)
+                print(json.dumps(result, sort_keys=True))
+                return {"READY": 0, "FAILED": 2}.get(result["decision"], 3)
             if args.op == "assess":
                 from .node import bounded
                 result = registry.assess(args.node,args.version,args.sha256,parse(bounded(args.spec,65536)))

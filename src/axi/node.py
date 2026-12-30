@@ -227,7 +227,7 @@ def _transform_evidence(body, evidence):
             and evidence["n"] == evidence.get("passed") and evidence.get("errors") == [], "transform checks")
 
 
-def preflight(path):
+def preflight(path, *, include_binding=False):
     """Inspect the file pair against a read-only view of current local approvals."""
     import os
     import sqlite3
@@ -280,7 +280,7 @@ def preflight(path):
             if state(db, node, version) != "promoted" or active != (version,):
                 return dict(result, approval="INACTIVE", reason="inactive_version")
             body = read(db, node, version)
-            _approval_history(db, body)
+            epoch = _approval_history(db, body)
             require(body["node"] == node and body["version"] == version and
                     body["family"] in ("backend.transform", "backend.settlement"), "version identity")
     except FileNotFoundError:
@@ -293,6 +293,9 @@ def preflight(path):
         _, control = resolve(data, meta, body)
     except (TypeError, ValueError, KeyError, RecursionError, struct.error, OverflowError):
         return dict(result, reason="package_mismatch")
+    if include_binding:
+        result.update(node=node, body_digest=digest(body), activation=epoch,
+                      identity=body.get("identity"), family=body["family"])
     return dict(result, status="MATCH", approval="ACTIVE", version=version, profile=control["profile"])
 
 
