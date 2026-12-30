@@ -4,10 +4,12 @@
 
 ## 현재 위치
 
+- 2026-12-30 · [AXI 독립 실행 기준](../ULTIMATE_BLUEPRINT.md)을 반영했다. 문서만 갱신했으며 작업 ID와 완료 표시는 유지한다. [다음 시험 입력과 판정](../../HANDOFF.md)을 확인한다.
+
 - BASE01·APP01·APP02를 확인했다. [BASE04와 APP03-01~02](../../reports/52134748269/summary.md)를 확인했다. 다음은 APP03-03 동명 후보 선택 시험이다. [호출 경로와 계획 형식](../APP03_PREVIEW.md)을 먼저 읽는다. BASE02와 BASE05도 독립 진행 가능하다. [공개 비교](../../reports/52133118367/summary.md) · [프로젝트 A 선행 시험](../../reports/52133390698/summary.md)
-- 기준 브랜치는 [dev/axi-v1](https://github.com/hibi89/AXI/tree/dev/axi-v1)이다. 분해 기준은 [10905d3](https://github.com/hibi89/AXI/commit/10905d3e53c83bcee8416923f7bd9478529a3b9e)이다. 재개 시 원격 HEAD를 새로 확인한다.
-- 새 소스 후보 [5f50050](https://github.com/hibi89/AXI/commit/5f500501874591bd0e99d529da784ea12eb1177b)는 CI에서 임시 빌드했다. 아래 고정 ZIP에는 새 판정이 포함되지 않는다.
-- 이전 ZIP의 실행 코드 [c2ad53a](https://github.com/hibi89/AXI/commit/c2ad53abd186beec8141d7f8c8aef42babdf5ae1) · [ZIP 추가 9a7c9d2](https://github.com/hibi89/AXI/commit/9a7c9d20c8f5d7488606e6896a01b35b2ebf089f) · [AXI-c2ad53a.zip](../../packaging/AXI-c2ad53a.zip)
+- 기준 브랜치는 [dev/axi-v1](https://github.com/hibi89/IL-LABS-VonNeumann/tree/dev/axi-v1)이다. 분해 기준은 [10905d3](https://github.com/hibi89/IL-LABS-VonNeumann/commit/10905d3e53c83bcee8416923f7bd9478529a3b9e)이다. 재개 시 원격 HEAD를 새로 확인한다.
+- 새 소스 후보 [5f50050](https://github.com/hibi89/IL-LABS-VonNeumann/commit/5f500501874591bd0e99d529da784ea12eb1177b)는 CI에서 임시 빌드했다. 아래 고정 ZIP에는 새 판정이 포함되지 않는다.
+- 이전 ZIP의 실행 코드 [c2ad53a](https://github.com/hibi89/IL-LABS-VonNeumann/commit/c2ad53abd186beec8141d7f8c8aef42babdf5ae1) · [ZIP 추가 9a7c9d2](https://github.com/hibi89/IL-LABS-VonNeumann/commit/9a7c9d20c8f5d7488606e6896a01b35b2ebf089f) · [AXI-c2ad53a.zip](../../packaging/AXI-c2ad53a.zip)
 - SHA-256 `8c49dce09eac00e8ca8883f1894513a7f79ea14dc1238b50cada80f13b664b25`
 - [기존 회귀](../../reports/51955560403/summary.md)는 Windows 513건 통과·1건 생략, Ubuntu 437건 통과·77건 생략이다. [60분 복구 64주기](../../reports/51951347549/endurance.md)는 AXI-ebd2a12.zip 기록이다. 두 버전의 성과를 합치지 않는다.
 - 이번 체크 목록은 향후 확인할 범위다. 기존 성과는 [실험 기록](../EXPERIMENT_INDEX.md)에 그대로 남아 있다.
