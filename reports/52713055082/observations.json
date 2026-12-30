@@ -1,0 +1,106 @@
+{
+  "commit": "28b895aef9f8d4de5e05e2bd747529487c0ffd7c",
+  "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/52713055082",
+  "jobs": [
+    {
+      "name": "compare (windows-2022)",
+      "id": 163139782655,
+      "conclusion": "success",
+      "observations": [
+        {
+          "counts": {
+            "known_MATCH": 48,
+            "observations": 434,
+            "outside_HOLD": 14,
+            "outside_WRONG": 26
+          },
+          "method": "random",
+          "missed": 26,
+          "tested": 88,
+          "wrong_rules": [
+            12,
+            13,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ]
+        },
+        {
+          "counts": {
+            "known_MATCH": 48,
+            "observations": 364,
+            "outside_HOLD": 8,
+            "outside_WRONG": 32
+          },
+          "method": "active",
+          "missed": 32,
+          "tested": 88,
+          "wrong_rules": [
+            12,
+            13,
+            15,
+            16,
+            18,
+            19,
+            20,
+            21
+          ]
+        }
+      ]
+    },
+    {
+      "name": "compare (ubuntu-24.04)",
+      "id": 163139783164,
+      "conclusion": "success",
+      "observations": [
+        {
+          "counts": {
+            "known_MATCH": 48,
+            "observations": 434,
+            "outside_HOLD": 14,
+            "outside_WRONG": 26
+          },
+          "method": "random",
+          "missed": 26,
+          "tested": 88,
+          "wrong_rules": [
+            12,
+            13,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21
+          ]
+        },
+        {
+          "counts": {
+            "known_MATCH": 48,
+            "observations": 364,
+            "outside_HOLD": 8,
+            "outside_WRONG": 32
+          },
+          "method": "active",
+          "missed": 32,
+          "tested": 88,
+          "wrong_rules": [
+            12,
+            13,
+            15,
+            16,
+            18,
+            19,
+            20,
+            21
+          ]
+        }
+      ]
+    }
+  ]
+}
