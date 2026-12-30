@@ -1,0 +1,108 @@
+{
+  "commit": "8db2e2aae540fb0fe237a0db686214a7127b8e6d",
+  "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/52734761312",
+  "jobs": [
+    {
+      "name": "compare (ubuntu-24.04)",
+      "id": 163212933770,
+      "conclusion": "success",
+      "observations": [
+        {
+          "method": "shards",
+          "missed": 0,
+          "skipped": 1,
+          "tested": 519
+        },
+        {
+          "method": "local_links",
+          "missed": 0,
+          "tested": 38
+        },
+        {
+          "index": "a165e9093185e706f2237e3a9d11f6f37a13340818462f3fa922d69e22b8a615",
+          "jobs": 200,
+          "kit": "353a8de9742cab35ce5387d0b2e3a3e9b14378602c34e66613e7b0ecb688ebe4",
+          "method": "evidence_integrity",
+          "missed": 0,
+          "paired_task_rows": 400,
+          "prior_failures": 9,
+          "tested": 100
+        },
+        {
+          "attempts": 1,
+          "events": {
+            "FAILED": 1,
+            "HOLD": 59,
+            "axnode": 10,
+            "compiled-reuse": 10
+          },
+          "method": "injected",
+          "missed": 0,
+          "tested": 80
+        },
+        {
+          "method": "failure_types",
+          "missed": 0,
+          "tested": 7
+        },
+        {
+          "method": "committed_kit",
+          "missed": 0,
+          "sha256": "353a8de9742cab35ce5387d0b2e3a3e9b14378602c34e66613e7b0ecb688ebe4",
+          "tested": 6
+        }
+      ]
+    },
+    {
+      "name": "compare (windows-2022)",
+      "id": 163212934456,
+      "conclusion": "success",
+      "observations": [
+        {
+          "method": "shards",
+          "missed": 0,
+          "skipped": 1,
+          "tested": 519
+        },
+        {
+          "method": "local_links",
+          "missed": 0,
+          "tested": 38
+        },
+        {
+          "index": "a165e9093185e706f2237e3a9d11f6f37a13340818462f3fa922d69e22b8a615",
+          "jobs": 200,
+          "kit": "353a8de9742cab35ce5387d0b2e3a3e9b14378602c34e66613e7b0ecb688ebe4",
+          "method": "evidence_integrity",
+          "missed": 0,
+          "paired_task_rows": 400,
+          "prior_failures": 9,
+          "tested": 100
+        },
+        {
+          "attempts": 1,
+          "events": {
+            "FAILED": 1,
+            "HOLD": 59,
+            "axnode": 10,
+            "compiled-reuse": 10
+          },
+          "method": "injected",
+          "missed": 0,
+          "tested": 80
+        },
+        {
+          "method": "failure_types",
+          "missed": 0,
+          "tested": 7
+        },
+        {
+          "method": "committed_kit",
+          "missed": 0,
+          "sha256": "353a8de9742cab35ce5387d0b2e3a3e9b14378602c34e66613e7b0ecb688ebe4",
+          "tested": 6
+        }
+      ]
+    }
+  ]
+}
