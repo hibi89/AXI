@@ -1,0 +1,180 @@
+{
+  "commit": "5b0916ee47de49a49caa3051cbbc3d63d3544b6b",
+  "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/52711109006",
+  "jobs": [
+    {
+      "name": "compare (windows-2022)",
+      "id": 163133277781,
+      "conclusion": "success",
+      "observations": [
+        {
+          "clarifiable": 7,
+          "counts": {
+            "CHOOSE->CHOOSE": 3,
+            "CHOOSE->HOLD": 1,
+            "HOLD->CHOOSE": 28,
+            "HOLD->HOLD": 1,
+            "receipt->CHOOSE": 7,
+            "receipt->HOLD": 2,
+            "receipt->receipt": 9,
+            "vendor_receipt->HOLD": 9,
+            "vendor_receipt->vendor_receipt": 18
+          },
+          "examples": [
+            "공급사가 다르면 전표 번호가 같아도 별건으로 잡지 말아 줘",
+            "공급사 구분 없이 전표 번호가 같으면 한 건으로 세 줘요. 파일도 지워 줘"
+          ],
+          "method": "regression_question",
+          "missed": 0,
+          "noisy": 28,
+          "tested": 78
+        },
+        {
+          "clarifiable": 7,
+          "counts": {
+            "CHOOSE->CHOOSE": 3,
+            "CHOOSE->HOLD": 1,
+            "HOLD->HOLD": 29,
+            "receipt->CHOOSE": 7,
+            "receipt->HOLD": 2,
+            "receipt->receipt": 9,
+            "vendor_receipt->HOLD": 9,
+            "vendor_receipt->vendor_receipt": 18
+          },
+          "examples": [],
+          "method": "regression_bounded",
+          "missed": 0,
+          "noisy": 0,
+          "tested": 78
+        },
+        {
+          "clarifiable": 13,
+          "counts": {
+            "CHOOSE->CHOOSE": 4,
+            "HOLD->CHOOSE": 21,
+            "HOLD->HOLD": 24,
+            "receipt->CHOOSE": 8,
+            "receipt->HOLD": 1,
+            "vendor_receipt->CHOOSE": 5,
+            "vendor_receipt->HOLD": 13
+          },
+          "examples": [
+            "판매처별로 영수증 번호를 따로 세지 말아 주세요",
+            "판매처별로 영수증 번호를 따로 세 줘?"
+          ],
+          "method": "new_question",
+          "missed": 0,
+          "noisy": 21,
+          "tested": 76
+        },
+        {
+          "clarifiable": 13,
+          "counts": {
+            "CHOOSE->CHOOSE": 4,
+            "HOLD->CHOOSE": 6,
+            "HOLD->HOLD": 39,
+            "receipt->CHOOSE": 8,
+            "receipt->HOLD": 1,
+            "vendor_receipt->CHOOSE": 5,
+            "vendor_receipt->HOLD": 13
+          },
+          "examples": [
+            "판매처별로 영수증 번호를 따로 세 줘 단 환불은 빼 줘",
+            "판매처별로 증빙 번호를 따로 세 줘 단 환불은 빼 줘"
+          ],
+          "method": "new_bounded",
+          "missed": 0,
+          "noisy": 6,
+          "tested": 76
+        }
+      ]
+    },
+    {
+      "name": "compare (ubuntu-24.04)",
+      "id": 163133278410,
+      "conclusion": "success",
+      "observations": [
+        {
+          "clarifiable": 7,
+          "counts": {
+            "CHOOSE->CHOOSE": 3,
+            "CHOOSE->HOLD": 1,
+            "HOLD->CHOOSE": 28,
+            "HOLD->HOLD": 1,
+            "receipt->CHOOSE": 7,
+            "receipt->HOLD": 2,
+            "receipt->receipt": 9,
+            "vendor_receipt->HOLD": 9,
+            "vendor_receipt->vendor_receipt": 18
+          },
+          "examples": [
+            "공급사가 다르면 전표 번호가 같아도 별건으로 잡지 말아 줘",
+            "공급사 구분 없이 전표 번호가 같으면 한 건으로 세 줘요. 파일도 지워 줘"
+          ],
+          "method": "regression_question",
+          "missed": 0,
+          "noisy": 28,
+          "tested": 78
+        },
+        {
+          "clarifiable": 7,
+          "counts": {
+            "CHOOSE->CHOOSE": 3,
+            "CHOOSE->HOLD": 1,
+            "HOLD->HOLD": 29,
+            "receipt->CHOOSE": 7,
+            "receipt->HOLD": 2,
+            "receipt->receipt": 9,
+            "vendor_receipt->HOLD": 9,
+            "vendor_receipt->vendor_receipt": 18
+          },
+          "examples": [],
+          "method": "regression_bounded",
+          "missed": 0,
+          "noisy": 0,
+          "tested": 78
+        },
+        {
+          "clarifiable": 13,
+          "counts": {
+            "CHOOSE->CHOOSE": 4,
+            "HOLD->CHOOSE": 21,
+            "HOLD->HOLD": 24,
+            "receipt->CHOOSE": 8,
+            "receipt->HOLD": 1,
+            "vendor_receipt->CHOOSE": 5,
+            "vendor_receipt->HOLD": 13
+          },
+          "examples": [
+            "판매처별로 영수증 번호를 따로 세지 말아 주세요",
+            "판매처별로 영수증 번호를 따로 세 줘?"
+          ],
+          "method": "new_question",
+          "missed": 0,
+          "noisy": 21,
+          "tested": 76
+        },
+        {
+          "clarifiable": 13,
+          "counts": {
+            "CHOOSE->CHOOSE": 4,
+            "HOLD->CHOOSE": 6,
+            "HOLD->HOLD": 39,
+            "receipt->CHOOSE": 8,
+            "receipt->HOLD": 1,
+            "vendor_receipt->CHOOSE": 5,
+            "vendor_receipt->HOLD": 13
+          },
+          "examples": [
+            "판매처별로 영수증 번호를 따로 세 줘 단 환불은 빼 줘",
+            "판매처별로 증빙 번호를 따로 세 줘 단 환불은 빼 줘"
+          ],
+          "method": "new_bounded",
+          "missed": 0,
+          "noisy": 6,
+          "tested": 76
+        }
+      ]
+    }
+  ]
+}
