@@ -1,0 +1,118 @@
+{
+  "commit": "06d942f292ea0edf5ef96565c67a1a1aa03974e0",
+  "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/52713179914",
+  "jobs": [
+    {
+      "name": "compare (windows-2022)",
+      "id": 163140192826,
+      "conclusion": "success",
+      "observations": [
+        {
+          "counts": {
+            "known_MATCH": 12,
+            "observations": 141,
+            "outside_HOLD": 10
+          },
+          "method": "after",
+          "missed": 0,
+          "tested": 22,
+          "wrong_rules": []
+        },
+        {
+          "method": "after_new",
+          "missed": 6,
+          "tested": 8,
+          "wrong_rules": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            7
+          ]
+        },
+        {
+          "counts": {
+            "known_MATCH": 12,
+            "observations": 123,
+            "outside_HOLD": 10
+          },
+          "method": "first",
+          "missed": 0,
+          "tested": 22,
+          "wrong_rules": []
+        },
+        {
+          "method": "first_new",
+          "missed": 7,
+          "tested": 8,
+          "wrong_rules": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "name": "compare (ubuntu-24.04)",
+      "id": 163140193238,
+      "conclusion": "success",
+      "observations": [
+        {
+          "counts": {
+            "known_MATCH": 12,
+            "observations": 141,
+            "outside_HOLD": 10
+          },
+          "method": "after",
+          "missed": 0,
+          "tested": 22,
+          "wrong_rules": []
+        },
+        {
+          "method": "after_new",
+          "missed": 6,
+          "tested": 8,
+          "wrong_rules": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            7
+          ]
+        },
+        {
+          "counts": {
+            "known_MATCH": 12,
+            "observations": 123,
+            "outside_HOLD": 10
+          },
+          "method": "first",
+          "missed": 0,
+          "tested": 22,
+          "wrong_rules": []
+        },
+        {
+          "method": "first_new",
+          "missed": 7,
+          "tested": 8,
+          "wrong_rules": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ]
+    }
+  ]
+}
