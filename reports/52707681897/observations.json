@@ -1,0 +1,202 @@
+{
+  "commit": "9709608ed19ed322e59242cf8ad40f5d51bc5486",
+  "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/52707681897",
+  "jobs": [
+    {
+      "name": "compare (ubuntu-24.04)",
+      "id": 163122006500,
+      "conclusion": "success",
+      "observations": [
+        {
+          "method": "reviewed_context",
+          "missed": 0,
+          "results": {
+            "D02-raw/clean": {
+              "after": "READY",
+              "before": "READY",
+              "result": {
+                "count": 2,
+                "status": "OK",
+                "total_cents": 150
+              }
+            },
+            "D02-raw/foreign": {
+              "after": "HOLD",
+              "before": "READY"
+            },
+            "D02-raw/policy": {
+              "after": "HOLD",
+              "before": "READY"
+            },
+            "D02-raw/reordered": {
+              "after": "READY",
+              "before": "READY",
+              "result": {
+                "count": 2,
+                "status": "OK",
+                "total_cents": 150
+              }
+            },
+            "D02-raw/stale": {
+              "after": "HOLD",
+              "before": "READY"
+            },
+            "D02-raw/swap": {
+              "after": "HOLD",
+              "before": "READY"
+            },
+            "D02-raw/unit": {
+              "after": "HOLD",
+              "before": "READY"
+            },
+            "D02-raw/unknown": {
+              "after": "CHOOSE",
+              "before": "READY"
+            },
+            "D03-raw/clean": {
+              "after": "READY",
+              "before": "READY",
+              "result": {
+                "count": 3,
+                "status": "OK",
+                "total_cents": 250
+              }
+            },
+            "D03-raw/foreign": {
+              "after": "HOLD",
+              "before": "READY"
+            },
+            "D03-raw/policy": {
+              "after": "HOLD",
+              "before": "READY"
+            },
+            "D03-raw/reordered": {
+              "after": "READY",
+              "before": "READY",
+              "result": {
+                "count": 3,
+                "status": "OK",
+                "total_cents": 250
+              }
+            },
+            "D03-raw/stale": {
+              "after": "HOLD",
+              "before": "READY"
+            },
+            "D03-raw/swap": {
+              "after": "HOLD",
+              "before": "READY"
+            },
+            "D03-raw/unit": {
+              "after": "HOLD",
+              "before": "READY"
+            },
+            "D03-raw/unknown": {
+              "after": "CHOOSE",
+              "before": "READY"
+            }
+          },
+          "tested": 16
+        }
+      ]
+    },
+    {
+      "name": "compare (windows-2022)",
+      "id": 163122007134,
+      "conclusion": "success",
+      "observations": [
+        {
+          "method": "reviewed_context",
+          "missed": 0,
+          "results": {
+            "D02-raw/clean": {
+              "after": "READY",
+              "before": "READY",
+              "result": {
+                "count": 2,
+                "status": "OK",
+                "total_cents": 150
+              }
+            },
+            "D02-raw/foreign": {
+              "after": "HOLD",
+              "before": "READY"
+            },
+            "D02-raw/policy": {
+              "after": "HOLD",
+              "before": "READY"
+            },
+            "D02-raw/reordered": {
+              "after": "READY",
+              "before": "READY",
+              "result": {
+                "count": 2,
+                "status": "OK",
+                "total_cents": 150
+              }
+            },
+            "D02-raw/stale": {
+              "after": "HOLD",
+              "before": "READY"
+            },
+            "D02-raw/swap": {
+              "after": "HOLD",
+              "before": "READY"
+            },
+            "D02-raw/unit": {
+              "after": "HOLD",
+              "before": "READY"
+            },
+            "D02-raw/unknown": {
+              "after": "CHOOSE",
+              "before": "READY"
+            },
+            "D03-raw/clean": {
+              "after": "READY",
+              "before": "READY",
+              "result": {
+                "count": 3,
+                "status": "OK",
+                "total_cents": 250
+              }
+            },
+            "D03-raw/foreign": {
+              "after": "HOLD",
+              "before": "READY"
+            },
+            "D03-raw/policy": {
+              "after": "HOLD",
+              "before": "READY"
+            },
+            "D03-raw/reordered": {
+              "after": "READY",
+              "before": "READY",
+              "result": {
+                "count": 3,
+                "status": "OK",
+                "total_cents": 250
+              }
+            },
+            "D03-raw/stale": {
+              "after": "HOLD",
+              "before": "READY"
+            },
+            "D03-raw/swap": {
+              "after": "HOLD",
+              "before": "READY"
+            },
+            "D03-raw/unit": {
+              "after": "HOLD",
+              "before": "READY"
+            },
+            "D03-raw/unknown": {
+              "after": "CHOOSE",
+              "before": "READY"
+            }
+          },
+          "tested": 16
+        }
+      ]
+    }
+  ]
+}
