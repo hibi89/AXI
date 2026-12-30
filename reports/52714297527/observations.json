@@ -1,0 +1,314 @@
+{
+  "commit": "8fe807bccdaea606c39746a70a4e57e68d871275",
+  "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/52714297527",
+  "jobs": [
+    {
+      "name": "compare (ubuntu-24.04)",
+      "id": 163143927130,
+      "conclusion": "success",
+      "observations": [
+        {
+          "cases": {
+            "cancel": {
+              "outcome": "CANCELLED",
+              "steps": [
+                {
+                  "family": "research.evidence",
+                  "state": "COMPLETED",
+                  "value": "292f10869729fee155bddea10899780af441304e70ca7c466f2ff66e5d8a22fd"
+                },
+                {
+                  "family": "qa.python",
+                  "state": "COMPLETED",
+                  "value": "2bc2f9af4d29a47f1208f4679880c491f0855d06d48238a00522544c5449bea1"
+                },
+                {
+                  "family": "backend.settlement",
+                  "state": "COMPLETED",
+                  "value": "db2724aca85567aac7dce0c0254a6ae89d76afd4c330230b3095061c01ac5748"
+                },
+                {
+                  "family": "workflow.events",
+                  "state": "COMPLETED",
+                  "value": "06381509d27146da530b688aa21d89ea5b4e7e4bc7c123796dd0764e6125b6f2"
+                }
+              ]
+            },
+            "clean": {
+              "outcome": "REPORT",
+              "steps": [
+                {
+                  "family": "research.evidence",
+                  "state": "COMPLETED",
+                  "value": "292f10869729fee155bddea10899780af441304e70ca7c466f2ff66e5d8a22fd"
+                },
+                {
+                  "family": "qa.python",
+                  "state": "COMPLETED",
+                  "value": "2bc2f9af4d29a47f1208f4679880c491f0855d06d48238a00522544c5449bea1"
+                },
+                {
+                  "family": "backend.settlement",
+                  "state": "COMPLETED",
+                  "value": "db2724aca85567aac7dce0c0254a6ae89d76afd4c330230b3095061c01ac5748"
+                },
+                {
+                  "family": "workflow.events",
+                  "state": "COMPLETED",
+                  "value": "2d1a32fd85cf2179523d1cb2f1c9bd3dad42c4b9a32124e7b7910e66d4bcadc5"
+                },
+                {
+                  "family": "frontend.table",
+                  "state": "COMPLETED",
+                  "value": "69da9e3bcf7b9d0c1f44081cbe5838fa65c94a4706b43a6e7365109a8ff48700"
+                }
+              ]
+            },
+            "conflict": {
+              "outcome": "conflicting_values",
+              "steps": [
+                {
+                  "family": "research.evidence",
+                  "state": "HOLD",
+                  "value": "8de68c9d52345ede15aecf0d95d9e4288a4dd60662753dc67dceef46cf41d617"
+                }
+              ]
+            },
+            "mapping": {
+              "outcome": "UNVERIFIED",
+              "steps": [
+                {
+                  "family": "research.evidence",
+                  "state": "COMPLETED",
+                  "value": "292f10869729fee155bddea10899780af441304e70ca7c466f2ff66e5d8a22fd"
+                }
+              ]
+            },
+            "money": {
+              "outcome": "MONEY",
+              "steps": [
+                {
+                  "family": "research.evidence",
+                  "state": "COMPLETED",
+                  "value": "292f10869729fee155bddea10899780af441304e70ca7c466f2ff66e5d8a22fd"
+                },
+                {
+                  "family": "qa.python",
+                  "state": "COMPLETED",
+                  "value": "2bc2f9af4d29a47f1208f4679880c491f0855d06d48238a00522544c5449bea1"
+                },
+                {
+                  "family": "backend.settlement",
+                  "state": "HOLD",
+                  "value": "5637850e8757396c4c335ac8a31fc924698d9eb2a4f3e40179b7f55c25f03124"
+                }
+              ]
+            },
+            "quality": {
+              "outcome": "QA",
+              "steps": [
+                {
+                  "family": "research.evidence",
+                  "state": "COMPLETED",
+                  "value": "292f10869729fee155bddea10899780af441304e70ca7c466f2ff66e5d8a22fd"
+                },
+                {
+                  "family": "qa.python",
+                  "state": "COMPLETED",
+                  "value": "aac5e43d82430ea0ddddb273c2c2ae5762207d57f88fefed66e23372fd4dea96"
+                }
+              ]
+            },
+            "stale": {
+              "outcome": "expired_source",
+              "steps": [
+                {
+                  "family": "research.evidence",
+                  "state": "HOLD",
+                  "value": "b0ff8f6d5a03c8b008d7b27877359b5646812339a4b48730fbed5240d1437237"
+                }
+              ]
+            },
+            "unchanged": {
+              "outcome": "KEEP",
+              "steps": [
+                {
+                  "family": "research.evidence",
+                  "state": "COMPLETED",
+                  "value": "9ab42cdf6a66736da9e9898d4c28f658e9c1919154a3a3e0c15e30f4b0f59b07"
+                }
+              ]
+            },
+            "version": {
+              "outcome": "no_applicable_source",
+              "steps": [
+                {
+                  "family": "research.evidence",
+                  "state": "HOLD",
+                  "value": "bc991972c500032832bf0abfb5ca6f53d56f4da36fe90685d9abbf5708f4c3df"
+                }
+              ]
+            }
+          },
+          "method": "five_domains",
+          "missed": 0,
+          "tested": 9
+        }
+      ]
+    },
+    {
+      "name": "compare (windows-2022)",
+      "id": 163143927512,
+      "conclusion": "success",
+      "observations": [
+        {
+          "cases": {
+            "cancel": {
+              "outcome": "CANCELLED",
+              "steps": [
+                {
+                  "family": "research.evidence",
+                  "state": "COMPLETED",
+                  "value": "292f10869729fee155bddea10899780af441304e70ca7c466f2ff66e5d8a22fd"
+                },
+                {
+                  "family": "qa.python",
+                  "state": "COMPLETED",
+                  "value": "2bc2f9af4d29a47f1208f4679880c491f0855d06d48238a00522544c5449bea1"
+                },
+                {
+                  "family": "backend.settlement",
+                  "state": "COMPLETED",
+                  "value": "db2724aca85567aac7dce0c0254a6ae89d76afd4c330230b3095061c01ac5748"
+                },
+                {
+                  "family": "workflow.events",
+                  "state": "COMPLETED",
+                  "value": "06381509d27146da530b688aa21d89ea5b4e7e4bc7c123796dd0764e6125b6f2"
+                }
+              ]
+            },
+            "clean": {
+              "outcome": "REPORT",
+              "steps": [
+                {
+                  "family": "research.evidence",
+                  "state": "COMPLETED",
+                  "value": "292f10869729fee155bddea10899780af441304e70ca7c466f2ff66e5d8a22fd"
+                },
+                {
+                  "family": "qa.python",
+                  "state": "COMPLETED",
+                  "value": "2bc2f9af4d29a47f1208f4679880c491f0855d06d48238a00522544c5449bea1"
+                },
+                {
+                  "family": "backend.settlement",
+                  "state": "COMPLETED",
+                  "value": "db2724aca85567aac7dce0c0254a6ae89d76afd4c330230b3095061c01ac5748"
+                },
+                {
+                  "family": "workflow.events",
+                  "state": "COMPLETED",
+                  "value": "2d1a32fd85cf2179523d1cb2f1c9bd3dad42c4b9a32124e7b7910e66d4bcadc5"
+                },
+                {
+                  "family": "frontend.table",
+                  "state": "COMPLETED",
+                  "value": "69da9e3bcf7b9d0c1f44081cbe5838fa65c94a4706b43a6e7365109a8ff48700"
+                }
+              ]
+            },
+            "conflict": {
+              "outcome": "conflicting_values",
+              "steps": [
+                {
+                  "family": "research.evidence",
+                  "state": "HOLD",
+                  "value": "8de68c9d52345ede15aecf0d95d9e4288a4dd60662753dc67dceef46cf41d617"
+                }
+              ]
+            },
+            "mapping": {
+              "outcome": "UNVERIFIED",
+              "steps": [
+                {
+                  "family": "research.evidence",
+                  "state": "COMPLETED",
+                  "value": "292f10869729fee155bddea10899780af441304e70ca7c466f2ff66e5d8a22fd"
+                }
+              ]
+            },
+            "money": {
+              "outcome": "MONEY",
+              "steps": [
+                {
+                  "family": "research.evidence",
+                  "state": "COMPLETED",
+                  "value": "292f10869729fee155bddea10899780af441304e70ca7c466f2ff66e5d8a22fd"
+                },
+                {
+                  "family": "qa.python",
+                  "state": "COMPLETED",
+                  "value": "2bc2f9af4d29a47f1208f4679880c491f0855d06d48238a00522544c5449bea1"
+                },
+                {
+                  "family": "backend.settlement",
+                  "state": "HOLD",
+                  "value": "5637850e8757396c4c335ac8a31fc924698d9eb2a4f3e40179b7f55c25f03124"
+                }
+              ]
+            },
+            "quality": {
+              "outcome": "QA",
+              "steps": [
+                {
+                  "family": "research.evidence",
+                  "state": "COMPLETED",
+                  "value": "292f10869729fee155bddea10899780af441304e70ca7c466f2ff66e5d8a22fd"
+                },
+                {
+                  "family": "qa.python",
+                  "state": "COMPLETED",
+                  "value": "aac5e43d82430ea0ddddb273c2c2ae5762207d57f88fefed66e23372fd4dea96"
+                }
+              ]
+            },
+            "stale": {
+              "outcome": "expired_source",
+              "steps": [
+                {
+                  "family": "research.evidence",
+                  "state": "HOLD",
+                  "value": "b0ff8f6d5a03c8b008d7b27877359b5646812339a4b48730fbed5240d1437237"
+                }
+              ]
+            },
+            "unchanged": {
+              "outcome": "KEEP",
+              "steps": [
+                {
+                  "family": "research.evidence",
+                  "state": "COMPLETED",
+                  "value": "9ab42cdf6a66736da9e9898d4c28f658e9c1919154a3a3e0c15e30f4b0f59b07"
+                }
+              ]
+            },
+            "version": {
+              "outcome": "no_applicable_source",
+              "steps": [
+                {
+                  "family": "research.evidence",
+                  "state": "HOLD",
+                  "value": "bc991972c500032832bf0abfb5ca6f53d56f4da36fe90685d9abbf5708f4c3df"
+                }
+              ]
+            }
+          },
+          "method": "five_domains",
+          "missed": 0,
+          "tested": 9
+        }
+      ]
+    }
+  ]
+}

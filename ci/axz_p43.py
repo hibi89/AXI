@@ -14,13 +14,17 @@ import axi_review
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def execute(family,version,case,trace):
+def perform(spec):
+    rid = storage.submit(spec)
+    return rid,automatic(rid)["events"]
+
+
+def execute(family,version,case,trace,runner=perform):
     spec = task(case)
     name = family+"."+version
     spec.update(family=family,objective=name,evaluator_version=name)
     spec["requirements"][0].update(text=name,acceptance_ref=name)
-    rid = storage.submit(spec)
-    events = automatic(rid)["events"]
+    rid,events = runner(spec)
     assert events[-1]["state"] in ("COMPLETED","HOLD"),events[-1]["state"]
     meta = events[-2]["detail"]
     assert meta["route"]=="L1" and meta["model_calls"]==0
@@ -38,7 +42,7 @@ def evidence():
     return dict(scope,current="receipt",as_of="2026-12-30",sources=[source])
 
 
-def flow(reason,trace):
+def flow(reason,trace,runner=perform):
     data = evidence()
     sample = parse((ROOT/"ci/axi_review_data.json").read_bytes())
     source = data["sources"][0]
@@ -50,7 +54,7 @@ def flow(reason,trace):
         source["target_version"]="B2"
     if reason=="unchanged":
         source["value"]="receipt"
-    result = execute("research.evidence","v2",data,trace)
+    result = execute("research.evidence","v2",data,trace,runner)
     assert result["online_verified"] is False
     if result["status"]=="HOLD":
         return result["reasons"][0]
@@ -66,7 +70,7 @@ def flow(reason,trace):
     code = proposal["candidate"]
     if reason=="quality":
         code += "\ndef extra(values=[]):\n    return values\n"
-    quality = execute("qa.python","v3",dict(source=code),trace)
+    quality = execute("qa.python","v3",dict(source=code),trace,runner)
     assert not quality["executed"]
     if quality["findings"]:
         return "QA"
@@ -75,8 +79,7 @@ def flow(reason,trace):
     rows = [dict(vendor=r["업체"],receipt=r["증빙"],cents=r["금액"]) for r in sample["rows"]]
     t = parse((ROOT/"fixtures/settlement.json").read_bytes())
     t["case"].update(identity=proposal["identity"],rows=rows)
-    rid = storage.submit(t)
-    events = automatic(rid)["events"]
+    rid,events = runner(t)
     assert events[-2]["detail"]["model_calls"]==0
     value = parse(Path(".axi/workspaces",rid,"out/result.json").read_bytes())
     assert value==proposal["sample"]["after"]
@@ -88,12 +91,12 @@ def flow(reason,trace):
     items = [dict(id="a",order=uid,state="open")]
     decision = dict(id="b",order=uid,state="cancelled" if reason=="cancel" else "approved")
     items.extend([decision,decision])
-    state = execute("workflow.events","v1",dict(events=items),trace)
+    state = execute("workflow.events","v1",dict(events=items),trace,runner)
     assert state["duplicates"]==1 and state["applied"]==2
     if state["states"][uid]!="approved":
         return "CANCELLED"
     page = execute("frontend.table","v1",dict(heading="합성 검토 <B>",columns=["건수","합계"],
-                   rows=[{"건수":value["count"],"합계":value["total_cents"]}]),trace)
+                   rows=[{"건수":value["count"],"합계":value["total_cents"]}]),trace,runner)
     assert "&lt;B&gt;" in page["html"] and "<td>200</td>" in page["html"]
     return "REPORT"
 
