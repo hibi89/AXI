@@ -1,0 +1,253 @@
+{
+  "commit": "e407e3aaec208c61e95b6e52bc4ac75ab1bf2634",
+  "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/52732100654",
+  "jobs": [
+    {
+      "name": "compare (ubuntu-24.04)",
+      "id": 163203924427,
+      "conclusion": "success",
+      "observations": [
+        {
+          "method": "committed_kit",
+          "missed": 0,
+          "sha256": "353a8de9742cab35ce5387d0b2e3a3e9b14378602c34e66613e7b0ecb688ebe4",
+          "tested": 6
+        },
+        {
+          "method": "boundary_semantics",
+          "missed": 0,
+          "tested": 96
+        },
+        {
+          "method": "interactive_cli",
+          "missed": 0,
+          "question": [
+            {
+              "options": [
+                0,
+                1
+              ],
+              "sample": {
+                "end": 8,
+                "times": [
+                  5
+                ],
+                "unit": "분",
+                "width": 3
+              }
+            },
+            {
+              "options": [
+                0,
+                1
+              ],
+              "sample": {
+                "end": 8,
+                "times": [
+                  8
+                ],
+                "unit": "분",
+                "width": 3
+              }
+            }
+          ],
+          "tested": 17,
+          "value1": 3,
+          "value2": 2
+        },
+        {
+          "method": "adapter",
+          "missed": 0,
+          "tested": 13
+        },
+        {
+          "local_denials": 8,
+          "local_replay": 16,
+          "method": "portable_approval",
+          "missed": 0,
+          "rows": [
+            [
+              0,
+              "missing_workspace",
+              "missing_metadata",
+              "invalid_envelope",
+              "package_mismatch"
+            ],
+            [
+              1,
+              "missing_version",
+              "missing_metadata",
+              "invalid_envelope",
+              "package_mismatch"
+            ],
+            [
+              2,
+              "missing_version",
+              "missing_metadata",
+              "invalid_envelope",
+              "package_mismatch"
+            ],
+            [
+              3,
+              "missing_version",
+              "missing_metadata",
+              "invalid_envelope",
+              "package_mismatch"
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "method": "linux_deny_sockets",
+          "tested": 7,
+          "missed": 0,
+          "assets": {
+            "axi_window_example.json": "a337086839f578316c86812b10c2145d3a34b17fdb9da913d2bfe6b7a6e37369",
+            "axi_review_data.json": "f70f5a1ec9039b5913b16ae474f2ff450a6449aa8643bdb3cde731756e35e171",
+            "axi_window.py": "b65248a5f3d568b3d13edeb635fdee600c81c2f39d1041f60d190afbea7f53a9",
+            "axi_review.py": "081c8860c2c8480f8c81d3e325e67575449f606534e274bb01f45670f6556212"
+          },
+          "outputs": [
+            "e9ac16455749501dd4a17bcbf227158b70b28f1638c8554b329d68d250a8b248",
+            "e9ac16455749501dd4a17bcbf227158b70b28f1638c8554b329d68d250a8b248",
+            "425e26c4f8fb23f370ddfa1d0c7cc55d23bf11d46bba78a4d6fe7ec4b3a8600a",
+            "425e26c4f8fb23f370ddfa1d0c7cc55d23bf11d46bba78a4d6fe7ec4b3a8600a"
+          ]
+        },
+        {
+          "evidence": [
+            "MVP_ZIP 7cd69b28ddee834ea04199f5f6278682d72ab4925a896065b2e82afdbe088272 725817 53"
+          ],
+          "exit": 0,
+          "method": "existing_mvp",
+          "missed": 0,
+          "seconds": 4.589,
+          "tested": 1
+        },
+        {
+          "evidence": [
+            "Ran 519 tests in 189.458s",
+            "OK (skipped=77)"
+          ],
+          "exit": 0,
+          "method": "existing_tests",
+          "missed": 0,
+          "seconds": 190.344,
+          "tested": 519
+        }
+      ]
+    },
+    {
+      "name": "compare (windows-2022)",
+      "id": 163203924877,
+      "conclusion": "failure",
+      "observations": [
+        {
+          "method": "committed_kit",
+          "missed": 0,
+          "sha256": "353a8de9742cab35ce5387d0b2e3a3e9b14378602c34e66613e7b0ecb688ebe4",
+          "tested": 6
+        },
+        {
+          "method": "boundary_semantics",
+          "missed": 0,
+          "tested": 96
+        },
+        {
+          "method": "interactive_cli",
+          "missed": 0,
+          "question": [
+            {
+              "options": [
+                0,
+                1
+              ],
+              "sample": {
+                "end": 8,
+                "times": [
+                  5
+                ],
+                "unit": "분",
+                "width": 3
+              }
+            },
+            {
+              "options": [
+                0,
+                1
+              ],
+              "sample": {
+                "end": 8,
+                "times": [
+                  8
+                ],
+                "unit": "분",
+                "width": 3
+              }
+            }
+          ],
+          "tested": 17,
+          "value1": 3,
+          "value2": 2
+        },
+        {
+          "method": "adapter",
+          "missed": 0,
+          "tested": 13
+        },
+        {
+          "local_denials": 8,
+          "local_replay": 16,
+          "method": "portable_approval",
+          "missed": 0,
+          "rows": [
+            [
+              0,
+              "missing_workspace",
+              "missing_metadata",
+              "invalid_envelope",
+              "package_mismatch"
+            ],
+            [
+              1,
+              "missing_version",
+              "missing_metadata",
+              "invalid_envelope",
+              "package_mismatch"
+            ],
+            [
+              2,
+              "missing_version",
+              "missing_metadata",
+              "invalid_envelope",
+              "package_mismatch"
+            ],
+            [
+              3,
+              "missing_version",
+              "missing_metadata",
+              "invalid_envelope",
+              "package_mismatch"
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "method": "windows_filter_not_run",
+          "tested": 0,
+          "missed": 0
+        },
+        {
+          "evidence": [
+            "MVP_ZIP 7cd69b28ddee834ea04199f5f6278682d72ab4925a896065b2e82afdbe088272 725817 53"
+          ],
+          "exit": 0,
+          "method": "existing_mvp",
+          "missed": 0,
+          "seconds": 11.25,
+          "tested": 1
+        }
+      ]
+    }
+  ]
+}
