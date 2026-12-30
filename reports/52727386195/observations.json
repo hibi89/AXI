@@ -1,0 +1,104 @@
+{
+  "commit": "8b5b8636d3305ad8255d759f3632f7beec692b4b",
+  "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/52727386195",
+  "jobs": [
+    {
+      "name": "compare (ubuntu-24.04)",
+      "id": 163187980738,
+      "conclusion": "success",
+      "observations": [
+        {
+          "method": "boundary_semantics",
+          "missed": 0,
+          "tested": 96
+        },
+        {
+          "method": "interactive_cli",
+          "missed": 0,
+          "question": [
+            {
+              "options": [
+                0,
+                1
+              ],
+              "sample": {
+                "end": 8,
+                "times": [
+                  5
+                ],
+                "unit": "분",
+                "width": 3
+              }
+            },
+            {
+              "options": [
+                0,
+                1
+              ],
+              "sample": {
+                "end": 8,
+                "times": [
+                  8
+                ],
+                "unit": "분",
+                "width": 3
+              }
+            }
+          ],
+          "tested": 17,
+          "value1": 3,
+          "value2": 2
+        }
+      ]
+    },
+    {
+      "name": "compare (windows-2022)",
+      "id": 163187981351,
+      "conclusion": "success",
+      "observations": [
+        {
+          "method": "boundary_semantics",
+          "missed": 0,
+          "tested": 96
+        },
+        {
+          "method": "interactive_cli",
+          "missed": 0,
+          "question": [
+            {
+              "options": [
+                0,
+                1
+              ],
+              "sample": {
+                "end": 8,
+                "times": [
+                  5
+                ],
+                "unit": "분",
+                "width": 3
+              }
+            },
+            {
+              "options": [
+                0,
+                1
+              ],
+              "sample": {
+                "end": 8,
+                "times": [
+                  8
+                ],
+                "unit": "분",
+                "width": 3
+              }
+            }
+          ],
+          "tested": 17,
+          "value1": 3,
+          "value2": 2
+        }
+      ]
+    }
+  ]
+}
