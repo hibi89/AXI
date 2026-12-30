@@ -1,0 +1,296 @@
+{
+  "commit": "9716fa4a8ddd28e07722ebb62e365d38d223cfe1",
+  "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/52707871948",
+  "jobs": [
+    {
+      "name": "compare (windows-2022)",
+      "id": 163122589323,
+      "conclusion": "success",
+      "observations": [
+        {
+          "cases": {
+            "after_copy": {
+              "same_binding": true,
+              "status": "RAN",
+              "value": {
+                "count": 2,
+                "status": "OK",
+                "total_cents": 150
+              }
+            },
+            "amount": {
+              "same_binding": false,
+              "status": "HOLD",
+              "value": null
+            },
+            "clean": {
+              "same_binding": true,
+              "status": "RAN",
+              "value": {
+                "count": 2,
+                "status": "OK",
+                "total_cents": 150
+              }
+            },
+            "key_order": {
+              "same_binding": true,
+              "status": "RAN",
+              "value": {
+                "count": 2,
+                "status": "OK",
+                "total_cents": 150
+              }
+            },
+            "mapping": {
+              "same_binding": false,
+              "status": "HOLD",
+              "value": null
+            },
+            "no_review": {
+              "same_binding": true,
+              "status": "HOLD",
+              "value": null
+            },
+            "revision": {
+              "same_binding": true,
+              "status": "HOLD",
+              "value": null
+            },
+            "source": {
+              "same_binding": true,
+              "status": "HOLD",
+              "value": null
+            },
+            "task_id": {
+              "same_binding": false,
+              "status": "HOLD",
+              "value": null
+            },
+            "unit": {
+              "same_binding": true,
+              "status": "HOLD",
+              "value": null
+            }
+          },
+          "method": "D02-raw",
+          "missed": 0,
+          "tested": 10
+        },
+        {
+          "cases": {
+            "after_copy": {
+              "same_binding": true,
+              "status": "RAN",
+              "value": {
+                "count": 3,
+                "status": "OK",
+                "total_cents": 250
+              }
+            },
+            "amount": {
+              "same_binding": false,
+              "status": "HOLD",
+              "value": null
+            },
+            "clean": {
+              "same_binding": true,
+              "status": "RAN",
+              "value": {
+                "count": 3,
+                "status": "OK",
+                "total_cents": 250
+              }
+            },
+            "key_order": {
+              "same_binding": true,
+              "status": "RAN",
+              "value": {
+                "count": 3,
+                "status": "OK",
+                "total_cents": 250
+              }
+            },
+            "mapping": {
+              "same_binding": false,
+              "status": "HOLD",
+              "value": null
+            },
+            "no_review": {
+              "same_binding": true,
+              "status": "HOLD",
+              "value": null
+            },
+            "revision": {
+              "same_binding": true,
+              "status": "HOLD",
+              "value": null
+            },
+            "source": {
+              "same_binding": true,
+              "status": "HOLD",
+              "value": null
+            },
+            "task_id": {
+              "same_binding": false,
+              "status": "HOLD",
+              "value": null
+            },
+            "unit": {
+              "same_binding": true,
+              "status": "HOLD",
+              "value": null
+            }
+          },
+          "method": "D03-raw",
+          "missed": 0,
+          "tested": 10
+        }
+      ]
+    },
+    {
+      "name": "compare (ubuntu-24.04)",
+      "id": 163122589660,
+      "conclusion": "success",
+      "observations": [
+        {
+          "cases": {
+            "after_copy": {
+              "same_binding": true,
+              "status": "RAN",
+              "value": {
+                "count": 2,
+                "status": "OK",
+                "total_cents": 150
+              }
+            },
+            "amount": {
+              "same_binding": false,
+              "status": "HOLD",
+              "value": null
+            },
+            "clean": {
+              "same_binding": true,
+              "status": "RAN",
+              "value": {
+                "count": 2,
+                "status": "OK",
+                "total_cents": 150
+              }
+            },
+            "key_order": {
+              "same_binding": true,
+              "status": "RAN",
+              "value": {
+                "count": 2,
+                "status": "OK",
+                "total_cents": 150
+              }
+            },
+            "mapping": {
+              "same_binding": false,
+              "status": "HOLD",
+              "value": null
+            },
+            "no_review": {
+              "same_binding": true,
+              "status": "HOLD",
+              "value": null
+            },
+            "revision": {
+              "same_binding": true,
+              "status": "HOLD",
+              "value": null
+            },
+            "source": {
+              "same_binding": true,
+              "status": "HOLD",
+              "value": null
+            },
+            "task_id": {
+              "same_binding": false,
+              "status": "HOLD",
+              "value": null
+            },
+            "unit": {
+              "same_binding": true,
+              "status": "HOLD",
+              "value": null
+            }
+          },
+          "method": "D02-raw",
+          "missed": 0,
+          "tested": 10
+        },
+        {
+          "cases": {
+            "after_copy": {
+              "same_binding": true,
+              "status": "RAN",
+              "value": {
+                "count": 3,
+                "status": "OK",
+                "total_cents": 250
+              }
+            },
+            "amount": {
+              "same_binding": false,
+              "status": "HOLD",
+              "value": null
+            },
+            "clean": {
+              "same_binding": true,
+              "status": "RAN",
+              "value": {
+                "count": 3,
+                "status": "OK",
+                "total_cents": 250
+              }
+            },
+            "key_order": {
+              "same_binding": true,
+              "status": "RAN",
+              "value": {
+                "count": 3,
+                "status": "OK",
+                "total_cents": 250
+              }
+            },
+            "mapping": {
+              "same_binding": false,
+              "status": "HOLD",
+              "value": null
+            },
+            "no_review": {
+              "same_binding": true,
+              "status": "HOLD",
+              "value": null
+            },
+            "revision": {
+              "same_binding": true,
+              "status": "HOLD",
+              "value": null
+            },
+            "source": {
+              "same_binding": true,
+              "status": "HOLD",
+              "value": null
+            },
+            "task_id": {
+              "same_binding": false,
+              "status": "HOLD",
+              "value": null
+            },
+            "unit": {
+              "same_binding": true,
+              "status": "HOLD",
+              "value": null
+            }
+          },
+          "method": "D03-raw",
+          "missed": 0,
+          "tested": 10
+        }
+      ]
+    }
+  ]
+}
