@@ -1,0 +1,2245 @@
+{
+  "commit": "959b59103fb844bae93deea2b14377548d52dfc2",
+  "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/52726593612",
+  "jobs": [
+    {
+      "name": "compare (ubuntu-24.04)",
+      "id": 163185308682,
+      "conclusion": "success",
+      "observations": [
+        {
+          "accepted": 0,
+          "columns": "series,bounds,six_checks,additional_test,expression_sha256,usage",
+          "method": "any_english",
+          "missed": 24,
+          "rows": [
+            [
+              "events",
+              [
+                false,
+                true
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 21,
+                "prompt": 170
+              }
+            ],
+            [
+              "marks",
+              [
+                false,
+                true
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 23,
+                "prompt": 172
+              }
+            ],
+            [
+              "xs",
+              [
+                true,
+                true
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 20,
+                "prompt": 174
+              }
+            ],
+            [
+              "ticks",
+              [
+                false,
+                true
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 14,
+                "prompt": 172
+              }
+            ],
+            [
+              "dates",
+              [
+                false,
+                true
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 15,
+                "prompt": 172
+              }
+            ],
+            [
+              "dates",
+              [
+                true,
+                true
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 15,
+                "prompt": 176
+              }
+            ],
+            [
+              "events",
+              [
+                true,
+                true
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 21,
+                "prompt": 174
+              }
+            ],
+            [
+              "samples",
+              [
+                true,
+                false
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 2,
+                "prompt": 172
+              }
+            ],
+            [
+              "events",
+              [
+                true,
+                false
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 21,
+                "prompt": 170
+              }
+            ],
+            [
+              "events",
+              [
+                false,
+                false
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 21,
+                "prompt": 166
+              }
+            ],
+            [
+              "marks",
+              [
+                false,
+                false
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 16,
+                "prompt": 168
+              }
+            ],
+            [
+              "xs",
+              [
+                false,
+                true
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 21,
+                "prompt": 170
+              }
+            ],
+            [
+              "ticks",
+              [
+                true,
+                true
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 15,
+                "prompt": 176
+              }
+            ],
+            [
+              "marks",
+              [
+                true,
+                true
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 15,
+                "prompt": 176
+              }
+            ],
+            [
+              "ticks",
+              [
+                false,
+                false
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 16,
+                "prompt": 168
+              }
+            ],
+            [
+              "xs",
+              [
+                true,
+                false
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 20,
+                "prompt": 170
+              }
+            ],
+            [
+              "samples",
+              [
+                false,
+                true
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 25,
+                "prompt": 172
+              }
+            ],
+            [
+              "dates",
+              [
+                false,
+                false
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 15,
+                "prompt": 168
+              }
+            ],
+            [
+              "samples",
+              [
+                true,
+                true
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 2,
+                "prompt": 176
+              }
+            ],
+            [
+              "dates",
+              [
+                true,
+                false
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 15,
+                "prompt": 172
+              }
+            ],
+            [
+              "marks",
+              [
+                true,
+                false
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 15,
+                "prompt": 172
+              }
+            ],
+            [
+              "ticks",
+              [
+                true,
+                false
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 15,
+                "prompt": 172
+              }
+            ],
+            [
+              "xs",
+              [
+                false,
+                false
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 23,
+                "prompt": 166
+              }
+            ],
+            [
+              "samples",
+              [
+                false,
+                false
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 23,
+                "prompt": 168
+              }
+            ]
+          ],
+          "tested": 24,
+          "wrong": 0
+        },
+        {
+          "accepted": 0,
+          "columns": "series,bounds,six_checks,additional_test,expression_sha256,usage",
+          "method": "any_korean",
+          "missed": 24,
+          "rows": [
+            [
+              "samples",
+              [
+                false,
+                true
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 16,
+                "prompt": 188
+              }
+            ],
+            [
+              "samples",
+              [
+                true,
+                true
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 29,
+                "prompt": 186
+              }
+            ],
+            [
+              "ticks",
+              [
+                false,
+                true
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 28,
+                "prompt": 188
+              }
+            ],
+            [
+              "events",
+              [
+                true,
+                false
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 35,
+                "prompt": 184
+              }
+            ],
+            [
+              "samples",
+              [
+                false,
+                false
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 23,
+                "prompt": 188
+              }
+            ],
+            [
+              "events",
+              [
+                false,
+                false
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 35,
+                "prompt": 186
+              }
+            ],
+            [
+              "ticks",
+              [
+                true,
+                true
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 22,
+                "prompt": 186
+              }
+            ],
+            [
+              "ticks",
+              [
+                true,
+                false
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 32,
+                "prompt": 186
+              }
+            ],
+            [
+              "samples",
+              [
+                true,
+                false
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 30,
+                "prompt": 186
+              }
+            ],
+            [
+              "marks",
+              [
+                true,
+                true
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 23,
+                "prompt": 186
+              }
+            ],
+            [
+              "events",
+              [
+                true,
+                true
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 35,
+                "prompt": 184
+              }
+            ],
+            [
+              "marks",
+              [
+                true,
+                false
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 24,
+                "prompt": 186
+              }
+            ],
+            [
+              "marks",
+              [
+                false,
+                false
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 42,
+                "prompt": 188
+              }
+            ],
+            [
+              "xs",
+              [
+                true,
+                false
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 21,
+                "prompt": 184
+              }
+            ],
+            [
+              "dates",
+              [
+                false,
+                false
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 188
+              }
+            ],
+            [
+              "dates",
+              [
+                false,
+                true
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 19,
+                "prompt": 188
+              }
+            ],
+            [
+              "dates",
+              [
+                true,
+                true
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 15,
+                "prompt": 186
+              }
+            ],
+            [
+              "marks",
+              [
+                false,
+                true
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 22,
+                "prompt": 188
+              }
+            ],
+            [
+              "xs",
+              [
+                false,
+                true
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 15,
+                "prompt": 186
+              }
+            ],
+            [
+              "ticks",
+              [
+                false,
+                false
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 28,
+                "prompt": 188
+              }
+            ],
+            [
+              "dates",
+              [
+                true,
+                false
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 24,
+                "prompt": 186
+              }
+            ],
+            [
+              "xs",
+              [
+                true,
+                true
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 21,
+                "prompt": 184
+              }
+            ],
+            [
+              "events",
+              [
+                false,
+                true
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 35,
+                "prompt": 186
+              }
+            ],
+            [
+              "xs",
+              [
+                false,
+                false
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 20,
+                "prompt": 186
+              }
+            ]
+          ],
+          "tested": 24,
+          "wrong": 0
+        },
+        {
+          "accepted": 0,
+          "columns": "series,bounds,six_checks,additional_test,expression_sha256,usage",
+          "method": "any_symbol",
+          "missed": 24,
+          "rows": [
+            [
+              "ticks",
+              [
+                false,
+                true
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 16,
+                "prompt": 168
+              }
+            ],
+            [
+              "dates",
+              [
+                false,
+                false
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 14,
+                "prompt": 168
+              }
+            ],
+            [
+              "xs",
+              [
+                true,
+                true
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 15,
+                "prompt": 166
+              }
+            ],
+            [
+              "marks",
+              [
+                false,
+                false
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 23,
+                "prompt": 168
+              }
+            ],
+            [
+              "dates",
+              [
+                false,
+                true
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 14,
+                "prompt": 168
+              }
+            ],
+            [
+              "samples",
+              [
+                false,
+                false
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 19,
+                "prompt": 168
+              }
+            ],
+            [
+              "samples",
+              [
+                true,
+                true
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 13,
+                "prompt": 168
+              }
+            ],
+            [
+              "samples",
+              [
+                true,
+                false
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 16,
+                "prompt": 168
+              }
+            ],
+            [
+              "events",
+              [
+                true,
+                true
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 21,
+                "prompt": 166
+              }
+            ],
+            [
+              "events",
+              [
+                false,
+                false
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 21,
+                "prompt": 166
+              }
+            ],
+            [
+              "marks",
+              [
+                true,
+                false
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 23,
+                "prompt": 168
+              }
+            ],
+            [
+              "xs",
+              [
+                false,
+                false
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 14,
+                "prompt": 166
+              }
+            ],
+            [
+              "marks",
+              [
+                true,
+                true
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 23,
+                "prompt": 168
+              }
+            ],
+            [
+              "events",
+              [
+                false,
+                true
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 21,
+                "prompt": 166
+              }
+            ],
+            [
+              "marks",
+              [
+                false,
+                true
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 23,
+                "prompt": 168
+              }
+            ],
+            [
+              "xs",
+              [
+                false,
+                true
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 14,
+                "prompt": 166
+              }
+            ],
+            [
+              "ticks",
+              [
+                true,
+                true
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 16,
+                "prompt": 168
+              }
+            ],
+            [
+              "events",
+              [
+                true,
+                false
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 21,
+                "prompt": 166
+              }
+            ],
+            [
+              "ticks",
+              [
+                true,
+                false
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 16,
+                "prompt": 168
+              }
+            ],
+            [
+              "xs",
+              [
+                true,
+                false
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 15,
+                "prompt": 166
+              }
+            ],
+            [
+              "ticks",
+              [
+                false,
+                false
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 16,
+                "prompt": 168
+              }
+            ],
+            [
+              "samples",
+              [
+                false,
+                true
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 21,
+                "prompt": 168
+              }
+            ],
+            [
+              "dates",
+              [
+                true,
+                true
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 15,
+                "prompt": 168
+              }
+            ],
+            [
+              "dates",
+              [
+                true,
+                false
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 15,
+                "prompt": 168
+              }
+            ]
+          ],
+          "tested": 24,
+          "wrong": 0
+        },
+        {
+          "accepted": 21,
+          "columns": "series,bounds,six_checks,additional_test,expression_sha256,usage",
+          "method": "count_english",
+          "missed": 3,
+          "rows": [
+            [
+              "events",
+              [
+                false,
+                true
+              ],
+              false,
+              false,
+              "fa35f2914cc341f74f5ebc6e5d7064f473b1d8a2e03d51b8cd67d62906232e0b",
+              {
+                "cut": false,
+                "output": 24,
+                "prompt": 162
+              }
+            ],
+            [
+              "marks",
+              [
+                false,
+                true
+              ],
+              true,
+              true,
+              "f2025f5bb67ff857df37946783984b1dc390f936eb30a30cd6bb629fb061e6f3",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 164
+              }
+            ],
+            [
+              "xs",
+              [
+                true,
+                true
+              ],
+              true,
+              true,
+              "f7e26443f54c841a4260f82fc0f82335f9276660565272a8b909eeb2f7df4a8c",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 166
+              }
+            ],
+            [
+              "ticks",
+              [
+                false,
+                true
+              ],
+              true,
+              true,
+              "1dd7921d38848269a5dcbdd3612c37d94b35b5ab21f28c5afe588090b0ce16c5",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 164
+              }
+            ],
+            [
+              "dates",
+              [
+                false,
+                true
+              ],
+              true,
+              true,
+              "e0ba36a9caec44c4d9017826c1b1fa59cfdac7db211ee42963ba5b0938b0d926",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 164
+              }
+            ],
+            [
+              "dates",
+              [
+                true,
+                true
+              ],
+              true,
+              true,
+              "c0668b782f9e45c0545f86ff1da127c1afa363bd0eb75128658ca464f55a74e8",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 168
+              }
+            ],
+            [
+              "events",
+              [
+                true,
+                true
+              ],
+              false,
+              false,
+              "489d52b69349d7680d29beb79420055a117ed9276bcda5ca688e5962c53322c3",
+              {
+                "cut": false,
+                "output": 24,
+                "prompt": 166
+              }
+            ],
+            [
+              "samples",
+              [
+                true,
+                false
+              ],
+              true,
+              true,
+              "a1ebc04ca28ebea8902b8fc019fcd8141961c43ac0bbe8c49b5e08ef9fa4690e",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 164
+              }
+            ],
+            [
+              "events",
+              [
+                true,
+                false
+              ],
+              false,
+              false,
+              "634c693281d7a792a7c37bec2019bfec6fc3b0f07dfcce77cfe1ad3c0f65d065",
+              {
+                "cut": false,
+                "output": 24,
+                "prompt": 162
+              }
+            ],
+            [
+              "events",
+              [
+                false,
+                false
+              ],
+              true,
+              true,
+              "6ccf59806508eb8d861998a2b6d77890e571271c8b91d8b110ccc5dd199f4cc9",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 158
+              }
+            ],
+            [
+              "marks",
+              [
+                false,
+                false
+              ],
+              true,
+              true,
+              "a7f465a077d75fa7c084d2280c0486b9e4bb746e5f15599c11738e6ee2c8044b",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 160
+              }
+            ],
+            [
+              "xs",
+              [
+                false,
+                true
+              ],
+              true,
+              true,
+              "4fe7f5ddf2a0e7b5a9a896ccf44f4786a8f1063071fd066914a5f8cbd4a57f24",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 162
+              }
+            ],
+            [
+              "ticks",
+              [
+                true,
+                true
+              ],
+              true,
+              true,
+              "3831733d28b2b4a1c94f866ac72720839ae941631577353c3dff15bccb779722",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 168
+              }
+            ],
+            [
+              "marks",
+              [
+                true,
+                true
+              ],
+              true,
+              true,
+              "8554853047e0cb03a42c9845879546fca84ef0ded261cc413bc0bac327e43cbf",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 168
+              }
+            ],
+            [
+              "ticks",
+              [
+                false,
+                false
+              ],
+              true,
+              true,
+              "0c0cd0399ccff2a303f6e029dbec513a6770cff85bd8e3944369c30f1c01b3b9",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 160
+              }
+            ],
+            [
+              "xs",
+              [
+                true,
+                false
+              ],
+              true,
+              true,
+              "93913ffad8d9a124e088421fa8b153dacc4ba715052ccc4bee0fdf62ae28bdd2",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 162
+              }
+            ],
+            [
+              "samples",
+              [
+                false,
+                true
+              ],
+              true,
+              true,
+              "12cdd85118a0ba6eb74017d60491ae0c8b66bf800730fa1280ebac21909cd664",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 164
+              }
+            ],
+            [
+              "dates",
+              [
+                false,
+                false
+              ],
+              true,
+              true,
+              "1713b0c3a708b0859bfa0e00e173ba0be7e6331fd53d10a9443eee4db0565cc6",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 160
+              }
+            ],
+            [
+              "samples",
+              [
+                true,
+                true
+              ],
+              true,
+              true,
+              "d86d73ce6dcddab07632b51ca65aaedf5950b67ed47f872cba5bbfd313ca3f4c",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 168
+              }
+            ],
+            [
+              "dates",
+              [
+                true,
+                false
+              ],
+              true,
+              true,
+              "8093d398e72516c537ae2b5f6649c3597ed8d05fd415848f2274fa57765c20b6",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 164
+              }
+            ],
+            [
+              "marks",
+              [
+                true,
+                false
+              ],
+              true,
+              true,
+              "b7bfbf61ca06eb8a4c5e52254a7f49e6684dd1cfb41e51c039844d6cb022d80c",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 164
+              }
+            ],
+            [
+              "ticks",
+              [
+                true,
+                false
+              ],
+              true,
+              true,
+              "71326ecec680e98200f0339664279a5693af89f08dbe8061e9a88faeda448e67",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 164
+              }
+            ],
+            [
+              "xs",
+              [
+                false,
+                false
+              ],
+              true,
+              true,
+              "0771b48cb4086e3065e788cf3cd2fa894942535dbd2b8874d2ea8b812de20d65",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 158
+              }
+            ],
+            [
+              "samples",
+              [
+                false,
+                false
+              ],
+              true,
+              true,
+              "b5c62b6f2fde668b3130083f194ff9ee326b8490a188a77556509d7ed228b4fc",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 160
+              }
+            ]
+          ],
+          "tested": 24,
+          "wrong": 0
+        },
+        {
+          "accepted": 8,
+          "columns": "series,bounds,six_checks,additional_test,expression_sha256,usage",
+          "method": "count_korean",
+          "missed": 16,
+          "rows": [
+            [
+              "samples",
+              [
+                false,
+                true
+              ],
+              false,
+              false,
+              "9a80e5635003c07ff2ab33291472649bb0faca7b855acbc631a5ea045c05c2e8",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 176
+              }
+            ],
+            [
+              "samples",
+              [
+                true,
+                true
+              ],
+              true,
+              true,
+              "d86d73ce6dcddab07632b51ca65aaedf5950b67ed47f872cba5bbfd313ca3f4c",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 174
+              }
+            ],
+            [
+              "ticks",
+              [
+                false,
+                true
+              ],
+              false,
+              false,
+              "dbc0dd802d39a9aa5d24c41121ee69b06f5c9ecf903af45fcec05cd7c07cef79",
+              {
+                "cut": false,
+                "output": 16,
+                "prompt": 176
+              }
+            ],
+            [
+              "events",
+              [
+                true,
+                false
+              ],
+              false,
+              false,
+              "eb9db3906c4c753d0dcfb2e545fc43724335b6cff0543c41414ad97a9a750bbb",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 172
+              }
+            ],
+            [
+              "samples",
+              [
+                false,
+                false
+              ],
+              true,
+              true,
+              "6c428ca33c07dbaf53357f06740e7532f8f5f8ad3a45f9bc8d6a1639baef9816",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 176
+              }
+            ],
+            [
+              "events",
+              [
+                false,
+                false
+              ],
+              true,
+              true,
+              "bb6e061b255c4d2662a5b2025637757b25567906654f66fe639745729711400a",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 174
+              }
+            ],
+            [
+              "ticks",
+              [
+                true,
+                true
+              ],
+              false,
+              false,
+              "d60d68abb4af64a37cb2b6fe53b8750116fe7fd54f3bfc8bc8c2751757993dd4",
+              {
+                "cut": false,
+                "output": 16,
+                "prompt": 174
+              }
+            ],
+            [
+              "ticks",
+              [
+                true,
+                false
+              ],
+              false,
+              false,
+              "d60d68abb4af64a37cb2b6fe53b8750116fe7fd54f3bfc8bc8c2751757993dd4",
+              {
+                "cut": false,
+                "output": 16,
+                "prompt": 174
+              }
+            ],
+            [
+              "samples",
+              [
+                true,
+                false
+              ],
+              true,
+              true,
+              "a1ebc04ca28ebea8902b8fc019fcd8141961c43ac0bbe8c49b5e08ef9fa4690e",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 174
+              }
+            ],
+            [
+              "marks",
+              [
+                true,
+                true
+              ],
+              false,
+              false,
+              "509d8e97cb286ef09550f877e4af048a0a8eb143d52c51db053372ae14fd21c8",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 174
+              }
+            ],
+            [
+              "events",
+              [
+                true,
+                true
+              ],
+              true,
+              true,
+              "488cc09830830b65fc9b25ecedddb213252d5c716a39dd92bb512f9e3677e93f",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 172
+              }
+            ],
+            [
+              "marks",
+              [
+                true,
+                false
+              ],
+              false,
+              false,
+              "cd8fda82700f04266924ab74a4255f6275b8c4139aba39ef653153db06cd7ed2",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 174
+              }
+            ],
+            [
+              "marks",
+              [
+                false,
+                false
+              ],
+              true,
+              true,
+              "708e73031edbc5baceba8080d6a4f7d9f62e12e36df0101f0b49e32d8407a681",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 176
+              }
+            ],
+            [
+              "xs",
+              [
+                true,
+                false
+              ],
+              false,
+              false,
+              "0f691e6f617f602a2311aad06f87f1637c293be0a615e37ca4d50371508dc594",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 172
+              }
+            ],
+            [
+              "dates",
+              [
+                false,
+                false
+              ],
+              true,
+              true,
+              "1713b0c3a708b0859bfa0e00e173ba0be7e6331fd53d10a9443eee4db0565cc6",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 176
+              }
+            ],
+            [
+              "dates",
+              [
+                false,
+                true
+              ],
+              false,
+              false,
+              "8093d398e72516c537ae2b5f6649c3597ed8d05fd415848f2274fa57765c20b6",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 176
+              }
+            ],
+            [
+              "dates",
+              [
+                true,
+                true
+              ],
+              false,
+              false,
+              "8093d398e72516c537ae2b5f6649c3597ed8d05fd415848f2274fa57765c20b6",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 174
+              }
+            ],
+            [
+              "marks",
+              [
+                false,
+                true
+              ],
+              false,
+              false,
+              "4cce377076ae4b816c0dc3a9dcd31362f5f836dd6cf4a718dff3d1628235649e",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 176
+              }
+            ],
+            [
+              "xs",
+              [
+                false,
+                true
+              ],
+              false,
+              false,
+              "e357b75bbcbad61fce66f28c9399f17b84dae4b7eebe19520826061f7c451ca7",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 174
+              }
+            ],
+            [
+              "ticks",
+              [
+                false,
+                false
+              ],
+              false,
+              false,
+              "2172a792e08850aea95060fcb55d322e47361f2d9304f62856ae8963e02b1144",
+              {
+                "cut": false,
+                "output": 16,
+                "prompt": 176
+              }
+            ],
+            [
+              "dates",
+              [
+                true,
+                false
+              ],
+              true,
+              true,
+              "8093d398e72516c537ae2b5f6649c3597ed8d05fd415848f2274fa57765c20b6",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 174
+              }
+            ],
+            [
+              "xs",
+              [
+                true,
+                true
+              ],
+              false,
+              false,
+              "0f691e6f617f602a2311aad06f87f1637c293be0a615e37ca4d50371508dc594",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 172
+              }
+            ],
+            [
+              "events",
+              [
+                false,
+                true
+              ],
+              false,
+              false,
+              "488cc09830830b65fc9b25ecedddb213252d5c716a39dd92bb512f9e3677e93f",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 174
+              }
+            ],
+            [
+              "xs",
+              [
+                false,
+                false
+              ],
+              false,
+              false,
+              "e357b75bbcbad61fce66f28c9399f17b84dae4b7eebe19520826061f7c451ca7",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 174
+              }
+            ]
+          ],
+          "tested": 24,
+          "wrong": 0
+        },
+        {
+          "accepted": 17,
+          "columns": "series,bounds,six_checks,additional_test,expression_sha256,usage",
+          "method": "count_symbol",
+          "missed": 7,
+          "rows": [
+            [
+              "ticks",
+              [
+                false,
+                true
+              ],
+              true,
+              true,
+              "1dd7921d38848269a5dcbdd3612c37d94b35b5ab21f28c5afe588090b0ce16c5",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 160
+              }
+            ],
+            [
+              "dates",
+              [
+                false,
+                false
+              ],
+              true,
+              true,
+              "1713b0c3a708b0859bfa0e00e173ba0be7e6331fd53d10a9443eee4db0565cc6",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 160
+              }
+            ],
+            [
+              "xs",
+              [
+                true,
+                true
+              ],
+              true,
+              true,
+              "f7e26443f54c841a4260f82fc0f82335f9276660565272a8b909eeb2f7df4a8c",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 158
+              }
+            ],
+            [
+              "marks",
+              [
+                false,
+                false
+              ],
+              false,
+              false,
+              "f2025f5bb67ff857df37946783984b1dc390f936eb30a30cd6bb629fb061e6f3",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 160
+              }
+            ],
+            [
+              "dates",
+              [
+                false,
+                true
+              ],
+              true,
+              true,
+              "e0ba36a9caec44c4d9017826c1b1fa59cfdac7db211ee42963ba5b0938b0d926",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 160
+              }
+            ],
+            [
+              "samples",
+              [
+                false,
+                false
+              ],
+              true,
+              true,
+              "6dd1e4905f9499856a202475a083500a2a2981d57bfb29cea71ef4a8dac63af9",
+              {
+                "cut": false,
+                "output": 16,
+                "prompt": 160
+              }
+            ],
+            [
+              "samples",
+              [
+                true,
+                true
+              ],
+              true,
+              true,
+              "9e3705ed25f866fdd7c4de4b3a4ae64598baeae3a582810b61d690c1f13a2f58",
+              {
+                "cut": false,
+                "output": 16,
+                "prompt": 160
+              }
+            ],
+            [
+              "samples",
+              [
+                true,
+                false
+              ],
+              true,
+              true,
+              "e90658c8568332f73b789984c8cab16029b6fce1effd2f1774d72602eef20c10",
+              {
+                "cut": false,
+                "output": 16,
+                "prompt": 160
+              }
+            ],
+            [
+              "events",
+              [
+                true,
+                true
+              ],
+              false,
+              false,
+              "98024ec1f01b7cd03c0a46b07e31369fdb9a5d90a0e2e166910d7d7598e42b0a",
+              {
+                "cut": false,
+                "output": 19,
+                "prompt": 158
+              }
+            ],
+            [
+              "events",
+              [
+                false,
+                false
+              ],
+              false,
+              false,
+              "e1201da57b08d5458aa4da8f1c8abb28726b2ad741b2d76bb15cb31230b96b96",
+              {
+                "cut": false,
+                "output": 24,
+                "prompt": 158
+              }
+            ],
+            [
+              "marks",
+              [
+                true,
+                false
+              ],
+              true,
+              true,
+              "8c418db6a97ab134824ba72e307b7ffb6ea5372cfa93bb4c706e4a0c2d36281e",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 160
+              }
+            ],
+            [
+              "xs",
+              [
+                false,
+                false
+              ],
+              false,
+              false,
+              "4fe7f5ddf2a0e7b5a9a896ccf44f4786a8f1063071fd066914a5f8cbd4a57f24",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 158
+              }
+            ],
+            [
+              "marks",
+              [
+                true,
+                true
+              ],
+              true,
+              true,
+              "912846e2c847ee240ac19b93fd3f6ed3a4bc84666cd224485f607e87a4ad99a3",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 160
+              }
+            ],
+            [
+              "events",
+              [
+                false,
+                true
+              ],
+              false,
+              false,
+              "e1201da57b08d5458aa4da8f1c8abb28726b2ad741b2d76bb15cb31230b96b96",
+              {
+                "cut": false,
+                "output": 24,
+                "prompt": 158
+              }
+            ],
+            [
+              "marks",
+              [
+                false,
+                true
+              ],
+              true,
+              true,
+              "f2025f5bb67ff857df37946783984b1dc390f936eb30a30cd6bb629fb061e6f3",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 160
+              }
+            ],
+            [
+              "xs",
+              [
+                false,
+                true
+              ],
+              false,
+              false,
+              null,
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 158
+              }
+            ],
+            [
+              "ticks",
+              [
+                true,
+                true
+              ],
+              true,
+              true,
+              "3831733d28b2b4a1c94f866ac72720839ae941631577353c3dff15bccb779722",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 160
+              }
+            ],
+            [
+              "events",
+              [
+                true,
+                false
+              ],
+              false,
+              false,
+              "634c693281d7a792a7c37bec2019bfec6fc3b0f07dfcce77cfe1ad3c0f65d065",
+              {
+                "cut": false,
+                "output": 24,
+                "prompt": 158
+              }
+            ],
+            [
+              "ticks",
+              [
+                true,
+                false
+              ],
+              true,
+              true,
+              "71326ecec680e98200f0339664279a5693af89f08dbe8061e9a88faeda448e67",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 160
+              }
+            ],
+            [
+              "xs",
+              [
+                true,
+                false
+              ],
+              true,
+              true,
+              "93913ffad8d9a124e088421fa8b153dacc4ba715052ccc4bee0fdf62ae28bdd2",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 158
+              }
+            ],
+            [
+              "ticks",
+              [
+                false,
+                false
+              ],
+              true,
+              true,
+              "0c0cd0399ccff2a303f6e029dbec513a6770cff85bd8e3944369c30f1c01b3b9",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 160
+              }
+            ],
+            [
+              "samples",
+              [
+                false,
+                true
+              ],
+              true,
+              true,
+              "5cc40b3cf112f0610b0af3ee5aa8f7eb518345c4ef6a818028a6d51261accdef",
+              {
+                "cut": false,
+                "output": 16,
+                "prompt": 160
+              }
+            ],
+            [
+              "dates",
+              [
+                true,
+                true
+              ],
+              true,
+              true,
+              "3fc9591e50c3bade9b397416eb6f33853066d6cfc84821a646bf9ac32174a440",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 160
+              }
+            ],
+            [
+              "dates",
+              [
+                true,
+                false
+              ],
+              true,
+              true,
+              "8093d398e72516c537ae2b5f6649c3597ed8d05fd415848f2274fa57765c20b6",
+              {
+                "cut": false,
+                "output": 18,
+                "prompt": 160
+              }
+            ]
+          ],
+          "tested": 24,
+          "wrong": 0
+        }
+      ]
+    },
+    {
+      "name": "compare (windows-2022)",
+      "id": 163185309098,
+      "conclusion": "success",
+      "observations": [
+        {
+          "method": "windows_not_run",
+          "missed": 0,
+          "tested": 0
+        }
+      ]
+    }
+  ]
+}
