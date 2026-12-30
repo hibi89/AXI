@@ -1,0 +1,90 @@
+{
+  "commit": "5f91647a5fd03b94d9a4dd7c4fc1cb53bb40e993",
+  "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/52731449292",
+  "jobs": [
+    {
+      "name": "compare (ubuntu-24.04)",
+      "id": 163201746128,
+      "conclusion": "success",
+      "observations": [
+        {
+          "demo": {
+            "effects": [],
+            "settlement": {
+              "after": {
+                "count": 2,
+                "status": "OK",
+                "total_cents": 200
+              },
+              "before": {
+                "count": 1,
+                "status": "OK",
+                "total_cents": 100
+              },
+              "rows": 2
+            },
+            "status": "DEMO",
+            "window": 3
+          },
+          "method": "portable_review",
+          "missed": 0,
+          "sha256": "353a8de9742cab35ce5387d0b2e3a3e9b14378602c34e66613e7b0ecb688ebe4",
+          "size": 26180,
+          "tested": 17
+        },
+        {
+          "method": "before_mapping",
+          "missed": 12,
+          "tested": 36
+        },
+        {
+          "method": "after_mapping",
+          "missed": 0,
+          "tested": 36
+        }
+      ]
+    },
+    {
+      "name": "compare (windows-2022)",
+      "id": 163201746650,
+      "conclusion": "success",
+      "observations": [
+        {
+          "demo": {
+            "effects": [],
+            "settlement": {
+              "after": {
+                "count": 2,
+                "status": "OK",
+                "total_cents": 200
+              },
+              "before": {
+                "count": 1,
+                "status": "OK",
+                "total_cents": 100
+              },
+              "rows": 2
+            },
+            "status": "DEMO",
+            "window": 3
+          },
+          "method": "portable_review",
+          "missed": 0,
+          "sha256": "353a8de9742cab35ce5387d0b2e3a3e9b14378602c34e66613e7b0ecb688ebe4",
+          "size": 26180,
+          "tested": 17
+        },
+        {
+          "method": "before_mapping",
+          "missed": 12,
+          "tested": 36
+        },
+        {
+          "method": "after_mapping",
+          "missed": 0,
+          "tested": 36
+        }
+      ]
+    }
+  ]
+}
