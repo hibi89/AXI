@@ -43,7 +43,7 @@ def run():
     with TemporaryDirectory() as tmp:
         path = Path(tmp)/"matrix.axnode"
         for target,other in [(1,0),(1,7),(4,4),(7,1),(8,0)]:
-            parts = [("rules",3,b"z"*(target<<20))]
+            parts = [("control",1,b"{}"),("rules",3,b"z"*(target<<20))]
             if other:
                 parts.append(("aux",3,b"m"*(other<<20)))
             path.write_bytes(node.pack(parts))
@@ -60,10 +60,10 @@ def run():
                     elapsed = (perf_counter_ns()-start)//1000
                     peak = tracemalloc.get_traced_memory()[1]
                     tracemalloc.stop()
-                    assert sha==expected and size==path.stat().st_size and out==parts[0][2]
+                    assert sha==expected and size==path.stat().st_size and out==parts[1][2]
                     measures[fn.__name__].append([peak,elapsed])
                     del out
-            for offset in (node.HEADER.size,path.stat().st_size-1):
+            for offset in (node.HEADER.size+2,path.stat().st_size-1):
                 raw = path.read_bytes()
                 with path.open("r+b") as f:
                     f.seek(offset)
