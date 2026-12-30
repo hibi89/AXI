@@ -1,0 +1,78 @@
+{
+  "commit": "70438c6e11c25d5940f2b970a62ecf4deb066eb9",
+  "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/52729235477",
+  "jobs": [
+    {
+      "name": "compare (windows-2022)",
+      "id": 163194242101,
+      "conclusion": "success",
+      "observations": [
+        {
+          "binary": "73e00267e852e666a6fce2c3fb7a2603dd1934a37259f3f45c2c1b6983fa605a",
+          "cpu_only": true,
+          "method": "environment",
+          "missed": 0,
+          "os": "win32",
+          "socket_deny": "NOT_RUN",
+          "tested": 0,
+          "weights": "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031"
+        },
+        {
+          "method": "cli",
+          "missed": 1,
+          "rows": [
+            [
+              true,
+              1,
+              "d10a4bc9e0c1fa4e8f3d7ce2512b8756e47ca5fa451f373c39a1431bb88db49f",
+              672
+            ],
+            [
+              false,
+              80,
+              "f890c3a09bc1603611ff424c45a30e2a0f1c9d98c2c7edd38e7179889751335f",
+              1031
+            ]
+          ],
+          "tested": 2
+        }
+      ]
+    },
+    {
+      "name": "compare (ubuntu-24.04)",
+      "id": 163194242395,
+      "conclusion": "success",
+      "observations": [
+        {
+          "binary": "716803084e565fe779bc2d01ea576c418be141f8fabac97509bc6d7c3cd786b2",
+          "cpu_only": true,
+          "method": "environment",
+          "missed": 0,
+          "os": "linux",
+          "socket_deny": "PASS",
+          "tested": 0,
+          "weights": "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031"
+        },
+        {
+          "method": "cli",
+          "missed": 1,
+          "rows": [
+            [
+              true,
+              1,
+              "d10a4bc9e0c1fa4e8f3d7ce2512b8756e47ca5fa451f373c39a1431bb88db49f",
+              531.9
+            ],
+            [
+              false,
+              9,
+              "1c810cdbc210c28543836671d248fd8a43d69197d261d78613ace2761244bcd0",
+              700.12
+            ]
+          ],
+          "tested": 2
+        }
+      ]
+    }
+  ]
+}
