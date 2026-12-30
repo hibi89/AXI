@@ -1,0 +1,116 @@
+{
+  "commit": "c38f3b2b44f23321874d8bc0a9e4cb09a22a7917",
+  "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/52711673183",
+  "jobs": [
+    {
+      "name": "compare (ubuntu-24.04)",
+      "id": 163135200025,
+      "conclusion": "success",
+      "observations": [
+        {
+          "effects": [],
+          "method": "cli_audit",
+          "mismatches": [
+            [
+              "project-label",
+              "HOLD",
+              "REVIEW"
+            ],
+            [
+              "project-label",
+              "HOLD",
+              "REVIEW"
+            ],
+            [
+              "project-label",
+              "HOLD",
+              "REVIEW"
+            ],
+            [
+              "project-label",
+              "HOLD",
+              "REVIEW"
+            ],
+            [
+              "project-label",
+              "HOLD",
+              "REVIEW"
+            ],
+            [
+              "project-label",
+              "HOLD",
+              "REVIEW"
+            ],
+            [
+              "project-label",
+              "HOLD",
+              "REVIEW"
+            ],
+            [
+              "field-vendor",
+              "HOLD",
+              "REVIEW"
+            ]
+          ],
+          "missed": 8,
+          "tested": 118
+        }
+      ]
+    },
+    {
+      "name": "compare (windows-2022)",
+      "id": 163135200405,
+      "conclusion": "success",
+      "observations": [
+        {
+          "effects": [],
+          "method": "cli_audit",
+          "mismatches": [
+            [
+              "project-label",
+              "HOLD",
+              "REVIEW"
+            ],
+            [
+              "project-label",
+              "HOLD",
+              "REVIEW"
+            ],
+            [
+              "project-label",
+              "HOLD",
+              "REVIEW"
+            ],
+            [
+              "project-label",
+              "HOLD",
+              "REVIEW"
+            ],
+            [
+              "project-label",
+              "HOLD",
+              "REVIEW"
+            ],
+            [
+              "project-label",
+              "HOLD",
+              "REVIEW"
+            ],
+            [
+              "project-label",
+              "HOLD",
+              "REVIEW"
+            ],
+            [
+              "field-vendor",
+              "HOLD",
+              "REVIEW"
+            ]
+          ],
+          "missed": 8,
+          "tested": 118
+        }
+      ]
+    }
+  ]
+}

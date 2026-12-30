@@ -20,6 +20,13 @@ def preview(spec,choice=None):
         return stop
     if type(spec["request"]) is not str or not spec["request"] or len(spec["request"])>512:
         return stop
+    project = spec["project"]
+    if (type(project) is not str or len(project)>128 or not project.strip()
+            or not project.isprintable()):
+        return stop
+    fields = spec["fields"]
+    if type(fields) is not dict or any(type(f) is not str or not f.strip() for f in fields.values()):
+        return stop
     # Validate the source and schema before asking a policy question.
     check = decide(dict(spec,request=CANON["receipt"]))
     if check["status"]!="NO_CHANGE":
