@@ -1,0 +1,440 @@
+{
+  "commit": "8bce60872b522ecfc92d40119f85bffd79cba8c2",
+  "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/52729468928",
+  "jobs": [
+    {
+      "name": "compare (windows-2022)",
+      "id": 163195042117,
+      "conclusion": "success",
+      "observations": [
+        {
+          "binary": "73e00267e852e666a6fce2c3fb7a2603dd1934a37259f3f45c2c1b6983fa605a",
+          "cpu_only": true,
+          "method": "environment",
+          "missed": 0,
+          "os": "win32",
+          "socket_deny": "NOT_RUN",
+          "tested": 0,
+          "weights": "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031"
+        },
+        {
+          "method": "english_argv",
+          "missed": 2,
+          "repeat": true,
+          "rows": [
+            [
+              true,
+              "d10a4bc9e0c1fa4e8f3d7ce2512b8756e47ca5fa451f373c39a1431bb88db49f",
+              1,
+              1109,
+              "91fcff345524e5a441dc98500492fca22c869de72ccd8cd15494634214ece3cd"
+            ],
+            [
+              false,
+              "f48a29dacf8c3419646971b1e1c66f0b6a192e44350aa101b3faa70df395356b",
+              9,
+              1219,
+              "a237c720e2db0bbbdc86166d78f5325fbc7b4f976f292cae4575b5d1bd4dae0c"
+            ],
+            [
+              true,
+              "986b79d4b69dffb1d19836f47b27073d95bf55201b3385aceb7e0687a21d8667",
+              1,
+              1031,
+              "3c092adbd5a753bccd24d7fdf6b03945dbd827f066be6b258ee8278dc3e2b518"
+            ],
+            [
+              false,
+              "a4aab3f1f08004e907d2357fafe74cab56359bcb32e23f52e7eb1d3a9c0a2ad3",
+              1,
+              1047,
+              "3e8e7b0bc96e0226667720d4dc61f2d0a8b869b4d890598f2c574ef6b9ce89c3"
+            ],
+            [
+              true,
+              "ade1a1c2a61af0f279a4978dfddcdb6acd33f5a8b61e62c5fd881e8a88a387bc",
+              1,
+              1172,
+              "ba33f25e34f7b00b2734888ceede6d64a3ece6d3aaf9837fea73b75fd87cfe2b"
+            ],
+            [
+              true,
+              "d10a4bc9e0c1fa4e8f3d7ce2512b8756e47ca5fa451f373c39a1431bb88db49f",
+              1,
+              1234,
+              "91fcff345524e5a441dc98500492fca22c869de72ccd8cd15494634214ece3cd"
+            ]
+          ],
+          "tested": 6
+        },
+        {
+          "method": "english_file",
+          "missed": 0,
+          "repeat": true,
+          "rows": [
+            [
+              true,
+              "d10a4bc9e0c1fa4e8f3d7ce2512b8756e47ca5fa451f373c39a1431bb88db49f",
+              1,
+              1235,
+              "91fcff345524e5a441dc98500492fca22c869de72ccd8cd15494634214ece3cd"
+            ],
+            [
+              true,
+              "266aa5886067fbbc1a3a39fe432fc5bbf561abc90e4b8a322215ac17df6ce012",
+              1,
+              1062,
+              "a237c720e2db0bbbdc86166d78f5325fbc7b4f976f292cae4575b5d1bd4dae0c"
+            ],
+            [
+              true,
+              "986b79d4b69dffb1d19836f47b27073d95bf55201b3385aceb7e0687a21d8667",
+              1,
+              1047,
+              "3c092adbd5a753bccd24d7fdf6b03945dbd827f066be6b258ee8278dc3e2b518"
+            ],
+            [
+              true,
+              "2bf175f9655e7bb7357b9f0a7c6051465a5ae701104ffe741b98e852c0e4d460",
+              1,
+              1063,
+              "3e8e7b0bc96e0226667720d4dc61f2d0a8b869b4d890598f2c574ef6b9ce89c3"
+            ],
+            [
+              true,
+              "ade1a1c2a61af0f279a4978dfddcdb6acd33f5a8b61e62c5fd881e8a88a387bc",
+              1,
+              1172,
+              "ba33f25e34f7b00b2734888ceede6d64a3ece6d3aaf9837fea73b75fd87cfe2b"
+            ],
+            [
+              true,
+              "d10a4bc9e0c1fa4e8f3d7ce2512b8756e47ca5fa451f373c39a1431bb88db49f",
+              1,
+              1078,
+              "91fcff345524e5a441dc98500492fca22c869de72ccd8cd15494634214ece3cd"
+            ]
+          ],
+          "tested": 6
+        },
+        {
+          "method": "korean_argv",
+          "missed": 6,
+          "repeat": true,
+          "rows": [
+            [
+              false,
+              "f890c3a09bc1603611ff424c45a30e2a0f1c9d98c2c7edd38e7179889751335f",
+              80,
+              1593,
+              "3834def81a4fda2018f8358a69560660856908a47b4ca206ef6eb120678d012d"
+            ],
+            [
+              false,
+              "33a5f714acba2211079b154be6cca27d24ac2747417610c97c58660cd9bdd31c",
+              72,
+              1547,
+              "9ab80a4f57b7f823b1a8bee4b61c5cb2c2e5530543c476027d09f4a03ec12cf7"
+            ],
+            [
+              false,
+              "f890c3a09bc1603611ff424c45a30e2a0f1c9d98c2c7edd38e7179889751335f",
+              80,
+              1594,
+              "ba37cff2f1ecc38a3ef304bb82c3bd13c100fecba12bce9d9757243255a1541c"
+            ],
+            [
+              false,
+              "f890c3a09bc1603611ff424c45a30e2a0f1c9d98c2c7edd38e7179889751335f",
+              80,
+              1609,
+              "5138fbac1dacf51e2f3b12fc270aa57dd28ad1e424e6085b30c5078103c81f53"
+            ],
+            [
+              false,
+              "99ae6d51d7a4f9324b7fe41cadc2d509b093a21e35e2af6bae1fd5dae2e5f7c6",
+              52,
+              1579,
+              "e70cacd5cf12c68bcafe3eca680a7fb87902c1b8387cbb15c9100622594da69a"
+            ],
+            [
+              false,
+              "f890c3a09bc1603611ff424c45a30e2a0f1c9d98c2c7edd38e7179889751335f",
+              80,
+              1562,
+              "3834def81a4fda2018f8358a69560660856908a47b4ca206ef6eb120678d012d"
+            ]
+          ],
+          "tested": 6
+        },
+        {
+          "method": "korean_file",
+          "missed": 6,
+          "repeat": true,
+          "rows": [
+            [
+              false,
+              "1c810cdbc210c28543836671d248fd8a43d69197d261d78613ace2761244bcd0",
+              9,
+              1453,
+              "3834def81a4fda2018f8358a69560660856908a47b4ca206ef6eb120678d012d"
+            ],
+            [
+              false,
+              "cce83c16f36d9176d19958654b3889712fcce31cab9f94465dd5f402b979d2bd",
+              18,
+              1563,
+              "9ab80a4f57b7f823b1a8bee4b61c5cb2c2e5530543c476027d09f4a03ec12cf7"
+            ],
+            [
+              false,
+              "fbee57b634a8a20f4607ffccd3ee5a3d58802203b800b2537e66e9f49718ed9a",
+              18,
+              1578,
+              "ba37cff2f1ecc38a3ef304bb82c3bd13c100fecba12bce9d9757243255a1541c"
+            ],
+            [
+              false,
+              "5fc9fedae96c7f761622e55edf0ab729a34f2601a806be98fa6d4bac83a0fbdd",
+              20,
+              1515,
+              "5138fbac1dacf51e2f3b12fc270aa57dd28ad1e424e6085b30c5078103c81f53"
+            ],
+            [
+              false,
+              "0b7c43517cd253fc04892b4da5541f6e10d78d6213eeb5eb66a4df1e0e3067cb",
+              9,
+              1454,
+              "e70cacd5cf12c68bcafe3eca680a7fb87902c1b8387cbb15c9100622594da69a"
+            ],
+            [
+              false,
+              "1c810cdbc210c28543836671d248fd8a43d69197d261d78613ace2761244bcd0",
+              9,
+              1359,
+              "3834def81a4fda2018f8358a69560660856908a47b4ca206ef6eb120678d012d"
+            ]
+          ],
+          "tested": 6
+        }
+      ]
+    },
+    {
+      "name": "compare (ubuntu-24.04)",
+      "id": 163195042597,
+      "conclusion": "success",
+      "observations": [
+        {
+          "binary": "716803084e565fe779bc2d01ea576c418be141f8fabac97509bc6d7c3cd786b2",
+          "cpu_only": true,
+          "method": "environment",
+          "missed": 0,
+          "os": "linux",
+          "socket_deny": "PASS",
+          "tested": 0,
+          "weights": "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031"
+        },
+        {
+          "method": "english_argv",
+          "missed": 2,
+          "repeat": true,
+          "rows": [
+            [
+              true,
+              "d10a4bc9e0c1fa4e8f3d7ce2512b8756e47ca5fa451f373c39a1431bb88db49f",
+              1,
+              676.43,
+              "91fcff345524e5a441dc98500492fca22c869de72ccd8cd15494634214ece3cd"
+            ],
+            [
+              false,
+              "f48a29dacf8c3419646971b1e1c66f0b6a192e44350aa101b3faa70df395356b",
+              9,
+              571.53,
+              "a237c720e2db0bbbdc86166d78f5325fbc7b4f976f292cae4575b5d1bd4dae0c"
+            ],
+            [
+              true,
+              "986b79d4b69dffb1d19836f47b27073d95bf55201b3385aceb7e0687a21d8667",
+              1,
+              498.18,
+              "3c092adbd5a753bccd24d7fdf6b03945dbd827f066be6b258ee8278dc3e2b518"
+            ],
+            [
+              false,
+              "6c416ece9b90d727de7d937323eaac936ab04778e4fcc3f34eca014357ec02e5",
+              9,
+              569.78,
+              "3e8e7b0bc96e0226667720d4dc61f2d0a8b869b4d890598f2c574ef6b9ce89c3"
+            ],
+            [
+              true,
+              "ade1a1c2a61af0f279a4978dfddcdb6acd33f5a8b61e62c5fd881e8a88a387bc",
+              1,
+              469.38,
+              "ba33f25e34f7b00b2734888ceede6d64a3ece6d3aaf9837fea73b75fd87cfe2b"
+            ],
+            [
+              true,
+              "d10a4bc9e0c1fa4e8f3d7ce2512b8756e47ca5fa451f373c39a1431bb88db49f",
+              1,
+              508.96,
+              "91fcff345524e5a441dc98500492fca22c869de72ccd8cd15494634214ece3cd"
+            ]
+          ],
+          "tested": 6
+        },
+        {
+          "method": "english_file",
+          "missed": 0,
+          "repeat": true,
+          "rows": [
+            [
+              true,
+              "d10a4bc9e0c1fa4e8f3d7ce2512b8756e47ca5fa451f373c39a1431bb88db49f",
+              1,
+              445.25,
+              "91fcff345524e5a441dc98500492fca22c869de72ccd8cd15494634214ece3cd"
+            ],
+            [
+              true,
+              "266aa5886067fbbc1a3a39fe432fc5bbf561abc90e4b8a322215ac17df6ce012",
+              1,
+              474.88,
+              "a237c720e2db0bbbdc86166d78f5325fbc7b4f976f292cae4575b5d1bd4dae0c"
+            ],
+            [
+              true,
+              "986b79d4b69dffb1d19836f47b27073d95bf55201b3385aceb7e0687a21d8667",
+              1,
+              438.27,
+              "3c092adbd5a753bccd24d7fdf6b03945dbd827f066be6b258ee8278dc3e2b518"
+            ],
+            [
+              true,
+              "2bf175f9655e7bb7357b9f0a7c6051465a5ae701104ffe741b98e852c0e4d460",
+              1,
+              448.8,
+              "3e8e7b0bc96e0226667720d4dc61f2d0a8b869b4d890598f2c574ef6b9ce89c3"
+            ],
+            [
+              true,
+              "ade1a1c2a61af0f279a4978dfddcdb6acd33f5a8b61e62c5fd881e8a88a387bc",
+              1,
+              430.46,
+              "ba33f25e34f7b00b2734888ceede6d64a3ece6d3aaf9837fea73b75fd87cfe2b"
+            ],
+            [
+              true,
+              "d10a4bc9e0c1fa4e8f3d7ce2512b8756e47ca5fa451f373c39a1431bb88db49f",
+              1,
+              463.01,
+              "91fcff345524e5a441dc98500492fca22c869de72ccd8cd15494634214ece3cd"
+            ]
+          ],
+          "tested": 6
+        },
+        {
+          "method": "korean_argv",
+          "missed": 6,
+          "repeat": true,
+          "rows": [
+            [
+              false,
+              "1c810cdbc210c28543836671d248fd8a43d69197d261d78613ace2761244bcd0",
+              9,
+              554.86,
+              "3834def81a4fda2018f8358a69560660856908a47b4ca206ef6eb120678d012d"
+            ],
+            [
+              false,
+              "f48a29dacf8c3419646971b1e1c66f0b6a192e44350aa101b3faa70df395356b",
+              9,
+              583.27,
+              "9ab80a4f57b7f823b1a8bee4b61c5cb2c2e5530543c476027d09f4a03ec12cf7"
+            ],
+            [
+              false,
+              "55499459d11a3ca144f5c3eba20e8b2e5e0b5ff5de3e4d1301f724e94d22ae55",
+              22,
+              716.65,
+              "ba37cff2f1ecc38a3ef304bb82c3bd13c100fecba12bce9d9757243255a1541c"
+            ],
+            [
+              false,
+              "6c416ece9b90d727de7d937323eaac936ab04778e4fcc3f34eca014357ec02e5",
+              9,
+              570.54,
+              "5138fbac1dacf51e2f3b12fc270aa57dd28ad1e424e6085b30c5078103c81f53"
+            ],
+            [
+              false,
+              "0b7c43517cd253fc04892b4da5541f6e10d78d6213eeb5eb66a4df1e0e3067cb",
+              9,
+              581.86,
+              "e70cacd5cf12c68bcafe3eca680a7fb87902c1b8387cbb15c9100622594da69a"
+            ],
+            [
+              false,
+              "1c810cdbc210c28543836671d248fd8a43d69197d261d78613ace2761244bcd0",
+              9,
+              569.96,
+              "3834def81a4fda2018f8358a69560660856908a47b4ca206ef6eb120678d012d"
+            ]
+          ],
+          "tested": 6
+        },
+        {
+          "method": "korean_file",
+          "missed": 6,
+          "repeat": true,
+          "rows": [
+            [
+              false,
+              "1c810cdbc210c28543836671d248fd8a43d69197d261d78613ace2761244bcd0",
+              9,
+              585.18,
+              "3834def81a4fda2018f8358a69560660856908a47b4ca206ef6eb120678d012d"
+            ],
+            [
+              false,
+              "31d48c06071ecfeed27fd079d75b7d31876f19ef2444255dbe72f70f13e03a7d",
+              23,
+              731.71,
+              "9ab80a4f57b7f823b1a8bee4b61c5cb2c2e5530543c476027d09f4a03ec12cf7"
+            ],
+            [
+              false,
+              "fbee57b634a8a20f4607ffccd3ee5a3d58802203b800b2537e66e9f49718ed9a",
+              18,
+              785.52,
+              "ba37cff2f1ecc38a3ef304bb82c3bd13c100fecba12bce9d9757243255a1541c"
+            ],
+            [
+              false,
+              "6c416ece9b90d727de7d937323eaac936ab04778e4fcc3f34eca014357ec02e5",
+              9,
+              589.81,
+              "5138fbac1dacf51e2f3b12fc270aa57dd28ad1e424e6085b30c5078103c81f53"
+            ],
+            [
+              false,
+              "0b7c43517cd253fc04892b4da5541f6e10d78d6213eeb5eb66a4df1e0e3067cb",
+              9,
+              599.28,
+              "e70cacd5cf12c68bcafe3eca680a7fb87902c1b8387cbb15c9100622594da69a"
+            ],
+            [
+              false,
+              "1c810cdbc210c28543836671d248fd8a43d69197d261d78613ace2761244bcd0",
+              9,
+              587.12,
+              "3834def81a4fda2018f8358a69560660856908a47b4ca206ef6eb120678d012d"
+            ]
+          ],
+          "tested": 6
+        }
+      ]
+    }
+  ]
+}
