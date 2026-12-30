@@ -1,0 +1,1208 @@
+{
+  "commit": "20f3853fdc059962fa07ee50325665845079a00d",
+  "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/52731991365",
+  "jobs": [
+    {
+      "name": "compare (ubuntu-24.04)",
+      "id": 163203560537,
+      "conclusion": "success",
+      "observations": [
+        {
+          "binary": "716803084e565fe779bc2d01ea576c418be141f8fabac97509bc6d7c3cd786b2",
+          "cpu_only": true,
+          "method": "environment",
+          "missed": 0,
+          "os": "linux",
+          "socket_deny": "PASS",
+          "tested": 0,
+          "weights": "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031"
+        },
+        {
+          "method": "manifest",
+          "missed": 0,
+          "oracle": "154cbfe1ead0957964f934c105b6e991dff7180288b445f61aece47a4eaae54c",
+          "order": 9901,
+          "plans": "c4822fb1b74fb8326be810681cef58d0a7bf7383d087713e812742dfadfb8164",
+          "request": "8b5499ee30476ff356a9fd23eb5c957dc4eeef52fe47aaedf1904880ac5361e4",
+          "setup_ms": 233.06,
+          "tested": 0
+        },
+        {
+          "columns": "id,passed,total,expr,ms,error,request_digest",
+          "method": "proposals_0",
+          "missed": 8,
+          "rows": [
+            [
+              "delivery-route",
+              0,
+              2,
+              null,
+              1374.7,
+              null,
+              "5da86eb233bc3733deeaa5cb18e86a94ad7bb7ca71257fd427edd0b25d9a4c08"
+            ],
+            [
+              "currency-round",
+              0,
+              3,
+              null,
+              1400.16,
+              null,
+              "2056f6aba6f7aa445230f524ee6a9e0ff362d021715997ade8a730e280191351"
+            ],
+            [
+              "required-fields",
+              1,
+              2,
+              "834f0947235debbd0c08b86c08787a4e59ccbcf73f5c956dd69a6c57eb97f1b8",
+              1934.15,
+              null,
+              "042659251af5cd30bd2924e9fe83ce2cd089c62c9b5466f455ff08f0e8611348"
+            ],
+            [
+              "customer-create",
+              0,
+              2,
+              null,
+              1440.99,
+              null,
+              "e5748e477276cde7d6cd9b24e81131cc8af8767fbd211d864233a914f53f4130"
+            ],
+            [
+              "feature-rollout",
+              1,
+              3,
+              "6c477d1b4051438e35d3f19053ca5d95724e1432d7ff53a9e9cdd004bd0aa93a",
+              1367.54,
+              null,
+              "140771db8b774375e783ad7059f2579c877dabba96503849a9c4614d6c7a8e75"
+            ],
+            [
+              "event-gap",
+              1,
+              2,
+              "d7ffabeed77d7c1dbb0de57ef3134cc295ca80c04736985768581f96fc5a5cfc",
+              1398.94,
+              null,
+              "a9b570482f4c54d50d92bb30c0fa998cf0d4f6c2c998404c663b0cfc60c389b7"
+            ],
+            [
+              "weighted-average",
+              1,
+              2,
+              "f2953d2931e36d0c55640f51865f8394ebe52194765d04e521017232558f871c",
+              959.19,
+              null,
+              "95d3c8beb85dcd0dbf50829c9e023a0ea459754513ca5a71979b86cf2a613e26"
+            ],
+            [
+              "indexed-lookup",
+              1,
+              2,
+              "8f6ebf32c1bcbe188c542547c0f33493f4af4dab47232e203904bdadec0d30cf",
+              1157.27,
+              null,
+              "d6d98b81bc6b6151c3a232d7143cbe16761cb501dd7a3def12d84d4af56fe7ce"
+            ]
+          ],
+          "tested": 8
+        },
+        {
+          "columns": "id,passed,total,expr,ms,error,request_digest",
+          "method": "proposals_8",
+          "missed": 8,
+          "rows": [
+            [
+              "unicode-label",
+              1,
+              2,
+              "7d0a2d6726844f4bc456e9a1b2cf615760f49f503f390e79915307053d9f1404",
+              1175.15,
+              null,
+              "bf1f415448a19cde96f9db975946f1db329cd71c17c9fd7069ef6c495b8a601b"
+            ],
+            [
+              "availability",
+              0,
+              2,
+              null,
+              2998.5,
+              null,
+              "394382accdd1d0934e4ee3ee8b025806340ea22393a0ec3ebf50585b56375292"
+            ],
+            [
+              "reconciliation",
+              0,
+              2,
+              null,
+              1896.15,
+              null,
+              "943b7f09e19d92267748e75bbb19596eb7d55b1c05d89d482bb9c1b29ae155ac"
+            ],
+            [
+              "median-latency",
+              1,
+              3,
+              "ad8039fd87075ddcfe82852c0f217bc6b5725c796c28c1e4a47a303dd9971111",
+              1022.38,
+              null,
+              "bb64fe0e9fc0597e2233e79de2732efce019f5726f31c2529387f784f0f8dc50"
+            ],
+            [
+              "retry-delay",
+              0,
+              2,
+              "36586e214652e84ea853b1cc672c3f16844f75d4c6037b803c76411229ff4d70",
+              1071.09,
+              null,
+              "f70ffe23caa1afd11f6aeeece72133714538e5b346232fd2316b09a51c4b6e11"
+            ],
+            [
+              "idempotency",
+              0,
+              3,
+              "fa8e317575915f1f1e7601dddbb6d10d6c6f5ec621b80abac2f272507629f7ca",
+              1296.58,
+              null,
+              "f880290f517c40c1a2532e18b53d31e51573a0fe45ef884c52e541f2713596c9"
+            ],
+            [
+              "slug-prefix",
+              0,
+              2,
+              null,
+              1284.99,
+              null,
+              "124448769fc3d2f2f5ca0ca6ba417ee632d04cb70734b235d845dbc08b3f39b7"
+            ],
+            [
+              "invoice",
+              0,
+              2,
+              null,
+              1174.39,
+              null,
+              "644f4344359b0f18954a16e609cb466d6a81fa29be330f47e79408d1244e51f3"
+            ]
+          ],
+          "tested": 8
+        },
+        {
+          "columns": "id,passed,total,expr,ms,error,request_digest",
+          "method": "proposals_16",
+          "missed": 8,
+          "rows": [
+            [
+              "backlog-drain",
+              2,
+              3,
+              "8b25ed1301741917d79d0b50c245569798b4f099e3f9573a0c39159ca6ba8368",
+              1153.29,
+              null,
+              "21389481f5fdae8711acf1d8aed38858e2e941beb2af0354dae91fa5ad395fb5"
+            ],
+            [
+              "shipment-order",
+              0,
+              2,
+              null,
+              957.49,
+              null,
+              "4d78d39767e0da4fb184075aeaa992712c9dc5a5c18fe498e25e6ded6e612ae4"
+            ],
+            [
+              "bucket-count",
+              0,
+              2,
+              null,
+              1160.97,
+              null,
+              "9e9b9ee25915c886f9f601de57e01e283ef72d510e8bc348f3f6091599ea1e31"
+            ],
+            [
+              "queue-head",
+              0,
+              2,
+              "0bc531f79e0eb344fd228d11292c295da4137b4f5d0d175b0b3371133eec6033",
+              896.6,
+              null,
+              "aa27df9387de0dca1e02540e00b5838db5723b872d4eb36e8eced556e2fd88d9"
+            ],
+            [
+              "stock-reservation",
+              2,
+              3,
+              "4a5d4fff3bbe0b79b045a20f7e53aa4b11ddab7be07a24c9b3c37067369989b1",
+              1152.69,
+              null,
+              "ca43377116fbabfd21d54580944f653d9ba4557b5747e5b3a1d3b9cb4d57382e"
+            ],
+            [
+              "payment-kind",
+              0,
+              3,
+              "f0e40d7bd758ab0d649dec9842a85fe3ef79fddb58fd3114c87943888dfdeaa9",
+              1620.07,
+              null,
+              "131e918fb4a499eb668fe4cc112308307b54ae8882a8c789e0bc2481ccb86eee"
+            ],
+            [
+              "refund",
+              1,
+              2,
+              "c4527eed767b162d34513c2a2ea171b1769e1208b7ab6d47fea9e9dbfd88ff8c",
+              1124.78,
+              null,
+              "9fc99ecb4ef573b41917c11a45e4ae644d5be4c329c5e5474139707e481e64fc"
+            ],
+            [
+              "http-cache",
+              1,
+              3,
+              "16fa7189ae8d1cb198f66c1fe7f8a4844b0abab43b1e97a3991ead81606df562",
+              1060.78,
+              null,
+              "d932b9cdeab3beae3055435d89d943a22e9a28f1204fb292e4d53ac1b71b84e7"
+            ]
+          ],
+          "tested": 8
+        },
+        {
+          "columns": "id,passed,total,expr,ms,error,request_digest",
+          "method": "proposals_24",
+          "missed": 7,
+          "rows": [
+            [
+              "public-view",
+              0,
+              2,
+              "94c5ab3d8577950a90fa8047cae3f9affd090b949219812459687692118998dd",
+              1090.11,
+              null,
+              "27abd981f2de816d7c417f217fd4b5bf6788c8e108af87134bb54481e1bab3bc"
+            ],
+            [
+              "session",
+              3,
+              3,
+              "fffe00ea44398a2305b4168845b891c8c4144679b3028763a64cf1d75988c388",
+              1086.79,
+              null,
+              "1bb7e41c9aea1dc27754bec569f318322788a61268301ad0b14a41618b4d570f"
+            ],
+            [
+              "page-window",
+              0,
+              3,
+              "d1cd802547482cebee4ec91a3afda0fc6e3918bc1505f61aeb397aa3dd7d1628",
+              1441.77,
+              null,
+              "db32130a35f4d132da429aa5d9c374fbb9ca50e61c30d3a32a1f7cf15ae0c9f4"
+            ],
+            [
+              "journal-balance",
+              0,
+              3,
+              null,
+              1634.48,
+              null,
+              "9abea43bcc73fdc2f1ff4cdb1f42d47f6c99692c0e9585166554aa0e20822ce6"
+            ],
+            [
+              "orphan-check",
+              0,
+              2,
+              "f185bca58ca4877b4102869aa4ca468ff2f25e43e54b25601f0f407ba6573019",
+              1120.66,
+              null,
+              "b07b2dc9ed13dcfd07faba00c6db228060dec9282d3318b9b7d2c50878e2078e"
+            ],
+            [
+              "tenant-join",
+              0,
+              2,
+              null,
+              1393.61,
+              null,
+              "07ddb0a55d1e31f43db917a27f2276b83501896e4fdd900d227ac5b45a8abd82"
+            ],
+            [
+              "delivery-days",
+              1,
+              3,
+              "fa918f045a47483ca54d3c20684a40f55c88c8b0de32c83c11991af7461abc40",
+              1536.11,
+              null,
+              "ddcc74123c97951dad6168d187d95826d589c1fd9288abf72205e507f92273dc"
+            ],
+            [
+              "plan-quota",
+              0,
+              3,
+              "514ab3e27e0cd27667d6353d1a5a8bb83ff3342e5355515ca908cec1180b47d9",
+              1224.38,
+              null,
+              "3bfea2549abfef93798257b663cbc36bf184531983073cf32774b55c8740afa8"
+            ]
+          ],
+          "tested": 8
+        },
+        {
+          "columns": "id,passed,total,expr,ms,error,request_digest",
+          "method": "proposals_32",
+          "missed": 7,
+          "rows": [
+            [
+              "batch-chunks",
+              1,
+              2,
+              "a84e69ffffb6cf9b3c6b30d28744a72bbb8b74f4697540e614ff107243458299",
+              1312.87,
+              null,
+              "8c57a26d3a0a7aa6d7e3e7c700c9f4e9865544891c7a7def12d13f3b4051f900"
+            ],
+            [
+              "schema-rename",
+              1,
+              3,
+              "f2953d2931e36d0c55640f51865f8394ebe52194765d04e521017232558f871c",
+              939.03,
+              null,
+              "a3faa64a22c078e7a536e39a0f9a36e30ce7a187041f460073f77295896ad5a8"
+            ],
+            [
+              "interval-collision",
+              0,
+              2,
+              null,
+              1519.75,
+              null,
+              "67899f47c7d78da0e3871f8de5a6c30188812eabfe53742d7865b932e96d7586"
+            ],
+            [
+              "rate-window",
+              2,
+              2,
+              "24546ec956bed4ce6e115ecb393767f35770a8b77992fb69e2aba49830e7eb2c",
+              1205.2,
+              null,
+              "7edcac86bf96e621cf6df83600decdac1c69ad57b3c48a831a1ec4d1906a0b6d"
+            ],
+            [
+              "version-patch",
+              0,
+              2,
+              null,
+              1087.71,
+              null,
+              "7f39e25cd5af4a96e867bda06925de4fe4bd25d52c2eaae4e1e644bce8e5b52b"
+            ],
+            [
+              "inventory-transfer",
+              1,
+              3,
+              "3daf4b5dcd9fc42cff76561bf8f0b9b4748507e9ae900893f251078957e66990",
+              1225.06,
+              null,
+              "e2cc47e14960f6767a9e9ea5c73b54e91f7780942cc62f3f0c6ceaabab5a3ed4"
+            ],
+            [
+              "retention",
+              0,
+              2,
+              null,
+              1375.63,
+              null,
+              "98f91136e0933d3f19400b3ac79a61f6230c3d5a1b1d930ea87afb461392af46"
+            ],
+            [
+              "stable-rank",
+              0,
+              2,
+              null,
+              1489.47,
+              null,
+              "22a761b2529443a6572bcc365875032deae676fbd8fb55d5081038530b0f8fba"
+            ]
+          ],
+          "tested": 8
+        },
+        {
+          "columns": "id,turn,status,ms,expression_sha256",
+          "method": "local_0",
+          "missed": 0,
+          "rows": [
+            [
+              "required-fields",
+              0,
+              "PASS",
+              4.47,
+              "2fd243f8fef3636a63c4fc184df28250e3cd3d1e6f96bf632232c7d2fe43bbf2"
+            ],
+            [
+              "customer-create",
+              0,
+              "PASS",
+              3.74,
+              "18de228cbd219fba9e6273977d434285057326d3a1b68bf7715c92bb68ce632b"
+            ],
+            [
+              "indexed-lookup",
+              0,
+              "PASS",
+              3.64,
+              "8ac81b54159bfed373f3ce220d2270daedd69254704956b8194c0093da686946"
+            ],
+            [
+              "invoice",
+              0,
+              "PASS",
+              3.96,
+              "3f365bf3925f726cf6cb25c9faaabf0eebb40e1eeca687eae87474b5729abbb5"
+            ],
+            [
+              "stock-reservation",
+              0,
+              "PASS",
+              3.73,
+              "9019acae9bb809dadf5fd106f4ed015a8241da42de300645e6e7e8e52d8cf2e8"
+            ],
+            [
+              "payment-kind",
+              0,
+              "PASS",
+              3.76,
+              "accecf33bb31852e4df7497fef29c1bffa2e7ac97bbcb7a9a17a91a4a8d68c2d"
+            ],
+            [
+              "refund",
+              0,
+              "PASS",
+              3.8,
+              "17b9c3503894940db17ed65a7d7cde957c56dbec3f0481d67245ecff39eae8ac"
+            ],
+            [
+              "session",
+              0,
+              "PASS",
+              3.71,
+              "cc46dfdd125932b90c0d21e326837636034d90eaf48df513afdb26e7b2b29789"
+            ],
+            [
+              "plan-quota",
+              0,
+              "PASS",
+              3.75,
+              "cb55339398882774495b3c66c7a2ccdbb5b682633973ce21499ae5844de8c681"
+            ],
+            [
+              "version-patch",
+              0,
+              "PASS",
+              3.71,
+              "5eb72328e424d4a46391ce4dd4b79c3167f1af25ff31bdec5e837f06239fabb1"
+            ]
+          ],
+          "tested": 10
+        },
+        {
+          "columns": "id,turn,status,ms,expression_sha256",
+          "method": "local_1",
+          "missed": 0,
+          "rows": [
+            [
+              "required-fields",
+              1,
+              "PASS",
+              2.57,
+              "2fd243f8fef3636a63c4fc184df28250e3cd3d1e6f96bf632232c7d2fe43bbf2"
+            ],
+            [
+              "customer-create",
+              1,
+              "PASS",
+              2.43,
+              "18de228cbd219fba9e6273977d434285057326d3a1b68bf7715c92bb68ce632b"
+            ],
+            [
+              "indexed-lookup",
+              1,
+              "PASS",
+              2.42,
+              "8ac81b54159bfed373f3ce220d2270daedd69254704956b8194c0093da686946"
+            ],
+            [
+              "invoice",
+              1,
+              "PASS",
+              2.46,
+              "3f365bf3925f726cf6cb25c9faaabf0eebb40e1eeca687eae87474b5729abbb5"
+            ],
+            [
+              "stock-reservation",
+              1,
+              "PASS",
+              2.41,
+              "9019acae9bb809dadf5fd106f4ed015a8241da42de300645e6e7e8e52d8cf2e8"
+            ],
+            [
+              "payment-kind",
+              1,
+              "PASS",
+              2.49,
+              "accecf33bb31852e4df7497fef29c1bffa2e7ac97bbcb7a9a17a91a4a8d68c2d"
+            ],
+            [
+              "refund",
+              1,
+              "PASS",
+              2.47,
+              "17b9c3503894940db17ed65a7d7cde957c56dbec3f0481d67245ecff39eae8ac"
+            ],
+            [
+              "session",
+              1,
+              "PASS",
+              2.42,
+              "cc46dfdd125932b90c0d21e326837636034d90eaf48df513afdb26e7b2b29789"
+            ],
+            [
+              "plan-quota",
+              1,
+              "PASS",
+              2.39,
+              "cb55339398882774495b3c66c7a2ccdbb5b682633973ce21499ae5844de8c681"
+            ],
+            [
+              "version-patch",
+              1,
+              "PASS",
+              2.36,
+              "5eb72328e424d4a46391ce4dd4b79c3167f1af25ff31bdec5e837f06239fabb1"
+            ]
+          ],
+          "tested": 10
+        },
+        {
+          "calls": 40,
+          "faults": 0,
+          "known": 1,
+          "method": "cold_cli",
+          "missed": 38,
+          "other": 1,
+          "tested": 40,
+          "wall_ms": 52761.47
+        },
+        {
+          "calls": 30,
+          "estimated_ms": 40029.58,
+          "held_unverified": 30,
+          "method": "paired_projection",
+          "missed": 29,
+          "tested": 40
+        }
+      ]
+    },
+    {
+      "name": "compare (windows-2022)",
+      "id": 163203560902,
+      "conclusion": "success",
+      "observations": [
+        {
+          "binary": "73e00267e852e666a6fce2c3fb7a2603dd1934a37259f3f45c2c1b6983fa605a",
+          "cpu_only": true,
+          "method": "environment",
+          "missed": 0,
+          "os": "win32",
+          "socket_deny": "NOT_RUN",
+          "tested": 0,
+          "weights": "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031"
+        },
+        {
+          "method": "manifest",
+          "missed": 0,
+          "oracle": "154cbfe1ead0957964f934c105b6e991dff7180288b445f61aece47a4eaae54c",
+          "order": 9901,
+          "plans": "c4822fb1b74fb8326be810681cef58d0a7bf7383d087713e812742dfadfb8164",
+          "request": "8b5499ee30476ff356a9fd23eb5c957dc4eeef52fe47aaedf1904880ac5361e4",
+          "setup_ms": 4937,
+          "tested": 0
+        },
+        {
+          "columns": "id,passed,total,expr,ms,error,request_digest",
+          "method": "proposals_0",
+          "missed": 8,
+          "rows": [
+            [
+              "delivery-route",
+              0,
+              2,
+              null,
+              1969,
+              null,
+              "5da86eb233bc3733deeaa5cb18e86a94ad7bb7ca71257fd427edd0b25d9a4c08"
+            ],
+            [
+              "currency-round",
+              0,
+              3,
+              null,
+              2281,
+              null,
+              "2056f6aba6f7aa445230f524ee6a9e0ff362d021715997ade8a730e280191351"
+            ],
+            [
+              "required-fields",
+              1,
+              2,
+              "834f0947235debbd0c08b86c08787a4e59ccbcf73f5c956dd69a6c57eb97f1b8",
+              2453,
+              null,
+              "042659251af5cd30bd2924e9fe83ce2cd089c62c9b5466f455ff08f0e8611348"
+            ],
+            [
+              "customer-create",
+              0,
+              2,
+              null,
+              2250,
+              null,
+              "e5748e477276cde7d6cd9b24e81131cc8af8767fbd211d864233a914f53f4130"
+            ],
+            [
+              "feature-rollout",
+              1,
+              3,
+              "6c477d1b4051438e35d3f19053ca5d95724e1432d7ff53a9e9cdd004bd0aa93a",
+              2141,
+              null,
+              "140771db8b774375e783ad7059f2579c877dabba96503849a9c4614d6c7a8e75"
+            ],
+            [
+              "event-gap",
+              1,
+              2,
+              "d7ffabeed77d7c1dbb0de57ef3134cc295ca80c04736985768581f96fc5a5cfc",
+              2062,
+              null,
+              "a9b570482f4c54d50d92bb30c0fa998cf0d4f6c2c998404c663b0cfc60c389b7"
+            ],
+            [
+              "weighted-average",
+              1,
+              2,
+              "f2953d2931e36d0c55640f51865f8394ebe52194765d04e521017232558f871c",
+              1469,
+              null,
+              "95d3c8beb85dcd0dbf50829c9e023a0ea459754513ca5a71979b86cf2a613e26"
+            ],
+            [
+              "indexed-lookup",
+              1,
+              2,
+              "8f6ebf32c1bcbe188c542547c0f33493f4af4dab47232e203904bdadec0d30cf",
+              1688,
+              null,
+              "d6d98b81bc6b6151c3a232d7143cbe16761cb501dd7a3def12d84d4af56fe7ce"
+            ]
+          ],
+          "tested": 8
+        },
+        {
+          "columns": "id,passed,total,expr,ms,error,request_digest",
+          "method": "proposals_8",
+          "missed": 8,
+          "rows": [
+            [
+              "unicode-label",
+              1,
+              2,
+              "7d0a2d6726844f4bc456e9a1b2cf615760f49f503f390e79915307053d9f1404",
+              1750,
+              null,
+              "bf1f415448a19cde96f9db975946f1db329cd71c17c9fd7069ef6c495b8a601b"
+            ],
+            [
+              "availability",
+              0,
+              2,
+              null,
+              3672,
+              null,
+              "394382accdd1d0934e4ee3ee8b025806340ea22393a0ec3ebf50585b56375292"
+            ],
+            [
+              "reconciliation",
+              0,
+              2,
+              null,
+              2516,
+              null,
+              "943b7f09e19d92267748e75bbb19596eb7d55b1c05d89d482bb9c1b29ae155ac"
+            ],
+            [
+              "median-latency",
+              0,
+              3,
+              "016a1c192e2e36888b23f3e9089dfb0c0b06f7886d31f18b767e2cf128b850ea",
+              1500,
+              null,
+              "bb64fe0e9fc0597e2233e79de2732efce019f5726f31c2529387f784f0f8dc50"
+            ],
+            [
+              "retry-delay",
+              0,
+              2,
+              "70ccd5c5bb4c492b34393acec47ea6259fecbe9160e1c0630a93b95513e5bd6d",
+              1640,
+              null,
+              "f70ffe23caa1afd11f6aeeece72133714538e5b346232fd2316b09a51c4b6e11"
+            ],
+            [
+              "idempotency",
+              0,
+              3,
+              "7c1cb695e97b92e68d667be84798cd2d3c8517a7336c0f2bf4af30c4259a1ca7",
+              1891,
+              null,
+              "f880290f517c40c1a2532e18b53d31e51573a0fe45ef884c52e541f2713596c9"
+            ],
+            [
+              "slug-prefix",
+              0,
+              2,
+              null,
+              2000,
+              null,
+              "124448769fc3d2f2f5ca0ca6ba417ee632d04cb70734b235d845dbc08b3f39b7"
+            ],
+            [
+              "invoice",
+              0,
+              2,
+              null,
+              1703,
+              null,
+              "644f4344359b0f18954a16e609cb466d6a81fa29be330f47e79408d1244e51f3"
+            ]
+          ],
+          "tested": 8
+        },
+        {
+          "columns": "id,passed,total,expr,ms,error,request_digest",
+          "method": "proposals_16",
+          "missed": 8,
+          "rows": [
+            [
+              "backlog-drain",
+              2,
+              3,
+              "68811bce291cbd889fbb4cbc754ed0de38e79eef3499486a11647f1c78ebc6c3",
+              1781,
+              null,
+              "21389481f5fdae8711acf1d8aed38858e2e941beb2af0354dae91fa5ad395fb5"
+            ],
+            [
+              "shipment-order",
+              0,
+              2,
+              null,
+              1609,
+              null,
+              "4d78d39767e0da4fb184075aeaa992712c9dc5a5c18fe498e25e6ded6e612ae4"
+            ],
+            [
+              "bucket-count",
+              0,
+              2,
+              null,
+              1625,
+              null,
+              "9e9b9ee25915c886f9f601de57e01e283ef72d510e8bc348f3f6091599ea1e31"
+            ],
+            [
+              "queue-head",
+              0,
+              2,
+              "0bc531f79e0eb344fd228d11292c295da4137b4f5d0d175b0b3371133eec6033",
+              1563,
+              null,
+              "aa27df9387de0dca1e02540e00b5838db5723b872d4eb36e8eced556e2fd88d9"
+            ],
+            [
+              "stock-reservation",
+              2,
+              3,
+              "4a5d4fff3bbe0b79b045a20f7e53aa4b11ddab7be07a24c9b3c37067369989b1",
+              1672,
+              null,
+              "ca43377116fbabfd21d54580944f653d9ba4557b5747e5b3a1d3b9cb4d57382e"
+            ],
+            [
+              "payment-kind",
+              0,
+              3,
+              "f0e40d7bd758ab0d649dec9842a85fe3ef79fddb58fd3114c87943888dfdeaa9",
+              2156,
+              null,
+              "131e918fb4a499eb668fe4cc112308307b54ae8882a8c789e0bc2481ccb86eee"
+            ],
+            [
+              "refund",
+              1,
+              2,
+              "c4527eed767b162d34513c2a2ea171b1769e1208b7ab6d47fea9e9dbfd88ff8c",
+              1593,
+              null,
+              "9fc99ecb4ef573b41917c11a45e4ae644d5be4c329c5e5474139707e481e64fc"
+            ],
+            [
+              "http-cache",
+              1,
+              3,
+              "16fa7189ae8d1cb198f66c1fe7f8a4844b0abab43b1e97a3991ead81606df562",
+              1562,
+              null,
+              "d932b9cdeab3beae3055435d89d943a22e9a28f1204fb292e4d53ac1b71b84e7"
+            ]
+          ],
+          "tested": 8
+        },
+        {
+          "columns": "id,passed,total,expr,ms,error,request_digest",
+          "method": "proposals_24",
+          "missed": 7,
+          "rows": [
+            [
+              "public-view",
+              0,
+              2,
+              "94c5ab3d8577950a90fa8047cae3f9affd090b949219812459687692118998dd",
+              1610,
+              null,
+              "27abd981f2de816d7c417f217fd4b5bf6788c8e108af87134bb54481e1bab3bc"
+            ],
+            [
+              "session",
+              3,
+              3,
+              "fffe00ea44398a2305b4168845b891c8c4144679b3028763a64cf1d75988c388",
+              1687,
+              null,
+              "1bb7e41c9aea1dc27754bec569f318322788a61268301ad0b14a41618b4d570f"
+            ],
+            [
+              "page-window",
+              0,
+              3,
+              "d1cd802547482cebee4ec91a3afda0fc6e3918bc1505f61aeb397aa3dd7d1628",
+              1984,
+              null,
+              "db32130a35f4d132da429aa5d9c374fbb9ca50e61c30d3a32a1f7cf15ae0c9f4"
+            ],
+            [
+              "journal-balance",
+              0,
+              3,
+              null,
+              2688,
+              null,
+              "9abea43bcc73fdc2f1ff4cdb1f42d47f6c99692c0e9585166554aa0e20822ce6"
+            ],
+            [
+              "orphan-check",
+              0,
+              2,
+              "f185bca58ca4877b4102869aa4ca468ff2f25e43e54b25601f0f407ba6573019",
+              1609,
+              null,
+              "b07b2dc9ed13dcfd07faba00c6db228060dec9282d3318b9b7d2c50878e2078e"
+            ],
+            [
+              "tenant-join",
+              0,
+              2,
+              null,
+              2000,
+              null,
+              "07ddb0a55d1e31f43db917a27f2276b83501896e4fdd900d227ac5b45a8abd82"
+            ],
+            [
+              "delivery-days",
+              1,
+              3,
+              "fa918f045a47483ca54d3c20684a40f55c88c8b0de32c83c11991af7461abc40",
+              2078,
+              null,
+              "ddcc74123c97951dad6168d187d95826d589c1fd9288abf72205e507f92273dc"
+            ],
+            [
+              "plan-quota",
+              0,
+              3,
+              "514ab3e27e0cd27667d6353d1a5a8bb83ff3342e5355515ca908cec1180b47d9",
+              1813,
+              null,
+              "3bfea2549abfef93798257b663cbc36bf184531983073cf32774b55c8740afa8"
+            ]
+          ],
+          "tested": 8
+        },
+        {
+          "columns": "id,passed,total,expr,ms,error,request_digest",
+          "method": "proposals_32",
+          "missed": 7,
+          "rows": [
+            [
+              "batch-chunks",
+              1,
+              2,
+              "a84e69ffffb6cf9b3c6b30d28744a72bbb8b74f4697540e614ff107243458299",
+              1829,
+              null,
+              "8c57a26d3a0a7aa6d7e3e7c700c9f4e9865544891c7a7def12d13f3b4051f900"
+            ],
+            [
+              "schema-rename",
+              1,
+              3,
+              "f2953d2931e36d0c55640f51865f8394ebe52194765d04e521017232558f871c",
+              1562,
+              null,
+              "a3faa64a22c078e7a536e39a0f9a36e30ce7a187041f460073f77295896ad5a8"
+            ],
+            [
+              "interval-collision",
+              0,
+              2,
+              null,
+              2063,
+              null,
+              "67899f47c7d78da0e3871f8de5a6c30188812eabfe53742d7865b932e96d7586"
+            ],
+            [
+              "rate-window",
+              2,
+              2,
+              "24546ec956bed4ce6e115ecb393767f35770a8b77992fb69e2aba49830e7eb2c",
+              1734,
+              null,
+              "7edcac86bf96e621cf6df83600decdac1c69ad57b3c48a831a1ec4d1906a0b6d"
+            ],
+            [
+              "version-patch",
+              0,
+              2,
+              null,
+              1781,
+              null,
+              "7f39e25cd5af4a96e867bda06925de4fe4bd25d52c2eaae4e1e644bce8e5b52b"
+            ],
+            [
+              "inventory-transfer",
+              1,
+              3,
+              "3daf4b5dcd9fc42cff76561bf8f0b9b4748507e9ae900893f251078957e66990",
+              1969,
+              null,
+              "e2cc47e14960f6767a9e9ea5c73b54e91f7780942cc62f3f0c6ceaabab5a3ed4"
+            ],
+            [
+              "retention",
+              0,
+              2,
+              null,
+              1890,
+              null,
+              "98f91136e0933d3f19400b3ac79a61f6230c3d5a1b1d930ea87afb461392af46"
+            ],
+            [
+              "stable-rank",
+              0,
+              2,
+              null,
+              1953,
+              null,
+              "22a761b2529443a6572bcc365875032deae676fbd8fb55d5081038530b0f8fba"
+            ]
+          ],
+          "tested": 8
+        },
+        {
+          "columns": "id,turn,status,ms,expression_sha256",
+          "method": "local_0",
+          "missed": 0,
+          "rows": [
+            [
+              "required-fields",
+              0,
+              "PASS",
+              11.71,
+              "2fd243f8fef3636a63c4fc184df28250e3cd3d1e6f96bf632232c7d2fe43bbf2"
+            ],
+            [
+              "customer-create",
+              0,
+              "PASS",
+              7.82,
+              "18de228cbd219fba9e6273977d434285057326d3a1b68bf7715c92bb68ce632b"
+            ],
+            [
+              "indexed-lookup",
+              0,
+              "PASS",
+              6.75,
+              "8ac81b54159bfed373f3ce220d2270daedd69254704956b8194c0093da686946"
+            ],
+            [
+              "invoice",
+              0,
+              "PASS",
+              7.16,
+              "3f365bf3925f726cf6cb25c9faaabf0eebb40e1eeca687eae87474b5729abbb5"
+            ],
+            [
+              "stock-reservation",
+              0,
+              "PASS",
+              6.7,
+              "9019acae9bb809dadf5fd106f4ed015a8241da42de300645e6e7e8e52d8cf2e8"
+            ],
+            [
+              "payment-kind",
+              0,
+              "PASS",
+              6.62,
+              "accecf33bb31852e4df7497fef29c1bffa2e7ac97bbcb7a9a17a91a4a8d68c2d"
+            ],
+            [
+              "refund",
+              0,
+              "PASS",
+              6.57,
+              "17b9c3503894940db17ed65a7d7cde957c56dbec3f0481d67245ecff39eae8ac"
+            ],
+            [
+              "session",
+              0,
+              "PASS",
+              6.91,
+              "cc46dfdd125932b90c0d21e326837636034d90eaf48df513afdb26e7b2b29789"
+            ],
+            [
+              "plan-quota",
+              0,
+              "PASS",
+              6.74,
+              "cb55339398882774495b3c66c7a2ccdbb5b682633973ce21499ae5844de8c681"
+            ],
+            [
+              "version-patch",
+              0,
+              "PASS",
+              6.57,
+              "5eb72328e424d4a46391ce4dd4b79c3167f1af25ff31bdec5e837f06239fabb1"
+            ]
+          ],
+          "tested": 10
+        },
+        {
+          "columns": "id,turn,status,ms,expression_sha256",
+          "method": "local_1",
+          "missed": 0,
+          "rows": [
+            [
+              "required-fields",
+              1,
+              "PASS",
+              5.25,
+              "2fd243f8fef3636a63c4fc184df28250e3cd3d1e6f96bf632232c7d2fe43bbf2"
+            ],
+            [
+              "customer-create",
+              1,
+              "PASS",
+              4.91,
+              "18de228cbd219fba9e6273977d434285057326d3a1b68bf7715c92bb68ce632b"
+            ],
+            [
+              "indexed-lookup",
+              1,
+              "PASS",
+              4.81,
+              "8ac81b54159bfed373f3ce220d2270daedd69254704956b8194c0093da686946"
+            ],
+            [
+              "invoice",
+              1,
+              "PASS",
+              5.08,
+              "3f365bf3925f726cf6cb25c9faaabf0eebb40e1eeca687eae87474b5729abbb5"
+            ],
+            [
+              "stock-reservation",
+              1,
+              "PASS",
+              4.92,
+              "9019acae9bb809dadf5fd106f4ed015a8241da42de300645e6e7e8e52d8cf2e8"
+            ],
+            [
+              "payment-kind",
+              1,
+              "PASS",
+              4.94,
+              "accecf33bb31852e4df7497fef29c1bffa2e7ac97bbcb7a9a17a91a4a8d68c2d"
+            ],
+            [
+              "refund",
+              1,
+              "PASS",
+              5.02,
+              "17b9c3503894940db17ed65a7d7cde957c56dbec3f0481d67245ecff39eae8ac"
+            ],
+            [
+              "session",
+              1,
+              "PASS",
+              4.93,
+              "cc46dfdd125932b90c0d21e326837636034d90eaf48df513afdb26e7b2b29789"
+            ],
+            [
+              "plan-quota",
+              1,
+              "PASS",
+              5.31,
+              "cb55339398882774495b3c66c7a2ccdbb5b682633973ce21499ae5844de8c681"
+            ],
+            [
+              "version-patch",
+              1,
+              "PASS",
+              4.96,
+              "5eb72328e424d4a46391ce4dd4b79c3167f1af25ff31bdec5e837f06239fabb1"
+            ]
+          ],
+          "tested": 10
+        },
+        {
+          "calls": 40,
+          "faults": 0,
+          "known": 1,
+          "method": "cold_cli",
+          "missed": 38,
+          "other": 1,
+          "tested": 40,
+          "wall_ms": 76796
+        },
+        {
+          "calls": 30,
+          "estimated_ms": 63010.55,
+          "held_unverified": 30,
+          "method": "paired_projection",
+          "missed": 29,
+          "tested": 40
+        }
+      ]
+    }
+  ]
+}
