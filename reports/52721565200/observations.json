@@ -1,0 +1,148 @@
+{
+  "commit": "43352de4421c39caf5795c14025fa71581dfd715",
+  "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/52721565200",
+  "jobs": [
+    {
+      "name": "compare (windows-2022)",
+      "id": 163168397384,
+      "conclusion": "success",
+      "observations": [
+        {
+          "candidates": [
+            "5eb72328e424d4a46391ce4dd4b79c3167f1af25ff31bdec5e837f06239fabb1",
+            "73153187762199d3c69defedafb7a1fe7e936b7f3df31bfba272cafa5f49a314"
+          ],
+          "domain": "3226a5ec3682c1f058af072d16818c2b07ef68d486ea1adb679a020aa2d4f849",
+          "errors": [
+            0,
+            0
+          ],
+          "fresh": 625,
+          "method": "version-patch",
+          "missed": 0,
+          "overlap": 0,
+          "tested": 625
+        },
+        {
+          "candidates": [
+            "3f365bf3925f726cf6cb25c9faaabf0eebb40e1eeca687eae87474b5729abbb5",
+            "f59661b25196060f5011cb8303503470efb4e8f55826d648a3493313e5f3d1f3"
+          ],
+          "domain": "062260b2dfd8183d52dc8b22423b85b31a8bf3e5a38b5123744079b00c5f78dd",
+          "errors": [
+            0,
+            0
+          ],
+          "fresh": 90,
+          "method": "invoice",
+          "missed": 0,
+          "overlap": 1,
+          "tested": 91
+        },
+        {
+          "candidates": [
+            "accecf33bb31852e4df7497fef29c1bffa2e7ac97bbcb7a9a17a91a4a8d68c2d",
+            "171894ea1a2635e1be0e1095ab79cfccd01c3c83f214c8fdb8842c754da8bb81"
+          ],
+          "domain": "1ce519051ea00f7c249608ca75a27379371e01b7a202ce199035e152adbfd0f3",
+          "errors": [
+            0,
+            0
+          ],
+          "fresh": 25,
+          "method": "payment-kind",
+          "missed": 0,
+          "overlap": 0,
+          "tested": 25
+        },
+        {
+          "candidates": [
+            "17b9c3503894940db17ed65a7d7cde957c56dbec3f0481d67245ecff39eae8ac",
+            "8ff34e5ebd2c2f8482fad32dd1e1276d853ba690d4c45e630b74c2f3bce32515"
+          ],
+          "domain": "fe6c18217935892464fb9f9720f75a2a4cdf5e7afd3bd6a6e218b05f68379a76",
+          "errors": [
+            0,
+            0
+          ],
+          "fresh": 3905,
+          "method": "refund",
+          "missed": 0,
+          "overlap": 1,
+          "tested": 3906
+        }
+      ]
+    },
+    {
+      "name": "compare (ubuntu-24.04)",
+      "id": 163168398057,
+      "conclusion": "success",
+      "observations": [
+        {
+          "candidates": [
+            "5eb72328e424d4a46391ce4dd4b79c3167f1af25ff31bdec5e837f06239fabb1",
+            "73153187762199d3c69defedafb7a1fe7e936b7f3df31bfba272cafa5f49a314"
+          ],
+          "domain": "3226a5ec3682c1f058af072d16818c2b07ef68d486ea1adb679a020aa2d4f849",
+          "errors": [
+            0,
+            0
+          ],
+          "fresh": 625,
+          "method": "version-patch",
+          "missed": 0,
+          "overlap": 0,
+          "tested": 625
+        },
+        {
+          "candidates": [
+            "3f365bf3925f726cf6cb25c9faaabf0eebb40e1eeca687eae87474b5729abbb5",
+            "f59661b25196060f5011cb8303503470efb4e8f55826d648a3493313e5f3d1f3"
+          ],
+          "domain": "062260b2dfd8183d52dc8b22423b85b31a8bf3e5a38b5123744079b00c5f78dd",
+          "errors": [
+            0,
+            0
+          ],
+          "fresh": 90,
+          "method": "invoice",
+          "missed": 0,
+          "overlap": 1,
+          "tested": 91
+        },
+        {
+          "candidates": [
+            "accecf33bb31852e4df7497fef29c1bffa2e7ac97bbcb7a9a17a91a4a8d68c2d",
+            "171894ea1a2635e1be0e1095ab79cfccd01c3c83f214c8fdb8842c754da8bb81"
+          ],
+          "domain": "1ce519051ea00f7c249608ca75a27379371e01b7a202ce199035e152adbfd0f3",
+          "errors": [
+            0,
+            0
+          ],
+          "fresh": 25,
+          "method": "payment-kind",
+          "missed": 0,
+          "overlap": 0,
+          "tested": 25
+        },
+        {
+          "candidates": [
+            "17b9c3503894940db17ed65a7d7cde957c56dbec3f0481d67245ecff39eae8ac",
+            "8ff34e5ebd2c2f8482fad32dd1e1276d853ba690d4c45e630b74c2f3bce32515"
+          ],
+          "domain": "fe6c18217935892464fb9f9720f75a2a4cdf5e7afd3bd6a6e218b05f68379a76",
+          "errors": [
+            0,
+            0
+          ],
+          "fresh": 3905,
+          "method": "refund",
+          "missed": 0,
+          "overlap": 1,
+          "tested": 3906
+        }
+      ]
+    }
+  ]
+}
