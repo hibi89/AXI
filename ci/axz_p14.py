@@ -3,7 +3,7 @@ from copy import deepcopy
 import json
 from axi.repair import REQUESTS
 from axi.task import digest
-from axz_p12 import propose, inspect_shape
+from axz_p30 import propose_family as propose, identify as inspect_shape
 from axz_p13 import SOURCE, TARGET, FIELDS
 
 REQUEST = "거래처마다 전표 번호를 따로 세 줘"
