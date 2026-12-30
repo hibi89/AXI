@@ -1,0 +1,506 @@
+{
+  "commit": "1de2739d4abf3e3ac9ea94b666911412e48bd1d9",
+  "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/52721250293",
+  "jobs": [
+    {
+      "name": "compare (windows-2022)",
+      "id": 163167331278,
+      "conclusion": "success",
+      "observations": [
+        {
+          "columns": "id,total,fit,status,expression_sha256",
+          "fit_ms": 15,
+          "held": 3,
+          "method": "first",
+          "missed": 6,
+          "rows": [
+            [
+              "stock-reservation",
+              8,
+              4,
+              "PASS",
+              "4eaa850367ce47b7a55c6286b18bcac4bdeeaa2534347839fccda9c146f3d687"
+            ],
+            [
+              "customer-create",
+              0,
+              0,
+              "HOLD",
+              null
+            ],
+            [
+              "version-patch",
+              16,
+              4,
+              "FAIL",
+              "627ee2d744ae43b7fe7d0230105cec37f91e513748b98abc5eebdeffe1e264a6"
+            ],
+            [
+              "invoice",
+              8,
+              2,
+              "PASS",
+              "3f365bf3925f726cf6cb25c9faaabf0eebb40e1eeca687eae87474b5729abbb5"
+            ],
+            [
+              "indexed-lookup",
+              2,
+              1,
+              "PASS",
+              "8ac81b54159bfed373f3ce220d2270daedd69254704956b8194c0093da686946"
+            ],
+            [
+              "required-fields",
+              3,
+              3,
+              "FAIL",
+              "3e242afdea64a851fa20c92d8d8cb0f21fa4d6d6b9d692708835182b55d08b48"
+            ],
+            [
+              "session",
+              72,
+              4,
+              "FAIL",
+              "49d8e03502256e5ec3a18740936135b1517a07132b9d935fcdde7f567051eead"
+            ],
+            [
+              "payment-kind",
+              8,
+              0,
+              "HOLD",
+              null
+            ],
+            [
+              "plan-quota",
+              24,
+              0,
+              "HOLD",
+              null
+            ],
+            [
+              "refund",
+              9,
+              4,
+              "PASS",
+              "17b9c3503894940db17ed65a7d7cde957c56dbec3f0481d67245ecff39eae8ac"
+            ]
+          ],
+          "tested": 10,
+          "wrong": 3
+        },
+        {
+          "columns": "id,total,fit,status,expression_sha256",
+          "fit_ms": 47,
+          "held": 0,
+          "method": "all",
+          "missed": 0,
+          "rows": [
+            [
+              "stock-reservation",
+              8,
+              1,
+              "PASS",
+              "9019acae9bb809dadf5fd106f4ed015a8241da42de300645e6e7e8e52d8cf2e8"
+            ],
+            [
+              "customer-create",
+              8,
+              1,
+              "PASS",
+              "18de228cbd219fba9e6273977d434285057326d3a1b68bf7715c92bb68ce632b"
+            ],
+            [
+              "version-patch",
+              16,
+              2,
+              "PASS",
+              "5eb72328e424d4a46391ce4dd4b79c3167f1af25ff31bdec5e837f06239fabb1"
+            ],
+            [
+              "invoice",
+              8,
+              2,
+              "PASS",
+              "3f365bf3925f726cf6cb25c9faaabf0eebb40e1eeca687eae87474b5729abbb5"
+            ],
+            [
+              "indexed-lookup",
+              2,
+              1,
+              "PASS",
+              "8ac81b54159bfed373f3ce220d2270daedd69254704956b8194c0093da686946"
+            ],
+            [
+              "required-fields",
+              3,
+              1,
+              "PASS",
+              "2fd243f8fef3636a63c4fc184df28250e3cd3d1e6f96bf632232c7d2fe43bbf2"
+            ],
+            [
+              "session",
+              72,
+              1,
+              "PASS",
+              "cc46dfdd125932b90c0d21e326837636034d90eaf48df513afdb26e7b2b29789"
+            ],
+            [
+              "payment-kind",
+              20,
+              2,
+              "PASS",
+              "accecf33bb31852e4df7497fef29c1bffa2e7ac97bbcb7a9a17a91a4a8d68c2d"
+            ],
+            [
+              "plan-quota",
+              132,
+              1,
+              "PASS",
+              "cb55339398882774495b3c66c7a2ccdbb5b682633973ce21499ae5844de8c681"
+            ],
+            [
+              "refund",
+              9,
+              2,
+              "PASS",
+              "17b9c3503894940db17ed65a7d7cde957c56dbec3f0481d67245ecff39eae8ac"
+            ]
+          ],
+          "tested": 10,
+          "wrong": 0
+        },
+        {
+          "columns": "id,total,fit,status,expression_sha256",
+          "fit_ms": 47,
+          "held": 4,
+          "method": "unique",
+          "missed": 4,
+          "rows": [
+            [
+              "stock-reservation",
+              8,
+              1,
+              "PASS",
+              "9019acae9bb809dadf5fd106f4ed015a8241da42de300645e6e7e8e52d8cf2e8"
+            ],
+            [
+              "customer-create",
+              8,
+              1,
+              "PASS",
+              "18de228cbd219fba9e6273977d434285057326d3a1b68bf7715c92bb68ce632b"
+            ],
+            [
+              "version-patch",
+              16,
+              2,
+              "HOLD",
+              null
+            ],
+            [
+              "invoice",
+              8,
+              2,
+              "HOLD",
+              null
+            ],
+            [
+              "indexed-lookup",
+              2,
+              1,
+              "PASS",
+              "8ac81b54159bfed373f3ce220d2270daedd69254704956b8194c0093da686946"
+            ],
+            [
+              "required-fields",
+              3,
+              1,
+              "PASS",
+              "2fd243f8fef3636a63c4fc184df28250e3cd3d1e6f96bf632232c7d2fe43bbf2"
+            ],
+            [
+              "session",
+              72,
+              1,
+              "PASS",
+              "cc46dfdd125932b90c0d21e326837636034d90eaf48df513afdb26e7b2b29789"
+            ],
+            [
+              "payment-kind",
+              20,
+              2,
+              "HOLD",
+              null
+            ],
+            [
+              "plan-quota",
+              132,
+              1,
+              "PASS",
+              "cb55339398882774495b3c66c7a2ccdbb5b682633973ce21499ae5844de8c681"
+            ],
+            [
+              "refund",
+              9,
+              2,
+              "HOLD",
+              null
+            ]
+          ],
+          "tested": 10,
+          "wrong": 0
+        }
+      ]
+    },
+    {
+      "name": "compare (ubuntu-24.04)",
+      "id": 163167331876,
+      "conclusion": "success",
+      "observations": [
+        {
+          "columns": "id,total,fit,status,expression_sha256",
+          "fit_ms": 9.19,
+          "held": 3,
+          "method": "first",
+          "missed": 6,
+          "rows": [
+            [
+              "stock-reservation",
+              8,
+              4,
+              "PASS",
+              "4eaa850367ce47b7a55c6286b18bcac4bdeeaa2534347839fccda9c146f3d687"
+            ],
+            [
+              "customer-create",
+              0,
+              0,
+              "HOLD",
+              null
+            ],
+            [
+              "version-patch",
+              16,
+              4,
+              "FAIL",
+              "627ee2d744ae43b7fe7d0230105cec37f91e513748b98abc5eebdeffe1e264a6"
+            ],
+            [
+              "invoice",
+              8,
+              2,
+              "PASS",
+              "3f365bf3925f726cf6cb25c9faaabf0eebb40e1eeca687eae87474b5729abbb5"
+            ],
+            [
+              "indexed-lookup",
+              2,
+              1,
+              "PASS",
+              "8ac81b54159bfed373f3ce220d2270daedd69254704956b8194c0093da686946"
+            ],
+            [
+              "required-fields",
+              3,
+              3,
+              "FAIL",
+              "3e242afdea64a851fa20c92d8d8cb0f21fa4d6d6b9d692708835182b55d08b48"
+            ],
+            [
+              "session",
+              72,
+              4,
+              "FAIL",
+              "49d8e03502256e5ec3a18740936135b1517a07132b9d935fcdde7f567051eead"
+            ],
+            [
+              "payment-kind",
+              8,
+              0,
+              "HOLD",
+              null
+            ],
+            [
+              "plan-quota",
+              24,
+              0,
+              "HOLD",
+              null
+            ],
+            [
+              "refund",
+              9,
+              4,
+              "PASS",
+              "17b9c3503894940db17ed65a7d7cde957c56dbec3f0481d67245ecff39eae8ac"
+            ]
+          ],
+          "tested": 10,
+          "wrong": 3
+        },
+        {
+          "columns": "id,total,fit,status,expression_sha256",
+          "fit_ms": 52.07,
+          "held": 0,
+          "method": "all",
+          "missed": 0,
+          "rows": [
+            [
+              "stock-reservation",
+              8,
+              1,
+              "PASS",
+              "9019acae9bb809dadf5fd106f4ed015a8241da42de300645e6e7e8e52d8cf2e8"
+            ],
+            [
+              "customer-create",
+              8,
+              1,
+              "PASS",
+              "18de228cbd219fba9e6273977d434285057326d3a1b68bf7715c92bb68ce632b"
+            ],
+            [
+              "version-patch",
+              16,
+              2,
+              "PASS",
+              "5eb72328e424d4a46391ce4dd4b79c3167f1af25ff31bdec5e837f06239fabb1"
+            ],
+            [
+              "invoice",
+              8,
+              2,
+              "PASS",
+              "3f365bf3925f726cf6cb25c9faaabf0eebb40e1eeca687eae87474b5729abbb5"
+            ],
+            [
+              "indexed-lookup",
+              2,
+              1,
+              "PASS",
+              "8ac81b54159bfed373f3ce220d2270daedd69254704956b8194c0093da686946"
+            ],
+            [
+              "required-fields",
+              3,
+              1,
+              "PASS",
+              "2fd243f8fef3636a63c4fc184df28250e3cd3d1e6f96bf632232c7d2fe43bbf2"
+            ],
+            [
+              "session",
+              72,
+              1,
+              "PASS",
+              "cc46dfdd125932b90c0d21e326837636034d90eaf48df513afdb26e7b2b29789"
+            ],
+            [
+              "payment-kind",
+              20,
+              2,
+              "PASS",
+              "accecf33bb31852e4df7497fef29c1bffa2e7ac97bbcb7a9a17a91a4a8d68c2d"
+            ],
+            [
+              "plan-quota",
+              132,
+              1,
+              "PASS",
+              "cb55339398882774495b3c66c7a2ccdbb5b682633973ce21499ae5844de8c681"
+            ],
+            [
+              "refund",
+              9,
+              2,
+              "PASS",
+              "17b9c3503894940db17ed65a7d7cde957c56dbec3f0481d67245ecff39eae8ac"
+            ]
+          ],
+          "tested": 10,
+          "wrong": 0
+        },
+        {
+          "columns": "id,total,fit,status,expression_sha256",
+          "fit_ms": 51.54,
+          "held": 4,
+          "method": "unique",
+          "missed": 4,
+          "rows": [
+            [
+              "stock-reservation",
+              8,
+              1,
+              "PASS",
+              "9019acae9bb809dadf5fd106f4ed015a8241da42de300645e6e7e8e52d8cf2e8"
+            ],
+            [
+              "customer-create",
+              8,
+              1,
+              "PASS",
+              "18de228cbd219fba9e6273977d434285057326d3a1b68bf7715c92bb68ce632b"
+            ],
+            [
+              "version-patch",
+              16,
+              2,
+              "HOLD",
+              null
+            ],
+            [
+              "invoice",
+              8,
+              2,
+              "HOLD",
+              null
+            ],
+            [
+              "indexed-lookup",
+              2,
+              1,
+              "PASS",
+              "8ac81b54159bfed373f3ce220d2270daedd69254704956b8194c0093da686946"
+            ],
+            [
+              "required-fields",
+              3,
+              1,
+              "PASS",
+              "2fd243f8fef3636a63c4fc184df28250e3cd3d1e6f96bf632232c7d2fe43bbf2"
+            ],
+            [
+              "session",
+              72,
+              1,
+              "PASS",
+              "cc46dfdd125932b90c0d21e326837636034d90eaf48df513afdb26e7b2b29789"
+            ],
+            [
+              "payment-kind",
+              20,
+              2,
+              "HOLD",
+              null
+            ],
+            [
+              "plan-quota",
+              132,
+              1,
+              "PASS",
+              "cb55339398882774495b3c66c7a2ccdbb5b682633973ce21499ae5844de8c681"
+            ],
+            [
+              "refund",
+              9,
+              2,
+              "HOLD",
+              null
+            ]
+          ],
+          "tested": 10,
+          "wrong": 0
+        }
+      ]
+    }
+  ]
+}
