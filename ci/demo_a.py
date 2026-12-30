@@ -17,7 +17,7 @@ from axi import node, registry, storage, model
 from axi.__main__ import automatic, main as cli
 from axi.preview import plan
 from axi.task import digest, parse
-from axi.transfer import adapt_json, infer_identity
+from axi.lesson_bridge import adapt_json, infer_identity
 
 
 def capture(fn):

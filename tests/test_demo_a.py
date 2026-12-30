@@ -23,7 +23,7 @@ class DemoA(unittest.TestCase):
         print("DEMO_A", json.dumps(result, sort_keys=True), flush=True)
 
     def test_transfer_rejects_warehouse_and_impossible_evidence(self):
-        from axi.transfer import infer_identity, adapt_json
+        from axi.lesson_bridge import infer_identity, adapt_json
         mapping = dict(vendor="shop", receipt="ref", cents="minor")
         pairs = [dict(shop="a", ref="R", minor=value, warehouse=warehouse)
                  for value, warehouse in [(100, "X"), (120, "Y")]]
