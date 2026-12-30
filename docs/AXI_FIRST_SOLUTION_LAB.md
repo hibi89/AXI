@@ -108,3 +108,94 @@ P117 각 회 첫 문제의 직접 생성 프롬프트를 쓴다. 영문·한글�
 ## AXZ-P122 · APP06 · 합성 Python 두 프로그램의 Linux 격리 확인
 
 Linux 전용. Landlock ABI≥3으로 사본만 읽기, 쓰기와 실행 파일 접근 거부, seccomp 소켓 차단, 자원 상한과 부모의 시간·취소 처리. 독립적으로 재구성한 기존 두 고정 프로그램만 실행한다. 사용자 코드·모델 출력 실행은 허용하지 않는다. 한 바이트가 다르면 거부한다. Windows는 해당 격리 미실행이며 일반 자식으로 대체하지 않는다.
+
+[마지막 실행 결과](../reports/52744201408/summary.md)
+
+## 2026-12-30 20:52 KST · NEW-02/03 중간 저장 · 대기
+
+[실험 기록](AXI_FIRST_SOLUTION_LAB.md) · [새 12개 비교](../reports/52742850860/summary.md) · [격리 결과](../reports/52744201408/summary.md)
+
+20:19 KST부터 약 33분 진행 후 요청에 따라 조기 중지했다. 이번 연구용 Actions 워크플로를 제거했다. 자동 재개하지 않는다. 앞선 진행 중 표시는 당시 기록이다.
+
+- 새 합성 정수 업무 12개에서 Linux CPU 3회 모두 직접 생성은 3개 통과·12호출, 탐색과 최대 두 질문은 7개 통과·4호출이었다. 온도 계산 오답 1개, 보류 4개가 남아 자동 적용하지 않는다. Windows 모델 첫 호출 종료는 다음 러너에서 재현되지 않았고 원인 미확인이다.
+- BASE06·APP04 임시 파일 경계 시험을 마쳤다. A·B의 읽기와 변경 미리보기를 확인했다. 격리된 원본 실행은 Linux 고정 합성 자료만 확인했다. Windows 격리, GPU, 실사용 프로젝트, 독립 검수는 미실행이다. 배포판 변경은 없다.
+- 다음은 **P123 / APP07~08**이다. 기존 D03의 150/2 → 250/3을 동일 입력으로 사본 전후에 확인하고 D05·06·08과 단일 거래처·잘못된 CSV를 대조한다. 승인·복귀와 B의 AXNODE 전이는 이후에 검증한다. APP03-05~06 공통 경로도 미완료다. 재개 시 별도 실행 허용 범위와 종료된 실험 진입점의 시간 제한부터 확인한다.
+
+<details><summary>중단 당시 작성 중이던 P123 비교 코드 · 실행·검증 전, 채택 전</summary>
+
+```python
+"""Compare independent expected results against the exact paired fixture inputs."""
+import csv
+import io
+import json
+import hashlib
+from pathlib import Path
+from axi.task import digest,require,canonical
+from axi.repair import PROJECTS
+from mission_plan import edited
+from mission_runner import execute
+
+CASES = Path(__file__).resolve().parents[1]/"docs/settlement_cases.v1.json"
+
+
+def book():
+    return json.loads(CASES.read_bytes())
+
+
+def cases():
+    doc = book()
+    for item in doc["cases"]:
+        y = item["expected"]
+        yield item["id"],doc["inputs"][item["input"]],[y["status"],y["total_cents"],y["count"]]
+
+
+def render(project,rows):
+    if project=="A":
+        value = io.StringIO(newline="")
+        table = csv.writer(value,lineterminator="\n")
+        table.writerow(["vendor","receipt","cents"])
+        table.writerows(rows)
+        return {"input.csv":value.getvalue().encode()}
+    return {"imports/invoices.json":canonical([dict(shop=v,ref=r,minor=n) for v,r,n in rows]).encode()}
+
+
+def panel(project,baseline):
+    for key,rows,expected in cases():
+        yield key,render(project,rows),expected
+    single = json.loads(baseline["single.json"])
+    yield "single",render(project,single["rows"]),single["expected"]
+    yield "empty",render(project,[]),["OK",0,0]
+    if project=="A":
+        yield "bad_amount",render(project,[["a","a","?"]]),["INVALID",None,None]
+        yield "missing",{"input.csv":b"receipt\nX\n"},["INVALID",None,None]
+
+
+def evaluate(lib,project,baseline,stage):
+    code = PROJECTS[project][0]
+    source = (baseline if stage=="original" else edited(project))[code]
+    proof = {}
+    for key,inputs,expected in panel(project,baseline):
+        status,out = execute(lib,{code:source.encode(),**inputs},project,stage)
+        require(status=="DONE","program not run")
+        proof[key] = dict(input=hashlib.sha256(next(iter(inputs.values()))).hexdigest(),expected=expected,
+                          actual=out,matched=canonical(out)==canonical(expected))
+    return proof
+
+
+def compare(before,after):
+    require(set(before)==set(after) and {"D03","D05","D06","D08","single","empty"}<=set(before),"case list")
+    for key,row in before.items():
+        current = after[key]
+        require((row["input"],canonical(row["expected"]))==(current["input"],canonical(current["expected"])),"case changed")
+        for r in (row,current):
+            require(r["matched"] is (canonical(r["expected"])==canonical(r["actual"])),"judgment")
+        if key in ("D02","D04"):
+            require(row["matched"],"receipt baseline")
+        else:
+            require(current["matched"],"regression")
+    require(before["D03"]["actual"]==["OK",150,2] and after["D03"]["actual"]==["OK",250,3],"not reproduced")
+    require(before["single"]["matched"] and before["empty"]["matched"],"bad baseline")
+    return digest([before,after])
+```
+
+</details>

@@ -1,0 +1,86 @@
+{
+  "commit": "8b3e5bed30f36cdbd70505f5b24c2e74ce3c2a04",
+  "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/52744201408",
+  "jobs": [
+    {
+      "name": "compare (ubuntu-24.04)",
+      "id": 163244720093,
+      "conclusion": "success",
+      "observations": [
+        {
+          "method": "isolation",
+          "missed": 0,
+          "proof": {
+            "abi": 8,
+            "forbidden": 2,
+            "read": "public"
+          },
+          "python": "3.11.18",
+          "tested": 6
+        },
+        {
+          "clean_next": true,
+          "method": "timeout",
+          "missed": 0,
+          "observed": "TIMEOUT",
+          "tested": 2
+        },
+        {
+          "clean_next": true,
+          "method": "cancel",
+          "missed": 0,
+          "observed": "CANCELLED",
+          "tested": 2
+        },
+        {
+          "clean_next": true,
+          "method": "overflow",
+          "missed": 0,
+          "observed": "OVERFLOW",
+          "tested": 2
+        },
+        {
+          "clean_next": true,
+          "method": "memory",
+          "missed": 0,
+          "observed": "MEMORY",
+          "tested": 2
+        },
+        {
+          "method": "A",
+          "missed": 0,
+          "normal": [
+            "OK",
+            8,
+            1
+          ],
+          "tested": 2
+        },
+        {
+          "method": "B",
+          "missed": 0,
+          "normal": [
+            "OK",
+            8,
+            1
+          ],
+          "tested": 2
+        }
+      ]
+    },
+    {
+      "name": "compare (windows-2022)",
+      "id": 163244720601,
+      "conclusion": "success",
+      "observations": [
+        {
+          "method": "isolation",
+          "missed": 0,
+          "reason": "linux_only",
+          "status": "NOT_RUN",
+          "tested": 0
+        }
+      ]
+    }
+  ]
+}
