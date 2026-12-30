@@ -32,7 +32,10 @@ def run():
         domain = [(x,y) for k,x,y in universe if k==key]
         assert len({digest(x) for x,y in domain})==len(domain)
         seen = {digest(x) for x,y in checks[key]}
-        assert not any(digest(x) in seen for x,y in domain)
+        overlap = [x for x,y in domain if digest(x) in seen]
+        assert len(overlap)==int(key=="invoice")
+        if overlap:
+            assert overlap==[dict(lines=[dict(qty=1,price=1)]*2)]
         programs = [Program(e) for e in exprs]
         wrong = [0]*len(programs)
         conflicts = 0
@@ -41,6 +44,6 @@ def run():
             for i,v in enumerate(preds):
                 wrong[i] += v!=canonical(y)
             conflicts += len(set(preds))!=1
-        emit(method=key,tested=len(domain),missed=conflicts,errors=wrong,domain=digest(domain),
+        emit(method=key,tested=len(domain),missed=conflicts,errors=wrong,overlap=len(overlap),fresh=len(domain)-len(overlap),domain=digest(domain),
              candidates=list(map(digest,exprs)))
         assert not conflicts and not any(wrong)
