@@ -1,0 +1,70 @@
+{
+  "commit": "bd8eef064ccc4f7741eda46375abe62d92f4859a",
+  "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/52731274385",
+  "jobs": [
+    {
+      "name": "compare (ubuntu-24.04)",
+      "id": 163201170779,
+      "conclusion": "success",
+      "observations": [
+        {
+          "demo": {
+            "effects": [],
+            "settlement": {
+              "after": {
+                "count": 2,
+                "status": "OK",
+                "total_cents": 200
+              },
+              "before": {
+                "count": 1,
+                "status": "OK",
+                "total_cents": 100
+              },
+              "rows": 2
+            },
+            "status": "DEMO",
+            "window": 3
+          },
+          "method": "portable_review",
+          "missed": 0,
+          "sha256": "973fcf5f8f4ade776b56fdc795ffff26f6d059292627c20c9b37873ada706693",
+          "size": 25784,
+          "tested": 17
+        }
+      ]
+    },
+    {
+      "name": "compare (windows-2022)",
+      "id": 163201171252,
+      "conclusion": "success",
+      "observations": [
+        {
+          "demo": {
+            "effects": [],
+            "settlement": {
+              "after": {
+                "count": 2,
+                "status": "OK",
+                "total_cents": 200
+              },
+              "before": {
+                "count": 1,
+                "status": "OK",
+                "total_cents": 100
+              },
+              "rows": 2
+            },
+            "status": "DEMO",
+            "window": 3
+          },
+          "method": "portable_review",
+          "missed": 0,
+          "sha256": "973fcf5f8f4ade776b56fdc795ffff26f6d059292627c20c9b37873ada706693",
+          "size": 25784,
+          "tested": 17
+        }
+      ]
+    }
+  ]
+}

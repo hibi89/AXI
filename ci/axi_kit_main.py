@@ -14,7 +14,13 @@ def review(raw):
         obj = axi_window.parse(raw)
         if type(obj) is dict:
             if "spec" in obj and not any(k in obj for k in ("request","input","prior","answers")):
-                return "settlement",axi_review.request_view(obj)
+                view = axi_review.request_view(obj)
+                sample = view.get("sample")
+                if sample and sample["after"]["status"]=="HOLD":
+                    # Do not surface a ready-to-copy edit for unresolved conflicting amounts.
+                    return "settlement",dict(status="HOLD",reason="amount_conflict",effects=[],
+                            sample=sample,evidence=view["evidence"])
+                return "settlement",view
             if "input" in obj and "request" in obj and "spec" not in obj:
                 return "window",axi_window.examine(obj)
     except (ValueError,TypeError,RecursionError,OverflowError,UnicodeError,KeyError,IndexError):
