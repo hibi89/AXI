@@ -1,0 +1,278 @@
+{
+  "commit": "23f029174631386df687fa72ec997adcb9c81d43",
+  "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/52730418607",
+  "jobs": [
+    {
+      "name": "compare (windows-2022)",
+      "id": 163198256245,
+      "conclusion": "success",
+      "observations": [
+        {
+          "binary": "73e00267e852e666a6fce2c3fb7a2603dd1934a37259f3f45c2c1b6983fa605a",
+          "cpu_only": true,
+          "method": "environment",
+          "missed": 0,
+          "os": "win32",
+          "socket_deny": "NOT_RUN",
+          "tested": 0,
+          "weights": "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031"
+        },
+        {
+          "columns": "bounds,expression_sha256,total,wrong,gate,ms,prompt_sha256",
+          "method": "canonical",
+          "missed": 0,
+          "rows": [
+            [
+              [
+                false,
+                false
+              ],
+              "bc842ff7b62f4e2cca79282ac69b438d299b79fd514cc1fd3ab4c824caa2f29e",
+              397,
+              0,
+              true,
+              2156,
+              "f22c4805fb2294e42bfb97a8fd886c846f6de741712def93fa0fe9215c19f7b0"
+            ],
+            [
+              [
+                false,
+                true
+              ],
+              "24546ec956bed4ce6e115ecb393767f35770a8b77992fb69e2aba49830e7eb2c",
+              397,
+              0,
+              true,
+              1766,
+              "7edcac86bf96e621cf6df83600decdac1c69ad57b3c48a831a1ec4d1906a0b6d"
+            ],
+            [
+              [
+                true,
+                false
+              ],
+              "79cd61b5f534f312f6ea8814af460ff9a4f979a987e3341715d8d717f12b1a3e",
+              397,
+              0,
+              true,
+              1718,
+              "8640e13b256443738bd4feec041163c9d298c09caab36f11aac323ae911fd878"
+            ],
+            [
+              [
+                true,
+                true
+              ],
+              "06d4e68d1e078e16a832e660a5597e412f5b3391f6ebbbce28f072e41c7bfee0",
+              397,
+              0,
+              true,
+              1750,
+              "8140a57788b5d7427053e8f22d229af649b0b65d8a7dd63b378485c0063079ae"
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "columns": "bounds,expression_sha256,total,wrong,gate,ms,prompt_sha256",
+          "method": "korean",
+          "missed": 3,
+          "rows": [
+            [
+              [
+                false,
+                false
+              ],
+              "01008e2cc602edee990efec67f5c2d0d18c234f9ee9f4a575a67f4e20a032185",
+              397,
+              0,
+              true,
+              1922,
+              "ef6b40f7d1aefc93e6627ea998fa64db8a763445e9f327571777b12c2a81f835"
+            ],
+            [
+              [
+                false,
+                true
+              ],
+              "9e535f385581de12814e4c0662cf4976948094cf390117a5b40d542c7e02a14c",
+              397,
+              187,
+              false,
+              1921,
+              "ab03da1845542519dea9e696cccfd877367d141c68b1792282c0f93ae0f8ad8e"
+            ],
+            [
+              [
+                true,
+                false
+              ],
+              "6ec7b48aa3801177be320f6dc6bf9de0b83f489cb06e074ab1ecc7055858442d",
+              397,
+              296,
+              false,
+              2000,
+              "d7e41a23cd4d05331aaebcc4316af45c148a9be7380e052a6969b55b1963b38d"
+            ],
+            [
+              [
+                true,
+                true
+              ],
+              "4a5bed0af893581a25cf335523f7419d2d9e3ac08a7fbfe17b2e8666fe06ed3f",
+              397,
+              282,
+              false,
+              1906,
+              "44c28a8400e5d7282492d469519b98a6ec148ff7513d415fbf8568c77546e5b7"
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "method": "restart",
+          "missed": 0,
+          "models": 0,
+          "packages": 4,
+          "tested": 24
+        }
+      ]
+    },
+    {
+      "name": "compare (ubuntu-24.04)",
+      "id": 163198256799,
+      "conclusion": "success",
+      "observations": [
+        {
+          "binary": "716803084e565fe779bc2d01ea576c418be141f8fabac97509bc6d7c3cd786b2",
+          "cpu_only": true,
+          "method": "environment",
+          "missed": 0,
+          "os": "linux",
+          "socket_deny": "PASS",
+          "tested": 0,
+          "weights": "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031"
+        },
+        {
+          "columns": "bounds,expression_sha256,total,wrong,gate,ms,prompt_sha256",
+          "method": "canonical",
+          "missed": 0,
+          "rows": [
+            [
+              [
+                false,
+                false
+              ],
+              "bc842ff7b62f4e2cca79282ac69b438d299b79fd514cc1fd3ab4c824caa2f29e",
+              397,
+              0,
+              true,
+              1960.96,
+              "f22c4805fb2294e42bfb97a8fd886c846f6de741712def93fa0fe9215c19f7b0"
+            ],
+            [
+              [
+                false,
+                true
+              ],
+              "24546ec956bed4ce6e115ecb393767f35770a8b77992fb69e2aba49830e7eb2c",
+              397,
+              0,
+              true,
+              1957.81,
+              "7edcac86bf96e621cf6df83600decdac1c69ad57b3c48a831a1ec4d1906a0b6d"
+            ],
+            [
+              [
+                true,
+                false
+              ],
+              "79cd61b5f534f312f6ea8814af460ff9a4f979a987e3341715d8d717f12b1a3e",
+              397,
+              0,
+              true,
+              2051.03,
+              "8640e13b256443738bd4feec041163c9d298c09caab36f11aac323ae911fd878"
+            ],
+            [
+              [
+                true,
+                true
+              ],
+              "06d4e68d1e078e16a832e660a5597e412f5b3391f6ebbbce28f072e41c7bfee0",
+              397,
+              0,
+              true,
+              1950.66,
+              "8140a57788b5d7427053e8f22d229af649b0b65d8a7dd63b378485c0063079ae"
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "columns": "bounds,expression_sha256,total,wrong,gate,ms,prompt_sha256",
+          "method": "korean",
+          "missed": 3,
+          "rows": [
+            [
+              [
+                false,
+                false
+              ],
+              "01008e2cc602edee990efec67f5c2d0d18c234f9ee9f4a575a67f4e20a032185",
+              397,
+              0,
+              true,
+              2130.4,
+              "ef6b40f7d1aefc93e6627ea998fa64db8a763445e9f327571777b12c2a81f835"
+            ],
+            [
+              [
+                false,
+                true
+              ],
+              "9e535f385581de12814e4c0662cf4976948094cf390117a5b40d542c7e02a14c",
+              397,
+              187,
+              false,
+              2124.75,
+              "ab03da1845542519dea9e696cccfd877367d141c68b1792282c0f93ae0f8ad8e"
+            ],
+            [
+              [
+                true,
+                false
+              ],
+              "6ec7b48aa3801177be320f6dc6bf9de0b83f489cb06e074ab1ecc7055858442d",
+              397,
+              296,
+              false,
+              2098.47,
+              "d7e41a23cd4d05331aaebcc4316af45c148a9be7380e052a6969b55b1963b38d"
+            ],
+            [
+              [
+                true,
+                true
+              ],
+              "847c9b5f90458c0cd814bab2f1d076e9cf9d0ae7d80329261b7185a0f9382bcd",
+              397,
+              282,
+              false,
+              2143.68,
+              "44c28a8400e5d7282492d469519b98a6ec148ff7513d415fbf8568c77546e5b7"
+            ]
+          ],
+          "tested": 4
+        },
+        {
+          "method": "restart",
+          "missed": 0,
+          "models": 0,
+          "packages": 4,
+          "tested": 24
+        }
+      ]
+    }
+  ]
+}
