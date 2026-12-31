@@ -12,6 +12,7 @@
 **인터넷이 끊겨도 내 PC에서 프로그램을 고치고, 시험하고, 안전하게 되돌릴 수 있는 개인용 AI**를 목표로 한다. AXI는 독립 실행을 우선한다. 다른 제품의 설치나 통합 일정은 완성 조건에 넣지 않는다.
 
 - [완성 기준](docs/ULTIMATE_BLUEPRINT.md) · [현재 검증 범위](STATUS.md) · [개발 인계](HANDOFF.md)
+- [제품 5종과 기기별 구상](docs/PRODUCTS_AND_DEVICES.md) · 4B 예상 사양과 휴대 방식, 실기기 시험 계획
 - **[AXI 오프라인 MVP 받기](https://github.com/hibi89/IL-LABS-VonNeumann/raw/de4d81d1bbf60d0c0b10fc3a036c996a920f65a6/mvp-dist/AXI-MVP.zip)** · [실행 방법](MVP.md) · [검증 기록](reports/52701717516/summary.md)
 - Windows에서 Python 3.11 이상이 설치돼 있으면 ZIP 전체를 풀고 `AXI-MVP.cmd`를 실행한다. 합성 사례의 변경 비교와 복구 결과를 로컬 HTML로 확인할 수 있다.
 - 이 판본은 정해진 요청으로 합성 프로그램 두 개를 다루는 연구용 MVP다. 실모델·GPU·범용 프로젝트 편집은 미검증이다. [기존 ZIP과 이력](docs/backlog/LOG.md)은 별도로 보존한다.
