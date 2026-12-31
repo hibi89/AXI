@@ -1,3 +1,7 @@
+**[AXI 속도 연구실](docs/speed/README.md)** · [실험 이력](docs/speed/LOG.md) · [새 회차 양식](docs/speed/TEMPLATE.md)
+
+2027-01-01 KST · `research/axi-speed` 전용 연구 기록이다. 첫 시험은 SPEED-01 프로그램 읽기·분석 시간 분리다. 새 실험은 미실행이며 제품 개발판의 P123 순서는 유지한다. 아래는 분기 당시 제품 기록이다.
+
 **2027-01-01 · 장기 제품 구상**　[Pocket·Stick·Core·Home·Enterprise와 4B 기기 시험 계획](docs/PRODUCTS_AND_DEVICES.md)을 별도로 보존했다. 가칭과 시험 가설이며 실기기 인수 전이다. 개발 대기와 P123 순서를 유지한다.
 
 **2027-01-01 KST · 필수 설계 반영 · 대기 유지**　[병렬 재검증과 부분 재계산](docs/PARALLEL_RECHECK.md)을 APP03-05~06과 NODE05에서 확인한다. 피카소 제안 #1을 반영했다. 다음 개발은 기존 P123이며, 이 기능의 첫 검사는 NODE05-01a다. 구현·성능 시험은 아직 하지 않았다.

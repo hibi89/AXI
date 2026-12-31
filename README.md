@@ -1,5 +1,9 @@
 # A×I | AXI
 
+**[AXI 속도 연구실](docs/speed/README.md)** · [실험 이력](docs/speed/LOG.md) · [새 회차 양식](docs/speed/TEMPLATE.md)
+
+2027-01-01 KST · `research/axi-speed` 전용 연구 기록이다. 첫 시험은 SPEED-01 프로그램 읽기·분석 시간 분리다. 새 실험은 미실행이며 제품 개발판의 P123 순서는 유지한다. 아래는 분기 당시 제품 기록이다.
+
 **[Codex 전달문 · AXI v1.2](CODEX_START.md)** — AXI 개발 중 ‘깃헙 한번 확인해봐’라는 요청을 받으면 이 문서를 먼저 읽고 원격 dev/axi-v1의 최신 상태에서 작업을 이어간다.
 
 **Artificial × Intelligence**  
