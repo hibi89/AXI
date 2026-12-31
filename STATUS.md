@@ -1,3 +1,5 @@
+**2027-01-01 KST · 필수 설계 반영 · 대기 유지**　[병렬 재검증과 부분 재계산](docs/PARALLEL_RECHECK.md)을 APP03-05~06과 NODE05에서 확인한다. 피카소 제안 #1을 반영했다. 다음 개발은 기존 P123이며, 이 기능의 첫 검사는 NODE05-01a다. 구현·성능 시험은 아직 하지 않았다.
+
 ## 2026-12-30 20:52 KST · NEW-02/03 중간 저장 · 대기
 
 [실험 기록](docs/AXI_FIRST_SOLUTION_LAB.md) · [새 12개 비교](reports/52742850860/summary.md) · [격리 결과](reports/52744201408/summary.md)

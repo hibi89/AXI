@@ -1,5 +1,7 @@
 # AXI 완성 계획 · 처음 맡은 프로그램에서 다음 프로그램까지
 
+**2027-01-01 KST · 필수 설계 반영 · 대기 유지**　[병렬 재검증과 부분 재계산](PARALLEL_RECHECK.md)을 APP03-05~06과 NODE05에서 확인한다. 피카소 제안 #1을 반영했다. 다음 개발은 기존 P123이며, 이 기능의 첫 검사는 NODE05-01a다. 구현·성능 시험은 아직 하지 않았다.
+
 기준 [개발판 e7d004d](https://github.com/hibi89/IL-LABS-VonNeumann/tree/e7d004d7374063ef5799d575b01c7b1dfa0d9ce0) · [실험 결정문](AXI_METHOD_DECISION.md) · [409개 작업의 산정 근거](backlog/README.md)
 
 ## 완성된 장면에서 역산한다
