@@ -204,7 +204,45 @@ function createWork(data) {
     return false;
   }
 
-  function extract(original,schema,rows) {
+  function prepare(q,schema,rows) {
+    const rule=L.plan,match=(x,t)=>pattern(rule[x],"").exec(t),n=v=>rule.numerals[v]||Number(v);
+    const group=match("by",q),scale=match("scale",q);
+    if(!group&&!scale)return [q,null];
+    let rest,tag;
+    if(group){
+      const by=group[1];
+      rest=q.slice(group[0].length);
+      if(/^(?:명부|대장|목록|자료|보고서|일지)(?:야|입니다)[.!]/.test(rest))return [q,null];
+      need(own(schema,by)&&schema[by].type==="text","field");
+      const take=match("trim",rest);
+      if(take){
+        const direction=["낮은","작은","적은"].includes(take[1])?"min":"max",rank=take[2];
+        need(own(schema,rank)&&schema[rank].type==="int","field");
+        tag={op:"trim",by,rank,direction,n:n(take[3]),source:(group[0]+take[0]).trim()};
+        rest=rest.slice(take[0].length).replace(pattern(rule.order,""),"").replace(pattern(rule.single,""),"");
+      }else tag={op:"group",by,source:group[0].trim()};
+    }else{
+      const fact=read(scale[1]+"인 기록이 몇 건이야?",schema,rows);
+      need(fact.mode==="count"&&fact.facts.length===1&&!fact.definitions.length,"logical");
+      const gate=fact.facts[0];
+      need(gate.group==="all"&&!gate.negative,"logical");
+      const count=n(scale[3]);
+      need(count>=2,"number");
+      tag={op:"scale",rank:scale[2],gate,n:count,source:scale[0].trim()};
+      rest=q.slice(scale[0].length);
+    }
+    return ["전체 "+rest,tag];
+  }
+  function extract(input,schema,rows){
+    const [q,plan]=prepare(input,schema,rows),guide=read(q,schema,rows);
+    if(plan){
+      need(["count","sum","min","max","distinct","median"].includes(guide.mode),"action");
+      if(plan.op!=="group")need(guide.target===plan.rank&&guide.mode==="sum"&&!guide.facts.length,"action");
+      guide.plan=plan;
+    }
+    return guide;
+  }
+  function read(original,schema,rows) {
     const {q,definitions}=expand(original,schema,rows);
     const labels=new Map(), numbers=keys(schema).filter(k=>schema[k].type==="int");
     for(const field of keys(schema))if(schema[field].type==="text"){
@@ -219,9 +257,17 @@ function createWork(data) {
     const values=tokens.filter(t=>labels.has(t[2]));
     need(!names.some(t=>values.includes(t)),"field");
     const ranges=tokens.map(t=>t.slice(0,2));
+    const qualifiers={"초":"시간","분":"시간","시간":"시간","h":"시간","명":"인원"};
+    for(const [,b,k] of names){
+      const extra=qualifiers[schema[k].unit];
+      if(extra&&!own(schema,extra)){
+        const more=pattern("^\\s+"+extra+"(?=[이가은는을를의]|\\s|$)","").exec(q.slice(b));
+        if(more)ranges.push([b,b+more[0].length]);
+      }
+    }
     const header=pattern(L.preface,"").exec(q);
     if(header&&!pattern(L.prealert+"|"+L.block+"|"+L.neg).test(header[0])&&!values.some(t=>t[0]<header[0].length)){
-      if(!names.some(t=>t[0]<header[0].length)||/를\s*볼게|을\s*볼게/.test(header[0])){
+      if(!names.some(t=>t[0]<header[0].length)||/[를을]\s*(?:볼게|확인할게)/.test(header[0])){
         ranges.push(range(header));names=names.filter(t=>t[0]>=header[0].length);
       }
     }
@@ -233,6 +279,8 @@ function createWork(data) {
       const hits=findAll(surface,p);
       if(hits.length)modes[mode]=hits;
     }
+    if(!keys(modes).length&&own(schema,"이름")&&/이름[을를]\s*(?:알려|찾아)/.test(q))
+      modes.list=findAll(surface,"(?:알려|찾아)(?:줘|주세요|주라)?");
     if(modes.distinct)delete modes.count;
     if(keys(modes).length>1)delete modes.list;
     need(keys(modes).length===1,"action");
@@ -316,7 +364,7 @@ function createWork(data) {
       const choices=unique(names.filter(t=>!bound.has(t)).map(t=>t[2]));
       need(choices.length<=1,"action");
       if(choices.length)target=choices[0];
-      else if(q.includes("누구")){need(own(schema,"이름"),"field");target="이름";}
+      else if(q.includes("누구")||q.includes("誰")){need(own(schema,"이름"),"field");target="이름";}
     }else if(mode!=="count"){
       const eligible=mode==="distinct"?keys(schema):numbers;
       const all=names.filter(n=>eligible.includes(n[2]));
@@ -443,16 +491,117 @@ function createWork(data) {
     }
     return !any||one;
   }
+  function middle(values,proof=false) {
+    if(!values.length)return null;
+    const rank=k=>{
+      let lo=Math.min(...values),hi=Math.max(...values);
+      while(lo<hi){
+        const m=Math.floor((lo+hi)/2);
+        if(values.filter(x=>x<=m).length>k)hi=m;else lo=m+1;
+      }
+      return lo;
+    };
+    const n=values.length,a=Math.floor(n/2),b=Math.floor((n-1)/2);
+    if(proof)return (rank(a)+rank(b))/2;
+    const nums=[...values].sort((x,y)=>x-y);
+    return (nums[a]+nums[b])/2;
+  }
+  function bucket(key,rows,ids){
+    const ordered=new Map();
+    for(const i of ids){
+      const x=rows[i][key];
+      if(!ordered.has(x))ordered.set(x,[]);
+      ordered.get(x).push(i);
+    }
+    return ordered;
+  }
+  function batch(g,rows,ids,proof=false){
+    const fold=proof?reference:aggregate,p=g.plan,k=g.target;
+    if(!p)return [fold(g,rows,ids),ids];
+    if(p.op==="group"){
+      const groups=proof?unique(ids.map(i=>rows[i][p.by])).map(x=>[x,ids.filter(i=>rows[i][p.by]===x)]):
+        [...bucket(p.by,rows,ids)];
+      return [Object.fromEntries(groups.map(([x,group])=>[x,fold(g,rows,group)])),ids];
+    }
+    if(p.op==="scale"){
+      const f=p.gate;
+      let sum=0;
+      if(proof){
+        const on=ids.filter(i=>admissible({facts:[f]},rows[i]));
+        sum=ids.reduce((s,i)=>s+rows[i][k],0)+(p.n-1)*on.reduce((s,i)=>s+rows[i][k],0);
+      }else{
+        const symbols={eq:"=",ne:"!=",lt:"<",le:"<=",gt:">",ge:">="};
+        for(const i of ids)sum+=rows[i][k]*(compare([f.field,symbols[f.op],f.value],rows[i])?p.n:1);
+      }
+      return [sum,ids];
+    }
+    need(p.op==="trim","unverified");
+    let chosen;
+    if(proof){
+      chosen=[...ids];
+      for(const v of unique(ids.map(i=>rows[i][p.by])).sort()){
+        for(let t=0;t<p.n;t++){
+          const group=chosen.filter(i=>rows[i][p.by]===v);
+          if(!group.length)break;
+          const wanted=(p.direction==="min"?Math.min:Math.max)(...group.map(i=>rows[i][k]));
+          const remove=group.find(i=>rows[i][k]===wanted);
+          chosen.splice(chosen.indexOf(remove),1);
+        }
+      }
+    }else{
+      const dropped=new Set();
+      for(const indices of bucket(p.by,rows,ids).values()){
+        const order=indices.sort((a,b)=>(p.direction==="max"?-1:1)*(rows[a][k]-rows[b][k]));
+        for(const i of order.slice(0,p.n))dropped.add(i);
+      }
+      chosen=ids.filter(i=>!dropped.has(i));
+    }
+    return [fold(g,rows,chosen),chosen];
+  }
+  function batches(g,schema,profile,good){
+    if(!g.plan&&g.mode!=="median")return [];
+    const base=good[0],key=g.target,variants=[base];
+    if(key&&schema[key].type==="int"){
+      for(const n of [0,2,8,17,19]){
+        const alt={...base,[key]:n};
+        if(admissible(g,alt))variants.push(alt);
+      }
+    }
+    if(g.plan?.by){
+      const k=g.plan.by,v=profile[k].find(x=>x!==base[k])||"다른그룹";
+      for(const row of [...variants]){
+        const alt={...row,[k]:v};
+        if(admissible(g,alt))variants.push(alt);
+      }
+    }
+    for(const r of [...good.slice(0,3),...good.slice(-3)])if(!variants.some(v=>same(v,r)))variants.push(r);
+    return [[base],[base,base],variants,[...variants].reverse(),[...Array(9).fill(base),...variants],
+            [...variants,base,base]];
+  }
+  function probe(g,tests,draft){
+    let example=null;
+    for(const rows of tests){
+      const indices=rows.map((r,i)=>i),wanted=batch(g,rows,indices,true);
+      need(same(wanted,batch(g,rows,indices)),"unverified");
+      if(draft&&!example){
+        const earlier=original(draft,rows);
+        if(!same(earlier.value,wanted[0]))example={kind:"aggregation",rows,predicted:earlier.value,required:wanted[0]};
+      }
+    }
+    return example;
+  }
   function aggregate({mode,target},rows,indices) {
     if(mode==="list")return indices.map(i=>target?rows[i][target]:i+1);
     if(mode==="count")return indices.length;
     const values=indices.map(i=>rows[i][target]);
+    if(mode==="median")return middle(values);
     if(mode==="distinct")return unique(values).length;
     if(mode==="sum")return values.reduce((a,b)=>a+b,0);
     if(!indices.length)return null;
     return mode==="min"?Math.min(...values):Math.max(...values);
   }
   function reference({mode,target},rows,indices) {
+    if(mode==="median")return middle(indices.map(i=>rows[i][target]),true);
     const seen=new Set();
     let value=mode==="list"?[]:mode==="max"||mode==="min"?null:0;
     for(const i of indices){
@@ -474,6 +623,7 @@ function createWork(data) {
       else cuts[k].add(v);
     }
     for(const f of guide.facts)add(f.field,f.value);
+    if(guide.plan?.op==="scale")add(guide.plan.gate.field,guide.plan.gate.value);
     if(draft)for(const g of groups)for(const [k,op,v] of draft[g])add(k,v);
     const borders=unique([0,limit,...[...coupled].flatMap(k=>[...cuts[k]])]).sort((a,b)=>a-b);
     const samples=new Set(borders);
@@ -552,7 +702,7 @@ function createWork(data) {
     }
     throw new Hold("budget");
   }
-  const sameIntent=(x,y)=>x.mode===y.mode&&x.target===y.target;
+  const sameIntent=(x,y)=>!x.plan&&x.mode===y.mode&&x.target===y.target;
   function actionWitness(guide,schema,draft,accepted){
     if(sameIntent(guide,draft))return null;
     const base=accepted[0],probes=[base];
@@ -585,12 +735,14 @@ function createWork(data) {
     const points=partition(guide,schema,profile),truth=points.map(r=>admissible(guide,r));
     need(truth.some(Boolean),"contradiction");
     need(guide.facts.length<=1||!truth.every(Boolean),"logical");
+    const tests=batches(guide,schema,profile,points.filter((_,i)=>truth[i]));
+    probe(guide,tests);
     if(draft){
       let trial=[];
       try{trial=partition(guide,schema,profile,draft)}
       catch(e){if(!(e instanceof Hold))throw e;decision="too_large"}
       compared=trial.length;
-      for(const row of trial){
+      for(const row of guide.plan?.op==="trim"?[]:trial){
         const predicted=matches(draft,row),required=admissible(guide,row);
         if(predicted!==required){
           counterexample={kind:"selection",row,predicted,required};
@@ -600,7 +752,7 @@ function createWork(data) {
         }
       }
       if(compared&&!counterexample){
-        counterexample=actionWitness(guide,schema,draft,trial.filter(r=>admissible(guide,r)));
+        counterexample=tests.length?probe(guide,tests,draft):actionWitness(guide,schema,draft,trial.filter(r=>admissible(guide,r)));
         if(!counterexample&&!sameIntent(guide,draft))decision="different_intent";
       }
       if(counterexample)decision="refuted";
@@ -609,7 +761,7 @@ function createWork(data) {
     if(counterexample?.kind==="selection"){
       need(classify(program.tree,vector(program.gates,counterexample.row))===counterexample.required,"unverified");
     }
-    return {program,checks:points.length,compared,decision,proposal:draft,counterexample,
+    return {program,checks:points.length,batch_checks:tests.length,compared,decision,proposal:draft,counterexample,
             refinements:trace.length,steps:trace.slice(0,4),positive:points[truth.indexOf(true)],
             negative:points[truth.indexOf(false)]??null};
   }
@@ -620,10 +772,10 @@ function createWork(data) {
       need(ok===admissible(guide,r),"unverified");
       if(ok)selected.push(i);
     });
-    const value=aggregate(guide,rows,selected);
+    const [value,order]=batch(guide,rows,selected);
     need(value!==null,"empty");
-    need(same(value,reference(guide,rows,selected)),"unverified");
-    return {value,selected:selected.map(i=>i+1)};
+    need(same([value,order],batch(guide,rows,selected,true)),"unverified");
+    return {value,selected:order.map(i=>i+1)};
   }
   function run(question,source=null,draft=null){
     try{
@@ -643,6 +795,7 @@ function createWork(data) {
     const input=inputs(q,source);
     const guide=extract(input.q,input.schema,input.rows);
     const symbols={eq:"=",ne:"!=",lt:"<",le:"<=",gt:">",ge:">="};
+    need(!guide.plan,"candidate");
     const result={mode:guide.mode,target:guide.target,all:[],any:[],exclude:[]};
     for(const f of guide.facts)result[f.group].push([f.field,symbols[f.op],f.value]);
     return result;

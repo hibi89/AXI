@@ -68,5 +68,9 @@ if __name__=="__main__":
     assert __debug__
     rows_for_comparison=benchmark("53161678638")+benchmark("53161901706",True)
     rows_for_comparison.extend((q,RECORDS,None) for q,ref in EXERCISES)
+    sys.path.insert(0,str(ROOT/"tests"))
+    from test_zero_work_batches import DATA,BASE,OPS,INVALID
+    rows_for_comparison.extend((q,DATA,BASE) for q,*rest in OPS)
+    rows_for_comparison.extend((q,DATA,BASE) for q in INVALID)
     if "--native" not in sys.argv:
         compare(rows_for_comparison,web_engine())

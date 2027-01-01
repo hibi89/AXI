@@ -94,7 +94,7 @@ ALT_TERM = (r"^(?:여기서(?:는)?\s+|이번에는\s+|이\s*표에서(?:는)?\s
             r"([^.!?\n]{2,100}?)(?:인\s*|하는\s*|한\s*)?(?:경우|사람|건|행|기록|항목|대상)"
             r"(?:로|으로|를|을)\s*(?:정의해|정의할게|볼게|부를게|정할게|할게|정의하자)\.\s*")
 TAIL_TERM = (r"^(?:여기서(?:는)?\s+|이번에는\s+|이\s*표에서(?:는)?\s+)?([^.!?\n]{2,100}?)(?:인\s*|하는\s*|한\s*)?"
-             r"(?:경우|사람|건|행|기록|항목|대상)(?:을|를)\s+[‘'\x22]?([가-힣A-Za-z]{2,14})[’'\x22]?"
+             r"(?:경우|사람|건|행|기록|항목|대상)(?:을|를)\s+[‘'\x22]?([가-힣A-Za-z]{2,14}?)[’'\x22]?"
              r"(?:이라고|라고|으로|로)\s*(?:할게|부를게|정할게|하자|부르자|정의해)\.\s*")
 # Only isolated, affirmative status verbs next to an actual field. If two
 # column values share the meaning, no unique value is inferred.
@@ -351,12 +351,13 @@ def _extract(q, schema, rows):
     values=[v for v in tokens if v[2] in labels]
     need(not set(names)&set(values),"field")
     ranges=[(a,b) for a,b,_ in tokens]
-    if "시간" not in schema:
-        for a,b,key in names:
-            if schema[key]["unit"] in ("초","분","시간","h"):
-                m=re.match(r"\s+시간(?=[이가은는을를]|\s|$)",q[b:])
-                if m:
-                    ranges.append((b,b+m.end()))
+    qualifiers={"초":"시간","분":"시간","시간":"시간","h":"시간","명":"인원"}
+    for a,b,key in names:
+        extra=qualifiers.get(schema[key]["unit"])
+        if extra and extra not in schema:
+            m=re.match(r"\s+"+extra+r"(?=[이가은는을를의]|\s|$)",q[b:])
+            if m:
+                ranges.append((b,b+m.end()))
     header=re.match(PREFACE,q)
     if header and not re.search(PRE_ALERT+"|"+BLOCK+"|"+NEG,header[0],re.I) and not any(a<header.end() for a,_,_ in values):
         if not any(a<header.end() for a,_,_ in names) or re.search(r"[를을]\s*(?:볼게|확인할게)",header[0]):
