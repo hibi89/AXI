@@ -1,4 +1,4 @@
-name: AXI speed R068A
+name: AXI speed R068B
 on:
   push:
     branches: [research/axi-speed]
@@ -13,7 +13,7 @@ jobs:
       matrix:
         os: [ubuntu-24.04]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 12
+    timeout-minutes: 14
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -24,4 +24,8 @@ jobs:
       - name: Diagnose statement splits and adverse controls with no dependency on model outputs
         run: python -I -B -X utf8 ci/zero_policy_debug.py
       - name: Check conclusions and witness receipts through AXI public API
+        if: always()
         run: python -I -B -X utf8 ci/zero_work_tests.py
+      - name: Test arbitrary implications and independent proofs on 240 fresh policies
+        if: always()
+        run: python -I -B -X utf8 ci/zero_policy_random.py --native
