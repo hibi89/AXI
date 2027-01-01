@@ -21,6 +21,7 @@
   function reset(message="",pending=false){
     trace=null;revision++;filter=false;
     $("wBody").hidden=true;$("wRecordTable").hidden=false;
+    $("wData").rows=6;$("wData").placeholder="이름,방문,유형\n단비,3회,일반\n미루,1회,특별";
     $("wSave").hidden=false;$("wCopy").hidden=false;$("wAmount").className="";
     $("wHero").className=message&&!pending?"hero hold":"hero wait";
     $("wTitle").textContent=message&&!pending?"판단 보류":"업무 결과";
@@ -38,7 +39,7 @@
     if(on){
       const cancel=make("button","비교 끄기","subtle");
       cancel.onclick=()=>{chooseSource(false);reset();calculate()};
-      $("wSource").append("Qwen3-4B가 앞선 실험에서 만든 조건을 재생합니다. 모델을 새로 호출하지 않아요.",cancel);
+      $("wSource").append("Qwen3-4B가 앞선 실험에서 만든 초안을 재생합니다. 모델을 새로 호출하지 않아요.",cancel);
     }
   }
   function renderRows(){
@@ -82,7 +83,7 @@
       const specimen=x.kind==="selection"?[x.row]:x.rows;
       for(const sample of specimen)box.append(make("div",describe(sample,result.schema),"w-example"));
       box.append(make("p","가상 기록에서 "+old+"은 "+fmt(x.predicted)+", 읽어 낸 조건은 "+fmt(x.required)+"입니다."));
-      if(trial)box.append(make("p",replay(result.question).note));
+      if(trial)box.append(make("p",replay(state().question).note));
       box.append(make("p","입력 자료의 결과  "+fmt(draft.value)+" → "+fmt(result.value)));
     }else if(audit.decision==="consistent"){
       box.append(make("strong",old+"과 검산 결과가 일치합니다."),make("p","두 해석의 비교에 사용한 가상 기록은 "+fmt(audit.compared)+"개입니다."));
@@ -136,6 +137,7 @@
     const pairs=order=>r.slots.map((name,i)=>name+" → "+order[i]).join(" · ");
     trace=payload;
     $("wBody").hidden=false;$("wRecordTable").hidden=true;
+    $("wData").rows=2;$("wData").placeholder="이 문제는 질문만으로 검산합니다.";
     $("wHero").className=ok?"hero":"hero hold";
     $("wTitle").textContent=ok?"조건을 만족하는 배정안":"판단 보류";
     $("wBadge").textContent=ok?"일대일 검산 완료":a.remaining?"조건 부족":"조건 충돌";
@@ -198,6 +200,7 @@
     const seq=v=>v.join(" → ");
     trace=payload;
     $("wBody").hidden=false;$("wRecordTable").hidden=true;
+    $("wData").rows=2;$("wData").placeholder="이 문제는 질문만으로 검산합니다.";
     $("wHero").className=ok?"hero":"hero hold";
     $("wTitle").textContent=ok?"조건이 맞는 작업 순서":"판단 보류";
     $("wBadge").textContent=ok?"유일한 순서":a.remaining?"조건 부족":"조건 충돌";
@@ -221,9 +224,10 @@
     const box=$("wEvidence");box.replaceChildren();
     if(a.decision==="refuted"){
       const hit=a.steps[0];
-      box.append(make("strong","비교한 순서에서 반례를 찾았습니다"),
+      box.append(make("strong",trial?"4B가 제시한 순서에서 반례를 찾았습니다":"비교한 순서에서 반례를 찾았습니다"),
         make("div",seq(a.proposal),"w-example"),
         make("p",hit.clause+"번 조건 ‘"+r.facts[hit.clause-1].source+"’에 어긋납니다."));
+      if(trial)box.append(make("p",replay(state().question).note));
     }else if(a.decision==="consistent")box.append(make("strong","제안한 순서가 모든 조건과 일치합니다."));
     else if(a.decision==="invalid")box.append(make("p","비교할 순서가 올바르지 않아 원래 조건만 검산했습니다. 모든 작업을 한 번씩 적어 주세요."));
     else if(a.decision==="not_unique")box.append(make("p","제안한 순서도 가능하지만 다른 답도 있어요."));
@@ -363,7 +367,7 @@
   for(const id of ["wQuestion","wData","wPrevious"]){
     $(id).addEventListener("input",()=>{
       answersAdded.length=0;
-      if(id!=="wData"&&trial)chooseSource(false);
+      if(trial&&(id!=="wData"||!samples.find(x=>x.question===$("wQuestion").value)?.records))chooseSource(false);
       for(const b of buttons)b.setAttribute("aria-pressed","false");
       reset("입력이 바뀌었습니다. 조건을 다시 검산해 주세요.",true);
     });

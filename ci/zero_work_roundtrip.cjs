@@ -205,7 +205,13 @@ async function main(){
   await choose(invalid,"#wUpload");
   await until(()=>page('document.getElementById("wLoad").textContent.includes("손상")'),"reject invalid pairs");
   assert.equal(await field("wAmount"),"3쌍 모두 확인");
+  await page('document.getElementById("wMore").open=true;document.getElementById("wExtra").children[9].click()');
+  assert.equal(await field("wAmount"),"접수 → 번역 → 날인 → 봉함");
+  assert.match(await field("wEvidence"),/4B.*반례.*봉함/);
+  assert.equal(await field("wSource","hidden"),false);
+  assert.equal(await field("wData","rows"),2);
   await click("wClear");
+  assert.equal(await field("wData","rows"),6);
   await page('document.getElementById("wQuestion").value="방문이 3회 이상인 사람은 누구야? 소라는 방문 2회, 분류 일반. 아라는 방문 4회, 분류 특별."');
   await click("wRun");
   assert.equal(await field("wAmount"),"아라");
@@ -258,7 +264,7 @@ async function main(){
   assert.deepEqual(contacts,[]);
   assert.deepEqual(exceptions,[]);
   console.log(JSON.stringify({widths:[320,390,768,1366],offline:true,networkRequests:contacts.length,
-    workExamples:17,matchRestore:true,matchChoices:true,matchReject:true,orderRestore:true,orderReject:true,orderAmbiguous:true,orderConflict:true,clarifyUndo:true,workSaved:fs.statSync(workfile).size,workReject:true,oldMode:true,saved:fs.statSync(saved).size,reloaded:true,alteredRejected:true,retainedGood:true}));
+    workExamples:18,liveDraftReceipt:true,matchRestore:true,matchChoices:true,matchReject:true,orderRestore:true,orderReject:true,orderAmbiguous:true,orderConflict:true,clarifyUndo:true,workSaved:fs.statSync(workfile).size,workReject:true,oldMode:true,saved:fs.statSync(saved).size,reloaded:true,alteredRejected:true,retainedGood:true}));
 }
 const guard=setTimeout(()=>{browser.kill();process.exit(2)},60000);
 main().catch(e=>{console.error(e.stack||e);process.exitCode=1}).finally(async()=>{

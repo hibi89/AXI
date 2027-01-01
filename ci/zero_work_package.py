@@ -41,7 +41,8 @@ def cli(work):
                        x.get("result",{}).get("name")==r["name"]]
             assert len(archived)==1
             found=archived[0]
-            raw=found.get("call") if "call" in found else found["result"]["calls"][0]
+            raw=(found["result"]["call"] if found["case"]=="order_prediction" else
+                 found["call"] if "call" in found else found["result"]["calls"][0])
             assert raw["output"]==r["output"] and raw["reply"]==draft
             opts+=["--draft",json.dumps(draft)]
         elif compare:
