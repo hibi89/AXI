@@ -1,3 +1,5 @@
+**2027-01-01 KST · [AX ZERO 연산 최적화 설계](docs/AX_ZERO_OPTIMIZATION.md)** — 병목 관찰, 후보 조합, 별도 검증, 허용된 설정 자동 선택과 복귀를 ZERO05-06a~e에 연결했다. 설계 단계이며 실행기는 미구현이다. 제품 P123, 속도 SPEED-01 R001 순서는 유지한다.
+
 2027-01-01 KST · [푸리에 미리 읽기 F001·F002](docs/speed/FOURIER.md) · 합성 비용 모형만 비교했다. 기본 적용 보류. 다음 SPEED-01 R001 실파일 읽기·분석은 아직 미실행이다.
 
 **[AXI 속도 연구실](docs/speed/README.md)** · [실험 이력](docs/speed/LOG.md) · [새 회차 양식](docs/speed/TEMPLATE.md)

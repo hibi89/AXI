@@ -1,5 +1,7 @@
 # AXI 속도 연구실
 
+[AX ZERO의 자동 최적화 설계](../AX_ZERO_OPTIMIZATION.md) · SPEED-01 R001의 실측부터 ZERO05-06a~e와 연결한다.
+
 **목표는 같은 기기에서 같은 일을 정확하게 마치는 시간을 줄이는 것이다.** 프로그램을 열고 필요한 코드를 읽는 시간, 처음 쓸 만한 답이 나오는 시간, 검증까지 끝나는 시간을 각각 측정한다.
 
 2027-01-01 KST · 담당 폰 노이만 · `research/axi-speed` · [분기 기준 d3cfb58](https://github.com/hibi89/IL-LABS-VonNeumann/tree/d3cfb58fcf51c017e7c2dd31e0cb1af04ddef7c3)
