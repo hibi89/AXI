@@ -80,6 +80,11 @@ class Processes(unittest.TestCase):
         out["variations"][-1]["proof"]["2단계 포장 입력"]+=1
         self.assertFalse(verify_answer(q,out))
 
+    def test_rejected_negative_prediction_is_evidence(self):
+        r=answer("흐름: 5 | 대기 82",lab=True)
+        self.assertEqual(r["lab"]["sequence"],dict(status="rejected",at=83,predicted=-1,actual=81))
+        self.assertEqual(r["value"],77)
+
     def test_false_period(self):
         self.assertEqual(infer_line([((i,),int(i>=95)) for i in line_points()])["status"],"rejected")
         q="흐름: 5 | 포장 75"

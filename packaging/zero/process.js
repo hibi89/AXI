@@ -225,7 +225,9 @@ function extrapolate(program,n){
   if(n<initial.length)return initial[n];
   const index=BigInt(n-start),size=BigInt(period);
   const v=BigInt(initial[start+Number(index%size)])+(index/size)*BigInt(delta);
-  return v<0n||v>1000000000000n?null:Number(v);
+  // A rejected extrapolation may be negative. Preserve the signed witness.
+  // It can never replace the nonnegative result of the independent check.
+  return Number.isSafeInteger(Number(v))?Number(v):v.toString();
 }
 
 function inferLine(samples){

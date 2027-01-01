@@ -226,7 +226,7 @@ function labPanel(batch,sources,plan) {
 function makeRecord(q,claims,sources,runLab){
   const out=ax.answer(q);
   if(out.status!=="SOLVED")return out;
-  const record={version:"AX ZERO 1.1",input:q,claims,sources,...out};
+  const record={version:"AX ZERO 1.1.1",input:q,claims,sources,...out};
   if(runLab){
     try{record.lab=laboratory.run(out,sources)}
     catch(_){return {status:"HOLD",message:"독립 검산이 완료되지 않았습니다. 조건과 식을 확인하세요."}}
@@ -304,17 +304,22 @@ get("compare").onclick=()=>{
 function recheck(raw){
   if(typeof raw!=="string"||raw.length>2000000)throw Error();
   const d=JSON.parse(raw);
-  if(!d||!["AX ZERO 1.0","AX ZERO 1.1"].includes(d.version)||typeof d.input!=="string"||d.input.includes("\r")||
+  if(!d||!["AX ZERO 1.0","AX ZERO 1.1","AX ZERO 1.1.1"].includes(d.version)||typeof d.input!=="string"||d.input.includes("\r")||
      !Array.isArray(d.claims)||d.claims.length>8||d.claims.some(n=>!Number.isSafeInteger(n)||n<0||n>8e12)||
      !Array.isArray(d.sources)||d.sources.length>6||d.sources.some(s=>typeof s!=="string"||s.length>1024||/[\r\n]/.test(s)||!s.length)||
      (d.sources.length&&!d.lab))throw Error();
   const out=makeRecord(d.input,d.claims,d.sources,!!d.lab);
-  if(d.version==="AX ZERO 1.0"){
-    if(out.plan?.op&&AX_DATA.rules[out.plan.op]?.process)throw Error();
-    out.version=d.version;
-  }
+  if(out.status!=="SOLVED")throw Error();
   if(d.variations)out.variations=trySeries(out,d.variations.raw);
-  if(out.status!=="SOLVED"||!same(out,d))throw Error();
+  if(d.version==="AX ZERO 1.0"&&out.plan.op&&AX_DATA.rules[out.plan.op]?.process)throw Error();
+  // Compare the old serialized shape, then return only the recomputed 1.1.1 record.
+  const expected={...out,version:d.version};
+  const seq=out.lab?.sequence;
+  if(d.version==="AX ZERO 1.1"&&seq?.status==="rejected"&&
+     (seq.predicted<0||seq.predicted>1e12)){
+    expected.lab={...out.lab,sequence:{...seq,predicted:null}};
+  }
+  if(!same(expected,d))throw Error();
   return out;
 }
 function putRecord(out){

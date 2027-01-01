@@ -176,6 +176,21 @@ QA=r"""
   el("compare").click();
   const late=snapshot.variations.results[0];
   check(late.value===2&&late.method==="rejected","refute-process");
+  type("q","흐름: 5 | 대기 82");
+  el("go").click();
+  const witness=snapshot.lab.sequence;
+  check(witness.at===83&&witness.predicted===-1&&witness.actual===81&&snapshot.value===77,"negative-proof");
+  const old=JSON.parse(JSON.stringify(snapshot));
+  old.version="AX ZERO 1.1";
+  old.lab.sequence.predicted=null;
+  check(recheck(JSON.stringify(old)).lab.sequence.predicted===-1,"recover-1.1");
+  old.lab.sequence.actual=82;
+  let refused=false;
+  try{recheck(JSON.stringify(old))}catch(_){refused=true}
+  check(refused,"bad-1.1");
+  const older=makeRecord(AX_DATA.replay.question,[],AX_DATA.replay.sources,true);
+  older.version="AX ZERO 1.0";
+  check(recheck(JSON.stringify(older)).value===6,"recover-1.0");
   document.querySelector('[data-n="1"]').click();
   check(!el("usage").hidden,"redisplay");
   el("clear").click();
@@ -223,7 +238,7 @@ def node_checks(html,folder):
             if isinstance(obj,ast.Constant) and isinstance(obj.value,str) and len(obj.value)>=16:
                 samples.append(obj.value)
     samples.extend([q for q,_ in GOOD]+HOLD+list(COUNT))
-    extra=[r["example"] for r in PROCEDURES.values()]+["흐름: 2 | 포장 75","흐름: 5 | 포장 1000000",
+    extra=[r["example"] for r in PROCEDURES.values()]+["흐름: 5 | 대기 82","흐름: 2 | 포장 75","흐름: 5 | 포장 1000000",
         "흐름: 8 | 포장 3 | 포장 2","흐름: 729 | 근무 3 4 | 대기 5"]
     samples.extend(extra)
     for tasks,rows in [(NUMERIC,count_rows),(TRAIN,material_rows),(NEW42,rows42)]:
