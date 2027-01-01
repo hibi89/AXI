@@ -1,0 +1,495 @@
+{
+  "id": 53125747679,
+  "sha": "7a9b2590b031556bfaeef7b2d9c949b1f2112dc9",
+  "job": 164510901026,
+  "os": "linux",
+  "frozen": "74a8668c4f4886f898192f6bab6f5889f65b6c4b53c98ab38bf1af5d969a36cb",
+  "byName": {
+    "echo": {
+      "state": "unusable",
+      "checks": [
+        "invalid_check",
+        "invalid_check",
+        "invalid_candidate"
+      ],
+      "rejects": null,
+      "changed": false,
+      "arms": {
+        "first": {
+          "ok": 0,
+          "wrong": 0,
+          "hold": 64,
+          "calls": 1,
+          "ms": 8676.671
+        },
+        "retry": {
+          "ok": 64,
+          "wrong": 0,
+          "hold": 0,
+          "calls": null,
+          "ms": null
+        },
+        "base": {
+          "ok": 64,
+          "wrong": 0,
+          "hold": 0,
+          "calls": 3,
+          "ms": 26430.817
+        },
+        "auto": {
+          "ok": 64,
+          "wrong": 0,
+          "hold": 0,
+          "calls": 4,
+          "ms": 34356.753
+        },
+        "strict": {
+          "ok": 0,
+          "wrong": 0,
+          "hold": 64,
+          "calls": 4,
+          "ms": 34356.753
+        }
+      }
+    },
+    "lens": {
+      "state": "unusable",
+      "checks": [],
+      "rejects": null,
+      "changed": false,
+      "arms": {
+        "first": {
+          "ok": 0,
+          "wrong": 0,
+          "hold": 64,
+          "calls": 1,
+          "ms": 7509.134
+        },
+        "retry": {
+          "ok": 0,
+          "wrong": 0,
+          "hold": 64,
+          "calls": null,
+          "ms": null
+        },
+        "base": {
+          "ok": 0,
+          "wrong": 0,
+          "hold": 64,
+          "calls": 3,
+          "ms": 24024.853
+        },
+        "auto": {
+          "ok": 0,
+          "wrong": 0,
+          "hold": 64,
+          "calls": 4,
+          "ms": 34319.199
+        },
+        "strict": {
+          "ok": 0,
+          "wrong": 0,
+          "hold": 64,
+          "calls": 4,
+          "ms": 34319.199
+        }
+      }
+    },
+    "ink": {
+      "state": "selected",
+      "checks": [
+        "survived",
+        "survived",
+        "violated"
+      ],
+      "rejects": 0,
+      "changed": false,
+      "arms": {
+        "first": {
+          "ok": 64,
+          "wrong": 0,
+          "hold": 0,
+          "calls": 1,
+          "ms": 7038.104
+        },
+        "retry": {
+          "ok": 64,
+          "wrong": 0,
+          "hold": 0,
+          "calls": null,
+          "ms": null
+        },
+        "base": {
+          "ok": 64,
+          "wrong": 0,
+          "hold": 0,
+          "calls": 3,
+          "ms": 23448.716
+        },
+        "auto": {
+          "ok": 64,
+          "wrong": 0,
+          "hold": 0,
+          "calls": 4,
+          "ms": 29979.888
+        },
+        "strict": {
+          "ok": 64,
+          "wrong": 0,
+          "hold": 0,
+          "calls": 4,
+          "ms": 29979.888
+        }
+      }
+    },
+    "drones": {
+      "state": "unusable",
+      "checks": [
+        "invalid_check",
+        "invalid_check",
+        "invalid_check"
+      ],
+      "rejects": null,
+      "changed": false,
+      "arms": {
+        "first": {
+          "ok": 1,
+          "wrong": 63,
+          "hold": 0,
+          "calls": 1,
+          "ms": 9217.919
+        },
+        "retry": {
+          "ok": 1,
+          "wrong": 63,
+          "hold": 0,
+          "calls": null,
+          "ms": null
+        },
+        "base": {
+          "ok": 1,
+          "wrong": 63,
+          "hold": 0,
+          "calls": 3,
+          "ms": 31974.422
+        },
+        "auto": {
+          "ok": 1,
+          "wrong": 63,
+          "hold": 0,
+          "calls": 4,
+          "ms": 39668.565
+        },
+        "strict": {
+          "ok": 0,
+          "wrong": 0,
+          "hold": 64,
+          "calls": 4,
+          "ms": 39668.565
+        }
+      }
+    },
+    "mosaic": {
+      "state": "unusable",
+      "checks": [
+        "invalid_candidate",
+        "invalid_check",
+        "invalid_candidate"
+      ],
+      "rejects": null,
+      "changed": false,
+      "arms": {
+        "first": {
+          "ok": 0,
+          "wrong": 0,
+          "hold": 64,
+          "calls": 1,
+          "ms": 9339.084
+        },
+        "retry": {
+          "ok": 62,
+          "wrong": 2,
+          "hold": 0,
+          "calls": null,
+          "ms": null
+        },
+        "base": {
+          "ok": 62,
+          "wrong": 2,
+          "hold": 0,
+          "calls": 3,
+          "ms": 38491.735
+        },
+        "auto": {
+          "ok": 62,
+          "wrong": 2,
+          "hold": 0,
+          "calls": 4,
+          "ms": 48159.94
+        },
+        "strict": {
+          "ok": 0,
+          "wrong": 0,
+          "hold": 64,
+          "calls": 4,
+          "ms": 48159.94
+        }
+      }
+    },
+    "music": {
+      "state": "unusable",
+      "checks": [
+        "invalid_check",
+        "invalid_check",
+        "invalid_check"
+      ],
+      "rejects": null,
+      "changed": false,
+      "arms": {
+        "first": {
+          "ok": 0,
+          "wrong": 0,
+          "hold": 64,
+          "calls": 1,
+          "ms": 8745.936
+        },
+        "retry": {
+          "ok": 64,
+          "wrong": 0,
+          "hold": 0,
+          "calls": null,
+          "ms": null
+        },
+        "base": {
+          "ok": 64,
+          "wrong": 0,
+          "hold": 0,
+          "calls": 3,
+          "ms": 26584.276
+        },
+        "auto": {
+          "ok": 64,
+          "wrong": 0,
+          "hold": 0,
+          "calls": 4,
+          "ms": 34563.025
+        },
+        "strict": {
+          "ok": 0,
+          "wrong": 0,
+          "hold": 64,
+          "calls": 4,
+          "ms": 34563.025
+        }
+      }
+    },
+    "festival": {
+      "state": "unusable",
+      "checks": [],
+      "rejects": null,
+      "changed": false,
+      "arms": {
+        "first": {
+          "ok": 0,
+          "wrong": 0,
+          "hold": 64,
+          "calls": 1,
+          "ms": 10996.339
+        },
+        "retry": {
+          "ok": 0,
+          "wrong": 0,
+          "hold": 64,
+          "calls": null,
+          "ms": null
+        },
+        "base": {
+          "ok": 0,
+          "wrong": 0,
+          "hold": 64,
+          "calls": 3,
+          "ms": 29985.374
+        },
+        "auto": {
+          "ok": 0,
+          "wrong": 0,
+          "hold": 64,
+          "calls": 4,
+          "ms": 41391.316
+        },
+        "strict": {
+          "ok": 0,
+          "wrong": 0,
+          "hold": 64,
+          "calls": 4,
+          "ms": 41391.316
+        }
+      }
+    },
+    "mirror": {
+      "state": "unusable",
+      "checks": [
+        "invalid_candidate",
+        "invalid_candidate",
+        "invalid_candidate"
+      ],
+      "rejects": null,
+      "changed": false,
+      "arms": {
+        "first": {
+          "ok": 0,
+          "wrong": 0,
+          "hold": 64,
+          "calls": 1,
+          "ms": 12607.17
+        },
+        "retry": {
+          "ok": 0,
+          "wrong": 0,
+          "hold": 64,
+          "calls": null,
+          "ms": null
+        },
+        "base": {
+          "ok": 0,
+          "wrong": 0,
+          "hold": 64,
+          "calls": 3,
+          "ms": 32218.641
+        },
+        "auto": {
+          "ok": 0,
+          "wrong": 0,
+          "hold": 64,
+          "calls": 4,
+          "ms": 41757.687
+        },
+        "strict": {
+          "ok": 0,
+          "wrong": 0,
+          "hold": 64,
+          "calls": 4,
+          "ms": 41757.687
+        }
+      }
+    }
+  },
+  "arms": {
+    "first": {
+      "contracts": 8,
+      "solved": 1,
+      "rate": 12.5,
+      "ok": 65,
+      "wrong": 63,
+      "hold": 384,
+      "correctPct": 12.695,
+      "errorPct": 12.305,
+      "holdPct": 75,
+      "answeredAccuracy": 50.781,
+      "calls": 8,
+      "ms": 74130.357
+    },
+    "retry": {
+      "contracts": 8,
+      "solved": 3,
+      "rate": 37.5,
+      "ok": 255,
+      "wrong": 65,
+      "hold": 192,
+      "correctPct": 49.805,
+      "errorPct": 12.695,
+      "holdPct": 37.5,
+      "answeredAccuracy": 79.688,
+      "calls": null,
+      "ms": null
+    },
+    "base": {
+      "contracts": 8,
+      "solved": 3,
+      "rate": 37.5,
+      "ok": 255,
+      "wrong": 65,
+      "hold": 192,
+      "correctPct": 49.805,
+      "errorPct": 12.695,
+      "holdPct": 37.5,
+      "answeredAccuracy": 79.688,
+      "calls": 24,
+      "ms": 233158.834
+    },
+    "auto": {
+      "contracts": 8,
+      "solved": 3,
+      "rate": 37.5,
+      "ok": 255,
+      "wrong": 65,
+      "hold": 192,
+      "correctPct": 49.805,
+      "errorPct": 12.695,
+      "holdPct": 37.5,
+      "answeredAccuracy": 79.688,
+      "calls": 32,
+      "ms": 304196.373
+    },
+    "strict": {
+      "contracts": 8,
+      "solved": 1,
+      "rate": 12.5,
+      "ok": 64,
+      "wrong": 0,
+      "hold": 448,
+      "correctPct": 12.5,
+      "errorPct": 0,
+      "holdPct": 87.5,
+      "answeredAccuracy": 100,
+      "calls": 32,
+      "ms": 304196.373
+    }
+  },
+  "transitions": {
+    "first": {
+      "CC": 65,
+      "CW": 0,
+      "CH": 0,
+      "WC": 0,
+      "WW": 63,
+      "WH": 0,
+      "HC": 190,
+      "HW": 2,
+      "HH": 192
+    },
+    "retry": {
+      "CC": 255,
+      "CW": 0,
+      "CH": 0,
+      "WC": 0,
+      "WW": 65,
+      "WH": 0,
+      "HC": 0,
+      "HW": 0,
+      "HH": 192
+    },
+    "base": {
+      "CC": 255,
+      "CW": 0,
+      "CH": 0,
+      "WC": 0,
+      "WW": 65,
+      "WH": 0,
+      "HC": 0,
+      "HW": 0,
+      "HH": 192
+    },
+    "strict": {
+      "CC": 64,
+      "CW": 0,
+      "CH": 0,
+      "WC": 0,
+      "WW": 0,
+      "WH": 0,
+      "HC": 191,
+      "HW": 65,
+      "HH": 192
+    }
+  }
+}

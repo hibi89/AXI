@@ -1,0 +1,693 @@
+{
+  "id": 53126551938,
+  "sha": "c6119d6c6ead5710fce1b76cec1d0a6006155f80",
+  "job": 164513343130,
+  "os": "win32",
+  "frozen": "5b33d8d427952ce299dd4740b71e7d65b687f24306fd7bfc72b5213ba8afa138",
+  "byName": {
+    "echo": {
+      "state": "unusable",
+      "checks": [
+        "invalid_check",
+        "invalid_check",
+        "invalid_candidate"
+      ],
+      "rejects": 0,
+      "originalRejects": null,
+      "edit": {
+        "reason": "unchanged"
+      },
+      "changed": false,
+      "arms": {
+        "first": {
+          "ok": 0,
+          "wrong": 0,
+          "hold": 64,
+          "calls": 0,
+          "ms": 0
+        },
+        "retry": {
+          "ok": 64,
+          "wrong": 0,
+          "hold": 0,
+          "calls": null,
+          "ms": null
+        },
+        "base": {
+          "ok": 64,
+          "wrong": 0,
+          "hold": 0,
+          "calls": 0,
+          "ms": 0
+        },
+        "auto": {
+          "ok": 64,
+          "wrong": 0,
+          "hold": 0,
+          "calls": 0,
+          "ms": 0
+        },
+        "strict": {
+          "ok": 0,
+          "wrong": 0,
+          "hold": 64,
+          "calls": 0,
+          "ms": 0
+        },
+        "edit": {
+          "ok": 64,
+          "wrong": 0,
+          "hold": 0,
+          "calls": 0,
+          "ms": 0
+        },
+        "revised": {
+          "ok": 64,
+          "wrong": 0,
+          "hold": 0,
+          "calls": 0,
+          "ms": 0
+        }
+      }
+    },
+    "lens": {
+      "state": "unusable",
+      "checks": [],
+      "rejects": null,
+      "originalRejects": null,
+      "edit": {
+        "reason": "unchanged"
+      },
+      "changed": false,
+      "arms": {
+        "first": {
+          "ok": 0,
+          "wrong": 0,
+          "hold": 64,
+          "calls": 0,
+          "ms": 0
+        },
+        "retry": {
+          "ok": 0,
+          "wrong": 0,
+          "hold": 64,
+          "calls": null,
+          "ms": null
+        },
+        "base": {
+          "ok": 2,
+          "wrong": 62,
+          "hold": 0,
+          "calls": 0,
+          "ms": 0
+        },
+        "auto": {
+          "ok": 2,
+          "wrong": 62,
+          "hold": 0,
+          "calls": 0,
+          "ms": 0
+        },
+        "strict": {
+          "ok": 0,
+          "wrong": 0,
+          "hold": 64,
+          "calls": 0,
+          "ms": 0
+        },
+        "edit": {
+          "ok": 2,
+          "wrong": 62,
+          "hold": 0,
+          "calls": 0,
+          "ms": 0
+        },
+        "revised": {
+          "ok": 2,
+          "wrong": 62,
+          "hold": 0,
+          "calls": 0,
+          "ms": 0
+        }
+      }
+    },
+    "ink": {
+      "state": "selected",
+      "checks": [
+        "survived",
+        "survived",
+        "violated"
+      ],
+      "rejects": 0,
+      "originalRejects": 0,
+      "edit": {
+        "reason": "unchanged"
+      },
+      "changed": false,
+      "arms": {
+        "first": {
+          "ok": 64,
+          "wrong": 0,
+          "hold": 0,
+          "calls": 0,
+          "ms": 0
+        },
+        "retry": {
+          "ok": 64,
+          "wrong": 0,
+          "hold": 0,
+          "calls": null,
+          "ms": null
+        },
+        "base": {
+          "ok": 64,
+          "wrong": 0,
+          "hold": 0,
+          "calls": 0,
+          "ms": 0
+        },
+        "auto": {
+          "ok": 64,
+          "wrong": 0,
+          "hold": 0,
+          "calls": 0,
+          "ms": 0
+        },
+        "strict": {
+          "ok": 64,
+          "wrong": 0,
+          "hold": 0,
+          "calls": 0,
+          "ms": 0
+        },
+        "edit": {
+          "ok": 64,
+          "wrong": 0,
+          "hold": 0,
+          "calls": 0,
+          "ms": 0
+        },
+        "revised": {
+          "ok": 64,
+          "wrong": 0,
+          "hold": 0,
+          "calls": 0,
+          "ms": 0
+        }
+      }
+    },
+    "drones": {
+      "state": "contradiction",
+      "checks": [
+        "violated",
+        "invalid_candidate",
+        "violated"
+      ],
+      "rejects": 62,
+      "originalRejects": 62,
+      "edit": {
+        "attempts": 21,
+        "reason": "hold",
+        "signatures": 0
+      },
+      "changed": false,
+      "arms": {
+        "first": {
+          "ok": 4,
+          "wrong": 60,
+          "hold": 0,
+          "calls": 0,
+          "ms": 0
+        },
+        "retry": {
+          "ok": 4,
+          "wrong": 60,
+          "hold": 0,
+          "calls": null,
+          "ms": null
+        },
+        "base": {
+          "ok": 4,
+          "wrong": 60,
+          "hold": 0,
+          "calls": 0,
+          "ms": 0
+        },
+        "auto": {
+          "ok": 0,
+          "wrong": 0,
+          "hold": 64,
+          "calls": 0,
+          "ms": 0
+        },
+        "strict": {
+          "ok": 0,
+          "wrong": 0,
+          "hold": 64,
+          "calls": 0,
+          "ms": 0
+        },
+        "edit": {
+          "ok": 0,
+          "wrong": 0,
+          "hold": 64,
+          "calls": 0,
+          "ms": 0
+        },
+        "revised": {
+          "ok": 0,
+          "wrong": 0,
+          "hold": 64,
+          "calls": 0,
+          "ms": 0
+        }
+      }
+    },
+    "mosaic": {
+      "state": "unusable",
+      "checks": [
+        "invalid_check",
+        "invalid_check",
+        "invalid_candidate"
+      ],
+      "rejects": 0,
+      "originalRejects": null,
+      "edit": {
+        "attempts": 24,
+        "reason": "edited",
+        "signatures": 1
+      },
+      "changed": true,
+      "arms": {
+        "first": {
+          "ok": 59,
+          "wrong": 5,
+          "hold": 0,
+          "calls": 0,
+          "ms": 0
+        },
+        "retry": {
+          "ok": 59,
+          "wrong": 5,
+          "hold": 0,
+          "calls": null,
+          "ms": null
+        },
+        "base": {
+          "ok": 59,
+          "wrong": 5,
+          "hold": 0,
+          "calls": 0,
+          "ms": 0
+        },
+        "auto": {
+          "ok": 59,
+          "wrong": 5,
+          "hold": 0,
+          "calls": 0,
+          "ms": 0
+        },
+        "strict": {
+          "ok": 0,
+          "wrong": 0,
+          "hold": 64,
+          "calls": 0,
+          "ms": 0
+        },
+        "edit": {
+          "ok": 59,
+          "wrong": 5,
+          "hold": 0,
+          "calls": 0,
+          "ms": 0
+        },
+        "revised": {
+          "ok": 64,
+          "wrong": 0,
+          "hold": 0,
+          "calls": 0,
+          "ms": 0
+        }
+      }
+    },
+    "music": {
+      "state": "unusable",
+      "checks": [
+        "invalid_check",
+        "invalid_check",
+        "invalid_check"
+      ],
+      "rejects": 0,
+      "originalRejects": null,
+      "edit": {
+        "reason": "unchanged"
+      },
+      "changed": false,
+      "arms": {
+        "first": {
+          "ok": 0,
+          "wrong": 0,
+          "hold": 64,
+          "calls": 0,
+          "ms": 0
+        },
+        "retry": {
+          "ok": 64,
+          "wrong": 0,
+          "hold": 0,
+          "calls": null,
+          "ms": null
+        },
+        "base": {
+          "ok": 64,
+          "wrong": 0,
+          "hold": 0,
+          "calls": 0,
+          "ms": 0
+        },
+        "auto": {
+          "ok": 64,
+          "wrong": 0,
+          "hold": 0,
+          "calls": 0,
+          "ms": 0
+        },
+        "strict": {
+          "ok": 0,
+          "wrong": 0,
+          "hold": 64,
+          "calls": 0,
+          "ms": 0
+        },
+        "edit": {
+          "ok": 64,
+          "wrong": 0,
+          "hold": 0,
+          "calls": 0,
+          "ms": 0
+        },
+        "revised": {
+          "ok": 64,
+          "wrong": 0,
+          "hold": 0,
+          "calls": 0,
+          "ms": 0
+        }
+      }
+    },
+    "festival": {
+      "state": "unusable",
+      "checks": [],
+      "rejects": null,
+      "originalRejects": null,
+      "edit": {
+        "reason": "unchanged"
+      },
+      "changed": false,
+      "arms": {
+        "first": {
+          "ok": 0,
+          "wrong": 0,
+          "hold": 64,
+          "calls": 0,
+          "ms": 0
+        },
+        "retry": {
+          "ok": 0,
+          "wrong": 0,
+          "hold": 64,
+          "calls": null,
+          "ms": null
+        },
+        "base": {
+          "ok": 0,
+          "wrong": 0,
+          "hold": 64,
+          "calls": 0,
+          "ms": 0
+        },
+        "auto": {
+          "ok": 0,
+          "wrong": 0,
+          "hold": 64,
+          "calls": 0,
+          "ms": 0
+        },
+        "strict": {
+          "ok": 0,
+          "wrong": 0,
+          "hold": 64,
+          "calls": 0,
+          "ms": 0
+        },
+        "edit": {
+          "ok": 0,
+          "wrong": 0,
+          "hold": 64,
+          "calls": 0,
+          "ms": 0
+        },
+        "revised": {
+          "ok": 0,
+          "wrong": 0,
+          "hold": 64,
+          "calls": 0,
+          "ms": 0
+        }
+      }
+    },
+    "mirror": {
+      "state": "unusable",
+      "checks": [
+        "invalid_candidate",
+        "invalid_candidate",
+        "invalid_candidate"
+      ],
+      "rejects": 44,
+      "originalRejects": null,
+      "edit": {
+        "reason": "unchanged"
+      },
+      "changed": false,
+      "arms": {
+        "first": {
+          "ok": 0,
+          "wrong": 0,
+          "hold": 64,
+          "calls": 0,
+          "ms": 0
+        },
+        "retry": {
+          "ok": 0,
+          "wrong": 0,
+          "hold": 64,
+          "calls": null,
+          "ms": null
+        },
+        "base": {
+          "ok": 0,
+          "wrong": 0,
+          "hold": 64,
+          "calls": 0,
+          "ms": 0
+        },
+        "auto": {
+          "ok": 0,
+          "wrong": 0,
+          "hold": 64,
+          "calls": 0,
+          "ms": 0
+        },
+        "strict": {
+          "ok": 0,
+          "wrong": 0,
+          "hold": 64,
+          "calls": 0,
+          "ms": 0
+        },
+        "edit": {
+          "ok": 0,
+          "wrong": 0,
+          "hold": 64,
+          "calls": 0,
+          "ms": 0
+        },
+        "revised": {
+          "ok": 0,
+          "wrong": 0,
+          "hold": 64,
+          "calls": 0,
+          "ms": 0
+        }
+      }
+    }
+  },
+  "arms": {
+    "first": {
+      "contracts": 8,
+      "solved": 1,
+      "rate": 12.5,
+      "ok": 127,
+      "wrong": 65,
+      "hold": 320,
+      "correctPct": 24.805,
+      "errorPct": 12.695,
+      "holdPct": 62.5,
+      "answeredAccuracy": 66.146,
+      "calls": 0,
+      "ms": 0
+    },
+    "retry": {
+      "contracts": 8,
+      "solved": 3,
+      "rate": 37.5,
+      "ok": 255,
+      "wrong": 65,
+      "hold": 192,
+      "correctPct": 49.805,
+      "errorPct": 12.695,
+      "holdPct": 37.5,
+      "answeredAccuracy": 79.688,
+      "calls": null,
+      "ms": null
+    },
+    "base": {
+      "contracts": 8,
+      "solved": 3,
+      "rate": 37.5,
+      "ok": 257,
+      "wrong": 127,
+      "hold": 128,
+      "correctPct": 50.195,
+      "errorPct": 24.805,
+      "holdPct": 25,
+      "answeredAccuracy": 66.927,
+      "calls": 0,
+      "ms": 0
+    },
+    "auto": {
+      "contracts": 8,
+      "solved": 3,
+      "rate": 37.5,
+      "ok": 253,
+      "wrong": 67,
+      "hold": 192,
+      "correctPct": 49.414,
+      "errorPct": 13.086,
+      "holdPct": 37.5,
+      "answeredAccuracy": 79.063,
+      "calls": 0,
+      "ms": 0
+    },
+    "strict": {
+      "contracts": 8,
+      "solved": 1,
+      "rate": 12.5,
+      "ok": 64,
+      "wrong": 0,
+      "hold": 448,
+      "correctPct": 12.5,
+      "errorPct": 0,
+      "holdPct": 87.5,
+      "answeredAccuracy": 100,
+      "calls": 0,
+      "ms": 0
+    },
+    "edit": {
+      "contracts": 8,
+      "solved": 3,
+      "rate": 37.5,
+      "ok": 253,
+      "wrong": 67,
+      "hold": 192,
+      "correctPct": 49.414,
+      "errorPct": 13.086,
+      "holdPct": 37.5,
+      "answeredAccuracy": 79.063,
+      "calls": 0,
+      "ms": 0
+    },
+    "revised": {
+      "contracts": 8,
+      "solved": 4,
+      "rate": 50,
+      "ok": 258,
+      "wrong": 62,
+      "hold": 192,
+      "correctPct": 50.391,
+      "errorPct": 12.109,
+      "holdPct": 37.5,
+      "answeredAccuracy": 80.625,
+      "calls": 0,
+      "ms": 0
+    }
+  },
+  "transitions": {
+    "first": {
+      "CC": 123,
+      "CW": 0,
+      "CH": 4,
+      "WC": 5,
+      "WW": 0,
+      "WH": 60,
+      "HC": 130,
+      "HW": 62,
+      "HH": 128
+    },
+    "retry": {
+      "CC": 251,
+      "CW": 0,
+      "CH": 4,
+      "WC": 5,
+      "WW": 0,
+      "WH": 60,
+      "HC": 2,
+      "HW": 62,
+      "HH": 128
+    },
+    "base": {
+      "CC": 253,
+      "CW": 0,
+      "CH": 4,
+      "WC": 5,
+      "WW": 62,
+      "WH": 60,
+      "HC": 0,
+      "HW": 0,
+      "HH": 128
+    },
+    "auto": {
+      "CC": 253,
+      "CW": 0,
+      "CH": 0,
+      "WC": 5,
+      "WW": 62,
+      "WH": 0,
+      "HC": 0,
+      "HW": 0,
+      "HH": 192
+    },
+    "strict": {
+      "CC": 64,
+      "CW": 0,
+      "CH": 0,
+      "WC": 0,
+      "WW": 0,
+      "WH": 0,
+      "HC": 194,
+      "HW": 62,
+      "HH": 192
+    },
+    "edit": {
+      "CC": 253,
+      "CW": 0,
+      "CH": 0,
+      "WC": 5,
+      "WW": 62,
+      "WH": 0,
+      "HC": 0,
+      "HW": 0,
+      "HH": 192
+    }
+  }
+}
