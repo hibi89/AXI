@@ -245,7 +245,7 @@ def explain(result):
         lines.extend(["","추가 모델 응답을 사용할 수 없어 계산 결과만 표시합니다."])
     if "lab" in result:
         batch=result["lab"]
-        lines+=["","독립 검산 · 작은 입력 조합 "+str(batch["microcases"])+"건",
+        lines+=["","독립 검산 · 별도 입력 조합 "+str(batch["microcases"])+"건",
                "  "+", ".join(k+" = "+v for k,v in batch["symbols"].items()),
                "  "+(batch["replacement"] or "두 제조법의 가능 범위로 검산")]
         learned=batch["induced"]
@@ -255,6 +255,8 @@ def explain(result):
                           "  표본에서 확인한 식입니다. 실제 입력은 계산 근거와 대조합니다."])
         else:
             lines.append("  표본만으로 식을 확정하기 어려워 입력 조건으로 검산했습니다.")
+        if "boundary_probes" in batch:
+            lines.append(f"  단계별 경계를 역으로 따라가 입력 {batch['boundary_probes']}건을 추가로 검사했습니다.")
         cycle=batch.get("sequence",{})
         if cycle.get("status")=="checked":
             lines.append(f"  시작 수량 {cycle['start']}부터 {cycle['period']}씩 늘면 결과가 {cycle['delta']}씩 변하는 가설을 세웠습니다. 수량을 바꿀 때마다 검산합니다.")

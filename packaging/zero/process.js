@@ -183,7 +183,7 @@ function processRules(rules) {
       default:throw Error("flow");
     }
   }
-  function world(plan){
+  function world(plan,legacy=false){
     const values=[],range=(n,from=0)=>Array.from({length:n-from},(_,i)=>i+from);
     function observe(x){
       const trial={...plan,x};
@@ -202,6 +202,7 @@ function processRules(rules) {
         expand([],range(97));
         for(const n of [128,256,512,1000,4096,65536,100003,999983])
           for(const delta of [-1,0,1])observe([n+delta]);
+        if(!legacy)for(const n of reversePoints(plan.steps,values))observe([n]);
         break;
       case "play":expand([],range(65,1));break;
       case "growth":expand([],range(8),range(6,1));break;
@@ -247,4 +248,51 @@ function inferLine(samples){
     }
   }
   return {status:"no_match"};
+}
+
+function reversePoints(steps,original){
+  function endpoints(op,[b,c=0,days],k,high){
+    if(op==="wait"||op==="dial"){
+      if(k>=b)return null;
+      const a=op==="wait"?-k:k-c;
+      return (a+b)%b+(high?b:0);
+    }
+    if(op==="play"){
+      if(k>40)return null;
+      return high?b**k:k?b**(k-1)+1:0;
+    }
+    if(op==="tank"){
+      if(!days)return k;
+      const delta=c-b,floor=c+Math.max(0,(days-1)*delta);
+      if(k<floor)return null;
+      return k===floor&&!high?0:k-days*delta;
+    }
+    if(!k)return 0;
+    if(op==="pack")return high?k*b:(k-1)*b+1;
+    if(op==="pages")return high?c+k*(b-c):k===1?1:c+(k-1)*(b-c)+1;
+    if(op==="shift")return k+Math.floor((high?k:k-1)/b)*c;
+    throw Error("flow");
+  }
+  function thresholds(op,[b,c,d]){
+    if(op==="shift")return [b,b+c,2*b+c];
+    if(op==="dial")return [b-c,b,2*b-c];
+    if(op==="tank")return [b,c,b+Math.max(0,b-c)*Math.max(0,d-1)];
+    if(op==="pages")return [b,2*b-c,3*b-2*c];
+    if(op==="play")return [b,b*b,b**3];
+    return [b,2*b,3*b];
+  }
+  const chosen=new Set();
+  const legal=n=>Number.isSafeInteger(n)&&n>=0&&n<=1e9;
+  for(const [i,[,op,params]] of steps.entries()){
+    for(const b of thresholds(op,params))for(const k of [b-1,b,b+1]){
+      if(!legal(k))continue;
+      for(const high of [false,true]){
+        let n=k;
+        for(let j=i-1;j>=0&&legal(n);j--)n=endpoints(steps[j][1],steps[j][2],n,high);
+        if(legal(n))for(const v of [n-1,n,n+1])if(legal(v))chosen.add(v);
+      }
+    }
+  }
+  for(const [[n]] of original)chosen.delete(n);
+  return [...chosen].sort((a,b)=>a-b);
 }

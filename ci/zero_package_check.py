@@ -54,7 +54,7 @@ for(const [q,src,expected] of challenge){
   const out=engine.answer(q), lab=testLab.run(out,src);
   const actual=[lab.microcases,lab.tested,lab.shared_cases,lab.unanimous_cases,
     lab.shared&&[lab.shared.x,lab.shared.candidates,lab.shared.actual,lab.shared.predicted],
-    lab.replacement,lab.induced,lab.active,lab.sequence??null,lab.predictions.map(x=>[x.status,x.predicted??null,x.errors??null])];
+    lab.replacement,lab.induced,lab.active,lab.sequence??null,lab.boundary_probes??null,lab.predictions.map(x=>[x.status,x.predicted??null,x.errors??null])];
   if(JSON.stringify(actual)!==JSON.stringify(expected))fail.push(["lab",q,actual,expected]);
 }
 console.log(JSON.stringify({node:process.version,solved,hold,altered,lab:challenge.length,mismatches:fail.length,examples:fail.slice(0,4)}));
@@ -175,12 +175,17 @@ QA=r"""
   type("changes","1000001");
   el("compare").click();
   const late=snapshot.variations.results[0];
-  check(late.value===2&&late.method==="rejected","refute-process");
+  check(late.value===2&&snapshot.lab.sequence.status==="rejected","refute-process");
+  type("q","흐름: 19 | 포장 13 | 대기 38 | 포장 52 | 화면 24 0");
+  type("formula","min(1,a)\na-max(0,a-1)");
+  el("go").click();
+  check(snapshot.lab.boundary_probes>0&&snapshot.lab.shared.x[0]===482&&snapshot.lab.shared.actual===0,"hidden-zero");
+  check(snapshot.lab.sequence.status==="rejected"&&snapshot.lab.sequence.at===482,"retract-period");
   type("q","흐름: 5 | 대기 82");
   el("go").click();
   const witness=snapshot.lab.sequence;
   check(witness.at===83&&witness.predicted===-1&&witness.actual===81&&snapshot.value===77,"negative-proof");
-  const old=JSON.parse(JSON.stringify(snapshot));
+  const old=makeRecord(snapshot.input,snapshot.claims,snapshot.sources,true,true);
   old.version="AX ZERO 1.1";
   old.lab.sequence.predicted=null;
   check(recheck(JSON.stringify(old)).lab.sequence.predicted===-1,"recover-1.1");
@@ -238,7 +243,7 @@ def node_checks(html,folder):
             if isinstance(obj,ast.Constant) and isinstance(obj.value,str) and len(obj.value)>=16:
                 samples.append(obj.value)
     samples.extend([q for q,_ in GOOD]+HOLD+list(COUNT))
-    extra=[r["example"] for r in PROCEDURES.values()]+["흐름: 5 | 대기 82","흐름: 2 | 포장 75","흐름: 5 | 포장 1000000",
+    extra=[r["example"] for r in PROCEDURES.values()]+["흐름: 19 | 포장 13 | 대기 38 | 포장 52 | 화면 24 0","흐름: 5 | 대기 82","흐름: 2 | 포장 75","흐름: 5 | 포장 1000000",
         "흐름: 8 | 포장 3 | 포장 2","흐름: 729 | 근무 3 4 | 대기 5"]
     samples.extend(extra)
     for tasks,rows in [(NUMERIC,count_rows),(TRAIN,material_rows),(NEW42,rows42)]:
@@ -286,7 +291,7 @@ def node_checks(html,folder):
             joint=lab["shared"]
             expected=[lab["microcases"],lab["tested"],lab["shared_cases"],lab["unanimous_cases"],
                 joint and [list(joint["stock"].values()),joint["candidates"],joint["actual"],joint["predicted"]],
-                lab["replacement"],lab["induced"],lab["active"],lab.get("sequence"),[[r["status"],r.get("predicted"),r.get("errors")] for r in lab["predictions"]]]
+                lab["replacement"],lab["induced"],lab["active"],lab.get("sequence"),lab.get("boundary_probes"),[[r["status"],r.get("predicted"),r.get("errors")] for r in lab["predictions"]]]
             challenge.append([q,src,expected])
     script=folder/"verify.cjs"
     script.write_text(html.split("<script>")[1].split("</script>")[0]+NODE,encoding="utf8")

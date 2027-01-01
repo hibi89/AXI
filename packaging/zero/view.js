@@ -200,9 +200,10 @@ function labPanel(batch,sources,plan) {
     const a=batch.active;
     line("p","재료량을 바꿔 가며 한 세트를 만들 수 있는지 "+num(a.queries)+"번 물어 최소 조합 "+num(a.minima)+"개를 찾았습니다.");
   }
+  if(batch.boundary_probes>0)line("p","각 단계에서 결과가 달라질 수 있는 경계를 거꾸로 따라가 시작 수량 "+num(batch.boundary_probes)+"건을 추가로 검사했습니다.");
   if(batch.sequence){
     const s=batch.sequence;
-    if(s.status==="checked")line("p","처음 65건으로 시작 수량 "+s.start+"부터 "+s.period+"씩 늘면 결과가 "+s.delta+"씩 변하는 규칙을 찾았습니다. 추가 56건에 맞아도 새 수량을 다시 검산합니다.","ok");
+    if(s.status==="checked")line("p","처음 65건으로 시작 수량 "+s.start+"부터 "+s.period+"씩 늘면 결과가 "+s.delta+"씩 변하는 규칙을 찾았습니다. 추가 "+num(batch.microcases-65)+"건에 맞아도 새 수량을 다시 검산합니다.","ok");
     if(s.status==="rejected")line("p","반복 가설 기각 · 수량 "+num(s.at)+"에서 예상 "+show(s.predicted)+", 실제 "+num(s.actual)+". 단계별 결과를 사용합니다.","found");
   }
   const item=batch.induced;
@@ -223,12 +224,12 @@ function labPanel(batch,sources,plan) {
   line("p","입력 조건에서 다시 계산한 수량을 최종 답으로 사용합니다.");
   return result.join("\n");
 }
-function makeRecord(q,claims,sources,runLab){
+function makeRecord(q,claims,sources,runLab,legacy=false){
   const out=ax.answer(q);
   if(out.status!=="SOLVED")return out;
-  const record={version:"AX ZERO 1.1.1",input:q,claims,sources,...out};
+  const record={version:"AX ZERO 1.2",input:q,claims,sources,...out};
   if(runLab){
-    try{record.lab=laboratory.run(out,sources)}
+    try{record.lab=(legacy?counterLab(ax,true):laboratory).run(out,sources)}
     catch(_){return {status:"HOLD",message:"독립 검산이 완료되지 않았습니다. 조건과 식을 확인하세요."}}
   }
   return record;
@@ -239,11 +240,11 @@ function same(a,b){
   const keys=Object.keys(a);
   return keys.length===Object.keys(b).length&&keys.every(k=>Object.prototype.hasOwnProperty.call(b,k)&&same(a[k],b[k]));
 }
-function trySeries(record,raw){
+function trySeries(record,raw,legacy=false){
   if(typeof raw!=="string"||!raw.trim()||raw.length>4600||raw.includes("\r"))throw Error(AX_DATA.reasons.vary);
   const rows=raw.trim().split("\n");
   if(rows.length>32)throw Error(AX_DATA.reasons.vary);
-  const plan=record.plan,learned=record.lab||laboratory.run(record,[]);
+  const plan=record.plan,learned=record.lab||(legacy?counterLab(ax,true):laboratory).run(record,[]);
   const proposal=learned.active,formula=learned.induced.formula;
   const evaluate=plan.op&&formula?laboratory.compile(formula,plan.x.length):null;
   const results=[];
@@ -304,15 +305,16 @@ get("compare").onclick=()=>{
 function recheck(raw){
   if(typeof raw!=="string"||raw.length>2000000)throw Error();
   const d=JSON.parse(raw);
-  if(!d||!["AX ZERO 1.0","AX ZERO 1.1","AX ZERO 1.1.1"].includes(d.version)||typeof d.input!=="string"||d.input.includes("\r")||
+  if(!d||!["AX ZERO 1.0","AX ZERO 1.1","AX ZERO 1.1.1","AX ZERO 1.2"].includes(d.version)||typeof d.input!=="string"||d.input.includes("\r")||
      !Array.isArray(d.claims)||d.claims.length>8||d.claims.some(n=>!Number.isSafeInteger(n)||n<0||n>8e12)||
      !Array.isArray(d.sources)||d.sources.length>6||d.sources.some(s=>typeof s!=="string"||s.length>1024||/[\r\n]/.test(s)||!s.length)||
      (d.sources.length&&!d.lab))throw Error();
-  const out=makeRecord(d.input,d.claims,d.sources,!!d.lab);
+  const legacy=d.version!=="AX ZERO 1.2";
+  const out=makeRecord(d.input,d.claims,d.sources,!!d.lab,legacy);
   if(out.status!=="SOLVED")throw Error();
-  if(d.variations)out.variations=trySeries(out,d.variations.raw);
+  if(d.variations)out.variations=trySeries(out,d.variations.raw,legacy);
   if(d.version==="AX ZERO 1.0"&&out.plan.op&&AX_DATA.rules[out.plan.op]?.process)throw Error();
-  // Compare the old serialized shape, then return only the recomputed 1.1.1 record.
+  // Check the exact historical shape before recomputing all current probes.
   const expected={...out,version:d.version};
   const seq=out.lab?.sequence;
   if(d.version==="AX ZERO 1.1"&&seq?.status==="rejected"&&
@@ -320,7 +322,14 @@ function recheck(raw){
     expected.lab={...out.lab,sequence:{...seq,predicted:null}};
   }
   if(!same(expected,d))throw Error();
-  return out;
+  if(!legacy)return out;
+  const current=makeRecord(d.input,d.claims,d.sources,!!d.lab);
+  if(current.status!=="SOLVED"||current.value!==out.value)throw Error();
+  if(d.variations){
+    current.variations=trySeries(current,d.variations.raw);
+    if(!same(current.variations.results.map(r=>r.value),out.variations.results.map(r=>r.value)))throw Error();
+  }
+  return current;
 }
 function putRecord(out){
   get("problem").value=out.plan.op||"";

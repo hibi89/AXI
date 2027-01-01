@@ -326,7 +326,7 @@ def independent(op,x,steps):
 
 def small(op,steps):
     if op=="flow":
-        domain=((a,) for a in line_points())
+        domain=((a,) for a in line_points()+reverse_points(steps))
     elif op=="play":
         domain=((a,) for a in range(1,65))
     elif op=="growth":
@@ -379,3 +379,74 @@ def infer_line(samples):
                     return dict(status="rejected",at=n,predicted=y,actual=actual)
             return dict(status="checked",**program)
     return dict(status="no_match")
+
+
+def preimage(op,params,k,high):
+    """Choose one endpoint of a stage preimage, not the original numeric answer.
+
+    For cyclic operators take one of the first two turns. This is proposal
+    generation only. Forward simulation is still required for every witness.
+    """
+    b=params[0]
+    c=params[1] if len(params)>1 else 0
+    if op=="wait" or op=="dial":
+        if k>=b:
+            return None
+        offset=(-k if op=="wait" else k-c)%b
+        return offset+b*int(high)
+    if op=="play":
+        if k>40:
+            return None
+        return b**k if high else b**(k-1)+1 if k else 0
+    if op=="tank":
+        days=params[2]
+        if not days:
+            return k
+        difference=c-b
+        floor=c+max(0,(days-1)*difference)
+        if k<floor:
+            return None
+        return 0 if k==floor and not high else k-days*difference
+    if k==0:
+        return 0
+    if op=="pack":
+        return k*b if high else (k-1)*b+1
+    if op=="pages":
+        return c+k*(b-c) if high else 1 if k==1 else c+(k-1)*(b-c)+1
+    if op=="shift":
+        return k+(k if high else k-1)//b*c
+    raise Hold("flow")
+
+
+def reverse_points(steps):
+    """Project local changes backwards without seeing proposals or test quantities."""
+    def boundaries(op,args):
+        b=args[0]
+        if op=="shift":
+            return (b,b+args[1],2*b+args[1])
+        if op=="dial":
+            return (b-args[1],b,2*b-args[1])
+        if op=="tank":
+            c,days=args[1:]
+            return (b,c,b+max(0,b-c)*max(0,days-1))
+        if op=="pages":
+            return (b,2*b-args[1],3*b-2*args[1])
+        if op=="play":
+            return (b,b*b,b**3)
+        return (b,2*b,3*b)
+
+    found=set()
+    for i,(_,op,args) in enumerate(steps):
+        for center in boundaries(op,args):
+            for k in (center-1,center,center+1):
+                if not 0<=k<=10**9:
+                    continue
+                for high in (False,True):
+                    n=k
+                    for _,kind,p in reversed(steps[:i]):
+                        n=preimage(kind,p,n,high)
+                        if n is None or not 0<=n<=10**9:
+                            break
+                    else:
+                        found.update(v for v in (n-1,n,n+1) if 0<=v<=10**9)
+    return sorted(found.difference(line_points()))

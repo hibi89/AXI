@@ -228,8 +228,9 @@ def run_lab(plan,stock,proposals):
             joint.update(allocation=witness["allocation"],remaining=witness["remaining"])
     extra={}
     if count and plan.kind=="flow":
-        from .zero_process import infer_line
+        from .zero_process import infer_line,line_points
         extra["sequence"]=infer_line(checked)
+        extra["boundary_probes"]=len(checked)-len(line_points())
     return dict(symbols=dict(zip(letters,plan.names)),induced=learned,active=active,**extra,replacement=plan.rule["formula"] if count else formula(plan),
                 microcases=len(checked or []),tested=len(cases),predictions=results,
                 shared_cases=len({x for x,_,_ in repeated}),shared=joint,

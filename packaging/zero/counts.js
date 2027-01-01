@@ -101,8 +101,8 @@ function countRules(rules) {
     if(op==="extra")return Math.max(count-c,0);
     return count;
   }
-  function world(plan){
-    if(rules[plan.op]?.process)return process.world(plan);
+  function world(plan,legacy=false){
+    if(rules[plan.op]?.process)return process.world(plan,legacy);
     const op=plan.op, cases=[];
     const test=x=>{
       const k=simulated(op,x);

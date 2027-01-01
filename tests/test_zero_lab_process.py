@@ -92,7 +92,28 @@ class Processes(unittest.TestCase):
         self.assertEqual(out["lab"]["sequence"]["status"],"rejected")
         self.assertEqual([r["value"] for r in out["variations"]],[2,2])
         # A late jump can elude the finite samples. Check even a seemingly valid model.
-        out=answer("흐름: 20 | 포장 1000000",vary=[(1000001,)])
+        out=answer("흐름: 20 | 포장 1000000 | 포장 5000",vary=[(5000000001,)])
         self.assertEqual(out["variations"][0]["method"],"rejected")
         self.assertEqual(out["variations"][0]["value"],2)
-        self.assertTrue(verify_answer("흐름: 20 | 포장 1000000",out))
+        self.assertTrue(verify_answer("흐름: 20 | 포장 1000000 | 포장 5000",out))
+
+    def test_late_shared_boundary(self):
+        q="흐름: 19 | 포장 13 | 대기 38 | 포장 52 | 화면 24 0"
+        out=answer(q,formulas=["min(1,a)","a-max(0,a-1)"],vary=[[481],[482],[494],[495]])
+        lab=out["lab"]
+        self.assertEqual([r["value"] for r in out["variations"]],[1,0,0,1])
+        self.assertEqual(lab["shared"]["stock"],{"시작 수량":482})
+        self.assertEqual(lab["shared"]["actual"],0)
+        self.assertEqual(lab["sequence"],dict(status="rejected",at=482,predicted=1,actual=0))
+        self.assertTrue(verify_answer(q,out))
+
+    def test_preimage_endpoints(self):
+        from axi.zero_process import preimage
+        for op,p in [("pack",(13,)),("pages",(17,4)),("shift",(3,2)),
+                     ("wait",(10,)),("dial",(5,3)),("tank",(3,5,8)),
+                     ("tank",(7,4,5)),("play",(3,))]:
+            for k in range(15):
+                for high in (False,True):
+                    n=preimage(op,p,k,high)
+                    if n is not None:
+                        self.assertEqual(scalar(op,(n,*p)),k,(op,p,k,n))

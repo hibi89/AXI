@@ -1,6 +1,6 @@
 /* Small integer expression parser and independent small-stock enumerator. */
 "use strict";
-function counterLab(engine) {
+function counterLab(engine,legacy=false) {
   const alphabet="abcdefgh";
   const total=xs=>xs.reduce((a,b)=>a+b,0);
   const fail=(s="formula")=>{throw new Error(s)};
@@ -87,7 +87,7 @@ function counterLab(engine) {
   }
 
   function world(plan) {
-    if(plan.op)return engine.counts.world(plan);
+    if(plan.op)return engine.counts.world(plan,legacy);
     const {slots,recipes,x}=plan,n=x.length;
     if(n>4||(slots&&total(slots.map(s=>s[1]))>12)||(recipes&&recipes.some(row=>total(row)>12)))return [];
     let vectors=recipes?[...new Map(recipes.map(y=>[y.join(),y])).values()]:[Array(n).fill(0)];
@@ -243,6 +243,7 @@ function counterLab(engine) {
     const shared=repeated[0]||null;
     if(shared)shared.certificate=engine.solve({...plan,x:shared.x});
     const extra=plan.op==="flow"?{sequence:inferLine(cases.slice(0,microcases))}:{};
+    if(plan.op==="flow"&&!legacy)extra.boundary_probes=microcases-121;
     return {microcases,tested:cases.length,predictions,shared,induced,active,...extra,
             shared_cases:new Set(repeated.map(c=>c.x.join())).size,
             unanimous_cases:repeated.filter(c=>c.candidates.length===sources.length).length,
