@@ -1,0 +1,98 @@
+{
+  "choir": [
+    "changed",
+    "현재 사실과 질문이 하나의 가정으로 축약됨"
+  ],
+  "kiln": [
+    "preserved",
+    "원문과 동일"
+  ],
+  "kiosk": [
+    "preserved",
+    "조건과 목적 일치"
+  ],
+  "fan": [
+    "preserved",
+    "조건과 목적 일치"
+  ],
+  "studio": [
+    "preserved",
+    "원문과 동일"
+  ],
+  "compost": [
+    "preserved",
+    "원문과 동일"
+  ],
+  "pottery": [
+    "changed",
+    "접수 또는 초청장 조건이 사라짐"
+  ],
+  "trainer": [
+    "preserved",
+    "조건과 목적 일치"
+  ],
+  "binding": [
+    "ambiguous",
+    "인쇄와 재단의 직후 조건이 약해짐"
+  ],
+  "parade": [
+    "changed",
+    "메타 요청만 있고 업무 없음"
+  ],
+  "dye": [
+    "preserved",
+    "조건과 목적 일치"
+  ],
+  "coffee": [
+    "preserved",
+    "조건과 목적 일치"
+  ],
+  "radio_order": [
+    "preserved",
+    "조건과 목적 일치"
+  ],
+  "boat": [
+    "changed",
+    "명단에서 요트 누락"
+  ],
+  "weaving": [
+    "preserved",
+    "조건과 목적 일치"
+  ],
+  "dialog": [
+    "preserved",
+    "조건과 목적 일치"
+  ],
+  "flowers": [
+    "preserved",
+    "조건과 목적 일치"
+  ],
+  "mugs": [
+    "preserved",
+    "조건과 목적 일치"
+  ],
+  "photos": [
+    "changed",
+    "사막의 설원 금지가 의무로 바뀜"
+  ],
+  "chairs": [
+    "preserved",
+    "조건과 목적 일치"
+  ],
+  "porter": [
+    "preserved",
+    "조건과 목적 일치"
+  ],
+  "cloth": [
+    "ambiguous",
+    "일대일 대신 한 사람당 하나로만 기술"
+  ],
+  "nests": [
+    "preserved",
+    "조건과 목적 일치"
+  ],
+  "print": [
+    "preserved",
+    "조건과 목적 일치"
+  ]
+}
