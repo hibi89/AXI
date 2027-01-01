@@ -155,7 +155,9 @@ class Index:
         self.root=root
         self.allowed=frozenset(allowed)
         self.pool=pool
-        self.sel=Selector(mode)
+        self.full=mode=="full"
+        self.paired=mode!="serial"
+        self.sel=Selector("base" if self.full else "M" if mode=="serial" else mode)
         self.cache=OrderedDict()
         self.work=None
         self.stats=Counter()
@@ -165,7 +167,13 @@ class Index:
         if self.work:
             f=self.work
             self.work=None
-            record=f.result(timeout=15)
+            try:
+                record=f.result(timeout=15)
+            except (FileNotFoundError,PermissionError,ValueError,SyntaxError):
+                # A speculative file can change or disappear before it is needed.
+                # A requested file still goes through normal validation below.
+                self.stats["invalidated"]+=1
+                return None
             self.stats["bytes"]+=record[2]
             self.stats["worker_ns"]+=record[3]
             return record
@@ -185,14 +193,18 @@ class Index:
         self.stats["bytes"]+=len(text.encode())
         self.sel.step(name)
         forecast=self.sel.predict()
-        if not last and forecast in self.allowed and forecast!=name and forecast not in self.cache:
+        entry=self.cache.pop(name,None)
+        cached=entry is not None and entry[0]==pin
+        ready=prior is not None and prior[0]==pin
+        # Submit only when the foreground has independent CPU work to overlap.
+        if (not last and forecast in self.allowed and forecast!=name and forecast not in self.cache
+                and (not self.paired or not (ready or cached))):
             self.work=self.pool.submit(prepare,self.root,forecast)
             self.stats["sent"]+=1
-        entry=self.cache.pop(name,None)
-        if entry and entry[0]==pin:
+        if cached:
             value=entry[1]
             self.stats["cache"]+=1
-        elif prior and prior[0]==pin:
+        elif ready:
             value=prior[1]
             self.stats["use"]+=1
         else:
@@ -206,7 +218,8 @@ class Index:
         self.stats["bytes"]+=len(again.encode())
         if actual!=pin or again!=text:
             raise ValueError("file changed during indexing")
-        self.cache[name]=(pin,value)
+        if not self.full:
+            self.cache[name]=(pin,value)
         if len(self.cache)>4:
             self.cache.popitem(last=False)
         return value

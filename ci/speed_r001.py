@@ -1,4 +1,4 @@
-"""SPEED-01 R001. Hosted CPU test of real AXI modules plus pinned settlement fixtures."""
+"""SPEED-01 R002. Hosted CPU test of real AXI modules plus pinned settlement fixtures."""
 import sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
@@ -16,7 +16,7 @@ from speed_index import Index,symbols,prepare,Selector
 from mission_scope import snapshot,layout
 from collections import Counter
 
-MODES=("base","D","H","J","I","M")
+MODES=("base","full","H","J","serial","M")
 NAMES=tuple(n+".py" for n in "arms assets backend bench evaluate expression lesson_bridge paired preview repair task".split())
 
 def emit(**row):
@@ -109,12 +109,15 @@ def faults(root,names,pool):
     with patch("speed_index.symbols",racing):
         reject(lambda:idx.lookup("temp.py"))
     assert idx.lookup("temp.py")[0][0]=="mod"
+    idx.work=pool.submit(prepare,root,"deleted.py")
+    assert idx.lookup("temp.py")[0][0]=="mod" and idx.stats["invalidated"]==1
+    reject(lambda:idx.lookup("deleted.py"))
     idx.close()
     reject(lambda:idx.lookup("temp.py"))
-    emit(case="faults",checks=7,missed=0)
+    emit(case="faults",checks=9,missed=0)
 
 def schedule(kind,names,t):
-    rand=random.Random(81000+t)
+    rand=random.Random(91000+t)
     a=list(names)
     rand.shuffle(a)
     order=a[:[7,9,11][t%3]]
@@ -153,6 +156,31 @@ def bench(root,names,pool):
                          stats["bytes"],stats["sent"],stats["use"],sel.misses,dict(sel.calls)]
             emit(case=kind,trial=t,rows=rows)
 
+def selection():
+    from speed_index import simple,correlation,spectral
+    x=[i%11 for i in range(64)]
+    assert simple(x)==correlation(x)==spectral(x)==11
+    for expected,answers in (("H",[11,0,0]),("HJ",[0,11,0]),("HJI",[0,0,11])):
+        seen=[]
+        def forced(label,n):
+            def call(_):
+                seen.append(label)
+                return n
+            return call
+        sel=Selector("M")
+        with patch("speed_index.simple",forced("H",answers[0])),patch("speed_index.correlation",forced("J",answers[1])),patch("speed_index.spectral",forced("I",answers[2])):
+            for v in x:
+                sel.step(v)
+        assert "".join(seen)==expected
+        assert sel.predict() is None
+        for i in range(64,80):
+            sel.step(i%11)
+        assert sel.predict()==80%11
+        for i in range(8):
+            sel.step(100+i)
+        assert sel.predict() is None
+    emit(case="selector",paths=["H","HJ","HJI"],rejected_on_shift=True)
+
 def main():
     assert __debug__
     with TemporaryDirectory() as tmp:
@@ -161,6 +189,7 @@ def main():
         names=make(root)
         emit(case="env",os=sys.platform,python=platform.python_version(),cpu=os.cpu_count(),
              disk_mb=shutil.disk_usage(root).free//1048576,gpu="NOT_RUN",model_calls=0)
+        selection()
         with ProcessPoolExecutor(max_workers=1) as pool:
             tick=clock()
             pool.submit(prepare,root,names[0]).result(timeout=25)
