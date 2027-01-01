@@ -1,0 +1,250 @@
+{
+  "id": 53118269037,
+  "sha": "c3e1400d792524640b17fe76b18b1e9593856259",
+  "job": 164487423442,
+  "names": {
+    "parcel": {
+      "learned": false,
+      "verified": 0,
+      "seed": "rejected",
+      "arms": {
+        "always": {
+          "n": 6,
+          "ok": 0,
+          "wrong": 0,
+          "reject": 6,
+          "calls": 6,
+          "reuse": 0,
+          "badReuse": 0,
+          "ms": 35186.187
+        },
+        "zero": {
+          "n": 6,
+          "ok": 0,
+          "wrong": 0,
+          "reject": 6,
+          "calls": 6,
+          "reuse": 0,
+          "badReuse": 0,
+          "ms": 35014.067
+        },
+        "review": {
+          "n": 6,
+          "ok": 6,
+          "wrong": 0,
+          "reject": 0,
+          "calls": 0,
+          "reuse": 6,
+          "badReuse": 0,
+          "ms": 47.316
+        }
+      },
+      "paired": {
+        "n": 0,
+        "base": 0,
+        "auto": 0,
+        "ratio": null,
+        "gain": null,
+        "wins": 0,
+        "setup": 6438.95,
+        "allWithSetup": 41453.017
+      }
+    },
+    "labels": {
+      "learned": false,
+      "verified": 0,
+      "seed": "rejected",
+      "arms": {
+        "always": {
+          "n": 6,
+          "ok": 0,
+          "wrong": 0,
+          "reject": 6,
+          "calls": 6,
+          "reuse": 0,
+          "badReuse": 0,
+          "ms": 33989.878
+        },
+        "zero": {
+          "n": 6,
+          "ok": 0,
+          "wrong": 0,
+          "reject": 6,
+          "calls": 6,
+          "reuse": 0,
+          "badReuse": 0,
+          "ms": 34735.566
+        },
+        "review": {
+          "n": 6,
+          "ok": 6,
+          "wrong": 0,
+          "reject": 0,
+          "calls": 0,
+          "reuse": 6,
+          "badReuse": 0,
+          "ms": 156.162
+        }
+      },
+      "paired": {
+        "n": 0,
+        "base": 0,
+        "auto": 0,
+        "ratio": null,
+        "gain": null,
+        "wins": 0,
+        "setup": 5794.163,
+        "allWithSetup": 40529.729
+      }
+    },
+    "stock": {
+      "learned": true,
+      "verified": 5,
+      "seed": "correct",
+      "arms": {
+        "always": {
+          "n": 6,
+          "ok": 6,
+          "wrong": 0,
+          "reject": 0,
+          "calls": 6,
+          "reuse": 0,
+          "badReuse": 0,
+          "ms": 39946.095
+        },
+        "zero": {
+          "n": 6,
+          "ok": 6,
+          "wrong": 0,
+          "reject": 0,
+          "calls": 0,
+          "reuse": 6,
+          "badReuse": 0,
+          "ms": 40.903
+        },
+        "review": {
+          "n": 6,
+          "ok": 6,
+          "wrong": 0,
+          "reject": 0,
+          "calls": 0,
+          "reuse": 6,
+          "badReuse": 0,
+          "ms": 46.413
+        }
+      },
+      "paired": {
+        "n": 6,
+        "base": 39946.095,
+        "auto": 40.903,
+        "ratio": 976.6055,
+        "gain": 99.8976,
+        "wins": 6,
+        "setup": 6717.224,
+        "allWithSetup": 6758.127
+      }
+    },
+    "alarm": {
+      "learned": false,
+      "verified": 0,
+      "seed": "rejected",
+      "arms": {
+        "always": {
+          "n": 6,
+          "ok": 0,
+          "wrong": 0,
+          "reject": 6,
+          "calls": 6,
+          "reuse": 0,
+          "badReuse": 0,
+          "ms": 46862.349
+        },
+        "zero": {
+          "n": 6,
+          "ok": 0,
+          "wrong": 0,
+          "reject": 6,
+          "calls": 6,
+          "reuse": 0,
+          "badReuse": 0,
+          "ms": 47081.276
+        },
+        "review": {
+          "n": 6,
+          "ok": 6,
+          "wrong": 0,
+          "reject": 0,
+          "calls": 0,
+          "reuse": 6,
+          "badReuse": 0,
+          "ms": 44.275
+        }
+      },
+      "paired": {
+        "n": 0,
+        "base": 0,
+        "auto": 0,
+        "ratio": null,
+        "gain": null,
+        "wins": 0,
+        "setup": 7825.402,
+        "allWithSetup": 54906.678
+      }
+    }
+  },
+  "overall": {
+    "always": {
+      "n": 24,
+      "ok": 6,
+      "wrong": 0,
+      "reject": 18,
+      "calls": 24,
+      "reuse": 0,
+      "badReuse": 0,
+      "ms": 155984.509
+    },
+    "zero": {
+      "n": 24,
+      "ok": 6,
+      "wrong": 0,
+      "reject": 18,
+      "calls": 18,
+      "reuse": 6,
+      "badReuse": 0,
+      "ms": 116871.812
+    },
+    "review": {
+      "n": 24,
+      "ok": 24,
+      "wrong": 0,
+      "reject": 0,
+      "calls": 0,
+      "reuse": 24,
+      "badReuse": 0,
+      "ms": 294.166
+    }
+  },
+  "vs": {
+    "zero": {
+      "n": 6,
+      "base": 39946.095,
+      "auto": 40.903,
+      "ratio": 976.6055,
+      "gain": 99.8976,
+      "wins": 6,
+      "setup": 26775.739,
+      "allWithSetup": 143647.551
+    },
+    "review": {
+      "n": 6,
+      "base": 39946.095,
+      "auto": 46.413,
+      "ratio": 860.6661,
+      "gain": 99.8838,
+      "wins": 6,
+      "setup": 52.097,
+      "allWithSetup": 346.263
+    }
+  },
+  "pass": false
+}
