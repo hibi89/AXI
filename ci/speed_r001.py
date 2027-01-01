@@ -1,4 +1,4 @@
-"""SPEED-01 R002. Hosted CPU test of real AXI modules plus pinned settlement fixtures."""
+"""SPEED-01 R003. Hosted CPU test of real AXI modules plus pinned settlement fixtures."""
 import sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
@@ -16,7 +16,7 @@ from speed_index import Index,symbols,prepare,Selector
 from mission_scope import snapshot,layout
 from collections import Counter
 
-MODES=("base","full","H","J","serial","M")
+MODES=("base","mru","keepH","keepM","M")
 NAMES=tuple(n+".py" for n in "arms assets backend bench evaluate expression lesson_bridge paired preview repair task".split())
 
 def emit(**row):
@@ -45,7 +45,7 @@ def mission(root,pool,tmp,names):
     for p in "AB":
         folder=root/p
         code=PROJECTS[p][0]
-        idx=Index(root,names,pool,"M")
+        idx=Index(root,names,pool,"keepM")
         # Put both programs in a real sequence before asking the plan for this target.
         target=p+"/"+code
         seq=[target,*names[:8]]
@@ -91,7 +91,7 @@ def reject(fn):
 def faults(root,names,pool):
     path=root/"temp.py"
     path.write_bytes(b"def abc(): return 1\n")
-    idx=Index(root,["temp.py",*names],pool,"M")
+    idx=Index(root,["temp.py",*names],pool,"keepM")
     assert idx.lookup("temp.py")[0][0]=="abc"
     path.write_bytes(b"def xyz(): return 1\n")
     assert idx.lookup("temp.py")[0][0]=="xyz"
@@ -117,7 +117,7 @@ def faults(root,names,pool):
     emit(case="faults",checks=9,missed=0)
 
 def schedule(kind,names,t):
-    rand=random.Random(91000+t)
+    rand=random.Random(101000+t)
     a=list(names)
     rand.shuffle(a)
     order=a[:[7,9,11][t%3]]
@@ -138,7 +138,7 @@ def bench(root,names,pool):
         for kind in ("repeat","noise","switch","random"):
             seq=schedule(kind,names,t)
             rows={}
-            for m in MODES[t%6:]+MODES[:t%6]:
+            for m in MODES[t%5:]+MODES[:t%5]:
                 start=clock()
                 idx=Index(root,names,pool,m)
                 latency=[]
@@ -146,14 +146,17 @@ def bench(root,names,pool):
                     tick=clock()
                     value=idx.lookup(name,last=step==len(seq)-1)
                     assert value==expected[name],(m,name)
+                    assert len(idx.cache)<=4
                     latency.append(clock()-tick)
                 idx.close()
                 elapsed=clock()-start
                 stats,sel=idx.stats,idx.sel
+                if m in ("keepH","keepM","mru"):
+                    assert not stats["sent"] and not stats["use"]
                 assert stats["cache"]+stats["use"]+sel.misses==160
                 rows[m]=[round(elapsed/1000),round(latency[0]/1000),round(sorted(latency)[151]/1000),
                          round(stats["read_ns"]/1000),round(sel.miss_ns/1000),round(sel.analysis/1000),
-                         stats["bytes"],stats["sent"],stats["use"],sel.misses,dict(sel.calls)]
+                         stats["bytes"],stats["sent"],stats["use"],sel.misses,dict(sel.calls),stats["decisions"],stats["bypass"]]
             emit(case=kind,trial=t,rows=rows)
 
 def selection():
@@ -197,7 +200,7 @@ def main():
             faults(root,names,pool)
             mission(root,pool,tmp,names)
             bench(root,names,pool)
-    emit(case="complete",requests=115200,wrong=0)
+    emit(case="complete",requests=96000,wrong=0)
 
 if __name__=="__main__":
     main()

@@ -155,6 +155,9 @@ class Index:
         self.root=root
         self.allowed=frozenset(allowed)
         self.pool=pool
+        self.retain=mode in ("keepH","keepM","mru")
+        self.eviction=mode
+        mode={"keepH":"H","keepM":"M","mru":"base"}.get(mode,mode)
         self.full=mode=="full"
         self.paired=mode!="serial"
         self.sel=Selector("base" if self.full else "M" if mode=="serial" else mode)
@@ -197,7 +200,7 @@ class Index:
         cached=entry is not None and entry[0]==pin
         ready=prior is not None and prior[0]==pin
         # Submit only when the foreground has independent CPU work to overlap.
-        if (not last and forecast in self.allowed and forecast!=name and forecast not in self.cache
+        if (not self.retain and not last and forecast in self.allowed and forecast!=name and forecast not in self.cache
                 and (not self.paired or not (ready or cached))):
             self.work=self.pool.submit(prepare,self.root,forecast)
             self.stats["sent"]+=1
@@ -219,7 +222,22 @@ class Index:
         if actual!=pin or again!=text:
             raise ValueError("file changed during indexing")
         if not self.full:
+            if len(self.cache)==4:
+                if self.eviction=="mru":
+                    self.cache.popitem(last=True)
+                elif self.retain and self.sel.p:
+                    # Forecast only from previously observed keys. The new analysis
+                    # may be returned without retaining it when it is farthest away.
+                    cycle=self.sel.x[-self.sel.p:]
+                    def distance(k):
+                        return cycle.index(k) if k in cycle else len(cycle)
+                    victim=max([*self.cache,name],key=distance)
+                    self.stats["decisions"]+=1
+                    if victim==name:
+                        self.stats["bypass"]+=1
+                        return value
+                    del self.cache[victim]
+                else:
+                    self.cache.popitem(last=False)
             self.cache[name]=(pin,value)
-        if len(self.cache)>4:
-            self.cache.popitem(last=False)
         return value
