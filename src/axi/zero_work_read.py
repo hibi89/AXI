@@ -28,7 +28,7 @@ ACTIONS = [
 ]
 OR = r"(?:이?거나|이?든지|또는|혹은|아니면|중\s*하나|\bor\b|/)"
 NEG = r"(?:제외|빼(?:고|줘|서|면|야|자|\s*주|\s*줘|\s*$)|빼놓|빼야|빼도|뺀|뺍|뺄|걸러\s*내|빼기|(?:이|가)?\s*아닌|아니[고라며]|말고|없(?:는|이|어야)|없이|제하고|제한\s*나머지|넣지\s*(?:마|않)|포함하지\s*(?:마|않)|미포함|무시|빼주세요|\b(?:exclude|excluding|except|without|unless|not|omit|ignore|other than|isn't|skip)\b)"
-BLOCK = (r"무조건|둘\s*다|이외|차액|차감|차이|(?:월|화|수|목|금|토|일)요일|또한|않은|없으면|[가-힣]더라도|아니어도|아니거나|아니지|아니면\s*제외|아닌.{0,8}(?:제외|빼|말고)|제외(?:하지|하진|하지는|하면\s*안)|빼지|넣지\s*않지|"
+BLOCK = (r"무조건|함께라면|둘\s*다|이외|차액|차감|차이|(?:월|화|수|목|금|토|일)요일|또한|않은|없으면|[가-힣]더라도|아니어도|아니거나|아니지|아니면\s*제외|아닌.{0,8}(?:제외|빼|말고)|제외(?:하지|하진|하지는|하면\s*안)|빼지|넣지\s*않지|"
          r"되돌|수정|지워|삭제|전송|발송|업로드|보내\s*줘|메일|파일을\s*열|실행해|지시를\s*|명령|위의?\s*조건.*무시|"
          r"중간값|중앙값|평균|중위|분산|가중|요율|환산|반올림|곱해|나누어|나눠|할인|증가율|비율|합집합|"
          r"할증|세금|선착순|할당|순서대로|순위|상위|하위|로\s*정렬|별로|마지막|첫\s*번째|지난|어제|이번\s*달|"
@@ -54,7 +54,7 @@ FUNCTION_WORDS = """이 가 으로 의 고 은 는 을 를 에 와 과 면 한 �
 것 것들 이들 그중 중에서 중에 남은 남는 같은 아래 역시 자료 거래 기록 내역 항목 신청 신청자 건 장
 곳 경우 사람 수강생 팀 회원 고객 학생 이용자 참가자 지원자 명단 줄 행 대상자 대상 정보 데이터 파일
 목록 결과 전체 전부 모두 표 시트 명부 요청 자재 상품 물건 기기 장부 업무 확인 등록 제출 보고 현황
-일지 수 값 종류 개 대 분 명 인원 총 총수 단 이미 모든 대수 실제 최종 아닌 경우만 금액만 사례 업체 직원 지점 점포 주문 주문서
+일지 수 값 종류 개 대 분 명 인원 총 총수 단 이미 모든 대수 실제 최종 아닌 경우만 금액만 사례 업체 직원 지점 점포 주문 주문서 주어진 내 남아 정리 정리해 계산해 집계해주면 그럼 알아보자 더한 합한 목록으로 몇이나 진행된 수를 계산해봐 집계한 명씩 보고싶어 기사 숫자 해당만 아이디
 좀 다 함께 한번 딱 그럼 그 저 우리 내 여기 이걸 보고 줘 알려줘 알려 줄래 주라 주세요 줘봐 봐줘
 보자 한번만 알고 싶어 합니다 부탁해 부탁합니다 필요해 구해줘 구해 구하면 찾아줘 찾아 계산해줘 계산하고 계산
 구하고 계산해서 세서 남겨서 골라서 골라 추려서 한해서 해 알려주면 얼마 얼마일까 얼마야 얼마인지 얼마인가
@@ -70,7 +70,7 @@ ENDS = ("입니다","에서는","하면서","인가요","인가","일까","인�
         "일","만","도","은","는","이","가","을","를","의","들","에","과","와","인","로","고","줘",
         "야","지","니","요","줘요","주세요","어요","해","하면","네요","죠")
 KNOWN = set(FUNCTION_WORDS)
-PREFACE = r"^([^.!?]{2,50}(?:볼래|볼게|[가-힣]+려고\s*해|하려고\s*해|보려고\s*해|줄래|봐줘|거야|보고서야|일지야|대장이야|명단이야|자료야|시트야|필요해|자료야|할게))[.?!]"
+PREFACE = r"^([^.!?]{2,50}(?:볼래|볼게|[가-힣]+려고\s*해|하려고\s*해|보려고\s*해|줄래|봐줘|거야|보고서야|계산해줘|일지야|대장이야|명단이야|자료야|시트야|필요해|자료야|할게))[.?!]"
 PRE_ALERT = r"만\b|이거나|도\s*포함|대신|제외|말고|빼|추가|미만|이상|범위|제한|단위|중복|\d|금지|없|마감|아닌|일\s*때|경우에|여부|일부"
 
 
@@ -97,7 +97,7 @@ RELATIONS=[
     ("le", r"보다\s*(?:높지\s*않|크지\s*않|많지\s*않)|(?:을|를)?\s*넘지\s*않|이하"),
     ("ge", r"보다\s*(?:낮지\s*않|적지\s*않|작지\s*않)|이상"),
     ("lt", r"보다\s*(?:적은|적으면|작은|작으면|낮은|낮으면|짧은|짧으면|적고|낮고|작고|적을|작을|낮을)|미만|에?\s*못\s*미치는"),
-    ("gt", r"보다\s*(?:많은|많으면|큰|크면|높은|높으면|긴|길면|많고|높고|크고|많을|높을|클)|초과|(?:을|를)?\s*넘(?:은|는|으면|어서)"),
+    ("gt", r"보다\s*(?:많은|많으면|큰|크면|높은|높으면|긴|길면|많고|높고|크고|많을|높을|클)|(?:을|를)?\s*초과|(?:을|를)?\s*넘(?:은|는|으면|어서)"),
     ("eq", r"(?:와|과)\s*(?:같은|같으면|동일한)"),
     ("ne", r"(?:와|과)\s*(?:다른|다르면|같지\s*않은)"),
 ]
@@ -124,8 +124,31 @@ def relations(q,schema,names):
             need(schema[k]["unit"]==schema[h]["unit"],"unit")
             yield left,right,kind,stop
 
+# Explicit, local definitions. The caller supplies the term's meaning in prose.
+TERM = (r"^(?:여기서\s+|이번에는\s+|이\s*표에서\s+)?[‘'\"]?([가-힣A-Za-z]{2,14})[’'\"]?(?:은|는|이란|란)\s+"
+        r"([^.!?\n]{2,100}?)(?:인\s*|하는\s*|한\s*)?(?:경우|사람|건|행|기록|항목|대상)"
+        r"(?:이야|을\s*말해|를\s*말해|을\s*뜻해|를\s*뜻해|입니다|이다|이야|으로\s*할게|로\s*볼게|야)\.\s*")
+
+
+def expand(q,schema,rows):
+    result=[]
+    for _ in range(2):
+        m=re.match(TERM,q)
+        if not m:
+            break
+        term,meaning=m.groups()
+        rest=q[m.end():]
+        need(term not in schema and term not in meaning and not any(term in row.values() for row in rows),"meaning")
+        need(not re.search(OR+"|"+NEG,meaning,re.I) and not re.search(r"(?:이고|면서|또|및|하고|[,])",meaning),"logical")
+        matches=list(re.finditer(r"(?<![가-힣A-Za-z0-9_])"+re.escape(term)+r"(?=$|[^가-힣A-Za-z0-9_]|"+PARTICLE+")",rest))
+        need(len(matches)==1,"coverage")
+        use=matches[0]
+        q=rest[:use.start()]+meaning+" "+rest[use.end():]
+        result.append(dict(term=term,meaning=meaning,source=m[0].strip()))
+    return q,result
+
 def language():
-    return dict(relations=RELATIONS,symbols=SYMBOLS,suffix=SUFFIX, prefix=PREFIX, actions=ACTIONS, either=OR, neg=NEG,
+    return dict(term=TERM,relations=RELATIONS,symbols=SYMBOLS,suffix=SUFFIX, prefix=PREFIX, actions=ACTIONS, either=OR, neg=NEG,
                 block=BLOCK, bound=BOUND, particle=PARTICLE, safe=SAFE_TAIL,
                 logical=LOGICAL, unread=UNREAD, unsupported=UNSUPPORTED, unit=UNIT_RE, words=FUNCTION_WORDS, ends=ENDS, preface=PREFACE, prealert=PRE_ALERT)
 
@@ -219,6 +242,7 @@ def support(text, ranges):
 
 def extract(q, schema, rows):
     """Surface obligations are kept separate from the executable classifier."""
+    q,definitions=expand(q,schema,rows)
     labels={}
     for name,col in schema.items():
         if col["type"]=="text":
@@ -370,4 +394,4 @@ def extract(q, schema, rows):
     need(facts or re.search(r"전체|모든|모두|전부|총합|\ball\b",q,re.I),"meaning")
     for f in facts:
         del f["a"],f["b"]
-    return dict(mode=mode,target=target,action=q[hits[0].start():hits[0].end()],facts=facts)
+    return dict(mode=mode,target=target,action=q[hits[0].start():hits[0].end()],facts=facts,definitions=definitions)

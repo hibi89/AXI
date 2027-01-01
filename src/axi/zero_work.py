@@ -118,6 +118,8 @@ def explain(result):
     out=[(g["target"]+" "+("목록" if g["mode"]=="list" and g["target"] else TITLES[g["mode"]])).strip()+" · "+(text or "없음")+unit,
          f"전체 {result['rows']}행 중 {len(result['selected'])}행 선택",
          "행 번호 · "+(", ".join(map(str,result["selected"])) or "없음"),"","원문에서 확인한 조건"]
+    for d in g["definitions"]:
+        out.append("  "+d["term"]+" · "+d["meaning"])
     for r in g["facts"]:
         out.append("  "+LINKS[r["group"]]+" · "+r["field"]+" "+OPS[r["op"]]+" "+str(r["value"])+"  ←  "+r["source"]+" "+r.get("negative_source",""))
     out+=["",f"가상 기록 {audit['checks']}개 검산 · 분류 규칙 {audit['refinements']}회 보완"]
@@ -151,7 +153,7 @@ def main(argv=None):
         model=None
         if args.model:
             from .model import Ollama
-            model=Ollama(args.model,limit=1,timeout=100)
+            model=Ollama(args.model,limit=3,timeout=100)
         if args.draft is not None:
             need(len(args.draft)<10000,"candidate")
         draft=parse(args.draft) if args.draft is not None else None

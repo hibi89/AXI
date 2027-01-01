@@ -1,4 +1,4 @@
-name: AXI speed R052G
+name: AXI speed R052H
 on:
   push:
     branches: [research/axi-speed]
@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04]
+        os: [ubuntu-24.04, windows-2022]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 25
     steps:
@@ -24,6 +24,9 @@ jobs:
       - name: Refute prior live model drafts with synthetic rows and reproduce certificates
         run: python -I -B -X utf8 ci/zero_work_pilot.py
       - name: Inspect missing conditions, incorrect targets and false acceptances
-        run: python -I -B -X utf8 ci/zero_work_coverage.py
+        run: python -I -B -X utf8 ci/zero_work_coverage.py --strict
       - name: Try named notes and changing thresholds without a fixed task format
         run: python -I -B -X utf8 ci/zero_work_details.py
+      - name: Inspect input safety, independent condition discovery, program, proofs and reuse
+        if: always()
+        run: python -I -B -X utf8 ci/zero_work_tests.py
