@@ -117,7 +117,8 @@ async function main(){
   const chosen="녹음 → 편집 → 검토 → 전달";
   const orderFile=path.join(downloads,"order-checked.json");
   for(const [i,want] of [chosen,"3가지가 가능합니다","모든 조건을 지킬 수 없어요"].entries()){
-    await page('document.getElementById("wExtra").children['+(i+5)+'].click()');
+    await page(i===0?'document.getElementById("wDirect").children[0].click()':
+      'document.getElementById("wMore").open=true;document.getElementById("wExtra").children['+(i+4)+'].click()');
     assert.equal(await field("wAmount"),want,"order "+i+" "+await field("wWhy"));
     assert.equal(await field("wRecordTable","hidden"),true);
     assert.equal(await field("wSave","hidden"),i!==0);
@@ -163,6 +164,47 @@ async function main(){
   await choose(forged,"#wUpload");
   await until(()=>page('document.getElementById("wLoad").textContent.includes("손상")'),"order rejection");
   assert.equal(await field("wAmount"),chosen);
+  const matchFile=path.join(downloads,"AX-ZERO-match.json");
+  await page('document.getElementById("wDirect").children[1].click()');
+  assert.equal(await field("wAmount"),"3쌍 모두 확인",await field("wWhy"));
+  assert.match(await field("wGroups"),/단비조명솔음향이든진행/);
+  assert.match(await field("wEvidence"),/반례.*어긋납니다/);
+  assert.equal(await field("wRecordTable","hidden"),true);
+  await click("wSave");
+  await until(()=>fs.existsSync(matchFile)&&fs.statSync(matchFile).size>10,"save matching");
+  const matched=JSON.parse(fs.readFileSync(matchFile,"utf8"));
+  assert.equal(matched.result.audit.graph.size,1);
+  assert.equal(matched.result.audit.decision,"refuted");
+  await page('document.getElementById("wPath").open=true');
+  for(const w of widths)await dimensions(w);
+  if(process.argv.includes("--capture")){
+    const shot=await command("Page.captureScreenshot",{format:"png",captureBeyondViewport:true});
+    fs.writeFileSync(path.join(dir,"browser-match.png"),Buffer.from(shot.data,"base64"));
+  }
+  await page('document.getElementById("wMore").open=true; document.getElementById("wExtra").children[7].click()');
+  assert.equal(await field("wAmount"),"2가지가 가능합니다");
+  assert.equal(await field("wSave","hidden"),true);
+  await page('document.querySelectorAll("#wEvidence .w-options button")[1].click()');
+  assert.equal(await field("wBadge"),"일대일 검산 완료",await field("wNotice"));
+  const selected=await field("wGroups");
+  await click("wUndo");
+  await page('document.querySelectorAll("#wEvidence .w-options button")[0].click()');
+  assert.equal(await field("wBadge"),"일대일 검산 완료");
+  assert.notEqual(await field("wGroups"),selected);
+  await click("wUndo");
+  await page('document.getElementById("wExtra").children[8].click()');
+  assert.equal(await field("wAmount"),"가능한 배정이 없습니다");
+  assert.match(await field("wEvidence"),/A, B, C.*3개.*X, Y.*2개/);
+  for(const w of widths)await dimensions(w);
+  await choose(matchFile,"#wUpload");
+  await until(()=>page('document.getElementById("wLoad").textContent.includes("대조")'),"match restore");
+  assert.equal(await field("wAmount"),"3쌍 모두 확인");
+  matched.result.audit.graph.size=0;
+  const invalid=path.join(downloads,"invalid-pairs.json");
+  fs.writeFileSync(invalid,JSON.stringify(matched),{flag:"wx"});
+  await choose(invalid,"#wUpload");
+  await until(()=>page('document.getElementById("wLoad").textContent.includes("손상")'),"reject invalid pairs");
+  assert.equal(await field("wAmount"),"3쌍 모두 확인");
   await click("wClear");
   await page('document.getElementById("wQuestion").value="방문이 3회 이상인 사람은 누구야? 소라는 방문 2회, 분류 일반. 아라는 방문 4회, 분류 특별."');
   await click("wRun");
@@ -216,7 +258,7 @@ async function main(){
   assert.deepEqual(contacts,[]);
   assert.deepEqual(exceptions,[]);
   console.log(JSON.stringify({widths:[320,390,768,1366],offline:true,networkRequests:contacts.length,
-    workExamples:14,orderRestore:true,orderReject:true,orderAmbiguous:true,orderConflict:true,clarifyUndo:true,workSaved:fs.statSync(workfile).size,workReject:true,oldMode:true,saved:fs.statSync(saved).size,reloaded:true,alteredRejected:true,retainedGood:true}));
+    workExamples:17,matchRestore:true,matchChoices:true,matchReject:true,orderRestore:true,orderReject:true,orderAmbiguous:true,orderConflict:true,clarifyUndo:true,workSaved:fs.statSync(workfile).size,workReject:true,oldMode:true,saved:fs.statSync(saved).size,reloaded:true,alteredRejected:true,retainedGood:true}));
 }
 const guard=setTimeout(()=>{browser.kill();process.exit(2)},60000);
 main().catch(e=>{console.error(e.stack||e);process.exitCode=1}).finally(async()=>{

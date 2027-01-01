@@ -51,12 +51,12 @@ def cli(work):
             opts.append(q)
             content=data
         completed=subprocess.run(base+opts,input=content.encode(),capture_output=True,cwd=work,timeout=30)
-        assert completed.returncode==(3 if i in (5,12,13) else 0),(i,completed.stdout[:260],completed.stderr[:360])
+        assert completed.returncode==(3 if i in (5,12,13,15,16) else 0),(i,completed.stdout[:260],completed.stderr[:360])
         reply=json.loads(completed.stdout)
         assert reply==expected,(i,reply,expected)
         if i!=5:
             assert verify(q,data or None,reply,draft=draft)
-        if i in (5,12,13):
+        if i in (5,12,13,15,16):
             assert "value" not in reply
     classic=subprocess.run(base+["--demo","--lab","--json"],cwd=work,capture_output=True,timeout=30)
     assert classic.returncode==0,classic.stderr[:300]
@@ -118,6 +118,7 @@ def main():
             old.emit("ZIP",body)
             old.emit("HTML",html)
         if args.capture:
+            old.emit("SCREENMATCH",(work/"browser-match.png").read_bytes())
             old.emit("SCREENORDER",(work/"browser-order.png").read_bytes())
             for width in (390,1366):
                 old.emit("SCREEN"+str(width),(work/("browser-"+str(width)+".png")).read_bytes())

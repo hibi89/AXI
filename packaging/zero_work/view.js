@@ -90,6 +90,109 @@
       box.append(make("p","이전 규칙을 충분히 검증할 수 없어 새로 적은 조건으로만 계산했어요."));
     }
   }
+  function choiceButtons(box,r){
+    const a=r.audit;
+    if(a.ask){
+      const options=make("div","","w-options");
+      for(const row of a.ask){
+        const order=r.kind==="order";
+        const last=(order?row.first:row.slot).at(-1),particle=/[가-힣]/.test(last)&&(last.charCodeAt(0)-44032)%28?"이":"가";
+        const clause=order?row.first+particle+" "+row.second+"보다 먼저야.":row.slot+particle+" "+row.item+" 담당"+(row.accept?"이야.":"이 아니야.");
+        const question=$("wQuestion").value.trim();
+        const joined=question+(/[.?!;]$/.test(question)?" ":". ")+clause;
+        const choose=make("button",(order?row.first+" 먼저":row.accept?"연결함":"연결하지 않음")+" · "+fmt(row.remaining)+"가지");
+        choose.type="button";choose.title=clause;
+        choose.disabled=r.facts.length>=18||joined.length>800;
+        choose.onclick=()=>{
+          const previous=state();
+          const fresh=compute({...previous,question:joined});
+          if(!fresh.result.audit||fresh.result.audit.remaining!==row.remaining||
+             !engine.same(fresh.result.items,r.items)||!engine.same(fresh.result.slots,r.slots)||!engine.same(fresh.result.facts.slice(0,-1),r.facts)){
+            $("wNotice").textContent="조건을 추가한 결과가 예상과 달라서 원래 질문을 유지했습니다.";
+            return;
+          }
+          answersAdded.push(previous.question);
+          $("wQuestion").value=joined;
+          buttons.forEach(b=>b.setAttribute("aria-pressed","false"));
+          reset();render(fresh);$("wResult").focus();
+        };
+        options.append(choose);
+      }
+      box.append(options);
+      if([...options.children].some(v=>v.disabled))box.append(make("p","입력 길이나 조건 수가 한도에 이르렀습니다. 문장을 줄인 뒤 다시 시도하세요."));
+    }
+    if(answersAdded.length){
+      const undo=make("button","마지막 조건 취소","subtle");
+      undo.id="wUndo";undo.type="button";
+      undo.onclick=()=>{
+        $("wQuestion").value=answersAdded.pop();
+        calculate();$("wResult").focus();
+      };
+      box.append(make("p","직접 추가한 조건 "+answersAdded.length+"개"),undo);
+    }
+  }
+  function renderMatch(payload){
+    const r=payload.result,a=r.audit,ok=r.status==="SOLVED";
+    const pairs=order=>r.slots.map((name,i)=>name+" → "+order[i]).join(" · ");
+    trace=payload;
+    $("wBody").hidden=false;$("wRecordTable").hidden=true;
+    $("wHero").className=ok?"hero":"hero hold";
+    $("wTitle").textContent=ok?"조건을 만족하는 배정안":"판단 보류";
+    $("wBadge").textContent=ok?"일대일 검산 완료":a.remaining?"조건 부족":"조건 충돌";
+    $("wAmount").className="w-order";
+    $("wAmount").textContent=ok?fmt(r.slots.length)+"쌍 모두 확인":a.remaining?fmt(a.remaining)+"가지가 가능합니다":"가능한 배정이 없습니다";
+    $("wUnit").textContent="";
+    $("wWhy").textContent=fmt(a.checks)+"개 배정안과 연결 가능한 짝을 각각 검산했습니다.";
+    $("wSave").hidden=!ok;$("wCopy").hidden=!ok;$("wQuoted").textContent=r.question;
+    const groups=$("wGroups");
+    groups.replaceChildren();
+    if(ok){
+      groups.append(make("h3",r.roles[0]+" → "+r.roles[1]));
+      for(const k of r.slots){
+        const row=make("div","","record");
+        row.append(make("span",k),make("strong",r.value[k]));groups.append(row);
+      }
+    }
+    const terms=$("wConditions");
+    terms.replaceChildren(make("h3","원문에서 찾은 조건"));
+    r.facts.forEach((f,i)=>{
+      const line=make("div","","w-rule");
+      const phrase=make("span",f.subject+" · "+f.choices.join(" 또는 "));
+      phrase.append(make("small","‘"+f.source+"’"));
+      line.append(make("b",(i+1)+" · "+(f.op==="yes"?"허용":"제외"),f.op==="no"?"w-out":""),phrase);
+      terms.append(line);
+    });
+    const box=$("wEvidence");box.replaceChildren();
+    if(a.decision==="refuted"){
+      const s=a.steps[0];
+      box.append(make("strong","배정 초안에서 반례를 찾았습니다"),
+        make("div",pairs(a.proposal),"w-example"),
+        make("p",s.clause+"번 조건 ‘"+r.facts[s.clause-1].source+"’에 어긋납니다."));
+    }else if(a.decision==="consistent")box.append(make("strong","제안한 배정이 모든 조건과 일치합니다."));
+    else if(a.decision==="invalid")box.append(make("p","비교할 배정에 누락, 중복 또는 이름 오류가 있어 원문으로만 검산했어요."));
+    else if(a.decision==="not_unique")box.append(make("p","제안한 배정도 가능하지만 다른 답도 있어요."));
+    if(a.graph.deficit){
+      const shortage=a.graph.deficit;
+      box.append(make("strong","서로 다른 짝이 부족합니다"),
+        make("p",shortage.slots.join(", ")+" ("+shortage.slots.length+"개)"),
+        make("p","연결 가능한 항목 · "+(shortage.choices.join(", ")||"없음")+" ("+shortage.choices.length+"개)"));
+      for(const j of a.conflict)box.append(make("p","충돌 "+j+" · "+r.facts[j-1].source));
+    }
+    if(a.ask){
+      box.append(make("strong","두 가지 예를 비교해 보세요."));
+      for(const x of a.examples)box.append(make("p",pairs(x),"w-sequence"));
+      const question=a.ask[0];
+      box.append(make("p","‘"+question.slot+"’와 ‘"+question.item+"’을 연결할까요? 실제로 아는 조건만 추가하세요."));
+    }
+    choiceButtons(box,r);
+    $("wTrace").textContent="배정을 좁힌 과정 · 반례 "+a.steps.length+"개";
+    const details=$("wDetail");details.replaceChildren();
+    for(const x of a.steps){
+      details.append(make("p",pairs(x.order),"w-sequence"),
+          make("p",x.clause+"번 조건 위반 · 이 조건까지 적용하면 "+fmt(x.left)+"가지가 남습니다."));
+    }
+    details.append(make("p","각 항목을 한 번만 사용해 짝을 짓는 경우를 따로 세었습니다. 검토용 결과로, 실제 배정하거나 외부로 보내지 않습니다."));
+  }
   function renderOrder(payload){
     const r=payload.result,a=r.audit,ok=r.status==="SOLVED";
     const seq=v=>v.join(" → ");
@@ -130,42 +233,8 @@
       const [m,n]=a.ask;
       box.append(make("p","‘"+m.first+"’, ‘"+n.first+"’ 중 어느 쪽이 먼저인가요?"));
       box.append(make("p","어느 쪽을 골라도 남는 경우가 적도록 두 작업을 골랐습니다. 실제로 아는 조건만 추가하세요."));
-      const options=make("div","","w-options");
-      for(const row of a.ask){
-        const last=row.first.at(-1),particle=/[가-힣]/.test(last)&&(last.charCodeAt(0)-44032)%28?"이":"가";
-        const clause=row.first+particle+" "+row.second+"보다 먼저야.";
-        const question=$("wQuestion").value.trim();
-        const joined=question+(/[.?!;]$/.test(question)?" ":". ")+clause;
-        const choose=make("button",row.first+" 먼저 · "+fmt(row.remaining)+"가지");
-        choose.type="button";choose.title=clause;
-        choose.disabled=r.facts.length>=18||joined.length>800;
-        choose.onclick=()=>{
-          const previous=state();
-          const fresh=compute({...previous,question:joined});
-          if(!fresh.result.audit||fresh.result.audit.remaining!==row.remaining||
-             !engine.same(fresh.result.items,r.items)||!engine.same(fresh.result.facts.slice(0,-1),r.facts)){
-            $("wNotice").textContent="조건을 추가한 결과가 예상과 달라서 원래 질문을 유지했습니다.";
-            return;
-          }
-          answersAdded.push(previous.question);
-          $("wQuestion").value=joined;
-          buttons.forEach(b=>b.setAttribute("aria-pressed","false"));
-          reset();render(fresh);$("wResult").focus();
-        };
-        options.append(choose);
-      }
-      box.append(options);
-      if([...options.children].some(v=>v.disabled))box.append(make("p","입력 길이나 조건 수가 한도에 이르렀습니다. 문장을 줄인 뒤 다시 시도하세요."));
     }
-    if(answersAdded.length){
-      const undo=make("button","마지막 조건 취소","subtle");
-      undo.id="wUndo";undo.type="button";
-      undo.onclick=()=>{
-        $("wQuestion").value=answersAdded.pop();
-        calculate();$("wResult").focus();
-      };
-      box.append(make("p","직접 추가한 조건 "+answersAdded.length+"개"),undo);
-    }
+    choiceButtons(box,r);
     if(!a.remaining){
       box.append(make("strong","함께 지킬 수 없는 조건"));
       for(const j of a.conflict)box.append(make("p",j+". "+r.facts[j-1].source));
@@ -180,6 +249,7 @@
     details.append(make("p","마지막으로 처음의 "+fmt(a.checks)+"가지 순서를 모든 조건에 다시 대조했습니다. 실제 작업은 실행하지 않습니다."));
   }
   function render(payload){
+    if(payload.result.kind==="match")return renderMatch(payload);
     if(payload.result.kind==="order")return renderOrder(payload);
     const {result}=payload,g=result.guide,a=result.audit,schema=result.schema;
     trace=payload;filter=false;
@@ -244,6 +314,11 @@
       const proposal=replay(s.question);
       if(!proposal||s.previous)throw Error("replay");
       draft=proposal.draft;
+    }else if(engine.isMatch(s.question,s.records)){
+      if(s.previous.trim()){
+        try{draft=engine.matchProposal(s.previous)}
+        catch(_){return {result:{status:"HOLD",message:data.matching.reasons.candidate}};}
+      }
     }else if(engine.isOrder(s.question,s.records)){
       if(s.previous.trim())draft={order:s.previous.replaceAll("→",",").split(",").map(v=>v.trim())};
     }else if(s.previous.trim()){
@@ -258,7 +333,7 @@
     reset();
     try {
       const answer=compute(state());
-      if(answer.result.status==="SOLVED"||answer.result.kind==="order"&&answer.result.audit)render(answer);
+      if(answer.result.status==="SOLVED"||["order","match"].includes(answer.result.kind)&&answer.result.audit)render(answer);
       else reset(answer.result.message);
     }catch(_){reset("계산을 검증할 수 없습니다. 입력을 확인하세요.")}
     if(focus&&matchMedia("(max-width:830px)").matches)$("wResult").focus();
@@ -268,7 +343,7 @@
     $("wQuestion").value=input.question;$("wData").value=input.records;
     $("wPrevious").value=input.previous;
     $("wPrior").open=!!input.previous;chooseSource(input.trial);
-    $("wMore").open=samples.slice(6).some(s=>s.question===input.question);
+    $("wMore").open=samples.some((s,i)=>i>=6&&![11,14].includes(i)&&s.question===input.question);
     buttons.forEach((b,i)=>b.setAttribute("aria-pressed",String(samples[i].question===input.question&&samples[i].records===input.records)));
   }
   function sample(i){
@@ -280,7 +355,7 @@
     const b=make("button",x.title);
     b.type="button";b.onclick=()=>sample(i);
     buttons.push(b);
-    $(i<6?"wExamples":"wExtra").append(b);
+    $(i<6?"wExamples":[11,14].includes(i)?"wDirect":"wExtra").append(b);
   });
   $("wRun").onclick=()=>calculate(true);
   $("wClear").onclick=()=>{put({question:"",records:"",previous:"",trial:false});reset();$("wQuestion").focus()};
@@ -301,7 +376,7 @@
     const payload={version:data.version,input:state(),result:trace.result};
     const body=JSON.stringify(payload,null,2);
     const url=URL.createObjectURL(new Blob([body],{type:"application/json"}));
-    const a=document.createElement("a");a.href=url;a.download=trace.result.kind==="order"?"AX-ZERO-order.json":"AX-ZERO-work.json";document.body.append(a);
+    const a=document.createElement("a");a.href=url;a.download=trace.result.kind==="order"?"AX-ZERO-order.json":trace.result.kind==="match"?"AX-ZERO-match.json":"AX-ZERO-work.json";document.body.append(a);
     a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
     $("wNotice").textContent="검증서에 자료가 함께 저장됩니다. 공유하기 전에 내용을 확인하세요.";
   };
@@ -332,7 +407,7 @@
     if(!trace||trace.result.status!=="SOLVED")return;
     const r=trace.result;
     const suffix=r.guide?.plan?.op==="group"?"":$("wUnit").textContent;
-    const lines=r.kind==="order"?[r.question,"순서 · "+r.value.join(" → "),"검산 · "+r.audit.checks+"개 중 1개",...r.facts.map(f=>f.source)]:[r.question,$("wTitle").textContent+" · "+fmt(r.value)+suffix,
+    const lines=r.kind==="match"?[r.question,...r.slots.map(k=>k+" → "+r.value[k]),"검산 · "+r.audit.checks+"개 중 1개",...r.facts.map(f=>f.source)]:r.kind==="order"?[r.question,"순서 · "+r.value.join(" → "),"검산 · "+r.audit.checks+"개 중 1개",...r.facts.map(f=>f.source)]:[r.question,$("wTitle").textContent+" · "+fmt(r.value)+suffix,
       "선택한 행 · "+fmt(r.selected),...r.guide.facts.map(f=>data.links[f.group]+" · "+formatFact(f,r))];
     const update=revision;
     try{
