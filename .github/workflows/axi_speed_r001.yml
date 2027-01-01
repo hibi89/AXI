@@ -1,4 +1,4 @@
-name: AXI speed R066A
+name: AXI speed R066B
 on:
   push:
     branches: [research/axi-speed]
@@ -13,7 +13,7 @@ jobs:
       matrix:
         os: [ubuntu-24.04]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 35
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -21,5 +21,7 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.11'
-      - name: Elicit the first natural request for each previously unused task brief
-        run: python -I -B -X utf8 ci/author_r066.py
+      - name: Check original 1.6 ZIP and HTML URLs without using credentials
+        run: python -I -B -X utf8 ci/zero_work_delivery16.py
+      - name: Obtain proposals for 24 new record jobs and 8 ambiguous or unsafe tasks on CPU
+        run: python -I -B -X utf8 ci/speed_r066.py
