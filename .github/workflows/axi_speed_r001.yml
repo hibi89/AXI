@@ -1,4 +1,4 @@
-name: AXI speed R068H
+name: AXI speed R068I
 on:
   push:
     branches: [research/axi-speed]
@@ -30,4 +30,5 @@ jobs:
         if: always()
         run: python -I -B -X utf8 ci/zero_policy_random.py
       - name: Challenge inferred conditions with exceptions, action requests, uncertainty and converse errors
+        if: always()
         run: python -I -B -X utf8 ci/zero_policy_scope.py --strict
