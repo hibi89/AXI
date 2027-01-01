@@ -11,7 +11,7 @@ from axi.zero_work import TITLES,VERSION,OPS,LINKS
 from axi.zero_work_schema import REASONS
 from axi.zero_work_read import language
 
-FILES=("zero_work","zero_work_model","zero_work_schema","zero_work_read","zero_work_learn","zero_work_plan","zero_work_batch")
+FILES=("zero_work","zero_work_model","zero_work_schema","zero_work_read","zero_work_learn","zero_work_plan","zero_work_batch","zero_work_prose")
 WEB=Path(__file__).parent/"zero_work"
 VERSION_NAME="1.4"
 

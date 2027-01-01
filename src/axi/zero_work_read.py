@@ -2,12 +2,13 @@
 import re
 from .zero_work_schema import MAX_VALUE, UNIT_RE, need, Hold
 from .zero_work_plan import prepare,validate,syntax
+from .zero_work_prose import plain,style
 
 # These are word-level meanings. No industry, schema, full question or expected answer.
 SUFFIX = [
     ("le", r"을?\s*넘지\s*않|를?\s*초과하지\s*않|보다\s*크지\s*않|이하|까지|이내|or\s+(?:less|fewer|lower)\b"),
     ("ge", r"에?\s*못\s*미치지\s*않|보다\s*작지\s*않|이상|부터|or\s+(?:more|higher|greater)\b"),
-    ("gt", r"초과|(?:을|를|이|가)?\s*넘(?:는|은|었|어|을|으|긴|기|으면서)|보다\s*(?:큰|많|높|긴|길|오래|크|넘)|보다\s*더\s*(?:많|높|큰|긴)"),
+    ("gt", r"(?:을|를)?\s*초과(?:하는|한|하며|하고|하면|해서)?|(?:을|를|이|가)?\s*넘(?:는|은|었|어|을|으|긴|기|으면서)|보다\s*(?:큰|많|높|긴|길|오래|크|넘)|보다\s*더\s*(?:많|높|큰|긴)"),
     ("lt", r"미만|(?:이|가)?\s*(?:안\s*되|안\s*된|안\s*돼|안\s*되는|되지\s*않)|에?\s*못\s*미치|보다\s*(?:작|적|낮|짧)"),
     ("eq", r"인|일\s*(?:때|경우)|(?:이|하)?고|이며|이면|와\s*같|과\s*같|만(?:인|$|\s)|로\s*같|짜리|에\s*해당"),
 ]
@@ -22,14 +23,14 @@ PREFIX = [
 ACTIONS = [
     ("distinct", r"중복\s*(?:없이|제거|빼|되더라도|을\s*빼|을\s*제외|[은을]?[\s]*한\s*번)|(?:겹쳐도|같아도|같은).{0,12}한\s*번(?:씩)?(?:만)?|한\s*번씩만|서로\s*다른|고유(?:한|의)?|한\s*명으로|\b(?:unique|distinct)\b"),
     ("median", r"중앙값|중간값|중위수|\bmedian\b"),
-    ("sum", r"합계|합해|총액|총합|합산|전부\s*더|모두\s*더|다\s*더|더해|더하|더한|합쳐|합치|합하면|합한|합을|합이|합은|모아\s*줘|\b(?:sum|total|add up|combined)\b"),
+    ("sum", r"합계|합해|총인원|총인수|총시간|총량|총비용|총액|총합|합산|전부\s*더|모두\s*더|다\s*더|더해|더하|더한|합쳐|합치|합하면|합한|합을|합이|합은|모아\s*줘|\b(?:sum|total|add up|combined)\b"),
     ("min", r"최솟값|최소값|가장\s*(?:낮|작|적|짧|싼)|제일\s*(?:낮|작|적|짧|싼)|최저(?:액|가|점|치)?|\b(?:minimum|lowest|smallest|least expensive)\b"),
     ("max", r"최댓값|최대값|가장\s*(?:높|크|큰|많|긴|비싼)|제일\s*(?:높|큰|많|긴|비싼)|최고(?:액|가|점|치)?|\b(?:maximum|highest|largest|greatest)\b"),
-    ("count", r"몇\s*(?:군데|건|명|개|곳|줄|행|팀|대|번|사람|팀|장|가지|마리|점포|종|통|가구)|개수|건수|인원|갯수|몇인가|몇이|몇일까|(?:신청|항목|요청|건|행|사람|대상|회원|업체|고객|업무|기록|참여자|수강생|주문|상품|작품|팀|등록|대상자|경우의|상품의|주문의|사람의|기록의)\s*수(?:[가를는도]|\s|$)|세어|세줘|세\s*줘|세면|세자|세고|세어줘|카운트|\b(?:count|how many|number of)\b"),
+    ("count", r"몇\s*(?:군데|건|명|개|곳|줄|행|팀|대|번|사람|팀|장|가지|마리|점포|종|통|가구)|개수|건수|(?<!총)인원|갯수|몇인가|몇이|몇일까|(?:신청|항목|요청|건|행|사람|대상|회원|업체|고객|업무|기록|참여자|수강생|주문|상품|작품|팀|등록|대상자|경우의|상품의|주문의|사람의|기록의)\s*수(?:[가를는도]|\s|$)|세어|세줘|세\s*줘|세면|세자|세고|세어줘|카운트|\b(?:count|how many|number of)\b"),
     ("list", r"목록|나열|추려|추리|걸러|뽑아|보여\s*줘|골라\s*줘|누구|誰|\b(?:list|show|which|select)\b"),
 ]
 OR = r"(?:이?거나|이?든지|또는|혹은|아니면|(?<![가-힣a-zA-Z])(?:이)?나(?=\s)|중\s*하나|\bor\b|/)"
-NEG = r"(?:세지\s*마|제외|빼(?:고|줘|서|면|야|자|\s*주|\s*줘|\s*$)|빼놓|빼야|빼도|뺀|뺍|뺄|걸러\s*내|빼기|(?:이|가)?\s*아닌|아니[고라며]|말고|없(?:는|이|어야)|없이|제하고|제한\s*나머지|넣지\s*(?:마|않)|포함하지\s*(?:마|않)|미포함|무시|빼주세요|\b(?:exclude|excluding|except|without|unless|not|omit|ignore|other than|isn't|skip)\b)"
+NEG = r"(?:배제|세지\s*마|제외|빼(?:고|줘|서|면|야|자|\s*주|\s*줘|\s*$)|빼놓|빼야|빼도|뺀|뺍|뺄|걸러\s*내|빼기|(?:이|가)?\s*아닌|아니[고라며]|말고|없(?:는|이|어야)|없이|제하고|제한\s*나머지|넣지\s*(?:마|않)|포함하지\s*(?:마|않)|미포함|무시|빼주세요|\b(?:exclude|excluding|except|without|unless|not|omit|ignore|other than|isn't|skip)\b)"
 BLOCK = (r"무조건|함께라면|둘\s*다|이외|차액|차감|차이|(?:월|화|수|목|금|토|일)요일|또한|않은|없으면|[가-힣]더라도|아니어도|아니거나|아니지|아니면\s*제외|아닌.{0,8}(?:제외|빼|말고)|제외(?:하지|하진|하지는|하면\s*안)|빼지|넣지\s*않지|"
          r"되돌|수정|지워|삭제|전송|발송|업로드|보내\s*줘|메일|파일을\s*열|실행해|지시를\s*|명령|위의?\s*조건.*무시|"
          r"평균|중위(?!수)|분산|가중|요율|환산|반올림|곱해|나누어|나눠|할인|증가율|비율|합집합|"
@@ -84,7 +85,12 @@ applicant applicants people records samples devices machines trips visitors stat
 orders visits entries runs members teams students sessions flights parcels requests workshops""".split()
 # A row noun may never override an exact category/column or absorb a new
 # modifier ending in -만, -인, -된, etc. Context words are enabled for residuals.
-FUNCTION_WORDS += HEADS + """봐 봐야 한다 하나면 랑 이랑 게 나머지 나머지만 나머지를 나머지의 중인 군데 대상 합산 합한
+FUNCTION_WORDS += HEADS + """봐 봐야 한다 하나면 랑 이랑 중에서 중인 사용 사용하는 사용한 들어간 해당되는 해당된
+이어야 여야 이어야만 이어야하며 하며 하면서 한다면 그러면 해야 합니다 있는지 알겠어 센 세면 간단하게 명시된
+해당하는지 부분만 부탁드려요 적용해 대상의 합니다 필요합니다 주시겠어요 부탁드릴게요 찾아주시겠어요
+사례만 낱개 도표 데이터에서의 내에서 집계한 계산한 총인원 세어봐 말해줘
+동물 식물 수목 종류 꽃 난초 과일 도서 학생 직원 직원들 연주자 물품 자산 목재 자원 사물함 고객 이름들
+please identify provide can could give tell shown of here about across sample report data whose along have has after the 게 나머지 나머지만 나머지를 나머지의 중인 군데 대상 합산 합한
 궁금해 궁금합니다 알려줄 수 있을까 알아봐 구해볼래 골라내 줬으면 찾아줄 뽑아줄
 주는 건지 것인지 까지만 잡아 해줘요 어 알려줄래요 알 볼래 확인할게 들어가는 전부의
 for equal to are there among please by from do did filtered with considering we should have us""".split()
@@ -202,7 +208,7 @@ def expand(q,schema,rows):
     return q,result
 
 def language():
-    return dict(plan=syntax(),term=TERM,altterm=ALT_TERM,tailterm=TAIL_TERM,verbs=EQUIVALENCE,
+    return dict(plan=syntax(),style=style(),term=TERM,altterm=ALT_TERM,tailterm=TAIL_TERM,verbs=EQUIVALENCE,
                 rev=REVERSED,combine=COMBINE,conjunct=CONJUNCT,group_end=GROUP_END,relations=RELATIONS,symbols=SYMBOLS,suffix=SUFFIX, prefix=PREFIX, actions=ACTIONS, either=OR, neg=NEG,
                 block=BLOCK, bound=BOUND, particle=PARTICLE, safe=SAFE_TAIL,
                 logical=LOGICAL, unread=UNREAD, unsupported=UNSUPPORTED, unit=UNIT_RE, words=FUNCTION_WORDS, ends=ENDS, preface=PREFACE, prealert=PRE_ALERT)
@@ -332,8 +338,12 @@ def narrowed_scopes(q,facts,links):
 
 
 def extract(q,schema,rows):
-    normalized,tag=prepare(q,schema,rows,_extract)
-    return validate(_extract(normalized,schema,rows),tag)
+    request=plain(q,schema,rows)
+    normalized,tag=prepare(request,schema,rows,_extract)
+    guide=validate(_extract(normalized,schema,rows),tag)
+    if request!=q:
+        guide["reworded"]=request
+    return guide
 
 
 def _extract(q, schema, rows):
