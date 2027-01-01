@@ -101,6 +101,19 @@ async function main(){
     await dimensions(320);await dimensions(1366);
   }
   assert.equal(await field("wBody","hidden"),true);
+  for(const [i,want] of ["가온, 나래, 바다","2","25","8,700","3"].entries()){
+    await page('document.getElementById("wMore").open=true;document.getElementById("wExtra").children['+i+'].click()');
+    assert.equal(await field("wAmount"),want,"more "+i+" "+await field("wWhy"));
+    if(i===0)assert.match(await field("wEvidence"),/4B.*반례/);
+    if(i===1){
+      assert.match(await field("wGroups"),/서편10.5분/);
+      assert.match(await field("wGroups"),/동편5분/);
+    }
+    if(i===2)assert.match(await field("wRows"),/순위 제외/);
+    if(i===3)assert.match(await field("wRows"),/2배/);
+    if(i===4)assert.match(await field("wConditions"),/모두 만족/);
+    await dimensions(320);await dimensions(1366);
+  }
   await click("wClear");
   await page('document.getElementById("wQuestion").value="방문이 3회 이상인 사람은 누구야? 소라는 방문 2회, 분류 일반. 아라는 방문 4회, 분류 특별."');
   await click("wRun");
@@ -153,7 +166,7 @@ async function main(){
   assert.deepEqual(contacts,[]);
   assert.deepEqual(exceptions,[]);
   console.log(JSON.stringify({widths:[320,390,768,1366],offline:true,networkRequests:contacts.length,
-    workExamples:6,workSaved:fs.statSync(workfile).size,workReject:true,oldMode:true,saved:fs.statSync(saved).size,reloaded:true,alteredRejected:true,retainedGood:true}));
+    workExamples:11,workSaved:fs.statSync(workfile).size,workReject:true,oldMode:true,saved:fs.statSync(saved).size,reloaded:true,alteredRejected:true,retainedGood:true}));
 }
 const guard=setTimeout(()=>{browser.kill();process.exit(2)},60000);
 main().catch(e=>{console.error(e.stack||e);process.exitCode=1}).finally(async()=>{

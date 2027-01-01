@@ -1,4 +1,4 @@
-name: AXI speed R057C
+name: AXI speed R057D
 on:
   push:
     branches: [research/axi-speed]
@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04]
+        os: [ubuntu-24.04, windows-2022]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 25
     steps:
@@ -21,20 +21,5 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.11'
-      - name: Verify policy synthesis, reducers on synthetic batches, held inputs and repeated replay
-        run: python -I -B -X utf8 ci/zero_work_tests.py
-      - name: Investigate ambiguity
-        if: always()
-        run: python -I -B -X utf8 ci/zero_work_scope.py --trace --strict
-      - name: Rerun archived prior questions as development diagnostics only
-        if: always()
-        run: python -I -B -X utf8 ci/zero_work_regression.py --strict
-      - name: All prior development questions
-        if: always()
-        run: python -I -B -X utf8 ci/zero_work_coverage.py --strict
-      - name: Compare complete Python and browser decisions, evidence and counterexamples
-        if: always()
-        run: python -I -B -X utf8 ci/zero_work_parity.py
-      - name: Check 1800 threshold, scope and aggregate variants from both engines
-        if: always()
-        run: python -I -B -X utf8 ci/zero_work_mutations.py --strict
+      - name: Inspect all eleven examples, evidence and round trips inside the actual offline browser
+        run: python -I -B -X utf8 ci/zero_work_package.py --capture

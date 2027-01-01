@@ -1,4 +1,4 @@
-"""Test the extracted 1.3 files, including offline Chrome and the isolated zipapp."""
+"""Test the extracted 1.4 files, including offline Chrome and the isolated zipapp."""
 from pathlib import Path
 import sys
 ROOT=Path(__file__).resolve().parents[1]
@@ -35,6 +35,14 @@ def cli(work):
         expected=answer(q,data,draft=draft,compare=compare)
         opts=["work","--json"]
         if draft is not None:
+            r=item["trial"]
+            path=ROOT/"reports"/str(r["run"])/"linux.jsonl"
+            archived=[x for x in map(json.loads,path.read_bytes().splitlines()) if x.get("name")==r["name"] or
+                       x.get("result",{}).get("name")==r["name"]]
+            assert len(archived)==1
+            found=archived[0]
+            raw=found.get("call") if "call" in found else found["result"]["calls"][0]
+            assert raw["output"]==r["output"] and raw["reply"]==draft
             opts+=["--draft",json.dumps(draft)]
         elif compare:
             opts+=["--compare",compare]
@@ -86,7 +94,7 @@ def main():
     body=bundle()
     html=browser()
     if args.dist:
-        folder=ROOT/"zero-dist"/"1.3"
+        folder=ROOT/"zero-dist"/"1.4"
         check(folder,{"AX-ZERO.zip","AX-ZERO.html"})
         assert body==(folder/"AX-ZERO.zip").read_bytes()
         assert html==(folder/"AX-ZERO.html").read_bytes()

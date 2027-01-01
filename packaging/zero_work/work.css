@@ -42,3 +42,12 @@
 #wQuoted{display:none}
 @media(max-width:480px){#workNav span{display:none}#workNav{gap:14px}#wRows td,#wRows th{padding:8px;font-size:12px}#wAmount{font-size:38px}.w-rule small{display:block;margin-left:0}#workMain .tabs button{padding:6px 9px}}
 @media print{#workNav,#workMain .input,#wFilter,#wNotice{display:none}#wQuoted{display:block;font-size:13px;margin-bottom:16px}#wWhy,#wBadge{color:var(--ink)}.w-scroll{overflow:visible;max-height:none}#wRows{width:100%}#wRows td,#wRows th{padding:5px 2px;font-size:10px}#wRows th{position:static}}
+#wMore{margin:11px 0 0;border:0;padding:0}
+#wMore summary{font-size:13px;color:var(--accent);font-weight:600}
+#wMore .tabs{margin:10px 0}
+#wGroups:not(:empty){margin:10px 0 16px;max-height:330px;overflow:auto}
+#wGroups .record{display:flex;justify-content:space-between;gap:8px;padding:9px 6px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+#wGroups span{overflow-wrap:anywhere}
+#wGroups strong{white-space:nowrap;color:var(--accent)}
+#wEvidence{overflow-wrap:anywhere}
+@media print{#wGroups{max-height:none!important;overflow:visible!important}}

@@ -5,7 +5,10 @@
     const n=document.createElement(name);n.textContent=text;if(cl)n.className=cl;return n;
   };
   const fmt=n=>n==null?"없음":typeof n==="boolean"?(n?"포함":"제외"):
-    Array.isArray(n)?(n.map(fmt).join(", ")||"없음"):typeof n==="number"?n.toLocaleString("ko-KR"):String(n);
+    Array.isArray(n)?(n.map(fmt).join(", ")||"없음"):typeof n==="object"?
+      (Object.entries(n).map(([k,v])=>k+" "+fmt(v)).join(", ")||"없음"):typeof n==="number"?n.toLocaleString("ko-KR"):String(n);
+  const replay=q=>samples.find(s=>s.trial&&s.question===q)?.trial;
+  const buttons=[];
   const describe=(row,schema)=>Object.entries(row).map(([k,v])=>k+" "+fmt(v)+(schema[k]?.unit||"")).join(" · ");
   let trace=null,revision=0,filter=false,trial=false;
   const nav=useWork=>{
@@ -24,7 +27,7 @@
     $("wAmount").textContent="—";$("wUnit").textContent="";
     $("wWhy").textContent=message||"업무와 자료를 넣고 조건을 검산해 주세요.";
     $("wRows").tHead.replaceChildren();$("wRows").tBodies[0].replaceChildren();
-    for(const id of ["wEvidence","wQuoted","wConditions","wDetail","wTrace","wLoad","wNotice"])$(id).replaceChildren();
+    for(const id of ["wEvidence","wGroups","wQuoted","wConditions","wDetail","wTrace","wLoad","wNotice"])$(id).replaceChildren();
     $("wPath").open=false;
   }
   function chooseSource(on){
@@ -51,7 +54,12 @@
       if(!match)tr.className="skip";
       tr.append(make("td",String(i+1)));
       for(const name of names)tr.append(make("td",fmt(row[name])));
-      tr.append(make("td",match?"선택":engine.reason(result.guide,row).join(" · ")||"제외"));
+      const p=result.guide.plan;
+      let note=match?"선택":engine.reason(result.guide,row).join(" · ")||"제외";
+      if(p?.op==="trim"&&!match)note="그룹 "+(p.direction==="max"?"최고":"최저")+" 순위 제외";
+      if(p?.op==="scale"&&match&&engine.reason({facts:[p.gate]},row).length===0)
+        note=p.n+"배 · "+fmt(row[p.rank]*p.n)+(result.schema[p.rank].unit||"");
+      tr.append(make("td",note));
       table.tBodies[0].append(tr);
     });
     $("wFilter").textContent=filter?"전체 행 보기":"선택한 행만";
@@ -73,7 +81,7 @@
       const specimen=x.kind==="selection"?[x.row]:x.rows;
       for(const sample of specimen)box.append(make("div",describe(sample,result.schema),"w-example"));
       box.append(make("p","가상 기록에서 "+old+"은 "+fmt(x.predicted)+", 읽어 낸 조건은 "+fmt(x.required)+"입니다."));
-      if(trial)box.append(make("p","모델은 한 기록이 동관이면서 별관이어야 한다고 해석했습니다. 원문에는 둘 중 한 곳이면 된다고 적혀 있어요."));
+      if(trial)box.append(make("p",replay(result.question).note));
       box.append(make("p","입력 자료의 결과  "+fmt(draft.value)+" → "+fmt(result.value)));
     }else if(audit.decision==="consistent"){
       box.append(make("strong",old+"과 검산 결과가 일치합니다."),make("p","두 해석의 비교에 사용한 가상 기록은 "+fmt(audit.compared)+"개입니다."));
@@ -93,13 +101,34 @@
     $("wAmount").textContent=Array.isArray(result.value)&&result.value.length>12?
       fmt(result.value.slice(0,12))+" 외 "+(result.value.length-12)+"건":display;
     $("wUnit").textContent=g.mode==="count"?"건":g.mode==="distinct"?"개":
-      ["max","min","sum"].includes(g.mode)?schema[g.target].unit:"";
-    $("wWhy").textContent="전체 "+result.rows+"행 중 "+result.selected.length+"행 선택 · 가상 기록 "+fmt(a.checks)+"개 대조";
+      ["max","min","sum","median"].includes(g.mode)?schema[g.target].unit:"";
+    const grouped=g.plan?.op==="group";
+    $("wGroups").replaceChildren();
+    if(grouped){
+      const suffix=$("wUnit").textContent;
+      const pairs=Object.entries(result.value);
+      $("wAmount").textContent=fmt(pairs.length);
+      $("wUnit").textContent="개 그룹";
+      $("wTitle").textContent=g.plan.by+"별 "+$("wTitle").textContent;
+      for(const [k,v] of pairs){
+        const line=make("div","","record");
+        line.append(make("span",k),make("strong",fmt(v)+suffix));$("wGroups").append(line);
+      }
+    }
+    $("wWhy").textContent="전체 "+result.rows+"행 중 "+result.selected.length+"행 선택 · 가상 기록 "+fmt(a.checks)+"개 대조"+
+      (a.batch_checks?" · "+a.batch_checks+"묶음 검산":"");
     $("wQuoted").textContent=result.question;
     const terms=$("wConditions");
     terms.replaceChildren(make("h3","원문에서 찾은 조건"));
     for(const term of g.definitions)terms.append(make("p",term.term+" · "+term.meaning,"caption"));
-    if(!g.facts.length)terms.append(make("p","전체 행을 대상으로 합니다."));
+    if(g.plan){
+      terms.append(make("p",g.plan.source));
+      if(g.plan.op==="trim")terms.append(make("p","그룹별로 "+(g.plan.direction==="min"?"작은":"큰")+" 값부터 "+g.plan.n+"개를 뺍니다. 동점이면 앞 행을 먼저 제외합니다."));
+      if(g.plan.op==="scale")terms.append(make("p",formatFact(g.plan.gate,result)+"인 행의 "+g.target+"에 "+g.plan.n+"를 곱하고 남은 값은 그대로 더해요."));
+    }
+    if(g.mode==="median")terms.append(make("p","정렬 후 가운데 두 값이 남으면 두 값의 평균입니다.","caption"));
+    if(g.facts.some(f=>f.complement))terms.append(make("p","두 조건을 모두 만족하는 행을 제외했어요. 아래 조건은 남기는 행의 기준입니다."));
+    if(!g.facts.length&&!g.plan)terms.append(make("p","전체 행을 대상으로 합니다."));
     for(const f of g.facts){
       const line=make("div","","w-rule");
       const phrase=make("span",formatFact(f,result));
@@ -120,8 +149,9 @@
   function compute(s){
     let draft=null;
     if(s.trial){
-      if(s.question!==samples[0].question||s.previous)throw Error("replay");
-      draft=samples[0].trial.draft;
+      const proposal=replay(s.question);
+      if(!proposal||s.previous)throw Error("replay");
+      draft=proposal.draft;
     }else if(s.previous.trim()){
       try{
         const records=s.records.trim()?s.records:engine.inputs(s.question,null).rows;
@@ -143,7 +173,8 @@
     $("wQuestion").value=input.question;$("wData").value=input.records;
     $("wPrevious").value=input.previous;
     $("wPrior").open=!!input.previous;chooseSource(input.trial);
-    [...$("wExamples").children].forEach((b,i)=>b.setAttribute("aria-pressed",String(samples[i].question===input.question&&samples[i].records===input.records)));
+    $("wMore").open=samples.slice(6).some(s=>s.question===input.question);
+    buttons.forEach((b,i)=>b.setAttribute("aria-pressed",String(samples[i].question===input.question&&samples[i].records===input.records)));
   }
   function sample(i){
     const x=samples[i];
@@ -153,7 +184,8 @@
   samples.forEach((x,i)=>{
     const b=make("button",x.title);
     b.type="button";b.onclick=()=>sample(i);
-    $("wExamples").append(b);
+    buttons.push(b);
+    $(i<6?"wExamples":"wExtra").append(b);
   });
   $("wRun").onclick=()=>calculate(true);
   $("wClear").onclick=()=>{put({question:"",records:"",previous:"",trial:false});reset();$("wQuestion").focus()};
@@ -161,7 +193,7 @@
   for(const id of ["wQuestion","wData","wPrevious"]){
     $(id).addEventListener("input",()=>{
       if(id!=="wData"&&trial)chooseSource(false);
-      for(const b of $("wExamples").children)b.setAttribute("aria-pressed","false");
+      for(const b of buttons)b.setAttribute("aria-pressed","false");
       reset("입력이 바뀌었습니다. 조건을 다시 검산해 주세요.",true);
     });
     $(id).addEventListener("keydown",e=>{
@@ -196,14 +228,15 @@
       reset();put(s);render(fresh);
       $("wLoad").textContent="원문과 자료로 다시 계산해 검증서와 대조했습니다.";
     }catch(_){
-      if(current===revision)$("wLoad").textContent="검증서가 손상됐거나 새 계산과 다릅니다. 현재 결과를 유지했습니다.";
+      if(current===revision)$("wLoad").textContent="다른 판본의 검증서이거나 내용이 손상됐습니다. 현재 결과를 유지했습니다.";
     }
   };
   $("wPrint").onclick=()=>{if(trace)window.print()};
   $("wCopy").onclick=async()=>{
     if(!trace)return;
     const r=trace.result;
-    const lines=[r.question,$("wTitle").textContent+" · "+fmt(r.value)+$("wUnit").textContent,
+    const suffix=r.guide.plan?.op==="group"?"":$("wUnit").textContent;
+    const lines=[r.question,$("wTitle").textContent+" · "+fmt(r.value)+suffix,
       "선택한 행 · "+fmt(r.selected),...r.guide.facts.map(f=>data.links[f.group]+" · "+formatFact(f,r))];
     const update=revision;
     try{
