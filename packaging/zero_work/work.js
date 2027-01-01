@@ -587,12 +587,35 @@ function createWork(data) {
       const audit=compile(guide,schema,profile,draft);
       const output=execute(guide,audit.program,rows);
       const result={version:data.version,question:q,schema,guide,audit,model:"off",reading:null,
-                    rows:rows.length,status:"SOLVED",...output};
+                    rows:rows.length,records:rows,status:"SOLVED",...output};
       return {result,rows};
     }catch(e){
       if(!(e instanceof Hold))throw e;
       return {result:{status:"HOLD",reason:e.message,message:data.reasons[e.message]||data.reasons.meaning}};
     }
   }
-  return {run,inputs,extract,execute,compile,same,stable};
+  function proposalFromText(q,source) {
+    const input=inputs(q,source);
+    const guide=extract(input.q,input.schema,input.rows);
+    const symbols={eq:"=",ne:"!=",lt:"<",le:"<=",gt:">",ge:">="};
+    const result={mode:guide.mode,target:guide.target,all:[],any:[],exclude:[]};
+    for(const f of guide.facts)result[f.group].push([f.field,symbols[f.op],f.value]);
+    return result;
+  }
+  function original(rule,rows){
+    const selected=rows.map((_,i)=>i).filter(i=>matches(rule,rows[i]));
+    return {value:aggregate(rule,rows,selected),selected:selected.map(i=>i+1)};
+  }
+  function reason(guide,row){
+    const normal={gt:">",lt:"<",ge:">=",le:"<=",eq:"=",ne:"!="};
+    const failed=[],disjunction=[];
+    for(const f of guide.facts){
+      const hit=compare([f.field,normal[f.op],f.value],row);
+      if(f.group==="any")disjunction.push(hit);
+      else if(hit===(f.group==="exclude"))failed.push(f.field+(hit?" 제외":" 미충족"));
+    }
+    if(disjunction.length&&!disjunction.some(Boolean))failed.push("선택 조건 미충족");
+    return failed;
+  }
+  return {run,inputs,extract,execute,compile,proposalFromText,same,stable,reason,original};
 }

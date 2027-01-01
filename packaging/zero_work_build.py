@@ -22,3 +22,43 @@ def web_engine():
     body="const AX_WORK="+raw+";\n"+old.text(WEB/"work.js")+"\n"
     assert "</script" not in body.lower()
     return body
+
+def browser():
+    legacy=old.browser().decode("utf8")
+    examples=json.loads(old.text(WEB/"examples.json"))
+    script=web_engine()+"const WORK_EXAMPLES="+json.dumps(examples,ensure_ascii=False)+";\n"+old.text(WEB/"view.js")
+    assert "</script" not in script.lower()
+    html=legacy.replace("</style>",old.text(WEB/"work.css")+"\n</style>",1)
+    html=html.replace("<main>",old.text(WEB/"main.html")+'\n<main id="classic" hidden>',1)
+    html=html.replace("</body>","<script>\n"+script+"\n</script>\n</body>",1)
+    html=html.replace("AX ZERO · 오프라인 반례 검산","AX ZERO 1.3 · 자연어 업무와 반례 검산",1)
+    html=html.replace("/ &nbsp; AX ZERO 1.2</span>","/ &nbsp; AX ZERO 1.3</span>")
+    assert html.count('id="workMain"')==1 and html.count("</script>")==3
+    return html.encode("utf8")
+
+
+def bundle():
+    sources={"axi/"+name+".py":old.text(ROOT/"src"/"axi"/(name+".py")).encode()
+             for name in old.FILES+FILES}
+    sources["__main__.py"]=b"""import sys
+if sys.argv[1:2]==["work"]:
+    from axi.zero_work import main
+    raise SystemExit(main(sys.argv[2:]))
+from axi.zero import main
+raise SystemExit(main())
+"""
+    items={"AX-ZERO.html":browser(),"AX-ZERO.pyz":old.archive(sources),
+           "AX-ZERO.cmd":old.text(old.WEB/"start.cmd").replace("\n","\r\n").encode("ascii"),
+           "START.md":old.text(WEB/"START.md").encode(),
+           "CALCULATIONS.md":old.text(old.WEB/"START.md").encode()}
+    items["SHA256SUMS.txt"]="".join(hashlib.sha256(data).hexdigest()+"  "+name+"\n"
+                                   for name,data in sorted(items.items())).encode()
+    return old.archive(items)
+
+
+if __name__=="__main__":
+    parser=argparse.ArgumentParser()
+    parser.add_argument("target",type=Path)
+    args=parser.parse_args()
+    with args.target.open("xb") as handle:
+        handle.write(bundle())

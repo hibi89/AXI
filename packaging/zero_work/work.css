@@ -1,0 +1,44 @@
+#workNav{display:flex;align-items:center;gap:26px;margin-top:5px;border-bottom:1px solid var(--line)}
+#workNav button{padding:13px 1px;background:none;border:0;border-radius:0;font-weight:650;color:var(--muted);border-bottom:3px solid transparent}
+#workNav button[aria-pressed=true]{color:#085542;border-color:var(--accent)}
+#workNav span{margin-left:auto;font-size:11px;color:var(--muted);letter-spacing:.1em}
+#workMain .intro{padding-top:26px}
+#workMain .tabs{gap:7px;margin-top:14px}
+#workMain .tabs button{padding:6px 11px}
+#workMain .field{margin-top:15px}
+#wQuestion,#wPrevious{min-height:70px;line-height:1.56;padding:11px 14px}
+#wData{font:14px/1.62 Consolas,"Malgun Gothic",monospace;min-height:100px;tab-size:10;background:#f7faf7;padding:11px 14px}
+#wData:focus,#wQuestion:focus,#wPrevious:focus{background:white}
+#wLoad,#wNotice{font-size:13px;min-height:18px;color:#195f56;margin:6px 0}
+#wLoad:empty{display:none}
+#wSource,#wEvidence:not(:empty){font-size:14px;background:#fff5e1;border:1px solid #f2dbac;color:#624520;line-height:1.55;border-radius:12px;padding:13px 15px;margin-top:16px}
+#wSource{font-size:13px;background:var(--soft);border-color:var(--line);color:#285d50}
+#wSource button{margin-left:.55em}
+#wAmount{font-size:clamp(38px,5vw,59px);letter-spacing:-.055em;line-height:1.16;font-variant-numeric:tabular-nums}
+#wAmount.w-long{font-size:clamp(20px,2.6vw,31px);line-height:1.45}
+#wUnit{font-size:21px;margin-left:9px;font-weight:650}
+#wBadge{border:1px solid #96b8a8;border-radius:20px;color:#e0fbe6;font-size:12px;font-weight:650;padding:4px 10px}
+#wHero.hold #wBadge{border-color:#dec6b7;color:#ffebcc}
+#wWhy{font-size:15px;color:#f5fff7}
+#wBody .w-block{margin:20px 0 8px}
+#wConditions h3{margin-bottom:10px}
+.w-rule{display:flex;align-items:flex-start;gap:12px;font-size:14px;padding:6px 0}
+.w-rule b{flex:none;color:var(--accent);font-size:12px;background:#e7f5ee;padding:3px 8px;border-radius:7px}
+.w-rule .w-out{background:#fbede2;color:#8c4a1e}
+.w-rule span{font-weight:650;line-height:1.7}
+.w-rule small{font-size:12px;font-weight:400;color:var(--muted);margin-left:9px}
+#wEvidence strong{display:block;margin-bottom:4px}
+#wEvidence .w-example{font-size:13px;padding:8px 11px;background:#ffffffad;border-radius:6px;margin:8px 0}
+.w-scroll{max-width:100%;max-height:355px;overflow:auto;scrollbar-width:thin}
+#wRows{font-size:13px;min-width:100%;width:max-content}
+#wRows td,#wRows th{padding:9px 12px;min-width:32px;max-width:240px;text-align:left}
+#wRows th:first-child,#wRows td:first-child{padding-left:7px}
+#wRows th{position:sticky;top:0;background:#f0f5f2;color:#3e5c55;font-weight:600}
+#wRows td:last-child{font-weight:600}
+#wRows tr.skip td{color:var(--muted)}
+#wRows tr.skip td:last-child{color:#895023}
+#wRows [data-flag]{display:inline-block}
+#wDetail p{font-size:13px}
+#wQuoted{display:none}
+@media(max-width:480px){#workNav span{display:none}#workNav{gap:14px}#wRows td,#wRows th{padding:8px;font-size:12px}#wAmount{font-size:38px}.w-rule small{display:block;margin-left:0}#workMain .tabs button{padding:6px 9px}}
+@media print{#workNav,#workMain .input,#wFilter,#wNotice{display:none}#wQuoted{display:block;font-size:13px;margin-bottom:16px}#wWhy,#wBadge{color:var(--ink)}.w-scroll{overflow:visible;max-height:none}#wRows{width:100%}#wRows td,#wRows th{padding:5px 2px;font-size:10px}#wRows th{position:static}}

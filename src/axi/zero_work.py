@@ -79,11 +79,27 @@ class Session:
         if output["status"]!="SOLVED":
             return output
         return parse(canonical(dict(version=VERSION,question=self.question,schema=self.schema,
-                   guide=self.guide,audit=self.audit,model=self.model,reading=self.reading,rows=len(self.rows),**output)))
+                   guide=self.guide,audit=self.audit,model=self.model,reading=self.reading,rows=len(self.rows),records=self.rows,**output)))
 
 
-def answer(question, records=None, *, model=None, draft=None):
+def proposal_from_text(question,records):
+    """A second written policy can act as the untrusted draft."""
+    q,raw=inputs(question,records)
+    schema,rows=normalize(raw)
+    terms=extract(q,schema,rows)
+    out=dict(mode=terms["mode"],target=terms["target"],all=[],any=[],exclude=[])
+    symbols=dict(eq="=",ne="!=",ge=">=",gt=">",le="<=",lt="<")
+    for item in terms["facts"]:
+        out[item["group"]].append([item["field"],symbols[item["op"]],item["value"]])
+    return out
+
+
+def answer(question, records=None, *, model=None, draft=None, compare=None):
     try:
+        if compare is not None:
+            need(model is None and draft is None,"candidate")
+            _,raw=inputs(question,records)
+            draft=proposal_from_text(compare,raw)
         return Session(question,records,model=model,draft=draft).certificate()
     except Hold as error:
         return hold(str(error))
@@ -142,9 +158,10 @@ def main(argv=None):
     p.add_argument("question",nargs="?",help="질문을 지정하면 표나 메모만 표준 입력으로 받습니다.")
     p.add_argument("--json",action="store_true",help="검증 결과를 JSON으로 반환합니다.")
     p.add_argument("--model",help="선택한 로컬 Ollama 모델로 초안을 만듭니다.")
+    p.add_argument("--compare",help="이전 업무 문장의 규칙을 새 원문으로 반증합니다.")
     p.add_argument("--draft",help="검사할 초안 JSON. 코드를 실행하지 않습니다.")
     args=p.parse_args(argv)
-    if args.draft is not None and args.model:
+    if sum(v is not None for v in (args.draft,args.compare,args.model))>1:
         p.error("choose one proposal source")
     try:
         text=sys.stdin.buffer.read(480001)
@@ -158,7 +175,7 @@ def main(argv=None):
             need(len(args.draft)<10000,"candidate")
         draft=parse(args.draft) if args.draft is not None else None
         q,data=(args.question,content) if args.question else (content,None)
-        result=answer(q,data,model=model,draft=draft)
+        result=answer(q,data,model=model,draft=draft,compare=args.compare)
         if result["status"]=="SOLVED" and not verify(q,data,result,draft=draft):
             result=hold("unverified")
     except Hold as error:

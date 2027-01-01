@@ -200,6 +200,18 @@ class WorkTests(unittest.TestCase):
         self.held("정상인 기록은 몇 건?",rows)
         self.check("작업이 정상인 기록은 몇 건?",rows,1,[1])
 
+    def test_original_data_are_part_of_the_receipt(self):
+        data=copy.deepcopy(ROWS)
+        r=self.check(Q,data,2,[1,3])
+        data[-1]["지연"]="41분"  # no effect on the aggregate
+        self.assertFalse(verify(Q,data,r))
+
+    def test_compare_two_requests(self):
+        r=self.check(Q,ROWS,2,[1,3],compare="종료된 건은 빼고 몇 건이야?")
+        self.assertEqual(r["audit"]["decision"],"refuted")
+        self.held(Q,ROWS,compare="알아서 골라")
+        self.held(Q,ROWS,compare=Q,model=Model({}))
+
     def test_model_free_verification_is_deterministic(self):
         a=self.check(Q,ROWS,2,[1,3])
         b=self.check(Q,json.loads(json.dumps(ROWS)),2,[1,3])
