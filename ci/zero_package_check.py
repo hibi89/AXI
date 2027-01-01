@@ -285,7 +285,10 @@ def chrome_checks(path,screenshot=False):
         subprocess.run([*start,"--screenshot="+str(preview),screen.as_uri()],
                        capture_output=True,timeout=80,check=True)
         build.emit("PREVIEW",preview.read_bytes())
-    return dict(exe=Path(exe).name,widths=widths)
+    rt=subprocess.run(["node",str(ROOT/"ci"/"zero_file_roundtrip.cjs"),exe,str(path)],
+                      capture_output=True,timeout=80)
+    assert rt.returncode==0,rt.stderr.decode("utf8","replace")[-1300:]
+    return dict(exe=Path(exe).name,widths=widths,roundtrip=json.loads(rt.stdout))
 
 
 def main():
