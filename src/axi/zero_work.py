@@ -106,6 +106,10 @@ def looks_like_table(text):
 
 def answer(question, records=None, *, model=None, draft=None, compare=None):
     try:
+        from .zero_match_read import detect
+        if no_records(records) and detect(question):
+            from .zero_match import answer_match
+            return answer_match(question,draft=draft,model=model,compare=compare)
         from .zero_order_read import is_sequence
         if no_records(records) and is_sequence(question) and not looks_like_table(question):
             from .zero_order import answer_order
@@ -125,6 +129,9 @@ def answer(question, records=None, *, model=None, draft=None, compare=None):
 def verify(question, records, result, *, draft=None):
     """Recompute from original data, not the submitted tree. No model requests."""
     try:
+        if type(result) is dict and result.get("kind")=="match" and no_records(records):
+            from .zero_match import verify_match
+            return verify_match(question,result,draft)
         if type(result) is dict and result.get("kind")=="order" and no_records(records):
             from .zero_order import verify_order
             return verify_order(question,result,draft=draft)
@@ -144,6 +151,9 @@ def verify(question, records, result, *, draft=None):
 
 
 def explain(result):
+    if result.get("kind")=="match":
+        from .zero_match import explain_match
+        return explain_match(result)
     if result.get("kind")=="order":
         from .zero_order import explain_order
         return explain_order(result)
@@ -189,7 +199,7 @@ def explain(result):
 
 def main(argv=None):
     p=argparse.ArgumentParser(prog="axi zero work",description="자연어 업무 조건과 반례 검산")
-    p.add_argument("question",nargs="?",help="업무 순서를 묻거나 표와 메모를 표준 입력으로 전달합니다.")
+    p.add_argument("question",nargs="?",help="배정과 순서를 묻거나 표와 메모를 표준 입력으로 전달합니다.")
     p.add_argument("--json",action="store_true",help="검증 결과를 JSON으로 반환합니다.")
     p.add_argument("--model",help="선택한 로컬 Ollama 모델로 초안을 만듭니다.")
     p.add_argument("--compare",help="이전 업무 문장의 규칙을 새 원문으로 반증합니다.")

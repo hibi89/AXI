@@ -85,7 +85,7 @@ def clarify(orders,names):
     return options
 
 
-def solve(data,raw=None):
+def solve(data,raw=None,obligation=source_ok,equation=relation,divide=clarify):
     facts=data["facts"]
     names=data["items"]
     previous,state=proposal(raw,names)
@@ -100,7 +100,7 @@ def solve(data,raw=None):
     for step in range(len(facts)+1):
         error=None
         for order in keep:
-            bad=next((j for j,f in enumerate(facts) if not source_ok(f,order)),None)
+            bad=next((j for j,f in enumerate(facts) if not obligation(f,order)),None)
             if bad is not None:
                 error=(bad,order)
                 break
@@ -109,7 +109,7 @@ def solve(data,raw=None):
         j,trial=error
         need(j not in used,"unverified")
         used.append(j)
-        keep=[s for s in keep if relation(facts[j],{v:i for i,v in enumerate(s)})]
+        keep=[s for s in keep if equation(facts[j],{v:i for i,v in enumerate(s)})]
         trace.append(dict(order=trial,clause=j+1,left=len(keep)))
     # Independently test every rank and every statement, including redundant
     # statements. This is a proof about the extracted semantics, not the intent.
@@ -118,8 +118,8 @@ def solve(data,raw=None):
         pos={v:i for i,v in enumerate(order)}
         valid=True
         for f in facts:
-            ok=source_ok(f,order)
-            need(ok==relation(f,pos),"unverified")
+            ok=obligation(f,order)
+            need(ok==equation(f,pos),"unverified")
             valid=valid and ok
         if valid:
             verified.append(order)
@@ -130,12 +130,12 @@ def solve(data,raw=None):
         conflict=used[:]
         for j in used:
             other=[k for k in conflict if k!=j]
-            if not any(all(source_ok(facts[k],order) for k in other) for order in pool):
+            if not any(all(obligation(facts[k],order) for k in other) for order in pool):
                 conflict=other
         explanation=[v+1 for v in conflict]
     if previous:
         state="refuted" if previous not in keep else "consistent" if len(keep)==1 else "not_unique"
-    options=clarify(keep,names)
+    options=divide(keep,names)
     examples=[v["example"] for v in options] if options else keep[:2]
     return dict(proposal=previous,decision=state,checks=len(pool),remaining=len(keep),
                 examples=examples,conflict=explanation,steps=trace,ask=options)
