@@ -117,6 +117,10 @@ def answer(question, records=None, *, model=None, draft=None, compare=None):
                 need(draft is None and model is None and type(compare) is str,"candidate")
                 draft={"order":[w.strip() for w in compare.replace("→",",").split(",")]}
             return answer_order(question,draft=draft,model=model)
+        from .zero_policy_read import detect as is_policy
+        if no_records(records) and is_policy(question) and not looks_like_table(question):
+            from .zero_policy import answer_policy
+            return answer_policy(question,draft=draft,model=model,compare=compare)
         if compare is not None:
             need(model is None and draft is None,"candidate")
             _,raw=inputs(question,records)
@@ -129,6 +133,9 @@ def answer(question, records=None, *, model=None, draft=None, compare=None):
 def verify(question, records, result, *, draft=None):
     """Recompute from original data, not the submitted tree. No model requests."""
     try:
+        if type(result) is dict and result.get("kind")=="policy" and no_records(records):
+            from .zero_policy import verify_policy
+            return verify_policy(question,result,draft)
         if type(result) is dict and result.get("kind")=="match" and no_records(records):
             from .zero_match import verify_match
             return verify_match(question,result,draft)
@@ -151,6 +158,9 @@ def verify(question, records, result, *, draft=None):
 
 
 def explain(result):
+    if result.get("kind")=="policy":
+        from .zero_policy import explain_policy
+        return explain_policy(result)
     if result.get("kind")=="match":
         from .zero_match import explain_match
         return explain_match(result)
@@ -199,10 +209,10 @@ def explain(result):
 
 def main(argv=None):
     p=argparse.ArgumentParser(prog="axi zero work",description="자연어 업무 조건과 반례 검산")
-    p.add_argument("question",nargs="?",help="배정과 순서를 묻거나 표와 메모를 표준 입력으로 전달합니다.")
+    p.add_argument("question",nargs="?",help="규칙, 배정과 순서를 묻거나 표와 메모를 표준 입력으로 전달합니다.")
     p.add_argument("--json",action="store_true",help="검증 결과를 JSON으로 반환합니다.")
     p.add_argument("--model",help="선택한 로컬 Ollama 모델로 초안을 만듭니다.")
-    p.add_argument("--compare",help="이전 업무 문장의 규칙을 새 원문으로 반증합니다.")
+    p.add_argument("--compare",help="기존 조건, 순서, 배정 혹은 예·아니요 결론을 원문으로 검산합니다.")
     p.add_argument("--draft",help="검사할 초안 JSON. 코드를 실행하지 않습니다.")
     args=p.parse_args(argv)
     if sum(v is not None for v in (args.draft,args.compare,args.model))>1:
