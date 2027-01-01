@@ -1,0 +1,98 @@
+{
+  "stamps": [
+    "preserved",
+    "1987년 이전과 양호를 그대로 유지. 원 메모의 ‘이전’은 1987년 미포함으로 채점하되 경계의 모호성을 별도 명시한다."
+  ],
+  "shuttle": [
+    "preserved",
+    "동문 또는 4회 이상, 운임 합계"
+  ],
+  "webinar": [
+    "preserved",
+    "양쪽 경계와 이름 목록 유지"
+  ],
+  "color": [
+    "preserved",
+    "두 색과 시제품 제외, 길이 합계"
+  ],
+  "mushroom": [
+    "changed",
+    "높이 최대 대신 질문 문장을 만드는 방법 요청"
+  ],
+  "satchel": [
+    "preserved",
+    "견적 초과 건수"
+  ],
+  "forge": [
+    "preserved",
+    "은인 행의 무게 합계"
+  ],
+  "trails": [
+    "ambiguous",
+    "분야 필터를 추가했고 코스별 중복 제거와 전체 종류 수가 불분명"
+  ],
+  "rehearsal": [
+    "ambiguous",
+    "막 열에 해당하는 건수가 막별 집계인지 불명확"
+  ],
+  "census": [
+    "changed",
+    "17회 초과가 이상으로 바뀜"
+  ],
+  "tokens": [
+    "ambiguous",
+    "재고 정보 확인까지 요청해 추가 응답이 필요한지 모호"
+  ],
+  "glacier": [
+    "preserved",
+    "전체 최소 깊이"
+  ],
+  "arrows": [
+    "preserved",
+    "85점 포함과 실격 제외 유지"
+  ],
+  "bamboo": [
+    "preserved",
+    "직경 상한과 수량 합산 유지"
+  ],
+  "display": [
+    "preserved",
+    "비어있음이 비어 있는으로 표현됨"
+  ],
+  "lost": [
+    "preserved",
+    "영어 삽입은 요청의 의미에 영향 없음"
+  ],
+  "ropes": [
+    "ambiguous",
+    "팀별과 전체 횟수 합계 중 무엇인지 모호"
+  ],
+  "orchard": [
+    "changed",
+    "전체 중앙값이 구역별로 바뀜"
+  ],
+  "buns": [
+    "preserved",
+    "수제 세 배, 나머지 그대로, 전체 합계"
+  ],
+  "tours": [
+    "preserved",
+    "소요 시간의 최솟값을 언어별로"
+  ],
+  "tickets": [
+    "ambiguous",
+    "종류별 중앙값을 유지했으나 문장 작성 요청도 섞임"
+  ],
+  "balloons": [
+    "preserved",
+    "헬륨만 골라 구역별 용량 합계"
+  ],
+  "thimble": [
+    "preserved",
+    "반별 최대 한 건씩 제외 후 전체 합, 동점 처리 유지"
+  ],
+  "kiln": [
+    "preserved",
+    "재료별 소요 시간 최댓값"
+  ]
+}
