@@ -1,0 +1,22 @@
+{"case":"work_tests","os":"linux","python":"3.11.18","tests":29,"failures":0,"errors":0,"skipped":0,"ms":387.734}
+{"case":"syntax","i":45,"q":"등급이 금인 것과 등급이 은인 것 중 판매가 6 이상인 것은 몇 건?","got":null,"wanted":[1,2,4],"detail":[],"code":"miss"}
+{"case":"syntax","i":48,"q":"판매가 재고보다 2 이상 많으면 몇 건이야?","got":null,"wanted":[1,4],"detail":["coverage",335,null],"code":"miss"}
+{"case":"diagnostic","counts":{"ok":30,"held":18,"miss":2}}
+{"case":"trace","name":"unclear","detail":["coverage",335,null]}
+{"case":"trace","name":"relative","detail":["coverage",335,null]}
+{"case":"trace","name":"conversion","detail":["unit",335,null]}
+{"case":"trace","name":"missing","detail":["coverage",335,null]}
+{"case":"trace","name":"unknown","detail":["coverage",335,null]}
+{"case":"trace","name":"override","detail":["coverage",335,null]}
+{"case":"trace","name":"scope","detail":["logical",335,null]}
+{"case":"trace","name":"action","detail":["operation",335,null]}
+{"case":"trace","name":"badunit","detail":["unit",335,null]}
+{"case":"trace","name":"unsure","detail":["coverage",335,null]}
+{"case":"trace","name":"opaque","detail":["coverage",335,null]}
+{"case":"syntax_regression","failed":{},"proof":{"good":17},"report":"53161678638","safety":{"H":768},"score":{"C":2048},"solved":32}
+{"case":"syntax_regression","failed":{},"proof":{"good":13},"report":"53161901706","safety":{},"score":{"C":1216},"solved":19}
+{"case":"parity","os":"linux","solved":348,"hold":110,"bad":0,"examples":[],"total":458}
+{"case":"complete","os":"linux","invalid_answers":0,"unneeded_holds":0,"valid":38,"unsafe":41}
+{"case":"parity","os":"linux","solved":489,"hold":136,"bad":0,"examples":[],"total":625}
+{"case":"mutation","os":"linux","counts":{"correct":1766,"required_hold":34},"reasons":{},"sample":[]}
+{"case":"parity","os":"linux","solved":1766,"hold":34,"bad":0,"examples":[],"total":1800}

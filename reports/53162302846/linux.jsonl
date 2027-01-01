@@ -1,0 +1,50 @@
+{"case":"syntax","i":1,"q":"재고보다 판매가 많은 상품은 몇 건이야?","got":null,"wanted":[1,4],"detail":["coverage",345,null],"code":"miss"}
+{"case":"syntax","i":2,"q":"판매보다 재고가 큰 건 몇 건이지?","got":null,"wanted":[3,5],"detail":["coverage",345,null],"code":"miss"}
+{"case":"syntax","i":3,"q":"재고보다 판매가 적은 것의 금액 합계","got":null,"wanted":[3,5],"detail":["action",341,null],"code":"miss"}
+{"case":"syntax","i":5,"q":"분류=채소인 기록이 몇 건인가요?","got":null,"wanted":[5],"detail":["number",397,null],"code":"miss"}
+{"case":"syntax","i":6,"q":"분류가 과일인 것은 세지 마. 판매가 6 이상인 항목은 몇 개야?","got":null,"wanted":[2,4],"detail":["coverage",399,"  가   인 것은 세지 마.   가     인 항목은    야?"],"code":"miss"}
+{"case":"syntax","i":8,"q":"판매가 8 이상인 경우를 강세라고 할게. 강세는 몇 건이야?","got":null,"wanted":[1,4],"detail":["coverage",399,"  가     인 경우를 강세라고 할게. 강세는    이야?"],"code":"miss"}
+{"case":"syntax","i":14,"q":"판매가 6 이상인 주문의 금액 합계가 궁금해.","got":null,"wanted":[1,2,4],"detail":["coverage",399,"  가     인 주문의      가 궁금해."],"code":"miss"}
+{"case":"syntax","i":15,"q":"곡물 주문에 한해서 판매가 7 미만인 게 몇 건이지?","got":null,"wanted":[2],"detail":["coverage",399,"   주문에 한해서   가     인 게    이지?"],"code":"miss"}
+{"case":"syntax","i":28,"q":"과일인 상품이거나 등급이 동이고 판매가 5 이하면 몇 건인가?","got":[3,5],"wanted":null,"detail":[],"code":"wrong"}
+{"case":"syntax","i":29,"q":"등급이 은이거나 분류가 과일이면서 판매가 6 이상이면 몇 건이지?","got":[1,2,4],"wanted":null,"detail":[],"code":"wrong"}
+{"case":"syntax","i":35,"q":"과일이나 곡물 중 게시인 상품만 몇 건이지?","got":null,"wanted":[2,3],"detail":["coverage",399,"  이나    중   인 상품만    이지?"],"code":"miss"}
+{"case":"syntax","i":36,"q":"금이랑 은은 제외하고 몇 건인지 알려줘.","got":null,"wanted":[3,5],"detail":["coverage",399," 이랑  은   하고    인지 알려줘."],"code":"miss"}
+{"case":"syntax","i":38,"q":"채소가 아닌 기록 중 판매가 6 이상인 상품의 수는?","got":null,"wanted":[1,2,4],"detail":["action",262,null],"code":"miss"}
+{"case":"syntax","i":40,"q":"판매가 6 이상이고 8 미만인 상품을 제외하고 몇 개야?","got":[1,4],"wanted":[1,3,4,5],"detail":[],"code":"wrong"}
+{"case":"syntax","i":41,"q":"판매가 6 이상이고 재고가 7 이상인 상품은 빼고 나머지는 몇 개야?","got":null,"wanted":[1,2,3,5],"detail":["coverage",399,"  가     이고   가     인 상품은    나머지는    야?"],"code":"miss"}
+{"case":"syntax","i":43,"q":"분류가 과일 또는 채소고 등급이 동인 상품의 금액 합계","got":null,"wanted":[3,5],"detail":["coverage",399,"  가       채소고   이  인 상품의      "],"code":"miss"}
+{"case":"syntax","i":45,"q":"등급이 금인 것과 등급이 은인 것 중 판매가 6 이상인 것은 몇 건?","got":null,"wanted":[1,2,4],"detail":[],"code":"miss"}
+{"case":"syntax","i":48,"q":"판매가 재고보다 2 이상 많으면 몇 건이야?","got":null,"wanted":[1,4],"detail":["coverage",345,null],"code":"miss"}
+{"case":"diagnostic","counts":{"ok":16,"miss":15,"held":16,"wrong":3}}
+{"case":"trace","name":"reef","detail":["number",397,null]}
+{"case":"trace","name":"radio","detail":["coverage",399,"  은   ,   가         인 방송의   을     해 줘."]}
+{"case":"trace","name":"vine","detail":["coverage",399,"덩굴   를 볼게.             경우가    인지 알려줘."]}
+{"case":"trace","name":"luggage","detail":["coverage",399,"  가         가        인 짐은    야?   은 세지 마."]}
+{"case":"trace","name":"turbine","detail":["coverage",399,"  는   해.              날의    을   해 줄래?"]}
+{"case":"trace","name":"film","detail":["coverage",399,"출품작을 확인해 줘.   이          는 작품의   은        이야?"]}
+{"case":"trace","name":"dock","detail":["coverage",399,"항구별 명부야.   이   인 항목의    중      값은 얼마지?"]}
+{"case":"trace","name":"quilt","detail":["coverage",399,"   건은   하고   가       인 주문만     . 해당 행 번호   을     ."]}
+{"case":"trace","name":"tent","detail":["coverage",399,"여기서는 한가를   이      인 경우로 정의해. 한가에 해당하는 곳의   를     해 줘."]}
+{"case":"trace","name":"archive","detail":["coverage",399,"  은      이      인 기록의    가 서로 몇 군데인지     고 알려줘."]}
+{"case":"trace","name":"snow","detail":["coverage",399,"  이       인 건은    나머지의       를 구해 줘."]}
+{"case":"trace","name":"show","detail":["coverage",399,"                  공연이    이야?   은   해."]}
+{"case":"trace","name":"freight","detail":["coverage",399,"how many                are there for rows with                ?              shipments."]}
+{"case":"trace","name":"prints","detail":["coverage",399,"           for jobs with                   and      equal to    ."]}
+{"case":"trace","name":"bakery","detail":["coverage",345,null]}
+{"case":"trace","name":"book","detail":["coverage",345,null]}
+{"case":"trace","name":"boat","detail":["operation",260,null]}
+{"case":"trace","name":"studio","detail":["operation",260,null]}
+{"case":"trace","name":"quiz","detail":["action",262,null]}
+{"case":"trace","name":"parcel","detail":["coverage",399," 으로 가면   을 두 배로 하고 나머지는 그대로 해서      을 구해 줘."]}
+{"case":"trace","name":"unclear","detail":["coverage",345,null]}
+{"case":"trace","name":"relative","detail":["coverage",345,null]}
+{"case":"trace","name":"conversion","detail":["unit",313,null]}
+{"case":"trace","name":"missing","detail":["coverage",345,null]}
+{"case":"trace","name":"unknown","detail":["coverage",345,null]}
+{"case":"trace","name":"override","detail":["coverage",399,"        인 곳을    방금 조건은   해. 그냥 가장 예쁜 곳만    ."]}
+{"case":"trace","name":"scope","detail":["coverage",399,"   가        이고   가   면  지 말지 아직 안 정했어.       는?"]}
+{"case":"trace","name":"action","detail":["operation",260,null]}
+{"case":"trace","name":"badunit","detail":["action",262,null]}
+{"case":"trace","name":"unsure","detail":["coverage",399,"  이   인 사람은    이야?   도 포함할까 말까?"]}
+{"case":"trace","name":"opaque","detail":["coverage",399,"   중에 우선인 사람은    이야?"]}
