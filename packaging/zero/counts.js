@@ -1,14 +1,23 @@
 /* Integer count certificates. The small-input simulation below uses no formulas. */
 "use strict";
 function countRules(rules) {
+  const process=processRules(rules);
   const events=["either","both","exclusive"];
   const gcd=(a,b)=>{while(b){const r=a%b;a=b;b=r;}return a};
   const lcm=(a,b)=>a/gcd(a,b)*b;
   const whole=(n,min=0,max=1e12)=>Number.isSafeInteger(n)&&min<=n&&n<=max;
-  const accepts=(op,x)=>x.every(v=>whole(v))&&x[1]>0&&
+  const accepts=(op,x,plan)=>{
+    if(rules[op]?.process){
+      try{process.solve({...plan,op,x});return true}catch(_){return false}
+    }
+    return x.every(v=>whole(v))&&x[1]>0&&
     (!(events.includes(op)||op==="posts")||x[0]>0)&&(op!=="cycles"||x[1]>x[2]);
+  };
   function read(s){
+    const extra=process.read(s);
+    if(extra)return extra;
     for (const [op,rule] of Object.entries(rules)){
+      if(rule.process)continue;
       for(const pattern of rule.patterns){
         const m=s.match(new RegExp("^(?:"+pattern+")$","u"));
         if(!m)continue;
@@ -19,7 +28,9 @@ function countRules(rules) {
     }
     return null;
   }
-  function check({op,x},{value:k,proof:p}){
+  function check(plan,{value:k,proof:p}){
+    const {op,x}=plan;
+    if(rules[op]?.process)return process.check(plan,{value:k,proof:p});
     if(!rules[op]||!accepts(op,x)||!whole(k,0,2e12)||!p||typeof p!=="object"||Array.isArray(p))return false;
     if(Object.values(p).some(v=>v!==null&&!whole(v,0,2e12)))return false;
     const [a,b,c]=x;
@@ -42,6 +53,7 @@ function countRules(rules) {
       same({"상자 수":n,"전체 자리":n*b,"남는 자리":n*b-a});
   }
   function solve(plan){
+    if(rules[plan.op]?.process)return process.solve(plan);
     const {op,x}=plan,[a,b,c]=x;
     let value,proof;
     if(events.includes(op)){
@@ -90,6 +102,7 @@ function countRules(rules) {
     return count;
   }
   function world(plan){
+    if(rules[plan.op]?.process)return process.world(plan);
     const op=plan.op, cases=[];
     const test=x=>{
       const k=simulated(op,x);

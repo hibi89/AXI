@@ -21,6 +21,8 @@ from axi.zero import EXAMPLES,answer,verify_answer
 from zero_domains30 import TEXT,inputs
 from zero_language_audit import GOOD,HOLD
 from axi.zero_counts import EXAMPLES as COUNT,RULES
+from axi.zero_process import RULES as PROCEDURES
+from zero_domains42 import ALL as NEW42,rows as rows42
 from zero_domains34 import TEMPLATES as TRAIN,rows as material_rows
 from zero_domains35 import TEMPLATES as NUMERIC,rows as count_rows
 
@@ -52,7 +54,7 @@ for(const [q,src,expected] of challenge){
   const out=engine.answer(q), lab=testLab.run(out,src);
   const actual=[lab.microcases,lab.tested,lab.shared_cases,lab.unanimous_cases,
     lab.shared&&[lab.shared.x,lab.shared.candidates,lab.shared.actual,lab.shared.predicted],
-    lab.replacement,lab.induced,lab.active,lab.predictions.map(x=>[x.status,x.predicted??null,x.errors??null])];
+    lab.replacement,lab.induced,lab.active,lab.sequence??null,lab.predictions.map(x=>[x.status,x.predicted??null,x.errors??null])];
   if(JSON.stringify(actual)!==JSON.stringify(expected))fail.push(["lab",q,actual,expected]);
 }
 console.log(JSON.stringify({node:process.version,solved,hold,altered,lab:challenge.length,mismatches:fail.length,examples:fail.slice(0,4)}));
@@ -150,6 +152,30 @@ QA=r"""
     check(recheck(JSON.stringify(snapshot)).value===k,"recheck-"+op);
     check(el("replayInfo").hidden&&doc.scrollWidth<=innerWidth,"layout-"+op);
   }
+  for(const [op,k] of Object.entries({wait:6,pages:5,growth:121,shift:16,dial:3,play:5,tank:3,stairs:9,flow:3})){
+    el("problem").value=op;
+    el("problem").dispatchEvent(new Event("change"));
+    check(el("usage").hidden&&snapshot.value===k&&snapshot.lab.microcases>0,"process-"+op);
+    type("changes",snapshot.plan.x.join(","));
+    el("compare").click();
+    check(snapshot.variations.results[0].value===k&&recheck(JSON.stringify(snapshot)).value===k,"reproduce-"+op);
+    check(doc.scrollWidth<=innerWidth,"layout-"+op);
+  }
+  type("q","흐름: 289 | 포장 3 | 포장 2");
+  type("formula","a//6\na//3//2");
+  el("go").click();
+  check(snapshot.lab.shared.actual===1&&snapshot.lab.sequence.period===6,"shared-process");
+  type("changes","0\n6\n7\n49\n611");
+  el("compare").click();
+  check(snapshot.variations.results.every(r=>r.method==="periodic"),"learn-process");
+  putRecord(recheck(JSON.stringify(snapshot)));
+  check(snapshot.variations.results.map(r=>r.value).join(",")==="0,1,2,9,102","repeat-process");
+  type("q","흐름: 5 | 포장 1000000");
+  el("go").click();
+  type("changes","1000001");
+  el("compare").click();
+  const late=snapshot.variations.results[0];
+  check(late.value===2&&late.method==="rejected","refute-process");
   document.querySelector('[data-n="1"]').click();
   check(!el("usage").hidden,"redisplay");
   el("clear").click();
@@ -197,7 +223,10 @@ def node_checks(html,folder):
             if isinstance(obj,ast.Constant) and isinstance(obj.value,str) and len(obj.value)>=16:
                 samples.append(obj.value)
     samples.extend([q for q,_ in GOOD]+HOLD+list(COUNT))
-    for tasks,rows in [(NUMERIC,count_rows),(TRAIN,material_rows)]:
+    extra=[r["example"] for r in PROCEDURES.values()]+["흐름: 2 | 포장 75","흐름: 5 | 포장 1000000",
+        "흐름: 8 | 포장 3 | 포장 2","흐름: 729 | 근무 3 4 | 대기 5"]
+    samples.extend(extra)
+    for tasks,rows in [(NUMERIC,count_rows),(TRAIN,material_rows),(NEW42,rows42)]:
         for name,line in tasks.items():
             samples.extend(line.format(*row) for row in rows(name))
     for name,template in TEXT.items():
@@ -229,8 +258,10 @@ def node_checks(html,folder):
         ["a//0","abs(a-b)","a//-3","b%(-2)","min(a)","x"],
         ["2**8","__import__('os')","(b+c)*2%3","min([a,b])","sum([a,-b])","a//3"],
     ]
-    for i,q in enumerate(list(EXAMPLES)+[s.format(**inputs(k,"lab-31",1)[0]) for k,s in TEXT.items()]+list(COUNT)+[replay["question"]]+[line.format(*material_rows(k)[0]) for k,line in TRAIN.items()]):
+    for i,q in enumerate(extra+list(EXAMPLES)+[s.format(**inputs(k,"lab-31",1)[0]) for k,s in TEXT.items()]+list(COUNT)+[replay["question"]]+[line.format(*material_rows(k)[0]) for k,line in TRAIN.items()]):
         suite=list(probes)
+        if q in extra:
+            suite.append(["a + 1","1 + a","a * 2"])
         if q in COUNT:
             suite.append([list(RULES.values())[COUNT.index(q)]["formula"],"a+b","b+a"])
         if q==replay["question"]:
@@ -240,7 +271,7 @@ def node_checks(html,folder):
             joint=lab["shared"]
             expected=[lab["microcases"],lab["tested"],lab["shared_cases"],lab["unanimous_cases"],
                 joint and [list(joint["stock"].values()),joint["candidates"],joint["actual"],joint["predicted"]],
-                lab["replacement"],lab["induced"],lab["active"],[[r["status"],r.get("predicted"),r.get("errors")] for r in lab["predictions"]]]
+                lab["replacement"],lab["induced"],lab["active"],lab.get("sequence"),[[r["status"],r.get("predicted"),r.get("errors")] for r in lab["predictions"]]]
             challenge.append([q,src,expected])
     script=folder/"verify.cjs"
     script.write_text(html.split("<script>")[1].split("</script>")[0]+NODE,encoding="utf8")

@@ -53,7 +53,7 @@ function render(out,claims){
     get("reason").textContent=count.explanation;
     plan.names.forEach((name,i)=>add(name,num(plan.x[i])));
     for(const [name,v] of Object.entries(p))text.push(name+" · "+(v===null?"해당 없음":num(v)));
-    text.push("","계산식",plan.names.map((name,i)=>"abcdefgh"[i]+" = "+name).join(", "),count.formula);
+    text.push("",count.process?"계산 방법":"계산식",plan.names.map((name,i)=>"abcdefgh"[i]+" = "+name).join(", "),count.formula);
   }else if(plan.slots){
     const names=p.ids.map(i=>plan.names[i]).join(" + ");
     const u=plan.units[p.ids[0]]||"개";
@@ -168,7 +168,7 @@ function labPanel(batch,sources,plan) {
   const line=(tag,s,style="")=>{
     const e=node(tag,s);e.className=style;box.append(e);result.push(s);
   };
-  line("h3",batch.microcases?"작은 입력 "+num(batch.microcases)+"건 독립 검산":"현재 입력만 검산");
+  line("h3",batch.microcases?"별도 입력 "+num(batch.microcases)+"건 독립 검산":"현재 입력만 검산");
   if(!batch.microcases)line("p","재료 종류나 사용량이 탐색 범위를 넘었습니다. 이 경우 다른 재고에서의 오답은 찾을 수 없습니다.");
   line("p",batch.symbols.join(", "));
   const joint=batch.shared;
@@ -200,6 +200,11 @@ function labPanel(batch,sources,plan) {
     const a=batch.active;
     line("p","재료량을 바꿔 가며 한 세트를 만들 수 있는지 "+num(a.queries)+"번 물어 최소 조합 "+num(a.minima)+"개를 찾았습니다.");
   }
+  if(batch.sequence){
+    const s=batch.sequence;
+    if(s.status==="checked")line("p","처음 65건으로 시작 수량 "+s.start+"부터 "+s.period+"씩 늘면 결과가 "+s.delta+"씩 변하는 규칙을 찾았습니다. 추가 56건에 맞아도 새 수량을 다시 검산합니다.","ok");
+    if(s.status==="rejected")line("p","반복 가설 기각 · 수량 "+num(s.at)+"에서 예상 "+show(s.predicted)+", 실제 "+num(s.actual)+". 단계별 결과를 사용합니다.","found");
+  }
   const item=batch.induced;
   if(item.formula){
     line("p","작은 입력과 결과에서 찾은 후보식","ok");
@@ -212,7 +217,7 @@ function labPanel(batch,sources,plan) {
   if(batch.replacement===item.formula&&item.formula){
     line("p","입력 조건에서 계산한 식과도 일치합니다.");
   }else if(batch.replacement){
-    line("p",count?"조건에 맞는 계산식":"배분 조건에서 도출한 최대 수량 계산식","ok");
+    line("p",count?"조건에서 찾은 계산 방법":"배분 조건에서 도출한 최대 수량 계산식","ok");
     line("code",batch.replacement);
   }else line("p","교정 방법은 두 제조법을 섞는 범위가 겹치는지 확인해 최대 제작 수를 찾는 것입니다.","ok");
   line("p","입력 조건에서 다시 계산한 수량을 최종 답으로 사용합니다.");
@@ -221,7 +226,7 @@ function labPanel(batch,sources,plan) {
 function makeRecord(q,claims,sources,runLab){
   const out=ax.answer(q);
   if(out.status!=="SOLVED")return out;
-  const record={version:"AX ZERO 1.0",input:q,claims,sources,...out};
+  const record={version:"AX ZERO 1.1",input:q,claims,sources,...out};
   if(runLab){
     try{record.lab=laboratory.run(out,sources)}
     catch(_){return {status:"HOLD",message:"독립 검산이 완료되지 않았습니다. 조건과 식을 확인하세요."}}
@@ -247,13 +252,15 @@ function trySeries(record,raw){
     if(x.length!==plan.names.length||parts.some(z=>!/^[0-9]{1,13}$/.test(z)||Number(z)>1e12))
       throw Error((ix+1)+"번째 줄 · "+AX_DATA.reasons.vary);
     const q={...plan,x};
-    if(plan.op&&!ax.counts.accepts(plan.op,x))throw Error((ix+1)+"번째 줄 · 주기, 간격, 소모와 회복 조건을 확인하세요.");
+    if(plan.op&&!ax.counts.accepts(plan.op,x,q))throw Error((ix+1)+"번째 줄 · 주기, 간격, 소모와 회복 조건을 확인하세요.");
     const proof=ax.solve(q);
     let method="original";
     try{
       if(proposal){
         const again=ax.solve({names:plan.names,x,[proposal.kind]:proposal.rows});
         method=again.value===proof.value?"reconstructed":"rejected";
+      }else if(learned.sequence?.status==="checked"){
+        method=extrapolate(learned.sequence,x[0])===proof.value?"periodic":"rejected";
       }else if(evaluate){
         method=evaluate(x)===BigInt(proof.value)?"induced":"rejected";
       }
@@ -265,7 +272,7 @@ function trySeries(record,raw){
 function showSeries(batch){
   const title=get("comparison");
   const unit=snapshot.plan.op?AX_DATA.rules[snapshot.plan.op].unit:"세트";
-  const verbs={original:"조건 검산",reconstructed:"복원한 조건 대조",induced:"후보식 대조",rejected:"재사용 기각 후 다시 계산"};
+  const verbs={periodic:"주기 가설 대조",original:"조건 검산",reconstructed:"복원한 조건 대조",induced:"후보식 대조",rejected:"재사용 기각 후 다시 계산"};
   title.textContent=batch.results.map(r=>r.x.join(", ")+" → "+num(r.value)+unit+" · "+verbs[r.method]).join("\n");
 }
 function setupSeries(record){
@@ -297,11 +304,15 @@ get("compare").onclick=()=>{
 function recheck(raw){
   if(typeof raw!=="string"||raw.length>2000000)throw Error();
   const d=JSON.parse(raw);
-  if(!d||d.version!=="AX ZERO 1.0"||typeof d.input!=="string"||d.input.includes("\r")||
+  if(!d||!["AX ZERO 1.0","AX ZERO 1.1"].includes(d.version)||typeof d.input!=="string"||d.input.includes("\r")||
      !Array.isArray(d.claims)||d.claims.length>8||d.claims.some(n=>!Number.isSafeInteger(n)||n<0||n>8e12)||
      !Array.isArray(d.sources)||d.sources.length>6||d.sources.some(s=>typeof s!=="string"||s.length>1024||/[\r\n]/.test(s)||!s.length)||
      (d.sources.length&&!d.lab))throw Error();
   const out=makeRecord(d.input,d.claims,d.sources,!!d.lab);
+  if(d.version==="AX ZERO 1.0"){
+    if(out.plan?.op&&AX_DATA.rules[out.plan.op]?.process)throw Error();
+    out.version=d.version;
+  }
   if(d.variations)out.variations=trySeries(out,d.variations.raw);
   if(out.status!=="SOLVED"||!same(out,d))throw Error();
   return out;
@@ -347,7 +358,7 @@ get("replay").onclick=()=>{
   get("formula").value=AX_DATA.replay.sources.join("\n");
   clearResult();calculate(true);
 };
-for(const key of ["boxes","empty","extra","posts","cycles","both","either","exclusive"]){
+for(const key of ["flow","wait","shift","pages","tank","dial","play","stairs","growth","boxes","empty","extra","posts","cycles","both","either","exclusive"]){
   const rule=AX_DATA.rules[key];
   const item=node("option",rule.title);item.value=key;get("problem").append(item);
 }

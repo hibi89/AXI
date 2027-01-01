@@ -137,7 +137,7 @@ footer span:last-child{white-space:nowrap;letter-spacing:.08em}
         <button type="button" data-n="0">구슬 세트</button><button type="button" data-n="1">혼합 재료</button>
         <button type="button" data-n="2">두 제조법</button><button type="button" data-n="3">English</button>
       </div>
-      <select id="problem" aria-label="포장, 기둥, 반복, 신호 문제 예시 선택"><option value="">다른 예시 · 포장, 기둥, 반복, 신호</option></select>
+      <select id="problem" aria-label="수량, 일정, 연결 계산 예시 선택"><option value="">예시 더 보기 · 포장, 일정, 연결 계산</option></select>
       <textarea id="q" maxlength="1600" rows="5" spellcheck="false" autocomplete="off" placeholder="재고와 세트당 필요량을 적어 주세요."></textarea>
       <p id="printq" hidden></p>
       <label class="field" for="guess">비교할 예상 답 <span>· 선택</span></label>
@@ -159,6 +159,8 @@ footer span:last-child{white-space:nowrap;letter-spacing:.08em}
         <p><b>섞어서 사용</b> · <code>사과/배 2개</code>는 두 종류에서 합쳐 2개를 씁니다. <code>아무거나 1개</code>는 전체 재료 중 1개입니다.</p>
         <p><b>두 제조법</b> · <code>사과 2개 + 배 1개 | 사과 1개 + 배 2개</code>처럼 두 가지 완성 조건을 분리합니다. 세트마다 다른 제조법을 쓸 수 있습니다.</p>
         <p>반복, 포장, 간격, 신호는 위 목록의 예시를 고른 뒤 숫자를 바꿔 보세요. 신호는 0초를 제외하고 마지막 초를 포함합니다. 반복 작업은 끝난 뒤에만 회복합니다.</p>
+        <p><strong>여러 단계를 이어서 계산</strong><br><code>흐름: 125 | 화면 8 1 | 포장 4 | 대진 2</code><br>사진 125장을 8장씩 한 장 겹치게 보여 주면 18화면입니다. 4화면씩 묶으면 5묶음, 2개씩 겨뤄 하나를 고르면 3라운드입니다.</p>
+        <p>포장(용량), 화면(용량과 겹침), 근무(근무일과 휴무일), 대기(간격), 회전(칸 수와 시작 위치), 대진(한 조의 크기), 보충(차감과 보충 및 일수)을 최대 6단계로 연결하세요. 수량만 바꿀 때는 첫 숫자를 한 줄에 하나씩 씁니다.</p>
         <button id="demo">구슬 문제로 서로 다른 세 식 비교</button>
         <p>재료는 1~8가지, 수량은 정수입니다. 가격, 예외, 단위 환산은 지원하지 않아요. 결과의 조건이 의도와 같은지 확인하세요.</p>
       </details>
@@ -189,7 +191,7 @@ footer span:last-child{white-space:nowrap;letter-spacing:.08em}
     </section>
   </div>
 </main>
-<footer><span>이 파일은 입력을 서버로 전송하지 않습니다. 복사하거나 저장한 결과는 기기에 남을 수 있습니다.</span><span>AXI &nbsp; / &nbsp; AX ZERO 1.0</span></footer>
+<footer><span>이 파일은 입력을 서버로 전송하지 않습니다. 복사하거나 저장한 결과는 기기에 남을 수 있습니다.</span><span>AXI &nbsp; / &nbsp; AX ZERO 1.1</span></footer>
 </div>
 <script>
 /* ENGINE */

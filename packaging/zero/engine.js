@@ -19,6 +19,7 @@ function createZero(lang) {
   function extract(q) {
     need(typeof q==="string"&&q.length>0&&q.length<=1600,"length");
     let t=q.normalize("NFKC").toLowerCase().trim();
+    t=t.replace(/\bsingle-elimination\b/gu,"single elimination");
     need(!/[^가-힣a-z0-9_.,:;/?!=+|\s()·]/u.test(t),"characters");
     t=t.replace(/(?<![0-9,])[0-9]{1,3}(?:,[0-9]{3})+(?![0-9,])/gu,s=>s.replace(/,/g,""))
        .replace(/[\r\n]+/g,"; ").replace(/\s+/g," ");

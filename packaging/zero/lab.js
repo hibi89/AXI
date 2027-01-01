@@ -242,7 +242,8 @@ function counterLab(engine) {
     repeated.sort((a,b)=>b.candidates.length-a.candidates.length||total(a.x)-total(b.x)||compare(a.x,b.x)||(BigInt(a.predicted)<BigInt(b.predicted)?-1:1));
     const shared=repeated[0]||null;
     if(shared)shared.certificate=engine.solve({...plan,x:shared.x});
-    return {microcases,tested:cases.length,predictions,shared,induced,active,
+    const extra=plan.op==="flow"?{sequence:inferLine(cases.slice(0,microcases))}:{};
+    return {microcases,tested:cases.length,predictions,shared,induced,active,...extra,
             shared_cases:new Set(repeated.map(c=>c.x.join())).size,
             unanimous_cases:repeated.filter(c=>c.candidates.length===sources.length).length,
             replacement:formula(out),symbols:names.map((v,i)=>alphabet[i]+" = "+v)};

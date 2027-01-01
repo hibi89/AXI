@@ -13,10 +13,11 @@ sys.path.insert(0,str(ROOT/"src"))
 from axi.zero import EXAMPLES, REASONS
 from axi.zero_lang import GRAMMAR
 from axi.zero_counts import RULES
+from axi.zero_process import RULES as PROCESSES
 from axi.zero_induce import pool
 
 WEB=ROOT/"packaging"/"zero"
-FILES=("__init__","zero","zero_engine","zero_counts","zero_active","zero_induce","zero_lang","zero_lab","zero_desktop","expression","task","model")
+FILES=("__init__","zero","zero_engine","zero_counts","zero_process","zero_active","zero_induce","zero_lang","zero_lab","zero_desktop","expression","task","model")
 
 
 def text(path):
@@ -25,9 +26,9 @@ def text(path):
 
 def browser():
     demo=json.loads(text(WEB/"replay.json"))
-    data=json.dumps(dict(**GRAMMAR,examples=EXAMPLES,reasons=REASONS,rules=RULES,replay=demo,pool={str(n):pool(n) for n in (2,3)}),ensure_ascii=False,sort_keys=True)
+    data=json.dumps(dict(**GRAMMAR,examples=EXAMPLES,reasons=REASONS,rules={**RULES,**PROCESSES},replay=demo,pool={str(n):pool(n) for n in (2,3)}),ensure_ascii=False,sort_keys=True)
     assert "</script" not in data.lower()
-    core="const AX_DATA="+data+";\n"+text(WEB/"active.js")+"\n"+text(WEB/"counts.js")+"\n"+text(WEB/"engine.js")+"\n"+text(WEB/"lab.js")
+    core="const AX_DATA="+data+";\n"+text(WEB/"active.js")+"\n"+text(WEB/"process.js")+"\n"+text(WEB/"counts.js")+"\n"+text(WEB/"engine.js")+"\n"+text(WEB/"lab.js")
     html=text(WEB/"page.html").replace("/* ENGINE */",core).replace("/* VIEW */",text(WEB/"view.js"))
     assert "/* ENGINE */" not in html and html.count("</script>")==2
     return html.encode()

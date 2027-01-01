@@ -1,4 +1,4 @@
-name: AXI speed R043A
+name: AXI speed R043B
 on:
   push:
     branches: [research/axi-speed]
@@ -28,3 +28,5 @@ jobs:
         run: python -I -B -X utf8 ci/zero_process_check.py
       - name: Preserve the existing six frozen studies
         run: python -I -B -X utf8 ci/zero_evidence.py
+      - name: Validate Python and JS through packaged Chrome, file restore and series
+        run: python -I -B -X utf8 ci/zero_package_check.py --emit --screenshot
