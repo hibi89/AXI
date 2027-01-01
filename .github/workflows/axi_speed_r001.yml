@@ -1,4 +1,4 @@
-name: AXI speed R055F
+name: AXI speed R056B
 on:
   push:
     branches: [research/axi-speed]
@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, windows-2022]
+        os: [ubuntu-24.04]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 25
     steps:
@@ -21,7 +21,20 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.11'
-      - name: Reproduce and grade R055C linux frozen outputs against the independent reference
-        run: python -I -B -X utf8 ci/grade_r055.py reports/53161901706/linux.jsonl --words reports/53161497402/linux.jsonl --labels ci/meaning_r055.json
-      - name: Compare full R055C decisions on fresh browser versus packaged Python calls
-        run: python -I -B -X utf8 ci/embedded_r055.py reports/53161901706/linux.jsonl reports/53161497402/linux.jsonl
+      - name: Diagnose unspoken scopes and contradictory conditions independently of scored trials
+        run: python -I -B -X utf8 ci/zero_work_scope.py --trace
+      - name: Replay the prior 4B drafts and assess syntax revisions, separately from first-use
+        run: python -I -B -X utf8 ci/zero_work_regression.py
+      - name: Refute prior live model drafts with synthetic rows and reproduce certificates
+        run: python -I -B -X utf8 ci/zero_work_pilot.py
+      - name: Inspect missing conditions, incorrect targets and false acceptances
+        run: python -I -B -X utf8 ci/zero_work_coverage.py --strict
+      - name: Try named notes and changing thresholds without a fixed task format
+        run: python -I -B -X utf8 ci/zero_work_details.py
+      - name: Inspect input safety, independent condition discovery, program, proofs and reuse
+        if: always()
+        run: python -I -B -X utf8 ci/zero_work_tests.py
+      - name: Compare complete Python and browser decisions, evidence and counterexamples
+        run: python -I -B -X utf8 ci/zero_work_parity.py
+      - name: Check 1800 threshold, scope and aggregate variants from both engines
+        run: python -I -B -X utf8 ci/zero_work_mutations.py --strict

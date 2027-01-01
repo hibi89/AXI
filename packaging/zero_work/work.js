@@ -130,9 +130,10 @@ function createWork(data) {
   function expand(q,schema,rows) {
     const definitions=[];
     for(let i=0;i<2;i++){
-      const m=pattern(L.term,"").exec(q);
+      const direct=pattern(L.term,"").exec(q)||pattern(L.altterm,"").exec(q);
+      const m=direct||pattern(L.tailterm,"").exec(q);
       if(!m)break;
-      const [,term,meaning]=m,rest=q.slice(m[0].length);
+      const term=m[direct?1:2],meaning=m[direct?2:1],rest=q.slice(m[0].length);
       need(!own(schema,term)&&!meaning.includes(term)&&!rows.some(row=>Object.values(row).includes(term)),"meaning");
       need(!pattern(L.either+"|"+L.neg).test(meaning)&&!/(?:이고|면서|또|및|하고|[,])/.test(meaning),"logical");
       const matches=Array.from(rest.matchAll(pattern(tokenPattern(term),"g")));
@@ -212,12 +213,18 @@ function createWork(data) {
         labels.get(val).push(field);
       }
     }
-    const tokens=mentions(q,[...keys(schema),...labels.keys()]);
-    const names=tokens.filter(t=>own(schema,t[2])),values=tokens.filter(t=>labels.has(t[2]));
+    const tokens=mentions(q,[...keys(schema),...labels.keys()]).filter(([a,b,x])=>
+      !(x==="중"&&a>0&&/^에(?:서)?\s/.test(q.slice(b))&&!/(?:=|이|가|은|는)\s*$/.test(q.slice(0,a))));
+    let names=tokens.filter(t=>own(schema,t[2]));
+    const values=tokens.filter(t=>labels.has(t[2]));
     need(!names.some(t=>values.includes(t)),"field");
     const ranges=tokens.map(t=>t.slice(0,2));
     const header=pattern(L.preface,"").exec(q);
-    if(header&&!pattern(L.prealert,"").test(header[0])&&!tokens.some(t=>t[0]<header[0].length))ranges.push(range(header));
+    if(header&&!pattern(L.prealert+"|"+L.block+"|"+L.neg).test(header[0])&&!values.some(t=>t[0]<header[0].length)){
+      if(!names.some(t=>t[0]<header[0].length)||/를\s*볼게|을\s*볼게/.test(header[0])){
+        ranges.push(range(header));names=names.filter(t=>t[0]>=header[0].length);
+      }
+    }
     const surface=blank(q,ranges);
     need(!pattern(L.block).test(surface),"operation");
     need(!pattern(L.unsupported).test(surface),"meaning");
@@ -241,12 +248,31 @@ function createWork(data) {
       const allowed=labels.get(value),name=anchor(q,names,a,b,allowed);
       need(name||allowed.length===1,"field");
       add(a,b,name?name[2]:allowed[0],"eq",value,name);
+      if(name&&name[1]<=a&&/^\s*(?:=|==|equal to)\s*$/i.test(q.slice(name[1],a)))ranges.push([name[1],a]);
+    }
+    for(const name of names){
+      const [,stop,k]=name;
+      for(const [meaning,domain] of L.verbs){
+        const m=pattern("^(?:이|가|을|를|은|는)?\\s+("+meaning+")(?=[,.!?]|\\s|$)","").exec(q.slice(stop));
+        if(!m)continue;
+        const allowed=domain.filter(v=>labels.has(v)&&labels.get(v).includes(k));
+        const b=stop+m[0].length,a=b-m[1].length;
+        if(allowed.length===1&&!values.some(t=>t[0]<b&&t[1]>a)){
+          add(a,b,k,"eq",allowed[0],name);ranges.push([a,b]);
+        }
+        break;
+      }
     }
     for(let i=1;i<names.length;i++){
       const left=names[i-1],right=names[i],k=left[2],h=right[2];
       const between=q.slice(left[1],right[0]).trim();
       let end=right[1],op=null;
-      if(own(L.symbols,between))op=L.symbols[between];
+      if(between==="보다"){
+        for(const [c,p] of L.rev){
+          const m=pattern("^(?:이|가|은|는)?\\s*(?:"+p+")","").exec(q.slice(end));
+          if(m){end+=m[0].length;op=c==="gt"?"lt":"gt";break}
+        }
+      }else if(own(L.symbols,between))op=L.symbols[between];
       else if(["이","가","은","는",""].includes(between)){
         for(const [c,p] of L.relations){
           const m=pattern("^\\s*(?:"+p+")","").exec(q.slice(end));
@@ -307,6 +333,8 @@ function createWork(data) {
       const i=facts.findLastIndex(f=>f.b<=a),j=facts.findIndex(f=>f.a>=b);
       need(i>=0&&j===i+1&&(!links.size||i===prev+1),"logical");
       need(!/[,.;?!]/.test(q.slice(facts[i].b,facts[j].a)),"logical");
+      if(facts[i].field!==facts[j].field&&facts[i].op==="eq"&&facts[j].op==="eq")
+        need(!/^\s*(?:이?나|또는|혹은|\/|or)\s*$/i.test(q.slice(facts[i].b,facts[j].a)),"field");
       links.add(i);links.add(j);prev=i;ranges.push([a,b]);
     }
     for(const m of findAll(masked,L.neg)){
@@ -319,7 +347,7 @@ function createWork(data) {
     }
     for(let i=1;i<facts.length;i++){
       const f=facts[i],prev=facts[i-1];
-      if(f.negative&&prev.field===f.field&&f.op==="eq"&&prev.op==="eq"&&/^\s*(?:와|과|및|하고)\s*$/.test(q.slice(prev.b,f.a))){
+      if(f.negative&&prev.field===f.field&&f.op==="eq"&&prev.op==="eq"&&/^\s*(?:와|과|및|하고|이랑|랑)\s*$/.test(q.slice(prev.b,f.a))){
         prev.negative=true;prev.negative_source=f.negative_source;
       }
     }
@@ -333,9 +361,26 @@ function createWork(data) {
         }
       }else for(const i of links)facts[i].group="any";
     }
+    if(links.size&&unique([...links].map(i=>facts[i].field)).length!==1){
+      const lo=Math.min(...links),hi=Math.max(...links);
+      for(const [i,j] of [[lo-1,lo],[hi,hi+1]]){
+        if(i<0||j>=facts.length||facts[i].negative||facts[j].negative)continue;
+        const gap=q.slice(facts[i].b,facts[j].a);
+        if(!pattern(L.group_end,"").test(gap))need(!pattern(L.combine).test(gap),"logical");
+      }
+    }
+    for(let j=1;j<facts.length;j++){
+      const f=facts[j];
+      if(!f.negative||links.has(j)||facts[j-1].negative)continue;
+      const gap=q.slice(facts[j-1].b,f.a);
+      if(pattern(L.group_end,"").test(gap)||!pattern(L.conjunct).test(gap))continue;
+      need(j===1&&facts.length===2&&!links.size&&"제빼세뺀".includes(f.negative_source[0]),"logical");
+      const reverse={ge:"lt",le:"gt",lt:"ge",gt:"le",eq:"ne",ne:"eq"};
+      for(const r of facts)Object.assign(r,{op:reverse[r.op],negative:false,group:"any",complement:f.negative_source});
+    }
     for(const f of facts)if(f.negative)f.group="exclude";
     const rest=blank(q,ranges).toLowerCase()
-      .replace(/(?:중복\s*(?:없이|을\s*제외|제거)|한\s*번씩?만|겹쳐도|하나로|세어|모두|한\s*번|몇\s*(?:명|건|개|팀|곳|줄|행|대|종|번|가지))/g," ")
+      .replace(/(?:중복\s*(?:없이|을\s*제외|제거)|한\s*번씩?만|겹쳐도|하나로|세어|모두|한\s*번|몇\s*(?:군데|명|건|개|팀|곳|줄|행|대|종|번|가지))/g," ")
       .replace(/최솟값|최댓값|최대값|최소값|(?:있|없)는\s*대로/g," ");
     need(!pattern(L.bound).test(rest),"number");
     need(!/\d|[&|/]|(?:이외|외에는|말고|예외로|빼면|외의)|\b(?:unless|except|not|or)\b/i.test(rest),"coverage");

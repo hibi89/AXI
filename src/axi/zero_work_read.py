@@ -82,7 +82,7 @@ applicant applicants people records samples devices machines trips visitors stat
 orders visits entries runs members teams students sessions flights parcels requests workshops""".split()
 # A row noun may never override an exact category/column or absorb a new
 # modifier ending in -만, -인, -된, etc. Context words are enabled for residuals.
-FUNCTION_WORDS += HEADS + """게 나머지 나머지만 나머지를 나머지의 중인 군데 대상 합산 합한
+FUNCTION_WORDS += HEADS + """봐 봐야 랑 이랑 게 나머지 나머지만 나머지를 나머지의 중인 군데 대상 합산 합한
 궁금해 궁금합니다 알려줄 수 있을까 알아봐 구해볼래 골라내 줬으면 찾아줄 뽑아줄
 주는 건지 것인지 까지만 잡아 해줘요 어 알려줄래요 알 볼래 확인할게 들어가는 전부의
 for equal to are there among please by from do did filtered with considering we should have us""".split()
@@ -287,7 +287,7 @@ def read_number(text, m):
 def support(text, ranges):
     """Remove identified evidence and allow only light connective material."""
     rest=blank(text, ranges).lower()
-    rest=re.sub(r"(?:중복\s*(?:없이|을\s*제외|제거)|한\s*번씩?만|겹쳐도|하나로|세어|모두|한\s*번|몇\s*(?:명|건|개|팀|곳|줄|행|대|종|번|가지))"," ",rest)
+    rest=re.sub(r"(?:중복\s*(?:없이|을\s*제외|제거)|한\s*번씩?만|겹쳐도|하나로|세어|모두|한\s*번|몇\s*(?:군데|명|건|개|팀|곳|줄|행|대|종|번|가지))"," ",rest)
     rest=re.sub(r"최솟값|최댓값|최대값|최소값|(?:있|없)는\s*대로"," ",rest)
     need(not re.search(BOUND,rest,re.I),"number")
     return rest
@@ -455,6 +455,9 @@ def extract(q, schema, rows):
         i=before[-1]
         need(after[0]==i+1 and (not links or i==prev+1),"logical")
         need(not re.search(r"[,.;?!]",q[facts[i]["b"]:facts[i+1]["a"]]),"logical")
+        if facts[i]["field"]!=facts[i+1]["field"] and facts[i]["op"]==facts[i+1]["op"]=="eq":
+            gap=q[facts[i]["b"]:facts[i+1]["a"]]
+            need(not re.fullmatch(r"\s*(?:이?나|또는|혹은|/|or)\s*",gap,re.I),"field")
         links.update((i,i+1))
         prev=i
         ranges.append(m.span())
