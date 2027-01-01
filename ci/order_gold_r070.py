@@ -4,6 +4,8 @@ Each callable returns one truth value per original statement, in order. No
 automatic reading is used to define the truth conditions or expected answer.
 """
 
+# R071: match the frozen display spelling for two atom labels only.
+# salon / bistro omit a space before the suffix. No truth function changed.
 POLICY={
  "choir":(["악보가 있다","연습실이 비어 있다","합창 연습이 가능하다"],lambda a,b,c:(not(a and b) or c,a,b),lambda a,b,c:c),
  "kiln":(["유약이 마르다","가마에 넣다"],lambda a,b:(not a or b,not b),lambda a,b:a),
@@ -26,7 +28,7 @@ POLICY={
  "ramp":(["경사로가 있다","수레가 지나가다","작업이 시작되다"],lambda a,b,c:(not a or b,not b or c,not c),lambda a,b,c:a),
  "radio":(["신청곡이 있다","사연을 읽다","방송이 이어지다"],lambda a,b,c:(a or b,not b or c,not c),lambda a,b,c:a),
  "curtain":(["무대가 준비되다","조명이 들어오다","막이 오르다"],lambda a,b,c:(not a or b,not b or c,a),lambda a,b,c:not c),
- "salon":(["도착 확인이 되다","대기표를 받다","상담이 가능하다"],lambda a,b,c:(not a or b,not b or c,a),lambda a,b,c:c),
+ "salon":(["도착 확인이되다","대기표를 받다","상담이 가능하다"],lambda a,b,c:(not a or b,not b or c,a),lambda a,b,c:c),
  "badgegate":(["예약이 되어 있다","관람료를 받다"],lambda a,b:(not a or not b,a),lambda a,b:b),
  "refill":(["도장이 있다","쿠폰을 갖고 있다","리필 대상이다"],lambda a,b,c:(not(a or b) or c,b),lambda a,b,c:c),
  "repair_pass":(["보증서가 있다","교체가 가능하다"],lambda a,b:(not a or b,b),lambda a,b:a),
@@ -38,7 +40,7 @@ POLICY={
  "silk":(["원단이 있다","재단이 가능하다"],lambda a,b:(not a or b,a,not b),lambda a,b:b),
  "light":(["램프가 켜지다","알림이 오다","소리가 나다"],lambda a,b,c:(not a or b,not b or c,a,not c),lambda a,b,c:b),
  "stamps":(["포장이 완료되다","봉인이 있다"],lambda a,b:(not a or b,not a or not b,a),lambda a,b:b),
- "bistro":(["주문이 있다","예약이 있다","요리를 하다"],lambda a,b,c:(not(a or b) or c,b,not c),lambda a,b,c:a),
+ "bistro":(["주문이 있다","예약이 있다","요리를하다"],lambda a,b,c:(not(a or b) or c,b,not c),lambda a,b,c:a),
  "shuttle":(["차량이 있다","운전자가 있다","셔틀이 출발하다"],lambda a,b,c:(not(a and b) or c,a,b,not c),lambda a,b,c:c),
  "padlock":(["덮개가 닫히다","잠금이 가능하다"],lambda a,b:(not a or b,b,not b),lambda a,b:a),
 }
