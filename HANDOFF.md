@@ -1,3 +1,5 @@
+**2027-01-01 KST · [AX ZERO 설계 2판](docs/AX_ZERO_OPTIMIZATION.md)** · 추가 학습으로 회수할 시간과 탐색·검증 비용을 비교해 간격과 중지·재개를 결정한다. ZERO05-06f~h는 구현·검증 전이다. 기존 P123과 SPEED-01 R001 순서 유지.
+
 **2027-01-01 KST · [AX ZERO 연산 최적화 설계](docs/AX_ZERO_OPTIMIZATION.md)** — 병목 관찰, 후보 조합, 별도 검증, 허용된 설정 자동 선택과 복귀를 ZERO05-06a~e에 연결했다. 설계 단계이며 실행기는 미구현이다. 제품 P123, 속도 SPEED-01 R001 순서는 유지한다.
 
 **2027-01-01 · 장기 제품 구상**　[Pocket·Stick·Core·Home·Enterprise와 4B 기기 시험 계획](docs/PRODUCTS_AND_DEVICES.md)을 별도로 보존했다. 가칭과 시험 가설이며 실기기 인수 전이다. 개발 대기와 P123 순서를 유지한다.
