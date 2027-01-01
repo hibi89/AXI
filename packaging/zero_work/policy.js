@@ -25,7 +25,12 @@
         const prefix=m[1].trim();
         need(prefix&&!rx("other").test(prefix+" "),"literal");
         need(!/(?:아니|않|라도|만|뿐|하더|하겠|라든지|부터|까지|라고|있지|없지|더라|오로지)$/.test(prefix),"literal");
-        const term=prefix+(["있다","가능하다"].includes(tail)?" ":"")+tail;
+        let term;
+        if(tail.startsWith("@")){
+          const consonant=Number(tail.slice(1)),syllable=prefix.charCodeAt(prefix.length-1);
+          need(syllable>=44032&&syllable<=55203&&(syllable-44032)%28===consonant,"literal");
+          term=prefix.slice(0,-1)+String.fromCharCode(syllable-consonant)+"다";
+        }else term=prefix+(["있다","가능하다"].includes(tail)?" ":"")+tail;
         need(term.length<=64,"size");
         if(!atoms.includes(term))atoms.push(term);
         return (yes?1:-1)*(atoms.indexOf(term)+1);
