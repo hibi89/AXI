@@ -74,3 +74,67 @@ def recover(source, examples, retry):
         candidate,extra=local_fix(candidate,examples)
         actions+=extra
     return candidate,dict(kind=failure["kind"],actions=actions,calls=1)
+
+
+def list_candidates(pairs):
+    """Enumerate bounded map/filter/reduce compositions from the field types only."""
+    import keyword
+    import re
+    fields=list(pairs[0][0])
+    if any(not re.fullmatch("[A-Za-z][A-Za-z0-9_]{0,47}",k) or
+           keyword.iskeyword(k) or k in ("elem","pos") for k in fields):
+        return
+    arrays=[k for k in fields if all(type(x[k]) is list for x,y in pairs)]
+    scalars=[k for k in fields if all(type(x[k]) is int for x,y in pairs)]
+    if len(arrays)!=1 or len(scalars)>3 or len(fields)!=1+len(scalars):
+        return
+    seq=arrays[0]
+    types={type(v) for x,y in pairs for v in x[seq]}
+    if types=={str}:
+        for term in ("elem","strip(elem)","lower(elem)","lower(strip(elem))"):
+            for condition in (""," if elem"," if strip(elem)"):
+                expr=f"[{term} for elem in {seq}{condition}]"
+                for view in (expr,f"distinct({expr})",f"sorted({expr})"):
+                    yield view
+                    yield f"len({view})"
+                    for k in scalars:
+                        yield f"{view}[:{k}]"
+        return
+    if types!={int}:
+        return
+    terms=["elem","abs(elem)"]
+    tests=[""]
+    for k in scalars+["0"]:
+        for op in ("+","-","*","//","%"):
+            terms.extend((f"elem{op}{k}",f"{k}{op}elem"))
+        tests.extend(f" if elem{op}{k}" for op in ("<","<=",">",">=","==","!="))
+    for a in scalars:
+        for b in scalars:
+            if a!=b:
+                terms.extend((f"min({a},max({b},elem))",f"max({a},min({b},elem))"))
+    for condition in tests:
+        yield f"len([elem for elem in {seq}{condition}])"
+        for term in terms:
+            expr=f"[{term} for elem in {seq}{condition}]"
+            yield expr
+            yield f"sum({expr})"
+    for op in ("<","<=",">",">=","==","!="):
+        yield f"len([pos for pos in range(1,len({seq})) if {seq}[pos]{op}{seq}[pos-1]])"
+
+
+def hybrid(first, retry, examples):
+    """Preserve a successful generic answer. Search only after observed failure."""
+    reason=diagnose(first,examples)["kind"]
+    if reason=="pass":
+        return first,["first"],0
+    if diagnose(retry,examples)["kind"]=="pass":
+        return retry,["generic"],0
+    for role,source in (("first",first),("retry",retry)):
+        candidate,actions=local_fix(source,examples)
+        if candidate:
+            return candidate,[role]+actions,0
+    checked=0
+    for checked,expr in enumerate(islice(list_candidates(examples),2048),1):
+        if diagnose(expr,examples)["kind"]=="pass":
+            return expr,["compose"],checked
+    return None,["unresolved"],checked
