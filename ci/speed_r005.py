@@ -7,7 +7,8 @@ from speed_r001 import (emit, make, selection, prepare, faults, mission, PROJECT
                          Index, symbols, inspect, policy, clock, TemporaryDirectory,
                          ProcessPoolExecutor)
 import random, platform, shutil
-from speed_router import Router, ARMS
+from collections import Counter
+from speed_router import ARMS
 import mission_scope
 from unittest.mock import patch
 
