@@ -37,7 +37,7 @@ def cli(work):
         if draft is not None:
             r=item["trial"]
             path=ROOT/"reports"/str(r["run"])/"linux.jsonl"
-            archived=[x for x in map(json.loads,path.read_bytes().splitlines()) if x.get("name")==r["name"] or
+            archived=[x for x in map(json.loads,path.read_bytes().splitlines()) if (x.get("name")==r["name"] and x["case"]=="draft") or
                        x.get("result",{}).get("name")==r["name"]]
             assert len(archived)==1
             found=archived[0]

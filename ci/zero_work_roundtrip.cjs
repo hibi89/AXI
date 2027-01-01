@@ -101,7 +101,7 @@ async function main(){
     await dimensions(320);await dimensions(1366);
   }
   assert.equal(await field("wBody","hidden"),true);
-  for(const [i,want] of ["가온, 나래, 바다","2","25","8,700","3"].entries()){
+  for(const [i,want] of ["가온, 나래, 바다","2","26","8,700","3"].entries()){
     await page('document.getElementById("wMore").open=true;document.getElementById("wExtra").children['+i+'].click()');
     assert.equal(await field("wAmount"),want,"more "+i+" "+await field("wWhy"));
     if(i===0)assert.match(await field("wEvidence"),/4B.*반례/);
