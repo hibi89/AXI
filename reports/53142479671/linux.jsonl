@@ -1,0 +1,34 @@
+{"case":"language","os":"linux","positive":24,"negative":32,"misses":[],"total":56}
+{"case":"unit","os":"linux","python":"3.11.18","free_mb":86814,"tests":45,"failures":0,"errors":0,"skipped":0,"seconds":4.8712}
+{"case":"regression","os":"linux","inputs":2601,"wrong":2598,"fixed":2598,"new_wrong":0,"hold":0,"seconds":1.5687}
+{"case":"replay","os":"linux","run":53132620877,"checked":512}
+{"case":"tk","os":"linux","geometry":3,"examples":36,"holds":3,"stale_cleared":true,"tk":"8.6.14"}
+{"case":"package","os":"linux","dist":true,"zip":"67f76a9fccca9bd1c50847dbea7d4e775211b5859145efcf0e4bb0344bf78b78","html":"08b5a4506b55b6157d5211b9f67c7392b6f6ff51784f76559a04a04aec0d03c3","size":99202,"node":{"node":"v22.23.5","solved":3527,"hold":107,"altered":11940,"lab":181,"mismatches":0,"examples":[]},"ui":{"exe":"google-chrome","widths":[500,900,1376],"roundtrip":{"widths":[320,390,768,1366],"offline":true,"networkRequests":0,"saved":5661,"reloaded":true,"alteredRejected":true,"retainedGood":true}}}
+{"case":"frozen-check","source":"linux","os":"linux","documents":6,"model_questions":32,"shared":25,"batch_checks":2560}
+{"case":"frozen-check","source":"win32","os":"linux","documents":6,"model_questions":32,"shared":25,"batch_checks":2560}
+{"case":"accept","os":"linux","zip":"67f76a9fccca9bd1c50847dbea7d4e775211b5859145efcf0e4bb0344bf78b78","import_origin":"AX-ZERO.pyz","model_replay":164540536505,"initial_ms":159.605,"models_called":0,"no_socket":true,"verified":3456,"batches":108,"batch_size":32,"files_created":0,"median_batch_ms":8.691,"p95_batch_ms":11.866}
+{"case":"r042_replay","os":"linux","name":"routing","group":"kits","correct":64,"wrong":0,"hold":0}
+{"case":"r042_replay","os":"linux","name":"restoration","group":"kits","correct":64,"wrong":0,"hold":0}
+{"case":"r042_replay","os":"linux","name":"ceramic","group":"kits","correct":64,"wrong":0,"hold":0}
+{"case":"r042_replay","os":"linux","name":"delegation","group":"kits","correct":64,"wrong":0,"hold":0}
+{"case":"r042_replay","os":"linux","name":"sailing","group":"kits","correct":64,"wrong":0,"hold":0}
+{"case":"r042_replay","os":"linux","name":"fabrication","group":"kits","correct":64,"wrong":0,"hold":0}
+{"case":"r042_replay","os":"linux","name":"lighting","group":"kits","correct":64,"wrong":0,"hold":0}
+{"case":"r042_replay","os":"linux","name":"garden","group":"kits","correct":64,"wrong":0,"hold":0}
+{"case":"r042_replay","os":"linux","name":"shuttle","group":"outside","correct":64,"wrong":0,"hold":0}
+{"case":"r042_replay","os":"linux","name":"gallery","group":"outside","correct":64,"wrong":0,"hold":0}
+{"case":"r042_replay","os":"linux","name":"cascade","group":"outside","correct":64,"wrong":0,"hold":0}
+{"case":"r042_replay","os":"linux","name":"duty","group":"outside","correct":64,"wrong":0,"hold":0}
+{"case":"r042_replay","os":"linux","name":"cursor","group":"outside","correct":64,"wrong":0,"hold":0}
+{"case":"r042_replay","os":"linux","name":"playoff","group":"outside","correct":64,"wrong":0,"hold":0}
+{"case":"r042_replay","os":"linux","name":"reservoir","group":"outside","correct":64,"wrong":0,"hold":0}
+{"case":"r042_replay","os":"linux","name":"stair","group":"outside","correct":64,"wrong":0,"hold":0}
+{"case":"complete","contracts":16,"inputs":1024,"paired":64,"sha":"4ca2f2436c017221f2a0a5fab1449eeb025081d8e1b9600afdebcbb1cf4ea4cb"}
+{"case":"complete","contracts":16,"inputs":1024,"paired":64,"sha":"842c2ca357a5d2f4e5a3e954c1e6d10fa44f05586b7a9254f5c7c0596b6188d3"}
+{"case":"migration","os":"linux","v11_v111_pyz_identical":true,"v111_pyz_sha":"0efe9aa703bd4504530241d5f47c84c20d2e34e19d5363bbaea5f5915c525e2e","original_prediction":null,"results":[{"version":"AX ZERO 1.2","value":6,"rejected":true,"values":[2,3],"prediction":null},{"version":"AX ZERO 1.2","value":77,"rejected":true,"values":[0,0,81],"prediction":-1},{"version":"AX ZERO 1.2","value":1,"rejected":true,"values":[1,0,1],"prediction":1}]}
+{"case":"boundary","os":"linux","index":53,"question":"흐름: 19 | 보충 17 10 6 | 화면 27 19 | 대기 11 | 화면 14 3 | 근무 12 4","forms":["1","1 + a - a"],"additional":42,"input":142,"actual":0,"guess":1,"previous_errors":2}
+{"case":"boundary","os":"linux","index":112,"question":"흐름: 19 | 포장 40 | 대기 24 | 포장 28 | 대기 32","forms":["31 * min(1,a)","31 * (a - max(0,a-1))"],"additional":44,"input":921,"actual":0,"guess":31,"previous_errors":1}
+{"case":"boundary","os":"linux","index":184,"question":"흐름: 19 | 화면 26 6 | 대기 33 | 대기 34 | 대진 4 | 근무 17 2 | 포장 51","forms":["1 * min(1,a)","1 * (a - max(0,a-1))"],"additional":51,"input":647,"actual":0,"guess":1,"previous_errors":1}
+{"case":"boundary","os":"linux","index":208,"question":"흐름: 19 | 화면 37 11 | 대기 34 | 대기 34 | 화면 8 7 | 화면 37 32","forms":["1 * min(1,a)","1 * (a - max(0,a-1))"],"additional":57,"input":870,"actual":0,"guess":1,"previous_errors":3}
+{"case":"boundary","os":"linux","index":242,"question":"흐름: 19 | 포장 13 | 대기 38 | 포장 52 | 화면 24 0","forms":["1 * min(1,a)","1 * (a - max(0,a-1))"],"additional":40,"input":482,"actual":0,"guess":1,"previous_errors":3}
+{"case":"boundary_audit","os":"linux","before":10,"after":0,"refuted":5,"output_errors":0,"checks":8192,"probes":[0,6346,178]}

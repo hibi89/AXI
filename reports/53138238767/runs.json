@@ -1,0 +1,5331 @@
+[
+  {
+    "id": "R029A",
+    "sha": "54489d53939eb9dee289f2cc0f84baa62938e55e",
+    "source": "https://github.com/hibi89/IL-LABS-VonNeumann/tree/54489d53939eb9dee289f2cc0f84baa62938e55e",
+    "run": 53131989077,
+    "link": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53131989077",
+    "jobs": [
+      {
+        "os": "linux",
+        "job": 164530394312,
+        "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53131989077/job/164530394312",
+        "conclusion": "success",
+        "first_kst": "2027-01-01 20:28:03",
+        "last_kst": "2027-01-01 20:28:08",
+        "tests": [
+          "Ran 4 tests in 0.977s",
+          "OK"
+        ],
+        "evidence": [
+          {
+            "case": "unit",
+            "os": "linux",
+            "python": "3.11.18",
+            "free_mb": 86811,
+            "tests": 4,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0,
+            "seconds": 1.0081
+          }
+        ]
+      },
+      {
+        "os": "win32",
+        "job": 164530394604,
+        "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53131989077/job/164530394604",
+        "conclusion": "success",
+        "first_kst": "2027-01-01 20:28:03",
+        "last_kst": "2027-01-01 20:28:16",
+        "tests": [
+          "Ran 4 tests in 0.661s",
+          "OK"
+        ],
+        "evidence": [
+          {
+            "case": "unit",
+            "os": "win32",
+            "python": "3.11.9",
+            "free_mb": 225095,
+            "tests": 4,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0,
+            "seconds": 0.6857
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R029B",
+    "sha": "0aed6ebdf45b7080e63dbc58999002a665d3da78",
+    "source": "https://github.com/hibi89/IL-LABS-VonNeumann/tree/0aed6ebdf45b7080e63dbc58999002a665d3da78",
+    "run": 53132218944,
+    "link": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53132218944",
+    "jobs": [
+      {
+        "os": "linux",
+        "job": 164531122268,
+        "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53132218944/job/164531122268",
+        "conclusion": "success",
+        "first_kst": "2027-01-01 20:30:16",
+        "last_kst": "2027-01-01 20:30:22",
+        "tests": [
+          "Ran 6 tests in 0.987s",
+          "OK"
+        ],
+        "evidence": [
+          {
+            "case": "unit",
+            "os": "linux",
+            "python": "3.11.18",
+            "free_mb": 86816,
+            "tests": 6,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0,
+            "seconds": 1.0501
+          }
+        ]
+      },
+      {
+        "os": "win32",
+        "job": 164531122469,
+        "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53132218944/job/164531122469",
+        "conclusion": "success",
+        "first_kst": "2027-01-01 20:30:15",
+        "last_kst": "2027-01-01 20:30:27",
+        "tests": [
+          "Ran 6 tests in 0.532s",
+          "OK"
+        ],
+        "evidence": [
+          {
+            "case": "unit",
+            "os": "win32",
+            "python": "3.11.9",
+            "free_mb": 225095,
+            "tests": 6,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0,
+            "seconds": 0.5807
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R029C",
+    "sha": "a8f1805684c045910d502044de6bb7f36d79b420",
+    "source": "https://github.com/hibi89/IL-LABS-VonNeumann/tree/a8f1805684c045910d502044de6bb7f36d79b420",
+    "run": 53132485806,
+    "link": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53132485806",
+    "jobs": [
+      {
+        "os": "linux",
+        "job": 164531926306,
+        "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53132485806/job/164531926306",
+        "conclusion": "failure",
+        "first_kst": "2027-01-01 20:32:34",
+        "last_kst": "2027-01-01 20:35:07",
+        "tests": [
+          "Ran 9 tests in 1.728s",
+          "OK",
+          "Ran 528 tests in 138.508s",
+          "FAILED (failures=13, errors=6, skipped=77)"
+        ],
+        "evidence": [
+          {
+            "case": "unit",
+            "os": "linux",
+            "python": "3.11.18",
+            "free_mb": 90096,
+            "tests": 9,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0,
+            "seconds": 2.7492
+          },
+          {
+            "case": "regression",
+            "os": "linux",
+            "inputs": 2601,
+            "wrong": 2598,
+            "fixed": 2598,
+            "new_wrong": 0,
+            "hold": 0,
+            "seconds": 0.6995
+          }
+        ]
+      },
+      {
+        "os": "win32",
+        "job": 164531926612,
+        "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53132485806/job/164531926612",
+        "conclusion": "failure",
+        "first_kst": "2027-01-01 20:32:34",
+        "last_kst": "2027-01-01 20:42:33",
+        "tests": [
+          "Ran 9 tests in 2.351s",
+          "OK",
+          "Ran 528 tests in 583.305s",
+          "FAILED (failures=14, errors=6, skipped=1)"
+        ],
+        "evidence": [
+          {
+            "case": "unit",
+            "os": "win32",
+            "python": "3.11.9",
+            "free_mb": 150487,
+            "tests": 9,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0,
+            "seconds": 2.8894
+          },
+          {
+            "case": "regression",
+            "os": "win32",
+            "inputs": 2601,
+            "wrong": 2598,
+            "fixed": 2598,
+            "new_wrong": 0,
+            "hold": 0,
+            "seconds": 1.1152
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R030",
+    "sha": "f58643eec95a300198de759c2dacf9324896cd44",
+    "source": "https://github.com/hibi89/IL-LABS-VonNeumann/tree/f58643eec95a300198de759c2dacf9324896cd44",
+    "run": 53132620877,
+    "link": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53132620877",
+    "jobs": [
+      {
+        "os": "linux",
+        "job": 164532346808,
+        "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53132620877/job/164532346808",
+        "conclusion": "success",
+        "first_kst": "2027-01-01 20:33:47",
+        "last_kst": "2027-01-01 20:39:48",
+        "tests": [],
+        "evidence": [
+          {
+            "case": "env",
+            "cpu": 4,
+            "gpu": "NOT_RUN",
+            "os": "linux",
+            "python": "3.11.18"
+          },
+          {
+            "case": "frozen",
+            "sha": "cf38f3df6667af9fb5bd2dcbaa0cc072fcf6855043eb5e1f41ce80884484e50d",
+            "tasks": 8
+          },
+          {
+            "case": "complete",
+            "sha": "cf38f3df6667af9fb5bd2dcbaa0cc072fcf6855043eb5e1f41ce80884484e50d",
+            "tests": 4608
+          }
+        ]
+      },
+      {
+        "os": "win32",
+        "job": 164532347048,
+        "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53132620877/job/164532347048",
+        "conclusion": "success",
+        "first_kst": "2027-01-01 20:33:47",
+        "last_kst": "2027-01-01 20:45:30",
+        "tests": [],
+        "evidence": [
+          {
+            "case": "env",
+            "cpu": 4,
+            "gpu": "NOT_RUN",
+            "os": "win32",
+            "python": "3.11.9"
+          },
+          {
+            "case": "frozen",
+            "sha": "d9a6f6cd110694c85aab69ada096152967d6a81c3a5d0675566dd97733cc7c99",
+            "tasks": 8
+          },
+          {
+            "case": "complete",
+            "sha": "d9a6f6cd110694c85aab69ada096152967d6a81c3a5d0675566dd97733cc7c99",
+            "tests": 4608
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R029D",
+    "sha": "6d9824fa8eafd4544b183baf3bceebde1874dd7b",
+    "source": "https://github.com/hibi89/IL-LABS-VonNeumann/tree/6d9824fa8eafd4544b183baf3bceebde1874dd7b",
+    "run": 53132857529,
+    "link": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53132857529",
+    "jobs": [
+      {
+        "os": "win32",
+        "job": 164533068789,
+        "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53132857529/job/164533068789",
+        "conclusion": "success",
+        "first_kst": "2027-01-01 20:35:56",
+        "last_kst": "2027-01-01 20:45:34",
+        "tests": [
+          "Ran 9 tests in 2.353s",
+          "OK",
+          "Ran 528 tests in 553.975s",
+          "OK (skipped=1)"
+        ],
+        "evidence": [
+          {
+            "case": "unit",
+            "os": "win32",
+            "python": "3.11.9",
+            "free_mb": 150487,
+            "tests": 9,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0,
+            "seconds": 2.9009
+          },
+          {
+            "case": "regression",
+            "os": "win32",
+            "inputs": 2601,
+            "wrong": 2598,
+            "fixed": 2598,
+            "new_wrong": 0,
+            "hold": 0,
+            "seconds": 1.1007
+          },
+          {
+            "case": "tk",
+            "os": "win32",
+            "geometry": 3,
+            "examples": 12,
+            "holds": 3,
+            "stale_cleared": true,
+            "tk": "8.6.12"
+          }
+        ]
+      },
+      {
+        "os": "linux",
+        "job": 164533068980,
+        "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53132857529/job/164533068980",
+        "conclusion": "success",
+        "first_kst": "2027-01-01 20:35:56",
+        "last_kst": "2027-01-01 20:38:47",
+        "tests": [
+          "Ran 9 tests in 1.510s",
+          "OK",
+          "Ran 528 tests in 161.348s",
+          "OK (skipped=77)"
+        ],
+        "evidence": [
+          {
+            "case": "unit",
+            "os": "linux",
+            "python": "3.11.18",
+            "free_mb": 86813,
+            "tests": 9,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0,
+            "seconds": 1.5831
+          },
+          {
+            "case": "regression",
+            "os": "linux",
+            "inputs": 2601,
+            "wrong": 2598,
+            "fixed": 2598,
+            "new_wrong": 0,
+            "hold": 0,
+            "seconds": 0.8384
+          },
+          {
+            "case": "tk",
+            "os": "linux",
+            "geometry": 3,
+            "examples": 12,
+            "holds": 3,
+            "stale_cleared": true,
+            "tk": "8.6.14"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R031A",
+    "sha": "57bf90304425c68a3a667d709b0f284ade1f95db",
+    "source": "https://github.com/hibi89/IL-LABS-VonNeumann/tree/57bf90304425c68a3a667d709b0f284ade1f95db",
+    "run": 53133151157,
+    "link": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53133151157",
+    "jobs": [
+      {
+        "os": "linux",
+        "job": 164533978660,
+        "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53133151157/job/164533978660",
+        "conclusion": "success",
+        "first_kst": "2027-01-01 20:38:44",
+        "last_kst": "2027-01-01 20:38:53",
+        "tests": [
+          "Ran 15 tests in 2.056s",
+          "OK"
+        ],
+        "evidence": [
+          {
+            "case": "unit",
+            "os": "linux",
+            "python": "3.11.18",
+            "free_mb": 86816,
+            "tests": 15,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0,
+            "seconds": 2.1652
+          },
+          {
+            "case": "regression",
+            "os": "linux",
+            "inputs": 2601,
+            "wrong": 2598,
+            "fixed": 2598,
+            "new_wrong": 0,
+            "hold": 0,
+            "seconds": 1.1165
+          },
+          {
+            "case": "tk",
+            "os": "linux",
+            "geometry": 3,
+            "examples": 12,
+            "holds": 3,
+            "stale_cleared": true,
+            "tk": "8.6.14"
+          }
+        ]
+      },
+      {
+        "os": "win32",
+        "job": 164533979122,
+        "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53133151157/job/164533979122",
+        "conclusion": "success",
+        "first_kst": "2027-01-01 20:38:44",
+        "last_kst": "2027-01-01 20:39:00",
+        "tests": [
+          "Ran 15 tests in 1.784s",
+          "OK"
+        ],
+        "evidence": [
+          {
+            "case": "unit",
+            "os": "win32",
+            "python": "3.11.9",
+            "free_mb": 225095,
+            "tests": 15,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0,
+            "seconds": 2.3905
+          },
+          {
+            "case": "regression",
+            "os": "win32",
+            "inputs": 2601,
+            "wrong": 2598,
+            "fixed": 2598,
+            "new_wrong": 0,
+            "hold": 0,
+            "seconds": 0.8016
+          },
+          {
+            "case": "tk",
+            "os": "win32",
+            "geometry": 3,
+            "examples": 12,
+            "holds": 3,
+            "stale_cleared": true,
+            "tk": "8.6.12"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R031B",
+    "sha": "73854654309e12cf5429f522fe71126cd0324f93",
+    "source": "https://github.com/hibi89/IL-LABS-VonNeumann/tree/73854654309e12cf5429f522fe71126cd0324f93",
+    "run": 53134223415,
+    "link": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53134223415",
+    "jobs": [
+      {
+        "os": "win32",
+        "job": 164537348236,
+        "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53134223415/job/164537348236",
+        "conclusion": "success",
+        "first_kst": "2027-01-01 20:48:55",
+        "last_kst": "2027-01-01 20:49:27",
+        "tests": [
+          "Ran 15 tests in 1.788s",
+          "OK"
+        ],
+        "evidence": [
+          {
+            "case": "unit",
+            "os": "win32",
+            "python": "3.11.9",
+            "free_mb": 225095,
+            "tests": 15,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0,
+            "seconds": 2.4858
+          },
+          {
+            "case": "regression",
+            "os": "win32",
+            "inputs": 2601,
+            "wrong": 2598,
+            "fixed": 2598,
+            "new_wrong": 0,
+            "hold": 0,
+            "seconds": 0.7577
+          },
+          {
+            "case": "tk",
+            "os": "win32",
+            "geometry": 3,
+            "examples": 12,
+            "holds": 3,
+            "stale_cleared": true,
+            "tk": "8.6.12"
+          },
+          {
+            "case": "file",
+            "name": "PREVIEW",
+            "size": 84260,
+            "sha": "b6027f12d8ec2c1d89e7eac223a6b99281d15c4635fdbb803ba82ff5c8ec7c94"
+          },
+          {
+            "case": "package",
+            "os": "win32",
+            "zip": "14da896c3e329bda0b621d94c151f1c1174ea9ca4add5b32c2ed41ed0725a2d8",
+            "html": "5f4027f5c7f72ecc5b2f86ac931cc542899827fb03701bed271e51165d488d47",
+            "parity": 0
+          }
+        ]
+      },
+      {
+        "os": "linux",
+        "job": 164537348539,
+        "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53134223415/job/164537348539",
+        "conclusion": "success",
+        "first_kst": "2027-01-01 20:48:55",
+        "last_kst": "2027-01-01 20:49:20",
+        "tests": [
+          "Ran 15 tests in 1.317s",
+          "OK"
+        ],
+        "evidence": [
+          {
+            "case": "unit",
+            "os": "linux",
+            "python": "3.11.18",
+            "free_mb": 86816,
+            "tests": 15,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0,
+            "seconds": 1.7043
+          },
+          {
+            "case": "regression",
+            "os": "linux",
+            "inputs": 2601,
+            "wrong": 2598,
+            "fixed": 2598,
+            "new_wrong": 0,
+            "hold": 0,
+            "seconds": 0.5635
+          },
+          {
+            "case": "tk",
+            "os": "linux",
+            "geometry": 3,
+            "examples": 12,
+            "holds": 3,
+            "stale_cleared": true,
+            "tk": "8.6.14"
+          },
+          {
+            "case": "file",
+            "name": "PREVIEW",
+            "size": 56934,
+            "sha": "d6dfd4480eaddf780231c264da1c066961b7bf0d69909c0d734ea16e184e6420"
+          },
+          {
+            "case": "package",
+            "os": "linux",
+            "zip": "14da896c3e329bda0b621d94c151f1c1174ea9ca4add5b32c2ed41ed0725a2d8",
+            "html": "5f4027f5c7f72ecc5b2f86ac931cc542899827fb03701bed271e51165d488d47",
+            "parity": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R032",
+    "sha": "f2f3782a07498c4155ae811fec8be5a1e2d7168c",
+    "source": "https://github.com/hibi89/IL-LABS-VonNeumann/tree/f2f3782a07498c4155ae811fec8be5a1e2d7168c",
+    "run": 53134638427,
+    "link": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53134638427",
+    "jobs": [
+      {
+        "os": "linux",
+        "job": 164538636524,
+        "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53134638427/job/164538636524",
+        "conclusion": "success",
+        "first_kst": "2027-01-01 20:52:55",
+        "last_kst": "2027-01-01 20:56:08",
+        "tests": [
+          "Ran 18 tests in 1.387s",
+          "OK"
+        ],
+        "evidence": [
+          {
+            "case": "unit",
+            "os": "linux",
+            "python": "3.11.18",
+            "free_mb": 86816,
+            "tests": 18,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0,
+            "seconds": 1.7654
+          },
+          {
+            "case": "regression",
+            "os": "linux",
+            "inputs": 2601,
+            "wrong": 2598,
+            "fixed": 2598,
+            "new_wrong": 0,
+            "hold": 0,
+            "seconds": 0.591
+          },
+          {
+            "case": "env",
+            "cpu": 4,
+            "gpu": "NOT_RUN",
+            "os": "linux",
+            "python": "3.11.18"
+          },
+          {
+            "case": "frozen",
+            "sha": "cb398bb9f81802823ee5b492cb3a5bafd965330328a47cdad345bfec1fd78a6d",
+            "tasks": 8
+          },
+          {
+            "case": "complete",
+            "sha": "cb398bb9f81802823ee5b492cb3a5bafd965330328a47cdad345bfec1fd78a6d",
+            "tests": 2560
+          }
+        ]
+      },
+      {
+        "os": "win32",
+        "job": 164538636907,
+        "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53134638427/job/164538636907",
+        "conclusion": "success",
+        "first_kst": "2027-01-01 20:52:55",
+        "last_kst": "2027-01-01 20:56:40",
+        "tests": [
+          "Ran 18 tests in 1.923s",
+          "OK"
+        ],
+        "evidence": [
+          {
+            "case": "unit",
+            "os": "win32",
+            "python": "3.11.9",
+            "free_mb": 225094,
+            "tests": 18,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0,
+            "seconds": 2.5447
+          },
+          {
+            "case": "regression",
+            "os": "win32",
+            "inputs": 2601,
+            "wrong": 2598,
+            "fixed": 2598,
+            "new_wrong": 0,
+            "hold": 0,
+            "seconds": 0.9352
+          },
+          {
+            "case": "env",
+            "cpu": 4,
+            "gpu": "NOT_RUN",
+            "os": "win32",
+            "python": "3.11.9"
+          },
+          {
+            "case": "frozen",
+            "sha": "6579bcbad33d67db968130cd1b8fda5d8da3c1b9875b67062c68e624cd692bd4",
+            "tasks": 8
+          },
+          {
+            "case": "complete",
+            "sha": "6579bcbad33d67db968130cd1b8fda5d8da3c1b9875b67062c68e624cd692bd4",
+            "tests": 2560
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R031C",
+    "sha": "0b56c36829b93053f4de2e8f2ea9028aca083a61",
+    "source": "https://github.com/hibi89/IL-LABS-VonNeumann/tree/0b56c36829b93053f4de2e8f2ea9028aca083a61",
+    "run": 53134928716,
+    "link": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53134928716",
+    "jobs": [
+      {
+        "os": "win32",
+        "job": 164539532399,
+        "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53134928716/job/164539532399",
+        "conclusion": "success",
+        "first_kst": "2027-01-01 20:55:44",
+        "last_kst": "2027-01-01 20:56:21",
+        "tests": [
+          "Ran 18 tests in 2.418s",
+          "OK"
+        ],
+        "evidence": [
+          {
+            "case": "unit",
+            "os": "win32",
+            "python": "3.11.9",
+            "free_mb": 150486,
+            "tests": 18,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0,
+            "seconds": 3.0157
+          },
+          {
+            "case": "regression",
+            "os": "win32",
+            "inputs": 2601,
+            "wrong": 2598,
+            "fixed": 2598,
+            "new_wrong": 0,
+            "hold": 0,
+            "seconds": 1.0957
+          },
+          {
+            "case": "replay",
+            "os": "win32",
+            "run": 53132620877,
+            "checked": 512
+          },
+          {
+            "case": "tk",
+            "os": "win32",
+            "geometry": 3,
+            "examples": 12,
+            "holds": 3,
+            "stale_cleared": true,
+            "tk": "8.6.12"
+          },
+          {
+            "case": "file",
+            "name": "PREVIEW",
+            "size": 141526,
+            "sha": "97af9d3542da451a91be59c22280442db5a243f92e317cc554814876e0f19333"
+          },
+          {
+            "case": "package",
+            "os": "win32",
+            "zip": "fddc2f12471c9eb576b9f5d2a8c8db87f8976de7254e83616ff5b8718f3f3a29",
+            "html": "811803a0fe2130383102c03c0019c1edba7fe7a64c7294d7f647613cf157ebf3",
+            "parity": 0
+          }
+        ]
+      },
+      {
+        "os": "linux",
+        "job": 164539532667,
+        "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53134928716/job/164539532667",
+        "conclusion": "success",
+        "first_kst": "2027-01-01 20:55:44",
+        "last_kst": "2027-01-01 20:56:09",
+        "tests": [
+          "Ran 18 tests in 2.051s",
+          "OK"
+        ],
+        "evidence": [
+          {
+            "case": "unit",
+            "os": "linux",
+            "python": "3.11.18",
+            "free_mb": 86816,
+            "tests": 18,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0,
+            "seconds": 2.1699
+          },
+          {
+            "case": "regression",
+            "os": "linux",
+            "inputs": 2601,
+            "wrong": 2598,
+            "fixed": 2598,
+            "new_wrong": 0,
+            "hold": 0,
+            "seconds": 1.1067
+          },
+          {
+            "case": "replay",
+            "os": "linux",
+            "run": 53132620877,
+            "checked": 512
+          },
+          {
+            "case": "tk",
+            "os": "linux",
+            "geometry": 3,
+            "examples": 12,
+            "holds": 3,
+            "stale_cleared": true,
+            "tk": "8.6.14"
+          },
+          {
+            "case": "file",
+            "name": "PREVIEW",
+            "size": 93621,
+            "sha": "23b98726303ec012c0f2ca38decfe62149297e7f7ebb6ffe3c5b1e1a19c3bc4c"
+          },
+          {
+            "case": "package",
+            "os": "linux",
+            "zip": "fddc2f12471c9eb576b9f5d2a8c8db87f8976de7254e83616ff5b8718f3f3a29",
+            "html": "811803a0fe2130383102c03c0019c1edba7fe7a64c7294d7f647613cf157ebf3",
+            "parity": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R033A",
+    "sha": "6b565920eb6acf19080a0c356220e9e44a70a684",
+    "source": "https://github.com/hibi89/IL-LABS-VonNeumann/tree/6b565920eb6acf19080a0c356220e9e44a70a684",
+    "run": 53135077412,
+    "link": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53135077412",
+    "jobs": [
+      {
+        "os": "linux",
+        "job": 164540004924,
+        "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53135077412/job/164540004924",
+        "conclusion": "success",
+        "first_kst": "2027-01-01 20:57:14",
+        "last_kst": "2027-01-01 20:57:18",
+        "tests": [],
+        "evidence": [
+          {
+            "case": "language",
+            "os": "linux",
+            "positive": 24,
+            "negative": 32,
+            "misses": [
+              {
+                "i": 0,
+                "value": null,
+                "expected": 7,
+                "reason": "unknown_material",
+                "ok": false
+              },
+              {
+                "i": 1,
+                "value": null,
+                "expected": 3,
+                "reason": "unknown_material",
+                "ok": false
+              },
+              {
+                "i": 4,
+                "value": null,
+                "expected": 4,
+                "reason": "stock_syntax",
+                "ok": false
+              },
+              {
+                "i": 15,
+                "value": null,
+                "expected": 2,
+                "reason": "unknown_material",
+                "ok": false
+              },
+              {
+                "i": 25,
+                "value": 8,
+                "expected": null,
+                "reason": null,
+                "ok": false
+              },
+              {
+                "i": 26,
+                "value": 8,
+                "expected": null,
+                "reason": null,
+                "ok": false
+              },
+              {
+                "i": 28,
+                "value": 6,
+                "expected": null,
+                "reason": null,
+                "ok": false
+              },
+              {
+                "i": 29,
+                "value": 7,
+                "expected": null,
+                "reason": null,
+                "ok": false
+              },
+              {
+                "i": 30,
+                "value": 7,
+                "expected": null,
+                "reason": null,
+                "ok": false
+              },
+              {
+                "i": 34,
+                "value": 5,
+                "expected": null,
+                "reason": null,
+                "ok": false
+              },
+              {
+                "i": 35,
+                "value": 5,
+                "expected": null,
+                "reason": null,
+                "ok": false
+              },
+              {
+                "i": 41,
+                "value": 6,
+                "expected": null,
+                "reason": null,
+                "ok": false
+              }
+            ],
+            "total": 56
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R034",
+    "sha": "2e66b4f26ad71b3f92663b73859ef312fe357c16",
+    "source": "https://github.com/hibi89/IL-LABS-VonNeumann/tree/2e66b4f26ad71b3f92663b73859ef312fe357c16",
+    "run": 53135243168,
+    "link": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53135243168",
+    "jobs": [
+      {
+        "os": "win32",
+        "job": 164540536505,
+        "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53135243168/job/164540536505",
+        "conclusion": "success",
+        "first_kst": "2027-01-01 20:58:57",
+        "last_kst": "2027-01-01 21:05:10",
+        "tests": [
+          "Ran 18 tests in 2.499s",
+          "OK"
+        ],
+        "evidence": [
+          {
+            "case": "unit",
+            "os": "win32",
+            "python": "3.11.9",
+            "free_mb": 150486,
+            "tests": 18,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0,
+            "seconds": 3.18
+          },
+          {
+            "case": "regression",
+            "os": "win32",
+            "inputs": 2601,
+            "wrong": 2598,
+            "fixed": 2598,
+            "new_wrong": 0,
+            "hold": 0,
+            "seconds": 1.1108
+          },
+          {
+            "case": "env",
+            "cpu": 4,
+            "gpu": "NOT_RUN",
+            "os": "win32",
+            "python": "3.11.9"
+          },
+          {
+            "case": "frozen",
+            "sha": "1d9ba3300a66675e932a3893cbdfb0758374df615210ec6399b014fbb7c0b001",
+            "tasks": 16
+          },
+          {
+            "case": "complete",
+            "sha": "1d9ba3300a66675e932a3893cbdfb0758374df615210ec6399b014fbb7c0b001",
+            "tests": 5120
+          }
+        ]
+      },
+      {
+        "os": "linux",
+        "job": 164540536661,
+        "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53135243168/job/164540536661",
+        "conclusion": "success",
+        "first_kst": "2027-01-01 20:58:57",
+        "last_kst": "2027-01-01 21:02:46",
+        "tests": [
+          "Ran 18 tests in 1.275s",
+          "OK"
+        ],
+        "evidence": [
+          {
+            "case": "unit",
+            "os": "linux",
+            "python": "3.11.18",
+            "free_mb": 86811,
+            "tests": 18,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0,
+            "seconds": 1.4282
+          },
+          {
+            "case": "regression",
+            "os": "linux",
+            "inputs": 2601,
+            "wrong": 2598,
+            "fixed": 2598,
+            "new_wrong": 0,
+            "hold": 0,
+            "seconds": 0.6371
+          },
+          {
+            "case": "env",
+            "cpu": 4,
+            "gpu": "NOT_RUN",
+            "os": "linux",
+            "python": "3.11.18"
+          },
+          {
+            "case": "frozen",
+            "sha": "6edc59b3b260ef573a569700ef5bbdde23bb40dcb3a7e08cad470ba6155193d8",
+            "tasks": 16
+          },
+          {
+            "case": "complete",
+            "sha": "6edc59b3b260ef573a569700ef5bbdde23bb40dcb3a7e08cad470ba6155193d8",
+            "tests": 5120
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R033B",
+    "sha": "64ec450c43cb66ee6ebcb1cb432d53b9fa32ec41",
+    "source": "https://github.com/hibi89/IL-LABS-VonNeumann/tree/64ec450c43cb66ee6ebcb1cb432d53b9fa32ec41",
+    "run": 53135387889,
+    "link": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53135387889",
+    "jobs": [
+      {
+        "os": "linux",
+        "job": 164540971932,
+        "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53135387889/job/164540971932",
+        "conclusion": "success",
+        "first_kst": "2027-01-01 21:00:19",
+        "last_kst": "2027-01-01 21:00:37",
+        "tests": [
+          "Ran 20 tests in 2.268s",
+          "OK"
+        ],
+        "evidence": [
+          {
+            "case": "language",
+            "os": "linux",
+            "positive": 24,
+            "negative": 32,
+            "misses": [],
+            "total": 56
+          },
+          {
+            "case": "unit",
+            "os": "linux",
+            "python": "3.11.18",
+            "free_mb": 86816,
+            "tests": 20,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0,
+            "seconds": 2.6382
+          },
+          {
+            "case": "regression",
+            "os": "linux",
+            "inputs": 2601,
+            "wrong": 2598,
+            "fixed": 2598,
+            "new_wrong": 0,
+            "hold": 0,
+            "seconds": 1.2625
+          },
+          {
+            "case": "replay",
+            "os": "linux",
+            "run": 53132620877,
+            "checked": 512
+          },
+          {
+            "case": "tk",
+            "os": "linux",
+            "geometry": 3,
+            "examples": 12,
+            "holds": 3,
+            "stale_cleared": true,
+            "tk": "8.6.14"
+          },
+          {
+            "case": "package",
+            "os": "linux",
+            "zip": "ce9e5a4627888bce7201d9b02c62e316e057d8ef710802e647187f99804ebe9d",
+            "html": "64e1dba71c0bb67cd50acd2e356db2a2984c123bb4d16984fb061377850adc96",
+            "parity": 0
+          }
+        ]
+      },
+      {
+        "os": "win32",
+        "job": 164540972310,
+        "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53135387889/job/164540972310",
+        "conclusion": "success",
+        "first_kst": "2027-01-01 21:00:19",
+        "last_kst": "2027-01-01 21:00:54",
+        "tests": [
+          "Ran 20 tests in 2.207s",
+          "OK"
+        ],
+        "evidence": [
+          {
+            "case": "language",
+            "os": "win32",
+            "positive": 24,
+            "negative": 32,
+            "misses": [],
+            "total": 56
+          },
+          {
+            "case": "unit",
+            "os": "win32",
+            "python": "3.11.9",
+            "free_mb": 150486,
+            "tests": 20,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0,
+            "seconds": 2.8107
+          },
+          {
+            "case": "regression",
+            "os": "win32",
+            "inputs": 2601,
+            "wrong": 2598,
+            "fixed": 2598,
+            "new_wrong": 0,
+            "hold": 0,
+            "seconds": 1.1422
+          },
+          {
+            "case": "replay",
+            "os": "win32",
+            "run": 53132620877,
+            "checked": 512
+          },
+          {
+            "case": "tk",
+            "os": "win32",
+            "geometry": 3,
+            "examples": 12,
+            "holds": 3,
+            "stale_cleared": true,
+            "tk": "8.6.12"
+          },
+          {
+            "case": "package",
+            "os": "win32",
+            "zip": "ce9e5a4627888bce7201d9b02c62e316e057d8ef710802e647187f99804ebe9d",
+            "html": "64e1dba71c0bb67cd50acd2e356db2a2984c123bb4d16984fb061377850adc96",
+            "parity": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R035A",
+    "sha": "0b75337d81d5d62957eb4410562043062fdc81e5",
+    "source": "https://github.com/hibi89/IL-LABS-VonNeumann/tree/0b75337d81d5d62957eb4410562043062fdc81e5",
+    "run": 53135918053,
+    "link": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53135918053",
+    "jobs": [
+      {
+        "os": "linux",
+        "job": 164542604186,
+        "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53135918053/job/164542604186",
+        "conclusion": "failure",
+        "first_kst": "2027-01-01 21:05:05",
+        "last_kst": "2027-01-01 21:05:15",
+        "tests": [
+          "Ran 24 tests in 1.883s",
+          "FAILED (errors=8)"
+        ],
+        "evidence": [
+          {
+            "case": "language",
+            "os": "linux",
+            "positive": 24,
+            "negative": 32,
+            "misses": [],
+            "total": 56
+          },
+          {
+            "case": "unit",
+            "os": "linux",
+            "python": "3.11.18",
+            "free_mb": 90096,
+            "tests": 24,
+            "failures": 0,
+            "errors": 8,
+            "skipped": 0,
+            "seconds": 2.4912
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R035B",
+    "sha": "834a8366f686fc79c58b07541a0324206c5e2b76",
+    "source": "https://github.com/hibi89/IL-LABS-VonNeumann/tree/834a8366f686fc79c58b07541a0324206c5e2b76",
+    "run": 53136089418,
+    "link": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53136089418",
+    "jobs": [
+      {
+        "os": "linux",
+        "job": 164543137654,
+        "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53136089418/job/164543137654",
+        "conclusion": "success",
+        "first_kst": "2027-01-01 21:06:39",
+        "last_kst": "2027-01-01 21:10:40",
+        "tests": [
+          "Ran 24 tests in 2.458s",
+          "OK"
+        ],
+        "evidence": [
+          {
+            "case": "unit",
+            "os": "linux",
+            "python": "3.11.18",
+            "free_mb": 86816,
+            "tests": 24,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0,
+            "seconds": 2.8233
+          },
+          {
+            "case": "regression",
+            "os": "linux",
+            "inputs": 2601,
+            "wrong": 2598,
+            "fixed": 2598,
+            "new_wrong": 0,
+            "hold": 0,
+            "seconds": 1.4575
+          },
+          {
+            "case": "env",
+            "cpu": 4,
+            "gpu": "NOT_RUN",
+            "os": "linux",
+            "python": "3.11.18"
+          },
+          {
+            "case": "frozen",
+            "sha": "b2de4baae90ae6f904c4b5f8ed3375eb38be623f9584c21f3497f259540c7ce9",
+            "tasks": 8
+          },
+          {
+            "case": "complete",
+            "sha": "b2de4baae90ae6f904c4b5f8ed3375eb38be623f9584c21f3497f259540c7ce9",
+            "tests": 2560
+          }
+        ]
+      },
+      {
+        "os": "win32",
+        "job": 164543137871,
+        "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53136089418/job/164543137871",
+        "conclusion": "success",
+        "first_kst": "2027-01-01 21:06:39",
+        "last_kst": "2027-01-01 21:09:03",
+        "tests": [
+          "Ran 24 tests in 1.736s",
+          "OK"
+        ],
+        "evidence": [
+          {
+            "case": "unit",
+            "os": "win32",
+            "python": "3.11.9",
+            "free_mb": 225095,
+            "tests": 24,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0,
+            "seconds": 2.5224
+          },
+          {
+            "case": "regression",
+            "os": "win32",
+            "inputs": 2601,
+            "wrong": 2598,
+            "fixed": 2598,
+            "new_wrong": 0,
+            "hold": 0,
+            "seconds": 0.8035
+          },
+          {
+            "case": "env",
+            "cpu": 4,
+            "gpu": "NOT_RUN",
+            "os": "win32",
+            "python": "3.11.9"
+          },
+          {
+            "case": "frozen",
+            "sha": "67dfa533eb1574cc508f6d5cd53602428b34748bd3b4068e39fd0e68752c78c3",
+            "tasks": 8
+          },
+          {
+            "case": "complete",
+            "sha": "67dfa533eb1574cc508f6d5cd53602428b34748bd3b4068e39fd0e68752c78c3",
+            "tests": 2560
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R036A",
+    "sha": "bc22afd523961acc9aae59b5a01344c454f87152",
+    "source": "https://github.com/hibi89/IL-LABS-VonNeumann/tree/bc22afd523961acc9aae59b5a01344c454f87152",
+    "run": 53136370883,
+    "link": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53136370883",
+    "jobs": [
+      {
+        "os": "win32",
+        "job": 164544035093,
+        "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53136370883/job/164544035093",
+        "conclusion": "failure",
+        "first_kst": "2027-01-01 21:09:17",
+        "last_kst": "2027-01-01 21:09:43",
+        "tests": [
+          "Ran 24 tests in 2.642s",
+          "OK"
+        ],
+        "evidence": [
+          {
+            "case": "language",
+            "os": "win32",
+            "positive": 24,
+            "negative": 32,
+            "misses": [],
+            "total": 56
+          },
+          {
+            "case": "unit",
+            "os": "win32",
+            "python": "3.11.9",
+            "free_mb": 150486,
+            "tests": 24,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0,
+            "seconds": 3.2786
+          },
+          {
+            "case": "regression",
+            "os": "win32",
+            "inputs": 2601,
+            "wrong": 2598,
+            "fixed": 2598,
+            "new_wrong": 0,
+            "hold": 0,
+            "seconds": 1.4391
+          },
+          {
+            "case": "replay",
+            "os": "win32",
+            "run": 53132620877,
+            "checked": 512
+          },
+          {
+            "case": "tk",
+            "os": "win32",
+            "geometry": 3,
+            "examples": 36,
+            "holds": 3,
+            "stale_cleared": true,
+            "tk": "8.6.12"
+          }
+        ]
+      },
+      {
+        "os": "linux",
+        "job": 164544035364,
+        "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53136370883/job/164544035364",
+        "conclusion": "failure",
+        "first_kst": "2027-01-01 21:09:16",
+        "last_kst": "2027-01-01 21:09:30",
+        "tests": [
+          "Ran 24 tests in 2.263s",
+          "OK"
+        ],
+        "evidence": [
+          {
+            "case": "language",
+            "os": "linux",
+            "positive": 24,
+            "negative": 32,
+            "misses": [],
+            "total": 56
+          },
+          {
+            "case": "unit",
+            "os": "linux",
+            "python": "3.11.18",
+            "free_mb": 86816,
+            "tests": 24,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0,
+            "seconds": 2.3625
+          },
+          {
+            "case": "regression",
+            "os": "linux",
+            "inputs": 2601,
+            "wrong": 2598,
+            "fixed": 2598,
+            "new_wrong": 0,
+            "hold": 0,
+            "seconds": 1.4351
+          },
+          {
+            "case": "replay",
+            "os": "linux",
+            "run": 53132620877,
+            "checked": 512
+          },
+          {
+            "case": "tk",
+            "os": "linux",
+            "geometry": 3,
+            "examples": 36,
+            "holds": 3,
+            "stale_cleared": true,
+            "tk": "8.6.14"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R036B",
+    "sha": "e40ba3e6ff886b5cca1a5b26c63f0d8a88a32c54",
+    "source": "https://github.com/hibi89/IL-LABS-VonNeumann/tree/e40ba3e6ff886b5cca1a5b26c63f0d8a88a32c54",
+    "run": 53136440721,
+    "link": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53136440721",
+    "jobs": [
+      {
+        "os": "win32",
+        "job": 164544260887,
+        "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53136440721/job/164544260887",
+        "conclusion": "success",
+        "first_kst": "2027-01-01 21:09:56",
+        "last_kst": "2027-01-01 21:10:31",
+        "tests": [
+          "Ran 24 tests in 2.198s",
+          "OK"
+        ],
+        "evidence": [
+          {
+            "case": "language",
+            "os": "win32",
+            "positive": 24,
+            "negative": 32,
+            "misses": [],
+            "total": 56
+          },
+          {
+            "case": "unit",
+            "os": "win32",
+            "python": "3.11.9",
+            "free_mb": 225095,
+            "tests": 24,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0,
+            "seconds": 2.8517
+          },
+          {
+            "case": "regression",
+            "os": "win32",
+            "inputs": 2601,
+            "wrong": 2598,
+            "fixed": 2598,
+            "new_wrong": 0,
+            "hold": 0,
+            "seconds": 1.1093
+          },
+          {
+            "case": "replay",
+            "os": "win32",
+            "run": 53132620877,
+            "checked": 512
+          },
+          {
+            "case": "tk",
+            "os": "win32",
+            "geometry": 3,
+            "examples": 36,
+            "holds": 3,
+            "stale_cleared": true,
+            "tk": "8.6.12"
+          },
+          {
+            "case": "file",
+            "name": "PREVIEW",
+            "size": 145718,
+            "sha": "f50e0ad171245d4cae334c163ce8a83b0327611690c319876d01c2c392a12dcc"
+          },
+          {
+            "case": "package",
+            "os": "win32",
+            "zip": "ed83092ebaf3efec6b4120c0ad0b5e7977b422a4bd6930d0d0eae7d706962677",
+            "html": "06d2029560a8abad35cd0250c05e0467fa7f7973cf33f116b35d09e9e96de50a",
+            "parity": 0
+          }
+        ]
+      },
+      {
+        "os": "linux",
+        "job": 164544261072,
+        "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53136440721/job/164544261072",
+        "conclusion": "success",
+        "first_kst": "2027-01-01 21:09:56",
+        "last_kst": "2027-01-01 21:10:11",
+        "tests": [
+          "Ran 24 tests in 1.848s",
+          "OK"
+        ],
+        "evidence": [
+          {
+            "case": "language",
+            "os": "linux",
+            "positive": 24,
+            "negative": 32,
+            "misses": [],
+            "total": 56
+          },
+          {
+            "case": "unit",
+            "os": "linux",
+            "python": "3.11.18",
+            "free_mb": 86816,
+            "tests": 24,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0,
+            "seconds": 2.171
+          },
+          {
+            "case": "regression",
+            "os": "linux",
+            "inputs": 2601,
+            "wrong": 2598,
+            "fixed": 2598,
+            "new_wrong": 0,
+            "hold": 0,
+            "seconds": 1.0119
+          },
+          {
+            "case": "replay",
+            "os": "linux",
+            "run": 53132620877,
+            "checked": 512
+          },
+          {
+            "case": "tk",
+            "os": "linux",
+            "geometry": 3,
+            "examples": 36,
+            "holds": 3,
+            "stale_cleared": true,
+            "tk": "8.6.14"
+          },
+          {
+            "case": "file",
+            "name": "PREVIEW",
+            "size": 104027,
+            "sha": "75c0289c3f5a6afa1c0ac200cb62d7551be7f363f405b07b68290e5bb7b8fd19"
+          },
+          {
+            "case": "package",
+            "os": "linux",
+            "zip": "ed83092ebaf3efec6b4120c0ad0b5e7977b422a4bd6930d0d0eae7d706962677",
+            "html": "06d2029560a8abad35cd0250c05e0467fa7f7973cf33f116b35d09e9e96de50a",
+            "parity": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R037",
+    "sha": "f90a1a63e3bdb9be145ef4867837fd498e4dec08",
+    "source": "https://github.com/hibi89/IL-LABS-VonNeumann/tree/f90a1a63e3bdb9be145ef4867837fd498e4dec08",
+    "run": 53136803732,
+    "link": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53136803732",
+    "jobs": [
+      {
+        "os": "win32",
+        "job": 164545395471,
+        "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53136803732/job/164545395471",
+        "conclusion": "success",
+        "first_kst": "2027-01-01 21:13:15",
+        "last_kst": "2027-01-01 21:13:41",
+        "tests": [
+          "Ran 27 tests in 3.297s",
+          "OK"
+        ],
+        "evidence": [
+          {
+            "case": "frozen",
+            "os": "win32",
+            "sha": "95c143f1be2145914fa0b99ebac5ce760fd9bd8d26c9fca988d66b31e1ca2ddd",
+            "tasks": 24
+          },
+          {
+            "case": "complete",
+            "sha": "95c143f1be2145914fa0b99ebac5ce760fd9bd8d26c9fca988d66b31e1ca2ddd",
+            "tests": 4608
+          },
+          {
+            "case": "unit",
+            "os": "win32",
+            "python": "3.11.9",
+            "free_mb": 150486,
+            "tests": 27,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0,
+            "seconds": 3.507
+          },
+          {
+            "case": "regression",
+            "os": "win32",
+            "inputs": 2601,
+            "wrong": 2598,
+            "fixed": 2598,
+            "new_wrong": 0,
+            "hold": 0,
+            "seconds": 1.3459
+          }
+        ]
+      },
+      {
+        "os": "linux",
+        "job": 164545395788,
+        "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53136803732/job/164545395788",
+        "conclusion": "success",
+        "first_kst": "2027-01-01 21:13:14",
+        "last_kst": "2027-01-01 21:13:26",
+        "tests": [
+          "Ran 27 tests in 1.671s",
+          "OK"
+        ],
+        "evidence": [
+          {
+            "case": "frozen",
+            "os": "linux",
+            "sha": "95c143f1be2145914fa0b99ebac5ce760fd9bd8d26c9fca988d66b31e1ca2ddd",
+            "tasks": 24
+          },
+          {
+            "case": "complete",
+            "sha": "95c143f1be2145914fa0b99ebac5ce760fd9bd8d26c9fca988d66b31e1ca2ddd",
+            "tests": 4608
+          },
+          {
+            "case": "unit",
+            "os": "linux",
+            "python": "3.11.18",
+            "free_mb": 86816,
+            "tests": 27,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0,
+            "seconds": 1.8325
+          },
+          {
+            "case": "regression",
+            "os": "linux",
+            "inputs": 2601,
+            "wrong": 2598,
+            "fixed": 2598,
+            "new_wrong": 0,
+            "hold": 0,
+            "seconds": 0.7569
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R038",
+    "sha": "18f75aee0b02c19059d9ce932c3e607097069758",
+    "source": "https://github.com/hibi89/IL-LABS-VonNeumann/tree/18f75aee0b02c19059d9ce932c3e607097069758",
+    "run": 53137150423,
+    "link": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53137150423",
+    "jobs": [
+      {
+        "os": "win32",
+        "job": 164546482897,
+        "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53137150423/job/164546482897",
+        "conclusion": "success",
+        "first_kst": "2027-01-01 21:16:26",
+        "last_kst": "2027-01-01 21:17:05",
+        "tests": [
+          "Ran 31 tests in 3.753s",
+          "OK"
+        ],
+        "evidence": [
+          {
+            "case": "frozen",
+            "os": "win32",
+            "sha": "772e4e4c97c69c759eb2872194e5b32474d4c570ba98d9fcd42a9d3e04cdb5f5",
+            "tasks": 16
+          },
+          {
+            "case": "complete",
+            "sha": "772e4e4c97c69c759eb2872194e5b32474d4c570ba98d9fcd42a9d3e04cdb5f5",
+            "tests": 6144
+          },
+          {
+            "case": "unit",
+            "os": "win32",
+            "python": "3.11.9",
+            "free_mb": 150486,
+            "tests": 31,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0,
+            "seconds": 4.0021
+          },
+          {
+            "case": "regression",
+            "os": "win32",
+            "inputs": 2601,
+            "wrong": 2598,
+            "fixed": 2598,
+            "new_wrong": 0,
+            "hold": 0,
+            "seconds": 1.4253
+          }
+        ]
+      },
+      {
+        "os": "linux",
+        "job": 164546483251,
+        "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53137150423/job/164546483251",
+        "conclusion": "success",
+        "first_kst": "2027-01-01 21:16:26",
+        "last_kst": "2027-01-01 21:16:53",
+        "tests": [
+          "Ran 31 tests in 2.661s",
+          "OK"
+        ],
+        "evidence": [
+          {
+            "case": "frozen",
+            "os": "linux",
+            "sha": "772e4e4c97c69c759eb2872194e5b32474d4c570ba98d9fcd42a9d3e04cdb5f5",
+            "tasks": 16
+          },
+          {
+            "case": "complete",
+            "sha": "772e4e4c97c69c759eb2872194e5b32474d4c570ba98d9fcd42a9d3e04cdb5f5",
+            "tests": 6144
+          },
+          {
+            "case": "unit",
+            "os": "linux",
+            "python": "3.11.18",
+            "free_mb": 86813,
+            "tests": 31,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0,
+            "seconds": 3.1181
+          },
+          {
+            "case": "regression",
+            "os": "linux",
+            "inputs": 2601,
+            "wrong": 2598,
+            "fixed": 2598,
+            "new_wrong": 0,
+            "hold": 0,
+            "seconds": 1.0951
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R039A",
+    "sha": "494a6578689ce2ae44c98ac9283892661adc5d65",
+    "source": "https://github.com/hibi89/IL-LABS-VonNeumann/tree/494a6578689ce2ae44c98ac9283892661adc5d65",
+    "run": 53137311488,
+    "link": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53137311488",
+    "jobs": [
+      {
+        "os": "linux",
+        "job": 164546985402,
+        "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53137311488/job/164546985402",
+        "conclusion": "success",
+        "first_kst": "2027-01-01 21:17:55",
+        "last_kst": "2027-01-01 21:18:22",
+        "tests": [
+          "Ran 31 tests in 3.912s",
+          "OK"
+        ],
+        "evidence": [
+          {
+            "case": "language",
+            "os": "linux",
+            "positive": 24,
+            "negative": 32,
+            "misses": [],
+            "total": 56
+          },
+          {
+            "case": "unit",
+            "os": "linux",
+            "python": "3.11.18",
+            "free_mb": 86816,
+            "tests": 31,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0,
+            "seconds": 4.3691
+          },
+          {
+            "case": "regression",
+            "os": "linux",
+            "inputs": 2601,
+            "wrong": 2598,
+            "fixed": 2598,
+            "new_wrong": 0,
+            "hold": 0,
+            "seconds": 1.4696
+          },
+          {
+            "case": "replay",
+            "os": "linux",
+            "run": 53132620877,
+            "checked": 512
+          },
+          {
+            "case": "tk",
+            "os": "linux",
+            "geometry": 3,
+            "examples": 36,
+            "holds": 3,
+            "stale_cleared": true,
+            "tk": "8.6.14"
+          },
+          {
+            "case": "file",
+            "name": "PREVIEW",
+            "size": 98529,
+            "sha": "1fd9033645c38cf4ae8902f21fdbe418995c152250bf0898bde4886b25c2cd72"
+          },
+          {
+            "case": "package",
+            "os": "linux",
+            "zip": "a3523896dc01caaf961fed719fcdd77723ea0d9b9758f2bd203f9ca9542739dc",
+            "html": "bbd45ab88fb99b8e9443f1af9242706b2311d6982e9cd9231bba9bcff7cc75fd",
+            "parity": 0
+          }
+        ]
+      },
+      {
+        "os": "win32",
+        "job": 164546985673,
+        "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53137311488/job/164546985673",
+        "conclusion": "success",
+        "first_kst": "2027-01-01 21:17:56",
+        "last_kst": "2027-01-01 21:18:40",
+        "tests": [
+          "Ran 31 tests in 3.962s",
+          "OK"
+        ],
+        "evidence": [
+          {
+            "case": "language",
+            "os": "win32",
+            "positive": 24,
+            "negative": 32,
+            "misses": [],
+            "total": 56
+          },
+          {
+            "case": "unit",
+            "os": "win32",
+            "python": "3.11.9",
+            "free_mb": 150486,
+            "tests": 31,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0,
+            "seconds": 4.5237
+          },
+          {
+            "case": "regression",
+            "os": "win32",
+            "inputs": 2601,
+            "wrong": 2598,
+            "fixed": 2598,
+            "new_wrong": 0,
+            "hold": 0,
+            "seconds": 1.4418
+          },
+          {
+            "case": "replay",
+            "os": "win32",
+            "run": 53132620877,
+            "checked": 512
+          },
+          {
+            "case": "tk",
+            "os": "win32",
+            "geometry": 3,
+            "examples": 36,
+            "holds": 3,
+            "stale_cleared": true,
+            "tk": "8.6.12"
+          },
+          {
+            "case": "file",
+            "name": "PREVIEW",
+            "size": 142858,
+            "sha": "83f89eab224bd549402965b90e33c21e5c382cf43f1a4a0074277f242ffaf91e"
+          },
+          {
+            "case": "package",
+            "os": "win32",
+            "zip": "a3523896dc01caaf961fed719fcdd77723ea0d9b9758f2bd203f9ca9542739dc",
+            "html": "bbd45ab88fb99b8e9443f1af9242706b2311d6982e9cd9231bba9bcff7cc75fd",
+            "parity": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R039B",
+    "sha": "8cb00660d98f06bd78a6b7136147cdf186e2829c",
+    "source": "https://github.com/hibi89/IL-LABS-VonNeumann/tree/8cb00660d98f06bd78a6b7136147cdf186e2829c",
+    "run": 53137703011,
+    "link": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53137703011",
+    "jobs": [
+      {
+        "os": "win32",
+        "job": 164548197313,
+        "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53137703011/job/164548197313",
+        "conclusion": "success",
+        "first_kst": "2027-01-01 21:21:26",
+        "last_kst": "2027-01-01 21:22:13",
+        "tests": [
+          "Ran 35 tests in 3.869s",
+          "OK"
+        ],
+        "evidence": [
+          {
+            "case": "language",
+            "os": "win32",
+            "positive": 24,
+            "negative": 32,
+            "misses": [],
+            "total": 56
+          },
+          {
+            "case": "unit",
+            "os": "win32",
+            "python": "3.11.9",
+            "free_mb": 150486,
+            "tests": 35,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0,
+            "seconds": 4.5327
+          },
+          {
+            "case": "regression",
+            "os": "win32",
+            "inputs": 2601,
+            "wrong": 2598,
+            "fixed": 2598,
+            "new_wrong": 0,
+            "hold": 0,
+            "seconds": 1.3201
+          },
+          {
+            "case": "replay",
+            "os": "win32",
+            "run": 53132620877,
+            "checked": 512
+          },
+          {
+            "case": "tk",
+            "os": "win32",
+            "geometry": 3,
+            "examples": 36,
+            "holds": 3,
+            "stale_cleared": true,
+            "tk": "8.6.12"
+          },
+          {
+            "case": "package",
+            "os": "win32",
+            "zip": "3664908dca304ae51634dd5ba32be4318884e3679dcd612d0e11002e9321a776",
+            "html": "bc81bfe86b8e1bd726904748ce2a318065e2686865164cc43d06af0139ca7b62",
+            "parity": 0
+          }
+        ]
+      },
+      {
+        "os": "linux",
+        "job": 164548197672,
+        "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53137703011/job/164548197672",
+        "conclusion": "success",
+        "first_kst": "2027-01-01 21:21:25",
+        "last_kst": "2027-01-01 21:21:44",
+        "tests": [
+          "Ran 35 tests in 2.759s",
+          "OK"
+        ],
+        "evidence": [
+          {
+            "case": "language",
+            "os": "linux",
+            "positive": 24,
+            "negative": 32,
+            "misses": [],
+            "total": 56
+          },
+          {
+            "case": "unit",
+            "os": "linux",
+            "python": "3.11.18",
+            "free_mb": 86815,
+            "tests": 35,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0,
+            "seconds": 2.8607
+          },
+          {
+            "case": "regression",
+            "os": "linux",
+            "inputs": 2601,
+            "wrong": 2598,
+            "fixed": 2598,
+            "new_wrong": 0,
+            "hold": 0,
+            "seconds": 1.0164
+          },
+          {
+            "case": "replay",
+            "os": "linux",
+            "run": 53132620877,
+            "checked": 512
+          },
+          {
+            "case": "tk",
+            "os": "linux",
+            "geometry": 3,
+            "examples": 36,
+            "holds": 3,
+            "stale_cleared": true,
+            "tk": "8.6.14"
+          },
+          {
+            "case": "package",
+            "os": "linux",
+            "zip": "3664908dca304ae51634dd5ba32be4318884e3679dcd612d0e11002e9321a776",
+            "html": "bc81bfe86b8e1bd726904748ce2a318065e2686865164cc43d06af0139ca7b62",
+            "parity": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R039C",
+    "sha": "ec88da9a6478c33bdc4ca3b91a6ca900380a6003",
+    "source": "https://github.com/hibi89/IL-LABS-VonNeumann/tree/ec88da9a6478c33bdc4ca3b91a6ca900380a6003",
+    "run": 53137850276,
+    "link": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53137850276",
+    "jobs": [
+      {
+        "os": "linux",
+        "job": 164548657741,
+        "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53137850276/job/164548657741",
+        "conclusion": "success",
+        "first_kst": "2027-01-01 21:22:47",
+        "last_kst": "2027-01-01 21:23:22",
+        "tests": [],
+        "evidence": [
+          {
+            "case": "package",
+            "os": "linux",
+            "zip": "3664908dca304ae51634dd5ba32be4318884e3679dcd612d0e11002e9321a776",
+            "html": "bc81bfe86b8e1bd726904748ce2a318065e2686865164cc43d06af0139ca7b62",
+            "parity": 0
+          }
+        ]
+      },
+      {
+        "os": "win32",
+        "job": 164548657916,
+        "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53137850276/job/164548657916",
+        "conclusion": "success",
+        "first_kst": "2027-01-01 21:22:47",
+        "last_kst": "2027-01-01 21:23:22",
+        "tests": [],
+        "evidence": [
+          {
+            "case": "package",
+            "os": "win32",
+            "zip": "3664908dca304ae51634dd5ba32be4318884e3679dcd612d0e11002e9321a776",
+            "html": "bc81bfe86b8e1bd726904748ce2a318065e2686865164cc43d06af0139ca7b62",
+            "parity": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R039D",
+    "sha": "edcb8a299150e9227d9603186242c74b54c825c6",
+    "source": "https://github.com/hibi89/IL-LABS-VonNeumann/tree/edcb8a299150e9227d9603186242c74b54c825c6",
+    "run": 53138070135,
+    "link": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53138070135",
+    "jobs": [
+      {
+        "os": "win32",
+        "job": 164549357144,
+        "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53138070135/job/164549357144",
+        "conclusion": "success",
+        "first_kst": "2027-01-01 21:24:52",
+        "last_kst": "2027-01-01 21:25:43",
+        "tests": [
+          "Ran 36 tests in 3.424s",
+          "OK"
+        ],
+        "evidence": [
+          {
+            "case": "language",
+            "os": "win32",
+            "positive": 24,
+            "negative": 32,
+            "misses": [],
+            "total": 56
+          },
+          {
+            "case": "unit",
+            "os": "win32",
+            "python": "3.11.9",
+            "free_mb": 225094,
+            "tests": 36,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0,
+            "seconds": 4.0337
+          },
+          {
+            "case": "regression",
+            "os": "win32",
+            "inputs": 2601,
+            "wrong": 2598,
+            "fixed": 2598,
+            "new_wrong": 0,
+            "hold": 0,
+            "seconds": 1.0894
+          },
+          {
+            "case": "replay",
+            "os": "win32",
+            "run": 53132620877,
+            "checked": 512
+          },
+          {
+            "case": "tk",
+            "os": "win32",
+            "geometry": 3,
+            "examples": 36,
+            "holds": 3,
+            "stale_cleared": true,
+            "tk": "8.6.12"
+          },
+          {
+            "case": "package",
+            "os": "win32",
+            "zip": "9842b4bb90705bc90be9dde482e2624763d187ecb2c5ab866291cd5e5a0d6953",
+            "html": "df402194e930fbec6928330a0c2152247421b319cf5bd2d40618e8bda80e169d",
+            "parity": 0
+          },
+          {
+            "case": "file",
+            "name": "ZIP",
+            "size": 82112,
+            "sha": "9842b4bb90705bc90be9dde482e2624763d187ecb2c5ab866291cd5e5a0d6953"
+          },
+          {
+            "case": "file",
+            "name": "HTML",
+            "size": 97427,
+            "sha": "df402194e930fbec6928330a0c2152247421b319cf5bd2d40618e8bda80e169d"
+          },
+          {
+            "case": "frozen-check",
+            "source": "linux",
+            "os": "win32",
+            "documents": 6,
+            "model_questions": 32,
+            "shared": 25,
+            "batch_checks": 2560
+          },
+          {
+            "case": "frozen-check",
+            "source": "win32",
+            "os": "win32",
+            "documents": 6,
+            "model_questions": 32,
+            "shared": 25,
+            "batch_checks": 2560
+          }
+        ]
+      },
+      {
+        "os": "linux",
+        "job": 164549357375,
+        "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53138070135/job/164549357375",
+        "conclusion": "success",
+        "first_kst": "2027-01-01 21:24:52",
+        "last_kst": "2027-01-01 21:25:29",
+        "tests": [
+          "Ran 36 tests in 2.933s",
+          "OK"
+        ],
+        "evidence": [
+          {
+            "case": "language",
+            "os": "linux",
+            "positive": 24,
+            "negative": 32,
+            "misses": [],
+            "total": 56
+          },
+          {
+            "case": "unit",
+            "os": "linux",
+            "python": "3.11.18",
+            "free_mb": 86815,
+            "tests": 36,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0,
+            "seconds": 3.0445
+          },
+          {
+            "case": "regression",
+            "os": "linux",
+            "inputs": 2601,
+            "wrong": 2598,
+            "fixed": 2598,
+            "new_wrong": 0,
+            "hold": 0,
+            "seconds": 1.0135
+          },
+          {
+            "case": "replay",
+            "os": "linux",
+            "run": 53132620877,
+            "checked": 512
+          },
+          {
+            "case": "tk",
+            "os": "linux",
+            "geometry": 3,
+            "examples": 36,
+            "holds": 3,
+            "stale_cleared": true,
+            "tk": "8.6.14"
+          },
+          {
+            "case": "package",
+            "os": "linux",
+            "zip": "9842b4bb90705bc90be9dde482e2624763d187ecb2c5ab866291cd5e5a0d6953",
+            "html": "df402194e930fbec6928330a0c2152247421b319cf5bd2d40618e8bda80e169d",
+            "parity": 0
+          },
+          {
+            "case": "file",
+            "name": "ZIP",
+            "size": 82112,
+            "sha": "9842b4bb90705bc90be9dde482e2624763d187ecb2c5ab866291cd5e5a0d6953"
+          },
+          {
+            "case": "file",
+            "name": "HTML",
+            "size": 97427,
+            "sha": "df402194e930fbec6928330a0c2152247421b319cf5bd2d40618e8bda80e169d"
+          },
+          {
+            "case": "frozen-check",
+            "source": "linux",
+            "os": "linux",
+            "documents": 6,
+            "model_questions": 32,
+            "shared": 25,
+            "batch_checks": 2560
+          },
+          {
+            "case": "frozen-check",
+            "source": "win32",
+            "os": "linux",
+            "documents": 6,
+            "model_questions": 32,
+            "shared": 25,
+            "batch_checks": 2560
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R040",
+    "sha": "f594a46a0ea24292f3a8935220cd8c9ec7d5ed92",
+    "source": "https://github.com/hibi89/IL-LABS-VonNeumann/tree/f594a46a0ea24292f3a8935220cd8c9ec7d5ed92",
+    "run": 53138238767,
+    "link": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53138238767",
+    "jobs": [
+      {
+        "os": "win32",
+        "job": 164549885401,
+        "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53138238767/job/164549885401",
+        "conclusion": "success",
+        "first_kst": "2027-01-01 21:26:27",
+        "last_kst": "2027-01-01 21:35:24",
+        "tests": [
+          "Ran 36 tests in 3.395s",
+          "OK",
+          "Ran 555 tests in 473.673s",
+          "OK (skipped=1)"
+        ],
+        "evidence": [
+          {
+            "case": "language",
+            "os": "win32",
+            "positive": 24,
+            "negative": 32,
+            "misses": [],
+            "total": 56
+          },
+          {
+            "case": "unit",
+            "os": "win32",
+            "python": "3.11.9",
+            "free_mb": 225094,
+            "tests": 36,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0,
+            "seconds": 4.061
+          },
+          {
+            "case": "regression",
+            "os": "win32",
+            "inputs": 2601,
+            "wrong": 2598,
+            "fixed": 2598,
+            "new_wrong": 0,
+            "hold": 0,
+            "seconds": 1.0969
+          },
+          {
+            "case": "replay",
+            "os": "win32",
+            "run": 53132620877,
+            "checked": 512
+          },
+          {
+            "case": "tk",
+            "os": "win32",
+            "geometry": 3,
+            "examples": 36,
+            "holds": 3,
+            "stale_cleared": true,
+            "tk": "8.6.12"
+          },
+          {
+            "case": "package",
+            "os": "win32",
+            "zip": "9842b4bb90705bc90be9dde482e2624763d187ecb2c5ab866291cd5e5a0d6953",
+            "html": "df402194e930fbec6928330a0c2152247421b319cf5bd2d40618e8bda80e169d",
+            "parity": 0
+          },
+          {
+            "case": "frozen-check",
+            "source": "linux",
+            "os": "win32",
+            "documents": 6,
+            "model_questions": 32,
+            "shared": 25,
+            "batch_checks": 2560
+          },
+          {
+            "case": "frozen-check",
+            "source": "win32",
+            "os": "win32",
+            "documents": 6,
+            "model_questions": 32,
+            "shared": 25,
+            "batch_checks": 2560
+          },
+          {
+            "case": "accept",
+            "os": "win32",
+            "zip": "9842b4bb90705bc90be9dde482e2624763d187ecb2c5ab866291cd5e5a0d6953",
+            "import_origin": "AX-ZERO.pyz",
+            "model_replay": 164540536505,
+            "initial_ms": 128.107,
+            "models_called": 0,
+            "no_socket": true,
+            "verified": 3456,
+            "batches": 108,
+            "batch_size": 32,
+            "files_created": 0,
+            "median_batch_ms": 6.401,
+            "p95_batch_ms": 9.057
+          }
+        ]
+      },
+      {
+        "os": "linux",
+        "job": 164549885512,
+        "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53138238767/job/164549885512",
+        "conclusion": "success",
+        "first_kst": "2027-01-01 21:26:26",
+        "last_kst": "2027-01-01 21:28:58",
+        "tests": [
+          "Ran 36 tests in 2.266s",
+          "OK",
+          "Ran 555 tests in 119.430s",
+          "OK (skipped=77)"
+        ],
+        "evidence": [
+          {
+            "case": "language",
+            "os": "linux",
+            "positive": 24,
+            "negative": 32,
+            "misses": [],
+            "total": 56
+          },
+          {
+            "case": "unit",
+            "os": "linux",
+            "python": "3.11.18",
+            "free_mb": 86815,
+            "tests": 36,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0,
+            "seconds": 2.5655
+          },
+          {
+            "case": "regression",
+            "os": "linux",
+            "inputs": 2601,
+            "wrong": 2598,
+            "fixed": 2598,
+            "new_wrong": 0,
+            "hold": 0,
+            "seconds": 0.7516
+          },
+          {
+            "case": "replay",
+            "os": "linux",
+            "run": 53132620877,
+            "checked": 512
+          },
+          {
+            "case": "tk",
+            "os": "linux",
+            "geometry": 3,
+            "examples": 36,
+            "holds": 3,
+            "stale_cleared": true,
+            "tk": "8.6.14"
+          },
+          {
+            "case": "package",
+            "os": "linux",
+            "zip": "9842b4bb90705bc90be9dde482e2624763d187ecb2c5ab866291cd5e5a0d6953",
+            "html": "df402194e930fbec6928330a0c2152247421b319cf5bd2d40618e8bda80e169d",
+            "parity": 0
+          },
+          {
+            "case": "frozen-check",
+            "source": "linux",
+            "os": "linux",
+            "documents": 6,
+            "model_questions": 32,
+            "shared": 25,
+            "batch_checks": 2560
+          },
+          {
+            "case": "frozen-check",
+            "source": "win32",
+            "os": "linux",
+            "documents": 6,
+            "model_questions": 32,
+            "shared": 25,
+            "batch_checks": 2560
+          },
+          {
+            "case": "accept",
+            "os": "linux",
+            "zip": "9842b4bb90705bc90be9dde482e2624763d187ecb2c5ab866291cd5e5a0d6953",
+            "import_origin": "AX-ZERO.pyz",
+            "model_replay": 164540536505,
+            "initial_ms": 78.15,
+            "models_called": 0,
+            "no_socket": true,
+            "verified": 3456,
+            "batches": 108,
+            "batch_size": 32,
+            "files_created": 0,
+            "median_batch_ms": 4.156,
+            "p95_batch_ms": 6.084
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R041",
+    "sha": "9caf06c8337ad6e756b68f01a99a50703200e43d",
+    "source": "https://github.com/hibi89/IL-LABS-VonNeumann/tree/9caf06c8337ad6e756b68f01a99a50703200e43d",
+    "run": 53138439121,
+    "link": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53138439121",
+    "jobs": [
+      {
+        "os": "linux",
+        "job": 164550522291,
+        "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53138439121/job/164550522291",
+        "conclusion": "success",
+        "first_kst": "2027-01-01 21:28:21",
+        "last_kst": "2027-01-01 21:28:52",
+        "tests": [],
+        "evidence": [
+          {
+            "case": "delivery",
+            "source": "github.com",
+            "os": "linux",
+            "name": "AX-ZERO.zip",
+            "status": 200,
+            "sha": "9842b4bb90705bc90be9dde482e2624763d187ecb2c5ab866291cd5e5a0d6953",
+            "size": 82112,
+            "type": "application/zip"
+          },
+          {
+            "case": "delivery",
+            "source": "raw.githubusercontent.com",
+            "os": "linux",
+            "name": "AX-ZERO.zip",
+            "status": 200,
+            "sha": "9842b4bb90705bc90be9dde482e2624763d187ecb2c5ab866291cd5e5a0d6953",
+            "size": 82112,
+            "type": "application/zip"
+          },
+          {
+            "case": "delivery",
+            "source": "github.com",
+            "os": "linux",
+            "name": "AX-ZERO.html",
+            "status": 200,
+            "sha": "df402194e930fbec6928330a0c2152247421b319cf5bd2d40618e8bda80e169d",
+            "size": 97427,
+            "type": "text/plain"
+          },
+          {
+            "case": "delivery",
+            "source": "raw.githubusercontent.com",
+            "os": "linux",
+            "name": "AX-ZERO.html",
+            "status": 200,
+            "sha": "df402194e930fbec6928330a0c2152247421b319cf5bd2d40618e8bda80e169d",
+            "size": 97427,
+            "type": "text/plain"
+          },
+          {
+            "case": "package",
+            "os": "linux",
+            "zip": "9842b4bb90705bc90be9dde482e2624763d187ecb2c5ab866291cd5e5a0d6953",
+            "html": "df402194e930fbec6928330a0c2152247421b319cf5bd2d40618e8bda80e169d",
+            "parity": 0
+          },
+          {
+            "case": "accept",
+            "os": "linux",
+            "zip": "9842b4bb90705bc90be9dde482e2624763d187ecb2c5ab866291cd5e5a0d6953",
+            "import_origin": "AX-ZERO.pyz",
+            "model_replay": 164540536505,
+            "initial_ms": 90.675,
+            "models_called": 0,
+            "no_socket": true,
+            "verified": 3456,
+            "batches": 108,
+            "batch_size": 32,
+            "files_created": 0,
+            "median_batch_ms": 5.112,
+            "p95_batch_ms": 7.23
+          }
+        ]
+      },
+      {
+        "os": "win32",
+        "job": 164550522519,
+        "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53138439121/job/164550522519",
+        "conclusion": "success",
+        "first_kst": "2027-01-01 21:28:20",
+        "last_kst": "2027-01-01 21:28:53",
+        "tests": [],
+        "evidence": [
+          {
+            "case": "delivery",
+            "source": "github.com",
+            "os": "win32",
+            "name": "AX-ZERO.zip",
+            "status": 200,
+            "sha": "9842b4bb90705bc90be9dde482e2624763d187ecb2c5ab866291cd5e5a0d6953",
+            "size": 82112,
+            "type": "application/zip"
+          },
+          {
+            "case": "delivery",
+            "source": "raw.githubusercontent.com",
+            "os": "win32",
+            "name": "AX-ZERO.zip",
+            "status": 200,
+            "sha": "9842b4bb90705bc90be9dde482e2624763d187ecb2c5ab866291cd5e5a0d6953",
+            "size": 82112,
+            "type": "application/zip"
+          },
+          {
+            "case": "delivery",
+            "source": "github.com",
+            "os": "win32",
+            "name": "AX-ZERO.html",
+            "status": 200,
+            "sha": "df402194e930fbec6928330a0c2152247421b319cf5bd2d40618e8bda80e169d",
+            "size": 97427,
+            "type": "text/plain"
+          },
+          {
+            "case": "delivery",
+            "source": "raw.githubusercontent.com",
+            "os": "win32",
+            "name": "AX-ZERO.html",
+            "status": 200,
+            "sha": "df402194e930fbec6928330a0c2152247421b319cf5bd2d40618e8bda80e169d",
+            "size": 97427,
+            "type": "text/plain"
+          },
+          {
+            "case": "package",
+            "os": "win32",
+            "zip": "9842b4bb90705bc90be9dde482e2624763d187ecb2c5ab866291cd5e5a0d6953",
+            "html": "df402194e930fbec6928330a0c2152247421b319cf5bd2d40618e8bda80e169d",
+            "parity": 0
+          },
+          {
+            "case": "accept",
+            "os": "win32",
+            "zip": "9842b4bb90705bc90be9dde482e2624763d187ecb2c5ab866291cd5e5a0d6953",
+            "import_origin": "AX-ZERO.pyz",
+            "model_replay": 164540536505,
+            "initial_ms": 92.464,
+            "models_called": 0,
+            "no_socket": true,
+            "verified": 3456,
+            "batches": 108,
+            "batch_size": 32,
+            "files_created": 0,
+            "median_batch_ms": 4.238,
+            "p95_batch_ms": 5.998
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R042",
+    "sha": "52ba8937364e8e5ddc52d824120cb4b0a5f2bc50",
+    "source": "https://github.com/hibi89/IL-LABS-VonNeumann/tree/52ba8937364e8e5ddc52d824120cb4b0a5f2bc50",
+    "run": 53139118897,
+    "link": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53139118897",
+    "jobs": [
+      {
+        "os": "win32",
+        "job": 164552599268,
+        "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53139118897/job/164552599268",
+        "conclusion": "success",
+        "first_kst": "2027-01-01 21:34:23",
+        "last_kst": "2027-01-01 21:43:52",
+        "tests": [],
+        "evidence": [
+          {
+            "case": "env",
+            "gpu": "NOT_RUN",
+            "os": "win32",
+            "python": "3.11.9",
+            "zip": "9842b4bb90705bc90be9dde482e2624763d187ecb2c5ab866291cd5e5a0d6953"
+          },
+          {
+            "case": "frozen",
+            "sha": "842c2ca357a5d2f4e5a3e954c1e6d10fa44f05586b7a9254f5c7c0596b6188d3",
+            "tasks": 16
+          },
+          {
+            "case": "complete",
+            "contracts": 16,
+            "inputs": 1024,
+            "paired": 64,
+            "sha": "842c2ca357a5d2f4e5a3e954c1e6d10fa44f05586b7a9254f5c7c0596b6188d3"
+          }
+        ]
+      },
+      {
+        "os": "linux",
+        "job": 164552599476,
+        "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53139118897/job/164552599476",
+        "conclusion": "success",
+        "first_kst": "2027-01-01 21:34:23",
+        "last_kst": "2027-01-01 21:44:36",
+        "tests": [],
+        "evidence": [
+          {
+            "case": "env",
+            "gpu": "NOT_RUN",
+            "os": "linux",
+            "python": "3.11.18",
+            "zip": "9842b4bb90705bc90be9dde482e2624763d187ecb2c5ab866291cd5e5a0d6953"
+          },
+          {
+            "case": "frozen",
+            "sha": "4ca2f2436c017221f2a0a5fab1449eeb025081d8e1b9600afdebcbb1cf4ea4cb",
+            "tasks": 16
+          },
+          {
+            "case": "complete",
+            "contracts": 16,
+            "inputs": 1024,
+            "paired": 64,
+            "sha": "4ca2f2436c017221f2a0a5fab1449eeb025081d8e1b9600afdebcbb1cf4ea4cb"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R043A",
+    "sha": "4d77f58a84fb86ee6093a4dd70bf3c871819102f",
+    "source": "https://github.com/hibi89/IL-LABS-VonNeumann/tree/4d77f58a84fb86ee6093a4dd70bf3c871819102f",
+    "run": 53140239343,
+    "link": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53140239343",
+    "jobs": [
+      {
+        "os": "linux",
+        "job": 164556120920,
+        "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53140239343/job/164556120920",
+        "conclusion": "success",
+        "first_kst": "2027-01-01 21:44:26",
+        "last_kst": "2027-01-01 21:44:44",
+        "tests": [
+          "Ran 42 tests in 3.979s",
+          "OK"
+        ],
+        "evidence": [
+          {
+            "case": "unit",
+            "os": "linux",
+            "python": "3.11.18",
+            "free_mb": 86810,
+            "tests": 42,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0,
+            "seconds": 4.3295
+          },
+          {
+            "case": "frozen-check",
+            "source": "linux",
+            "os": "linux",
+            "documents": 6,
+            "model_questions": 32,
+            "shared": 25,
+            "batch_checks": 2560
+          },
+          {
+            "case": "frozen-check",
+            "source": "win32",
+            "os": "linux",
+            "documents": 6,
+            "model_questions": 32,
+            "shared": 25,
+            "batch_checks": 2560
+          }
+        ]
+      },
+      {
+        "os": "win32",
+        "job": 164556121060,
+        "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53140239343/job/164556121060",
+        "conclusion": "success",
+        "first_kst": "2027-01-01 21:44:25",
+        "last_kst": "2027-01-01 21:44:52",
+        "tests": [
+          "Ran 42 tests in 4.360s",
+          "OK"
+        ],
+        "evidence": [
+          {
+            "case": "unit",
+            "os": "win32",
+            "python": "3.11.9",
+            "free_mb": 150487,
+            "tests": 42,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0,
+            "seconds": 5.0574
+          },
+          {
+            "case": "frozen-check",
+            "source": "linux",
+            "os": "win32",
+            "documents": 6,
+            "model_questions": 32,
+            "shared": 25,
+            "batch_checks": 2560
+          },
+          {
+            "case": "frozen-check",
+            "source": "win32",
+            "os": "win32",
+            "documents": 6,
+            "model_questions": 32,
+            "shared": 25,
+            "batch_checks": 2560
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R043B",
+    "sha": "77f3bd169fb52c263deab4dfc8d0e87a0dad355a",
+    "source": "https://github.com/hibi89/IL-LABS-VonNeumann/tree/77f3bd169fb52c263deab4dfc8d0e87a0dad355a",
+    "run": 53140534731,
+    "link": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53140534731",
+    "jobs": [
+      {
+        "os": "win32",
+        "job": 164557043974,
+        "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53140534731/job/164557043974",
+        "conclusion": "success",
+        "first_kst": "2027-01-01 21:47:04",
+        "last_kst": "2027-01-01 21:47:55",
+        "tests": [
+          "Ran 42 tests in 3.762s",
+          "OK"
+        ],
+        "evidence": [
+          {
+            "case": "unit",
+            "os": "win32",
+            "python": "3.11.9",
+            "free_mb": 225094,
+            "tests": 42,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0,
+            "seconds": 4.3923
+          },
+          {
+            "case": "frozen-check",
+            "source": "linux",
+            "os": "win32",
+            "documents": 6,
+            "model_questions": 32,
+            "shared": 25,
+            "batch_checks": 2560
+          },
+          {
+            "case": "frozen-check",
+            "source": "win32",
+            "os": "win32",
+            "documents": 6,
+            "model_questions": 32,
+            "shared": 25,
+            "batch_checks": 2560
+          },
+          {
+            "case": "file",
+            "name": "PREVIEW",
+            "size": 144121,
+            "sha": "f7c29043d8e29933d8a0f9688a4315044eb6c694854967ad9745e59acb782798"
+          },
+          {
+            "case": "package",
+            "os": "win32",
+            "zip": "6af6dc84a3e85c5a8d5539fbf60a4d55ee043453717762c9b4e452e3e12100f3",
+            "html": "b1f6332900131896373e5343ce6f9af75205c14eb38c4d87642b0c82cec4b7f7",
+            "parity": 0
+          },
+          {
+            "case": "file",
+            "name": "ZIP",
+            "size": 97174,
+            "sha": "6af6dc84a3e85c5a8d5539fbf60a4d55ee043453717762c9b4e452e3e12100f3"
+          },
+          {
+            "case": "file",
+            "name": "HTML",
+            "size": 118228,
+            "sha": "b1f6332900131896373e5343ce6f9af75205c14eb38c4d87642b0c82cec4b7f7"
+          }
+        ]
+      },
+      {
+        "os": "linux",
+        "job": 164557044421,
+        "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53140534731/job/164557044421",
+        "conclusion": "success",
+        "first_kst": "2027-01-01 21:47:04",
+        "last_kst": "2027-01-01 21:47:40",
+        "tests": [
+          "Ran 42 tests in 4.461s",
+          "OK"
+        ],
+        "evidence": [
+          {
+            "case": "unit",
+            "os": "linux",
+            "python": "3.11.18",
+            "free_mb": 86815,
+            "tests": 42,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0,
+            "seconds": 4.7917
+          },
+          {
+            "case": "frozen-check",
+            "source": "linux",
+            "os": "linux",
+            "documents": 6,
+            "model_questions": 32,
+            "shared": 25,
+            "batch_checks": 2560
+          },
+          {
+            "case": "frozen-check",
+            "source": "win32",
+            "os": "linux",
+            "documents": 6,
+            "model_questions": 32,
+            "shared": 25,
+            "batch_checks": 2560
+          },
+          {
+            "case": "file",
+            "name": "PREVIEW",
+            "size": 98797,
+            "sha": "308d09b7e5843632d2ac0f9ad1480164d23dd18d9701aec5197809bd71c28a65"
+          },
+          {
+            "case": "package",
+            "os": "linux",
+            "zip": "6af6dc84a3e85c5a8d5539fbf60a4d55ee043453717762c9b4e452e3e12100f3",
+            "html": "b1f6332900131896373e5343ce6f9af75205c14eb38c4d87642b0c82cec4b7f7",
+            "parity": 0
+          },
+          {
+            "case": "file",
+            "name": "ZIP",
+            "size": 97174,
+            "sha": "6af6dc84a3e85c5a8d5539fbf60a4d55ee043453717762c9b4e452e3e12100f3"
+          },
+          {
+            "case": "file",
+            "name": "HTML",
+            "size": 118228,
+            "sha": "b1f6332900131896373e5343ce6f9af75205c14eb38c4d87642b0c82cec4b7f7"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R043C",
+    "sha": "005e9306ede115e7e6dbb02954e40a9dd5fd6729",
+    "source": "https://github.com/hibi89/IL-LABS-VonNeumann/tree/005e9306ede115e7e6dbb02954e40a9dd5fd6729",
+    "run": 53140761048,
+    "link": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53140761048",
+    "jobs": [
+      {
+        "os": "win32",
+        "job": 164557762466,
+        "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53140761048/job/164557762466",
+        "conclusion": "success",
+        "first_kst": "2027-01-01 21:49:11",
+        "last_kst": "2027-01-01 22:01:47",
+        "tests": [
+          "Ran 42 tests in 3.784s",
+          "OK",
+          "Ran 561 tests in 680.700s",
+          "OK (skipped=1)"
+        ],
+        "evidence": [
+          {
+            "case": "language",
+            "os": "win32",
+            "positive": 24,
+            "negative": 32,
+            "misses": [],
+            "total": 56
+          },
+          {
+            "case": "unit",
+            "os": "win32",
+            "python": "3.11.9",
+            "free_mb": 225093,
+            "tests": 42,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0,
+            "seconds": 4.6292
+          },
+          {
+            "case": "regression",
+            "os": "win32",
+            "inputs": 2601,
+            "wrong": 2598,
+            "fixed": 2598,
+            "new_wrong": 0,
+            "hold": 0,
+            "seconds": 1.1366
+          },
+          {
+            "case": "replay",
+            "os": "win32",
+            "run": 53132620877,
+            "checked": 512
+          },
+          {
+            "case": "tk",
+            "os": "win32",
+            "geometry": 3,
+            "examples": 36,
+            "holds": 3,
+            "stale_cleared": true,
+            "tk": "8.6.12"
+          },
+          {
+            "case": "package",
+            "os": "win32",
+            "zip": "6af6dc84a3e85c5a8d5539fbf60a4d55ee043453717762c9b4e452e3e12100f3",
+            "html": "b1f6332900131896373e5343ce6f9af75205c14eb38c4d87642b0c82cec4b7f7",
+            "parity": 0
+          },
+          {
+            "case": "frozen-check",
+            "source": "linux",
+            "os": "win32",
+            "documents": 6,
+            "model_questions": 32,
+            "shared": 25,
+            "batch_checks": 2560
+          },
+          {
+            "case": "frozen-check",
+            "source": "win32",
+            "os": "win32",
+            "documents": 6,
+            "model_questions": 32,
+            "shared": 25,
+            "batch_checks": 2560
+          },
+          {
+            "case": "accept",
+            "os": "win32",
+            "zip": "6af6dc84a3e85c5a8d5539fbf60a4d55ee043453717762c9b4e452e3e12100f3",
+            "import_origin": "AX-ZERO.pyz",
+            "model_replay": 164540536505,
+            "initial_ms": 134.59,
+            "models_called": 0,
+            "no_socket": true,
+            "verified": 3456,
+            "batches": 108,
+            "batch_size": 32,
+            "files_created": 0,
+            "median_batch_ms": 5.652,
+            "p95_batch_ms": 8.308
+          },
+          {
+            "case": "complete",
+            "contracts": 16,
+            "inputs": 1024,
+            "paired": 64,
+            "sha": "4ca2f2436c017221f2a0a5fab1449eeb025081d8e1b9600afdebcbb1cf4ea4cb"
+          },
+          {
+            "case": "complete",
+            "contracts": 16,
+            "inputs": 1024,
+            "paired": 64,
+            "sha": "842c2ca357a5d2f4e5a3e954c1e6d10fa44f05586b7a9254f5c7c0596b6188d3"
+          }
+        ]
+      },
+      {
+        "os": "linux",
+        "job": 164557762675,
+        "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53140761048/job/164557762675",
+        "conclusion": "success",
+        "first_kst": "2027-01-01 21:49:11",
+        "last_kst": "2027-01-01 21:52:16",
+        "tests": [
+          "Ran 42 tests in 3.122s",
+          "OK",
+          "Ran 561 tests in 126.864s",
+          "OK (skipped=77)"
+        ],
+        "evidence": [
+          {
+            "case": "language",
+            "os": "linux",
+            "positive": 24,
+            "negative": 32,
+            "misses": [],
+            "total": 56
+          },
+          {
+            "case": "unit",
+            "os": "linux",
+            "python": "3.11.18",
+            "free_mb": 90094,
+            "tests": 42,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0,
+            "seconds": 3.5932
+          },
+          {
+            "case": "regression",
+            "os": "linux",
+            "inputs": 2601,
+            "wrong": 2598,
+            "fixed": 2598,
+            "new_wrong": 0,
+            "hold": 0,
+            "seconds": 1.0003
+          },
+          {
+            "case": "replay",
+            "os": "linux",
+            "run": 53132620877,
+            "checked": 512
+          },
+          {
+            "case": "tk",
+            "os": "linux",
+            "geometry": 3,
+            "examples": 36,
+            "holds": 3,
+            "stale_cleared": true,
+            "tk": "8.6.14"
+          },
+          {
+            "case": "package",
+            "os": "linux",
+            "zip": "6af6dc84a3e85c5a8d5539fbf60a4d55ee043453717762c9b4e452e3e12100f3",
+            "html": "b1f6332900131896373e5343ce6f9af75205c14eb38c4d87642b0c82cec4b7f7",
+            "parity": 0
+          },
+          {
+            "case": "frozen-check",
+            "source": "linux",
+            "os": "linux",
+            "documents": 6,
+            "model_questions": 32,
+            "shared": 25,
+            "batch_checks": 2560
+          },
+          {
+            "case": "frozen-check",
+            "source": "win32",
+            "os": "linux",
+            "documents": 6,
+            "model_questions": 32,
+            "shared": 25,
+            "batch_checks": 2560
+          },
+          {
+            "case": "accept",
+            "os": "linux",
+            "zip": "6af6dc84a3e85c5a8d5539fbf60a4d55ee043453717762c9b4e452e3e12100f3",
+            "import_origin": "AX-ZERO.pyz",
+            "model_replay": 164540536505,
+            "initial_ms": 99.055,
+            "models_called": 0,
+            "no_socket": true,
+            "verified": 3456,
+            "batches": 108,
+            "batch_size": 32,
+            "files_created": 0,
+            "median_batch_ms": 5.23,
+            "p95_batch_ms": 7.348
+          },
+          {
+            "case": "complete",
+            "contracts": 16,
+            "inputs": 1024,
+            "paired": 64,
+            "sha": "4ca2f2436c017221f2a0a5fab1449eeb025081d8e1b9600afdebcbb1cf4ea4cb"
+          },
+          {
+            "case": "complete",
+            "contracts": 16,
+            "inputs": 1024,
+            "paired": 64,
+            "sha": "842c2ca357a5d2f4e5a3e954c1e6d10fa44f05586b7a9254f5c7c0596b6188d3"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R044",
+    "sha": "1d8213357fd748d84fa41c32a8cb33544f9e14dd",
+    "source": "https://github.com/hibi89/IL-LABS-VonNeumann/tree/1d8213357fd748d84fa41c32a8cb33544f9e14dd",
+    "run": 53140906477,
+    "link": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53140906477",
+    "jobs": [
+      {
+        "os": "win32",
+        "job": 164558208346,
+        "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53140906477/job/164558208346",
+        "conclusion": "success",
+        "first_kst": "2027-01-01 21:50:31",
+        "last_kst": "2027-01-01 21:55:41",
+        "tests": [],
+        "evidence": [
+          {
+            "case": "env",
+            "gpu": "NOT_RUN",
+            "os": "win32",
+            "python": "3.11.9",
+            "zip": "6af6dc84a3e85c5a8d5539fbf60a4d55ee043453717762c9b4e452e3e12100f3"
+          },
+          {
+            "case": "frozen",
+            "sha": "a11c2e4a7570d4b316c9c4f3850d0b29d7f7a3b770fceba284d4af3214d6c561",
+            "tasks": 8
+          },
+          {
+            "case": "complete",
+            "contracts": 8,
+            "inputs": 512,
+            "paired": 32,
+            "sha": "a11c2e4a7570d4b316c9c4f3850d0b29d7f7a3b770fceba284d4af3214d6c561"
+          }
+        ]
+      },
+      {
+        "os": "linux",
+        "job": 164558208607,
+        "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53140906477/job/164558208607",
+        "conclusion": "success",
+        "first_kst": "2027-01-01 21:50:31",
+        "last_kst": "2027-01-01 21:56:05",
+        "tests": [],
+        "evidence": [
+          {
+            "case": "env",
+            "gpu": "NOT_RUN",
+            "os": "linux",
+            "python": "3.11.18",
+            "zip": "6af6dc84a3e85c5a8d5539fbf60a4d55ee043453717762c9b4e452e3e12100f3"
+          },
+          {
+            "case": "frozen",
+            "sha": "cdd036ea84c9b6a2c38ad24c39f9fcdec85f57502289e81f27ed808f52c1845f",
+            "tasks": 8
+          },
+          {
+            "case": "complete",
+            "contracts": 8,
+            "inputs": 512,
+            "paired": 32,
+            "sha": "cdd036ea84c9b6a2c38ad24c39f9fcdec85f57502289e81f27ed808f52c1845f"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R045",
+    "sha": "4f1c0eeb1ae62809beaaa8497d126f75902067d7",
+    "source": "https://github.com/hibi89/IL-LABS-VonNeumann/tree/4f1c0eeb1ae62809beaaa8497d126f75902067d7",
+    "run": 53141122989,
+    "link": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53141122989",
+    "jobs": [
+      {
+        "os": "win32",
+        "job": 164558878828,
+        "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53141122989/job/164558878828",
+        "conclusion": "failure",
+        "first_kst": "2027-01-01 21:52:32",
+        "last_kst": "2027-01-01 21:52:52",
+        "tests": [],
+        "evidence": [
+          {
+            "case": "delivery",
+            "source": "github.com",
+            "os": "win32",
+            "name": "AX-ZERO.zip",
+            "status": 200,
+            "sha": "6af6dc84a3e85c5a8d5539fbf60a4d55ee043453717762c9b4e452e3e12100f3",
+            "size": 97174,
+            "type": "application/zip"
+          },
+          {
+            "case": "delivery",
+            "source": "raw.githubusercontent.com",
+            "os": "win32",
+            "name": "AX-ZERO.zip",
+            "status": 200,
+            "sha": "6af6dc84a3e85c5a8d5539fbf60a4d55ee043453717762c9b4e452e3e12100f3",
+            "size": 97174,
+            "type": "application/zip"
+          },
+          {
+            "case": "delivery",
+            "source": "github.com",
+            "os": "win32",
+            "name": "AX-ZERO.html",
+            "status": 200,
+            "sha": "b1f6332900131896373e5343ce6f9af75205c14eb38c4d87642b0c82cec4b7f7",
+            "size": 118228,
+            "type": "text/plain"
+          },
+          {
+            "case": "delivery",
+            "source": "raw.githubusercontent.com",
+            "os": "win32",
+            "name": "AX-ZERO.html",
+            "status": 200,
+            "sha": "b1f6332900131896373e5343ce6f9af75205c14eb38c4d87642b0c82cec4b7f7",
+            "size": 118228,
+            "type": "text/plain"
+          }
+        ]
+      },
+      {
+        "os": "linux",
+        "job": 164558879155,
+        "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53141122989/job/164558879155",
+        "conclusion": "failure",
+        "first_kst": "2027-01-01 21:52:32",
+        "last_kst": "2027-01-01 21:52:43",
+        "tests": [],
+        "evidence": [
+          {
+            "case": "delivery",
+            "source": "github.com",
+            "os": "linux",
+            "name": "AX-ZERO.zip",
+            "status": 200,
+            "sha": "6af6dc84a3e85c5a8d5539fbf60a4d55ee043453717762c9b4e452e3e12100f3",
+            "size": 97174,
+            "type": "application/zip"
+          },
+          {
+            "case": "delivery",
+            "source": "raw.githubusercontent.com",
+            "os": "linux",
+            "name": "AX-ZERO.zip",
+            "status": 200,
+            "sha": "6af6dc84a3e85c5a8d5539fbf60a4d55ee043453717762c9b4e452e3e12100f3",
+            "size": 97174,
+            "type": "application/zip"
+          },
+          {
+            "case": "delivery",
+            "source": "github.com",
+            "os": "linux",
+            "name": "AX-ZERO.html",
+            "status": 200,
+            "sha": "b1f6332900131896373e5343ce6f9af75205c14eb38c4d87642b0c82cec4b7f7",
+            "size": 118228,
+            "type": "text/plain"
+          },
+          {
+            "case": "delivery",
+            "source": "raw.githubusercontent.com",
+            "os": "linux",
+            "name": "AX-ZERO.html",
+            "status": 200,
+            "sha": "b1f6332900131896373e5343ce6f9af75205c14eb38c4d87642b0c82cec4b7f7",
+            "size": 118228,
+            "type": "text/plain"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R045B",
+    "sha": "90b242131abb90873fffb9832dc6217e4c829c4a",
+    "source": "https://github.com/hibi89/IL-LABS-VonNeumann/tree/90b242131abb90873fffb9832dc6217e4c829c4a",
+    "run": 53141314874,
+    "link": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53141314874",
+    "jobs": [
+      {
+        "os": "linux",
+        "job": 164559481344,
+        "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53141314874/job/164559481344",
+        "conclusion": "success",
+        "first_kst": "2027-01-01 21:54:21",
+        "last_kst": "2027-01-01 21:54:38",
+        "tests": [
+          "Ran 43 tests in 3.072s",
+          "OK"
+        ],
+        "evidence": [
+          {
+            "case": "unit",
+            "os": "linux",
+            "python": "3.11.18",
+            "free_mb": 86814,
+            "tests": 43,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0,
+            "seconds": 3.165
+          },
+          {
+            "case": "package",
+            "os": "linux",
+            "zip": "edfce78c7cfea81786307914331ee1436046bdde5fdec7d2e4197f656fa6430e",
+            "html": "c853b5f26fe7757fd3f10e571fb6e8621789383f56b2e1bdb365de96b27d40ba",
+            "parity": 0
+          },
+          {
+            "case": "file",
+            "name": "ZIP",
+            "size": 97461,
+            "sha": "edfce78c7cfea81786307914331ee1436046bdde5fdec7d2e4197f656fa6430e"
+          },
+          {
+            "case": "file",
+            "name": "HTML",
+            "size": 118733,
+            "sha": "c853b5f26fe7757fd3f10e571fb6e8621789383f56b2e1bdb365de96b27d40ba"
+          }
+        ]
+      },
+      {
+        "os": "win32",
+        "job": 164559481679,
+        "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53141314874/job/164559481679",
+        "conclusion": "success",
+        "first_kst": "2027-01-01 21:54:21",
+        "last_kst": "2027-01-01 21:55:01",
+        "tests": [
+          "Ran 43 tests in 3.387s",
+          "OK"
+        ],
+        "evidence": [
+          {
+            "case": "unit",
+            "os": "win32",
+            "python": "3.11.9",
+            "free_mb": 225093,
+            "tests": 43,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0,
+            "seconds": 4.2479
+          },
+          {
+            "case": "package",
+            "os": "win32",
+            "zip": "edfce78c7cfea81786307914331ee1436046bdde5fdec7d2e4197f656fa6430e",
+            "html": "c853b5f26fe7757fd3f10e571fb6e8621789383f56b2e1bdb365de96b27d40ba",
+            "parity": 0
+          },
+          {
+            "case": "file",
+            "name": "ZIP",
+            "size": 97461,
+            "sha": "edfce78c7cfea81786307914331ee1436046bdde5fdec7d2e4197f656fa6430e"
+          },
+          {
+            "case": "file",
+            "name": "HTML",
+            "size": 118733,
+            "sha": "c853b5f26fe7757fd3f10e571fb6e8621789383f56b2e1bdb365de96b27d40ba"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R045C",
+    "sha": "2d0b8ae9dde1c752a9e1a5cf4bc2810d0593a6cf",
+    "source": "https://github.com/hibi89/IL-LABS-VonNeumann/tree/2d0b8ae9dde1c752a9e1a5cf4bc2810d0593a6cf",
+    "run": 53141477904,
+    "link": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53141477904",
+    "jobs": [
+      {
+        "os": "linux",
+        "job": 164559994423,
+        "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53141477904/job/164559994423",
+        "conclusion": "success",
+        "first_kst": "2027-01-01 21:55:52",
+        "last_kst": "2027-01-01 21:59:34",
+        "tests": [
+          "Ran 562 tests in 192.170s",
+          "OK (skipped=77)"
+        ],
+        "evidence": [
+          {
+            "case": "frozen",
+            "negative": 16,
+            "os": "linux",
+            "sha": "67303615d4edcd7302561feee853318f06ef767d4d0f73b61a854708b60aa67e",
+            "tasks": 256,
+            "verified": 8192,
+            "zip": "edfce78c7cfea81786307914331ee1436046bdde5fdec7d2e4197f656fa6430e"
+          },
+          {
+            "afterC": 8192,
+            "afterH": 0,
+            "afterSolved": 256,
+            "afterW": 0,
+            "beforeC": 3830,
+            "beforeH": 4352,
+            "beforeSolved": 115,
+            "beforeW": 10,
+            "case": "complete",
+            "lengths": {
+              "2": 52,
+              "3": 51,
+              "4": 51,
+              "5": 51,
+              "6": 51
+            },
+            "os": "linux",
+            "profile": {
+              "checked": 120,
+              "no_match": 82,
+              "rejected": 54
+            },
+            "sha": "67303615d4edcd7302561feee853318f06ef767d4d0f73b61a854708b60aa67e",
+            "tasks": 256,
+            "variable": 154,
+            "zip": "edfce78c7cfea81786307914331ee1436046bdde5fdec7d2e4197f656fa6430e"
+          },
+          {
+            "case": "migration",
+            "os": "linux",
+            "pyz_identical": true,
+            "pyz_sha": "0efe9aa703bd4504530241d5f47c84c20d2e34e19d5363bbaea5f5915c525e2e",
+            "original_prediction": null,
+            "results": [
+              {
+                "version": "AX ZERO 1.1.1",
+                "value": 6,
+                "rejected": true,
+                "values": [
+                  2,
+                  3
+                ],
+                "prediction": null
+              },
+              {
+                "version": "AX ZERO 1.1.1",
+                "value": 77,
+                "rejected": true,
+                "values": [
+                  0,
+                  0,
+                  81
+                ],
+                "prediction": -1
+              }
+            ]
+          },
+          {
+            "case": "package",
+            "os": "linux",
+            "zip": "edfce78c7cfea81786307914331ee1436046bdde5fdec7d2e4197f656fa6430e",
+            "html": "c853b5f26fe7757fd3f10e571fb6e8621789383f56b2e1bdb365de96b27d40ba",
+            "parity": 0
+          },
+          {
+            "case": "accept",
+            "os": "linux",
+            "zip": "edfce78c7cfea81786307914331ee1436046bdde5fdec7d2e4197f656fa6430e",
+            "import_origin": "AX-ZERO.pyz",
+            "model_replay": 164540536505,
+            "initial_ms": 146.872,
+            "models_called": 0,
+            "no_socket": true,
+            "verified": 3456,
+            "batches": 108,
+            "batch_size": 32,
+            "files_created": 0,
+            "median_batch_ms": 8.418,
+            "p95_batch_ms": 11.633
+          }
+        ]
+      },
+      {
+        "os": "win32",
+        "job": 164559994580,
+        "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53141477904/job/164559994580",
+        "conclusion": "success",
+        "first_kst": "2027-01-01 21:55:52",
+        "last_kst": "2027-01-01 22:08:26",
+        "tests": [
+          "Ran 562 tests in 689.580s",
+          "OK (skipped=1)"
+        ],
+        "evidence": [
+          {
+            "case": "frozen",
+            "negative": 16,
+            "os": "win32",
+            "sha": "67303615d4edcd7302561feee853318f06ef767d4d0f73b61a854708b60aa67e",
+            "tasks": 256,
+            "verified": 8192,
+            "zip": "edfce78c7cfea81786307914331ee1436046bdde5fdec7d2e4197f656fa6430e"
+          },
+          {
+            "afterC": 8192,
+            "afterH": 0,
+            "afterSolved": 256,
+            "afterW": 0,
+            "beforeC": 3830,
+            "beforeH": 4352,
+            "beforeSolved": 115,
+            "beforeW": 10,
+            "case": "complete",
+            "lengths": {
+              "2": 52,
+              "3": 51,
+              "4": 51,
+              "5": 51,
+              "6": 51
+            },
+            "os": "win32",
+            "profile": {
+              "checked": 120,
+              "no_match": 82,
+              "rejected": 54
+            },
+            "sha": "67303615d4edcd7302561feee853318f06ef767d4d0f73b61a854708b60aa67e",
+            "tasks": 256,
+            "variable": 154,
+            "zip": "edfce78c7cfea81786307914331ee1436046bdde5fdec7d2e4197f656fa6430e"
+          },
+          {
+            "case": "migration",
+            "os": "win32",
+            "pyz_identical": true,
+            "pyz_sha": "0efe9aa703bd4504530241d5f47c84c20d2e34e19d5363bbaea5f5915c525e2e",
+            "original_prediction": null,
+            "results": [
+              {
+                "version": "AX ZERO 1.1.1",
+                "value": 6,
+                "rejected": true,
+                "values": [
+                  2,
+                  3
+                ],
+                "prediction": null
+              },
+              {
+                "version": "AX ZERO 1.1.1",
+                "value": 77,
+                "rejected": true,
+                "values": [
+                  0,
+                  0,
+                  81
+                ],
+                "prediction": -1
+              }
+            ]
+          },
+          {
+            "case": "package",
+            "os": "win32",
+            "zip": "edfce78c7cfea81786307914331ee1436046bdde5fdec7d2e4197f656fa6430e",
+            "html": "c853b5f26fe7757fd3f10e571fb6e8621789383f56b2e1bdb365de96b27d40ba",
+            "parity": 0
+          },
+          {
+            "case": "accept",
+            "os": "win32",
+            "zip": "edfce78c7cfea81786307914331ee1436046bdde5fdec7d2e4197f656fa6430e",
+            "import_origin": "AX-ZERO.pyz",
+            "model_replay": 164540536505,
+            "initial_ms": 184.03,
+            "models_called": 0,
+            "no_socket": true,
+            "verified": 3456,
+            "batches": 108,
+            "batch_size": 32,
+            "files_created": 0,
+            "median_batch_ms": 8.701,
+            "p95_batch_ms": 12.16
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R046",
+    "sha": "b61c9e8481d773961907a9feb02a556744573973",
+    "source": "https://github.com/hibi89/IL-LABS-VonNeumann/tree/b61c9e8481d773961907a9feb02a556744573973",
+    "run": 53141916483,
+    "link": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53141916483",
+    "jobs": [
+      {
+        "os": "win32",
+        "job": 164561422379,
+        "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53141916483/job/164561422379",
+        "conclusion": "success",
+        "first_kst": "2027-01-01 22:00:09",
+        "last_kst": "2027-01-01 22:00:31",
+        "tests": [],
+        "evidence": [
+          {
+            "case": "delivery",
+            "source": "github.com",
+            "os": "win32",
+            "name": "AX-ZERO.zip",
+            "status": 200,
+            "sha": "edfce78c7cfea81786307914331ee1436046bdde5fdec7d2e4197f656fa6430e",
+            "size": 97461,
+            "type": "application/zip"
+          },
+          {
+            "case": "delivery",
+            "source": "raw.githubusercontent.com",
+            "os": "win32",
+            "name": "AX-ZERO.zip",
+            "status": 200,
+            "sha": "edfce78c7cfea81786307914331ee1436046bdde5fdec7d2e4197f656fa6430e",
+            "size": 97461,
+            "type": "application/zip"
+          },
+          {
+            "case": "delivery",
+            "source": "github.com",
+            "os": "win32",
+            "name": "AX-ZERO.html",
+            "status": 200,
+            "sha": "c853b5f26fe7757fd3f10e571fb6e8621789383f56b2e1bdb365de96b27d40ba",
+            "size": 118733,
+            "type": "text/plain"
+          },
+          {
+            "case": "delivery",
+            "source": "raw.githubusercontent.com",
+            "os": "win32",
+            "name": "AX-ZERO.html",
+            "status": 200,
+            "sha": "c853b5f26fe7757fd3f10e571fb6e8621789383f56b2e1bdb365de96b27d40ba",
+            "size": 118733,
+            "type": "text/plain"
+          },
+          {
+            "case": "transfer_replay",
+            "run": 53139118897,
+            "source": "win32",
+            "os": "win32",
+            "sha": "842c2ca357a5d2f4e5a3e954c1e6d10fa44f05586b7a9254f5c7c0596b6188d3",
+            "inputs": 1024
+          },
+          {
+            "case": "transfer_replay",
+            "run": 53139118897,
+            "source": "linux",
+            "os": "win32",
+            "sha": "4ca2f2436c017221f2a0a5fab1449eeb025081d8e1b9600afdebcbb1cf4ea4cb",
+            "inputs": 1024
+          },
+          {
+            "case": "transfer_replay",
+            "run": 53140906477,
+            "source": "win32",
+            "os": "win32",
+            "sha": "a11c2e4a7570d4b316c9c4f3850d0b29d7f7a3b770fceba284d4af3214d6c561",
+            "inputs": 512
+          },
+          {
+            "case": "transfer_replay",
+            "run": 53140906477,
+            "source": "linux",
+            "os": "win32",
+            "sha": "cdd036ea84c9b6a2c38ad24c39f9fcdec85f57502289e81f27ed808f52c1845f",
+            "inputs": 512
+          },
+          {
+            "case": "chain_replay",
+            "sha": "67303615d4edcd7302561feee853318f06ef767d4d0f73b61a854708b60aa67e",
+            "os": "win32",
+            "tasks": 256,
+            "checked": 8192
+          },
+          {
+            "case": "loopback",
+            "os": "win32",
+            "prompt_matches": 4,
+            "answered": 4,
+            "invalid_input_calls": 0,
+            "wrong_pin_calls": 0,
+            "stored_4b": true,
+            "live_ollama": false,
+            "witness": {
+              "actual": 2,
+              "candidates": [
+                1,
+                3
+              ],
+              "predicted": 5,
+              "proof": {
+                "1단계 근무 결과": 5,
+                "1단계 근무 입력": 5,
+                "2단계 포장 결과": 2,
+                "2단계 포장 입력": 5
+              },
+              "stock": {
+                "시작 수량": 5
+              }
+            },
+            "pyz_sha": "0efe9aa703bd4504530241d5f47c84c20d2e34e19d5363bbaea5f5915c525e2e"
+          }
+        ]
+      },
+      {
+        "os": "linux",
+        "job": 164561422649,
+        "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53141916483/job/164561422649",
+        "conclusion": "success",
+        "first_kst": "2027-01-01 22:00:10",
+        "last_kst": "2027-01-01 22:00:31",
+        "tests": [],
+        "evidence": [
+          {
+            "case": "delivery",
+            "source": "github.com",
+            "os": "linux",
+            "name": "AX-ZERO.zip",
+            "status": 200,
+            "sha": "edfce78c7cfea81786307914331ee1436046bdde5fdec7d2e4197f656fa6430e",
+            "size": 97461,
+            "type": "application/zip"
+          },
+          {
+            "case": "delivery",
+            "source": "raw.githubusercontent.com",
+            "os": "linux",
+            "name": "AX-ZERO.zip",
+            "status": 200,
+            "sha": "edfce78c7cfea81786307914331ee1436046bdde5fdec7d2e4197f656fa6430e",
+            "size": 97461,
+            "type": "application/zip"
+          },
+          {
+            "case": "delivery",
+            "source": "github.com",
+            "os": "linux",
+            "name": "AX-ZERO.html",
+            "status": 200,
+            "sha": "c853b5f26fe7757fd3f10e571fb6e8621789383f56b2e1bdb365de96b27d40ba",
+            "size": 118733,
+            "type": "text/plain"
+          },
+          {
+            "case": "delivery",
+            "source": "raw.githubusercontent.com",
+            "os": "linux",
+            "name": "AX-ZERO.html",
+            "status": 200,
+            "sha": "c853b5f26fe7757fd3f10e571fb6e8621789383f56b2e1bdb365de96b27d40ba",
+            "size": 118733,
+            "type": "text/plain"
+          },
+          {
+            "case": "transfer_replay",
+            "run": 53139118897,
+            "source": "win32",
+            "os": "linux",
+            "sha": "842c2ca357a5d2f4e5a3e954c1e6d10fa44f05586b7a9254f5c7c0596b6188d3",
+            "inputs": 1024
+          },
+          {
+            "case": "transfer_replay",
+            "run": 53139118897,
+            "source": "linux",
+            "os": "linux",
+            "sha": "4ca2f2436c017221f2a0a5fab1449eeb025081d8e1b9600afdebcbb1cf4ea4cb",
+            "inputs": 1024
+          },
+          {
+            "case": "transfer_replay",
+            "run": 53140906477,
+            "source": "win32",
+            "os": "linux",
+            "sha": "a11c2e4a7570d4b316c9c4f3850d0b29d7f7a3b770fceba284d4af3214d6c561",
+            "inputs": 512
+          },
+          {
+            "case": "transfer_replay",
+            "run": 53140906477,
+            "source": "linux",
+            "os": "linux",
+            "sha": "cdd036ea84c9b6a2c38ad24c39f9fcdec85f57502289e81f27ed808f52c1845f",
+            "inputs": 512
+          },
+          {
+            "case": "chain_replay",
+            "sha": "67303615d4edcd7302561feee853318f06ef767d4d0f73b61a854708b60aa67e",
+            "os": "linux",
+            "tasks": 256,
+            "checked": 8192
+          },
+          {
+            "case": "loopback",
+            "os": "linux",
+            "prompt_matches": 4,
+            "answered": 4,
+            "invalid_input_calls": 0,
+            "wrong_pin_calls": 0,
+            "stored_4b": true,
+            "live_ollama": false,
+            "witness": {
+              "actual": 2,
+              "candidates": [
+                1,
+                3
+              ],
+              "predicted": 5,
+              "proof": {
+                "1단계 근무 결과": 5,
+                "1단계 근무 입력": 5,
+                "2단계 포장 결과": 2,
+                "2단계 포장 입력": 5
+              },
+              "stock": {
+                "시작 수량": 5
+              }
+            },
+            "pyz_sha": "0efe9aa703bd4504530241d5f47c84c20d2e34e19d5363bbaea5f5915c525e2e"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R047",
+    "sha": "acde57e7788d924a22729b9a7e646d2a02c20739",
+    "source": "https://github.com/hibi89/IL-LABS-VonNeumann/tree/acde57e7788d924a22729b9a7e646d2a02c20739",
+    "run": 53142293303,
+    "link": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53142293303",
+    "jobs": [
+      {
+        "os": "win32",
+        "job": 164562559183,
+        "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53142293303/job/164562559183",
+        "conclusion": "success",
+        "first_kst": "2027-01-01 22:03:18",
+        "last_kst": "2027-01-01 22:04:04",
+        "tests": [
+          "Ran 45 tests in 4.692s",
+          "OK"
+        ],
+        "evidence": [
+          {
+            "case": "unit",
+            "os": "win32",
+            "python": "3.11.9",
+            "free_mb": 150485,
+            "tests": 45,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0,
+            "seconds": 5.3481
+          },
+          {
+            "case": "boundary_audit",
+            "os": "win32",
+            "before": 10,
+            "after": 0,
+            "refuted": 5,
+            "output_errors": 0,
+            "checks": 8192,
+            "probes": [
+              0,
+              6346,
+              178
+            ]
+          },
+          {
+            "case": "package",
+            "os": "win32",
+            "zip": "67f76a9fccca9bd1c50847dbea7d4e775211b5859145efcf0e4bb0344bf78b78",
+            "html": "08b5a4506b55b6157d5211b9f67c7392b6f6ff51784f76559a04a04aec0d03c3",
+            "parity": 0
+          },
+          {
+            "case": "file",
+            "name": "ZIP",
+            "size": 99202,
+            "sha": "67f76a9fccca9bd1c50847dbea7d4e775211b5859145efcf0e4bb0344bf78b78"
+          },
+          {
+            "case": "file",
+            "name": "HTML",
+            "size": 121229,
+            "sha": "08b5a4506b55b6157d5211b9f67c7392b6f6ff51784f76559a04a04aec0d03c3"
+          }
+        ]
+      },
+      {
+        "os": "linux",
+        "job": 164562559195,
+        "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53142293303/job/164562559195",
+        "conclusion": "success",
+        "first_kst": "2027-01-01 22:03:19",
+        "last_kst": "2027-01-01 22:04:03",
+        "tests": [
+          "Ran 45 tests in 3.276s",
+          "OK"
+        ],
+        "evidence": [
+          {
+            "case": "unit",
+            "os": "linux",
+            "python": "3.11.18",
+            "free_mb": 90094,
+            "tests": 45,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0,
+            "seconds": 3.8346
+          },
+          {
+            "case": "boundary_audit",
+            "os": "linux",
+            "before": 10,
+            "after": 0,
+            "refuted": 5,
+            "output_errors": 0,
+            "checks": 8192,
+            "probes": [
+              0,
+              6346,
+              178
+            ]
+          },
+          {
+            "case": "package",
+            "os": "linux",
+            "zip": "67f76a9fccca9bd1c50847dbea7d4e775211b5859145efcf0e4bb0344bf78b78",
+            "html": "08b5a4506b55b6157d5211b9f67c7392b6f6ff51784f76559a04a04aec0d03c3",
+            "parity": 0
+          },
+          {
+            "case": "file",
+            "name": "ZIP",
+            "size": 99202,
+            "sha": "67f76a9fccca9bd1c50847dbea7d4e775211b5859145efcf0e4bb0344bf78b78"
+          },
+          {
+            "case": "file",
+            "name": "HTML",
+            "size": 121229,
+            "sha": "08b5a4506b55b6157d5211b9f67c7392b6f6ff51784f76559a04a04aec0d03c3"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R047B",
+    "sha": "1df0505c6e4b72708059811307f11438f0870493",
+    "source": "https://github.com/hibi89/IL-LABS-VonNeumann/tree/1df0505c6e4b72708059811307f11438f0870493",
+    "run": 53142479671,
+    "link": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53142479671",
+    "jobs": [
+      {
+        "os": "win32",
+        "job": 164563151611,
+        "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53142479671/job/164563151611",
+        "conclusion": "success",
+        "first_kst": "2027-01-01 22:04:58",
+        "last_kst": "2027-01-01 22:16:53",
+        "tests": [
+          "Ran 45 tests in 4.697s",
+          "OK",
+          "Ran 564 tests in 620.709s",
+          "OK (skipped=1)"
+        ],
+        "evidence": [
+          {
+            "case": "language",
+            "os": "win32",
+            "positive": 24,
+            "negative": 32,
+            "misses": [],
+            "total": 56
+          },
+          {
+            "case": "unit",
+            "os": "win32",
+            "python": "3.11.9",
+            "free_mb": 150484,
+            "tests": 45,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0,
+            "seconds": 5.3806
+          },
+          {
+            "case": "regression",
+            "os": "win32",
+            "inputs": 2601,
+            "wrong": 2598,
+            "fixed": 2598,
+            "new_wrong": 0,
+            "hold": 0,
+            "seconds": 1.563
+          },
+          {
+            "case": "replay",
+            "os": "win32",
+            "run": 53132620877,
+            "checked": 512
+          },
+          {
+            "case": "tk",
+            "os": "win32",
+            "geometry": 3,
+            "examples": 36,
+            "holds": 3,
+            "stale_cleared": true,
+            "tk": "8.6.12"
+          },
+          {
+            "case": "package",
+            "os": "win32",
+            "zip": "67f76a9fccca9bd1c50847dbea7d4e775211b5859145efcf0e4bb0344bf78b78",
+            "html": "08b5a4506b55b6157d5211b9f67c7392b6f6ff51784f76559a04a04aec0d03c3",
+            "parity": 0
+          },
+          {
+            "case": "frozen-check",
+            "source": "linux",
+            "os": "win32",
+            "documents": 6,
+            "model_questions": 32,
+            "shared": 25,
+            "batch_checks": 2560
+          },
+          {
+            "case": "frozen-check",
+            "source": "win32",
+            "os": "win32",
+            "documents": 6,
+            "model_questions": 32,
+            "shared": 25,
+            "batch_checks": 2560
+          },
+          {
+            "case": "accept",
+            "os": "win32",
+            "zip": "67f76a9fccca9bd1c50847dbea7d4e775211b5859145efcf0e4bb0344bf78b78",
+            "import_origin": "AX-ZERO.pyz",
+            "model_replay": 164540536505,
+            "initial_ms": 174.97,
+            "models_called": 0,
+            "no_socket": true,
+            "verified": 3456,
+            "batches": 108,
+            "batch_size": 32,
+            "files_created": 0,
+            "median_batch_ms": 8.754,
+            "p95_batch_ms": 12.297
+          },
+          {
+            "case": "complete",
+            "contracts": 16,
+            "inputs": 1024,
+            "paired": 64,
+            "sha": "4ca2f2436c017221f2a0a5fab1449eeb025081d8e1b9600afdebcbb1cf4ea4cb"
+          },
+          {
+            "case": "complete",
+            "contracts": 16,
+            "inputs": 1024,
+            "paired": 64,
+            "sha": "842c2ca357a5d2f4e5a3e954c1e6d10fa44f05586b7a9254f5c7c0596b6188d3"
+          },
+          {
+            "case": "migration",
+            "os": "win32",
+            "v11_v111_pyz_identical": true,
+            "v111_pyz_sha": "0efe9aa703bd4504530241d5f47c84c20d2e34e19d5363bbaea5f5915c525e2e",
+            "original_prediction": null,
+            "results": [
+              {
+                "version": "AX ZERO 1.2",
+                "value": 6,
+                "rejected": true,
+                "values": [
+                  2,
+                  3
+                ],
+                "prediction": null
+              },
+              {
+                "version": "AX ZERO 1.2",
+                "value": 77,
+                "rejected": true,
+                "values": [
+                  0,
+                  0,
+                  81
+                ],
+                "prediction": -1
+              },
+              {
+                "version": "AX ZERO 1.2",
+                "value": 1,
+                "rejected": true,
+                "values": [
+                  1,
+                  0,
+                  1
+                ],
+                "prediction": 1
+              }
+            ]
+          },
+          {
+            "case": "boundary_audit",
+            "os": "win32",
+            "before": 10,
+            "after": 0,
+            "refuted": 5,
+            "output_errors": 0,
+            "checks": 8192,
+            "probes": [
+              0,
+              6346,
+              178
+            ]
+          }
+        ]
+      },
+      {
+        "os": "linux",
+        "job": 164563151954,
+        "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53142479671/job/164563151954",
+        "conclusion": "success",
+        "first_kst": "2027-01-01 22:04:58",
+        "last_kst": "2027-01-01 22:09:29",
+        "tests": [
+          "Ran 45 tests in 4.540s",
+          "OK",
+          "Ran 564 tests in 202.652s",
+          "OK (skipped=77)"
+        ],
+        "evidence": [
+          {
+            "case": "language",
+            "os": "linux",
+            "positive": 24,
+            "negative": 32,
+            "misses": [],
+            "total": 56
+          },
+          {
+            "case": "unit",
+            "os": "linux",
+            "python": "3.11.18",
+            "free_mb": 86814,
+            "tests": 45,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0,
+            "seconds": 4.8712
+          },
+          {
+            "case": "regression",
+            "os": "linux",
+            "inputs": 2601,
+            "wrong": 2598,
+            "fixed": 2598,
+            "new_wrong": 0,
+            "hold": 0,
+            "seconds": 1.5687
+          },
+          {
+            "case": "replay",
+            "os": "linux",
+            "run": 53132620877,
+            "checked": 512
+          },
+          {
+            "case": "tk",
+            "os": "linux",
+            "geometry": 3,
+            "examples": 36,
+            "holds": 3,
+            "stale_cleared": true,
+            "tk": "8.6.14"
+          },
+          {
+            "case": "package",
+            "os": "linux",
+            "zip": "67f76a9fccca9bd1c50847dbea7d4e775211b5859145efcf0e4bb0344bf78b78",
+            "html": "08b5a4506b55b6157d5211b9f67c7392b6f6ff51784f76559a04a04aec0d03c3",
+            "parity": 0
+          },
+          {
+            "case": "frozen-check",
+            "source": "linux",
+            "os": "linux",
+            "documents": 6,
+            "model_questions": 32,
+            "shared": 25,
+            "batch_checks": 2560
+          },
+          {
+            "case": "frozen-check",
+            "source": "win32",
+            "os": "linux",
+            "documents": 6,
+            "model_questions": 32,
+            "shared": 25,
+            "batch_checks": 2560
+          },
+          {
+            "case": "accept",
+            "os": "linux",
+            "zip": "67f76a9fccca9bd1c50847dbea7d4e775211b5859145efcf0e4bb0344bf78b78",
+            "import_origin": "AX-ZERO.pyz",
+            "model_replay": 164540536505,
+            "initial_ms": 159.605,
+            "models_called": 0,
+            "no_socket": true,
+            "verified": 3456,
+            "batches": 108,
+            "batch_size": 32,
+            "files_created": 0,
+            "median_batch_ms": 8.691,
+            "p95_batch_ms": 11.866
+          },
+          {
+            "case": "complete",
+            "contracts": 16,
+            "inputs": 1024,
+            "paired": 64,
+            "sha": "4ca2f2436c017221f2a0a5fab1449eeb025081d8e1b9600afdebcbb1cf4ea4cb"
+          },
+          {
+            "case": "complete",
+            "contracts": 16,
+            "inputs": 1024,
+            "paired": 64,
+            "sha": "842c2ca357a5d2f4e5a3e954c1e6d10fa44f05586b7a9254f5c7c0596b6188d3"
+          },
+          {
+            "case": "migration",
+            "os": "linux",
+            "v11_v111_pyz_identical": true,
+            "v111_pyz_sha": "0efe9aa703bd4504530241d5f47c84c20d2e34e19d5363bbaea5f5915c525e2e",
+            "original_prediction": null,
+            "results": [
+              {
+                "version": "AX ZERO 1.2",
+                "value": 6,
+                "rejected": true,
+                "values": [
+                  2,
+                  3
+                ],
+                "prediction": null
+              },
+              {
+                "version": "AX ZERO 1.2",
+                "value": 77,
+                "rejected": true,
+                "values": [
+                  0,
+                  0,
+                  81
+                ],
+                "prediction": -1
+              },
+              {
+                "version": "AX ZERO 1.2",
+                "value": 1,
+                "rejected": true,
+                "values": [
+                  1,
+                  0,
+                  1
+                ],
+                "prediction": 1
+              }
+            ]
+          },
+          {
+            "case": "boundary_audit",
+            "os": "linux",
+            "before": 10,
+            "after": 0,
+            "refuted": 5,
+            "output_errors": 0,
+            "checks": 8192,
+            "probes": [
+              0,
+              6346,
+              178
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R049",
+    "sha": "2d6f02d64dfc1c7035aa2faab559d1897c9cf5b6",
+    "source": "https://github.com/hibi89/IL-LABS-VonNeumann/tree/2d6f02d64dfc1c7035aa2faab559d1897c9cf5b6",
+    "run": 53142585441,
+    "link": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53142585441",
+    "jobs": [
+      {
+        "os": "win32",
+        "job": 164563472904,
+        "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53142585441/job/164563472904",
+        "conclusion": "success",
+        "first_kst": "2027-01-01 22:05:53",
+        "last_kst": "2027-01-01 22:12:57",
+        "tests": [],
+        "evidence": [
+          {
+            "case": "env",
+            "gpu": "NOT_RUN",
+            "os": "win32",
+            "python": "3.11.9",
+            "zip": "67f76a9fccca9bd1c50847dbea7d4e775211b5859145efcf0e4bb0344bf78b78"
+          },
+          {
+            "case": "frozen",
+            "sha": "ad33f7b299e5e3e18a66283b75272501b22b09e737842ca50f8e94715b810efd",
+            "tasks": 8
+          },
+          {
+            "case": "complete",
+            "contracts": 8,
+            "inputs": 512,
+            "paired": 32,
+            "sha": "ad33f7b299e5e3e18a66283b75272501b22b09e737842ca50f8e94715b810efd"
+          }
+        ]
+      },
+      {
+        "os": "linux",
+        "job": 164563473064,
+        "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53142585441/job/164563473064",
+        "conclusion": "success",
+        "first_kst": "2027-01-01 22:05:52",
+        "last_kst": "2027-01-01 22:13:52",
+        "tests": [],
+        "evidence": [
+          {
+            "case": "env",
+            "gpu": "NOT_RUN",
+            "os": "linux",
+            "python": "3.11.18",
+            "zip": "67f76a9fccca9bd1c50847dbea7d4e775211b5859145efcf0e4bb0344bf78b78"
+          },
+          {
+            "case": "frozen",
+            "sha": "2d545d4125a52b3e340f64a90b03db3eb36a38e867052b4efc54fc6a8297cd11",
+            "tasks": 8
+          },
+          {
+            "case": "complete",
+            "contracts": 8,
+            "inputs": 512,
+            "paired": 32,
+            "sha": "2d545d4125a52b3e340f64a90b03db3eb36a38e867052b4efc54fc6a8297cd11"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R048",
+    "sha": "6896faa49989628ead4dd438caf53d901340f9be",
+    "source": "https://github.com/hibi89/IL-LABS-VonNeumann/tree/6896faa49989628ead4dd438caf53d901340f9be",
+    "run": 53142720354,
+    "link": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53142720354",
+    "jobs": [
+      {
+        "os": "linux",
+        "job": 164563905426,
+        "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53142720354/job/164563905426",
+        "conclusion": "success",
+        "first_kst": "2027-01-01 22:07:05",
+        "last_kst": "2027-01-01 22:07:22",
+        "tests": [],
+        "evidence": [
+          {
+            "case": "delivery",
+            "source": "github.com",
+            "os": "linux",
+            "name": "AX-ZERO.zip",
+            "status": 200,
+            "sha": "67f76a9fccca9bd1c50847dbea7d4e775211b5859145efcf0e4bb0344bf78b78",
+            "size": 99202,
+            "type": "application/zip"
+          },
+          {
+            "case": "delivery",
+            "source": "raw.githubusercontent.com",
+            "os": "linux",
+            "name": "AX-ZERO.zip",
+            "status": 200,
+            "sha": "67f76a9fccca9bd1c50847dbea7d4e775211b5859145efcf0e4bb0344bf78b78",
+            "size": 99202,
+            "type": "application/zip"
+          },
+          {
+            "case": "delivery",
+            "source": "github.com",
+            "os": "linux",
+            "name": "AX-ZERO.html",
+            "status": 200,
+            "sha": "08b5a4506b55b6157d5211b9f67c7392b6f6ff51784f76559a04a04aec0d03c3",
+            "size": 121229,
+            "type": "text/plain"
+          },
+          {
+            "case": "delivery",
+            "source": "raw.githubusercontent.com",
+            "os": "linux",
+            "name": "AX-ZERO.html",
+            "status": 200,
+            "sha": "08b5a4506b55b6157d5211b9f67c7392b6f6ff51784f76559a04a04aec0d03c3",
+            "size": 121229,
+            "type": "text/plain"
+          },
+          {
+            "browser": 24576,
+            "case": "frozen",
+            "old": "edfce78c7cfea81786307914331ee1436046bdde5fdec7d2e4197f656fa6430e",
+            "os": "linux",
+            "sha": "c823f628f145c7e870244098aff1d45702c2c97b88e9e92b9e2a41765cf99cec",
+            "tasks": 384,
+            "zip": "67f76a9fccca9bd1c50847dbea7d4e775211b5859145efcf0e4bb0344bf78b78"
+          },
+          {
+            "case": "complete",
+            "groups": {
+              "delayed": {
+                "count": 128,
+                "current_confirmed": 128,
+                "current_final_C": 8192,
+                "current_final_H": 0,
+                "current_final_W": 0,
+                "current_final_solved": 128,
+                "current_learned_C": 0,
+                "current_learned_H": 8192,
+                "current_learned_W": 0,
+                "current_learned_solved": 0,
+                "current_trigger_C": 8192,
+                "current_trigger_H": 0,
+                "current_trigger_W": 0,
+                "current_trigger_solved": 128,
+                "extra": 5689,
+                "previous_confirmed": 14,
+                "previous_final_C": 8192,
+                "previous_final_H": 0,
+                "previous_final_W": 0,
+                "previous_final_solved": 128,
+                "previous_learned_C": 7184,
+                "previous_learned_H": 896,
+                "previous_learned_W": 112,
+                "previous_learned_solved": 47,
+                "previous_trigger_C": 8080,
+                "previous_trigger_H": 0,
+                "previous_trigger_W": 112,
+                "previous_trigger_solved": 61,
+                "varying": 79
+              },
+              "mixed": {
+                "count": 256,
+                "current_confirmed": 0,
+                "current_final_C": 16384,
+                "current_final_H": 0,
+                "current_final_W": 0,
+                "current_final_solved": 256,
+                "current_learned_C": 5504,
+                "current_learned_H": 10880,
+                "current_learned_W": 0,
+                "current_learned_solved": 86,
+                "extra": 8466,
+                "previous_confirmed": 0,
+                "previous_final_C": 16384,
+                "previous_final_H": 0,
+                "previous_final_W": 0,
+                "previous_final_solved": 256,
+                "previous_learned_C": 5852,
+                "previous_learned_H": 10496,
+                "previous_learned_W": 36,
+                "previous_learned_solved": 88,
+                "varying": 165
+              }
+            },
+            "os": "linux",
+            "sha": "c823f628f145c7e870244098aff1d45702c2c97b88e9e92b9e2a41765cf99cec"
+          }
+        ]
+      },
+      {
+        "os": "win32",
+        "job": 164563905866,
+        "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53142720354/job/164563905866",
+        "conclusion": "success",
+        "first_kst": "2027-01-01 22:07:06",
+        "last_kst": "2027-01-01 22:07:41",
+        "tests": [],
+        "evidence": [
+          {
+            "case": "delivery",
+            "source": "github.com",
+            "os": "win32",
+            "name": "AX-ZERO.zip",
+            "status": 200,
+            "sha": "67f76a9fccca9bd1c50847dbea7d4e775211b5859145efcf0e4bb0344bf78b78",
+            "size": 99202,
+            "type": "application/zip"
+          },
+          {
+            "case": "delivery",
+            "source": "raw.githubusercontent.com",
+            "os": "win32",
+            "name": "AX-ZERO.zip",
+            "status": 200,
+            "sha": "67f76a9fccca9bd1c50847dbea7d4e775211b5859145efcf0e4bb0344bf78b78",
+            "size": 99202,
+            "type": "application/zip"
+          },
+          {
+            "case": "delivery",
+            "source": "github.com",
+            "os": "win32",
+            "name": "AX-ZERO.html",
+            "status": 200,
+            "sha": "08b5a4506b55b6157d5211b9f67c7392b6f6ff51784f76559a04a04aec0d03c3",
+            "size": 121229,
+            "type": "text/plain"
+          },
+          {
+            "case": "delivery",
+            "source": "raw.githubusercontent.com",
+            "os": "win32",
+            "name": "AX-ZERO.html",
+            "status": 200,
+            "sha": "08b5a4506b55b6157d5211b9f67c7392b6f6ff51784f76559a04a04aec0d03c3",
+            "size": 121229,
+            "type": "text/plain"
+          },
+          {
+            "browser": 24576,
+            "case": "frozen",
+            "old": "edfce78c7cfea81786307914331ee1436046bdde5fdec7d2e4197f656fa6430e",
+            "os": "win32",
+            "sha": "c823f628f145c7e870244098aff1d45702c2c97b88e9e92b9e2a41765cf99cec",
+            "tasks": 384,
+            "zip": "67f76a9fccca9bd1c50847dbea7d4e775211b5859145efcf0e4bb0344bf78b78"
+          },
+          {
+            "case": "complete",
+            "groups": {
+              "delayed": {
+                "count": 128,
+                "current_confirmed": 128,
+                "current_final_C": 8192,
+                "current_final_H": 0,
+                "current_final_W": 0,
+                "current_final_solved": 128,
+                "current_learned_C": 0,
+                "current_learned_H": 8192,
+                "current_learned_W": 0,
+                "current_learned_solved": 0,
+                "current_trigger_C": 8192,
+                "current_trigger_H": 0,
+                "current_trigger_W": 0,
+                "current_trigger_solved": 128,
+                "extra": 5689,
+                "previous_confirmed": 14,
+                "previous_final_C": 8192,
+                "previous_final_H": 0,
+                "previous_final_W": 0,
+                "previous_final_solved": 128,
+                "previous_learned_C": 7184,
+                "previous_learned_H": 896,
+                "previous_learned_W": 112,
+                "previous_learned_solved": 47,
+                "previous_trigger_C": 8080,
+                "previous_trigger_H": 0,
+                "previous_trigger_W": 112,
+                "previous_trigger_solved": 61,
+                "varying": 79
+              },
+              "mixed": {
+                "count": 256,
+                "current_confirmed": 0,
+                "current_final_C": 16384,
+                "current_final_H": 0,
+                "current_final_W": 0,
+                "current_final_solved": 256,
+                "current_learned_C": 5504,
+                "current_learned_H": 10880,
+                "current_learned_W": 0,
+                "current_learned_solved": 86,
+                "extra": 8466,
+                "previous_confirmed": 0,
+                "previous_final_C": 16384,
+                "previous_final_H": 0,
+                "previous_final_W": 0,
+                "previous_final_solved": 256,
+                "previous_learned_C": 5852,
+                "previous_learned_H": 10496,
+                "previous_learned_W": 36,
+                "previous_learned_solved": 88,
+                "varying": 165
+              }
+            },
+            "os": "win32",
+            "sha": "c823f628f145c7e870244098aff1d45702c2c97b88e9e92b9e2a41765cf99cec"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R050",
+    "sha": "70657a3a631820074f5058bba6039d23c6126595",
+    "source": "https://github.com/hibi89/IL-LABS-VonNeumann/tree/70657a3a631820074f5058bba6039d23c6126595",
+    "run": 53143606590,
+    "link": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53143606590",
+    "jobs": [
+      {
+        "os": "linux",
+        "job": 164566701591,
+        "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53143606590/job/164566701591",
+        "conclusion": "success",
+        "first_kst": "2027-01-01 22:14:56",
+        "last_kst": "2027-01-01 22:15:40",
+        "tests": [],
+        "evidence": [
+          {
+            "case": "delivery",
+            "source": "github.com",
+            "os": "linux",
+            "name": "AX-ZERO.zip",
+            "status": 200,
+            "sha": "67f76a9fccca9bd1c50847dbea7d4e775211b5859145efcf0e4bb0344bf78b78",
+            "size": 99202,
+            "type": "application/zip"
+          },
+          {
+            "case": "delivery",
+            "source": "raw.githubusercontent.com",
+            "os": "linux",
+            "name": "AX-ZERO.zip",
+            "status": 200,
+            "sha": "67f76a9fccca9bd1c50847dbea7d4e775211b5859145efcf0e4bb0344bf78b78",
+            "size": 99202,
+            "type": "application/zip"
+          },
+          {
+            "case": "delivery",
+            "source": "github.com",
+            "os": "linux",
+            "name": "AX-ZERO.html",
+            "status": 200,
+            "sha": "08b5a4506b55b6157d5211b9f67c7392b6f6ff51784f76559a04a04aec0d03c3",
+            "size": 121229,
+            "type": "text/plain"
+          },
+          {
+            "case": "delivery",
+            "source": "raw.githubusercontent.com",
+            "os": "linux",
+            "name": "AX-ZERO.html",
+            "status": 200,
+            "sha": "08b5a4506b55b6157d5211b9f67c7392b6f6ff51784f76559a04a04aec0d03c3",
+            "size": 121229,
+            "type": "text/plain"
+          },
+          {
+            "case": "transfer_replay",
+            "run": 53139118897,
+            "source": "win32",
+            "os": "linux",
+            "sha": "842c2ca357a5d2f4e5a3e954c1e6d10fa44f05586b7a9254f5c7c0596b6188d3",
+            "inputs": 1024
+          },
+          {
+            "case": "transfer_replay",
+            "run": 53139118897,
+            "source": "linux",
+            "os": "linux",
+            "sha": "4ca2f2436c017221f2a0a5fab1449eeb025081d8e1b9600afdebcbb1cf4ea4cb",
+            "inputs": 1024
+          },
+          {
+            "case": "transfer_replay",
+            "run": 53140906477,
+            "source": "win32",
+            "os": "linux",
+            "sha": "a11c2e4a7570d4b316c9c4f3850d0b29d7f7a3b770fceba284d4af3214d6c561",
+            "inputs": 512
+          },
+          {
+            "case": "transfer_replay",
+            "run": 53140906477,
+            "source": "linux",
+            "os": "linux",
+            "sha": "cdd036ea84c9b6a2c38ad24c39f9fcdec85f57502289e81f27ed808f52c1845f",
+            "inputs": 512
+          },
+          {
+            "case": "transfer_replay",
+            "run": 53142585441,
+            "source": "win32",
+            "os": "linux",
+            "sha": "ad33f7b299e5e3e18a66283b75272501b22b09e737842ca50f8e94715b810efd",
+            "inputs": 512
+          },
+          {
+            "case": "transfer_replay",
+            "run": 53142585441,
+            "source": "linux",
+            "os": "linux",
+            "sha": "2d545d4125a52b3e340f64a90b03db3eb36a38e867052b4efc54fc6a8297cd11",
+            "inputs": 512
+          },
+          {
+            "case": "chain_replay",
+            "sha": "67303615d4edcd7302561feee853318f06ef767d4d0f73b61a854708b60aa67e",
+            "os": "linux",
+            "tasks": 256,
+            "checked": 8192
+          },
+          {
+            "case": "control_replay",
+            "sha": "c823f628f145c7e870244098aff1d45702c2c97b88e9e92b9e2a41765cf99cec",
+            "os": "linux",
+            "tasks": 384,
+            "verified": 24576,
+            "groups": {
+              "delayed": {
+                "count": 128,
+                "current_confirmed": 128,
+                "current_final_C": 8192,
+                "current_final_H": 0,
+                "current_final_W": 0,
+                "current_final_solved": 128,
+                "current_learned_C": 0,
+                "current_learned_H": 8192,
+                "current_learned_W": 0,
+                "current_learned_solved": 0,
+                "current_trigger_C": 8192,
+                "current_trigger_H": 0,
+                "current_trigger_W": 0,
+                "current_trigger_solved": 128,
+                "extra": 5689,
+                "previous_confirmed": 14,
+                "previous_final_C": 8192,
+                "previous_final_H": 0,
+                "previous_final_W": 0,
+                "previous_final_solved": 128,
+                "previous_learned_C": 7184,
+                "previous_learned_H": 896,
+                "previous_learned_W": 112,
+                "previous_learned_solved": 47,
+                "previous_trigger_C": 8080,
+                "previous_trigger_H": 0,
+                "previous_trigger_W": 112,
+                "previous_trigger_solved": 61,
+                "varying": 79
+              },
+              "mixed": {
+                "count": 256,
+                "current_confirmed": 0,
+                "current_final_C": 16384,
+                "current_final_H": 0,
+                "current_final_W": 0,
+                "current_final_solved": 256,
+                "current_learned_C": 5504,
+                "current_learned_H": 10880,
+                "current_learned_W": 0,
+                "current_learned_solved": 86,
+                "extra": 8466,
+                "previous_confirmed": 0,
+                "previous_final_C": 16384,
+                "previous_final_H": 0,
+                "previous_final_W": 0,
+                "previous_final_solved": 256,
+                "previous_learned_C": 5852,
+                "previous_learned_H": 10496,
+                "previous_learned_W": 36,
+                "previous_learned_solved": 88,
+                "varying": 165
+              }
+            }
+          },
+          {
+            "case": "loopback",
+            "os": "linux",
+            "prompt_matches": 4,
+            "answered": 4,
+            "invalid_input_calls": 0,
+            "wrong_pin_calls": 0,
+            "stored_4b": true,
+            "live_ollama": false,
+            "witness": {
+              "actual": 2,
+              "candidates": [
+                1,
+                3
+              ],
+              "predicted": 5,
+              "proof": {
+                "1단계 근무 결과": 5,
+                "1단계 근무 입력": 5,
+                "2단계 포장 결과": 2,
+                "2단계 포장 입력": 5
+              },
+              "stock": {
+                "시작 수량": 5
+              }
+            },
+            "pyz_sha": "b1e92d1c5029827a4ebb756fa777ca1defcb8ffa4389d298721d11e42eaa8a16"
+          },
+          {
+            "case": "migration",
+            "os": "linux",
+            "v11_v111_pyz_identical": true,
+            "v111_pyz_sha": "0efe9aa703bd4504530241d5f47c84c20d2e34e19d5363bbaea5f5915c525e2e",
+            "original_prediction": null,
+            "results": [
+              {
+                "version": "AX ZERO 1.2",
+                "value": 6,
+                "rejected": true,
+                "values": [
+                  2,
+                  3
+                ],
+                "prediction": null
+              },
+              {
+                "version": "AX ZERO 1.2",
+                "value": 77,
+                "rejected": true,
+                "values": [
+                  0,
+                  0,
+                  81
+                ],
+                "prediction": -1
+              },
+              {
+                "version": "AX ZERO 1.2",
+                "value": 1,
+                "rejected": true,
+                "values": [
+                  1,
+                  0,
+                  1
+                ],
+                "prediction": 1
+              }
+            ]
+          },
+          {
+            "case": "boundary_audit",
+            "os": "linux",
+            "before": 10,
+            "after": 0,
+            "refuted": 5,
+            "output_errors": 0,
+            "checks": 8192,
+            "probes": [
+              0,
+              6346,
+              178
+            ]
+          }
+        ]
+      },
+      {
+        "os": "win32",
+        "job": 164566701959,
+        "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53143606590/job/164566701959",
+        "conclusion": "success",
+        "first_kst": "2027-01-01 22:14:56",
+        "last_kst": "2027-01-01 22:15:45",
+        "tests": [],
+        "evidence": [
+          {
+            "case": "delivery",
+            "source": "github.com",
+            "os": "win32",
+            "name": "AX-ZERO.zip",
+            "status": 200,
+            "sha": "67f76a9fccca9bd1c50847dbea7d4e775211b5859145efcf0e4bb0344bf78b78",
+            "size": 99202,
+            "type": "application/zip"
+          },
+          {
+            "case": "delivery",
+            "source": "raw.githubusercontent.com",
+            "os": "win32",
+            "name": "AX-ZERO.zip",
+            "status": 200,
+            "sha": "67f76a9fccca9bd1c50847dbea7d4e775211b5859145efcf0e4bb0344bf78b78",
+            "size": 99202,
+            "type": "application/zip"
+          },
+          {
+            "case": "delivery",
+            "source": "github.com",
+            "os": "win32",
+            "name": "AX-ZERO.html",
+            "status": 200,
+            "sha": "08b5a4506b55b6157d5211b9f67c7392b6f6ff51784f76559a04a04aec0d03c3",
+            "size": 121229,
+            "type": "text/plain"
+          },
+          {
+            "case": "delivery",
+            "source": "raw.githubusercontent.com",
+            "os": "win32",
+            "name": "AX-ZERO.html",
+            "status": 200,
+            "sha": "08b5a4506b55b6157d5211b9f67c7392b6f6ff51784f76559a04a04aec0d03c3",
+            "size": 121229,
+            "type": "text/plain"
+          },
+          {
+            "case": "transfer_replay",
+            "run": 53139118897,
+            "source": "win32",
+            "os": "win32",
+            "sha": "842c2ca357a5d2f4e5a3e954c1e6d10fa44f05586b7a9254f5c7c0596b6188d3",
+            "inputs": 1024
+          },
+          {
+            "case": "transfer_replay",
+            "run": 53139118897,
+            "source": "linux",
+            "os": "win32",
+            "sha": "4ca2f2436c017221f2a0a5fab1449eeb025081d8e1b9600afdebcbb1cf4ea4cb",
+            "inputs": 1024
+          },
+          {
+            "case": "transfer_replay",
+            "run": 53140906477,
+            "source": "win32",
+            "os": "win32",
+            "sha": "a11c2e4a7570d4b316c9c4f3850d0b29d7f7a3b770fceba284d4af3214d6c561",
+            "inputs": 512
+          },
+          {
+            "case": "transfer_replay",
+            "run": 53140906477,
+            "source": "linux",
+            "os": "win32",
+            "sha": "cdd036ea84c9b6a2c38ad24c39f9fcdec85f57502289e81f27ed808f52c1845f",
+            "inputs": 512
+          },
+          {
+            "case": "transfer_replay",
+            "run": 53142585441,
+            "source": "win32",
+            "os": "win32",
+            "sha": "ad33f7b299e5e3e18a66283b75272501b22b09e737842ca50f8e94715b810efd",
+            "inputs": 512
+          },
+          {
+            "case": "transfer_replay",
+            "run": 53142585441,
+            "source": "linux",
+            "os": "win32",
+            "sha": "2d545d4125a52b3e340f64a90b03db3eb36a38e867052b4efc54fc6a8297cd11",
+            "inputs": 512
+          },
+          {
+            "case": "chain_replay",
+            "sha": "67303615d4edcd7302561feee853318f06ef767d4d0f73b61a854708b60aa67e",
+            "os": "win32",
+            "tasks": 256,
+            "checked": 8192
+          },
+          {
+            "case": "control_replay",
+            "sha": "c823f628f145c7e870244098aff1d45702c2c97b88e9e92b9e2a41765cf99cec",
+            "os": "win32",
+            "tasks": 384,
+            "verified": 24576,
+            "groups": {
+              "delayed": {
+                "count": 128,
+                "current_confirmed": 128,
+                "current_final_C": 8192,
+                "current_final_H": 0,
+                "current_final_W": 0,
+                "current_final_solved": 128,
+                "current_learned_C": 0,
+                "current_learned_H": 8192,
+                "current_learned_W": 0,
+                "current_learned_solved": 0,
+                "current_trigger_C": 8192,
+                "current_trigger_H": 0,
+                "current_trigger_W": 0,
+                "current_trigger_solved": 128,
+                "extra": 5689,
+                "previous_confirmed": 14,
+                "previous_final_C": 8192,
+                "previous_final_H": 0,
+                "previous_final_W": 0,
+                "previous_final_solved": 128,
+                "previous_learned_C": 7184,
+                "previous_learned_H": 896,
+                "previous_learned_W": 112,
+                "previous_learned_solved": 47,
+                "previous_trigger_C": 8080,
+                "previous_trigger_H": 0,
+                "previous_trigger_W": 112,
+                "previous_trigger_solved": 61,
+                "varying": 79
+              },
+              "mixed": {
+                "count": 256,
+                "current_confirmed": 0,
+                "current_final_C": 16384,
+                "current_final_H": 0,
+                "current_final_W": 0,
+                "current_final_solved": 256,
+                "current_learned_C": 5504,
+                "current_learned_H": 10880,
+                "current_learned_W": 0,
+                "current_learned_solved": 86,
+                "extra": 8466,
+                "previous_confirmed": 0,
+                "previous_final_C": 16384,
+                "previous_final_H": 0,
+                "previous_final_W": 0,
+                "previous_final_solved": 256,
+                "previous_learned_C": 5852,
+                "previous_learned_H": 10496,
+                "previous_learned_W": 36,
+                "previous_learned_solved": 88,
+                "varying": 165
+              }
+            }
+          },
+          {
+            "case": "loopback",
+            "os": "win32",
+            "prompt_matches": 4,
+            "answered": 4,
+            "invalid_input_calls": 0,
+            "wrong_pin_calls": 0,
+            "stored_4b": true,
+            "live_ollama": false,
+            "witness": {
+              "actual": 2,
+              "candidates": [
+                1,
+                3
+              ],
+              "predicted": 5,
+              "proof": {
+                "1단계 근무 결과": 5,
+                "1단계 근무 입력": 5,
+                "2단계 포장 결과": 2,
+                "2단계 포장 입력": 5
+              },
+              "stock": {
+                "시작 수량": 5
+              }
+            },
+            "pyz_sha": "b1e92d1c5029827a4ebb756fa777ca1defcb8ffa4389d298721d11e42eaa8a16"
+          },
+          {
+            "case": "migration",
+            "os": "win32",
+            "v11_v111_pyz_identical": true,
+            "v111_pyz_sha": "0efe9aa703bd4504530241d5f47c84c20d2e34e19d5363bbaea5f5915c525e2e",
+            "original_prediction": null,
+            "results": [
+              {
+                "version": "AX ZERO 1.2",
+                "value": 6,
+                "rejected": true,
+                "values": [
+                  2,
+                  3
+                ],
+                "prediction": null
+              },
+              {
+                "version": "AX ZERO 1.2",
+                "value": 77,
+                "rejected": true,
+                "values": [
+                  0,
+                  0,
+                  81
+                ],
+                "prediction": -1
+              },
+              {
+                "version": "AX ZERO 1.2",
+                "value": 1,
+                "rejected": true,
+                "values": [
+                  1,
+                  0,
+                  1
+                ],
+                "prediction": 1
+              }
+            ]
+          },
+          {
+            "case": "boundary_audit",
+            "os": "win32",
+            "before": 10,
+            "after": 0,
+            "refuted": 5,
+            "output_errors": 0,
+            "checks": 8192,
+            "probes": [
+              0,
+              6346,
+              178
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

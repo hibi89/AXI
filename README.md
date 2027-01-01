@@ -2,7 +2,9 @@
 
 **[AXI 속도 연구실](docs/speed/README.md)** · [실험 이력](docs/speed/LOG.md) · [새 회차 양식](docs/speed/TEMPLATE.md)
 
-2027-01-01 KST · `research/axi-speed` 전용 연구 기록이다. 첫 시험은 SPEED-01 프로그램 읽기·분석 시간 분리다. 새 실험은 미실행이며 제품 개발판의 P123 순서는 유지한다. 아래는 분기 당시 제품 기록이다.
+2027-01-01 22시 18분 KST · [AX ZERO 1.2 실행 ZIP](https://github.com/hibi89/IL-LABS-VonNeumann/raw/1df0505c6e4b72708059811307f11438f0870493/zero-dist/AX-ZERO.zip) · [사용법](zero-dist/README.md) · [R029~050 결과와 한계](docs/speed/ZERO.md)
+
+`research/axi-speed`에 공통 오답을 찾아 교정하는 오프라인 계산 도구와 검증 기록을 추가했다. ZIP을 풀고 **AX-ZERO.html → 4B 공통 오답 재현**을 누르면 세 식이 모두 105로 틀린 문제를 6세트로 바로잡는다. 제품 개발판의 다음 순서는 P123이다. 아래는 분기 당시 제품 기록이다.
 
 **[Codex 전달문 · AXI v1.2](CODEX_START.md)** — AXI 개발 중 ‘깃헙 한번 확인해봐’라는 요청을 받으면 이 문서를 먼저 읽고 원격 dev/axi-v1의 최신 상태에서 작업을 이어간다.
 
