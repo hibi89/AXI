@@ -12,7 +12,7 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"ci"))
 from speed_r042 import archive
 ZIP="edfce78c7cfea81786307914331ee1436046bdde5fdec7d2e4197f656fa6430e"
-DIST=ROOT/"zero-dist"/"AX-ZERO.zip"
+DIST=ROOT/"zero-dist"/"1.1.1"/"AX-ZERO.zip"
 
 BAD=[
     "흐름: 1 | 근무 3 2 | 대기 0",
@@ -110,7 +110,8 @@ def main():
             assert zero.answer(q)["status"]=="HOLD",q
         with ZipFile(DIST) as z:
             html=z.read("AX-ZERO.html")
-        assert (ROOT/"zero-dist"/"AX-ZERO.html").read_bytes()==html
+        from hashlib import sha256
+        assert sha256(html).hexdigest()=="c853b5f26fe7757fd3f10e571fb6e8621789383f56b2e1bdb365de96b27d40ba"
         script=home/"parallel.cjs"
         script.write_text(html.decode().split("<script>")[1].split("</script>")[0]+NODE,encoding="utf8")
         proc=subprocess.run(["node",str(script)],cwd=home,input=canonical(dict(rows=out,bad=BAD)),
