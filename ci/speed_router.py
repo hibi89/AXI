@@ -54,3 +54,29 @@ class Router:
 
     def evict(self, keys):
         return victim(keys,self.active,self.history)
+
+
+class Guard:
+    """Decide only on eviction, reusing Selector's bounded name history."""
+    def __init__(self, mode):
+        self.mode = mode
+        self.routes = Counter()
+        self.active = "base"
+        self.switches = 0
+
+    def evict(self, keys, history):
+        arm = "base"
+        # Local reuse vetoes disruptive scan policies.
+        if len(history)>=5 and len(set(history[-5:]))==5:
+            if history[-1] in history[-25:-5]:
+                arm = "cycle"
+            elif self.mode!="guard2":
+                arm = "mru"
+        elif self.mode=="guardF" and len(history)>=12:
+            recent=history[-12:]
+            if len(set(recent))>=5 and max(map(recent.count,set(recent)))>=4:
+                arm = "freq"
+        self.routes[arm]+=1
+        self.switches+=int(self.active!=arm)
+        self.active=arm
+        return victim(keys,arm,history[-32:])

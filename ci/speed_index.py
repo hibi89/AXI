@@ -156,6 +156,11 @@ class Index:
         self.allowed=frozenset(allowed)
         self.pool=pool
         self.router=None
+        self.guard=None
+        if mode in ("guard","guard2","guardF"):
+            from speed_router import Guard
+            self.guard=Guard(mode)
+            mode="route"
         if isinstance(mode,tuple):
             from speed_router import Router
             self.router=Router(*mode)
@@ -230,8 +235,9 @@ class Index:
             raise ValueError("file changed during indexing")
         if not self.full:
             if len(self.cache)==4:
-                if self.router:
-                    victim=self.router.evict([*self.cache,name])
+                if self.guard or self.router:
+                    keys=[*self.cache,name]
+                    victim=self.guard.evict(keys,self.sel.x) if self.guard else self.router.evict(keys)
                     if victim==name:
                         self.stats["bypass"]+=1
                         return value
