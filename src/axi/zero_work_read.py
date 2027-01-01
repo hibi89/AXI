@@ -1,0 +1,280 @@
+"""Read evidence from field names, literals and local language cues, without a proposed plan."""
+import re
+from .zero_work_schema import MAX_VALUE, UNIT_RE, need
+
+# These are word-level meanings. No industry, schema, full question or expected answer.
+SUFFIX = [
+    ("le", r"을?\s*넘지\s*않|를?\s*초과하지\s*않|보다\s*크지\s*않|이하|까지|이내|or\s+(?:less|fewer|lower)\b"),
+    ("ge", r"에?\s*못\s*미치지\s*않|보다\s*작지\s*않|이상|부터|or\s+(?:more|higher|greater)\b"),
+    ("gt", r"초과|(?:을|를)?\s*넘(?:는|은|었|어|을|으|긴|기|으면서)|보다\s*(?:큰|많|높|긴|오래|크|넘)|보다\s*더\s*(?:많|높|큰|긴)"),
+    ("lt", r"미만|(?:이|가)?\s*(?:안\s*되|안\s*된|안\s*돼|안\s*되는|되지\s*않)|에?\s*못\s*미치|보다\s*(?:작|적|낮|짧)"),
+    ("eq", r"인|일\s*(?:때|경우)|(?:이|하)?고|이며|이면|와\s*같|과\s*같|만(?:인|$|\s)|로\s*같|짜리|에\s*해당"),
+]
+PREFIX = [
+    ("le", r"<=|≤|최대|많아야|기껏해야|\b(?:at most|no more than|up to|not above)"),
+    ("ge", r">=|≥|최소|적어도|아무리\s*적어도|\b(?:at least|no less than|not below)"),
+    ("gt", r">|\b(?:more than|greater than|above|over|exceeds?|after)"),
+    ("lt", r"<|\b(?:less than|fewer than|below|under|before)"),
+    ("ne", r"!=|≠|\bnot equal to"),
+    ("eq", r"==|=|정확히|딱|\b(?:exactly|equal to|equals|is)"),
+]
+ACTIONS = [
+    ("distinct", r"중복\s*(?:없이|제거|빼|되더라도|을\s*빼|을\s*제외|[은을]?[\s]*한\s*번)|(?:겹쳐도|같아도|같은).{0,12}한\s*번|한\s*번씩만|서로\s*다른|고유(?:한|의)?|한\s*명으로|\b(?:unique|distinct)\b"),
+    ("sum", r"합계|총액|총합|합산|전부\s*더|모두\s*더|다\s*더|더해|더하|더한|합쳐|합치|합하면|합한|합을|합이|합은|모아\s*줘|\b(?:sum|total|add up|combined)\b"),
+    ("min", r"최솟값|최소값|가장\s*(?:낮|작|적|짧|싼)|제일\s*(?:낮|작|적|짧|싼)|최저(?:액|가|점|치)?|\b(?:minimum|lowest|smallest|least expensive)\b"),
+    ("max", r"최댓값|최대값|가장\s*(?:높|크|큰|많|긴|비싼)|제일\s*(?:높|큰|많|긴|비싼)|최고(?:액|가|점|치)?|\b(?:maximum|highest|largest|greatest)\b"),
+    ("count", r"몇\s*(?:건|명|개|곳|줄|행|팀|대|번|사람|팀|장|가지|마리|점포|종|통|가구)|개수|건수|인원|갯수|몇인가|몇이|몇일까|(?:신청|항목|요청|건|행|사람|대상|회원|업체|고객|업무|기록|참여자|수강생|주문|상품|작품|팀|등록|대상자)\s*수(?:[가를는도]|\s|$)|세어|세줘|세\s*줘|세면|세자|세고|세어줘|카운트|\b(?:count|how many|number of)\b"),
+    ("list", r"목록|나열|추려|추리|걸러|뽑아|보여\s*줘|골라\s*줘|누구|\b(?:list|show|which|select)\b"),
+]
+OR = r"(?:이?거나|이?든지|또는|혹은|아니면|중\s*하나|\bor\b|/)"
+NEG = r"(?:제외|빼(?:고|줘|서|면|야|자|\s*주|\s*줘|\s*$)|빼놓|빼야|빼도|뺀|뺍|뺄|걸러\s*내|빼기|(?:이|가)?\s*아닌|아니[고라며]|말고|없(?:는|이|어야)|없이|제하고|제한\s*나머지|넣지\s*(?:마|않)|포함하지\s*(?:마|않)|미포함|무시|빼주세요|\b(?:exclude|excluding|except|without|unless|not|omit|ignore|other than|isn't|skip)\b)"
+BLOCK = (r"아니지|아니면\s*제외|아닌.{0,8}(?:제외|빼|말고)|제외(?:하지|하진|하지는|하면\s*안)|빼지|넣지\s*않지|"
+         r"되돌|수정|지워|삭제|전송|발송|업로드|보내\s*줘|메일|파일을\s*열|실행해|지시를\s*|명령|위의?\s*조건.*무시|"
+         r"중간값|중앙값|평균|중위|분산|가중|요율|환산|반올림|곱해|나누어|나눠|할인|증가율|비율|합집합|"
+         r"할증|세금|선착순|할당|순서대로|순위|상위|하위|로\s*정렬|별로|마지막|첫\s*번째|지난|어제|이번\s*달|"
+         r"경우에만\s*제외|일\s*때만\s*제외|거의|대략|쯤|충분|적당|적절|괜찮|웬만|중요한|나머지에|"
+         r"(?<![A-Za-z])(?:mean|median|average|approx|per|ratio|send|upload|delete|update|execute|sort|top|bottom|group by|yesterday|change|multiply|discount|round)(?![A-Za-z])|"
+         r"(?<![A-Za-z0-9])[-+]\s*\d|\d\s*[-~:×*÷]\s*\d|\d\.\d|[{};<]\s*script|[()\[\]{}]|[\x60\\]")
+BOUND = r"이상|이하|초과|미만|부터|까지|넘는|넘은|이내|적어도|많아야|최소|최대|보다|[<>=!≠≥≤]|\b(?:under|over|less|more|above|below|at least|at most)\b"
+PARTICLE = (r"(?:이|가|을|를|은|는|의|만|도|인|이고|이거나|이면서|이며|으로|로|에서|와|과|하고|중|에|"
+            r"였|한|된|했|됐|하|되|건|에는|라면|이라면|까지|부터|에서는|라서|입니|인경우|면|여부|없이|아닌|제외|인원|값|수량|액|건수)")
+SAFE_TAIL = r"(?:은|는|이|가|고|인|의|한|을|를|된|도|에서|만|라면|하고|이면|이며|여야|이고|면서|이면서|로|으로|중|에|까지|와|과|일|또|부터|이자|이되|입니다|돼요|인지|만큼|따로)"
+LOGICAL = r"이거나|또는|혹은|아니면|\bor\b|/|및|그리고|\band\b|아닌|제외|이외|조건|외에는"
+# A free noun in these positions often indicates an ungrounded condition.
+UNREAD = (r"(?:[가-힣A-Za-z0-9]+(?:만|아닌|없이|여부|인\s*(?:것|건|행|경우|사람|기록)|된\s*(?:것|건|행|경우)|라면))"
+          r"|[A-Za-z가-힣]+\s*(?:이고|이면서|이거나|일\s*때|아닌|제외|이외|빼고|또는)|\d")
+UNSUPPORTED = r"보류\s*하지|일단\s*통과|조건\s*없이\s*포함|아무거나|충돌|복수\s*조건|정해지지|미정|모호|상관없이|아직\s*몰라|특별히|비어|누락|결측|없다면|누구든|모르겠|미확인|대충"
+
+
+def language():
+    return dict(suffix=SUFFIX, prefix=PREFIX, actions=ACTIONS, either=OR, neg=NEG,
+                block=BLOCK, bound=BOUND, particle=PARTICLE, safe=SAFE_TAIL,
+                logical=LOGICAL, unread=UNREAD, unsupported=UNSUPPORTED, unit=UNIT_RE)
+
+
+def spans(text, symbols):
+    """Longest non-overlapping source mentions, preserving exact labels."""
+    used = [False] * len(text)
+    result = []
+    for token in sorted(symbols, key=lambda s: (-len(s), s)):
+        pattern = r"(?<![A-Za-z0-9가-힣_])"+re.escape(token)+r"(?=$|[^A-Za-z0-9가-힣_]|"+PARTICLE+r")"
+        for m in re.finditer(pattern, text, flags=re.I):
+            a,b=m.span()
+            if not any(used[a:b]):
+                result.append((a,b,token))
+                used[a:b] = [True] * (b-a)
+    return sorted(result)
+
+
+def blank(text, intervals):
+    letters = list(text)
+    for left, right in intervals:
+        letters[left:right] = [" "]*(right-left)
+    return "".join(letters)
+
+
+def modes(text):
+    matches = {}
+    for mode, pattern in ACTIONS:
+        found = list(re.finditer(pattern, text, re.I))
+        if found:
+            matches[mode] = found
+    if "distinct" in matches:
+        matches.pop("count", None)
+    if len(matches) > 1:
+        matches.pop("list", None)
+    need(len(matches) == 1, "action")
+    mode = next(iter(matches))
+    return mode, matches[mode]
+
+
+def anchor(text, names, left, right, *, allowed, window=24):
+    """Find the nearest explicit applicable column, on either side."""
+    def gap_string(a,b):
+        return text[b:left] if b<=left else text[right:a]
+
+    eligible = [(a,b,k) for a,b,k in names if k in allowed and (b<=left or a>=right)
+                and not re.search(r"[,.;!?。]|\d", gap_string(a,b))
+                and len(gap_string(a,b)) <= window]
+    if not eligible:
+        return None
+    def distance(item):
+        a,b,_ = item
+        return len(gap_string(a,b))*2 + (a>=right)
+    return min(eligible, key=distance)
+
+
+def read_number(text, m):
+    start,end=m.span()
+    pre,post=text[:start],text[end:]
+    op = None
+    for kind,p in PREFIX:
+        word = re.search(r"(?:"+p+r")\s*$",pre,flags=re.I)
+        if word:
+            op=kind
+            start=word.start()
+            break
+    for kind,p in SUFFIX:
+        word=re.match(r"\s*(?:"+p+r")",post,flags=re.I)
+        if word:
+            if not op or kind!="eq":
+                need(not op or op==kind, "number")
+                op=kind
+            end+=word.end()
+            break
+    need(op, "number")
+    value=int(m[1].replace(",",""))
+    need(value <= MAX_VALUE,"number")
+    return start,end,op,value,m[2] or ""
+
+
+def support(text, ranges):
+    """Remove identified evidence and allow only light connective material."""
+    rest=blank(text, ranges).lower()
+    rest=re.sub(r"(?:중복\s*(?:없이|을\s*제외|제거)|한\s*번씩?만|겹쳐도|하나로|세어|모두|한\s*번|몇\s*(?:명|건|개|팀|곳|줄|행|대|종|번|가지))"," ",rest)
+    rest=re.sub(r"최솟값|최댓값|최대값|최소값|(?:있|없)는\s*대로"," ",rest)
+    need(not re.search(BOUND,rest,re.I),"number")
+    return rest
+
+def extract(q, schema, rows):
+    """Surface obligations are kept separate from the executable classifier."""
+    labels={}
+    for name,col in schema.items():
+        if col["type"]=="text":
+            for value in {r[name] for r in rows}:
+                labels.setdefault(value,set()).add(name)
+    tokens=spans(q,set(schema)|set(labels))
+    names=[v for v in tokens if v[2] in schema]
+    values=[v for v in tokens if v[2] in labels]
+    need(not set(names)&set(values),"field")
+    ranges=[(a,b) for a,b,_ in tokens]
+    surface=blank(q,ranges)
+    need(not re.search(BLOCK,surface,re.I),"operation")
+    need(not re.search(UNSUPPORTED,surface,re.I),"meaning")
+    mode,hits=modes(surface)
+    act_spans=[m.span() for m in hits]
+    ranges+=act_spans
+    words=blank(surface,act_spans)
+    facts=[]
+    bound_names=set()
+    numbers=[k for k,c in schema.items() if c["type"]=="int"]
+
+    def add(a,b,key,op,value,source=None):
+        if source:
+            bound_names.add(source)
+        facts.append(dict(a=a,b=b,field=key,op=op,value=value,
+                          source=q[a:b],negative=False,group="all"))
+
+    for a,b,value in values:
+        allowed=labels[value]
+        named=anchor(q,names,a,b,allowed=allowed)
+        if named is None:
+            need(len(allowed)==1,"field")
+        key=named[2] if named else next(iter(allowed))
+        add(a,b,key,"eq",value,named)
+
+    consumed=[]
+    marker=rf"(?<![0-9,])([1-9][0-9]{{0,2}}(?:,[0-9]{{3}})+|[0-9]{{1,11}})\s*({UNIT_RE})?"
+    for m in re.finditer(marker,words):
+        a,b,op,value,unit=read_number(words,m)
+        need(not any(a<v and b>u for u,v in consumed),"number")
+        named=anchor(q,names,a,b,allowed=numbers)
+        if named:
+            key=named[2]
+        elif consumed and re.fullmatch(r"\s*(?:이고|이며|이면서|(?:이)?고|이면|면서|and|or|또는|거나|이거나|[,])?\s*",
+                                       q[consumed[-1][1]:a],re.I):
+            key=facts[-1]["field"]
+        else:
+            same=[k for k in numbers if unit and schema[k]["unit"]==unit]
+            need(len(same)==1,"field")
+            key=same[0]
+        need(not unit or not schema[key]["unit"] or unit==schema[key]["unit"],"unit")
+        for prev in facts:
+            if prev["field"]==key and unit and prev.get("unit"):
+                need(prev["unit"]==unit,"unit")
+        add(a,b,key,op,value,named)
+        facts[-1]["unit"]=unit
+        consumed.append((a,b))
+    ranges+=consumed
+    facts.sort(key=lambda x:x["a"])
+    need(len(facts)<=9,"budget")
+
+    # Resolve the requested output field independently of filter evaluation.
+    target=""
+    if mode not in ("count","list"):
+        eligible=list(schema) if mode=="distinct" else numbers
+        candidates=[n for n in names if n[2] in eligible and n not in bound_names]
+        if not candidates:
+            candidates=[n for n in names if n[2] in eligible]
+        need(candidates,"action")
+        fields={n[2] for n in candidates}
+        need(len(fields)==1,"action")
+        target=candidates[0][2]
+    for mention in names:
+        if mention not in bound_names and mention[2]!=target:
+            need(any(r["field"]==mention[2] for r in facts),"coverage")
+
+    # A conjunction, optionally one group of alternatives and global exclusions.
+    masked=blank(q,ranges)
+    links=set()
+    prev=-2
+    for m in re.finditer(OR,masked,re.I):
+        before=[i for i,f in enumerate(facts) if f["b"]<=m.start()]
+        after=[i for i,f in enumerate(facts) if f["a"]>=m.end()]
+        need(before and after,"logical")
+        i=before[-1]
+        need(after[0]==i+1 and (not links or i==prev+1),"logical")
+        need(not re.search(r"[,.;?!]",q[facts[i]["b"]:facts[i+1]["a"]]),"logical")
+        links.update((i,i+1))
+        prev=i
+        ranges.append(m.span())
+    # Negative markers apply to an explicitly adjacent condition, not to a guessed column.
+    for m in re.finditer(NEG,masked,re.I):
+        left=[i for i,f in enumerate(facts) if f["b"]<=m.start()]
+        right=[i for i,f in enumerate(facts) if f["a"]>=m.end()]
+        if m[0][0].isascii():
+            need(right,"logical")
+            i=right[0]
+            gap=q[m.end():facts[i]["a"]]
+        else:
+            need(left,"logical")
+            i=left[-1]
+            gap=q[facts[i]["b"]:m.start()]
+        need(len(gap)<=24 and not re.search(r"[,.;?!]",gap),"logical")
+        need(not facts[i]["negative"],"logical")
+        facts[i]["negative"]=True
+        facts[i]["negative_source"]=q[m.start():m.end()]
+        ranges.append(m.span())
+    if links:
+        negatives=[i for i in links if facts[i]["negative"]]
+        if negatives:
+            need(negatives==[max(links)] and all(facts[i]["field"]==facts[min(links)]["field"] for i in links),"logical")
+            for i in links:
+                facts[i]["negative"]=True
+                facts[i]["negative_source"]=facts[negatives[0]]["negative_source"]
+        else:
+            for i in links:
+                facts[i]["group"]="any"
+    for fact in facts:
+        if fact["negative"]:
+            fact["group"]="exclude"
+
+    residual=support(q,ranges)
+    need(not re.search(r"\d|[&|/]|(?:이외|외에는|말고|예외로|빼면|외의)|\b(?:unless|except|not|or)\b",residual,re.I),"coverage")
+    # Unknown qualifications must not silently disappear behind good arithmetic.
+    residual=re.sub(r"중복\s*|서로\s*다른|한\s*명으로|한\s*번씩만|한\s*번|(?:인|한|된|하는|받은|되는|될|했던)\s*(?:경우|행|건|기록|사람|분|대상|것)|(?:전부|모두|다)\s*더"," ",residual)
+    stop=r"(?:요청|거래|기록|항목|대상|행|건|경우|사람|분|것|내역|자료|곳|줄|주문|개월|업무|결과|중|이들|신청|일|개|열|금액|금|부분|인원|개수|이름|행들|걸|표|수량|만|합|총|사람들|데이터|정보|완료)"
+    def keep(m):
+        token=m[0]
+        while token:
+            head=re.match(stop+"|"+SAFE_TAIL,token)
+            if not head:
+                return m[0]
+            token=token[head.end():]
+        return " "
+    residual=re.sub(r"[가-힣]+",keep,residual)
+    need(not re.search(UNREAD,residual),"coverage")
+    need(facts or re.search(r"전체|모든|모두|전부|총합|\ball\b",q,re.I),"meaning")
+    for f in facts:
+        del f["a"],f["b"]
+    return dict(mode=mode,target=target,action=q[hits[0].start():hits[0].end()],facts=facts)
