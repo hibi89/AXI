@@ -18,6 +18,16 @@
 
 **검토 시작**을 누르면 합계 250, 3건입니다. 두 번째 가,A의 금액만 110으로 바꾸면 같은 거래의 금액이 충돌합니다. 이때 결과를 확정하지 않고 보류하는지 확인하세요.
 
+### 파일로 직접 확인하기
+
+아래 세 파일은 [작업실 회귀 시험](../tests/test_desk.py)의 합성 입력과 같습니다. 링크를 저장한 뒤 **파일 선택**에서 열 수 있습니다.
+
+| 파일 | 요청과 조작 | 예상 결과 |
+|---|---|---|
+| [01.csv](https://github.com/hibi89/IL-LABS-VonNeumann/raw/51a7c7a9f810f34abc5aa9ad16da09a91f3eb58f/desk-dist/0.9.1/examples/01.csv) | 거래처별로 전표 번호를 따로 세 줘 → 검토 시작 → 경험 승인 | 합계 250, 3건 |
+| [02.csv](https://github.com/hibi89/IL-LABS-VonNeumann/raw/51a7c7a9f810f34abc5aa9ad16da09a91f3eb58f/desk-dist/0.9.1/examples/02.csv) | 새 업무에서 파일을 열고 승인 경험 선택 → 지난번처럼 → 검토 시작 | 바뀐 금액을 다시 계산해 277, 3건 |
+| [03.csv](https://github.com/hibi89/IL-LABS-VonNeumann/raw/51a7c7a9f810f34abc5aa9ad16da09a91f3eb58f/desk-dist/0.9.1/examples/03.csv) | 01과 같은 정산 요청으로 검토 | 같은 거래처와 전표에 100과 101이 있어 합계 보류 |
+
 **정산 코드 A · B → 예 → 검토 시작 → 사본 저장 → 경험 승인 → 사본 복구** 순서로 검토합니다. 다시 **정산 코드 A · B → 아니요**를 고르면 B에서 필드명이 바뀌어도 승인된 기준을 적용해 볼 수 있습니다. 사본과 원본은 분리됩니다. 이 기능은 제공된 두 예제에 한정됩니다.
 
 ![AXI가 80점 경계값을 예시와 대조하는 화면. Ubuntu 시험 환경에서 촬영](0.9.1/preview.png)
