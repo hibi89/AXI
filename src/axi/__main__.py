@@ -117,6 +117,8 @@ def chat_loop(model, *, short_context=False):
 def main(argv=None):
     cli = argparse.ArgumentParser(prog="axi")
     commands = cli.add_subparsers(dest="command", required=True)
+    from . import zero
+    zero.configure(commands.add_parser("zero", help="offline AX ZERO inventory solver"))
     repair_view = commands.add_parser("repair-preview", help="review a built-in synthetic repair")
     repair_view.add_argument("project", choices=["A", "B"])
     repair_view.add_argument("request")
@@ -320,6 +322,8 @@ def main(argv=None):
     revoke.add_argument("version", type=int)
     args = cli.parse_args(argv)
     try:
+        if args.command == "zero":
+            return zero.run(args)
         if args.command == "repair-preview":
             from .repair import draft
             result = draft(args.project, args.request)

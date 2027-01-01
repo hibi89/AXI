@@ -1,4 +1,4 @@
-name: AXI speed R029B
+name: AXI speed R029C
 on:
   push:
     branches: [research/axi-speed]
@@ -23,3 +23,11 @@ jobs:
           python-version: '3.11'
       - name: AX ZERO tests
         run: python -I -B ci/zero_tests.py
+      - name: Original model answer versus text-only extraction
+        run: python -I -B ci/zero_regression.py
+      - name: Repo regression
+        env:
+          PYTHONPATH: ${{ github.workspace }}/src
+          PYTHONUTF8: '1'
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python -B -m unittest discover -s tests
