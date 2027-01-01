@@ -213,7 +213,11 @@ function createWork(data) {
     });
     for(const marker of [S.greeting,S.intro,S.source,S.topic,S.source]){
       const match=pattern(marker).exec(text);
-      if(match&&!mentions(match[0],vocab).length&&!pattern(L.block+"|"+S.alert+"|"+L.unsupported).test(match[0].replace(pattern(S.meta,"g"),""))){
+      if(!match)continue;
+      const hits=mentions(match[0],vocab);
+      const later=mentions(text.slice(match[0].length),vocab).map(t=>t[2]);
+      const repeated=marker===S.intro&&hits.length&&hits.every(t=>schema[t[2]]?.type==="int"&&later.includes(t[2]));
+      if((!hits.length||repeated)&&!pattern(L.block+"|"+S.alert+"|"+L.unsupported).test(match[0].replace(pattern(S.meta,"g"),""))){
         text=text.slice(match[0].length).trim();
       }
     }
@@ -231,6 +235,14 @@ function createWork(data) {
       const phrase=/^(더해|합산해)/.test(end[0])?" 합산해줘.":/^세어/.test(end[0])?" 세어줘.":/^보여/.test(end[0])?" 보여줘.":" 알려줘.";
       text=text.slice(0,end.index).trim()+phrase;
     }
+    const name=pattern(S.counthead,"").exec(text);
+    if(name&&S.nouns.includes(name[1])&&schema[name[1]]?.type==="text"&&
+       !/서로\s*다른|중복|고유|종류|별로|마다/.test(text)&&text.split(name[1]).length===2&&
+       !rows.some(r=>Object.values(r).includes(name[1])))
+       text=text.slice(0,name.index)+"항목"+text.slice(name.index+name[1].length);
+    const order=pattern(S.ordered,"").exec(text);
+    if(order&&/넘는|넘은|미만인|초과인|이상인|이하인/.test(text.slice(0,order.index)))
+      text=text.slice(0,order.index)+" 것 중에서 "+text.slice(order.index+order[0].length);
     const all=pattern(S.allrows,"").exec(text);
     if(all&&schema[all[1]]?.type==="text")text="전체 "+text.slice(all[0].length);
     if(pattern(S.direct,"").test(text)){
@@ -257,12 +269,12 @@ function createWork(data) {
       rest=q.slice(group[0].length);
       if(/^(?:명부|대장|목록|자료|보고서|일지)(?:야|입니다)[.!]/.test(rest))return [q,null];
       need(own(schema,by)&&schema[by].type==="text","field");
-      const take=match("trim",rest);
+      const normal=match("trim",rest),take=normal||match("revtrim",rest);
       if(take){
-        const direction=["낮은","작은","적은"].includes(take[1])?"min":"max",rank=take[2];
+        const direction=["낮은","작은","적은"].includes(take[normal?1:2])?"min":"max",rank=take[normal?2:1];
         need(own(schema,rank)&&schema[rank].type==="int","field");
         tag={op:"trim",by,rank,direction,n:n(take[3]),source:(group[0]+take[0]).trim()};
-        rest=rest.slice(take[0].length).replace(pattern(rule.order,""),"").replace(pattern(rule.single,""),"");
+        rest=rest.slice(take[0].length).replace(pattern(rule.order,""),"").replace(pattern(rule.tie,""),"").replace(pattern(rule.single,""),"");
       }else tag={op:"group",by,source:group[0].trim()};
     }else{
       const fact=read(scale[1]+"인 기록이 몇 건이야?",schema,rows);

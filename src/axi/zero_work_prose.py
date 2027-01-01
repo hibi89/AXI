@@ -12,7 +12,7 @@ CLOSE=(r"(?:어떻게\s*계산해야\s*하나요|부탁드립니다|부탁드리
        r"\s*주실\s*수\s*(?:있을까요|있나요|있습니까)|\s*주실래요|\s*주시면\s*(?:됩니다|감사하겠습니다|고맙겠습니다|좋겠습니다|좋겠어요|도와드릴\s*수\s*있습니다)))"
        r"[.!?]*$")
 INTRO=(r"^(?:[가-힣A-Za-z]{1,14}\s+){0,4}?(?:메모를\s*(?:봤습니다|확인했습니다|읽었습니다)|"
-       r"(?:명부|자료|메모|표|문서|대장|기록|장부|목록)(?:야|예요|이에요|입니다)|업무를\s*담당하고\s*있습니다|관련\s*질문입니다|관련\s*문의입니다|자료를\s*확인했습니다|"
+       r"정리해\s*보자|확인해\s*보자|살펴보자|(?:명부|자료|메모|표|문서|대장|기록|장부|목록)(?:야|예요|이에요|입니다)|업무를\s*담당하고\s*있습니다|관련\s*질문입니다|관련\s*문의입니다|자료를\s*확인했습니다|"
        r"업무\s*요청입니다|작업\s*중입니다|도움이\s*필요합니다|확인\s*부탁드립니다|자료입니다|대장입니다|기록입니다|명부입니다|명단입니다|주문서야)[.!?]\s*")
 TOPIC=(r"^(?:분야\s+)?(?:[가-힣A-Za-z]{2,12}\s+){0,2}?[가-힣A-Za-z]{1,16}?"
        r"(?:\s*메모에서|\s*메모에\s*따르면,?|\s*기록에\s*따르면,?|\s*자료를\s*보면,?|\s*업무에\s*대해,?|\s*분야에서|\s*업무에서|\s*기록에서|\s*경기에서|\s*대회에서|\s*현장에서|\s*시설의|\s*장부에서|\s*일지에서|\s*자료에서|\s*관련해서|\s*관련하여)\s+")
@@ -30,6 +30,9 @@ DIRECT=(r"^("+KEY+r")(?:이|가|의)?\s+(?:가장\s*(?:낮은|높은|큰|작은)
 MEASURE=r"\s*몇\s*("+UNIT_RE+r")(?:이야|야|이지|인가요|일까|이니|인지|이냐|이에요|예요|인가|인가요|야)?[.!?]*$"
 SAME=r"^같은\s*(?:사람|명칭|내역|이름|항목|업체|팀|기록)(?:은|는)?\s*하나로\s*(?:쳐|치자|봐|세어|보고|봐줘|보자|셉니다)[.!]\s*"
 ALL=r"^(?:메모\s+)?전\s+(구간|시간대|범위|회차|부문|기간|지점)(?:의|에서)\s+"
+COUNT_HEAD=(r"("+KEY+r")(의\s*수를?\s*(?:알려줘|세어|확인해|구해)|만\s*세어(?:줘|\s*줘)?)")
+COUNT_NOUN=("제품","장비","기기","품목","건","내역","상품","자재","물품","기록","항목","작품","목록","신청","장치")
+ORDER_ITEM=(r"(?<=\S)\s+것부터\s*(?:볼게요|보자|봅니다|살펴보자|볼게)[.!]\s*")
 ALERT=(r"오늘|내일|작년|올해|지난|기간|전용|반품|아침|저녁|새벽|오전|오후|밤|(?:^|[가-힣])만(?:$|\s)|"
        r"해당|평일|주중|주말|필터|조건|미만|초과|정상|여부|국내|제외|빼|선택|관련자|"
        r"하지만|대신|우선|아닌|외의|추가|없|오직|하고|또는|혹은|하면서|이거나|중에서|고객만|최근|"
@@ -39,7 +42,7 @@ ALERT=(r"오늘|내일|작년|올해|지난|기간|전용|반품|아침|저녁|�
 def style():
     return dict(greeting=GREETING,close=CLOSE,intro=INTRO,topic=TOPIC,annotation=ANNOTATION,
                 quoted=QUOTED,alert=ALERT,meta=META,dup=DUP,same=SAME,source=SOURCE,columns=COLUMNS,
-                direct=DIRECT,measure=MEASURE,allrows=ALL)
+                direct=DIRECT,measure=MEASURE,allrows=ALL,counthead=COUNT_HEAD,nouns=COUNT_NOUN,ordered=ORDER_ITEM)
 
 
 def plain(text,schema,rows):
@@ -57,7 +60,14 @@ def plain(text,schema,rows):
     text=re.sub(ANNOTATION,unit,text)
     for pattern in (GREETING,INTRO,SOURCE,TOPIC,SOURCE):
         m=re.match(pattern,text,re.I)
-        if (m and not spans(m[0],vocab)
+        if m is None:
+            continue
+        mentions=spans(m[0],vocab)
+        # A neutral table introduction may repeat a numeric column.
+        inside={s for a,b,s in mentions}
+        repeated=(pattern==INTRO and bool(inside) and all(schema.get(w,{}).get("type")=="int" for w in inside)
+                  and inside<={s for _,_,s in spans(text[m.end():],vocab)})
+        if ((not mentions or repeated)
                 and not re.search(BLOCK+"|"+ALERT+"|"+UNSUPPORTED,re.sub(META,"",m[0]),re.I)):
             text=text[m.end():].strip()
     m=re.match(COLUMNS,text)
@@ -79,6 +89,16 @@ def plain(text,schema,rows):
         else:
             request=" 알려줘."
         text=text[:m.start()].strip()+request
+    name=re.search(COUNT_HEAD,text)
+    if name and name[1] in COUNT_NOUN and schema.get(name[1],{}).get("type")=="text":
+        # A noun like "품목" can be both the title of a column and the object
+        # being counted. A distinct count or another use of it is not implicit.
+        if (not re.search(r"서로\s*다른|중복|고유|종류|별로|마다",text)
+                and text.count(name[1])==1 and name[1] not in {v for r in rows for v in r.values()}):
+            text=text[:name.start()]+"항목"+text[name.end(1):]
+    order=re.search(ORDER_ITEM,text)
+    if order and re.search(r"넘는|넘은|미만인|초과인|이상인|이하인",text[:order.start()]):
+        text=text[:order.start()]+" 것 중에서 "+text[order.end():]
     m=re.match(ALL,text)
     if m and m[1] in schema and schema[m[1]]["type"]=="text":
         text="전체 "+text[m.end():]

@@ -11,6 +11,10 @@ BY = r"^(?:각\s*)?"+WORD+r"\s*(?:별로|마다|별|각자|각각)(?:\s+|,\s*)"
 TRIM = (r"^(?:가장|제일)\s*(낮은|작은|적은|높은|많은|큰)\s+"+WORD+
         r"(?:을|를)?\s*"+NUMBER+r"\s*(?:건|개|줄|행|명|번)?(?:을|를)?\s*"
         r"(?:버리고|빼고|제외하고|떼고|뺀\s*뒤|제거한\s*뒤|제거하고)\s*,?\s*")
+REV_TRIM=(r"^"+WORD+r"(?:이|가)\s*(?:가장|제일)\s*(낮은|작은|적은|높은|많은|큰)\s*"
+          +NUMBER+r"\s*(?:건|개|줄|행|명)(?:씩)?(?:은|는|을|를)?\s*"
+          r"(?:버리고|빼고|제외하고|떼고|뺀\s*뒤|제거한\s*뒤|제거하고)\s*,?\s*")
+TIE_END=r"[.]\s*(?:동점|동률|같은\s*값)(?:이|일)?(?:면|때)\s*앞\s*(?:행|줄)(?:부터|을\s*먼저)\s*(?:빼|제외해|빼줘|뺀다|제외해줘)[.!?]*$"
 SCALE = (r"^([^.!?;,\n]{1,90}?)(?:으로\s*가면|로\s*가면|이라면|라면|이면|일\s*때|인\s*경우|\s+경우)(?:에는|는|만)?\s+"
          +WORD+r"(?:을|를|은|는)?\s+(?:원래\s*(?:금액|값|수량)의\s*)?"+NUMBER+r"\s*배(?:로)?\s*(?:치고|하고|계산하고|계산해|적용하고|변경하고|잡고)\s*,?\s*"
          r"(?:나머지|그\s*외|다른\s+"+WORD+r")(?:에는|는|은)?\s*(?:그대로|원래대로)(?:\s*해서|\s*두고|\s*두어|\s*두자|\s*두면|\s*유지한\s*상태에서|\s*유지하고)?[.,]?\s+")
@@ -19,7 +23,7 @@ SINGLE = r"(?:\.\s*)?전체\s*합계\s*하나(?:면\s*돼|만\s*알려\s*줘|면
 
 
 def syntax():
-    return dict(by=BY,trim=TRIM,scale=SCALE,order=ORDER,single=SINGLE,numerals=NUMERALS)
+    return dict(by=BY,trim=TRIM,revtrim=REV_TRIM,tie=TIE_END,scale=SCALE,order=ORDER,single=SINGLE,numerals=NUMERALS)
 
 
 def number(word):
@@ -37,14 +41,17 @@ def prepare(q,schema,rows,read):
             return q,None
         need(key in schema and schema[key]["type"]=="text","field")
         rest=q[by.end():]
-        take=re.match(TRIM,rest)
+        take=re.match(TRIM,rest) or re.match(REV_TRIM,rest)
         if take:
-            direction="min" if take[1] in ("낮은","작은","적은") else "max"
-            rank=take[2]
+            direction_word,rank=take[1],take[2]
+            if take.re.pattern==REV_TRIM:
+                direction_word,rank=rank,direction_word
+            direction="min" if direction_word in ("낮은","작은","적은") else "max"
             need(rank in schema and schema[rank]["type"]=="int","field")
             tag=dict(op="trim",by=key,rank=rank,direction=direction,n=number(take[3]),
                      source=q[:by.end()+take.end()].strip())
             rest=re.sub(ORDER,"",rest[take.end():],count=1)
+            rest=re.sub(TIE_END,"",rest)
             rest=re.sub(SINGLE,"",rest)
         else:
             tag=dict(op="group",by=key,source=by[0].strip())

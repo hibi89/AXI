@@ -40,9 +40,12 @@ def benchmark(report,words=False):
             results=[compact(s.apply(v)) for v in tables]
             evidence=witness(name,{**rec,"policy":{"audit":s.audit}}) if name in known else None
             if evidence:
+                altered=words and meaning[name][0]!="preserved"
                 if not evidence["valid"]:
-                    emit("misread",name=name,witness=evidence,probe=s.audit["counterexample"],guide=s.guide)
-                proof["good" if evidence["valid"] else "bad"]+=1
+                    emit("misread",name=name,witness=evidence,probe=s.audit["counterexample"],guide=s.guide,
+                         scope="changed_meaning" if altered else "original_goal")
+                prefix="changed_" if altered else ""
+                proof[prefix+("good" if evidence["valid"] else "bad")]+=1
             if s.apply()["status"]=="SOLVED":
                 assert verify(q,profile,s.certificate(),draft=draft)
         except Hold as e:
