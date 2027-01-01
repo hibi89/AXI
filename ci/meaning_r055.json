@@ -1,0 +1,118 @@
+{
+  "reef": [
+    "preserved",
+    "조건과 질문 대상 유지"
+  ],
+  "radio": [
+    "verbatim",
+    "원문 동일"
+  ],
+  "lantern": [
+    "preserved",
+    "누구를 誰로 썼으나 질문의 대상과 범위를 유지"
+  ],
+  "vine": [
+    "preserved",
+    "조건과 질문 대상 유지"
+  ],
+  "luggage": [
+    "verbatim",
+    "원문 동일"
+  ],
+  "bell": [
+    "verbatim",
+    "원문 동일"
+  ],
+  "club": [
+    "preserved",
+    "조건과 질문 대상 유지"
+  ],
+  "turbine": [
+    "verbatim",
+    "원문 동일"
+  ],
+  "mint": [
+    "changed",
+    "'상인' 전체를 따옴표로 묶어 분류명이 '상'인지 불명확"
+  ],
+  "film": [
+    "changed",
+    "몇 명인지 묻지 않고 감독을 확인하라고 함"
+  ],
+  "dock": [
+    "preserved",
+    "조건과 질문 대상 유지"
+  ],
+  "quilt": [
+    "preserved",
+    "쉼표만 변경"
+  ],
+  "trail": [
+    "preserved",
+    "걸음에 개 단위를 추가했으나 수량 의미는 동일"
+  ],
+  "bake": [
+    "preserved",
+    "조건과 질문 대상 유지"
+  ],
+  "play": [
+    "preserved",
+    "주연이인의 오타를 포함해 그대로 사용"
+  ],
+  "tent": [
+    "preserved",
+    "어색한 조사와 용어 정의가 남아 있음"
+  ],
+  "postcard": [
+    "preserved",
+    "조건과 질문 대상 유지"
+  ],
+  "archive": [
+    "preserved",
+    "조건과 질문 대상 유지"
+  ],
+  "tatami": [
+    "preserved",
+    "조건과 질문 대상 유지"
+  ],
+  "snow": [
+    "changed",
+    "9cm 초과를 9cm 이상으로 바꿈"
+  ],
+  "show": [
+    "preserved",
+    "조건과 질문 대상 유지"
+  ],
+  "relay": [
+    "preserved",
+    "누구를 誰로 썼으나 질문의 대상과 범위를 유지"
+  ],
+  "bakery": [
+    "verbatim",
+    "원문 동일"
+  ],
+  "seed": [
+    "preserved",
+    "조건과 질문 대상 유지"
+  ],
+  "book": [
+    "preserved",
+    "조건과 질문 대상 유지"
+  ],
+  "boat": [
+    "changed",
+    "결항 제외가 사라짐"
+  ],
+  "studio": [
+    "preserved",
+    "조건과 질문 대상 유지"
+  ],
+  "quiz": [
+    "preserved",
+    "조건과 질문 대상 유지"
+  ],
+  "parcel": [
+    "changed",
+    "섬을 해양으로 바꿈"
+  ]
+}
