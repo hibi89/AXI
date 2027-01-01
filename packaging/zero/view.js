@@ -55,7 +55,8 @@ function render(out,claims){
     text.push("","계산식",plan.names.map((name,i)=>"abcdefgh"[i]+" = "+name).join(", "),count.formula);
   }else if(plan.slots){
     const names=p.ids.map(i=>plan.names[i]).join(" + ");
-    get("reason").append(node("b",num(k+1)+"세트"),"에 필요한 "+names+"의 합계는 "+num(p.required)+"입니다. 재고가 "+num(p.have)+"이므로 ",node("b",num(p.required-p.have)+"만큼 부족"),"합니다.");
+    const u=plan.units[p.ids[0]]||"개";
+    get("reason").append(node("b",num(k+1)+"세트"),"에 필요한 "+names+" 수량은 "+num(p.required)+u+"입니다. 보유량이 "+num(p.have)+u+"라서 ",node("b",num(p.required-p.have)+u+" 부족"),"합니다.");
     plan.slots.forEach(([mask,qty],j)=>{
       const list=plan.names.filter((_,i)=>mask&(1<<i));
       const label=list.join(" 또는 ");
@@ -169,24 +170,42 @@ function labPanel(batch,sources,plan) {
   const example=r=>r.x.map((k,i)=>plan.names[i]+" "+num(k)+(count?"":plan.units[i]||"개")).join(", ");
   if(joint){
     const unit=count?count.unit:"세트";
-    const msg=joint.candidates.join("·")+"번 식이 "+example(joint)+"일 때 모두 "+show(joint.predicted)+unit+"라고 답했습니다. 검산 결과는 "+num(joint.actual)+unit+"입니다.";
+    const msg=joint.candidates.join("·")+"번 식이 "+example(joint)+"일 때 모두 "+show(joint.predicted)+unit+"로 계산했습니다. 검산 결과는 "+num(joint.actual)+unit+"입니다.";
     let reason="";
     if(plan.slots){
       const p=joint.certificate.proof;
-      reason=" "+num(joint.actual+1)+"세트에는 "+p.ids.map(i=>plan.names[i]).join(" + ")+" 합계가 "+num(p.required)+"만큼 필요하지만 "+num(p.have)+"만 있습니다.";
+      const u=plan.units[p.ids[0]]||"개";
+      reason=" "+num(joint.actual+1)+"세트에 필요한 "+p.ids.map(i=>plan.names[i]).join(" + ")+" 수량은 "+num(p.required)+u+"이고 보유량은 "+num(p.have)+u+"입니다.";
     }
     line("p",msg+reason,"found");
   }
   if(sources.length>=2)line("p","둘 이상 같은 오답 "+num(batch.shared_cases)+"건 · 모두 같은 오답 "+num(batch.unanimous_cases)+"건");
   for(const [i,r] of batch.predictions.entries()){
-    line("code",(i+1)+". "+sources[i]);
+    if(sources.indexOf(sources[i])!==i)continue;
+    const slots=sources.map((s,k)=>s===sources[i]?k+1:0).filter(Boolean).join("·");
+    line("code",slots+"번  "+sources[i]);
     if(r.status==="invalid")line("p","식을 읽을 수 없습니다. 기호와 변수 이름을 확인하세요.","found");
     else if(r.errors){
       const c=r.counterexample;
       line("p","현재 예상 "+show(r.predicted)+" · "+num(batch.tested)+"건 중 "+num(r.errors)+"건 불일치 또는 계산 불가. 예를 들어 "+example(c)+"일 때 예상 "+show(c.predicted)+", 실제 "+num(c.actual));
     }else line("p",num(batch.tested)+"건에서 일치했습니다. 확인한 범위에만 해당합니다.");
   }
-  if(batch.replacement){
+  if(batch.active){
+    const a=batch.active;
+    line("p","재료량을 바꿔 가며 한 세트를 만들 수 있는지 "+num(a.queries)+"번 물어 최소 조합 "+num(a.minima)+"개를 찾았습니다.");
+  }
+  const item=batch.induced;
+  if(item.formula){
+    line("p","작은 입력과 결과에서 찾은 후보식","ok");
+    line("code",item.formula);
+    line("p","탐색 "+num(item.training)+"건 · 별도 검사 "+num(item.validation)+"건 · 현재 입력 확인. 다른 입력에서도 항상 맞는다는 보장은 없습니다.");
+  }else{
+    if(item.failure)line("p","처음 찾은 식은 "+example(item.failure)+"에서 "+show(item.failure.predicted)+"로 계산해 기각했습니다. 검산 결과는 "+num(item.failure.actual)+"입니다.","found");
+    else line("p",item.status==="insufficient"?"비교할 수 있는 작은 사례가 부족합니다.":"사례만 보고 얻은 식을 채택할 수 없어 조건에서 다시 계산했습니다.");
+  }
+  if(batch.replacement===item.formula&&item.formula){
+    line("p","입력 조건에서 계산한 식과도 일치합니다.");
+  }else if(batch.replacement){
     line("p",count?"조건에 맞는 계산식":"배분 조건에서 도출한 최대 수량 계산식","ok");
     line("code",batch.replacement);
   }else line("p","교정 방법은 두 제조법을 섞는 범위가 겹치는지 확인해 최대 제작 수를 찾는 것입니다.","ok");

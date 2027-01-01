@@ -1,4 +1,4 @@
-name: AXI speed R038
+name: AXI speed R039A
 on:
   push:
     branches: [research/axi-speed]
@@ -21,10 +21,19 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.11'
-      - id: freeze
-        run: python -I -B ci/speed_r038.py
-      - run: python -I -B ci/grade_r038.py ${{ steps.freeze.outputs.fingerprint }}
+      - name: Fixed language audit
+        run: python -I -B -X utf8 ci/zero_language_audit.py --strict
       - name: AX ZERO tests
         run: python -I -B ci/zero_tests.py
       - name: Original model answer versus text-only extraction
         run: python -I -B ci/zero_regression.py
+      - name: Replay exact frozen 4B and reference results on this checkout
+        run: python -I -B ci/zero_replay.py
+      - name: Desktop interactions on Windows
+        if: runner.os == 'Windows'
+        run: python -I -B ci/zero_desktop_check.py
+      - name: Desktop interactions on Linux
+        if: runner.os == 'Linux'
+        run: xvfb-run -a python -I -B ci/zero_desktop_check.py
+      - name: Inspect packaged CLI, engine and real browser
+        run: python -I -B -X utf8 ci/zero_package_check.py --screenshot

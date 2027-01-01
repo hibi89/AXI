@@ -164,11 +164,17 @@ def predict(program,x):
     return lo
 
 
-def learn(plan,checked):
+def learn(plan,checked,trace=None):
     if not checked:
         return None
     try:
-        result=recover(len(plan.names),membership(plan))
+        probe=membership(plan)
+        def ask(x):
+            result=probe(x)
+            if trace is not None:
+                trace.append(x)
+            return result
+        result=recover(len(plan.names),ask)
     except OutsideBudget:
         return None
     if not result or any(predict(result,x)!=y for x,y in checked):

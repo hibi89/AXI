@@ -52,7 +52,7 @@ for(const [q,src,expected] of challenge){
   const out=engine.answer(q), lab=testLab.run(out,src);
   const actual=[lab.microcases,lab.tested,lab.shared_cases,lab.unanimous_cases,
     lab.shared&&[lab.shared.x,lab.shared.candidates,lab.shared.actual,lab.shared.predicted],
-    lab.replacement,lab.predictions.map(x=>[x.status,x.predicted??null,x.errors??null])];
+    lab.replacement,lab.induced,lab.active,lab.predictions.map(x=>[x.status,x.predicted??null,x.errors??null])];
   if(JSON.stringify(actual)!==JSON.stringify(expected))fail.push(["lab",q,actual,expected]);
 }
 console.log(JSON.stringify({node:process.version,solved,hold,altered,lab:challenge.length,mismatches:fail.length,examples:fail.slice(0,4)}));
@@ -121,6 +121,7 @@ QA=r"""
   check(el("detail").hidden,"too-many");
   el("clear").click();
   el("replay").click();
+  check(snapshot.lab.induced.formula&&snapshot.lab.induced.validation>0,"induction");
   check(!el("replayInfo").hidden&&snapshot.value===6&&snapshot.lab.predictions[0].predicted===105,"replay-4b");
   check(snapshot.lab.shared.x.join(",")==="0,0,1"&&snapshot.lab.shared.actual===0,"replay-counterexample");
   for(const [op,k] of Object.entries({boxes:5,empty:2,extra:4,posts:9,cycles:4,both:2,either:8,exclusive:11})){
@@ -207,7 +208,7 @@ def node_checks(html,folder):
         ["a//0","abs(a-b)","a//-3","b%(-2)","min(a)","x"],
         ["2**8","__import__('os')","(b+c)*2%3","min([a,b])","sum([a,-b])","a//3"],
     ]
-    for i,q in enumerate(list(EXAMPLES)+[s.format(**inputs(k,"lab-31",1)[0]) for k,s in TEXT.items()]+list(COUNT)+[replay["question"]]):
+    for i,q in enumerate(list(EXAMPLES)+[s.format(**inputs(k,"lab-31",1)[0]) for k,s in TEXT.items()]+list(COUNT)+[replay["question"]]+[line.format(*material_rows(k)[0]) for k,line in TRAIN.items()]):
         suite=list(probes)
         if q in COUNT:
             suite.append([list(RULES.values())[COUNT.index(q)]["formula"],"a+b","b+a"])
@@ -218,12 +219,12 @@ def node_checks(html,folder):
             joint=lab["shared"]
             expected=[lab["microcases"],lab["tested"],lab["shared_cases"],lab["unanimous_cases"],
                 joint and [list(joint["stock"].values()),joint["candidates"],joint["actual"],joint["predicted"]],
-                lab["replacement"],[[r["status"],r.get("predicted"),r.get("errors")] for r in lab["predictions"]]]
+                lab["replacement"],lab["induced"],lab["active"],[[r["status"],r.get("predicted"),r.get("errors")] for r in lab["predictions"]]]
             challenge.append([q,src,expected])
     script=folder/"verify.cjs"
     script.write_text(html.split("<script>")[1].split("</script>")[0]+NODE,encoding="utf8")
     result=subprocess.run(["node",str(script)],cwd=folder,input=json.dumps([cases,challenge]),encoding="utf8",
-                          capture_output=True,timeout=40)
+                          capture_output=True,timeout=80)
     assert result.returncode==0,result.stderr[-1600:]
     test=json.loads(result.stdout)
     assert test["mismatches"]==0,test
@@ -251,7 +252,7 @@ def chrome_checks(path,screenshot=False):
         start=[exe,"--headless","--no-first-run","--disable-gpu","--disable-background-networking",
                "--disable-sync","--no-default-browser-check","--disable-extensions","--window-size="+size,
                "--user-data-dir="+str(folder/("profile"+size[:3]))]
-        r=subprocess.run([*start,"--dump-dom",check.as_uri()],capture_output=True,timeout=40)
+        r=subprocess.run([*start,"--dump-dom",check.as_uri()],capture_output=True,timeout=80)
         dom=r.stdout.decode("utf8","replace")
         assert r.returncode==0 and 'data-qa="pass"' in dom[:500],(dom[:400],r.stderr.decode("utf8","replace")[-700:])
         widths.append(int(re.search('data-width="([0-9]+)"',dom)[1]))
@@ -261,7 +262,7 @@ def chrome_checks(path,screenshot=False):
         start=[arg if not arg.startswith("--window-size") else "--window-size=1376,1700" for arg in start]
         preview=folder/"screen.png"
         subprocess.run([*start,"--screenshot="+str(preview),screen.as_uri()],
-                       capture_output=True,timeout=40,check=True)
+                       capture_output=True,timeout=80,check=True)
         build.emit("PREVIEW",preview.read_bytes())
     return dict(exe=Path(exe).name,widths=widths)
 

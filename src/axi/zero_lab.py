@@ -167,9 +167,25 @@ def run_lab(plan,stock,proposals):
     active=None
     if not count and checked:
         from .zero_active import learn,predict
-        active=learn(plan,checked)
+        trace=[]
+        active=learn(plan,checked,trace)
         if active and predict(active,current)!=answer["value"]:
             active=None
+        if active and learned["formula"]:
+            candidate=compile_trial(learned["formula"],len(letters))
+            for x in sorted(trace,key=lambda row:(sum(row),row)):
+                try:
+                    supplied=candidate(x)
+                except (ValueError,KeyError,TypeError,ArithmeticError,RecursionError):
+                    supplied=None
+                exact=predict(active,x)
+                if exact!=supplied:
+                    independent=compute(plan,dict(zip(plan.names,x)))
+                    if independent["value"]!=exact:
+                        raise ArithmeticError("frontier mismatch")
+                    learned.update(status="probe_rejected",formula=None,
+                                   failure=dict(x=list(x),predicted=supplied,actual=exact))
+                    break
     cases=dict(checked or [])
     cases[current]=answer["value"]
     results=[]

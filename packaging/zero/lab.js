@@ -147,10 +147,75 @@ function counterLab(engine) {
     });
     return terms.length===1?terms[0]:"min("+terms.join(", ")+")";
   }
+  // Domain independent. No plan, question, formula key or real stock are inputs.
+  function project(n,train){
+    const positive=train.filter(([x,y])=>y>0);
+    if(!positive.length)return null;
+    let uncovered=train.map((_,i)=>i);
+    const terms=[],chosen=[];
+    for(let mask=1;mask<1<<n;mask++){
+      const ids=Array.from({length:n},(_,i)=>i).filter(i=>mask&(1<<i));
+      const sum=x=>ids.reduce((v,i)=>v+x[i],0);
+      const cost=Math.min(...positive.map(([x,y])=>Math.floor(sum(x)/y)));
+      if(!cost)continue;
+      const hits=new Set(uncovered.filter(i=>Math.floor(sum(train[i][0])/cost)===train[i][1]));
+      if(!hits.size)continue;
+      let label=ids.map(i=>alphabet[i]).join(" + ");
+      if(ids.length>1)label="("+label+")";
+      if(cost>1)label+=" // "+cost;
+      terms.push({mask,label,hits});
+    }
+    while(uncovered.length){
+      if(!terms.length||chosen.length>=16)return null;
+      let best=null,coverage=0;
+      for(const term of terms){
+        const size=uncovered.filter(i=>term.hits.has(i)).length;
+        if(size&&(size>coverage||(size===coverage&&term.label.length<best.label.length))){
+          best=term;coverage=size;
+        }
+      }
+      if(!best)return null;
+      chosen.push(best);
+      uncovered=uncovered.filter(i=>!best.hits.has(i));
+    }
+    const labels=chosen.sort((u,v)=>u.mask-v.mask).map(t=>t.label);
+    return labels.length===1?labels[0]:"min("+labels.join(", ")+")";
+  }
+  function induce(cases){
+    const train=cases.filter((_,i)=>i%5!==2),audit=cases.filter((_,i)=>i%5===2);
+    const info={status:"insufficient",training:train.length,validation:audit.length,
+                examined:0,counterexamples:0,formula:null,method:null};
+    if(audit.length<4||new Set(train.map(r=>r[1])).size<2)return info;
+    const n=train[0][0].length,basis=project(n,train);
+    const probes=[],options=new Set([...(basis?[basis]:[]),...(AX_DATA.pool[n]||[])]);
+    for(const raw of options){
+      info.examined++;
+      let p;
+      try{p=compile(raw,n)}catch(_){continue}
+      const wrong=([x,v])=>{try{return p(x)!==BigInt(v)}catch(_){return true}};
+      if(probes.some(wrong))continue;
+      const fault=train.find(wrong);
+      if(fault){probes.push(fault);info.counterexamples++;continue}
+      info.method=raw===basis?"projection":"arithmetic";
+      if(audit.some(wrong)){
+        info.status="validation_rejected";return info;
+      }
+      info.status="validated_samples";info.formula=raw;
+      return info;
+    }
+    info.status="no_match";return info;
+  }
   function run(out,sources) {
     if(!Array.isArray(sources)||sources.length>6)fail();
     const {plan}=out,{x,names}=plan;
     const cases=world(plan),microcases=cases.length;
+    const induced=induce(cases);
+    if(induced.formula){
+      let predicted=null;
+      try{predicted=number(compile(induced.formula,x.length)(x))}catch(_){}
+      if(predicted!==out.value){induced.status="current_rejected";induced.formula=null;}
+    }
+    const active=reconstruct(plan,engine,cases,induced,compile);
     if(!cases.some(([y])=>!compare(y,x)))cases.push([x,out.value]);
     const collisions=new Map();
     const predictions=sources.map((raw,index)=>{
@@ -177,7 +242,7 @@ function counterLab(engine) {
     repeated.sort((a,b)=>b.candidates.length-a.candidates.length||total(a.x)-total(b.x)||compare(a.x,b.x)||(BigInt(a.predicted)<BigInt(b.predicted)?-1:1));
     const shared=repeated[0]||null;
     if(shared)shared.certificate=engine.solve({...plan,x:shared.x});
-    return {microcases,tested:cases.length,predictions,shared,
+    return {microcases,tested:cases.length,predictions,shared,induced,active,
             shared_cases:new Set(repeated.map(c=>c.x.join())).size,
             unanimous_cases:repeated.filter(c=>c.candidates.length===sources.length).length,
             replacement:formula(out),symbols:names.map((v,i)=>alphabet[i]+" = "+v)};
