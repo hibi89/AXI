@@ -84,11 +84,11 @@ class Workspace:
         j=self.db.execute("select * from job where id=?",(i,)).fetchone()
         require(j and fingerprint(j["original"])==j["sha"],"보관된 입력 확인 실패")
         if j["response"]:
-            require(self.seal(j,j["response"])==j["seal"],"기록의 지문이 다릅니다.")
+            require(j["seal"] in (self.seal(j,j["response"]),self.seal(j,j["response"],"AXI 0.9.0")),"기록의 지문이 다릅니다.")
         return j
 
-    def seal(self,j,payload):
-        return digest([EDITION,*[j[k] for k in ("id","kind","q","tests","sha","file","memory","model")],payload])
+    def seal(self,j,payload,edition=EDITION):
+        return digest([edition,*[j[k] for k in ("id","kind","q","tests","sha","file","memory","model")],payload])
 
     def result(self,i):
         j=self.get(i)

@@ -1,0 +1,6 @@
+{"case":"desktop_ui","edition":"AXI 0.9.0","os":"win32","examples":{"auto":"SOLVED","work":"SOLVED","settle":"SOLVED","repair":"SOLVED","edit":"SOLVED"},"layout":[992,693,667],"reused":275,"restored":2,"kind":"pyz"}
+{"case":"desktop_ui","edition":"AXI 0.9.0","os":"win32","examples":{"auto":"SOLVED","work":"SOLVED","settle":"SOLVED","repair":"SOLVED","edit":"SOLVED"},"layout":[992,693,667],"reused":275,"restored":2,"kind":"exe"}
+{"case":"bundle","sha":"8f8e8fb015ca7cae795aae1fd449c3b6086ef800cbdf5d802134699c8a9a1960","size":13213173,"os":"win32","exe":"5b47461d95e74845f59f7a600e413396cb7e7b60f2d4b0766cccd3c04cfd3af9","edition":"AXI 0.9.0"}
+{"case":"kit_ready","os":"win32","sha":["73e00267e852e666a6fce2c3fb7a2603dd1934a37259f3f45c2c1b6983fa605a","ab27b9bfa375a178d6cba48f3ad892b94b7739659dcc7aae8058ce0ffed6b328"]}
+{"case":"kit_pass","os":"win32","verdict":"NO","proposal":"UNKNOWN","decision":"disproved_by_exhaustion","draft":"직접 검토할 모델 초안 · 사실 검증 전\n\n전시는 금요일 오전 호수관에서 열립니다.","calls":2}
+{"case":"kit_rejected_corruption"}

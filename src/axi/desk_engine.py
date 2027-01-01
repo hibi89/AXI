@@ -186,5 +186,5 @@ def decode_memory(raw,sha):
     c=node.Container(raw)
     require(c.verify()==sha and c.load("control",1)==b'{"profile":"axi-desk-v1"}',"AXNODE 지문이 다릅니다.")
     rec=parse(c.load("rule",3))
-    require(rec["edition"]==EDITION,"AXNODE 판본을 확인하세요.")
+    require(rec["edition"] in (EDITION,"AXI 0.9.0"),"AXNODE 판본을 확인하세요.")
     return rec

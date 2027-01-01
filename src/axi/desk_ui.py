@@ -84,6 +84,7 @@ class Desk:
         self.resume.pack(fill="x",pady=3)
         self.kit=self.button(nav,"4B 모델 준비",self.prepare)
         self.kit.pack(fill="x",pady=3)
+        self.button(nav,"정산 코드 A · B",self.project).pack(fill="x",pady=3)
         self.button(nav,"작업 폴더 열기",self.open_dir).pack(fill="x",pady=3)
         self.button(nav,"사용법 · 저장 위치",self.help).pack(fill="x",pady=3)
         self.label(left,"업무 맡기기",13,TEXT,True).pack(anchor="w")
@@ -199,6 +200,25 @@ class Desk:
         put(self.q,q)
         put(self.data,d)
         put(self.tests,t)
+    def project(self,which=None):
+        from .desk_mission import ASK
+        from .repair import PROJECTS
+        if not which:
+            answer=messagebox.askyesnocancel("정산 코드 실습","예  ·  A의 CSV 정산 코드를 고칩니다. 검토 후 경험 승인을 눌러 주세요.\n\n아니요  ·  B의 JSON 정산 코드에 같은 기준을 적용합니다.\n\n취소  ·  현재 입력을 유지합니다.")
+            if answer is None:return
+            which="A" if answer else "B"
+        self.new()
+        self.mode.current(TYPES.index("repair"))
+        self.switch()
+        put(self.data,PROJECTS[which][1])
+        put(self.q,ASK)
+        if which=="B":
+            for i,m in enumerate(self.models,1):
+                if m["label"].startswith("repair · "+ASK):
+                    self.memory.current(i)
+                    self.reuse()
+                    break
+        self.file_hint.configure(text="고정 실습용 사본  ·  "+PROJECTS[which][0])
     def choose(self):
         path=filedialog.askopenfilename(title="UTF-8 파일 선택",filetypes=[("텍스트 자료","*.csv *.tsv *.txt *.json *.md *.py *.rst"),("모든 파일","*")])
         if path:

@@ -63,8 +63,22 @@ def check(root):
         r=store.result(ui.selected)
         if r["info"]["value"]!=275 or not r["reused"] or r["calls"]:raise RuntimeError("reuse")
         if faults:raise RuntimeError(str(faults))
+        for project in ("A","B"):
+            ui.project(project)
+            ui.submit.invoke()
+            until=time.monotonic()+20
+            while ui.busy and time.monotonic()<until:
+                root.update()
+                time.sleep(.02)
+            if faults or ui.busy:raise RuntimeError(str(faults))
+            result=store.result(ui.selected)
+            if result["status"]!="SOLVED" or result["reused"]!=(project=="B"):raise RuntimeError("receipt transfer")
+            ui.apply.invoke()
+            if project=="A":ui.save.invoke()
+            ui.undo.invoke()
+            if store.get(ui.selected)["status"]!="RESTORED":raise RuntimeError("receipt restore")
         ui.close()
-        return dict(case="desktop_ui",edition=EDITION,os=sys.platform,examples=tested,layout=layout,reused=275,restored=2)
+        return dict(case="desktop_ui",programs=2,transfer=True,edition=EDITION,os=sys.platform,examples=tested,layout=layout,reused=275,restored=4)
 
 def local_check(base):
     from .desk_kit import MODEL
@@ -102,7 +116,7 @@ def start():
         if len(sys.argv)==3:
             with Path(sys.argv[2]).open("x",encoding="utf8") as f:f.write(body)
         elif sys.stdout:print("R001 "+body)
-        elif result["case"]=="desktop_ui":messagebox.showinfo("AXI","네 업무와 사본 복구, 승인 경험 재사용을 확인했습니다.")
+        elif result["case"]=="desktop_ui":messagebox.showinfo("AXI","업무 검산과 사본 복구, 승인 경험 재사용을 확인했습니다.")
         else:messagebox.showerror("AXI",body)
         return 0 if result["case"]=="desktop_ui" else 1
     try:
