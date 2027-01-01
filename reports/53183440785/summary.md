@@ -11,7 +11,7 @@
 | [Windows Server 2022](win32.jsonl) | Install.cmd로 설치, 시작 메뉴 바로가기 생성, 설치된 EXE 화면, 정산 A·B 전이, 복구, 실제 로컬 CPU 모델 응답 |
 | [Ubuntu 24.04](linux.jsonl) | Python ZIP 화면, 실제 CPU 모델 응답, 격리된 정산 코드 실행 및 결과 대조 |
 | [Windows 재다운로드](../53183971298/win32.jsonl) · [Linux 재다운로드](../53183971298/linux.jsonl) | 각 OS에서 두 GitHub 주소로 ZIP 두 개를 각각 받아 8건 모두 HTTP 200 및 내용 일치. 압축 내부 지문과 소스 대조 후 OS별 실행본을 재실행 |
-| [최종 회귀](https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53183971298) | Ubuntu 551개 통과, 73개 건너뜀. Windows 본체 13개 통과, 전체 회귀 진행 중. |
+| [최종 회귀](https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53183971298) | Windows 623개 통과, 1개 건너뜀(560.180초). Ubuntu 551개 통과, 73개 건너뜀(142.148초). 양쪽 모두 실패 0개. 별도 작업실 13개는 전체 집계와 중복되므로 더하지 않음. |
 
 두 환경에서 실제 Qwen3-4B가 작성한 초안에 금요일 오전과 호수관이 포함됐다. 별도의 논리 질문에서는 모델 제안이 UNKNOWN이고 검산 결론은 NO였다. 모델은 R081에서 확인했고 동일 파일의 R083 재다운로드 검사에서는 다시 받지 않았다. 실제 개인 PC, Windows 10/11 데스크톱, GTX 1050 Ti, 외부 고객 자료, USB 이동성은 시험하지 않았다.
 

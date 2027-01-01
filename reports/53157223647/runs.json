@@ -2374,10 +2374,13 @@
     "os": "win32",
     "job": 164690011517,
     "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53182754731/job/164690011517",
-    "conclusion": null,
-    "first_kst": null,
-    "last_kst": null,
-    "tests": []
+    "conclusion": "success",
+    "first_kst": "2027-01-02 03:45:44",
+    "last_kst": "2027-01-02 04:05:28",
+    "tests": [
+     "Ran 624 tests in 580.645s",
+     "OK (skipped=1)"
+    ]
    },
    {
     "os": "linux",
@@ -2506,10 +2509,13 @@
     "os": "win32",
     "job": 164693843750,
     "url": "https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53183971298/job/164693843750",
-    "conclusion": null,
-    "first_kst": null,
-    "last_kst": null,
-    "tests": []
+    "conclusion": "success",
+    "first_kst": "2027-01-02 03:55:51",
+    "last_kst": "2027-01-02 04:05:30",
+    "tests": [
+     "Ran 624 tests in 560.180s",
+     "OK (skipped=1)"
+    ]
    },
    {
     "os": "linux",
