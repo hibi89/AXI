@@ -102,3 +102,48 @@ def extend(first,retry,examples):
         if diagnose(expr,examples)["kind"]=="pass":
             return expr,dict(info,action="synthesize")
     return None,dict(info,action="abstain")
+
+
+def resolve(examples, probes, confirm=None):
+    """Resolve bounded local candidates on allowed inputs, never label by vote.
+
+    The caller supplies valid probe inputs and an optional trusted reference.
+    No network access or registry write occurs here. A passing candidate is
+    still subject to separate verification and approval.
+    """
+    from .expression import Program
+    from .backend40 import ERRORS
+    from .task import canonical
+    proposal,info=extend("","",examples)
+    if not proposal:
+        return None,dict(status="no_candidate",checked=0,questions=0)
+    options={proposal:Program(proposal)}
+    for expr in itertools.islice(candidates(examples),6000):
+        if expr not in options and diagnose(expr,examples)["kind"]=="pass":
+            options[expr]=Program(expr)
+            if len(options)>64:
+                return None,dict(status="candidate_limit",checked=0,questions=0)
+    initial=len(options)
+    questions=0
+    checked=0
+    for inputs in itertools.islice(probes,128):
+        checked+=1
+        outputs={}
+        for expr,program in options.items():
+            try:
+                outputs[expr]=canonical(program.run(inputs))
+            except ERRORS:
+                continue
+        if not outputs:
+            return None,dict(status="invalid_domain",checked=checked,questions=questions)
+        if len(set(outputs.values()))>1:
+            if confirm is None or questions>=3:
+                return None,dict(status="needs_confirmation",checked=checked,questions=questions)
+            truth=canonical(confirm(inputs))
+            questions+=1
+            outputs={e:y for e,y in outputs.items() if y==truth}
+            if not outputs:
+                return None,dict(status="no_match",checked=checked,questions=questions)
+        options={e:options[e] for e in outputs}
+    return next(iter(options)),dict(status="candidate",checked=checked,questions=questions,
+                                   initial=initial,remaining=len(options))
