@@ -1,0 +1,2 @@
+const summarize=r=>[0,1].map(j=>Object.fromEntries([...r.kinds,'all'].map(k=>{const b=r.raw.filter(x=>k==="all"||k===x[0]);const total=(i,c=0)=>b.reduce((s,x)=>s+x[3][j][i][c],0);const pct=(a,b)=>+(100*(1-a/b)).toFixed(3);return [k,r.modes.map((m,i)=>[m,pct(total(i),total(0)),pct(total(i),total(1)),pct(total(i),b.reduce((s,x)=>s+x[2],0)),b.filter(x=>x[3][j][i][0]<x[3][j][0][0]).length,total(i,4),total(i,5),+total(i,3).toFixed(2)])]})));
+console.log(JSON.stringify({Z007:summarize(require("./zero-z007.json")),Z008:summarize(require("./zero-z008.json"))},null,2));
