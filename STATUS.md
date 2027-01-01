@@ -1,3 +1,9 @@
+2027-01-02 02시 42분 KST · [AX ZERO 1.6 고정 ZIP](https://github.com/hibi89/IL-LABS-VonNeumann/raw/a73dff3e517e7e4c1a06027cdc468f1e0626ebf0/zero-dist/1.6/AX-ZERO.zip) · [R066 표·메모](reports/53172754813/summary.md) · [R066 순서·배정](reports/53173057942/summary.md)
+
+- `research/axi-speed`의 첫 실험에서 새 순서 8/16, 일대일 배정 12/16, 표와 메모 6/24를 해결했다. 4B 첫 제안은 7/16, 2/16, 7/24였다. 각 분모와 표현 변경 시험을 구분한다. 별도 안전 질문은 표 8개와 순서·배정 12개를 모두 보류했다. 4B가 다시 쓴 질문은 순서 0/8, 배정 2/8로 취약했다.
+- [1.6 고정 a73dff3](https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53172516490)에서 전체 611개를 실행했다. Windows 610개 통과와 1개 건너뜀, Ubuntu 534개 통과와 77개 건너뜀이다. 재생한 Windows 모델 응답은 Ubuntu와 같은 기록이다. 1.3~1.5의 고정 결과와 1.2 재빌드도 확인했다.
+- [개발용 R067C 2d8539a](https://github.com/hibi89/IL-LABS-VonNeumann/actions/runs/53174742969)에서 같은 문제를 다시 실행해 순서 13/16, 배정 15/16, 표 14/24를 확인했다. [남은 표현과 실패](reports/53174742969/linux.jsonl)를 보존한다. R067B의 접두어 위치, 양 실행기 불일치와 메타데이터 오류를 고쳤다. 이후 검사에는 이 자료를 첫 해결 근거로 다시 사용하지 않는다. 다음 연구 범위는 새로운 말로 설명한 업무 규칙에서 조건을 분리하고 반례로 재검사하는 것이다. 개발판 P123과 AXNODE 승인 동작은 바꾸지 않는다.
+
 2027-01-01 22시 18분 KST · [AX ZERO 1.2](docs/speed/ZERO.md) · [실행 ZIP](https://github.com/hibi89/IL-LABS-VonNeumann/raw/1df0505c6e4b72708059811307f11438f0870493/zero-dist/AX-ZERO.zip) · [사용법](zero-dist/README.md) · [검증 이력](reports/53138238767/runs.json)
 
 - R029~050. `research/axi-speed`에만 반영했다. [실행본 고정 1df0505](https://github.com/hibi89/IL-LABS-VonNeumann/tree/1df0505c6e4b72708059811307f11438f0870493) 다음에 증거를 추가했다. [R050 재현 70657a3](reports/53143606590/summary.md)에서 양쪽 공개 다운로드와 네 판본의 입력 재생을 확인했다. 임시 실행 워크플로는 제거했다. 제품 개발판 P123과 기본 AXNODE 승인 동작을 유지한다.
