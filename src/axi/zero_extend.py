@@ -76,6 +76,16 @@ def candidates(pairs):
             yield f"({left}*{k})"
 
 
+    # Both operands may depend on one shared field. Keep this after the
+    # original grammar so an already accepted proposal is never displaced.
+    for shared in nums:
+        for a,b in itertools.permutations([x for x in nums if x!=shared],2):
+            for left in ("+","-","*"):
+                for right in ("+","-","*"):
+                    for outer in ("//","%","+","-"):
+                        yield f"(({a}{left}{shared}){outer}({b}{right}{shared}))"
+
+
 def extend(first,retry,examples):
     if not examples:
         raise ValueError("missing evidence")
