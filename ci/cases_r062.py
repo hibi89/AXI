@@ -107,7 +107,7 @@ def rows(source,fields,i):
         else:
             cells=values[:]
             if type(values[0]) is int:
-                cells+=[rng.randint(min(values),max(values)) for j in range(4)]
+                cells+=[rng.randint(min(values),max(values)) for j in range(min(4,count-len(values)))]
             cells+=[rng.choice(values) for j in range(count-len(cells))]
             rng.shuffle(cells)
         for r,v in zip(results,cells,strict=True):
