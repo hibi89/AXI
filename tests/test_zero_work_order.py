@@ -104,6 +104,12 @@ class TestOrders(unittest.TestCase):
         self.assertEqual(answer(full)["audit"]["checks"],40320)
         self.assertEqual(answer(full.replace("H.","H, I."))["status"],"HOLD")
 
+    def test_negative_conditions_are_not_item_names(self):
+        for q in ("촬영 후에 편집하지마. 순서는?","촬영 후에 보정금지. 순서는?",
+                  "촬영 후에 편집할 필요 없음. 순서는?","촬영 후에 검토하지 않는다. 순서는?"):
+            self.assertEqual(answer(q)["status"],"HOLD",q)
+        self.assertEqual(answer("작업은 해, 마야. 해는 처음이야. 순서는?\n")["value"],["해","마야"])
+
     def test_record_column_named_order(self):
         self.assertEqual(answer("순서가 3 이상인 항목은 몇 개야?\n순서\n1\n5").get("value"),1)
 

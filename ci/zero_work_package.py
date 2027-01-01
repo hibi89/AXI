@@ -1,4 +1,4 @@
-"""Test the extracted 1.4 files, including offline Chrome and the isolated zipapp."""
+"""Test the extracted 1.5 files, including offline Chrome and the isolated zipapp."""
 from pathlib import Path
 import sys
 ROOT=Path(__file__).resolve().parents[1]
@@ -32,7 +32,7 @@ def cli(work):
         q,data=item["question"],item["records"]
         draft=item["trial"]["draft"] if "trial" in item else None
         compare=item.get("compare")
-        expected=answer(q,data,draft=draft,compare=compare)
+        expected=answer(q,data or None,draft=draft,compare=compare)
         opts=["work","--json"]
         if draft is not None:
             r=item["trial"]
@@ -46,17 +46,17 @@ def cli(work):
             opts+=["--draft",json.dumps(draft)]
         elif compare:
             opts+=["--compare",compare]
-        content=q+"\n"+data
+        content=q+"\n"+data if data else q
         if i==2:
             opts.append(q)
             content=data
         completed=subprocess.run(base+opts,input=content.encode(),capture_output=True,cwd=work,timeout=30)
-        assert completed.returncode==(3 if i==5 else 0),(i,completed.stdout[:260],completed.stderr[:360])
+        assert completed.returncode==(3 if i in (5,12,13) else 0),(i,completed.stdout[:260],completed.stderr[:360])
         reply=json.loads(completed.stdout)
         assert reply==expected,(i,reply,expected)
         if i!=5:
-            assert verify(q,data,reply,draft=draft)
-        else:
+            assert verify(q,data or None,reply,draft=draft)
+        if i in (5,12,13):
             assert "value" not in reply
     classic=subprocess.run(base+["--demo","--lab","--json"],cwd=work,capture_output=True,timeout=30)
     assert classic.returncode==0,classic.stderr[:300]
@@ -94,7 +94,7 @@ def main():
     body=bundle()
     html=browser()
     if args.dist:
-        folder=ROOT/"zero-dist"/"1.4"
+        folder=ROOT/"zero-dist"/"1.5"
         check(folder,{"AX-ZERO.zip","AX-ZERO.html"})
         assert body==(folder/"AX-ZERO.zip").read_bytes()
         assert html==(folder/"AX-ZERO.html").read_bytes()
@@ -118,6 +118,7 @@ def main():
             old.emit("ZIP",body)
             old.emit("HTML",html)
         if args.capture:
+            old.emit("SCREENORDER",(work/"browser-order.png").read_bytes())
             for width in (390,1366):
                 old.emit("SCREEN"+str(width),(work/("browser-"+str(width)+".png")).read_bytes())
 

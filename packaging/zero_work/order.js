@@ -3,7 +3,7 @@
   function orderRead(input){
     const L=data.sequence;
     need(typeof input==="string"&&input.length<=2400,"input");
-    const text=clean(input.replace(/\s*[\r\n]+\s*/g,". ")).replace(/\s+/g," ");
+    const text=clean(input.trim().replace(/\s*[\r\n]+\s*/g,". ")).replace(/\s+/g," ");
     need(text.length>=1&&text.length<=800,"input");
     need(!pattern(L.bad,"").test(text),"scope");
     let body=text,roster=[];

@@ -51,3 +51,9 @@
 #wGroups strong{white-space:nowrap;color:var(--accent)}
 #wEvidence{overflow-wrap:anywhere}
 @media print{#wGroups{max-height:none!important;overflow:visible!important}}
+
+#workMain [hidden]{display:none!important}
+#wAmount.w-order,#wGroups,#wDetail,#wConditions,.w-rule span{overflow-wrap:anywhere;min-width:0}
+#wAmount.w-order{font-size:clamp(19px,2.1vw,28px);line-height:1.55;letter-spacing:-.035em}
+#wBody .w-sequence{font-weight:700;line-height:1.8;margin:.4em 0 .8em}
+#wDetail p{margin:.5em 0}

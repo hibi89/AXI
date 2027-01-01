@@ -114,10 +114,47 @@ async function main(){
     if(i===4)assert.match(await field("wConditions"),/모두 만족/);
     await dimensions(320);await dimensions(1366);
   }
+  const chosen="녹음 → 편집 → 검토 → 전달";
+  const orderFile=path.join(downloads,"order-checked.json");
+  for(const [i,want] of [chosen,"3가지가 가능합니다","모든 조건을 지킬 수 없어요"].entries()){
+    await page('document.getElementById("wExtra").children['+(i+5)+'].click()');
+    assert.equal(await field("wAmount"),want,"order "+i+" "+await field("wWhy"));
+    assert.equal(await field("wRecordTable","hidden"),true);
+    assert.equal(await field("wSave","hidden"),i!==0);
+    assert.equal(await field("wCopy","hidden"),i!==0);
+    if(!i){
+      assert.match(await field("wWhy"),/24개 전수/);
+      assert.match(await field("wEvidence"),/반례.*검토는 편집 바로 다음이야/);
+      await click("wSave");
+      await until(()=>fs.readdirSync(downloads).some(n=>n.endsWith(".json")&&n!=="AX-ZERO-work.json"),"order receipt");
+      const savedOrder=fs.readdirSync(downloads).find(n=>n.endsWith(".json")&&n!=="AX-ZERO-work.json");
+      assert.equal(JSON.parse(fs.readFileSync(path.join(downloads,savedOrder),"utf8")).result.value.join(" → "),chosen);
+      fs.copyFileSync(path.join(downloads,savedOrder),orderFile);
+    }
+    if(i===1)assert.match(await field("wEvidence"),/두 가지 예.*어느 쪽이 먼저/);
+    if(i===2)assert.match(await field("wEvidence"),/지킬 수 없는 조건.*처음이야/);
+    await page('document.getElementById("wPath").open=true');
+    for(const w of widths)await dimensions(w);
+    if(!i&&process.argv.includes("--capture")){
+      const shot=await command("Page.captureScreenshot",{format:"png",captureBeyondViewport:true});
+      fs.writeFileSync(path.join(dir,"browser-order.png"),Buffer.from(shot.data,"base64"));
+    }
+  }
+  await choose(orderFile,"#wUpload");
+  await until(()=>page('document.getElementById("wLoad").textContent.includes("대조")'),"order restore");
+  assert.equal(await field("wAmount"),chosen);
+  const broker=JSON.parse(fs.readFileSync(orderFile,"utf8"));
+  broker.result.audit.steps[0].clause=99;
+  const forged=path.join(downloads,"order-fake.json");
+  fs.writeFileSync(forged,JSON.stringify(broker),{flag:"wx"});
+  await choose(forged,"#wUpload");
+  await until(()=>page('document.getElementById("wLoad").textContent.includes("손상")'),"order rejection");
+  assert.equal(await field("wAmount"),chosen);
   await click("wClear");
   await page('document.getElementById("wQuestion").value="방문이 3회 이상인 사람은 누구야? 소라는 방문 2회, 분류 일반. 아라는 방문 4회, 분류 특별."');
   await click("wRun");
   assert.equal(await field("wAmount"),"아라");
+  assert.equal(await field("wRecordTable","hidden"),false);
   await page('document.getElementById("wQuestion").dispatchEvent(new Event("input"))');
   assert.equal(await field("wBody","hidden"),true);
   assert.equal(await field("wAmount"),"—");
@@ -166,7 +203,7 @@ async function main(){
   assert.deepEqual(contacts,[]);
   assert.deepEqual(exceptions,[]);
   console.log(JSON.stringify({widths:[320,390,768,1366],offline:true,networkRequests:contacts.length,
-    workExamples:11,workSaved:fs.statSync(workfile).size,workReject:true,oldMode:true,saved:fs.statSync(saved).size,reloaded:true,alteredRejected:true,retainedGood:true}));
+    workExamples:14,orderRestore:true,orderReject:true,orderAmbiguous:true,orderConflict:true,workSaved:fs.statSync(workfile).size,workReject:true,oldMode:true,saved:fs.statSync(saved).size,reloaded:true,alteredRejected:true,retainedGood:true}));
 }
 const guard=setTimeout(()=>{browser.kill();process.exit(2)},60000);
 main().catch(e=>{console.error(e.stack||e);process.exitCode=1}).finally(async()=>{
