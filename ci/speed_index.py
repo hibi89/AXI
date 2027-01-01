@@ -157,7 +157,7 @@ class Index:
         self.pool=pool
         self.router=None
         self.guard=None
-        if mode in ("guard","guard2","guardF"):
+        if mode in ("guard","guard2","guardF","safe6","safe7","safe8"):
             from speed_router import Guard
             self.guard=Guard(mode)
             mode="route"

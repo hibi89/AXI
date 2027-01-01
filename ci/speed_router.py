@@ -67,7 +67,13 @@ class Guard:
     def evict(self, keys, history):
         arm = "base"
         # Local reuse vetoes disruptive scan policies.
-        if len(history)>=5 and len(set(history[-5:]))==5:
+        width = {"safe6":6,"safe7":7,"safe8":8}.get(self.mode,5)
+        scanning = len(history)>=width and len(set(history[-width:]))==width
+        # Recover short, regular scans only with a repeated three-key suffix.
+        if width>5 and not scanning and len(history)>=8:
+            scanning = any(len(history)>=p+3 and history[-3:]==history[-p-3:-p]
+                           and len(set(history[-p:]))==p for p in range(5,width))
+        if scanning:
             if history[-1] in history[-25:-5]:
                 arm = "cycle"
             elif self.mode!="guard2":
