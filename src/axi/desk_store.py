@@ -90,7 +90,15 @@ class Workspace:
         require(j["response"],"완료된 검사가 없습니다.")
         return parse(j["response"])
 
-    def run(self,i,adapter=None):
+    def run(self,i,adapter=None,notify=lambda msg:None):
+        from .desk_kit import launch,MODEL
+        j=self.get(i)
+        if j["model"]==MODEL and adapter is None:
+            with launch(self.root.parent/"models",notify) as managed:
+                return self._run(i,managed)
+        return self._run(i,adapter)
+
+    def _run(self,i,adapter=None):
         j=self.get(i)
         require(j["status"]=="READY","이미 처리된 작업입니다.")
         # A process interruption leaves READY in the journal. Analysis has

@@ -4,6 +4,7 @@ import json,os,queue,sys,threading
 import tkinter as tk
 from tkinter import ttk,filedialog,messagebox
 from tkinter.scrolledtext import ScrolledText
+from .desk_kit import prepare,present,MODEL
 from .desk_store import Workspace,read,unpack,EDITION,TYPES
 
 NAMES=dict(zip(TYPES,("업무 검산","중복 정산","Python 수정","문서 교체","로컬 초안")))
@@ -78,6 +79,8 @@ class Desk:
         self.list.bind("<<ListboxSelect>>",self.pick)
         self.resume=self.button(nav,"대기 작업 이어서",self.run_pending)
         self.resume.pack(fill="x",pady=3)
+        self.kit=self.button(nav,"4B 모델 준비",self.prepare)
+        self.kit.pack(fill="x",pady=3)
         self.button(nav,"작업 폴더 열기",self.open_dir).pack(fill="x",pady=3)
         self.button(nav,"사용법 · 저장 위치",self.help).pack(fill="x",pady=3)
         self.label(left,"업무 맡기기",13,TEXT,True).pack(anchor="w")
@@ -112,7 +115,7 @@ class Desk:
         self.button(line,"삭제",self.forget).pack(side="right")
         line=self.line(self.options)
         self.label(line,"모델 선택",9,MUTE).pack(side="left")
-        self.model=ttk.Combobox(line,values=["","llama.cpp"],width=12)
+        self.model=ttk.Combobox(line,values=["",MODEL,"llama.cpp"],width=12)
         self.model.pack(side="left",fill="x",expand=True,padx=(8,2))
         self.label(line,"빈칸은 내장 검산",9,MUTE).pack(side="right")
         line=self.line(self.options)
@@ -164,6 +167,9 @@ class Desk:
         self.caseframe.pack_forget()
         if self.kind()=="repair":self.caseframe.pack(fill="x",before=self.options)
         self.tip.configure(text=TIPS[self.kind()])
+        if self.kind() not in ("work","draft"):self.model.set("")
+        if self.kind()=="draft" and not self.model.get() and present(self.store.root.parent/"models"):
+            self.model.set(MODEL)
         self.memory.current(0)
     def unlink(self):
         self.path=""
@@ -228,11 +234,33 @@ class Desk:
             self.store.forget(n)
             self.refresh()
             self.switch()
+    def prepare(self):
+        if self.busy:return
+        target=self.store.root.parent/"models"
+        if not present(target) and not messagebox.askokcancel("4B 모델 준비",
+            "GitHub의 llama.cpp b6500과 Hugging Face의 Qwen3-4B Q4_K_M을 이 PC에 내려받습니다.\n\n약 2.51 GB  ·  CPU 사용  ·  별도 API 결제 없음\n데이터 사용 요금이 적용될 수 있습니다. 작업 파일은 보내지 않습니다. 내려받은 뒤 지문을 확인합니다.\n\n"+str(target)):
+            return
+        self.busy=True
+        self.stop=False
+        self.submit.configure(state="disabled")
+        self.add.configure(state="disabled")
+        self.resume.configure(text="준비 중단")
+        self.kit.configure(state="disabled")
+        self.progress.configure(text="모델 확인 중")
+        def run():
+            try:
+                prepare(target,lambda s:self.events.put(("progress",s)),lambda:self.stop)
+                self.events.put(("prepared",None))
+            except Exception as e:self.events.put(("error",str(e)[:250]))
+            finally:self.events.put(("end",None))
+        threading.Thread(target=run,daemon=True).start()
     def start(self,now=True):
         if self.busy:return
         if self.path and unpack(read(self.path))!=val(self.data):
             raise ValueError("선택 이후 원본이 바뀌었습니다. 다시 열어 주세요.")
-        if self.model.get().strip() and not messagebox.askokcancel("로컬 모델 사용","이 PC의 모델 서버로 질문과 자료가 전달될 수 있습니다. 로컬 전용 서버인지 확인했나요?"):return
+        if self.model.get().strip()==MODEL and not present(self.store.root.parent/"models"):
+            raise ValueError("왼쪽 4B 모델 준비 버튼을 누른 뒤 다시 시작하세요.")
+        if self.model.get().strip() and self.model.get().strip()!=MODEL and not messagebox.askokcancel("로컬 모델 사용","이 PC의 모델 서버로 질문과 자료가 전달될 수 있습니다. 로컬 전용 서버인지 확인했나요?"):return
         i=self.store.enqueue(self.kind(),val(self.q),data="" if self.path else val(self.data),path=self.path,
             memory=self.chosen(),model=self.model.get(),tests=val(self.tests) if self.kind()=="repair" else "")
         self.refresh()
@@ -247,7 +275,7 @@ class Desk:
         if not items:
             self.progress.configure(text="대기 중인 업무가 없습니다.")
             return
-        if any(self.store.get(i)["model"] for i in items) and not messagebox.askokcancel("대기열","로컬 모델을 사용하는 작업이 있습니다. 이 PC의 서버에 전달할까요?"):return
+        if any(self.store.get(i)["model"] not in ("",MODEL) for i in items) and not messagebox.askokcancel("대기열","로컬 모델을 사용하는 작업이 있습니다. 이 PC의 서버에 전달할까요?"):return
         self.launch(items)
     def launch(self,items):
         self.busy=True
@@ -262,7 +290,7 @@ class Desk:
                 try:
                     for i in items:
                         if self.stop:break
-                        s.run(i)
+                        s.run(i,notify=lambda note:self.events.put(("progress",note)))
                         self.events.put(("done",i))
                 finally:s.close()
             except Exception as e:self.events.put(("error",str(e)[:220]))
@@ -275,8 +303,13 @@ class Desk:
                 if state=="done":
                     self.refresh()
                     self.display(i)
+                elif state=="progress":self.progress.configure(text=i)
                 elif state=="error":messagebox.showerror("처리 중단",i)
+                elif state=="prepared":
+                    if self.kind() in ("draft","work"):self.model.set(MODEL)
+                    messagebox.showinfo("준비 완료","모델 지문을 확인했습니다. 업무 검산 또는 로컬 초안에서 Qwen3-4B · AXI를 선택하세요.")
                 else:
+                    self.kit.configure(state="normal")
                     self.busy=False
                     self.submit.configure(state="normal")
                     self.add.configure(state="normal")
@@ -345,9 +378,12 @@ class Desk:
         if os.name=="nt":os.startfile(str(folder))
         else:messagebox.showinfo("저장 위치",str(folder))
     def help(self):
-        messagebox.showinfo("AXI 사용법","1. 업무 유형을 고르고 예시를 불러오거나 자료를 넣으세요.\n2. 검토를 시작한 뒤 오른쪽 작업 번호와 결과를 확인하세요.\n3. 변경은 사본 저장을 눌러야 기록됩니다. 원본은 그대로 둡니다.\n4. 경험을 승인한 뒤 다른 자료에서 목록의 경험을 선택하세요.\n\n모델은 선택 사항입니다. 설치된 로컬 Ollama 이름을 입력하거나 127.0.0.1 포트 18743의 Qwen3 llama.cpp를 선택하세요.\n\n기록에는 원문이 포함됩니다. 다른 사람에게 공유하지 마세요. 앱 종료 후 아래 폴더를 백업하거나 지우면 기록을 관리할 수 있습니다.\n\n"+str(self.store.root))
+        messagebox.showinfo("AXI 사용법","1. 업무 유형을 고르고 예시를 불러오거나 자료를 넣으세요.\n2. 검토를 시작한 뒤 오른쪽 작업 번호와 결과를 확인하세요.\n3. 변경은 사본 저장을 눌러야 기록됩니다. 원본은 그대로 둡니다.\n4. 경험을 승인한 뒤 다른 자료에서 목록의 경험을 선택하세요.\n\n모델은 선택 사항입니다. 4B 모델 준비를 선택하거나 설치된 로컬 Ollama 이름을 입력하거나 127.0.0.1 포트 18743의 Qwen3 llama.cpp를 선택하세요.\n\n기록에는 원문이 포함됩니다. 다른 사람에게 공유하지 마세요. 앱 종료 후 아래 폴더를 백업하거나 지우면 기록을 관리할 수 있습니다.\n\n"+str(self.store.root))
     def close(self):
-        if self.busy and not messagebox.askyesno("검토 중","창을 닫고 나중에 대기열에서 이어갈까요?"):return
+        if self.busy:
+            self.stop=True
+            self.progress.configure(text="현재 건 종료 후 닫아 주세요. 모델도 함께 종료합니다.")
+            return
         self.stop=True
         self.store.close()
         self.root.destroy()

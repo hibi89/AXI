@@ -63,7 +63,29 @@ def check(root):
         ui.close()
         return dict(case="desktop_ui",edition=EDITION,os=sys.platform,examples=tested,layout=layout,reused=275,restored=2)
 
+def local_check(base):
+    from .desk_kit import MODEL
+    with tempfile.TemporaryDirectory(dir=base) as temp:
+        db=Workspace(Path(temp))
+        try:
+            i=db.enqueue("work","도구가 있고 재료가 있으면 수업을 한다. 수업을 하지 않는다. 재료가 있다. 도구가 있나요?",model=MODEL)
+            r=db.run(i)
+            if r.get("info",{}).get("model")!="received" or r["info"].get("value")!="NO":raise RuntimeError(str(r)[:300])
+            j=db.enqueue("draft","다음 공지를 한국어 한 문장으로 요약해 줘.",data="전시는 호수관에서 열립니다. 금요일 오전에 엽니다.",model=MODEL)
+            d=db.run(j)
+            if d["status"]!="DRAFT" or d["calls"]!=1:raise RuntimeError(str(d)[:300])
+            return dict(case="kit_pass",os=sys.platform,verdict=r["info"]["value"],proposal=r["info"]["audit"]["proposal"],
+                        decision=r["info"]["audit"]["decision"],draft=d["summary"][:200],calls=r["calls"]+d["calls"])
+        finally:db.close()
+
 def start():
+    if len(sys.argv)==4 and sys.argv[1]=="--check-local":
+        try:result=local_check(Path(sys.argv[2]))
+        except Exception:
+            import traceback
+            result=dict(case="kit_error",error=traceback.format_exc()[-2100:])
+        with Path(sys.argv[3]).open("x",encoding="utf8") as f:json.dump(result,f)
+        return 0 if result["case"]=="kit_pass" else 1
     if sys.platform=="win32":
         import ctypes
         ctypes.windll.user32.SetProcessDPIAware()
