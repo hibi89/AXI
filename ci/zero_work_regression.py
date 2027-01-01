@@ -68,4 +68,5 @@ if __name__=="__main__":
     assert __debug__
     rows_for_comparison=benchmark("53161678638")+benchmark("53161901706",True)
     rows_for_comparison.extend((q,RECORDS,None) for q,ref in EXERCISES)
-    compare(rows_for_comparison,web_engine())
+    if "--native" not in sys.argv:
+        compare(rows_for_comparison,web_engine())

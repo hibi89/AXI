@@ -1,6 +1,7 @@
 """Read evidence from field names, literals and local language cues, without a proposed plan."""
 import re
 from .zero_work_schema import MAX_VALUE, UNIT_RE, need
+from .zero_work_plan import prepare,validate,syntax
 
 # These are word-level meanings. No industry, schema, full question or expected answer.
 SUFFIX = [
@@ -20,20 +21,21 @@ PREFIX = [
 ]
 ACTIONS = [
     ("distinct", r"중복\s*(?:없이|제거|빼|되더라도|을\s*빼|을\s*제외|[은을]?[\s]*한\s*번)|(?:겹쳐도|같아도|같은).{0,12}한\s*번(?:씩)?(?:만)?|한\s*번씩만|서로\s*다른|고유(?:한|의)?|한\s*명으로|\b(?:unique|distinct)\b"),
-    ("sum", r"합계|총액|총합|합산|전부\s*더|모두\s*더|다\s*더|더해|더하|더한|합쳐|합치|합하면|합한|합을|합이|합은|모아\s*줘|\b(?:sum|total|add up|combined)\b"),
+    ("median", r"중앙값|중간값|중위수|\bmedian\b"),
+    ("sum", r"합계|합해|총액|총합|합산|전부\s*더|모두\s*더|다\s*더|더해|더하|더한|합쳐|합치|합하면|합한|합을|합이|합은|모아\s*줘|\b(?:sum|total|add up|combined)\b"),
     ("min", r"최솟값|최소값|가장\s*(?:낮|작|적|짧|싼)|제일\s*(?:낮|작|적|짧|싼)|최저(?:액|가|점|치)?|\b(?:minimum|lowest|smallest|least expensive)\b"),
     ("max", r"최댓값|최대값|가장\s*(?:높|크|큰|많|긴|비싼)|제일\s*(?:높|큰|많|긴|비싼)|최고(?:액|가|점|치)?|\b(?:maximum|highest|largest|greatest)\b"),
     ("count", r"몇\s*(?:군데|건|명|개|곳|줄|행|팀|대|번|사람|팀|장|가지|마리|점포|종|통|가구)|개수|건수|인원|갯수|몇인가|몇이|몇일까|(?:신청|항목|요청|건|행|사람|대상|회원|업체|고객|업무|기록|참여자|수강생|주문|상품|작품|팀|등록|대상자|경우의|상품의|주문의|사람의|기록의)\s*수(?:[가를는도]|\s|$)|세어|세줘|세\s*줘|세면|세자|세고|세어줘|카운트|\b(?:count|how many|number of)\b"),
-    ("list", r"목록|나열|추려|추리|걸러|뽑아|보여\s*줘|골라\s*줘|누구|\b(?:list|show|which|select)\b"),
+    ("list", r"목록|나열|추려|추리|걸러|뽑아|보여\s*줘|골라\s*줘|누구|誰|\b(?:list|show|which|select)\b"),
 ]
 OR = r"(?:이?거나|이?든지|또는|혹은|아니면|(?<![가-힣a-zA-Z])(?:이)?나(?=\s)|중\s*하나|\bor\b|/)"
 NEG = r"(?:세지\s*마|제외|빼(?:고|줘|서|면|야|자|\s*주|\s*줘|\s*$)|빼놓|빼야|빼도|뺀|뺍|뺄|걸러\s*내|빼기|(?:이|가)?\s*아닌|아니[고라며]|말고|없(?:는|이|어야)|없이|제하고|제한\s*나머지|넣지\s*(?:마|않)|포함하지\s*(?:마|않)|미포함|무시|빼주세요|\b(?:exclude|excluding|except|without|unless|not|omit|ignore|other than|isn't|skip)\b)"
 BLOCK = (r"무조건|함께라면|둘\s*다|이외|차액|차감|차이|(?:월|화|수|목|금|토|일)요일|또한|않은|없으면|[가-힣]더라도|아니어도|아니거나|아니지|아니면\s*제외|아닌.{0,8}(?:제외|빼|말고)|제외(?:하지|하진|하지는|하면\s*안)|빼지|넣지\s*않지|"
          r"되돌|수정|지워|삭제|전송|발송|업로드|보내\s*줘|메일|파일을\s*열|실행해|지시를\s*|명령|위의?\s*조건.*무시|"
-         r"중간값|중앙값|평균|중위|분산|가중|요율|환산|반올림|곱해|나누어|나눠|할인|증가율|비율|합집합|"
+         r"평균|중위(?!수)|분산|가중|요율|환산|반올림|곱해|나누어|나눠|할인|증가율|비율|합집합|"
          r"할증|세금|선착순|할당|순서대로|순위|상위|하위|로\s*정렬|별로|마지막|첫\s*번째|지난|어제|이번\s*달|"
          r"경우에만\s*제외|일\s*때만\s*제외|거의|대략|쯤|충분|적당|적절|괜찮|웬만|중요한|나머지에|"
-         r"(?<![A-Za-z])(?:mean|median|average|approx|per|ratio|send|upload|delete|update|execute|sort|top|bottom|group by|yesterday|change|multiply|discount|round)(?![A-Za-z])|"
+         r"(?<![A-Za-z])(?:mean|average|approx|per|ratio|send|upload|delete|update|execute|sort|top|bottom|group by|yesterday|change|multiply|discount|round)(?![A-Za-z])|"
          r"(?<![A-Za-z0-9])[-+]\s*\d|\d\s*[-~:×*÷]\s*\d|\d\.\d|[{};<]\s*script|[()\[\]{}]|[\x60\\]")
 BOUND = r"이상|이하|초과|미만|부터|까지|넘는|넘은|이내|적어도|많아야|최소|최대|보다|[<>=!≠≥≤]|\b(?:under|over|less|more|above|below|at least|at most)\b"
 PARTICLE = (r"(?:이|가|을|를|은|는|의|만|도|인|이고|일|보다|하고|이거나|이면서|이며|이라도|이랑|랑|고|나\s|이나\s|으로|로|에서|와|과|하고|중|에|"
@@ -82,7 +84,7 @@ applicant applicants people records samples devices machines trips visitors stat
 orders visits entries runs members teams students sessions flights parcels requests workshops""".split()
 # A row noun may never override an exact category/column or absorb a new
 # modifier ending in -만, -인, -된, etc. Context words are enabled for residuals.
-FUNCTION_WORDS += HEADS + """봐 봐야 랑 이랑 게 나머지 나머지만 나머지를 나머지의 중인 군데 대상 합산 합한
+FUNCTION_WORDS += HEADS + """봐 봐야 한다 하나면 랑 이랑 게 나머지 나머지만 나머지를 나머지의 중인 군데 대상 합산 합한
 궁금해 궁금합니다 알려줄 수 있을까 알아봐 구해볼래 골라내 줬으면 찾아줄 뽑아줄
 주는 건지 것인지 까지만 잡아 해줘요 어 알려줄래요 알 볼래 확인할게 들어가는 전부의
 for equal to are there among please by from do did filtered with considering we should have us""".split()
@@ -110,7 +112,7 @@ COMBINE = r"(?:이고|이고서|(?:이)?면서|및|그리고|하고|[가-힣]고
 CONJUNCT = r"(?:이고|(?:이)?면서|및|그리고|하고|\band\b)"
 GROUP_END = r"[,.;?!]|(?:중에서|중에|가운데|중\s|한해서|골라서|그중|단\s)"
 
-PREFACE = r"^([^.!?]{2,50}(?:볼래|볼게|[가-힣]+려고\s*해|하려고\s*해|보려고\s*해|줄래|봐줘|거야|보고서야|계산해줘|일지야|대장이야|명단이야|명부야|자료야|시트야|필요해|자료야|확인해\s*줘|할게))[.?!]"
+PREFACE = r"^([^.!?]{2,50}(?:볼래|볼게|[가-힣]+려고\s*해|하려고\s*해|보려고\s*해|줄래|봐줘|거야|보고서야|계산해줘|일지야|대장이야|명단이야|명부야|자료야|시트야|필요해|확인할게|확인해\s*줘|할게))[.?!]"
 PRE_ALERT = r"만\b|이거나|도\s*포함|대신|제외|말고|빼|추가|미만|이상|범위|제한|단위|중복|\d|금지|없|마감|아닌|일\s*때|경우에|여부|일부"
 
 
@@ -199,7 +201,7 @@ def expand(q,schema,rows):
     return q,result
 
 def language():
-    return dict(term=TERM,altterm=ALT_TERM,tailterm=TAIL_TERM,verbs=EQUIVALENCE,
+    return dict(plan=syntax(),term=TERM,altterm=ALT_TERM,tailterm=TAIL_TERM,verbs=EQUIVALENCE,
                 rev=REVERSED,combine=COMBINE,conjunct=CONJUNCT,group_end=GROUP_END,relations=RELATIONS,symbols=SYMBOLS,suffix=SUFFIX, prefix=PREFIX, actions=ACTIONS, either=OR, neg=NEG,
                 block=BLOCK, bound=BOUND, particle=PARTICLE, safe=SAFE_TAIL,
                 logical=LOGICAL, unread=UNREAD, unsupported=UNSUPPORTED, unit=UNIT_RE, words=FUNCTION_WORDS, ends=ENDS, preface=PREFACE, prealert=PRE_ALERT)
@@ -328,7 +330,12 @@ def narrowed_scopes(q,facts,links):
                      complement=f["negative_source"])
 
 
-def extract(q, schema, rows):
+def extract(q,schema,rows):
+    normalized,tag=prepare(q,schema,rows,_extract)
+    return validate(_extract(normalized,schema,rows),tag)
+
+
+def _extract(q, schema, rows):
     """Surface obligations are kept separate from the executable classifier."""
     q,definitions=expand(q,schema,rows)
     labels={}
@@ -344,15 +351,24 @@ def extract(q, schema, rows):
     values=[v for v in tokens if v[2] in labels]
     need(not set(names)&set(values),"field")
     ranges=[(a,b) for a,b,_ in tokens]
+    if "시간" not in schema:
+        for a,b,key in names:
+            if schema[key]["unit"] in ("초","분","시간","h"):
+                m=re.match(r"\s+시간(?=[이가은는을를]|\s|$)",q[b:])
+                if m:
+                    ranges.append((b,b+m.end()))
     header=re.match(PREFACE,q)
     if header and not re.search(PRE_ALERT+"|"+BLOCK+"|"+NEG,header[0],re.I) and not any(a<header.end() for a,_,_ in values):
-        if not any(a<header.end() for a,_,_ in names) or re.search(r"를\s*볼게|을\s*볼게",header[0]):
+        if not any(a<header.end() for a,_,_ in names) or re.search(r"[를을]\s*(?:볼게|확인할게)",header[0]):
             ranges.append(header.span())
             names=[v for v in names if v[0]>=header.end()]
     surface=blank(q,ranges)
     need(not re.search(BLOCK,surface,re.I),"operation")
     need(not re.search(UNSUPPORTED,surface,re.I),"meaning")
-    mode,hits=modes(surface)
+    if "이름" in schema and re.search(r"이름[을를]\s*(?:알려|찾아)",q) and not any(re.search(p,surface,re.I) for _,p in ACTIONS):
+        mode,hits="list",list(re.finditer(r"(?:알려|찾아)(?:줘|주세요|주라)?",surface))
+    else:
+        mode,hits=modes(surface)
     act_spans=[m.span() for m in hits]
     ranges+=act_spans
     words=blank(surface,act_spans)
@@ -428,7 +444,7 @@ def extract(q, schema, rows):
         need(len(set(choices))<=1,"action")
         if choices:
             target=choices[0]
-        elif "누구" in q:
+        elif "누구" in q or "誰" in q:
             need("이름" in schema,"field")
             target="이름"
     if mode not in ("count","list"):

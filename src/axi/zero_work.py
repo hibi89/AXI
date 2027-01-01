@@ -8,8 +8,8 @@ from .zero_work_model import proposal_prompt,resolve
 from .zero_work_read import extract
 from .zero_work_schema import inputs,normalize,table,profile,need,hold,Hold,equal
 
-VERSION = "AX ZERO 1.3"
-TITLES = {"sum":"합계","count":"해당 건수","distinct":"중복을 뺀 개수","min":"최솟값","max":"최댓값","list":"대상 행 번호"}
+VERSION = "AX ZERO 1.4"
+TITLES = {"median":"중앙값","sum":"합계","count":"해당 건수","distinct":"중복을 뺀 개수","min":"최솟값","max":"최댓값","list":"대상 행 번호"}
 OPS = {"eq":"=", "ne":"≠", "ge":"≥", "gt":">", "lt":"<", "le":"≤"}
 LINKS = {"all":"필수","any":"하나 이상","exclude":"제외"}
 
@@ -87,6 +87,7 @@ def proposal_from_text(question,records):
     q,raw=inputs(question,records)
     schema,rows=normalize(raw)
     terms=extract(q,schema,rows)
+    need("plan" not in terms,"candidate")
     out=dict(mode=terms["mode"],target=terms["target"],all=[],any=[],exclude=[])
     symbols=dict(eq="=",ne="!=",ge=">=",gt=">",le="<=",lt="<")
     for item in terms["facts"]:
@@ -129,16 +130,25 @@ def explain(result):
     g=result["guide"]
     audit=result["audit"]
     value=result["value"]
-    text=", ".join(map(str,value)) if type(value) is list else f"{value:,}"
-    unit=result["schema"].get(g["target"],{}).get("unit","") if g["mode"] in ("sum","max","min") else ""
+    if type(value) is dict:
+        text=", ".join(f"{k} {v:,}" for k,v in value.items())
+    else:
+        text=", ".join(map(str,value)) if type(value) is list else f"{value:,}"
+    unit=result["schema"].get(g["target"],{}).get("unit","") if g["mode"] in ("sum","max","min","median") else ""
     out=[(g["target"]+" "+("목록" if g["mode"]=="list" and g["target"] else TITLES[g["mode"]])).strip()+" · "+(text or "없음")+unit,
          f"전체 {result['rows']}행 중 {len(result['selected'])}행 선택",
          "행 번호 · "+(", ".join(map(str,result["selected"])) or "없음"),"","원문에서 확인한 조건"]
+    if "plan" in g:
+        out.append("  묶음 처리 · "+g["plan"]["source"])
+    if any(f.get("complement") for f in g["facts"]):
+        out.append("  두 조건을 모두 만족할 때만 제외합니다. 아래는 포함할 조건입니다.")
     for d in g["definitions"]:
         out.append("  "+d["term"]+" · "+d["meaning"])
     for r in g["facts"]:
         out.append("  "+LINKS[r["group"]]+" · "+r["field"]+" "+OPS[r["op"]]+" "+str(r["value"])+"  ←  "+r["source"]+" "+r.get("negative_source",""))
     out+=["",f"가상 기록 {audit['checks']}개 검산 · 분류 규칙 {audit['refinements']}회 보완"]
+    if audit["batch_checks"]:
+        out.append(f"묶음 계산 {audit['batch_checks']}종 교차 검산")
     if audit["counterexample"]:
         x=audit["counterexample"]
         out.append("이전 해석이 틀리는 예 · "+json.dumps(x.get("row",x.get("rows")),ensure_ascii=False))

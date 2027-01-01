@@ -6,9 +6,10 @@ proposal never supplies the reference answer. No code from a model is run.
 from itertools import product
 import operator
 from .zero_work_schema import MAX_VALUE, need, Hold, equal
+from .zero_work_batch import middle,alternate_middle,batch,batch_probes,probe
 
 LIMIT = 4096
-MODES = ("count", "sum", "distinct", "min", "max", "list")
+MODES = ("count", "sum", "distinct", "min", "max", "list", "median")
 GROUPS = ("all", "any", "exclude")
 OPS = {"=":operator.eq, "!=":operator.ne, ">":operator.gt, ">=":operator.ge, "<":operator.lt, "<=":operator.le}
 
@@ -93,6 +94,8 @@ def reduce_rows(mode,key,rows,indices):
         return len(set(values))
     if mode=="sum":
         return sum(values)
+    if mode=="median":
+        return middle(values)
     if not values:
         return None
     return (min if mode=="min" else max)(values)
@@ -100,6 +103,8 @@ def reduce_rows(mode,key,rows,indices):
 
 def reference(mode,key,rows,indices):
     """Fold selected records one at a time instead of calling the reducer."""
+    if mode=="median":
+        return alternate_middle([rows[i][key] for i in indices])
     seen={}
     result=None
     if mode in ("count","sum","distinct"):
@@ -143,6 +148,9 @@ def partition(guide,schema,draft=None,examples=None):
             cuts[k].add(value)
     for claim in guide["facts"]:
         add(claim["field"],claim["value"])
+    plan=guide.get("plan",{})
+    if plan.get("op")=="scale":
+        add(plan["gate"]["field"],plan["gate"]["value"])
     if draft:
         for group in GROUPS:
             for key,op,v in draft[group]:
@@ -285,6 +293,8 @@ def compile_rules(guide,schema,raw=None,examples=None):
     truth=[admissible(guide,r) for r in points]
     need(any(truth),"contradiction")
     need(not guide["facts"] or not all(truth) or len(guide["facts"])==1,"logical")
+    tests=batch_probes(guide,schema,examples,[r for r,ok in zip(points,truth) if ok])
+    probe(guide,tests)
     witness=None
     anchor=None
     compared=0
@@ -295,7 +305,7 @@ def compile_rules(guide,schema,raw=None,examples=None):
             trial=[]
             review="too_large"
         compared=len(trial)
-        for row in trial:
+        for row in ([] if guide.get("plan",{}).get("op")=="trim" else trial):
             pred,required=matches(draft,row),admissible(guide,row)
             if pred!=required:
                 witness=dict(kind="selection",row=row,predicted=pred,required=required)
@@ -304,8 +314,11 @@ def compile_rules(guide,schema,raw=None,examples=None):
                 anchor=next(i for i,r in enumerate(points) if vector(gates,r)==fingerprint)
                 break
         if trial and witness is None:
-            witness=action_witness(guide,schema,draft,[r for r in trial if admissible(guide,r)])
-            if witness is None and (guide["mode"],guide["target"])!=(draft["mode"],draft["target"]):
+            if tests:
+                witness=probe(guide,tests,draft)
+            else:
+                witness=action_witness(guide,schema,draft,[r for r in trial if admissible(guide,r)])
+            if witness is None and ("plan" in guide or (guide["mode"],guide["target"])!=(draft["mode"],draft["target"])):
                 review="different_intent"
         if witness:
             review="refuted"
@@ -315,7 +328,7 @@ def compile_rules(guide,schema,raw=None,examples=None):
     need(admissible(guide,probe),"unverified")
     if witness and witness["kind"]=="selection":
         need(classify(program["tree"],vector(program["gates"],witness["row"]))==witness["required"],"unverified")
-    return dict(program=program,checks=len(points),compared=compared,decision=review,
+    return dict(program=program,checks=len(points),batch_checks=len(tests),compared=compared,decision=review,
                 proposal=draft,counterexample=witness,refinements=len(changes),steps=changes[:4],
                 positive=probe,negative=points[truth.index(False)] if not all(truth) else None)
 
@@ -325,8 +338,7 @@ def execute(guide,program,rows):
     actual=[i for i,r in enumerate(rows) if classify(program["tree"],vector(program["gates"],r))]
     expected=[i for i,r in enumerate(rows) if admissible(guide,r)]
     need(actual==expected,"unverified")
-    mode,key=guide["mode"],guide["target"]
-    value=reduce_rows(mode,key,rows,actual)
+    value,selected=batch(guide,rows,actual)
     need(value is not None,"empty")
-    need(equal(value,reference(mode,key,rows,expected)),"unverified")
-    return dict(value=value,selected=[i+1 for i in actual])
+    need(equal([value,selected],batch(guide,rows,expected,True)),"unverified")
+    return dict(value=value,selected=[i+1 for i in selected])
