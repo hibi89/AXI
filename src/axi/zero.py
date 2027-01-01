@@ -21,6 +21,8 @@ EXAMPLES = (
 REASONS = {
     "count_range":"용량와 간격, 주기는 양의 정수여야 합니다. 값은 1조까지 지원합니다.",
     "count_refund":"회복량이 시작 비용보다 작은 경우만 유한한 반복 횟수를 계산할 수 있어요.",
+    "formula_count":"비교할 수식은 6개까지 지원합니다.",
+    "choose_one_model":"수식 직접 입력, 모델 수식 생성, 수치 예측 중 실행 옵션을 확인하세요.",
     "vary":"각 줄에 재료 순서대로 수량을 쉼표로 구분하세요. 한 번에 최대 32줄을 지원합니다.",
     "length":"문장을 1~1,600자로 입력해 주세요.",
     "characters":"음수나 지원하지 않는 기호가 있습니다. 정수와 재료 이름을 확인해 주세요.",
@@ -108,6 +110,8 @@ def answer(question, proposals=(), model=None, *, formulas=(), lab=False, challe
     try:
         plan,stock,units=parse_question(question)
         variations=parse_series(plan,vary)
+        need(type(formulas) in (list,tuple) and len(formulas)<=6,"formula_count")
+        need(challenge_model is None or not formulas and model is None,"choose_one_model")
         need(type(proposals) in (tuple,list) and len(proposals)<=8 and
              all(natural(v,8*MAX_UNITS) for v in proposals),"proposal")
     except Hold as exc:
@@ -139,7 +143,6 @@ def answer(question, proposals=(), model=None, *, formulas=(), lab=False, challe
     if formulas or lab or variations or challenge_model is not None:
         from .zero_lab import model_formulas, run_lab
         if challenge_model is not None:
-            need(not formulas and model is None,"choose_one_model")
             formulas,states=model_formulas(question,plan,challenge_model)
             solved["audit"]["challenges"]=states
         solved["lab"]=run_lab(plan,stock,formulas)
@@ -148,6 +151,22 @@ def answer(question, proposals=(), model=None, *, formulas=(), lab=False, challe
         if variations:
             solved["variations"]=check_series(plan,solved["lab"],variations)
     return solved
+
+
+def verify_series(plan,result):
+    if "variations" not in result:
+        return True
+    series=result["variations"]
+    if type(series) is not list or not 1<=len(series)<=32:
+        return False
+    check=verify_count if isinstance(plan,CountPlan) else verify
+    for row in series:
+        if type(row) is not dict or type(row.get("inputs")) is not list:
+            return False
+        raw=row["inputs"]
+        if len(raw)!=len(plan.names) or not check(plan,dict(zip(plan.names,raw)),row):
+            return False
+    return True
 
 
 def verify_answer(question, result):
@@ -159,6 +178,7 @@ def verify_answer(question, result):
                  result.get("version")==1 and type(result["version"]) is int and "units" not in result) and
                 json.dumps(result["contract"],sort_keys=True)==json.dumps(plan.describe(),sort_keys=True)
                 and json.dumps(result["stock"],sort_keys=True)==json.dumps(stock,sort_keys=True)
+                and verify_series(plan,result)
                 and (verify_count(plan,stock,result) if isinstance(plan,CountPlan) else verify(plan,stock,result)))
     except (KeyError,Hold,ValueError,TypeError,RecursionError):
         return False

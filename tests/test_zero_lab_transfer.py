@@ -1,5 +1,6 @@
 """Transfer learned structure, without persisting or approving a plan."""
 import unittest
+from axi.zero import verify_answer
 from unittest.mock import Mock
 from axi.zero import EXAMPLES,answer,explain,parse_question,check_series
 from axi.zero_counts import EXAMPLES as COUNTS
@@ -17,6 +18,17 @@ class Transfer(unittest.TestCase):
                 self.assertEqual([x["value"] for x in result["variations"]],expected)
                 self.assertTrue(all(x["method"]==method for x in result["variations"]))
                 self.assertIn("수량만",explain(result))
+
+    def test_reverify_batch(self):
+        for q,rows in ((EXAMPLES[0],["5,4","6,6"]),(COUNTS[4],["20,5,1","22,7,2"])):
+            r=answer(q,vary=rows)
+            self.assertTrue(verify_answer(q,r))
+            r["variations"][1]["value"]+=1
+            self.assertFalse(verify_answer(q,r))
+        local=Mock()
+        self.assertEqual(answer(EXAMPLES[0],model=local,challenge_model=local)["status"],"HOLD")
+        self.assertEqual(answer(EXAMPLES[0],formulas=["1"]*7,model=local)["status"],"HOLD")
+        local.generate.assert_not_called()
 
     def test_bad_batch(self):
         model=Mock()
