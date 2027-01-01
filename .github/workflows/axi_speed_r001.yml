@@ -1,4 +1,4 @@
-name: AXI speed R062G
+name: AXI speed R062H
 on:
   push:
     branches: [research/axi-speed]
@@ -21,7 +21,7 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.11'
-      - name: Cross-grade the first model-written requests, unchanged and changed meanings separated
-        run: python -I -B -X utf8 ci/grade_r062.py reports/53168593768/linux.jsonl --words reports/53168229615/linux.jsonl --labels ci/meaning_r062.json
-      - name: Compare final and model-free results against both embedded browser paths
-        run: python -I -B -X utf8 ci/embedded_r062.py reports/53168593768/linux.jsonl reports/53168229615/linux.jsonl
+      - name: Independently grade all twenty-four record jobs including unimplemented work
+        run: python -I -B -X utf8 ci/grade_r062.py reports/53168552662/linux.jsonl
+      - name: Test each bundle in the frozen browser against the full Python receipt
+        run: python -I -B -X utf8 ci/embedded_r062.py reports/53168552662/linux.jsonl
