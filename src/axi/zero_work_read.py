@@ -26,7 +26,7 @@ ACTIONS = [
     ("sum", r"합계|합해|총인원|총인수|총시간|총량|총비용|총액|총합|합산|전부\s*더|모두\s*더|다\s*더|더해|더하|더한|합쳐|합치|합하면|합한|합을|합이|합은|모아\s*줘|\b(?:sum|total|add up|combined)\b"),
     ("min", r"최솟값|최소값|가장\s*(?:낮|작|적|짧|싼)|제일\s*(?:낮|작|적|짧|싼)|최저(?:액|가|점|치)?|\b(?:minimum|lowest|smallest|least expensive)\b"),
     ("max", r"최댓값|최대값|가장\s*(?:높|크|큰|많|긴|비싼)|제일\s*(?:높|큰|많|긴|비싼)|최고(?:액|가|점|치)?|\b(?:maximum|highest|largest|greatest)\b"),
-    ("count", r"몇\s*(?:군데|건|명|개|곳|줄|행|팀|대|번|사람|팀|장|가지|마리|점포|종|통|가구)|개수|건수|(?<!총)인원|갯수|몇인가|몇이|몇일까|(?:신청|항목|요청|건|행|사람|대상|회원|업체|고객|업무|기록|참여자|수강생|주문|상품|작품|팀|등록|대상자|경우의|상품의|주문의|사람의|기록의)\s*수(?:[가를는도]|\s|$)|세어|세줘|세\s*줘|세면|세자|세고|세어줘|카운트|\b(?:count|how many|number of)\b"),
+    ("count", r"몇\s*(?:군데|건|명|개|곳|줄|행|팀|대|번|사람|팀|장|가지|마리|점포|종|통|가구|점(?=이|입|인|\s|$))|개수|건수|(?<!총)인원|갯수|몇인가|몇이|몇일까|(?:신청|항목|요청|건|행|사람|대상|회원|업체|고객|업무|기록|참여자|수강생|주문|상품|작품|팀|등록|대상자|경우의|상품의|주문의|사람의|기록의)\s*수(?:[가를는도]|\s|$)|세어|세줘|세\s*줘|세면|세자|세고|세어줘|카운트|\b(?:count|how many|number of)\b"),
     ("list", r"목록|나열|추려|추리|걸러|뽑아|보여\s*줘|골라\s*줘|누구|誰|\b(?:list|show|which|select)\b"),
 ]
 OR = r"(?:이?거나|이?든지|또는|혹은|아니면|(?<![가-힣a-zA-Z])(?:이)?나(?=\s)|중\s*하나|\bor\b|/)"
@@ -89,7 +89,7 @@ FUNCTION_WORDS += HEADS + """봐 봐야 한다 하나면 랑 이랑 중에서 �
 이어야 여야 이어야만 이어야하며 하며 하면서 한다면 그러면 해야 합니다 있는지 알겠어 센 세면 간단하게 명시된
 해당하는지 부분만 부탁드려요 적용해 대상의 합니다 필요합니다 주시겠어요 부탁드릴게요 찾아주시겠어요
 사례만 낱개 도표 데이터에서의 내에서 집계한 계산한 총인원 세어봐 말해줘
-동물 식물 수목 종류 꽃 난초 과일 도서 학생 직원 직원들 연주자 물품 자산 목재 자원 사물함 고객 이름들
+천 원단 자재 포장지 용지 재고품 동물 식물 수목 종류 꽃 난초 과일 도서 학생 직원 직원들 연주자 물품 자산 목재 자원 사물함 고객 이름들
 please identify provide can could give tell shown of here about across sample report data whose along have has after the 게 나머지 나머지만 나머지를 나머지의 중인 군데 대상 합산 합한
 궁금해 궁금합니다 알려줄 수 있을까 알아봐 구해볼래 골라내 줬으면 찾아줄 뽑아줄
 주는 건지 것인지 까지만 잡아 해줘요 어 알려줄래요 알 볼래 확인할게 들어가는 전부의
@@ -97,10 +97,10 @@ for equal to are there among please by from do did filtered with considering we 
 KNOWN = set(FUNCTION_WORDS)
 # Local definitions are used once, never learned as permanent meanings.
 ALT_TERM = (r"^(?:여기서(?:는)?\s+|이번에는\s+|이\s*표에서(?:는)?\s+)?[‘'\x22]?([가-힣A-Za-z]{2,14})[’'\x22]?(?:을|를|은|는)\s+"
-            r"([^.!?\n]{2,100}?)(?:인\s*|하는\s*|한\s*)?(?:경우|사람|건|행|기록|항목|대상)"
+            r"([^.!?\n]{2,100}?)(?:인\s*|하는\s*|한\s*)?(?:경우|사람|건|행|기록|항목|대상|작품|상품|대상자|주문|자료|제품)"
             r"(?:로|으로|를|을)\s*(?:정의해|정의할게|볼게|부를게|정할게|할게|정의하자)\.\s*")
 TAIL_TERM = (r"^(?:여기서(?:는)?\s+|이번에는\s+|이\s*표에서(?:는)?\s+)?([^.!?\n]{2,100}?)(?:인\s*|하는\s*|한\s*)?"
-             r"(?:경우|사람|건|행|기록|항목|대상)(?:을|를)\s+[‘'\x22]?([가-힣A-Za-z]{2,14}?)[’'\x22]?"
+             r"(?:경우|사람|건|행|기록|항목|대상|작품|상품|대상자|주문|자료|제품)(?:을|를)\s+[‘'\x22]?([가-힣A-Za-z]{2,14}?)[’'\x22]?"
              r"(?:이라고|라고|으로|로)\s*(?:할게|부를게|정할게|하자|부르자|정의해)\.\s*")
 # Only isolated, affirmative status verbs next to an actual field. If two
 # column values share the meaning, no unique value is inferred.
@@ -182,7 +182,7 @@ def relations(q,schema,names):
 
 # Explicit, local definitions. The caller supplies the term's meaning in prose.
 TERM = (r"^(?:여기서\s+|이번에는\s+|이\s*표에서\s+)?[‘'\"]?([가-힣A-Za-z]{2,14})[’'\"]?(?:은|는|이란|란)\s+"
-        r"([^.!?\n]{2,100}?)(?:인\s*|하는\s*|한\s*)?(?:경우|사람|건|행|기록|항목|대상)"
+        r"([^.!?\n]{2,100}?)(?:인\s*|하는\s*|한\s*)?(?:경우|사람|건|행|기록|항목|대상|작품|상품|대상자|주문|자료|제품)"
         r"(?:이야|을\s*말해|를\s*말해|을\s*뜻해|를\s*뜻해|입니다|이다|이야|으로\s*할게|로\s*볼게|야)\.\s*")
 
 
@@ -327,6 +327,8 @@ def narrowed_scopes(q,facts,links):
             continue
         gap=q[facts[j-1]["b"]:f["a"]]
         if re.search(GROUP_END,gap) or not re.search(CONJUNCT,gap,re.I):
+            continue
+        if f["negative_source"]=="배제" and j-1 in links and not f["field"] in {facts[i]["field"] for i in links}:
             continue
         # If the former sentence selected a subset, it must say so. A loose
         # interpretation here could silently apply NOT only to the last test.

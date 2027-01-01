@@ -8,7 +8,7 @@ from .zero_work_model import proposal_prompt,resolve
 from .zero_work_read import extract
 from .zero_work_schema import inputs,normalize,table,profile,need,hold,Hold,equal
 
-VERSION = "AX ZERO 1.4"
+VERSION = "AX ZERO 1.5"
 TITLES = {"median":"중앙값","sum":"합계","count":"해당 건수","distinct":"중복을 뺀 개수","min":"최솟값","max":"최댓값","list":"대상 행 번호"}
 OPS = {"eq":"=", "ne":"≠", "ge":"≥", "gt":">", "lt":"<", "le":"≤"}
 LINKS = {"all":"필수","any":"하나 이상","exclude":"제외"}
@@ -95,8 +95,20 @@ def proposal_from_text(question,records):
     return out
 
 
+def looks_like_table(text):
+    lines=text.splitlines()
+    return len(lines)>2 and (any(sum(s in line for line in lines)>1 for s in ("\t","|",",")) or any(line.strip()[:1].isdigit() for line in lines[1:]))
+
+
 def answer(question, records=None, *, model=None, draft=None, compare=None):
     try:
+        from .zero_order_read import is_sequence
+        if records is None and is_sequence(question) and not looks_like_table(question):
+            from .zero_order import answer_order
+            if compare is not None:
+                need(draft is None and model is None and type(compare) is str,"candidate")
+                draft={"order":[w.strip() for w in compare.replace("→",",").split(",")]}
+            return answer_order(question,draft=draft,model=model)
         if compare is not None:
             need(model is None and draft is None,"candidate")
             _,raw=inputs(question,records)
@@ -109,6 +121,9 @@ def answer(question, records=None, *, model=None, draft=None, compare=None):
 def verify(question, records, result, *, draft=None):
     """Recompute from original data, not the submitted tree. No model requests."""
     try:
+        if type(result) is dict and result.get("kind")=="order" and records is None:
+            from .zero_order import verify_order
+            return verify_order(question,result,draft=draft)
         if type(result) is not dict or result.get("status")!="SOLVED":
             return False
         given=result["audit"]["proposal"] if draft is None else draft
@@ -125,6 +140,9 @@ def verify(question, records, result, *, draft=None):
 
 
 def explain(result):
+    if result.get("kind")=="order":
+        from .zero_order import explain_order
+        return explain_order(result)
     if result["status"]=="HOLD":
         return "판단 보류 · "+result["message"]
     g=result["guide"]
@@ -138,6 +156,8 @@ def explain(result):
     out=[(g["target"]+" "+("목록" if g["mode"]=="list" and g["target"] else TITLES[g["mode"]])).strip()+" · "+(text or "없음")+unit,
          f"전체 {result['rows']}행 중 {len(result['selected'])}행 선택",
          "행 번호 · "+(", ".join(map(str,result["selected"])) or "없음"),"","원문에서 확인한 조건"]
+    if "reworded" in g:
+        out.append("표기 정리 · "+g["reworded"])
     if "plan" in g:
         out.append("  묶음 처리 · "+g["plan"]["source"])
     if any(f.get("complement") for f in g["facts"]):
@@ -165,7 +185,7 @@ def explain(result):
 
 def main(argv=None):
     p=argparse.ArgumentParser(prog="axi zero work",description="자연어 업무 조건과 반례 검산")
-    p.add_argument("question",nargs="?",help="질문을 지정하면 표나 메모만 표준 입력으로 받습니다.")
+    p.add_argument("question",nargs="?",help="업무 순서를 묻거나 표와 메모를 표준 입력으로 전달합니다.")
     p.add_argument("--json",action="store_true",help="검증 결과를 JSON으로 반환합니다.")
     p.add_argument("--model",help="선택한 로컬 Ollama 모델로 초안을 만듭니다.")
     p.add_argument("--compare",help="이전 업무 문장의 규칙을 새 원문으로 반증합니다.")
@@ -184,7 +204,7 @@ def main(argv=None):
         if args.draft is not None:
             need(len(args.draft)<10000,"candidate")
         draft=parse(args.draft) if args.draft is not None else None
-        q,data=(args.question,content) if args.question else (content,None)
+        q,data=(args.question,content if content.strip() else None) if args.question else (content,None)
         result=answer(q,data,model=model,draft=draft,compare=args.compare)
         if result["status"]=="SOLVED" and not verify(q,data,result,draft=draft):
             result=hold("unverified")

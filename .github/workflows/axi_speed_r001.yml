@@ -1,4 +1,4 @@
-name: AXI speed R060B
+name: AXI speed R060C
 on:
   push:
     branches: [research/axi-speed]
@@ -22,6 +22,17 @@ jobs:
         with:
           python-version: '3.11'
       - name: Challenge ordering in text alone with reversed proposals, contradictions and multiple valid schedules
-        run: python -I -B -X utf8 ci/zero_order_test.py
+        run: python -I -B -X utf8 ci/zero_order_test.py --strict
       - name: Inspect unresolved record requests after first scoring
         run: python -I -B -X utf8 ci/zero_work_open_check.py --native --all
+      - name: Verify policy synthesis, reducers on synthetic batches, held inputs and repeated replay
+        run: python -I -B -X utf8 ci/zero_work_tests.py
+      - name: Investigate ambiguity
+        if: always()
+        run: python -I -B -X utf8 ci/zero_work_scope.py --trace --strict
+      - name: Rerun archived prior questions as development diagnostics only
+        if: always()
+        run: python -I -B -X utf8 ci/zero_work_regression.py --native --strict
+      - name: All prior development questions
+        if: always()
+        run: python -I -B -X utf8 ci/zero_work_coverage.py --strict

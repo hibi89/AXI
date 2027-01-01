@@ -76,7 +76,7 @@ def is_sequence(text):
 
 def read(text):
     need(isinstance(text,str) and len(text)<=2400,"input")
-    text=question(re.sub(r"(?:\r?\n)+",". ",text))
+    text=question(re.sub(r"\s*[\r\n]+\s*",". ",text))
     need(not re.search(BAD,text),"scope")
     body=text
     roster=[]
