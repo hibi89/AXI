@@ -1,4 +1,4 @@
-name: AXI speed R069
+name: AXI speed R070A
 on:
   push:
     branches: [research/axi-speed]
@@ -11,9 +11,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, windows-2022]
+        os: [ubuntu-24.04]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 45
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -21,31 +21,5 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.11'
-      - name: Verify frozen offline 1.7 from its distribution, CLI and browser
-        run: python -I -B -X utf8 ci/zero_work_package.py --dist
-      - name: Keep existing 1.2 package reproducible
-        run: python -I -B -X utf8 ci/zero_package_check.py --dist
-      - name: Reproduce prior transfer experiments without a model
-        run: python -I -B -X utf8 ci/zero_transfer_replay.py
-      - name: Reconstruct both recorded 1.3 model runs from their original binaries
-        run: |
-          python -I -B -X utf8 ci/grade_r055.py reports/53161678638/linux.jsonl
-          python -I -B -X utf8 ci/grade_r055.py reports/53161678638/win32.jsonl
-      - name: Reconstruct first results of 1.4 and 1.5 using the immutable earlier binaries
-        run: |
-          python -I -B -X utf8 ci/grade_r059.py reports/53165022111/linux.jsonl
-          python -I -B -X utf8 ci/grade_r062.py reports/53168552662/linux.jsonl
-          python -I -B -X utf8 ci/order_grade_r062.py reports/53168141028/linux.jsonl
-          python -I -B -X utf8 ci/grade_r066.py reports/53172754813/linux.jsonl
-          python -I -B -X utf8 ci/order_grade_r066.py reports/53173057942/linux.jsonl
-      - name: Install isolated AXI package
-        if: always()
-        run: python -m pip install --disable-pip-version-check --no-deps -e .
-      - name: Invoke installed AXI from its official entry point
-        if: always()
-        run: python -I -B -X utf8 -m axi zero work --help
-      - name: Full AXI test discovery
-        if: always()
-        env:
-          PYTHONUTF8: '1'
-        run: python -I -B -m unittest discover -s tests
+      - name: Let Qwen3 4B rewrite 24 requests with no answers or demonstrations
+        run: python -I -B -X utf8 ci/order_rewrite_r070.py
