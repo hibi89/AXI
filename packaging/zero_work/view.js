@@ -97,11 +97,11 @@
     $("wBody").hidden=false;$("wRecordTable").hidden=true;
     $("wHero").className=ok?"hero":"hero hold";
     $("wTitle").textContent=ok?"조건이 맞는 작업 순서":"판단 보류";
-    $("wBadge").textContent=ok?"한 가지로 확인":a.remaining?"조건 부족":"조건 충돌";
+    $("wBadge").textContent=ok?"유일한 순서":a.remaining?"조건 부족":"조건 충돌";
     $("wAmount").className="w-order";
     $("wAmount").textContent=ok?seq(r.value):a.remaining?fmt(a.remaining)+"가지가 가능합니다":"모든 조건을 지킬 수 없어요";
     $("wUnit").textContent="";
-    $("wWhy").textContent="작업 "+r.items.length+"개 · 가능한 순서 "+fmt(a.checks)+"개 전수 검산";
+    $("wWhy").textContent="작업 "+r.items.length+"개 · 전체 순서 "+fmt(a.checks)+"개 전수 검산";
     $("wSave").hidden=!ok;$("wCopy").hidden=!ok;
     $("wQuoted").textContent=r.question;
     const terms=$("wConditions");
@@ -129,7 +129,7 @@
       for(const v of a.examples)box.append(make("p",seq(v),"w-sequence"));
       const index=a.examples[0].findIndex((v,i)=>v!==a.examples[1][i]);
       const names=a.examples.map(v=>v[index]);
-      box.append(make("p","‘"+names[0]+"’와 ‘"+names[1]+"’ 중 어느 쪽이 먼저인가요? 조건을 추가하고 다시 검산하세요."));
+      box.append(make("p","‘"+names[0]+"’, ‘"+names[1]+"’ 중 어느 쪽이 먼저인가요? 조건을 추가하고 다시 검산하세요."));
     }
     if(!a.remaining){
       box.append(make("strong","함께 지킬 수 없는 조건"));
