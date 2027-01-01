@@ -1,0 +1,9 @@
+{"case":"language","os":"win32","positive":24,"negative":32,"misses":[],"total":56}
+{"case":"unit","os":"win32","python":"3.11.9","free_mb":225094,"tests":36,"failures":0,"errors":0,"skipped":0,"seconds":4.061}
+{"case":"regression","os":"win32","inputs":2601,"wrong":2598,"fixed":2598,"new_wrong":0,"hold":0,"seconds":1.0969}
+{"case":"replay","os":"win32","run":53132620877,"checked":512}
+{"case":"tk","os":"win32","geometry":3,"examples":36,"holds":3,"stale_cleared":true,"tk":"8.6.12"}
+{"case":"package","os":"win32","dist":true,"zip":"9842b4bb90705bc90be9dde482e2624763d187ecb2c5ab866291cd5e5a0d6953","html":"df402194e930fbec6928330a0c2152247421b319cf5bd2d40618e8bda80e169d","size":82112,"node":{"node":"v22.24.0","solved":2462,"hold":98,"altered":8770,"lab":121,"mismatches":0,"examples":[]},"ui":{"exe":"chrome.exe","widths":[500,884,1360],"roundtrip":{"widths":[320,390,768,1366],"offline":true,"networkRequests":0,"saved":5661,"reloaded":true,"alteredRejected":true,"retainedGood":true}}}
+{"case":"frozen-check","source":"linux","os":"win32","documents":6,"model_questions":32,"shared":25,"batch_checks":2560}
+{"case":"frozen-check","source":"win32","os":"win32","documents":6,"model_questions":32,"shared":25,"batch_checks":2560}
+{"case":"accept","os":"win32","zip":"9842b4bb90705bc90be9dde482e2624763d187ecb2c5ab866291cd5e5a0d6953","import_origin":"AX-ZERO.pyz","model_replay":164540536505,"initial_ms":128.107,"models_called":0,"no_socket":true,"verified":3456,"batches":108,"batch_size":32,"files_created":0,"median_batch_ms":6.401,"p95_batch_ms":9.057}

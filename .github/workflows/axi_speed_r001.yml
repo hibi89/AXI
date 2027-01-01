@@ -1,4 +1,4 @@
-name: AXI speed R043B
+name: AXI speed R043C
 on:
   push:
     branches: [research/axi-speed]
@@ -13,7 +13,7 @@ jobs:
       matrix:
         os: [ubuntu-24.04, windows-2022]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 25
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -21,12 +21,41 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.11'
-      - name: Verify processing rules and guarded learning
-        run: python -I -B -X utf8 ci/zero_tests.py
-      - name: Re-evaluate every R042 quantity with the unchanged external grader
-        if: always()
-        run: python -I -B -X utf8 ci/zero_process_check.py
-      - name: Preserve the existing six frozen studies
+      - name: Check stored model outcomes and exact recovery inputs
+        run: |
+          node ci/zero_history.cjs
+          node docs/speed/aggregate_text.cjs
+          node docs/speed/aggregate_recovery.cjs
+      - name: Fixed language audit
+        run: python -I -B -X utf8 ci/zero_language_audit.py --strict
+      - name: AX ZERO tests
+        run: python -I -B ci/zero_tests.py
+      - name: Original model answer versus text-only extraction
+        run: python -I -B ci/zero_regression.py
+      - name: Replay exact frozen 4B and reference results on this checkout
+        run: python -I -B ci/zero_replay.py
+      - name: Desktop interactions on Windows
+        if: runner.os == 'Windows'
+        run: python -I -B ci/zero_desktop_check.py
+      - name: Desktop interactions on Linux
+        if: runner.os == 'Linux'
+        run: xvfb-run -a python -I -B ci/zero_desktop_check.py
+      - name: Inspect packaged CLI, engine and real browser
+        run: python -I -B -X utf8 ci/zero_package_check.py --dist
+      - name: Reconstruct frozen responses, test learned plans and saved quantities
         run: python -I -B -X utf8 ci/zero_evidence.py
-      - name: Validate Python and JS through packaged Chrome, file restore and series
-        run: python -I -B -X utf8 ci/zero_package_check.py --emit --screenshot
+      - name: Confirm actual public CLI entry point and scaled offline examples
+        env:
+          PYTHONUTF8: '1'
+        run: python -I -B -X utf8 ci/zero_acceptance.py
+      - name: Repeat all original R042 evaluations and check stored 4B responses
+        run: |
+          python -I -B -X utf8 ci/zero_process_check.py
+          python -I -B -X utf8 ci/grade_r042.py --replay reports/53139118897/linux.jsonl
+          python -I -B -X utf8 ci/grade_r042.py --replay reports/53139118897/win32.jsonl
+      - name: Install isolated AXI package
+        run: python -m pip install --disable-pip-version-check --no-deps -e .
+      - name: Repo regression
+        env:
+          PYTHONUTF8: '1'
+        run: python -I -B -m unittest discover -s tests

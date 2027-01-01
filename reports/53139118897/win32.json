@@ -1,0 +1,221 @@
+{
+  "kits": {
+    "tasks": 8,
+    "arms": {
+      "vote": {
+        "solved": 0,
+        "total": 512,
+        "correct": 0,
+        "wrong": 386,
+        "hold": 126,
+        "acc": 0,
+        "err": 75.391,
+        "defer": 24.609
+      },
+      "trigger": {
+        "solved": 8,
+        "total": 512,
+        "correct": 512,
+        "wrong": 0,
+        "hold": 0,
+        "acc": 100,
+        "err": 0,
+        "defer": 0
+      },
+      "repair": {
+        "solved": 8,
+        "total": 512,
+        "correct": 512,
+        "wrong": 0,
+        "hold": 0,
+        "acc": 100,
+        "err": 0,
+        "defer": 0
+      },
+      "text": {
+        "solved": 8,
+        "total": 512,
+        "correct": 512,
+        "wrong": 0,
+        "hold": 0,
+        "acc": 100,
+        "err": 0,
+        "defer": 0
+      },
+      "direct": {
+        "solved": null,
+        "total": 32,
+        "correct": 1,
+        "wrong": 31,
+        "hold": 0,
+        "acc": 3.125,
+        "err": 96.875,
+        "defer": 0
+      },
+      "paired": {
+        "solved": null,
+        "total": 32,
+        "correct": 32,
+        "wrong": 0,
+        "hold": 0,
+        "acc": 100,
+        "err": 0,
+        "defer": 0
+      }
+    },
+    "confirmed": 8,
+    "disproved": 0,
+    "unanimous": 7,
+    "learned": 8,
+    "triggerOnly": 8,
+    "model_proposals": 24,
+    "model_direct": 32,
+    "model_seconds": 394.52
+  },
+  "outside": {
+    "tasks": 8,
+    "arms": {
+      "vote": {
+        "solved": 0,
+        "total": 512,
+        "correct": 0,
+        "wrong": 0,
+        "hold": 512,
+        "acc": 0,
+        "err": 0,
+        "defer": 100
+      },
+      "trigger": {
+        "solved": 0,
+        "total": 512,
+        "correct": 0,
+        "wrong": 0,
+        "hold": 512,
+        "acc": 0,
+        "err": 0,
+        "defer": 100
+      },
+      "repair": {
+        "solved": 0,
+        "total": 512,
+        "correct": 0,
+        "wrong": 0,
+        "hold": 512,
+        "acc": 0,
+        "err": 0,
+        "defer": 100
+      },
+      "text": {
+        "solved": 0,
+        "total": 512,
+        "correct": 0,
+        "wrong": 0,
+        "hold": 512,
+        "acc": 0,
+        "err": 0,
+        "defer": 100
+      },
+      "direct": {
+        "solved": null,
+        "total": 32,
+        "correct": 8,
+        "wrong": 24,
+        "hold": 0,
+        "acc": 25,
+        "err": 75,
+        "defer": 0
+      },
+      "paired": {
+        "solved": null,
+        "total": 32,
+        "correct": 0,
+        "wrong": 0,
+        "hold": 32,
+        "acc": 0,
+        "err": 0,
+        "defer": 100
+      }
+    },
+    "confirmed": 0,
+    "disproved": 0,
+    "unanimous": 0,
+    "learned": 0,
+    "triggerOnly": 0,
+    "model_proposals": 0,
+    "model_direct": 32,
+    "model_seconds": 140.68
+  },
+  "all": {
+    "tasks": 16,
+    "arms": {
+      "vote": {
+        "solved": 0,
+        "total": 1024,
+        "correct": 0,
+        "wrong": 386,
+        "hold": 638,
+        "acc": 0,
+        "err": 37.695,
+        "defer": 62.305
+      },
+      "trigger": {
+        "solved": 8,
+        "total": 1024,
+        "correct": 512,
+        "wrong": 0,
+        "hold": 512,
+        "acc": 50,
+        "err": 0,
+        "defer": 50
+      },
+      "repair": {
+        "solved": 8,
+        "total": 1024,
+        "correct": 512,
+        "wrong": 0,
+        "hold": 512,
+        "acc": 50,
+        "err": 0,
+        "defer": 50
+      },
+      "text": {
+        "solved": 8,
+        "total": 1024,
+        "correct": 512,
+        "wrong": 0,
+        "hold": 512,
+        "acc": 50,
+        "err": 0,
+        "defer": 50
+      },
+      "direct": {
+        "solved": null,
+        "total": 64,
+        "correct": 9,
+        "wrong": 55,
+        "hold": 0,
+        "acc": 14.063,
+        "err": 85.938,
+        "defer": 0
+      },
+      "paired": {
+        "solved": null,
+        "total": 64,
+        "correct": 32,
+        "wrong": 0,
+        "hold": 32,
+        "acc": 50,
+        "err": 0,
+        "defer": 50
+      }
+    },
+    "confirmed": 8,
+    "disproved": 0,
+    "unanimous": 7,
+    "learned": 8,
+    "triggerOnly": 8,
+    "model_proposals": 24,
+    "model_direct": 64,
+    "model_seconds": 535.2
+  }
+}

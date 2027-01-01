@@ -13,9 +13,11 @@ from zero_domains42 import KITS,ALL,DIRECT,rows
 ZIP="9842b4bb90705bc90be9dde482e2624763d187ecb2c5ab866291cd5e5a0d6953"
 
 
-def archive(home):
-    dist=ROOT/"zero-dist"/"AX-ZERO.zip"
-    assert hashlib.sha256(dist.read_bytes()).hexdigest()==ZIP
+LEGACY=ROOT/"zero-dist"/"1.0"/"AX-ZERO.zip"
+
+
+def archive(home,dist=LEGACY,expected_sha=ZIP):
+    assert hashlib.sha256(dist.read_bytes()).hexdigest()==expected_sha
     entry=home/"AX-ZERO.pyz"
     with ZipFile(dist) as package:
         entry.write_bytes(package.read(entry.name))
@@ -39,10 +41,10 @@ def predict(trial,x):
         return None
 
 
-def solve(zero,lab,name,model):
+def solve(zero,lab,name,model,templates=ALL,samples=rows):
     from axi.task import digest
-    questions=ALL[name]
-    start,*tests=rows(name)
+    questions=templates[name]
+    start,*tests=samples(name)
     q=questions.format(*start)
     initial=zero.answer(q,challenge_model=model)
     sig=dict(name=name,q=q,inputs=digest(tests),status=initial["status"],reason=initial.get("reason"))
@@ -82,36 +84,45 @@ def solve(zero,lab,name,model):
         values.update(vote=votes,trigger=repaired if result["shared"] else votes,repair=repaired)
         sig.update(forms=forms,shared=result["shared"],tests=result["tested"],
                    active=result["active"],methods=methods)
+        if "sequence" in result:
+            from axi.zero_process import extrapolate,line_points
+            assert not set(tests)&{(n,) for n in line_points()}
+            hypothesis=result["sequence"]
+            sig["sequence"]=hypothesis
+            values["sequence"]=[extrapolate(hypothesis,n) if hypothesis["status"]=="checked" else None
+                                for n, in tests]
     else:
         values.update(vote=[None]*64,trigger=[None]*64,repair=[None]*64)
     return dict(**sig,values=values)
 
 
-def main():
+def main(templates=ALL,samples=rows,dist=LEGACY,pin=ZIP,stem="axi-r042",translate=None):
     assert __debug__
     from speed_r008 import runtime,emit
     from speed_r032 import Caller
     from speed_r035 import Direct
     with TemporaryDirectory() as tmp:
         directory=Path(tmp)
-        zero,lab=archive(directory)
+        zero,lab=archive(directory,dist,pin)
         from axi.task import digest,canonical
-        emit("env",os=sys.platform,zip=ZIP,gpu="NOT_RUN",python=sys.version.split()[0])
+        emit("env",os=sys.platform,zip=pin,gpu="NOT_RUN",python=sys.version.split()[0])
         data={}
         with runtime(directory):
-            for name,template in ALL.items():
+            for name,template in templates.items():
                 caller=Caller()
-                entry=solve(zero,lab,name,caller)
+                entry=solve(zero,lab,name,caller,templates,samples)
                 calls=[dict(us=round(c["ms"]*1000),**{k:v for k,v in c.items() if k!="ms"}) for c in caller.calls]
                 if entry["status"]=="SOLVED":
                     assert len(calls)==3
                 else:
                     assert not calls
                 direct=[]
-                examples=rows(name)[1:]
+                examples=samples(name)[1:]
                 for idx in DIRECT:
                     # Identical full numerical question, including the external set.
                     question=template.format(*examples[idx])
+                    if translate:
+                        question=translate(zero,question)
                     model=Direct()
                     try:
                         reply=model.generate(zero.propose_prompt(question))
@@ -124,7 +135,7 @@ def main():
                 entry.update(proposals=calls,direct=direct)
                 emit("choice",**entry)
                 data[name]=entry
-        path=Path(os.environ["RUNNER_TEMP"])/"axi-r042.json"
+        path=Path(os.environ["RUNNER_TEMP"])/(stem+".json")
         with path.open("xb") as f:
             f.write(canonical(data).encode())
         emit("frozen",sha=digest(data),tasks=len(data))

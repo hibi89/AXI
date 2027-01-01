@@ -24,8 +24,8 @@ def main():
             app.write_bytes(z.read(app.name))
         sys.path.insert(0,str(app))
         from axi.zero import answer,verify_answer
-        from axi import zero,zero_lab,zero_active,zero_counts,zero_engine,zero_lang,zero_induce
-        for mod in (zero,zero_lab,zero_active,zero_counts,zero_engine,zero_lang,zero_induce):
+        from axi import zero,zero_lab,zero_active,zero_counts,zero_engine,zero_lang,zero_induce,zero_process
+        for mod in (zero,zero_lab,zero_active,zero_counts,zero_engine,zero_lang,zero_induce,zero_process):
             assert str(app) in mod.__file__
         def cli(args,question=None,code=0):
             t=perf_counter()
