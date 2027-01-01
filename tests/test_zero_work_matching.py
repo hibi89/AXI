@@ -19,6 +19,16 @@ class Model:
 
 
 class TestAssignments(unittest.TestCase):
+    def test_portable_grammar(self):
+        import re
+        from axi.zero_match_read import language
+        for name,pattern in language().items():
+            if name=="rules":
+                for op,line in pattern:
+                    re.compile(line.replace("@","(sample)"))
+            else:
+                re.compile(pattern)
+
     def test_all_named_examples(self):
         for text,expected in SAMPLES:
             with self.subTest(q=text):
