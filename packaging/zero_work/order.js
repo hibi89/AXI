@@ -7,21 +7,30 @@
     need(text.length>=1&&text.length<=800,"input");
     need(!pattern(L.bad,"").test(text),"scope");
     let body=text,roster=[];
-    const start=pattern(L.start,"").exec(body);
+    const counted=pattern(L.counted,"").exec(body);
+    const start=counted||pattern(L.start,"").exec(body);
     if(start&&/[,·]/.test(start[1])){
-      roster=start[1].replace(pattern(L.tail,""),"").trim().split(/[,·]/).map(v=>v.trim());
+      roster=(counted?counted[1]:start[1].replace(pattern(L.tail,""),"")).trim().split(/[,·]/).map(v=>v.trim());
+      if(counted)need(roster.length===(L.numerals[counted[2]]||Number(counted[2])),"names");
       need(roster.length>=2&&roster.length<=8&&unique(roster).length===roster.length,"names");
       need(roster.every(v=>pattern("^"+L.atom+"$","").test(v)&&!L.reserved.includes(v)),"names");
       body=body.slice(start[0].length);
     }
     const group="("+[...roster].sort((a,b)=>b.length-a.length).join("|")+")";
-    const rules=L.rules.map(([op,rev,p])=>[op,rev,pattern(roster.length?p.replaceAll(L.item,group):p,"")]);
+    const linked=roster.length?pattern(L.linked.replaceAll(L.item,group),""):null;
+    const rules=(roster.length?L.rules.concat(L.declared_rules):L.rules).map(([op,rev,p])=>[op,rev,pattern(roster.length?p.replaceAll(L.item,group):p,"")]);
     const items=[],facts=[];
     let queries=0;
     for(const original of body.split(/[.!?;,\n]+/)){
       const part=original.trim().replace(pattern(L.strip,""),"").trim();
       if(!part)continue;
       if(pattern(L.want,"").test(part)){queries++;continue}
+      const link=linked?.exec(part);
+      if(link){
+        need(link[1]!==link[2],"names");
+        facts.push({op:"first",names:[link[1]],source:part},{op:"next",names:[link[1],link[2]],source:part});
+        continue;
+      }
       const matched=[];
       for(const [op,rev,expr] of rules){
         const m=expr.exec(part);
@@ -64,6 +73,23 @@
     for(let i=0;i<items.length;i++){
       permutations([...items.slice(0,i),...items.slice(i+1)],[...prefix,items[i]],out);
     }
+  }
+  function nextComparison(orders,names){
+    if(orders.length<2)return null;
+    const pairs=[];
+    for(const [i,a] of names.entries())for(const b of names.slice(i+1))pairs.push([a,b,0]);
+    for(const order of orders){
+      const pos=new Map(order.map((x,i)=>[x,i]));
+      for(const pair of pairs)if(pos.get(pair[0])<pos.get(pair[1]))pair[2]++;
+    }
+    const n=orders.length;
+    const [a,b,k]=pairs.reduce((a,b)=>Math.abs(2*a[2]-n)<=Math.abs(2*b[2]-n)?a:b);
+    need(k>0&&k<n,"unverified");
+    return [[a,b,k],[b,a,n-k]].map(([first,second,remaining])=>{
+      const matches=orders.filter(p=>p.indexOf(first)<p.indexOf(second));
+      need(matches.length===remaining,"unverified");
+      return {first,second,remaining,example:matches[0]};
+    });
   }
   function orderAudit(data,raw){
     const names=data.items,facts=data.facts,pool=[];
@@ -112,7 +138,8 @@
       conflict=conflict.map(i=>i+1);
     }
     if(proposal)decision=!keep.includes(pool[0])?"refuted":keep.length===1?"consistent":"not_unique";
-    return {proposal,decision,checks:pool.length,remaining:keep.length,examples:keep.slice(0,2),conflict,steps};
+    const ask=nextComparison(keep,names),examples=ask?ask.map(r=>r.example):keep.slice(0,2);
+    return {proposal,decision,checks:pool.length,remaining:keep.length,examples,conflict,steps,ask};
   }
   function orderResult(text,draft=null){
     const failure=reason=>({status:"HOLD",kind:"order",reason,message:data.sequence.reasons[reason]||data.sequence.reasons.scope});

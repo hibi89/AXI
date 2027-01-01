@@ -63,6 +63,28 @@ def proposal(raw,names):
     return None,"invalid"
 
 
+def clarify(orders,names):
+    """Find a comparison minimizing the worst possible remaining pool."""
+    if len(orders)<2:
+        return None
+    pairs=[(a,b) for i,a in enumerate(names) for b in names[i+1:]]
+    votes=[0]*len(pairs)
+    for order in orders:
+        pos={v:i for i,v in enumerate(order)}
+        for j,(a,b) in enumerate(pairs):
+            votes[j]+=pos[a]<pos[b]
+    n=len(orders)
+    k=min(range(len(pairs)),key=lambda j:abs(2*votes[j]-n))
+    a,b=pairs[k]
+    need(0<votes[k]<n,"unverified")
+    options=[]
+    for x,y,count in [(a,b,votes[k]),(b,a,n-votes[k])]:
+        matching=[p for p in orders if p.index(x)<p.index(y)]
+        need(len(matching)==count,"unverified")
+        options.append(dict(first=x,second=y,remaining=count,example=matching[0]))
+    return options
+
+
 def solve(data,raw=None):
     facts=data["facts"]
     names=data["items"]
@@ -113,8 +135,10 @@ def solve(data,raw=None):
         explanation=[v+1 for v in conflict]
     if previous:
         state="refuted" if previous not in keep else "consistent" if len(keep)==1 else "not_unique"
+    options=clarify(keep,names)
+    examples=[v["example"] for v in options] if options else keep[:2]
     return dict(proposal=previous,decision=state,checks=len(pool),remaining=len(keep),
-               examples=keep[:2],conflict=explanation,steps=trace)
+                examples=examples,conflict=explanation,steps=trace,ask=options)
 
 
 def answer_order(text,*,draft=None,model=None):
@@ -168,6 +192,8 @@ def explain_order(result):
         a=result["audit"]
         out.append(f"전체 순서 {a['checks']:,}개 중 {a['remaining']:,}개가 모든 조건에 맞습니다.")
         if a["remaining"]>1:
+            for row in a["ask"]:
+                out.append(f"추가 조건 후보 · {row['first']} 먼저라면 {row['remaining']:,}가지")
             out.extend("가능한 예 · "+" → ".join(v) for v in a["examples"])
         out.extend("서로 충돌 · "+result["facts"][i-1]["source"] for i in a["conflict"])
         for step in a["steps"]:
