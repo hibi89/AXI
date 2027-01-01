@@ -1,4 +1,4 @@
-"""Offline replay of the two frozen ZIP panels and generated 1.1.1 chains."""
+"""Offline replay of recorded Qwen3-4B responses and both generated chain panels."""
 import json
 import subprocess
 import os
@@ -19,12 +19,13 @@ def run(tool,*args,env=None):
 
 def normalized(data):
     return [{k:v for k,v in row.items() if k!="os"} for row in data
-            if row["case"] in ("frozen","transfer","complete")]
+            if row["case"] in ("frozen","transfer","control","complete")]
 
 
 def main():
     assert __debug__
-    for run_id,tool in [(53139118897,"grade_r042.py"),(53140906477,"grade_r044.py")]:
+    for run_id,tool in [(53139118897,"grade_r042.py"),(53140906477,"grade_r044.py"),
+                        (53142585441,"grade_r049.py")]:
         for name in ("win32","linux"):
             path=ROOT/"reports"/str(run_id)/(name+".jsonl")
             rows=run(tool,"--replay",str(path))
@@ -43,6 +44,23 @@ def main():
         assert len(normalized(data))==258 and normalized(data)==normalized(fresh)
         print("R001 "+json.dumps(dict(case="chain_replay",sha=fingerprint,os=sys.platform,
             tasks=fresh[-1]["tasks"],checked=fresh[-1]["afterC"])))
+
+    with TemporaryDirectory() as tmp:
+        outputs=Path(tmp)/"github.txt"
+        env={**os.environ,"RUNNER_TEMP":tmp,"GITHUB_OUTPUT":str(outputs)}
+        fresh=run("speed_r048.py",env=env)
+        fingerprint=outputs.read_text(encoding="utf8").strip().split("=")[1]
+        assert fingerprint==fresh[0]["sha"]
+        fresh+=run("grade_r048.py",fingerprint,env=env)
+        reference=ROOT/"reports"/"53142720354"
+        items=[json.loads(line) for line in (reference/"controls.jsonl").read_bytes().splitlines()]
+        assert len(items)==384
+        for name in ("linux","win32"):
+            raw=[json.loads(line) for line in (reference/(name+".jsonl")).read_bytes().splitlines()]
+            start,end=normalized(raw)
+            assert [start,*items,end]==normalized(fresh)
+        print("R001 "+json.dumps(dict(case="control_replay",sha=fingerprint,os=sys.platform,
+                    tasks=len(items),verified=fresh[0]["browser"],groups=fresh[-1]["groups"])))
 
 
 if __name__=="__main__":

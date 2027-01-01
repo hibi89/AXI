@@ -1,6 +1,6 @@
-# AX ZERO 1.1.1
+# AX ZERO 1.2
 
-[실행 ZIP 받기](https://github.com/hibi89/IL-LABS-VonNeumann/raw/2d0b8ae9dde1c752a9e1a5cf4bc2810d0593a6cf/zero-dist/AX-ZERO.zip) · [사용법](../packaging/zero/START.md) · [검증 결과와 한계](../docs/speed/ZERO.md)
+[실행 ZIP 받기](https://github.com/hibi89/IL-LABS-VonNeumann/raw/1df0505c6e4b72708059811307f11438f0870493/zero-dist/AX-ZERO.zip) · [사용법](../packaging/zero/START.md) · [검증 결과와 한계](../docs/speed/ZERO.md)
 
 1. ZIP을 새 폴더에 전부 푼 후 **AX-ZERO.html**을 최신 Chrome 또는 Edge로 연다. Windows에서는 **AX-ZERO.cmd**로 열 수도 있다.
 2. **4B 공통 오답 재현**을 누른다. 세 식이 105라고 한 답을 6세트로 바로잡는 과정과 작은 반례를 볼 수 있다.
@@ -9,6 +9,23 @@
 
 HTML 한 개로 인터넷 없이 계산한다. 전용 문형으로 재고·포장·간격·반복·주기·일정 문제를 검산한다. 4B 예시는 저장된 실제 응답으로 재현하며 모델 가중치는 포함하지 않는다. 개인 정보가 있는 검증서의 공유에 주의한다.
 
-ZIP SHA-256 · `edfce78c7cfea81786307914331ee1436046bdde5fdec7d2e4197f656fa6430e`
+ZIP SHA-256 · `67f76a9fccca9bd1c50847dbea7d4e775211b5859145efcf0e4bb0344bf78b78`
 
-[1.0](1.0/AX-ZERO.zip)과 [1.1](1.1/AX-ZERO.zip)은 실험 재현에 사용한다. 1.1.1에서는 기각된 가설의 음수 예측을 표시하고 이 두 판본의 저장 기록을 대조해 복원한다. 새 작업에는 위쪽 실행 ZIP을 권장한다.
+## 같은 반례를 직접 찾아 보기
+
+**예시 더 보기 → 연결 계산**에서 아래 한 줄로 질문을 교체한다.
+
+~~~text
+흐름: 19 | 포장 13 | 대기 38 | 포장 52 | 화면 24 0
+~~~
+
+**여러 풀이를 반례로 검사하기**에 두 식을 넣고 계산한다.
+
+~~~text
+min(1,a)
+a-max(0,a-1)
+~~~
+
+두 식은 시작 수량이 양수이면 늘 1이라고 예상한다. 1.2가 찾은 반례는 482다. 38묶음이 되면 대기는 0이 된다. **수량만 바꿔서 다시 계산**에 481, 482, 494, 495를 한 행에 한 수량씩 넣어 1, 0, 0, 1을 확인할 수 있다.
+
+[1.0](1.0/AX-ZERO.zip) · [1.1](1.1/AX-ZERO.zip) · [1.1.1](1.1.1/AX-ZERO.zip)은 이전 실험 재현용이다. 1.2는 세 판본의 저장 자료를 대조하고 반례를 다시 탐색한다. [검사 결과 보기](../reports/53142479671/summary.md)

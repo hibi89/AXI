@@ -1,0 +1,10 @@
+{"case":"delivery","source":"github.com","os":"linux","name":"AX-ZERO.zip","status":200,"sha":"edfce78c7cfea81786307914331ee1436046bdde5fdec7d2e4197f656fa6430e","size":97461,"type":"application/zip"}
+{"case":"delivery","source":"raw.githubusercontent.com","os":"linux","name":"AX-ZERO.zip","status":200,"sha":"edfce78c7cfea81786307914331ee1436046bdde5fdec7d2e4197f656fa6430e","size":97461,"type":"application/zip"}
+{"case":"delivery","source":"github.com","os":"linux","name":"AX-ZERO.html","status":200,"sha":"c853b5f26fe7757fd3f10e571fb6e8621789383f56b2e1bdb365de96b27d40ba","size":118733,"type":"text/plain"}
+{"case":"delivery","source":"raw.githubusercontent.com","os":"linux","name":"AX-ZERO.html","status":200,"sha":"c853b5f26fe7757fd3f10e571fb6e8621789383f56b2e1bdb365de96b27d40ba","size":118733,"type":"text/plain"}
+{"case":"transfer_replay","run":53139118897,"source":"win32","os":"linux","sha":"842c2ca357a5d2f4e5a3e954c1e6d10fa44f05586b7a9254f5c7c0596b6188d3","inputs":1024}
+{"case":"transfer_replay","run":53139118897,"source":"linux","os":"linux","sha":"4ca2f2436c017221f2a0a5fab1449eeb025081d8e1b9600afdebcbb1cf4ea4cb","inputs":1024}
+{"case":"transfer_replay","run":53140906477,"source":"win32","os":"linux","sha":"a11c2e4a7570d4b316c9c4f3850d0b29d7f7a3b770fceba284d4af3214d6c561","inputs":512}
+{"case":"transfer_replay","run":53140906477,"source":"linux","os":"linux","sha":"cdd036ea84c9b6a2c38ad24c39f9fcdec85f57502289e81f27ed808f52c1845f","inputs":512}
+{"case":"chain_replay","sha":"67303615d4edcd7302561feee853318f06ef767d4d0f73b61a854708b60aa67e","os":"linux","tasks":256,"checked":8192}
+{"case":"loopback","os":"linux","prompt_matches":4,"answered":4,"invalid_input_calls":0,"wrong_pin_calls":0,"stored_4b":true,"live_ollama":false,"witness":{"actual":2,"candidates":[1,3],"predicted":5,"proof":{"1단계 근무 결과":5,"1단계 근무 입력":5,"2단계 포장 결과":2,"2단계 포장 입력":5},"stock":{"시작 수량":5}},"pyz_sha":"0efe9aa703bd4504530241d5f47c84c20d2e34e19d5363bbaea5f5915c525e2e"}

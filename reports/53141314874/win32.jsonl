@@ -1,0 +1,4 @@
+{"case":"unit","os":"win32","python":"3.11.9","free_mb":225093,"tests":43,"failures":0,"errors":0,"skipped":0,"seconds":4.2479}
+{"case":"package","os":"win32","dist":false,"zip":"edfce78c7cfea81786307914331ee1436046bdde5fdec7d2e4197f656fa6430e","html":"c853b5f26fe7757fd3f10e571fb6e8621789383f56b2e1bdb365de96b27d40ba","size":97461,"node":{"node":"v22.24.0","solved":3526,"hold":107,"altered":11938,"lab":177,"mismatches":0,"examples":[]},"ui":{"exe":"chrome.exe","widths":[500,884,1360],"roundtrip":{"widths":[320,390,768,1366],"offline":true,"networkRequests":0,"saved":5663,"reloaded":true,"alteredRejected":true,"retainedGood":true}}}
+{"case":"file","name":"ZIP","size":97461,"sha":"edfce78c7cfea81786307914331ee1436046bdde5fdec7d2e4197f656fa6430e"}
+{"case":"file","name":"HTML","size":118733,"sha":"c853b5f26fe7757fd3f10e571fb6e8621789383f56b2e1bdb365de96b27d40ba"}

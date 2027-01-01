@@ -1,0 +1,10 @@
+{"case":"unit","os":"win32","python":"3.11.9","free_mb":150485,"tests":45,"failures":0,"errors":0,"skipped":0,"seconds":5.3481}
+{"case":"boundary","os":"win32","index":53,"question":"흐름: 19 | 보충 17 10 6 | 화면 27 19 | 대기 11 | 화면 14 3 | 근무 12 4","forms":["1","1 + a - a"],"additional":42,"input":142,"actual":0,"guess":1,"previous_errors":2}
+{"case":"boundary","os":"win32","index":112,"question":"흐름: 19 | 포장 40 | 대기 24 | 포장 28 | 대기 32","forms":["31 * min(1,a)","31 * (a - max(0,a-1))"],"additional":44,"input":921,"actual":0,"guess":31,"previous_errors":1}
+{"case":"boundary","os":"win32","index":184,"question":"흐름: 19 | 화면 26 6 | 대기 33 | 대기 34 | 대진 4 | 근무 17 2 | 포장 51","forms":["1 * min(1,a)","1 * (a - max(0,a-1))"],"additional":51,"input":647,"actual":0,"guess":1,"previous_errors":1}
+{"case":"boundary","os":"win32","index":208,"question":"흐름: 19 | 화면 37 11 | 대기 34 | 대기 34 | 화면 8 7 | 화면 37 32","forms":["1 * min(1,a)","1 * (a - max(0,a-1))"],"additional":57,"input":870,"actual":0,"guess":1,"previous_errors":3}
+{"case":"boundary","os":"win32","index":242,"question":"흐름: 19 | 포장 13 | 대기 38 | 포장 52 | 화면 24 0","forms":["1 * min(1,a)","1 * (a - max(0,a-1))"],"additional":40,"input":482,"actual":0,"guess":1,"previous_errors":3}
+{"case":"boundary_audit","os":"win32","before":10,"after":0,"refuted":5,"output_errors":0,"checks":8192,"probes":[0,6346,178]}
+{"case":"package","os":"win32","dist":false,"zip":"67f76a9fccca9bd1c50847dbea7d4e775211b5859145efcf0e4bb0344bf78b78","html":"08b5a4506b55b6157d5211b9f67c7392b6f6ff51784f76559a04a04aec0d03c3","size":99202,"node":{"node":"v22.24.0","solved":3527,"hold":107,"altered":11940,"lab":181,"mismatches":0,"examples":[]},"ui":{"exe":"chrome.exe","widths":[500,884,1360],"roundtrip":{"widths":[320,390,768,1366],"offline":true,"networkRequests":0,"saved":5661,"reloaded":true,"alteredRejected":true,"retainedGood":true}}}
+{"case":"file","name":"ZIP","size":99202,"sha":"67f76a9fccca9bd1c50847dbea7d4e775211b5859145efcf0e4bb0344bf78b78"}
+{"case":"file","name":"HTML","size":121229,"sha":"08b5a4506b55b6157d5211b9f67c7392b6f6ff51784f76559a04a04aec0d03c3"}

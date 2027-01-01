@@ -25,7 +25,7 @@ for(let key of ["direct","paired"])arms[key].solved=null;
 let calls=sel.map(r=>r.proposals).flat(),direct=sel.map(r=>r.direct).flat();
 groups[group]={tasks:subset.length,arms,confirmed:refs.filter(x=>x===true).length,disproved:refs.filter(x=>x===false).length,unanimous:sel.filter(r=>r.shared?.candidates?.length===3).length,learned:sel.filter(r=>flow?r.sequence.status==="checked":r.active).length,triggerOnly:sel.filter(r=>r.shared).length,model_proposals:calls.length,model_direct:direct.length,model_seconds:+([...calls,...direct].reduce((s,r)=>s+r.us,0)/1e6).toFixed(2)};
 }
-if(flow){
+if(flow&&all.every(r=>r.panel)){
 const panels=all.map(r=>r.panel);
 groups.panel={trials:panels.length,witness:panels.filter(r=>r.witness).length,
    clean_alarm:panels.filter(r=>r.clean_alarm).length,
@@ -35,7 +35,7 @@ groups.panel={trials:panels.length,witness:panels.filter(r=>r.witness).length,
 return groups;
 };
 
-for (const run of [53139118897,53140906477]) {
+for (const run of [53139118897,53140906477,53142585441]) {
   for (const os of ["win32","linux"]) {
     const path = "reports/"+run+"/"+os;
     const rows=fs.readFileSync(path+".jsonl","utf8").trim().split(/\r?\n/).map(JSON.parse);
