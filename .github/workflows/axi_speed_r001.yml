@@ -1,4 +1,4 @@
-name: AXI speed R068I
+name: AXI speed R069A
 on:
   push:
     branches: [research/axi-speed]
@@ -11,9 +11,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04]
+        os: [ubuntu-24.04, windows-2022]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 12
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -21,6 +21,23 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.11'
+      - name: Provide a Korean system font to the temporary Linux browser profile
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          set -eu
+          if ! fc-list :lang=ko | grep -q .; then
+            cd "$RUNNER_TEMP"
+            apt-get download fonts-nanum || { sudo apt-get update -qq && apt-get download fonts-nanum; }
+            dpkg-deb -x fonts-nanum_*.deb "$RUNNER_TEMP/font-test"
+            mkdir -p "$HOME/.local/share/fonts"
+            find "$RUNNER_TEMP/font-test" -name '*.ttf' -exec cp '{}' "$HOME/.local/share/fonts/" \;
+            fc-cache -f "$HOME/.local/share/fonts"
+          fi
+          fc-match :lang=ko
+          test -n "$(fc-list :lang=ko)"
+      - name: Test and restore all twenty-four examples inside the offline browser and Windows-compatible zipapp
+        run: python -I -B -X utf8 ci/zero_work_package.py --emit
       - name: Diagnose statement splits and adverse controls with no dependency on model outputs
         run: python -I -B -X utf8 ci/zero_policy_debug.py --strict
       - name: Check conclusions and witness receipts through AXI public API
@@ -30,5 +47,45 @@ jobs:
         if: always()
         run: python -I -B -X utf8 ci/zero_policy_random.py
       - name: Challenge inferred conditions with exceptions, action requests, uncertainty and converse errors
-        if: always()
         run: python -I -B -X utf8 ci/zero_policy_scope.py --strict
+      - name: Check already scored expressions as a development regression only
+        run: python -I -B -X utf8 ci/zero_prose_diagnostic.py --all --strict
+      - name: Exercise 140 random matchings with independent enumeration
+        if: always()
+        run: python -I -B -X utf8 ci/zero_match_parity.py
+      - name: Preserve contextual restrictions and refuse unknown filters
+        run: python -I -B -X utf8 ci/zero_work_boundary.py --strict
+      - name: Independently verify every narrowing step and smallest possible worst-case clarification over each pair
+        if: always()
+        run: python -I -B -X utf8 ci/zero_order_active.py --strict
+      - name: Identify what the frozen 1.5 missed in the R062 prose without modifying inputs
+        if: always()
+        run: python -I -B -X utf8 ci/zero_work_open62.py --trace --all --strict
+      - name: Compare ordered, unconstrained and conflicting proposals across both clients
+        run: python -I -B -X utf8 ci/zero_order_parity.py
+      - name: Challenge ordering in text alone with reversed proposals, contradictions and multiple valid schedules
+        run: python -I -B -X utf8 ci/zero_order_test.py --strict
+      - name: Inspect unresolved record requests after first scoring
+        if: always()
+        run: python -I -B -X utf8 ci/zero_work_open_check.py --all --strict
+      - name: Verify policy synthesis, reducers on synthetic batches, held inputs and repeated replay
+        if: always()
+        run: python -I -B -X utf8 ci/zero_work_tests.py
+      - name: Investigate ambiguity
+        if: always()
+        run: python -I -B -X utf8 ci/zero_work_scope.py --trace --strict
+      - name: Rerun archived prior questions as development diagnostics only
+        if: always()
+        run: python -I -B -X utf8 ci/zero_work_regression.py --strict
+      - name: All prior development questions
+        if: always()
+        run: python -I -B -X utf8 ci/zero_work_coverage.py --strict
+      - name: Compare complete Python and browser decisions, evidence and counterexamples
+        if: always()
+        run: python -I -B -X utf8 ci/zero_work_parity.py
+      - name: Check 1800 threshold, scope and aggregate variants from both engines
+        if: always()
+        run: python -I -B -X utf8 ci/zero_work_mutations.py --strict
+      - name: Cross-check random field permutations, independent row selection, group ties and ambiguous phrases
+        if: always()
+        run: python -I -B -X utf8 ci/zero_work_compositions.py --strict
