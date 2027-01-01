@@ -88,7 +88,7 @@ def plain(text,schema,rows):
         if len(found)==1 and found[0][0]==0 and schema.get(found[0][2],{}).get("type")=="int":
             text="전체 "+text
     m=re.search(MEASURE,text)
-    if m and re.search(r"가장|제일|최대|최소|중앙값|합계|총합",text[:m.start()]):
+    if m and re.search(r"(?:가장|제일)\s*(?:많|큰|작|적|긴|짧|낮|높)|최[대댓소솟]값|중앙값|합계|총합",text[:m.start()]):
         seen={term for a,b,term in spans(text[:m.start()],vocab) if term in schema and schema[term]["type"]=="int"}
         if len(seen)==1:
             need(schema[next(iter(seen))]["unit"]==m[1],"unit")

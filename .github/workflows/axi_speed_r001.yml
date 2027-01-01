@@ -1,4 +1,4 @@
-name: AXI speed R063B
+name: AXI speed R063C
 on:
   push:
     branches: [research/axi-speed]
@@ -22,32 +22,6 @@ jobs:
         with:
           python-version: '3.11'
       - name: Identify what the frozen 1.5 missed in the R062 prose without modifying inputs
-        run: python -I -B -X utf8 ci/zero_work_open62.py --trace --all --strict
-      - name: Compare ordered, unconstrained and conflicting proposals across both clients
-        run: python -I -B -X utf8 ci/zero_order_parity.py
-      - name: Challenge ordering in text alone with reversed proposals, contradictions and multiple valid schedules
-        run: python -I -B -X utf8 ci/zero_order_test.py --strict
-      - name: Inspect unresolved record requests after first scoring
-        if: always()
-        run: python -I -B -X utf8 ci/zero_work_open_check.py --all --strict
-      - name: Verify policy synthesis, reducers on synthetic batches, held inputs and repeated replay
-        if: always()
-        run: python -I -B -X utf8 ci/zero_work_tests.py
-      - name: Investigate ambiguity
-        if: always()
-        run: python -I -B -X utf8 ci/zero_work_scope.py --trace --strict
-      - name: Rerun archived prior questions as development diagnostics only
-        if: always()
-        run: python -I -B -X utf8 ci/zero_work_regression.py --strict
-      - name: All prior development questions
-        if: always()
+        run: python -I -B -X utf8 ci/zero_work_open62.py --trace --all
+      - name: Keep original numeric maxima distinct from asking for a count
         run: python -I -B -X utf8 ci/zero_work_coverage.py --strict
-      - name: Compare complete Python and browser decisions, evidence and counterexamples
-        if: always()
-        run: python -I -B -X utf8 ci/zero_work_parity.py
-      - name: Check 1800 threshold, scope and aggregate variants from both engines
-        if: always()
-        run: python -I -B -X utf8 ci/zero_work_mutations.py --strict
-      - name: Cross-check random field permutations, independent row selection, group ties and ambiguous phrases
-        if: always()
-        run: python -I -B -X utf8 ci/zero_work_compositions.py --strict

@@ -238,7 +238,7 @@ function createWork(data) {
       if(found.length===1&&found[0][0]===0&&schema[found[0][2]]?.type==="int")text="전체 "+text;
     }
     const measure=pattern(S.measure,"").exec(text);
-    if(measure&&/가장|제일|최대|최소|중앙값|합계|총합/.test(text.slice(0,measure.index))){
+    if(measure&&/(?:가장|제일)\s*(?:많|큰|작|적|긴|짧|낮|높)|최[대댓소솟]값|중앙값|합계|총합/.test(text.slice(0,measure.index))){
       const seen=unique(mentions(text.slice(0,measure.index),vocab).map(t=>t[2]).filter(k=>schema[k]?.type==="int"));
       if(seen.length===1){
         need(schema[seen[0]].unit===measure[1],"unit");
