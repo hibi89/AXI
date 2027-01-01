@@ -10,6 +10,8 @@ import zero_build as old
 from axi.zero_work import TITLES,VERSION,OPS,LINKS
 from axi.zero_work_schema import REASONS
 from axi.zero_work_read import language
+from axi.zero_order_read import language as order_language
+from axi.zero_order import REASONS as ORDER_REASONS, LABELS
 
 FILES=("zero_work","zero_work_model","zero_work_schema","zero_work_read","zero_work_learn","zero_work_plan","zero_work_batch","zero_work_prose","zero_order","zero_order_read")
 WEB=Path(__file__).parent/"zero_work"
@@ -17,9 +19,11 @@ VERSION_NAME="1.5"
 
 
 def web_engine():
-    raw=json.dumps(dict(version=VERSION,language=language(),titles=TITLES,links=LINKS,ops=OPS,reasons=REASONS),
+    sequence=dict(**order_language(),reasons=ORDER_REASONS,labels=LABELS)
+    raw=json.dumps(dict(sequence=sequence,version=VERSION,language=language(),titles=TITLES,links=LINKS,ops=OPS,reasons=REASONS),
                    ensure_ascii=False,sort_keys=True,separators=(",",":"))
-    body="const AX_WORK="+raw+";\n"+old.text(WEB/"work.js")+"\n"
+    code=old.text(WEB/"work.js").replace("  // EMBED_ORDER",old.text(WEB/"order.js"))
+    body="const AX_WORK="+raw+";\n"+code+"\n"
     assert "</script" not in body.lower()
     return body
 

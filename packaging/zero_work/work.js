@@ -204,6 +204,29 @@ function createWork(data) {
     return false;
   }
 
+  function plain(input,schema,rows){
+    const S=L.style,vocab=unique([...keys(schema),...rows.flatMap(r=>Object.values(r).filter(v=>typeof v==="string"))]);
+    let text=input.replace(pattern(S.quoted,"g"),(raw,name)=>vocab.includes(name)?name:raw);
+    text=text.replace(pattern(S.annotation,"g"),(_,key,unit)=>{
+      need(own(schema,key)&&schema[key].unit===unit,"unit");
+      return key;
+    });
+    for(const marker of [S.greeting,S.intro,S.topic]){
+      const match=pattern(marker).exec(text);
+      if(match&&!mentions(match[0],vocab).length&&!pattern(L.block+"|"+S.alert+"|"+L.unsupported).test(match[0].replace(pattern(S.meta,"g"),""))){
+        text=text.slice(match[0].length).trim();
+      }
+    }
+    const dup=pattern(S.dup,"").exec(text);
+    if(dup&&!mentions(dup[0],vocab).length&&/중복|고유|서로\s*다른/.test(text.slice(dup[0].length)))
+      text=text.slice(dup[0].length).trim();
+    const end=pattern(S.close,"").exec(text);
+    if(end&&!mentions(end[0],vocab).length){
+      const phrase=/^(더해|합산해)/.test(end[0])?" 합산해줘.":/^세어/.test(end[0])?" 세어줘.":/^보여/.test(end[0])?" 보여줘.":" 알려줘.";
+      text=text.slice(0,end.index).trim()+phrase;
+    }
+    return text.trim();
+  }
   function prepare(q,schema,rows) {
     const rule=L.plan,match=(x,t)=>pattern(rule[x],"").exec(t),n=v=>rule.numerals[v]||Number(v);
     const group=match("by",q),scale=match("scale",q);
@@ -234,7 +257,9 @@ function createWork(data) {
     return ["전체 "+rest,tag];
   }
   function extract(input,schema,rows){
-    const [q,plan]=prepare(input,schema,rows),guide=read(q,schema,rows);
+    const cleanText=plain(input,schema,rows);
+    const [q,plan]=prepare(cleanText,schema,rows),guide=read(q,schema,rows);
+    if(cleanText!==input)guide.reworded=cleanText;
     if(plan){
       need(["count","sum","min","max","distinct","median"].includes(guide.mode),"action");
       if(plan.op!=="group")need(guide.target===plan.rank&&guide.mode==="sum"&&!guide.facts.length,"action");
@@ -422,6 +447,7 @@ function createWork(data) {
       if(!f.negative||links.has(j)||facts[j-1].negative)continue;
       const gap=q.slice(facts[j-1].b,f.a);
       if(pattern(L.group_end,"").test(gap)||!pattern(L.conjunct).test(gap))continue;
+      if(f.negative_source==="배제"&&links.has(j-1)&&![...links].some(i=>facts[i].field===f.field))continue;
       need(j===1&&facts.length===2&&!links.size&&"제빼세뺀".includes(f.negative_source[0]),"logical");
       const reverse={ge:"lt",le:"gt",lt:"ge",gt:"le",eq:"ne",ne:"eq"};
       for(const r of facts)Object.assign(r,{op:reverse[r.op],negative:false,group:"any",complement:f.negative_source});
@@ -781,7 +807,16 @@ function createWork(data) {
     need(same([value,order],batch(guide,rows,selected,true)),"unverified");
     return {value,selected:order.map(i=>i+1)};
   }
+  // EMBED_ORDER
+  function isOrder(question,source){
+    if(source!=null&&!(typeof source==="string"&&!source.trim()))return false;
+    if(typeof question!=="string"||!/순서|차례|순번/.test(question))return false;
+    const lines=question.trimEnd().split(/\r?\n/);
+    return !(lines.length>2&&(["\t","|",","].some(s=>lines.filter(x=>x.includes(s)).length>1)
+      ||lines.slice(1).some(v=>/^\s*\d/.test(v))));
+  }
   function run(question,source=null,draft=null){
+    if(isOrder(question,source))return {result:orderResult(question,draft)};
     try{
       const {q,schema,rows,profile}=inputs(question,source);
       const guide=extract(q,schema,rows);
@@ -821,5 +856,5 @@ function createWork(data) {
     if(disjunction.length&&!disjunction.some(Boolean))failed.push("선택 조건 미충족");
     return failed;
   }
-  return {run,inputs,extract,execute,compile,proposalFromText,same,stable,reason,original};
+  return {run,inputs,isOrder,orderResult,extract,execute,compile,proposalFromText,same,stable,reason,original};
 }

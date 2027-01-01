@@ -18,6 +18,9 @@ TOPIC=(r"^(?:분야\s+)?(?:[가-힣A-Za-z]{2,12}\s+){0,2}?[가-힣A-Za-z]{1,16}?
        r"(?:\s*분야에서|\s*업무에서|\s*기록에서|\s*경기에서|\s*대회에서|\s*현장에서|\s*시설의|\s*장부에서|\s*일지에서|\s*자료에서|\s*관련해서|\s*관련하여)\s+")
 ANNOTATION=r"(?<![a-zA-Z0-9가-힣_])("+KEY+r")\s*\(("+UNIT_RE+r")\)"
 QUOTED=r"[‘'“\x22]([A-Za-z가-힣][A-Za-z가-힣0-9_]{0,47})[’'”\x22]"
+META=r"(?:작성|정리|작업|검토)\s*중인\s+(?=메모|문서|자료|명부|대장)"
+DUP=(r"^(?:한|두|세|네|다섯|여러|몇)\s*번\s*(?:뽑혀도|있어도|나와도|나오더라도|기록돼도|등장해도|신청해도|등록해도)\s*"
+     r"같은\s*(?:사람|항목|업체|고객|팀|이름)(?:은|는)?\s*한\s*번(?:씩)?만(?:이야|입니다|세어|세어줘|세어\s*줘)?[.!,]\s*")
 ALERT=(r"오늘|내일|작년|올해|지난|기간|전용|반품|아침|저녁|새벽|오전|오후|밤|(?:^|[가-힣])만(?:$|\s)|"
        r"해당|평일|주중|주말|필터|조건|미만|초과|정상|여부|국내|제외|빼|선택|관련자|"
        r"하지만|대신|우선|아닌|외의|추가|없|오직|하고|또는|혹은|하면서|이거나|중에서|고객만|최근|"
@@ -26,7 +29,7 @@ ALERT=(r"오늘|내일|작년|올해|지난|기간|전용|반품|아침|저녁|�
 
 def style():
     return dict(greeting=GREETING,close=CLOSE,intro=INTRO,topic=TOPIC,annotation=ANNOTATION,
-                quoted=QUOTED,alert=ALERT)
+                quoted=QUOTED,alert=ALERT,meta=META,dup=DUP)
 
 
 def plain(text,schema,rows):
@@ -45,8 +48,11 @@ def plain(text,schema,rows):
     for pattern in (GREETING,INTRO,TOPIC):
         m=re.match(pattern,text,re.I)
         if (m and not spans(m[0],vocab)
-                and not re.search(BLOCK+"|"+ALERT+"|"+UNSUPPORTED,m[0],re.I)):
+                and not re.search(BLOCK+"|"+ALERT+"|"+UNSUPPORTED,re.sub(META,"",m[0]),re.I)):
             text=text[m.end():].strip()
+    m=re.match(DUP,text)
+    if m and not spans(m[0],vocab) and re.search(r"중복|고유|서로\s*다른",text[m.end():]):
+        text=text[m.end():].strip()
     m=re.search(CLOSE,text)
     if m and not spans(m[0],vocab):
         if m[0].startswith(("더해","합산해")):
