@@ -4,9 +4,10 @@ const get=id=>document.getElementById(id);
 const node=(tag,text="")=>{const el=document.createElement(tag);el.textContent=text;return el};
 const num=n=>n.toLocaleString("ko-KR");
 const words=(row,plan)=>row.map((v,i)=>v?plan.names[i]+" "+num(v)+(plan.units[i]||"개"):"").filter(Boolean).join(", ")||"없음";
-let snapshot=null, display="";
+let snapshot=null, display="",revision=0;
 function hide(isHold,message){
-  snapshot=null;display="";
+  snapshot=null;display="";revision++;
+  get("loadStatus").textContent="";get("lab").replaceChildren();get("lab").hidden=true;
   get("hero").className=isHold?"hero hold":"hero wait";
   get("heading").textContent=isHold?"계산 보류":"재고 계산";
   get("badge").textContent=isHold?"입력 확인":"계산 전";
@@ -80,30 +81,36 @@ function render(out,claims){
   });
   get("split").textContent="전체 배분 내역\n"+text.join("\n");
   get("claim").hidden=!claims.length;
-  const note=claims.map(v=>num(v)+"세트 예상 → "+(v===k?"일치":v>k?"재고 부족":"최대 "+num(k-v)+"세트 더 가능")).join(" · ");
+  const note=(claims.length>1&&new Set(claims).size===1&&claims[0]!==k?"모두 같은 오답입니다. ":"")+claims.map(v=>num(v)+"세트 예상 → "+(v===k?"일치":v>k?"재고 부족":"최대 "+num(k-v)+"세트 더 가능")).join(" · ");
   get("claim").textContent=note;
-  snapshot={version:"AX ZERO 1.0",input:q,claims,...out};
-  display=[q,"최대 "+num(k)+"세트",note,get("reason").textContent,...lines,...summary,get("split").textContent].filter(Boolean).join("\n");
+  snapshot=out;
+  const analysis=labPanel(out.lab,out.sources,plan);
+  display=[q,"최대 "+num(k)+"세트",note,get("reason").textContent,analysis,...lines,...summary,get("split").textContent].filter(Boolean).join("\n");
 }
 function calculate(user=false){
+  get("loadStatus").textContent="";
+  const sources=get("formula").value.split(/\n/).map(x=>x.trim()).filter(Boolean);
   const raw=get("guess").value.trim();
   const claims=raw?raw.split(",").map(x=>x.trim()):[];
-  if(claims.length>8||claims.some(s=>!/^[0-9]{1,13}$/.test(s)||+s>8e12)){
+  if(sources.length>6||sources.some(x=>x.length>1024)){
+    hide(true,"식은 1줄에 1개, 줄당 1,024자 이내로 최대 6개까지 입력할 수 있습니다.");
+  }else if(claims.length>8||claims.some(s=>!/^[0-9]{1,13}$/.test(s)||+s>8e12)){
     hide(true,AX_DATA.reasons.proposal);
   }else{
-    const out=ax.answer(get("q").value);
+    const out=makeRecord(get("q").value,claims.map(Number),sources,!!sources.length||get("labControls").open);
     if(out.status==="SOLVED")render(out,claims.map(Number));
     else hide(true,out.message);
   }
   if(user&&matchMedia("(max-width:830px)").matches)get("result").scrollIntoView({block:"start"});
 }
 function sample(i){
-  get("q").value=AX_DATA.examples[i];get("guess").value="";clearResult();calculate();
+  get("q").value=AX_DATA.examples[i];get("guess").value=get("formula").value="";get("labControls").open=false;clearResult();calculate();
 }
 for(const b of document.querySelectorAll("[data-n]"))b.addEventListener("click",()=>sample(+b.dataset.n));
 get("q").addEventListener("input",clearResult);
 get("guess").addEventListener("input",clearResult);
-get("clear").onclick=()=>{get("q").value=get("guess").value="";clearResult();get("q").focus()};
+get("formula").addEventListener("input",clearResult);
+get("clear").onclick=()=>{get("q").value=get("guess").value=get("formula").value="";get("labControls").open=false;clearResult();get("q").focus()};
 get("go").onclick=()=>calculate(true);
 document.addEventListener("keydown",e=>{
   if(e.key==="Enter"&&(e.ctrlKey||e.metaKey||e.target===get("guess"))){
@@ -132,4 +139,103 @@ get("save").onclick=()=>{
   get("notice").textContent="입력과 계산 근거가 담긴 JSON 파일 저장을 요청했습니다.";
 };
 get("print").onclick=()=>{if(snapshot)window.print()};
+const laboratory=counterLab(ax);
+function labPanel(batch,sources,plan) {
+  const box=get("lab");
+  box.replaceChildren();
+  box.hidden=!batch;
+  if(!batch)return "";
+  const result=[];
+  const line=(tag,s,style="")=>{
+    const e=node(tag,s);e.className=style;box.append(e);result.push(s);
+  };
+  line("h3",batch.microcases?"작은 재고 "+num(batch.microcases)+"건 독립 검산":"현재 재고만 검산");
+  if(!batch.microcases)line("p","재료 종류나 사용량이 탐색 범위를 넘었습니다. 이 경우 다른 재고에서의 오답은 찾을 수 없습니다.");
+  line("p",batch.symbols.join(", "));
+  const joint=batch.shared;
+  const show=(v)=>v===null?"계산 불가":String(v);
+  const example=r=>r.x.map((k,i)=>plan.names[i]+" "+num(k)+(plan.units[i]||"개")).join(", ");
+  if(joint){
+    const msg=joint.candidates.join("·")+"번 식이 "+example(joint)+"일 때 모두 "+show(joint.predicted)+"세트라고 답했습니다. 실제 최대 수량은 "+num(joint.actual)+"세트입니다.";
+    let reason="";
+    if(plan.slots){
+      const p=joint.certificate.proof;
+      reason=" "+num(joint.actual+1)+"세트에는 "+p.ids.map(i=>plan.names[i]).join(" + ")+" 합계가 "+num(p.required)+"만큼 필요하지만 "+num(p.have)+"만 있습니다.";
+    }
+    line("p",msg+reason,"found");
+  }
+  if(sources.length>=2)line("p","둘 이상 같은 오답 "+num(batch.shared_cases)+"건 · 모두 같은 오답 "+num(batch.unanimous_cases)+"건");
+  for(const [i,r] of batch.predictions.entries()){
+    line("code",(i+1)+". "+sources[i]);
+    if(r.status==="invalid")line("p","식을 읽을 수 없습니다. 기호와 변수 이름을 확인하세요.","found");
+    else if(r.errors){
+      const c=r.counterexample;
+      line("p","현재 예상 "+show(r.predicted)+" · "+num(batch.tested)+"건 중 "+num(r.errors)+"건 불일치 또는 계산 불가. 예를 들어 "+example(c)+"일 때 예상 "+show(c.predicted)+", 실제 "+num(c.actual));
+    }else line("p",num(batch.tested)+"건에서 일치했습니다. 확인한 범위에만 해당합니다.");
+  }
+  if(batch.replacement){
+    line("p","배분 조건에서 도출한 최대 수량 계산식","ok");
+    line("code",batch.replacement);
+  }else line("p","교정 방법은 두 제조법을 섞는 범위가 겹치는지 확인해 최대 제작 수를 찾는 것입니다.","ok");
+  line("p","식과 관계없이 재고와 조건에서 다시 계산한 수량을 최종 답으로 사용합니다.");
+  return result.join("\n");
+}
+function makeRecord(q,claims,sources,runLab){
+  const out=ax.answer(q);
+  if(out.status!=="SOLVED")return out;
+  const record={version:"AX ZERO 1.0",input:q,claims,sources,...out};
+  if(runLab){
+    try{record.lab=laboratory.run(out,sources)}
+    catch(_){return {status:"HOLD",message:"독립 검산이 완료되지 않았습니다. 조건과 식을 확인하세요."}}
+  }
+  return record;
+}
+function same(a,b){
+  if(a===b)return true;
+  if(!a||!b||typeof a!=="object"||typeof b!=="object"||Array.isArray(a)!==Array.isArray(b))return false;
+  const keys=Object.keys(a);
+  return keys.length===Object.keys(b).length&&keys.every(k=>Object.prototype.hasOwnProperty.call(b,k)&&same(a[k],b[k]));
+}
+function recheck(raw){
+  if(typeof raw!=="string"||raw.length>2000000)throw Error();
+  const d=JSON.parse(raw);
+  if(!d||d.version!=="AX ZERO 1.0"||typeof d.input!=="string"||d.input.includes("\r")||
+     !Array.isArray(d.claims)||d.claims.length>8||d.claims.some(n=>!Number.isSafeInteger(n)||n<0||n>8e12)||
+     !Array.isArray(d.sources)||d.sources.length>6||d.sources.some(s=>typeof s!=="string"||s.length>1024||/[\r\n]/.test(s)||!s.length)||
+     (d.sources.length&&!d.lab))throw Error();
+  const out=makeRecord(d.input,d.claims,d.sources,!!d.lab);
+  if(out.status!=="SOLVED"||!same(out,d))throw Error();
+  return out;
+}
+function putRecord(out){
+  get("q").value=out.input;
+  get("guess").value=out.claims.join(", ");
+  get("formula").value=out.sources.join("\n");
+  get("labControls").open=!!out.lab;
+  clearResult();
+  render(out,out.claims);
+}
+get("restore").onclick=()=>get("upload").click();
+get("upload").onchange=async e=>{
+  const file=e.target.files[0];e.target.value="";
+  if(!file)return;
+  const active=revision;
+  try{
+    if(file.size>2000000)throw Error();
+    const raw=await file.text();
+    if(active!==revision)return;
+    const checked=recheck(raw);
+    putRecord(checked);
+    get("loadStatus").textContent="검증서의 입력으로 다시 계산한 결과가 일치합니다.";
+  }catch(_){
+    if(active===revision)get("loadStatus").textContent="파일이 손상되었거나 계산이 일치하지 않습니다. 현재 내용은 그대로 두었습니다.";
+  }
+};
+get("demo").onclick=()=>{
+  get("q").value=AX_DATA.examples[0];
+  get("guess").value="";
+  get("labControls").open=true;
+  get("formula").value="sum([min(a,b),(a+b)//2])\na+b\n2*min(a,b)";
+  clearResult();calculate(true);
+};
 sample(0);

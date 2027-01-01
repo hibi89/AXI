@@ -24,7 +24,7 @@ def text(path):
 def browser():
     data=json.dumps(dict(**GRAMMAR,examples=EXAMPLES,reasons=REASONS),ensure_ascii=False,sort_keys=True)
     assert "</script" not in data.lower()
-    core="const AX_DATA="+data+";\n"+text(WEB/"engine.js")
+    core="const AX_DATA="+data+";\n"+text(WEB/"engine.js")+"\n"+text(WEB/"lab.js")
     html=text(WEB/"page.html").replace("/* ENGINE */",core).replace("/* VIEW */",text(WEB/"view.js"))
     assert "/* ENGINE */" not in html and html.count("</script>")==2
     return html.encode()

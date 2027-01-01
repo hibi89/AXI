@@ -41,6 +41,18 @@ h2{font-size:19px;line-height:1.4}
 textarea,input{display:block;width:100%;resize:vertical;outline-offset:1px;background:#fbfcfa;border:1px solid #c9d5ce;border-radius:12px;padding:14px;line-height:1.75}
 textarea{min-height:136px;font-size:16px}
 input{padding:10px 14px}
+#formula{font:13px/1.6 Consolas,monospace;min-height:102px;padding:10px;margin-top:11px}
+.subtle{color:var(--accent);font-size:13px;border:0;padding:5px 0;background:none;text-decoration:underline;text-underline-offset:3px}
+#demo{padding:8px 12px;border-color:#b8d9cb;background:#eff8f3;color:#005844;margin-top:12px}
+#demo:hover{background:#e2f4eb}
+#lab{margin-top:15px}
+#lab h3{margin-bottom:5px}
+#lab p{font-size:14px;line-height:1.6;margin-top:7px}
+#lab .found{background:#fff3df;color:#6b4116;border-radius:9px;padding:12px 14px}
+#lab .ok{background:#e5f4ec;color:#0e5442;border-radius:9px;padding:12px 14px}
+#lab code{font:13px/1.6 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;display:block}
+#loadStatus{font-size:13px;color:#64503e}#upload[hidden]{display:none}
+#tools{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px}
 .field{display:block;margin:18px 0 7px;font-size:14px;font-weight:700}
 .field span{font-weight:400;color:var(--muted)}
 .actions{margin-top:20px}
@@ -90,7 +102,7 @@ footer{border-top:1px solid #d2dad1;margin:28px 0 20px;padding-top:15px;display:
 footer span:last-child{white-space:nowrap;letter-spacing:.08em}
 @media(max-width:830px){.wrap{width:min(640px,92%)}.grid{grid-template-columns:1fr}.intro{padding:23px 0 19px}.body,.hero{padding:20px}.tabs{margin-top:14px}.hint{display:none}.input{padding:20px}.intro p{font-size:14px}header{padding:15px 0}}
 @media(max-width:440px){.mark small{display:none}.hero,.input,.body{padding:17px}.tabs button{font-size:12px;padding:6px 10px}textarea{min-height:155px}.tools button{padding:10px 7px;min-width:70px}.online{font-size:12px}table{font-size:13px}td,th{padding-left:6px}footer{flex-direction:column;gap:8px}}
-@media print{body{background:white}.intro,.tabs,.actions,.tools,.hint,footer,#notice,details:not([open]){display:none}.grid{display:block}.box{box-shadow:none;border:none}.hero,.hero h2,.hero #reason,.hero #badge,.hero #reason b{background:white;color:black}.hero{padding-bottom:0}.hero:after{display:none}textarea{display:none}#printq{display:block!important;white-space:pre-wrap}#amount{font-size:36px}.body{padding-top:5px}.input{padding-bottom:5px}tr{break-inside:avoid}}
+@media print{body{background:white}.intro,.tabs,.actions,.tools,.hint,footer,#notice,#tools,#loadStatus,#labControls,#guess,.field,details:not([open]){display:none}.grid{display:block}.box{box-shadow:none;border:none}.hero,.hero h2,.hero #reason,.hero #badge,.hero #reason b{background:white;color:black}.hero{padding-bottom:0}.hero:after{display:none}textarea{display:none}#printq{display:block!important;white-space:pre-wrap}#amount{font-size:36px}.body{padding-top:5px}.input{padding-bottom:5px}tr{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -101,7 +113,7 @@ footer span:last-child{white-space:nowrap;letter-spacing:.08em}
 </header>
 <main>
   <div class="intro"><h1>지금 재고로 몇 세트까지 만들 수 있을까?</h1>
-  <p>재료와 한 세트의 구성만 적으세요. 최대 수량을 계산하고 실제 배분이 가능한지 검산합니다.</p></div>
+  <p>재료와 한 세트의 구성만 적으세요. 조건을 읽고 실제 배분과 최대 수량을 검산합니다.</p></div>
   <div class="grid">
     <section class="box input">
       <div class="hrow"><h2><label for="q">재고와 조건</label></h2><span class="caption">한국어 · English</span></div>
@@ -113,8 +125,17 @@ footer span:last-child{white-space:nowrap;letter-spacing:.08em}
       <p id="printq" hidden></p>
       <label class="field" for="guess">비교할 예상 수량 <span>· 선택</span></label>
       <input type="text" id="guess" autocomplete="off" maxlength="132" placeholder="예를 들어 6 또는 6, 6, 7">
+      <details id="labControls"><summary>여러 풀이를 반례로 검사하기</summary>
+        <p>재고에 쓴 순서대로 재료는 a, b, c입니다. 식을 한 줄에 하나씩 6개까지 적으세요. 조건에 맞는 작은 재고 조합을 만들어 따로 계산합니다.</p>
+        <label class="field" for="formula">비교할 식 <span>· 선택</span></label>
+        <textarea id="formula" maxlength="6150" rows="3" spellcheck="false" autocapitalize="off" placeholder="min(a,b)&#10;(a+b)//2"></textarea>
+        <p>정수와 + − * // % min max abs sum([…])을 씁니다. // 는 내림 나눗셈입니다. 식이 없어도 작은 재고를 검사할 수 있습니다.</p>
+      </details>
       <div class="actions"><button id="clear">지우기</button><button class="primary" id="go">계산하고 검증하기 <span aria-hidden="true">→</span></button></div>
-      <p class="hint">Ctrl + Enter로도 계산할 수 있어요.</p>
+      <div id="tools"><button id="demo">세 풀이의 공통 오답 찾기</button>
+        <button class="subtle" id="restore">검증서 열기</button><input type="file" accept=".json,application/json" id="upload" hidden></div>
+      <p id="loadStatus" role="status"></p>
+      <p class="hint">공통 오답 예시는 구슬 문제와 세 식을 불러옵니다. 계산 단축키는 Ctrl + Enter입니다.</p>
       <details id="guide"><summary>어떻게 입력하나요?</summary>
         <p>먼저 <code>재고: 사과 10개, 배 6개</code>처럼 적고, 다음 줄에 <code>세트당 사과 2개, 배 1개</code>를 적으세요.</p>
         <p><b>섞어서 사용</b> · <code>사과/배 2개</code>는 두 종류에서 합쳐 2개를 씁니다. <code>아무거나 1개</code>는 전체 재료 중 1개입니다.</p>
@@ -130,6 +151,7 @@ footer span:last-child{white-space:nowrap;letter-spacing:.08em}
       </div>
       <div class="body" id="detail">
         <p id="claim" hidden></p>
+        <div id="lab" hidden></div>
         <h3>재고 사용량</h3>
         <table aria-label="재료별 사용량"><thead><tr><th>재료</th><th>재고</th><th>사용</th><th>남음</th></tr></thead><tbody id="rows"></tbody></table>
         <h3 class="subheading" id="needTitle">읽어낸 조건</h3><div id="requirements"></div>

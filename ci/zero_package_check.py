@@ -22,7 +22,7 @@ from zero_domains30 import TEXT,inputs
 
 NODE=r"""
 const engine=createZero(AX_DATA);
-const cases=JSON.parse(require("fs").readFileSync(0,"utf8"));
+const [cases,challenge]=JSON.parse(require("fs").readFileSync(0,"utf8"));
 let solved=0,hold=0,altered=0,fail=[];
 for(const [q,value] of cases){
   const r=engine.answer(q);
@@ -43,7 +43,15 @@ for(const [q,value] of cases){
     altered++;
   }
 }
-console.log(JSON.stringify({node:process.version,solved,hold,altered,mismatches:fail.length,examples:fail.slice(0,4)}));
+const testLab=counterLab(engine);
+for(const [q,src,expected] of challenge){
+  const out=engine.answer(q), lab=testLab.run(out,src);
+  const actual=[lab.microcases,lab.tested,lab.shared_cases,lab.unanimous_cases,
+    lab.shared&&[lab.shared.x,lab.shared.candidates,lab.shared.actual,lab.shared.predicted],
+    lab.replacement,lab.predictions.map(x=>[x.status,x.predicted??null,x.errors??null])];
+  if(JSON.stringify(actual)!==JSON.stringify(expected))fail.push(["lab",q,actual,expected]);
+}
+console.log(JSON.stringify({node:process.version,solved,hold,altered,lab:challenge.length,mismatches:fail.length,examples:fail.slice(0,4)}));
 """
 
 QA=r"""
@@ -78,6 +86,36 @@ QA=r"""
   check(el("amount").textContent==="0"&&!el("detail").hidden,"zero");
   el("clear").click();
   check(!el("q").value&&!snapshot&&el("detail").hidden,"clear");
+  el("demo").click();
+  check(snapshot.lab.shared.x.join(",")==="1,1"&&snapshot.lab.shared.candidates.length===3,"joint");
+  check(snapshot.lab.shared.predicted===2&&snapshot.lab.shared.actual===0,"oracle");
+  check(el("lab").textContent.includes("공통")||el("lab").textContent.includes("모두 같은 오답"),"feedback");
+  check(el("lab").scrollWidth<=el("lab").clientWidth+1,"inner");
+  const raw=JSON.stringify(snapshot);
+  const orig=recheck(raw);
+  el("clear").click();
+  putRecord(orig);
+  check(snapshot.lab.predictions[0].errors===118,"restore");
+  for(const part of ["lab","proof","allocation","plan","left","value","sources"]){
+    const d=JSON.parse(raw);
+    if(part==="lab")d.lab.shared.actual=2;
+    if(part==="allocation")d.allocation[0][0]++;
+    if(part==="plan")d.plan.x[0]++;
+    if(part==="left")d.left[0]++;
+    if(part==="value")d.value++;
+    if(part==="proof")d.proof.have++;
+    if(part==="sources")d.sources[0]="7";
+    let rejected=false;
+    try{recheck(JSON.stringify(d))}catch(_){rejected=true;}
+    check(rejected,"altered-"+part);
+  }
+  type("formula","window.open(0)");
+  el("go").click();
+  check(snapshot.lab.predictions[0].status==="invalid","formula");
+  type("formula","1\n2\n3\n4\n5\n6\n7");
+  el("go").click();
+  check(el("detail").hidden,"too-many");
+  el("clear").click();
   el("guide").open=true;
   check(doc.scrollWidth<=innerWidth,"guide");
   doc.dataset.qa="pass";
@@ -136,9 +174,23 @@ def node_checks(html,folder):
         assert answer(q)["status"]=="SOLVED",(q,answer(q))
         samples.append(q)
     cases=[[q,answer(q).get("value")] for q in dict.fromkeys(samples)]
+    challenge=[]
+    probes=[
+        ["sum([min(a,b),(a+b)//2])","a+b","2*min(a,b)","min(a,b,(a+b)//3)"],
+        ["a//0","abs(a-b)","a//-3","b%(-2)","min(a)","x"],
+        ["2**8","__import__('os')","(b+c)*2%3","min([a,b])","sum([a,-b])","a//3"],
+    ]
+    for i,q in enumerate(list(EXAMPLES)+[s.format(**inputs(k,"lab-31",1)[0]) for k,s in TEXT.items()]):
+        for src in probes:
+            lab=answer(q,formulas=src)["lab"]
+            joint=lab["shared"]
+            expected=[lab["microcases"],lab["tested"],lab["shared_cases"],lab["unanimous_cases"],
+                joint and [list(joint["stock"].values()),joint["candidates"],joint["actual"],joint["predicted"]],
+                lab["replacement"],[[r["status"],r.get("predicted"),r.get("errors")] for r in lab["predictions"]]]
+            challenge.append([q,src,expected])
     script=folder/"verify.cjs"
     script.write_text(html.split("<script>")[1].split("</script>")[0]+NODE,encoding="utf8")
-    result=subprocess.run(["node",str(script)],cwd=folder,input=json.dumps(cases),encoding="utf8",
+    result=subprocess.run(["node",str(script)],cwd=folder,input=json.dumps([cases,challenge]),encoding="utf8",
                           capture_output=True,timeout=40)
     assert result.returncode==0,result.stderr[-1600:]
     test=json.loads(result.stdout)
@@ -172,8 +224,11 @@ def chrome_checks(path,screenshot=False):
         assert r.returncode==0 and 'data-qa="pass"' in dom[:500],(dom[:400],r.stderr.decode("utf8","replace")[-700:])
         widths.append(int(re.search('data-width="([0-9]+)"',dom)[1]))
     if screenshot:
+        screen=folder/"demo.html"
+        screen.write_text(html.replace("</body>",'<script>document.getElementById("demo").click()</script></body>'),encoding="utf8")
+        start=[arg if not arg.startswith("--window-size") else "--window-size=1376,1700" for arg in start]
         preview=folder/"screen.png"
-        subprocess.run([*start,"--screenshot="+str(preview),path.as_uri()],
+        subprocess.run([*start,"--screenshot="+str(preview),screen.as_uri()],
                        capture_output=True,timeout=40,check=True)
         build.emit("PREVIEW",preview.read_bytes())
     return dict(exe=Path(exe).name,widths=widths)
