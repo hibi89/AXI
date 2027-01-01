@@ -57,7 +57,7 @@ def rules():
 
 
 def language():
-    return dict(inventory=INVENTORY,numerals=NUM,label=LABEL,each=EACH,different=DIFFERENT,unique=ROUTE,want=WANT,ask=ASK,aim=AIM,skip=SKIP,bad=BAD,rules=rules())
+    return dict(inventory=INVENTORY,label=LABEL,each=EACH,different=DIFFERENT,unique=ROUTE,want=WANT,ask=ASK,aim=AIM,skip=SKIP,bad=BAD,rules=rules())
 
 
 def detect(text):

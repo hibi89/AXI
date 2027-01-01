@@ -211,7 +211,8 @@ function createWork(data) {
       need(own(schema,key)&&schema[key].unit===unit,"unit");
       return key;
     });
-    for(const marker of [S.greeting,S.intro,S.source,S.topic,S.source]){
+    text=text.replace(pattern(S.quoted,"g"),(raw,name)=>vocab.includes(name)?name:raw);
+    for(const marker of [S.greeting,S.intro,S.source,S.topic,S.source,S.opening]){
       const match=pattern(marker).exec(text);
       if(!match)continue;
       const hits=mentions(match[0],vocab);
@@ -222,6 +223,19 @@ function createWork(data) {
       }
     }
     need(!pattern(S.scope,"").test(text),"coverage");
+    const scalar=pattern(S.globalvalue,"").exec(text);
+    if(scalar&&schema[scalar[1]]?.type==="int"&&mentions(scalar[0],vocab).length===1)
+      text="전체 "+scalar[1]+" "+scalar[2]+text.slice(scalar[0].length);
+    const outer=pattern(L.plan.by,"").exec(text);
+    if(outer&&schema[outer[1]]?.type==="text"){
+      const trailer=pattern(S.groupend,"").exec(text);
+      if(trailer&&!mentions(trailer[0],vocab).length)text=text.slice(0,trailer.index)+".";
+    }else{
+      const inner=pattern(S.interior,"").exec(text);
+      if(inner&&schema[inner[2]]?.type==="text"&&mentions(inner[1],vocab).length&&
+         !/마다|별로|별\s|\/|또는|거나|혹은|전체|제외|빼고|중복/.test(inner[1]))
+        text=inner[2]+inner[3]+" "+inner[1]+" "+text.slice(inner[0].length);
+    }
     const heads=pattern(S.columns,"").exec(text);
     if(heads){
       const fields=heads[1].split(/\s*,\s*/);
@@ -272,7 +286,7 @@ function createWork(data) {
       need(own(schema,by)&&schema[by].type==="text","field");
       const normal=match("trim",rest),take=normal||match("revtrim",rest);
       if(take){
-        const direction=["낮은","작은","적은"].includes(take[normal?1:2])?"min":"max",rank=take[normal?2:1];
+        const direction=["낮은","작은","적은","짧은"].includes(take[normal?1:2])?"min":"max",rank=take[normal?2:1];
         need(own(schema,rank)&&schema[rank].type==="int","field");
         tag={op:"trim",by,rank,direction,n:n(take[3]),source:(group[0]+take[0]).trim()};
         rest=rest.slice(take[0].length).replace(pattern(rule.order,""),"").replace(pattern(rule.tie,""),"").replace(pattern(rule.single,""),"");
@@ -287,6 +301,8 @@ function createWork(data) {
       need(count>=2,"number");
       tag={op:"scale",rank:scale[2],gate,n:count,source:scale[0].trim()};
       rest=q.slice(scale[0].length);
+      const requested=pattern(L.style.totalof,"").exec(rest);
+      if(requested&&own(schema,requested[1])&&requested[1]===tag.rank)rest=requested[1]+" 합계";
     }
     return ["전체 "+rest,tag];
   }

@@ -114,7 +114,7 @@ def read(text):
             need(len(roster)==NUM.get(counted[2],int(counted[2]) if counted[2].isdigit() else 0),"names")
         need(2<=len(roster)<=8 and len(set(roster))==len(roster),"names")
         need(all(re.fullmatch(ATOM,v) and v not in RESERVED for v in roster),"names")
-        body=text[start.end():]
+        body=body[start.end():]
     patterns=rules()
     if roster:
         # With an explicit inventory, "종이" belongs to the name rather than "종" + 이.

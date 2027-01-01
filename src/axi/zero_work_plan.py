@@ -9,15 +9,15 @@ NUMBER = r"(하나|한|두|세|네|다섯|여섯|일곱|여덟|[1-8])"
 NUMERALS = dict(하나=1,한=1,두=2,세=3,네=4,다섯=5,여섯=6,일곱=7,여덟=8)
 BY = r"^(?:각\s*)?"+WORD+r"\s*(?:별로|마다|별|각자|각각)(?:\s+|,\s*)"
 TRIM = (r"^(?:가장|제일)\s*(낮은|작은|적은|높은|많은|큰)\s+"+WORD+
-        r"(?:을|를)?\s*"+NUMBER+r"\s*(?:건|개|줄|행|명|번)?(?:을|를)?\s*"
+        r"(?:을|를)?\s*"+NUMBER+r"\s*(?:건|개|줄|행|명|번)?(?:씩)?(?:을|를)?\s*"
         r"(?:버리고|빼고|제외하고|떼고|뺀\s*뒤|제거한\s*뒤|제거하고)\s*,?\s*")
-REV_TRIM=(r"^"+WORD+r"(?:이|가)\s*(?:가장|제일)\s*(낮은|작은|적은|높은|많은|큰)\s*"
-          +NUMBER+r"\s*(?:건|개|줄|행|명)(?:씩)?(?:은|는|을|를)?\s*"
+REV_TRIM=(r"^"+WORD+r"(?:이|가)\s*(?:가장|제일)\s*(낮은|작은|적은|높은|많은|큰|오래\s*걸린|긴|짧은)(?:\s*기록)?\s*"
+          +NUMBER+r"\s*(?:건|개|줄|행|명|기록)?(?:씩)?(?:은|는|을|를)?\s*"
           r"(?:버리고|빼고|제외하고|떼고|뺀\s*뒤|제거한\s*뒤|제거하고)\s*,?\s*")
-TIE_END=r"[.]\s*(?:동점|동률|같은\s*값)(?:이|일)?(?:면|때)\s*앞\s*(?:행|줄)(?:부터|을\s*먼저)\s*(?:빼|제외해|빼줘|뺀다|제외해줘)[.!?]*$"
+TIE_END=r"[.]\s*(?:동점|동률|같은\s*값)(?:이|일)?(?:면|때)\s*(?:앞(?:에\s*있는)?|먼저\s*(?:나온|적힌))\s*(?:행|줄)(?:부터|을(?:\s*먼저)?)\s*(?:빼|제외해|빼줘|뺀다|제외해줘|제외합니다)[.!?]*$"
 SCALE = (r"^([^.!?;,\n]{1,90}?)(?:으로\s*가면|로\s*가면|이라면|라면|이면|일\s*때|인\s*경우|\s+경우)(?:에는|는|만)?\s+"
-         +WORD+r"(?:을|를|은|는)?\s+(?:원래\s*(?:금액|값|수량)의\s*)?"+NUMBER+r"\s*배(?:로)?\s*(?:치고|하고|계산하고|계산해|적용하고|변경하고|잡고)\s*,?\s*"
-         r"(?:나머지|그\s*외|다른\s+"+WORD+r")(?:에는|는|은)?\s*(?:그대로|원래대로)(?:\s*해서|\s*두고|\s*두어|\s*두자|\s*두면|\s*유지한\s*상태에서|\s*유지하고)?[.,]?\s+")
+         +WORD+r"(?:을|를|은|는)?\s+(?:원래\s*(?:금액|값|수량)의\s*)?"+NUMBER+r"\s*배(?:로)?\s*(?:치고|하고|계산하고|계산해\s*주시고|계산해|적용하고|변경하고|잡고|(?=,))\s*,?\s*"
+         r"(?:나머지|그\s*외|다른\s+"+WORD+r")(?:에는|는|은)?\s*(?:그대로|원래대로)(?:\s*해서|\s*두고|\s*두어|\s*두자|\s*두면|\s*유지한\s*상태에서|\s*유지하고|\s*적용해서|\s*계산해\s*주시면\s*좋겠습니다)?[.,]?\s+")
 ORDER = r"^(?:남은|남는|나머지)(?:\s+|의\s+)"
 SINGLE = r"(?:\.\s*)?전체\s*합계\s*하나(?:면\s*돼|만\s*알려\s*줘|면\s*됩니다)[.!?]?$"
 
@@ -46,7 +46,7 @@ def prepare(q,schema,rows,read):
             direction_word,rank=take[1],take[2]
             if take.re.pattern==REV_TRIM:
                 direction_word,rank=rank,direction_word
-            direction="min" if direction_word in ("낮은","작은","적은") else "max"
+            direction="min" if direction_word in ("낮은","작은","적은","짧은") else "max"
             need(rank in schema and schema[rank]["type"]=="int","field")
             tag=dict(op="trim",by=key,rank=rank,direction=direction,n=number(take[3]),
                      source=q[:by.end()+take.end()].strip())
@@ -65,6 +65,10 @@ def prepare(q,schema,rows,read):
         need(multiplier>=2,"number")
         tag=dict(op="scale",rank=scale[2],gate=gate,n=multiplier,source=scale[0].strip())
         rest=q[scale.end():]
+        from .zero_work_prose import REPORT_SUM
+        requested=re.fullmatch(REPORT_SUM,rest)
+        if requested and requested[1] in schema and requested[1]==tag["rank"]:
+            rest=requested[1]+" 합계"
     return "전체 "+rest,tag
 
 

@@ -17,7 +17,7 @@
       need(start,"roster");
       const names=start[2].split(/[,·]/).map(v=>v.trim());
       if(/(?:입니다|이야|예요|야)$/.test(names.at(-1)))need(body.slice(start[0].length).includes(names.at(-1)),"roster");
-      if(start[3])need(names.length===(m.numerals[start[3]]||Number(start[3])),"roster");
+      if(start[3])need(names.length===(data.sequence.numerals[start[3]]||Number(start[3])),"roster");
       need(names.length>=2&&names.length<=8&&unique(names).length===names.length,"roster");
       need(names.every(v=>!["__proto__","constructor","prototype","tostring","valueof","hasownproperty"].includes(v.toLowerCase())),"roster");
       roles.push(start[1]);rosters.push(names);body=body.slice(start[0].length);
