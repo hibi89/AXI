@@ -58,6 +58,10 @@ def graph(data):
             a,b=(item,slot) if f["reverse"] else (slot,item)
             if a==f["subject"] and (b in f["choices"])!=(f["op"]=="yes"):
                 return False
+            # In a bijection a forced singleton binds both endpoints,
+            # regardless of which inventory the speaker mentioned first.
+            if f["op"]=="yes" and f["choices"]==[b] and a!=f["subject"]:
+                return False
         return True
     edges=[[b for b in items if possible(a,b)] for a in slots]
 

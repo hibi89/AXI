@@ -50,6 +50,7 @@
   function matchGraph({slots,items,facts}){
     const edges=slots.map(x=>items.filter(y=>facts.every(f=>{
       const [s,t]=f.reverse?[y,x]:[x,y];
+      if(f.op==="yes"&&f.choices.length===1&&f.choices[0]===t&&s!==f.subject)return false;
       return s!==f.subject||f.choices.includes(t)===(f.op==="yes");
     })));
     const cache=new Map();

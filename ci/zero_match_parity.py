@@ -87,9 +87,12 @@ def generated():
             allowed=set()
             for x in d["slots"]:
                 for y in items:
-                    if all((y in opts)==yes for i,yes,opts in conditions if slots[i]==x):
+                    # Every individual condition must be compatible with the
+                    # given edge in *some* permutation, including inverse clues.
+                    if all(any(p[slots.index(x)]==y and ok(p,j) for p in truth)
+                           for j in range(len(conditions))):
                         allowed.add(y)
-            assert allowed==set(d["choices"]) and len(allowed)<len(d["slots"])
+            assert allowed==set(d["choices"]) and len(allowed)<len(d["slots"]),(q,d,allowed)
         else:
             counts["multiple"]+=1
             assert got.get("reason")=="multiple"
