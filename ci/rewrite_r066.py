@@ -1,4 +1,16 @@
-"""Author requests from order_questions_r066 import FRAGMENTS
+"""Rewrite descriptions without examples or solutions."""
+from pathlib import Path
+import sys
+ROOT=Path(__file__).resolve().parents[1]
+sys.path[:0]=[str(ROOT/"src"),str(ROOT/"ci")]
+from tempfile import TemporaryDirectory
+from zero_work_caller import Caller
+from speed_r008 import runtime,emit
+from axi.task import digest,canonical
+import os
+
+
+from order_questions_r066 import FRAGMENTS
 
 
 def write_request(brief,i):
