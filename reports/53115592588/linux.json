@@ -1,0 +1,164 @@
+{
+  "id": 53115592588,
+  "sha": "a90a974b654f6c5538df0dc5117de78d458a3335",
+  "job": 164479002980,
+  "rules": {
+    "n": 24,
+    "paired": 24,
+    "mismatch": [],
+    "tokens": 0,
+    "raw": 0,
+    "arms": {
+      "plain": {
+        "correct": 24,
+        "ms": 5.3075,
+        "check": 0.001,
+        "misses": 0,
+        "holds": 12
+      },
+      "base": {
+        "correct": 24,
+        "ms": 13.378,
+        "check": 7.502,
+        "misses": 144,
+        "holds": 12
+      },
+      "guard": {
+        "correct": 24,
+        "ms": 8.0835,
+        "check": 2.5185,
+        "misses": 52,
+        "holds": 12
+      }
+    },
+    "versus": {
+      "base": {
+        "total": {
+          "gain": 40.285,
+          "wins": 24,
+          "delta": 5.3145
+        },
+        "check": {
+          "gain": 66.4574,
+          "wins": 24,
+          "delta": 4.9725
+        }
+      },
+      "plain": {
+        "total": {
+          "gain": -47.6374,
+          "wins": 2,
+          "delta": -2.608
+        }
+      }
+    }
+  },
+  "model": {
+    "n": 12,
+    "paired": 11,
+    "mismatch": [
+      9
+    ],
+    "tokens": 0,
+    "raw": 0,
+    "arms": {
+      "plain": {
+        "correct": 11,
+        "ms": 4084.146,
+        "check": 0.001,
+        "misses": 0,
+        "holds": 6,
+        "http": 4009.724,
+        "prefill": 2336.274,
+        "decode": 1631.591,
+        "tokens": 25,
+        "tps": 15.9498,
+        "share": 99.7728,
+        "other": 9.132
+      },
+      "base": {
+        "correct": 11,
+        "ms": 3991.814,
+        "check": 8.373,
+        "misses": 66,
+        "holds": 6,
+        "http": 3976.123,
+        "prefill": 2325.8,
+        "decode": 1672.05,
+        "tokens": 25,
+        "tps": 15.8412,
+        "share": 99.6028,
+        "other": 16.26
+      },
+      "guard": {
+        "correct": 11,
+        "ms": 3986.955,
+        "check": 3.182,
+        "misses": 26,
+        "holds": 6,
+        "http": 3971.287,
+        "prefill": 2361.946,
+        "decode": 1629.659,
+        "tokens": 25,
+        "tps": 15.5776,
+        "share": 99.6996,
+        "other": 12.081
+      }
+    },
+    "versus": {
+      "base": {
+        "total": {
+          "gain": -0.726,
+          "wins": 5,
+          "delta": -28.405
+        },
+        "check": {
+          "gain": 62.3432,
+          "wins": 10,
+          "delta": 5.214
+        },
+        "http": {
+          "gain": -0.8883,
+          "wins": 4,
+          "delta": -34.581
+        },
+        "decode": {
+          "gain": -0.7232,
+          "wins": 5,
+          "delta": -11.413
+        },
+        "tpsGain": -0.718,
+        "other": {
+          "gain": 25.7011,
+          "wins": 10,
+          "delta": 4.432
+        },
+        "gate": false
+      },
+      "plain": {
+        "total": {
+          "gain": -1.2052,
+          "wins": 5,
+          "delta": -46.861
+        },
+        "http": {
+          "gain": -1.0904,
+          "wins": 5,
+          "delta": -42.319
+        },
+        "decode": {
+          "gain": -0.5894,
+          "wins": 4,
+          "delta": -9.239
+        },
+        "tpsGain": -0.586,
+        "other": {
+          "gain": -52.4572,
+          "wins": 3,
+          "delta": -3.736
+        },
+        "gate": false
+      }
+    }
+  }
+}
