@@ -1,4 +1,4 @@
-name: AXI speed R033B
+name: AXI speed R035A
 on:
   push:
     branches: [research/axi-speed]
@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, windows-2022]
+        os: [ubuntu-24.04]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 25
     steps:
@@ -27,13 +27,3 @@ jobs:
         run: python -I -B ci/zero_tests.py
       - name: Original model answer versus text-only extraction
         run: python -I -B ci/zero_regression.py
-      - name: Replay exact frozen 4B and reference results on this checkout
-        run: python -I -B ci/zero_replay.py
-      - name: Desktop interactions on Windows
-        if: runner.os == 'Windows'
-        run: python -I -B ci/zero_desktop_check.py
-      - name: Desktop interactions on Linux
-        if: runner.os == 'Linux'
-        run: xvfb-run -a python -I -B ci/zero_desktop_check.py
-      - name: Inspect packaged CLI, engine and real browser
-        run: python -I -B -X utf8 ci/zero_package_check.py

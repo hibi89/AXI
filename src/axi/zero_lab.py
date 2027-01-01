@@ -7,6 +7,8 @@ import ast
 from collections import defaultdict
 from functools import lru_cache
 from itertools import product
+from math import lcm
+from .zero_counts import CountPlan, small_counts, solve_count
 from .expression import Program
 from .zero_engine import Hold, Plan, inequalities, need, solve_plan
 
@@ -93,6 +95,10 @@ def parse_program(raw,letters):
             walk(node.left)
             walk(node.right)
         elif type(node) is ast.Call and type(node.func) is ast.Name and not node.keywords:
+            if node.func.id=="lcm":
+                need(len(node.args)==2 and all(type(arg) is ast.Name and arg.id in letters
+                     for arg in node.args),"formula_periods")
+                return
             need(node.func.id in ("min","max","sum","abs") and node.args,"formula_function")
             if len(node.args)==1 and type(node.args[0]) is ast.List:
                 need(node.func.id!="abs" and node.args[0].elts,"formula_list")
@@ -106,18 +112,41 @@ def parse_program(raw,letters):
         else:
             raise Hold("formula_language")
     walk(parsed.body)
-    return Program(ast.unparse(parsed))
+    # lcm is available only on two explicit input variables here. Keep the AXI
+    # expression language unchanged; no untrusted function is ever invoked.
+    derived={}
+    class Lift(ast.NodeTransformer):
+        def visit_Call(self,node):
+            if node.func.id!="lcm":
+                return self.generic_visit(node)
+            first,last=(item.id for item in node.args)
+            key="period_"+first+last
+            derived[key]=(first,last)
+            return ast.Name(id=key,ctx=ast.Load())
+    program=Program(ast.unparse(Lift().visit(parsed)))
+    if not derived:
+        return program
+
+    class PeriodProgram:
+        def run(self,env):
+            data=dict(env)
+            for key,(a,b) in derived.items():
+                data[key]=lcm(env[a],env[b])
+            return program.run(data)
+    return PeriodProgram()
 
 
 def run_lab(plan,stock,proposals):
     need(type(proposals) in (tuple,list) and len(proposals)<=6,"too_many_formulas")
     letters=symbols(plan)
     current=plan.stock(stock)
-    answer=solve_plan(plan,stock)
-    checked=micro_world(plan)
+    count=isinstance(plan,CountPlan)
+    compute=solve_count if count else solve_plan
+    answer=compute(plan,stock)
+    checked=small_counts(plan) if count else micro_world(plan)
     if checked is not None:
         for x,v in checked:
-            witness=solve_plan(plan,dict(zip(plan.names,x)))
+            witness=compute(plan,dict(zip(plan.names,x)))
             if witness["value"]!=v:
                 raise ArithmeticError("independent microcase mismatch")
     cases=dict(checked or [])
@@ -154,12 +183,13 @@ def run_lab(plan,stock,proposals):
     joint=None
     if repeated:
         x,y,ids=repeated[0]
-        witness=solve_plan(plan,dict(zip(plan.names,x)))
+        witness=compute(plan,dict(zip(plan.names,x)))
         need(witness["value"]==cases[x],"witness")
         joint=dict(stock=dict(zip(plan.names,x)),predicted=y,actual=cases[x],
-                   candidates=ids,proof=witness["proof"],allocation=witness["allocation"],
-                   remaining=witness["remaining"])
-    return dict(symbols=dict(zip(letters,plan.names)),replacement=formula(plan),
+                   candidates=ids,proof=witness["proof"])
+        if not count:
+            joint.update(allocation=witness["allocation"],remaining=witness["remaining"])
+    return dict(symbols=dict(zip(letters,plan.names)),replacement=plan.rule["formula"] if count else formula(plan),
                 microcases=len(checked or []),tested=len(cases),predictions=results,
                 shared_cases=len({x for x,_,_ in repeated}),shared=joint,
                 unanimous_cases=sum(len(ids)==len(proposals) for x,y,ids in repeated))
@@ -172,7 +202,8 @@ def model_formulas(question,plan,model):
     from .zero_lang import clean,separate
     # A numerical example tempts the model to bake in the starting inventory.
     # Preserve the user's per-unit phrase, without disclosing stock or a solved plan.
-    _,requirements=separate(clean(question))
+    count=isinstance(plan,CountPlan)
+    requirements=plan.rule["english"] if count else separate(clean(question))[1]
     mapping=json.dumps(dict(zip(symbols(plan),plan.names)),ensure_ascii=False)
     messages=(
         "Compute the maximum for any stock. Respect all resource constraints.",
@@ -188,6 +219,14 @@ def model_formulas(question,plan,model):
                 "max(x,y) and integer constants. No floating point, attributes, text, loops or code. "
                 +message+" Required per complete kit in the user's words: "+
                 json.dumps(requirements,ensure_ascii=False)+" /no_think")
+        if count:
+            intro=("Compute the result for arbitrary inputs.",
+                   "Check the first and last valid positions privately before answering.",
+                   "Derive a direct integer formula, including exact boundaries.")[len(sources)]
+            prompt=("Return only a JSON object with field expression containing a single integer formula. "
+                    "Use the variables a, b"+(", c" if len(plan.names)==3 else "")+
+                    ". Use only integer literals, + - * // % min max abs and lcm(a,b) for least common multiple. "
+                    "No assignment, floating point, attributes or loops. "+intro+" "+requirements+" /no_think")
         try:
             reply=model.generate(prompt)
             ok=(type(reply) is dict and set(reply)=={"expression"} and

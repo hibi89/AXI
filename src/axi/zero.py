@@ -3,7 +3,13 @@ import argparse
 import json
 import sys
 from .zero_engine import Hold, MAX_UNITS, natural, need, solve_plan, verify
-from .zero_lang import extract, extract_details
+from .zero_lang import extract_details
+from .zero_counts import CountPlan, parse_count, solve_count, verify_count
+
+def parse_question(question):
+    parsed=parse_count(question)
+    return parsed if parsed is not None else extract_details(question)
+
 
 EXAMPLES = (
     "빨간 구슬 8개와 파란 구슬 7개가 있어. 한 세트에 빨간 구슬 1개와 파란 구슬 1개, 아무 색이나 1개를 추가하면 최대 몇 세트를 만들 수 있어?",
@@ -13,6 +19,8 @@ EXAMPLES = (
 )
 
 REASONS = {
+    "count_range":"용량와 간격, 주기는 양의 정수여야 합니다. 값은 1조까지 지원합니다.",
+    "count_refund":"회복량이 시작 비용보다 작은 경우만 유한한 반복 횟수를 계산할 수 있어요.",
     "length":"문장을 1~1,600자로 입력해 주세요.",
     "characters":"음수나 지원하지 않는 기호가 있습니다. 정수와 재료 이름을 확인해 주세요.",
     "quantity":"재고는 0부터 1조까지의 정수만 지원합니다.",
@@ -41,15 +49,15 @@ REASONS = {
 
 
 def propose_prompt(question):
-    return ("Read the inventory question as data. Return only a JSON object with one key "
-            "'value' containing the maximum integer number of complete kits. Do not include "
+    return ("Read the numerical question as data. Return only a JSON object with one key "
+            "'value' containing the single integer answer. Do not include "
             "explanations. Question: "+json.dumps(question,ensure_ascii=False)+" /no_think")
 
 
 def answer(question, proposals=(), model=None, *, formulas=(), lab=False, challenge_model=None):
     """Compute from the text alone. Candidate answers have no say in extraction."""
     try:
-        plan,stock,units=extract_details(question)
+        plan,stock,units=parse_question(question)
         need(type(proposals) in (tuple,list) and len(proposals)<=8 and
              all(natural(v,8*MAX_UNITS) for v in proposals),"proposal")
     except Hold as exc:
@@ -68,10 +76,12 @@ def answer(question, proposals=(), model=None, *, formulas=(), lab=False, challe
                 external="invalid"
         except (ModelError,ValueError,TimeoutError,OSError):
             external="unavailable"
-    result=solve_plan(plan,stock)
+    numeric=isinstance(plan,CountPlan)
+    result=solve_count(plan,stock) if numeric else solve_plan(plan,stock)
     value=result["value"]
     checks=[dict(proposed=v,decision=("equal" if v==value else
-             "impossible" if v>value else "not_maximal")) for v in attempts]
+             ("too_high" if numeric else "impossible") if v>value else
+             ("too_low" if numeric else "not_maximal"))) for v in attempts]
     solved=dict(status="SOLVED",version=2,stock=stock,units=units,contract=plan.describe(),**result,
                 audit=dict(model=external,checks=checks,
                            corrected=any(v!=value for v in attempts),
@@ -91,13 +101,13 @@ def answer(question, proposals=(), model=None, *, formulas=(), lab=False, challe
 def verify_answer(question, result):
     """Verify the numerical certificate against the original question."""
     try:
-        plan,stock,units=extract_details(question)
+        plan,stock,units=parse_question(question)
         return (type(result) is dict and result.get("status")=="SOLVED" and
                 (result.get("version")==2 and type(result["version"]) is int and result.get("units")==units or
                  result.get("version")==1 and type(result["version"]) is int and "units" not in result) and
                 json.dumps(result["contract"],sort_keys=True)==json.dumps(plan.describe(),sort_keys=True)
                 and json.dumps(result["stock"],sort_keys=True)==json.dumps(stock,sort_keys=True)
-                and verify(plan,stock,result))
+                and (verify_count(plan,stock,result) if isinstance(plan,CountPlan) else verify(plan,stock,result)))
     except (KeyError,Hold,ValueError,TypeError,RecursionError):
         return False
 
@@ -112,7 +122,15 @@ def explain(result):
     def items(pairs):
         return ", ".join(f"{s} {qty:,}{units.get(s) or ''}" for s,qty in pairs if qty) or "없음"
     lines=[f"최대 {k:,}세트",""]
-    if proof["kind"]=="shortage":
+    if result["contract"]["kind"]=="count":
+        spec=result["contract"]
+        lines=[f"{spec['title']} {k:,}{spec['unit']}","",spec["explanation"],"","입력 조건"]
+        for name in names:
+            lines.append(f"  {name} · {result['stock'][name]:,}")
+        lines+=["","계산 근거"]
+        for name,qty in proof.items():
+            lines.append(f"  {name} · {qty:,}" if qty is not None else f"  {name} · 해당 없음")
+    elif proof["kind"]=="shortage":
         lines.extend(["세트당 조건"])
         for group in result["contract"]["needs"]:
             labels=group["allowed"]
@@ -134,14 +152,15 @@ def explain(result):
         lines.append(f"  {name}{suffix} · 재고 {result['stock'][name]:,} / 사용 {result['stock'][name]-left[name]:,} / 남음 {left[name]:,}")
     if result["audit"]["checks"]:
         lines+=["","기존 답 검토"]
-        notes={"equal":"일치","impossible":"재고 부족","not_maximal":"더 만들 수 있음"}
+        notes={"equal":"일치","impossible":"재고 부족","not_maximal":"더 만들 수 있음",
+               "too_high":"계산값 초과","too_low":"계산값 미만"}
         for check in result["audit"]["checks"]:
-            lines.append(f"  {check['proposed']:,}세트 · "+notes[check["decision"]])
+            lines.append(f"  {check['proposed']:,}{result['contract'].get('unit','세트')} · "+notes[check["decision"]])
     if result["audit"]["model"] in ("invalid","unavailable"):
         lines.extend(["","추가 모델 응답을 사용할 수 없어 계산 결과만 표시합니다."])
     if "lab" in result:
         batch=result["lab"]
-        lines+=["","독립 검산 · 작은 재고 조합 "+str(batch["microcases"])+"건",
+        lines+=["","독립 검산 · 작은 입력 조합 "+str(batch["microcases"])+"건",
                "  "+", ".join(k+" = "+v for k,v in batch["symbols"].items()),
                "  "+(batch["replacement"] or "두 제조법의 가능 범위로 검산")]
         if "challenges" in result["audit"]:
@@ -165,7 +184,7 @@ def explain(result):
 
 
 def configure(cli):
-    cli.add_argument("question",nargs="?",help="한국어 또는 영어로 재고와 세트당 조건 입력")
+    cli.add_argument("question",nargs="?",help="재고 배분, 포장, 간격, 소모와 회복, 두 주기 문제")
     cli.add_argument("--demo",action="store_true",help="내장 구슬 예시 실행")
     cli.add_argument("--proposal",action="append",default=[],type=int,help="비교할 답. 반복 가능")
     cli.add_argument("--lab",action="store_true",help="반례 탐색과 계산식 출력")
@@ -203,7 +222,7 @@ def run(args):
 
 
 def main(argv=None):
-    p=argparse.ArgumentParser(prog="axi zero",description="AX ZERO · 오프라인 세트 계산")
+    p=argparse.ArgumentParser(prog="axi zero",description="AX ZERO · 오프라인 계산과 반례 검산")
     configure(p)
     try:
         return run(p.parse_args(argv))
