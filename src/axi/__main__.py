@@ -115,10 +115,14 @@ def chat_loop(model, *, short_context=False):
 
 
 def main(argv=None):
+    args_in = sys.argv[1:] if argv is None else argv
+    if list(args_in[:2]) == ["zero", "work"]:
+        from . import zero_work
+        return zero_work.main(args_in[2:])
     cli = argparse.ArgumentParser(prog="axi")
     commands = cli.add_subparsers(dest="command", required=True)
     from . import zero
-    zero.configure(commands.add_parser("zero", help="offline AX ZERO inventory solver"))
+    zero.configure(commands.add_parser("zero", help="offline AX ZERO solver, use zero work for natural-language records"))
     repair_view = commands.add_parser("repair-preview", help="review a built-in synthetic repair")
     repair_view.add_argument("project", choices=["A", "B"])
     repair_view.add_argument("request")

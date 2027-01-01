@@ -1,0 +1,14 @@
+{"case":"env","cpu":4,"free_mb":150484,"gpu":"NOT_RUN","os":"win32","python":"3.11.9","threads":4,"zip":"67f76a9fccca9bd1c50847dbea7d4e775211b5859145efcf0e4bb0344bf78b78"}
+{"case":"base","message":"HOLD","name":"supply","old":"HOLD"}
+{"case":"base","message":"HOLD","name":"library","old":"HOLD"}
+{"case":"base","message":"HOLD","name":"rescue","old":"HOLD"}
+{"case":"base","message":"HOLD","name":"course","old":"HOLD"}
+{"case":"base","message":"HOLD","name":"hall","old":"HOLD"}
+{"case":"base","message":"HOLD","name":"permit","old":"HOLD"}
+{"case":"base","message":"HOLD","name":"daily","old":"HOLD"}
+{"case":"base","message":"HOLD","name":"patch","old":"HOLD"}
+{"case":"base","message":"HOLD","name":"relief","old":"HOLD"}
+{"case":"base","message":"HOLD","name":"shift","old":"HOLD"}
+{"case":"base","message":"HOLD","name":"unknown","old":"HOLD"}
+{"case":"base","message":"HOLD","name":"contradict","old":"HOLD"}
+{"case":"complete","cases":12,"os":"win32"}

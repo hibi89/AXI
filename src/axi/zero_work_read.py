@@ -174,7 +174,7 @@ def extract(q, schema, rows):
         add(a,b,key,"eq",value,named)
 
     consumed=[]
-    marker=rf"(?<![0-9,])([1-9][0-9]{{0,2}}(?:,[0-9]{{3}})+|[0-9]{{1,11}})\s*({UNIT_RE})?"
+    marker=rf"(?<![0-9,])([1-9][0-9]{{0,2}}(?:,[0-9]{{3}})+|[0-9]{{1,11}})(?:\s*({UNIT_RE}))?"
     for m in re.finditer(marker,words):
         a,b,op,value,unit=read_number(words,m)
         need(not any(a<v and b>u for u,v in consumed),"number")
