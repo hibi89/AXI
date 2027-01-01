@@ -6,7 +6,7 @@ sys.path.insert(0,str(ROOT/"ci"))
 from zero_domains44 import TEMPLATES,rows
 from speed_r042 import main,archive,solve
 
-DIST=ROOT/"zero-dist"/"AX-ZERO.zip"
+DIST=ROOT/"zero-dist"/"1.1"/"AX-ZERO.zip"
 ZIP="6af6dc84a3e85c5a8d5539fbf60a4d55ee043453717762c9b4e452e3e12100f3"
 
 

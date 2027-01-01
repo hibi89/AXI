@@ -10,7 +10,9 @@ from zipfile import ZipFile
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"ci"))
-from speed_r044 import archive,ZIP,DIST
+from speed_r042 import archive
+ZIP="edfce78c7cfea81786307914331ee1436046bdde5fdec7d2e4197f656fa6430e"
+DIST=ROOT/"zero-dist"/"AX-ZERO.zip"
 
 BAD=[
     "흐름: 1 | 근무 3 2 | 대기 0",
