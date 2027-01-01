@@ -324,6 +324,9 @@ function createWork(data) {
       }
     }
     const header=pattern(L.preface,"").exec(q);
+    if(header&&values.some(t=>t[0]<header[0].length))
+      need(!(/(?:자료|장부|명단|명부|대장|시트)(?:야|입니다)[.?!]$/.test(header[0])&&
+        /전체|모든|전부|모두/.test(q.slice(header[0].length))),"meaning");
     if(header&&!pattern(L.prealert+"|"+L.block+"|"+L.neg).test(header[0])&&!values.some(t=>t[0]<header[0].length)){
       if(!names.some(t=>t[0]<header[0].length)||/[를을]\s*(?:볼게|확인할게)/.test(header[0])){
         ranges.push(range(header));names=names.filter(t=>t[0]>=header[0].length);

@@ -2,7 +2,7 @@
 import re
 from .zero_work_schema import MAX_VALUE, UNIT_RE, need, Hold
 from .zero_work_plan import prepare,validate,syntax
-from .zero_work_prose import plain,style
+from .zero_work_prose import plain,style,ALERT
 
 # These are word-level meanings. No industry, schema, full question or expected answer.
 SUFFIX = [
@@ -23,7 +23,7 @@ PREFIX = [
 ACTIONS = [
     ("distinct", r"중복\s*(?:없이|제거|빼|되더라도|을\s*빼|을\s*제외|[은을]?[\s]*한\s*번)|(?:겹쳐도|같아도|같은).{0,12}한\s*번(?:씩)?(?:만)?|한\s*번씩만|서로\s*다른|고유(?:한|의)?|한\s*명으로|\b(?:unique|distinct)\b"),
     ("median", r"중앙값|중간값|중위수|\bmedian\b"),
-    ("sum", r"합계|합해|총인원|총인수|총시간|총량|총비용|총액|총합|합산|전부\s*더|모두\s*더|다\s*더|더해|더하|더한|합쳐|합치|합하면|합한|합을|합이|합은|모아\s*줘|\b(?:sum|total|add up|combined)\b"),
+    ("sum", r"합계|합해|총인원|총인수|총시간|총량|총비용|총액|총합|합산|전부\s*더|모두\s*더|다\s*더|더해|더하|더한|합쳐|합치|합친|합하면|합한|합을|합이|합은|모아\s*줘|\b(?:sum|total|add up|combined)\b"),
     ("min", r"최솟값|최소값|가장\s*(?:낮|작|적|짧|싼)|제일\s*(?:낮|작|적|짧|싼)|최저(?:액|가|점|치)?|\b(?:minimum|lowest|smallest|least expensive)\b"),
     ("max", r"최댓값|최대값|가장\s*(?:높|크|큰|많|긴|비싼)|제일\s*(?:높|큰|많|긴|비싼)|최고(?:액|가|점|치)?|\b(?:maximum|highest|largest|greatest)\b"),
     ("count", r"몇\s*(?:군데|건|명|개|곳|줄|행|팀|대|번|사람|팀|장|가지|마리|점포|종|통|가구|점(?=이|입|인|\s|$))|개수|건수|(?<!총)인원|갯수|몇인가|몇이|몇일까|(?:신청|항목|요청|건|행|사람|대상|회원|업체|고객|업무|기록|참여자|수강생|주문|상품|작품|팀|등록|대상자|경우의|상품의|주문의|사람의|기록의|항목의|물품의|장비의|기기의|품목의|신청의|자료의|내역의|결과의|접수의|대상자의|승객의|거래의|작품의|제품의)\s*수(?:[가를는도]|\s|$)|세어|세줘|세\s*줘|세면|세자|세고|세어줘|카운트|\b(?:count|how many|number of)\b"),
@@ -122,7 +122,7 @@ CONJUNCT = r"(?:이고|(?:이)?면서|및|그리고|하고|\band\b)"
 GROUP_END = r"[,.;?!]|(?:중에서|중에|가운데|중\s|한해서|골라서|그중|단\s)"
 
 PREFACE = r"^([^.!?]{2,50}(?:볼래|볼게|[가-힣]+려고\s*해|하려고\s*해|보려고\s*해|줄래|봐줘|거야|보고서야|계산해줘|일지야|대장이야|명단이야|명부야|자료야|시트야|필요해|확인할게|확인해\s*줘|할게))[.?!]"
-PRE_ALERT = r"만\b|이거나|도\s*포함|대신|제외|말고|빼|추가|미만|이상|범위|제한|단위|중복|\d|금지|없|마감|아닌|일\s*때|경우에|여부|일부"
+PRE_ALERT = ALERT+r"|만\b|이거나|도\s*포함|대신|제외|말고|빼|추가|미만|이상|범위|제한|단위|중복|\d|금지|없|마감|아닌|일\s*때|경우에|여부|일부"
 
 
 def readable_token(token):
@@ -377,6 +377,11 @@ def _extract(q, schema, rows):
             if m:
                 ranges.append((b,b+m.end()))
     header=re.match(PREFACE,q)
+    if header and any(a<header.end() for a,_,_ in values):
+        # Treat an assertion about the entire table separately from a filter.
+        # The rows may contradict that assertion.
+        need(not (re.search(r"(?:자료|장부|명단|명부|대장|시트)(?:야|입니다)[.?!]$",header[0]) and
+                  re.search(r"전체|모든|전부|모두",q[header.end():])),"meaning")
     if header and not re.search(PRE_ALERT+"|"+BLOCK+"|"+NEG,header[0],re.I) and not any(a<header.end() for a,_,_ in values):
         if not any(a<header.end() for a,_,_ in names) or re.search(r"[를을]\s*(?:볼게|확인할게)",header[0]):
             ranges.append(header.span())
