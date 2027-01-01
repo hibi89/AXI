@@ -1,0 +1,170 @@
+{
+  "id": 53116852241,
+  "sha": "ae51da58285794eb4277959f8287586d6c3e90f7",
+  "job": 164482982466,
+  "seedMs": 213.132,
+  "calls": 54,
+  "phases": {
+    "none": {
+      "paired": 11,
+      "answersDifferent": 0,
+      "arms": {
+        "always": {
+          "ok": 11,
+          "refused": [
+            103
+          ],
+          "businessHold": 5,
+          "calls": 12,
+          "reuse": 0,
+          "pairedSum": 41104.436,
+          "pairedMedian": 3736.401,
+          "allSum": 44873.687
+        },
+        "zero": {
+          "ok": 11,
+          "refused": [
+            103
+          ],
+          "businessHold": 5,
+          "calls": 12,
+          "reuse": 0,
+          "pairedSum": 41139.437,
+          "pairedMedian": 3725.579,
+          "allSum": 44891.05
+        },
+        "rules": {
+          "ok": 12,
+          "refused": [],
+          "businessHold": 6,
+          "calls": 0,
+          "reuse": 0,
+          "pairedSum": 564.575,
+          "pairedMedian": 51.487,
+          "allSum": 612.987
+        }
+      },
+      "vs": {
+        "always": {
+          "ratio": 0.9991,
+          "gain": -0.0852,
+          "pairedMedianGain": 0.5444,
+          "wins": 6
+        },
+        "rules": {
+          "ratio": 0.0137,
+          "gain": -7186.7975,
+          "pairedMedianGain": -7322.6381,
+          "wins": 0
+        }
+      },
+      "pass": null
+    },
+    "half": {
+      "paired": 11,
+      "answersDifferent": 0,
+      "arms": {
+        "always": {
+          "ok": 11,
+          "refused": [
+            103
+          ],
+          "businessHold": 5,
+          "calls": 12,
+          "reuse": 0,
+          "pairedSum": 40250.144,
+          "pairedMedian": 3597.203,
+          "allSum": 44010.799
+        },
+        "zero": {
+          "ok": 12,
+          "refused": [],
+          "businessHold": 6,
+          "calls": 6,
+          "reuse": 6,
+          "pairedSum": 21704.902,
+          "pairedMedian": 3393.649,
+          "allSum": 21755.443
+        },
+        "rules": {
+          "ok": 12,
+          "refused": [],
+          "businessHold": 6,
+          "calls": 0,
+          "reuse": 0,
+          "pairedSum": 544.102,
+          "pairedMedian": 48.296,
+          "allSum": 590.315
+        }
+      },
+      "vs": {
+        "always": {
+          "ratio": 1.8544,
+          "gain": 46.075,
+          "pairedMedianGain": 2.9892,
+          "wins": 8
+        },
+        "rules": {
+          "ratio": 0.0251,
+          "gain": -3889.1237,
+          "pairedMedianGain": -6704.3088,
+          "wins": 3
+        }
+      },
+      "pass": true
+    },
+    "both": {
+      "paired": 11,
+      "answersDifferent": 0,
+      "arms": {
+        "always": {
+          "ok": 11,
+          "refused": [
+            103
+          ],
+          "businessHold": 5,
+          "calls": 12,
+          "reuse": 0,
+          "pairedSum": 44018.719,
+          "pairedMedian": 4070.322,
+          "allSum": 48254.717
+        },
+        "zero": {
+          "ok": 12,
+          "refused": [],
+          "businessHold": 6,
+          "calls": 0,
+          "reuse": 12,
+          "pairedSum": 634.447,
+          "pairedMedian": 56.124,
+          "allSum": 687.788
+        },
+        "rules": {
+          "ok": 12,
+          "refused": [],
+          "businessHold": 6,
+          "calls": 0,
+          "reuse": 0,
+          "pairedSum": 619.197,
+          "pairedMedian": 50.994,
+          "allSum": 675.08
+        }
+      },
+      "vs": {
+        "always": {
+          "ratio": 69.3812,
+          "gain": 98.5587,
+          "pairedMedianGain": 98.6024,
+          "wins": 11
+        },
+        "rules": {
+          "ratio": 0.976,
+          "gain": -2.4629,
+          "pairedMedianGain": -10.0305,
+          "wins": 2
+        }
+      },
+      "pass": true
+    }
+  }
+}
