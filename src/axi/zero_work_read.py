@@ -2,7 +2,7 @@
 import re
 from .zero_work_schema import MAX_VALUE, UNIT_RE, need, Hold
 from .zero_work_plan import prepare,validate,syntax
-from .zero_work_prose import plain,style,ALERT,RESTRICT
+from .zero_work_prose import plain,style,RESTRICT
 
 # These are word-level meanings. No industry, schema, full question or expected answer.
 SUFFIX = [
@@ -122,7 +122,7 @@ CONJUNCT = r"(?:이고|(?:이)?면서|및|그리고|하고|\band\b)"
 GROUP_END = r"[,.;?!]|(?:중에서|중에|가운데|중\s|한해서|골라서|그중|단\s)"
 
 PREFACE = r"^([^.!?]{2,50}(?:볼래|볼게|[가-힣]+려고\s*해|하려고\s*해|보려고\s*해|줄래|봐줘|거야|보고서야|계산해줘|일지야|대장이야|명단이야|명부야|자료야|시트야|필요해|확인할게|확인해\s*줘|할게))[.?!]"
-PRE_ALERT = RESTRICT+r"|무료|유료|전용|외부|내부|국내|해외|긴급|최신|주요|저녁|아침|오직|한정|초기|이후|이전|밤|새벽|최근|만\b|이거나|도\s*포함|대신|제외|말고|빼|추가|미만|이상|범위|제한|단위|중복|\d|금지|없|마감|아닌|일\s*때|경우에|여부|일부"
+PRE_ALERT = RESTRICT+r"|무료|유료|전용|외부|내부|국내|해외|긴급|최신|주요|저녁|아침|오직|한정|초기|이후|이전|밤|새벽|최근|만(?![가-힣A-Za-z0-9_])|이거나|도\s*포함|대신|제외|말고|빼|추가|미만|이상|범위|제한|단위|중복|\d|금지|없|마감|아닌|일\s*때|경우에|여부|일부"
 
 
 def readable_token(token):
