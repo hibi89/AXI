@@ -211,19 +211,39 @@ function createWork(data) {
       need(own(schema,key)&&schema[key].unit===unit,"unit");
       return key;
     });
-    for(const marker of [S.greeting,S.intro,S.topic]){
+    for(const marker of [S.greeting,S.intro,S.source,S.topic,S.source]){
       const match=pattern(marker).exec(text);
       if(match&&!mentions(match[0],vocab).length&&!pattern(L.block+"|"+S.alert+"|"+L.unsupported).test(match[0].replace(pattern(S.meta,"g"),""))){
         text=text.slice(match[0].length).trim();
       }
     }
-    const dup=pattern(S.dup,"").exec(text);
+    const heads=pattern(S.columns,"").exec(text);
+    if(heads){
+      const fields=heads[1].split(/\s*,\s*/);
+      need(fields.length===keys(schema).length&&same([...fields].sort(),keys(schema).sort()),"field");
+      text=text.slice(heads[0].length).trim();
+    }
+    const dup=pattern(S.dup,"").exec(text)||pattern(S.same,"").exec(text);
     if(dup&&!mentions(dup[0],vocab).length&&/중복|고유|서로\s*다른/.test(text.slice(dup[0].length)))
       text=text.slice(dup[0].length).trim();
     const end=pattern(S.close,"").exec(text);
     if(end&&!mentions(end[0],vocab).length){
       const phrase=/^(더해|합산해)/.test(end[0])?" 합산해줘.":/^세어/.test(end[0])?" 세어줘.":/^보여/.test(end[0])?" 보여줘.":" 알려줘.";
       text=text.slice(0,end.index).trim()+phrase;
+    }
+    const all=pattern(S.allrows,"").exec(text);
+    if(all&&schema[all[1]]?.type==="text")text="전체 "+text.slice(all[0].length);
+    if(pattern(S.direct,"").test(text)){
+      const found=mentions(text,vocab);
+      if(found.length===1&&found[0][0]===0&&schema[found[0][2]]?.type==="int")text="전체 "+text;
+    }
+    const measure=pattern(S.measure,"").exec(text);
+    if(measure&&/가장|제일|최대|최소|중앙값|합계|총합/.test(text.slice(0,measure.index))){
+      const seen=unique(mentions(text.slice(0,measure.index),vocab).map(t=>t[2]).filter(k=>schema[k]?.type==="int"));
+      if(seen.length===1){
+        need(schema[seen[0]].unit===measure[1],"unit");
+        text=text.slice(0,measure.index).trim()+" 알려줘.";
+      }
     }
     return text.trim();
   }
@@ -249,6 +269,7 @@ function createWork(data) {
       need(fact.mode==="count"&&fact.facts.length===1&&!fact.definitions.length,"logical");
       const gate=fact.facts[0];
       need(gate.group==="all"&&!gate.negative,"logical");
+      need(scale[4]==null||scale[4]===gate.field,"field");
       const count=n(scale[3]);
       need(count>=2,"number");
       tag={op:"scale",rank:scale[2],gate,n:count,source:scale[0].trim()};
@@ -447,7 +468,8 @@ function createWork(data) {
       if(!f.negative||links.has(j)||facts[j-1].negative)continue;
       const gap=q.slice(facts[j-1].b,f.a);
       if(pattern(L.group_end,"").test(gap)||!pattern(L.conjunct).test(gap))continue;
-      if(f.negative_source==="배제"&&links.has(j-1)&&![...links].some(i=>facts[i].field===f.field))continue;
+      if(["배제","이 아닌","가 아닌","아닌"].includes(f.negative_source)&&links.has(j-1)&&
+        unique([...links].map(i=>facts[i].field)).length===1&&![...links].some(i=>facts[i].field===f.field))continue;
       need(j===1&&facts.length===2&&!links.size&&"제빼세뺀".includes(f.negative_source[0]),"logical");
       const reverse={ge:"lt",le:"gt",lt:"ge",gt:"le",eq:"ne",ne:"eq"};
       for(const r of facts)Object.assign(r,{op:reverse[r.op],negative:false,group:"any",complement:f.negative_source});

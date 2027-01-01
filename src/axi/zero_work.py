@@ -1,4 +1,4 @@
-"""AX ZERO 1.3. Discover a read-only record processing rule from a work request."""
+"""AX ZERO. Discover a read-only record processing rule from a work request."""
 import argparse
 import json
 import sys
@@ -8,7 +8,7 @@ from .zero_work_model import proposal_prompt,resolve
 from .zero_work_read import extract
 from .zero_work_schema import inputs,normalize,table,profile,need,hold,Hold,equal
 
-VERSION = "AX ZERO 1.5"
+VERSION = "AX ZERO 1.6"
 TITLES = {"median":"중앙값","sum":"합계","count":"해당 건수","distinct":"중복을 뺀 개수","min":"최솟값","max":"최댓값","list":"대상 행 번호"}
 OPS = {"eq":"=", "ne":"≠", "ge":"≥", "gt":">", "lt":"<", "le":"≤"}
 LINKS = {"all":"필수","any":"하나 이상","exclude":"제외"}

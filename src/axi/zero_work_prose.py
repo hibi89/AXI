@@ -8,19 +8,28 @@ GREETING=r"^(?:(?:안녕(?:하세요|하십니까)?|안녕하세요|안녕하신
 # Restrict politeness recognition to a complete request verb. Do not strip
 # action words, such as a request to send or publish results.
 CLOSE=(r"(?:어떻게\s*계산해야\s*하나요|부탁드립니다|부탁드리겠습니다|궁금합니다|"
-       r"(?:확인해|계산해|정리해|구해|찾아|알려|보여|말해|집계해|세어|합산해|더해)(?:\s*주시겠어요|\s*주시겠습니까|"
+       r"(?:확인해|계산해|정리해|구해|찾아|알려|보여|말해|집계해|세어|합산해|더해)(?:\s*줄래요?|\s*주시겠어요|\s*주시겠습니까|"
        r"\s*주실\s*수\s*(?:있을까요|있나요|있습니까)|\s*주실래요|\s*주시면\s*(?:됩니다|감사하겠습니다|고맙겠습니다|좋겠습니다|좋겠어요|도와드릴\s*수\s*있습니다)))"
        r"[.!?]*$")
 INTRO=(r"^(?:[가-힣A-Za-z]{1,14}\s+){0,4}?(?:메모를\s*(?:봤습니다|확인했습니다|읽었습니다)|"
-       r"업무를\s*담당하고\s*있습니다|관련\s*질문입니다|관련\s*문의입니다|자료를\s*확인했습니다|"
+       r"(?:명부|자료|메모|표|문서|대장|기록|장부|목록)(?:야|예요|이에요|입니다)|업무를\s*담당하고\s*있습니다|관련\s*질문입니다|관련\s*문의입니다|자료를\s*확인했습니다|"
        r"업무\s*요청입니다|작업\s*중입니다|도움이\s*필요합니다|확인\s*부탁드립니다|자료입니다|대장입니다|기록입니다|명부입니다|명단입니다|주문서야)[.!?]\s*")
 TOPIC=(r"^(?:분야\s+)?(?:[가-힣A-Za-z]{2,12}\s+){0,2}?[가-힣A-Za-z]{1,16}?"
-       r"(?:\s*분야에서|\s*업무에서|\s*기록에서|\s*경기에서|\s*대회에서|\s*현장에서|\s*시설의|\s*장부에서|\s*일지에서|\s*자료에서|\s*관련해서|\s*관련하여)\s+")
+       r"(?:\s*메모에서|\s*메모에\s*따르면,?|\s*기록에\s*따르면,?|\s*자료를\s*보면,?|\s*업무에\s*대해,?|\s*분야에서|\s*업무에서|\s*기록에서|\s*경기에서|\s*대회에서|\s*현장에서|\s*시설의|\s*장부에서|\s*일지에서|\s*자료에서|\s*관련해서|\s*관련하여)\s+")
 ANNOTATION=r"(?<![a-zA-Z0-9가-힣_])("+KEY+r")\s*\(("+UNIT_RE+r")\)"
 QUOTED=r"[‘'“\x22]([A-Za-z가-힣][A-Za-z가-힣0-9_]{0,47})[’'”\x22]"
 META=r"(?:작성|정리|작업|검토)\s*중인\s+(?=메모|문서|자료|명부|대장)"
 DUP=(r"^(?:한|두|세|네|다섯|여러|몇)\s*번\s*(?:뽑혀도|있어도|나와도|나오더라도|기록돼도|등장해도|신청해도|등록해도)\s*"
      r"같은\s*(?:사람|항목|업체|고객|팀|이름)(?:은|는)?\s*한\s*번(?:씩)?만(?:이야|입니다|세어|세어줘|세어\s*줘)?[.!,]\s*")
+SOURCE=(r"^(?:분야\s+(?:[가-힣A-Za-z]{2,14}\s+){0,3}?[가-힣A-Za-z]{2,14}에서|"
+        r"(?:다음|아래|업무|이|그|해당)\s*(?:메모|기록|문서|자료|표)(?:에서|에\s*따르면,?|를\s*보면,?))\s*")
+COLUMNS=r"^(?:메모에서\s+|표에서\s+)?("+KEY+r"(?:\s*,\s*"+KEY+r"){1,10})\s+열을\s*기준으로\s+"
+# These phrasings imply all rows only for one explicitly named numeric column.
+DIRECT=(r"^("+KEY+r")(?:이|가|의)?\s+(?:가장\s*(?:낮은|높은|큰|작은)\s*값|최댓값|최솟값|최대값|최소값|중앙값)"
+        r"(?:이|은|을|를|는|가)?(?:\s*(?:알려|말해|구해|확인해|계산해|보여|찾아|궁금해|얼마|뭐)(?:줘|봐|주세요|야|지|인가요)?)*[.!?]*$")
+MEASURE=r"\s*몇\s*("+UNIT_RE+r")(?:이야|야|이지|인가요|일까|이니|인지|이냐|이에요|예요|인가|인가요|야)?[.!?]*$"
+SAME=r"^같은\s*(?:사람|명칭|내역|이름|항목|업체|팀|기록)(?:은|는)?\s*하나로\s*(?:쳐|치자|봐|세어|보고|봐줘|보자|셉니다)[.!]\s*"
+ALL=r"^(?:메모\s+)?전\s+(구간|시간대|범위|회차|부문|기간|지점)(?:의|에서)\s+"
 ALERT=(r"오늘|내일|작년|올해|지난|기간|전용|반품|아침|저녁|새벽|오전|오후|밤|(?:^|[가-힣])만(?:$|\s)|"
        r"해당|평일|주중|주말|필터|조건|미만|초과|정상|여부|국내|제외|빼|선택|관련자|"
        r"하지만|대신|우선|아닌|외의|추가|없|오직|하고|또는|혹은|하면서|이거나|중에서|고객만|최근|"
@@ -29,7 +38,8 @@ ALERT=(r"오늘|내일|작년|올해|지난|기간|전용|반품|아침|저녁|�
 
 def style():
     return dict(greeting=GREETING,close=CLOSE,intro=INTRO,topic=TOPIC,annotation=ANNOTATION,
-                quoted=QUOTED,alert=ALERT,meta=META,dup=DUP)
+                quoted=QUOTED,alert=ALERT,meta=META,dup=DUP,same=SAME,source=SOURCE,columns=COLUMNS,
+                direct=DIRECT,measure=MEASURE,allrows=ALL)
 
 
 def plain(text,schema,rows):
@@ -45,12 +55,17 @@ def plain(text,schema,rows):
 
     text=re.sub(QUOTED,unquote,text)
     text=re.sub(ANNOTATION,unit,text)
-    for pattern in (GREETING,INTRO,TOPIC):
+    for pattern in (GREETING,INTRO,SOURCE,TOPIC,SOURCE):
         m=re.match(pattern,text,re.I)
         if (m and not spans(m[0],vocab)
                 and not re.search(BLOCK+"|"+ALERT+"|"+UNSUPPORTED,re.sub(META,"",m[0]),re.I)):
             text=text[m.end():].strip()
-    m=re.match(DUP,text)
+    m=re.match(COLUMNS,text)
+    if m:
+        fields=re.split(r"\s*,\s*",m[1])
+        need(len(fields)==len(schema) and set(fields)==set(schema),"field")
+        text=text[m.end():].strip()
+    m=re.match(DUP,text) or re.match(SAME,text)
     if m and not spans(m[0],vocab) and re.search(r"중복|고유|서로\s*다른",text[m.end():]):
         text=text[m.end():].strip()
     m=re.search(CLOSE,text)
@@ -64,4 +79,18 @@ def plain(text,schema,rows):
         else:
             request=" 알려줘."
         text=text[:m.start()].strip()+request
+    m=re.match(ALL,text)
+    if m and m[1] in schema and schema[m[1]]["type"]=="text":
+        text="전체 "+text[m.end():]
+    m=re.match(DIRECT,text)
+    if m:
+        found=spans(text,vocab)
+        if len(found)==1 and found[0][0]==0 and schema.get(found[0][2],{}).get("type")=="int":
+            text="전체 "+text
+    m=re.search(MEASURE,text)
+    if m and re.search(r"가장|제일|최대|최소|중앙값|합계|총합",text[:m.start()]):
+        seen={term for a,b,term in spans(text[:m.start()],vocab) if term in schema and schema[term]["type"]=="int"}
+        if len(seen)==1:
+            need(schema[next(iter(seen))]["unit"]==m[1],"unit")
+            text=text[:m.start()].strip()+" 알려줘."
     return text.strip()

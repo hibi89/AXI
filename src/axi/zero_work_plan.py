@@ -12,8 +12,8 @@ TRIM = (r"^(?:가장|제일)\s*(낮은|작은|적은|높은|많은|큰)\s+"+WORD
         r"(?:을|를)?\s*"+NUMBER+r"\s*(?:건|개|줄|행|명|번)?(?:을|를)?\s*"
         r"(?:버리고|빼고|제외하고|떼고|뺀\s*뒤|제거한\s*뒤|제거하고)\s*,?\s*")
 SCALE = (r"^([^.!?;,\n]{1,90}?)(?:으로\s*가면|로\s*가면|이라면|라면|이면|일\s*때|인\s*경우|\s+경우)(?:에는|는|만)?\s+"
-         +WORD+r"(?:을|를|은|는)?\s+"+NUMBER+r"\s*배(?:로)?\s*(?:치고|하고|계산하고|계산해|적용하고|잡고)\s*,?\s*"
-         r"(?:나머지|그\s*외)(?:에는|는|은)?\s*그대로(?:\s*해서|\s*두고|\s*두어|\s*두자|\s*두면)?[.,]?\s+")
+         +WORD+r"(?:을|를|은|는)?\s+(?:원래\s*(?:금액|값|수량)의\s*)?"+NUMBER+r"\s*배(?:로)?\s*(?:치고|하고|계산하고|계산해|적용하고|변경하고|잡고)\s*,?\s*"
+         r"(?:나머지|그\s*외|다른\s+"+WORD+r")(?:에는|는|은)?\s*(?:그대로|원래대로)(?:\s*해서|\s*두고|\s*두어|\s*두자|\s*두면|\s*유지한\s*상태에서|\s*유지하고)?[.,]?\s+")
 ORDER = r"^(?:남은|남는|나머지)(?:\s+|의\s+)"
 SINGLE = r"(?:\.\s*)?전체\s*합계\s*하나(?:면\s*돼|만\s*알려\s*줘|면\s*됩니다)[.!?]?$"
 
@@ -53,6 +53,7 @@ def prepare(q,schema,rows,read):
         need(fact["mode"]=="count" and len(fact["facts"])==1 and not fact["definitions"],"logical")
         gate=fact["facts"][0]
         need(gate["group"]=="all" and not gate["negative"],"logical")
+        need(scale[4] in (None,gate["field"]),"field")
         multiplier=number(scale[3])
         need(multiplier>=2,"number")
         tag=dict(op="scale",rank=scale[2],gate=gate,n=multiplier,source=scale[0].strip())

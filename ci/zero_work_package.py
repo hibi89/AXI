@@ -1,4 +1,4 @@
-"""Test the extracted 1.5 files, including offline Chrome and the isolated zipapp."""
+"""Test the extracted 1.6 files, including offline Chrome and the isolated zipapp."""
 from pathlib import Path
 import sys
 ROOT=Path(__file__).resolve().parents[1]
@@ -94,7 +94,7 @@ def main():
     body=bundle()
     html=browser()
     if args.dist:
-        folder=ROOT/"zero-dist"/"1.5"
+        folder=ROOT/"zero-dist"/"1.6"
         check(folder,{"AX-ZERO.zip","AX-ZERO.html"})
         assert body==(folder/"AX-ZERO.zip").read_bytes()
         assert html==(folder/"AX-ZERO.html").read_bytes()
