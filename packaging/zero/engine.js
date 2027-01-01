@@ -42,7 +42,11 @@ function createZero(lang) {
       let label,raw,u;
       if (m) {
         [,label,raw,u]=m;
-        if(u&&/(구슬이|재료가|블록이)$/u.test(label))label=label.slice(0,-1);
+        if(u&&label.length>1&&/[이가은는]$/u.test(label)){
+          const stem=label.slice(0,-1);
+          const noun=new RegExp("(?<![가-힣a-z0-9_])"+stem+"(?=\\s|[0-9/+,:]|$)","u");
+          if(/(구슬이|재료가|블록이)$/u.test(label)||(noun.test(b)&&!b.includes(label)))label=stem;
+        }
       } else {
         m=match(part,"("+N+")\\s+("+L+")");
         need(m,"stock_syntax");
@@ -76,6 +80,9 @@ function createZero(lang) {
       need(!u||!real||u===real,"unit_mismatch");
       return mask;
     }
+    function sameUnits(mask){
+      need(new Set(units.filter((v,i)=>mask&bit(i))).size<=1,"unit_required");
+    }
     function term(p){
       p=p.replace(/^(?:추가로 |추가 |더 |또 |plus )/u,"").replace(/(?<=개)(?:를|을)?\s*더$/u,"");
       let m=match(p,lang.pair);
@@ -89,11 +96,13 @@ function createZero(lang) {
       m=match(p,lang.anyKo);
       if(m){
         need((!p.includes("둘 중")||n===2)&&(!/(셋 중|세 가지)/u.test(p)||n===3),"ambiguous_choice");
+        sameUnits(full);
         for(const name of names)resolve(name,m[2]);
         return [[full,qty(m[1])]];
       }
       m=match(p,lang.anyEn);
       if(m){
+        sameUnits(full);
         need(m[2]!=="either"||n===2,"ambiguous_choice");
         return [[full,m[1]==="a third"?1:qty(m[1])]];
       }
@@ -114,6 +123,7 @@ function createZero(lang) {
         mask|=a;
       }
       need(parts.length===1||count===1||label.includes("/")||p.includes("from ")||p.includes(" 중"),"ambiguous_choice");
+      sameUnits(mask);
       return [[mask,count]];
     }
     function slots(s){
@@ -130,6 +140,14 @@ function createZero(lang) {
       return [...totals.entries()].sort((a,b)=>a[0]-b[0]);
     }
     const opts=b.replace(/(?<=씩)\s*쓰고\s+/gu,", ").split(new RegExp(lang.alternatives,"u"));
+    for(const opt of opts){
+      let depth=0;
+      for(const c of opt){
+        depth+=(c==="(")-(c===")");
+        need(depth>=0&&depth<=1,"parentheses");
+      }
+      need(!depth,"parentheses");
+    }
     if(opts.length===1)return {names,x,units,slots:slots(opts[0])};
     need(opts.length===2,"two_alternatives_only");
     const recipes=opts.map(p=>{

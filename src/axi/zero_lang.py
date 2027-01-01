@@ -32,7 +32,7 @@ EQ = (rf"(?:(?:how many|what is the maximum number of|find the maximum number of
       r"(?:\s+(?:can (?:we|i|you) (?:make|build|produce|assemble|form|pack|create)|"
       r"can be (?:made|built|produced|assembled|formed|packed|created)|are possible|is possible))?)")
 QUESTION = re.compile(rf"(?:{KQ}|{EQ})[.?! ]*$")
-JOIN = r"\s*(?:[,;]\s*(?:and\s+|그리고\s*)?|\s+(?:and|plus|그리고|및)\s+|\s*\+\s*|(?<=개)[와과랑]|(?<=장)[과와]|(?<=병)[과와]|(?<=알)[과와]|(?<=봉)[과와]|(?<=권)[과와]|(?<=팩)[과와]|(?<=명)[과와]|(?<=대)[과와])\s*"
+JOIN = r"\s*(?:[,;]\s*(?:and\s+|그리고\s*)?|\s+(?:and|plus|그리고|및)\s+|\s*\+\s*|(?<=개)[와과랑]|(?<=장)[과와]|(?<=병)[과와]|(?<=알)[과와]|(?<=봉)[과와]|(?<=권)[과와]|(?<=팩)[과와]|(?<=명)[과와]|(?<=대)[과와]|(?<=송이)[과와]|(?<=자루)[과와]|(?<=조각)[과와]|(?<=통)[과와]|(?<=마리)[과와]|(?<=벌)[과와]|(?<=쌍)[과와]|(?<=하나)[와과]|(?<=둘)[와과]|(?<=셋)[와과])\s*"
 
 
 # Shared patterns exported as data for the offline browser build.
@@ -49,8 +49,8 @@ GRAMMAR={
                   r"들어(?:가|가요|간다|가면|갑니다)|넣(?:어|어야 해|으면|는다|습니다)|"
                   r"사용(?:해|한다|하면|할 때)|쓰(?:면|고|는데)|쓴다|써|쓸 때|추가(?:해|하면|한다)|"
                   r"들어가는 경우|소모(?:해|한다)|들어감))$",
-    "badLabel": r"\b(?:or|and|except|only|not|about|minus|at least|reserve|with)\b|"
-                           r"이상|이하|미만|제외|남기|최대|최소|약 |빼고|대략|또는",
+    "badLabel": r"\b(?:or|and|except|only|not|about|minus|at least|reserve|reserved|broken|damaged|spoiled|unusable|unavailable|defective|remaining|missing|excluding|without|unless|with)\b|"
+                           r"이상|이하|미만|제외|남기|최대|최소|(?:^| )약(?: |$)|빼고|대략|또는|남겨|미입고|예약|불량|반품|폐기|고장|파손|판매금지|어림|정도|빼면|품절",
     "pair": rf"(.+?)(?:과|와)\s+(.+?)(?:을|를)?\s+({NUMBER})\s*({UNIT})씩",
     "eachKo": rf"(?:각각?|각 색깔|각 색상|각 색|각 재료(?:를)?|종류별로|색깔별로|색상별로)\s*({NUMBER})\s*({UNIT})?(?:씩)?",
     "eachEn": rf"({NUMBER})\s+(?:(?:bead|unit|piece|tile|item)s?\s+)?(?:of |from )?each(?: (?:material|type|kind|color|colour|resource))?()",
@@ -116,7 +116,7 @@ def split_terms(line):
     return terms
 
 
-def inventory(text):
+def inventory(text,body=""):
     stock,units = {},{}
     for part in split_terms(text):
         item = re.fullmatch(rf"({LABEL}?)\s*(?:[=:]\s*|\s+)({NUMBER})\s*({UNIT})?",part)
@@ -124,8 +124,13 @@ def inventory(text):
             item = re.fullmatch(rf"([가-힣]+?)\s*([0-9]+)\s*({UNIT})",part)
         if item:
             name,raw,u = item.groups()
-            if u:
-                name = re.sub(r"(?<=[가-힣])(?:이|가)$","",name) if name.endswith(("구슬이","재료가","블록이","구슬은","구슬을")) else name
+            if u and len(name)>1 and name[-1] in "이가은는":
+                stem=name[:-1]
+                # A particle can also be the last syllable of a noun, such as 종이.
+                if name.endswith(("구슬이","재료가","블록이")) or (
+                        re.search(r"(?<![가-힣a-z0-9_])"+re.escape(stem)+r"(?=\s|[0-9/+,:]|$)",body)
+                        and name not in body):
+                    name=stem
         else:
             item = re.fullmatch(rf"({NUMBER})\s+({LABEL})",part)
             need(item,"stock_syntax")
@@ -173,6 +178,10 @@ def requirements(body,stock,units):
         need(not u or not actual or u==actual, "unit_mismatch")
         return mask
 
+    def same_units(mask):
+        choices={units[name] for i,name in enumerate(names) if mask & (1<<i)}
+        need(len(choices)<=1,"unit_required")
+
     def each_or_any(p):
         m=re.fullmatch(GRAMMAR["pair"],p)
         if m:
@@ -190,11 +199,13 @@ def requirements(body,stock,units):
         if m:
             need("둘 중" not in p or len(names)==2,"ambiguous_choice")
             need(not ("셋 중" in p or "세 가지" in p) or len(names)==3,"ambiguous_choice")
+            same_units(full)
             for n in names:
                 resolve(n,m[2])
             return [(full,number(m[1]))]
         m = re.fullmatch(GRAMMAR["anyEn"],p)
         if m:
+            same_units(full)
             need(m[2]!="either" or len(names)==2,"ambiguous_choice")
             return [(full,1 if m[1]=="a third" else number(m[1]))]
         return None
@@ -221,6 +232,7 @@ def requirements(body,stock,units):
             need(not bit & mask,"repeated_choice")
             mask|=bit
         need(len(parts)==1 or qty==1 or "/" in label or "from " in p or " 중" in p, "ambiguous_choice")
+        same_units(mask)
         return [(mask,qty)]
 
     def slots(text):
@@ -236,6 +248,12 @@ def requirements(body,stock,units):
 
     body=re.sub(r"(?<=씩)\s*쓰고\s+",", ",body)
     options = re.split(GRAMMAR["alternatives"],body)
+    for option in options:
+        depth=0
+        for c in option:
+            depth+=int(c=="(")-int(c==")")
+            need(0<=depth<=1,"parentheses")
+        need(depth==0,"parentheses")
     if len(options)==1:
         return Plan(names,slots(body))
     need(len(options)==2,"two_alternatives_only")
@@ -249,8 +267,13 @@ def requirements(body,stock,units):
     return Plan(names,recipes=tuple(vectors))
 
 
-def extract(question):
+def extract_details(question):
     stock_text,body=separate(clean(question))
-    stock,units=inventory(stock_text)
+    stock,units=inventory(stock_text,body)
     plan=requirements(body,stock,units)
+    return plan,stock,units
+
+
+def extract(question):
+    plan,stock,_=extract_details(question)
     return plan,stock

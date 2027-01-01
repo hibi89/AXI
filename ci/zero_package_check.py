@@ -19,6 +19,7 @@ sys.path[:0]=[str(ROOT/"packaging"),str(ROOT/"ci")]
 import zero_build as build
 from axi.zero import EXAMPLES,answer,verify_answer
 from zero_domains30 import TEXT,inputs
+from zero_language_audit import GOOD,HOLD
 
 NODE=r"""
 const engine=createZero(AX_DATA);
@@ -156,6 +157,7 @@ def node_checks(html,folder):
         for obj in ast.walk(ast.parse(path.read_text(encoding="utf8"))):
             if isinstance(obj,ast.Constant) and isinstance(obj.value,str) and len(obj.value)>=16:
                 samples.append(obj.value)
+    samples.extend([q for q,_ in GOOD]+HOLD)
     for name,template in TEXT.items():
         samples.extend(template.format(**x) for x in inputs(name,"qa-031",64,True))
     for t in range(320):

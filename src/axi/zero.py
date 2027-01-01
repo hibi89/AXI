@@ -3,7 +3,7 @@ import argparse
 import json
 import sys
 from .zero_engine import Hold, MAX_UNITS, natural, need, solve_plan, verify
-from .zero_lang import extract
+from .zero_lang import extract, extract_details
 
 EXAMPLES = (
     "빨간 구슬 8개와 파란 구슬 7개가 있어. 한 세트에 빨간 구슬 1개와 파란 구슬 1개, 아무 색이나 1개를 추가하면 최대 몇 세트를 만들 수 있어?",
@@ -29,7 +29,14 @@ REASONS = {
     "proposal":"비교할 답은 0 이상의 정수로 최대 8개까지 입력해 주세요.",
     "missing_question":"끝에 ‘최대 몇 세트?’처럼 원하는 결과를 적어 주세요.",
     "mixed_alternatives":"두 가지 완성 방식 안에는 고정 수량만 넣어 주세요.",
-    "unit_required":"여러 단위가 섞여 있습니다. 각 항목에 같은 단위를 적어 주세요.",
+    "unit_required":"서로 바꿔 쓸 재료는 모두 단위를 같게 적어 주세요.",
+    "parentheses":"괄호의 짝을 확인해 주세요. 두 가지 제조법은 | 양쪽에 완성된 형태로 적어 주세요.",
+    "incomplete_question":"재료 이름, 보유 수량, 세트에 필요한 수량을 함께 적어 주세요.",
+    "separator":"재료를 쉼표 또는 +로 구분하고 빈 항목을 지워 주세요.",
+    "two_alternatives_only":"두 가지 제조법까지만 섞을 수 있습니다.",
+    "repeated_choice":"선택 가능한 재료를 겹치지 않게 적어 주세요.",
+    "too_many_requirements":"한 세트의 재료 조건은 최대 24개입니다.",
+    "ordinal_mismatch":"세 번째 재료를 추가하기 전에 두 개가 필요한지 확인하세요.",
 }
 
 
@@ -42,7 +49,7 @@ def propose_prompt(question):
 def answer(question, proposals=(), model=None, *, formulas=(), lab=False, challenge_model=None):
     """Compute from the text alone. Candidate answers have no say in extraction."""
     try:
-        plan,stock=extract(question)
+        plan,stock,units=extract_details(question)
         need(type(proposals) in (tuple,list) and len(proposals)<=8 and
              all(natural(v,8*MAX_UNITS) for v in proposals),"proposal")
     except Hold as exc:
@@ -65,7 +72,7 @@ def answer(question, proposals=(), model=None, *, formulas=(), lab=False, challe
     value=result["value"]
     checks=[dict(proposed=v,decision=("equal" if v==value else
              "impossible" if v>value else "not_maximal")) for v in attempts]
-    solved=dict(status="SOLVED",version=1,stock=stock,contract=plan.describe(),**result,
+    solved=dict(status="SOLVED",version=2,stock=stock,units=units,contract=plan.describe(),**result,
                 audit=dict(model=external,checks=checks,
                            corrected=any(v!=value for v in attempts),
                            shared_error=len(attempts)>=2 and len(set(attempts))==1 and attempts[0]!=value))
@@ -84,8 +91,10 @@ def answer(question, proposals=(), model=None, *, formulas=(), lab=False, challe
 def verify_answer(question, result):
     """Verify the numerical certificate against the original question."""
     try:
-        plan,stock=extract(question)
+        plan,stock,units=extract_details(question)
         return (type(result) is dict and result.get("status")=="SOLVED" and
+                (result.get("version")==2 and type(result["version"]) is int and result.get("units")==units or
+                 result.get("version")==1 and type(result["version"]) is int and "units" not in result) and
                 json.dumps(result["contract"],sort_keys=True)==json.dumps(plan.describe(),sort_keys=True)
                 and json.dumps(result["stock"],sort_keys=True)==json.dumps(stock,sort_keys=True)
                 and verify(plan,stock,result))
@@ -99,18 +108,20 @@ def explain(result):
     k=result["value"]
     proof=result["proof"]
     names=result["contract"]["materials"]
+    units=result.get("units",{})
     def items(pairs):
-        return ", ".join(f"{s} {qty:,}" for s,qty in pairs if qty) or "없음"
+        return ", ".join(f"{s} {qty:,}{units.get(s) or ''}" for s,qty in pairs if qty) or "없음"
     lines=[f"최대 {k:,}세트",""]
     if proof["kind"]=="shortage":
         lines.extend(["세트당 조건"])
         for group in result["contract"]["needs"]:
             labels=group["allowed"]
-            lines.append("  "+(" 또는 ".join(labels))+f" · {group['units']:,}개")
+            lines.append("  "+(" 또는 ".join(labels))+f" · {group['units']:,}{units.get(labels[0]) or '개'}")
         lines.append("")
         lines.append(f"{k+1:,}세트가 불가능한 이유")
+        label=units.get(proof["sources"][0]) or "개"
         lines.append("  "+" + ".join(proof["sources"])+
-                     f" 합계가 {proof['required']:,}개 필요하지만 {proof['available']:,}개 있습니다.")
+                     f" 합계가 {proof['required']:,}{label} 필요하지만 {proof['available']:,}{label} 있습니다.")
     else:
         lines.append("제조법별 완성 수")
         for i,(row,c) in enumerate(zip(result["contract"]["recipes"],proof["counts"]),1):
@@ -119,7 +130,8 @@ def explain(result):
     lines+=["","실제 사용량"]
     left=result["remaining"]
     for name in names:
-        lines.append(f"  {name} · 재고 {result['stock'][name]:,} / 사용 {result['stock'][name]-left[name]:,} / 남음 {left[name]:,}")
+        suffix=f" ({units[name]})" if units.get(name) else ""
+        lines.append(f"  {name}{suffix} · 재고 {result['stock'][name]:,} / 사용 {result['stock'][name]-left[name]:,} / 남음 {left[name]:,}")
     if result["audit"]["checks"]:
         lines+=["","기존 답 검토"]
         notes={"equal":"일치","impossible":"재고 부족","not_maximal":"더 만들 수 있음"}
