@@ -1,0 +1,4 @@
+{"case":"policy_dev","count":39,"guard":21,"mismatch":[]}
+{"case":"work_tests","os":"linux","python":"3.11.18","tests":52,"failures":0,"errors":0,"skipped":0,"ms":1118.295}
+{"case":"policy_check","counts":{"CONFLICT":82,"NO":38,"UNKNOWN":76,"YES":44},"necessity":401,"steps":904,"tasks":240}
+{"case":"parity","os":"linux","solved":194,"hold":346,"bad":0,"examples":[],"total":540}

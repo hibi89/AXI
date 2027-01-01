@@ -1,0 +1,10 @@
+{"case":"package","os":"linux","dist":false,"zip":"36549dbce116ce9d820bc98a63d678dbdef8fe94a81bc3ca71e788288780b342","html":"bd493d2a2ed4104f00430a9009ffc49646e4aed92513ec3a8dba9bf1f42aa88a","pyz":"31874b01859c71c7fff706bf4d774e7eb2c8dac6e2e87a3c1b8fe9553cc0a3b7","cli":24,"ui":{"widths":[320,390,768,1366],"offline":true,"networkRequests":0,"workExamples":24,"policyRestore":true,"policyChoices":true,"policyReject":true,"policyReplay":true,"liveDraftReceipt":true,"matchRestore":true,"matchChoices":true,"matchReject":true,"orderRestore":true,"orderReject":true,"orderAmbiguous":true,"orderConflict":true,"clarifyUndo":true,"workSaved":4503,"workReject":true,"oldMode":true,"saved":5661,"reloaded":true,"alteredRejected":true,"retainedGood":true}}
+{"case":"file","name":"SCREENPOLICY","size":249595,"sha":"c445f171b634f339b617b8f4769539d178a3f3a2bba88a6e9b2c69bfae26cfbc"}
+{"case":"file","name":"SCREENMATCH","size":251075,"sha":"16f96b93b894a270c80903160d8dd6a33e4d09cffc5db5dd0f0adf02dda9551b"}
+{"case":"file","name":"SCREENORDER","size":241540,"sha":"1af6d28a9ca12c761eda543579bc9a3ed08041223898c7c9c96bc938007de126"}
+{"case":"file","name":"SCREEN390","size":198090,"sha":"66cfe5ee49b96a6354491ade5b910e50533f2b4fa1b1c298ae4408c5ab5fcb8f"}
+{"case":"file","name":"SCREEN1366","size":221031,"sha":"e67249f4b66c4bb064cec51cc3b2bd7b944e9a7bb7894c93b4a32c20c455a122"}
+{"case":"policy_dev","count":28,"guard":21,"mismatch":[]}
+{"case":"work_tests","os":"linux","python":"3.11.18","tests":52,"failures":0,"errors":0,"skipped":0,"ms":1521.027}
+{"case":"policy_check","counts":{"CONFLICT":82,"NO":38,"UNKNOWN":76,"YES":44},"necessity":401,"steps":904,"tasks":240}
+{"case":"parity","os":"linux","solved":184,"hold":345,"bad":0,"examples":[],"total":529}
