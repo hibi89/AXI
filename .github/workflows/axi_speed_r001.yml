@@ -1,4 +1,4 @@
-name: AXI speed R029A
+name: AXI speed R029B
 on:
   push:
     branches: [research/axi-speed]
