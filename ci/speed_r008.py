@@ -6,7 +6,7 @@ sys.path[:0]=[str(ROOT/"src"),str(ROOT/"ci")]
 import os, hashlib, json, shutil, subprocess, zipfile, urllib.request, itertools
 from contextlib import contextmanager, chdir
 from tempfile import TemporaryDirectory
-from time import monotonic, sleep
+from time import perf_counter as monotonic, sleep, get_clock_info
 from axi.__main__ import submit, execute, solve
 from axi.task import digest,parse
 from axi.evaluate import grade
@@ -170,7 +170,7 @@ def main():
     assert __debug__
     with TemporaryDirectory() as tmp,chdir(tmp):
         home=Path(tmp)
-        emit("env",os=sys.platform,python=sys.version.split()[0],cpu=os.cpu_count(),
+        emit("env",resolution=get_clock_info("perf_counter").resolution,os=sys.platform,python=sys.version.split()[0],cpu=os.cpu_count(),
              free_mb=shutil.disk_usage(home).free//1048576,gpu="NOT_RUN")
         root=home/"public"
         root.mkdir()
