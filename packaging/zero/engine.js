@@ -1,7 +1,7 @@
 /* Offline AX ZERO. Language tables are compiled from the Python adapter. */
 "use strict";
 function createZero(lang) {
-  const counts=countRules(lang.rules);
+  const countOps=countRules(lang.rules);
   const {number:N, unit:U, label:L, words, reasons}=lang;
   const match=(text,pat)=>text.match(new RegExp("^(?:"+pat+")$","u"));
   const need=(ok,code="requirement_syntax")=>{if(!ok) throw new Error(code)};
@@ -24,7 +24,7 @@ function createZero(lang) {
        .replace(/[\r\n]+/g,"; ").replace(/\s+/g," ");
     need(!/\d\.\d|[0-9]{14}|!.*[가-힣a-z0-9]/u.test(t),"quantity");
     t=t.replace(/^[ .;?!]+|[ .;?!]+$/gu,"");
-    const numeric=counts.read(t);
+    const numeric=countOps.read(t);
     if(numeric)return numeric;
     const split=t.match(new RegExp(lang.prefix,"u"));
     need(split,"missing_per_unit");
@@ -210,7 +210,7 @@ function createZero(lang) {
   }
 
   function solve(plan) {
-    if(plan.op)return counts.solve(plan);
+    if(plan.op)return countOps.solve(plan);
     const {names,x,slots,recipes}=plan,n=x.length;
     let value,proof,allocation;
     if(slots){
@@ -254,7 +254,7 @@ function createZero(lang) {
   }
 
   function verify(plan,result){
-    if(plan.op)return counts.check(plan,result);
+    if(plan.op)return countOps.check(plan,result);
     const {slots,x,recipes}=plan,{value:k,allocation,proof,left}=result;
     if(!Number.isSafeInteger(k)||k<0||k>sum(x)||!allocation||allocation.length!==(slots||recipes).length)return false;
     if(allocation.some(row=>row.length!==x.length||row.some(z=>!Number.isSafeInteger(z)||z<0)))return false;
@@ -296,5 +296,5 @@ function createZero(lang) {
       return {status:"HOLD",reason:err.message,message};
     }
   }
-  return {answer,extract,solve,verify,counts};
+  return {answer,extract,solve,verify,counts:countOps};
 }
