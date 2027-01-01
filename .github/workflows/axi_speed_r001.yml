@@ -1,4 +1,4 @@
-name: AXI speed R081
+name: AXI speed R082
 on:
   push:
     branches: [research/axi-speed]
@@ -8,48 +8,37 @@ permissions:
 jobs:
   speed:
     if: github.event.repository.private == false
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-24.04, windows-2022]
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 35
+    permissions:
+      actions: read
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          persist-credentials: false
-      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
-        with:
-          python-version: '3.11'
-      - name: Check A to B migration, revoked approvals, interrupted edits and isolated fixture results
-        run: python -I -B -X utf8 ci/desk_p123.py
-      - name: Exercise real copy recovery, local memory and denied changes
-        run: python -I -B -X utf8 tests/test_desk.py
-      - name: Grade frozen R070 proposals separately from development
-        if: always()
-        run: python -I -B -X utf8 ci/order_grade_r070.py reports/53177628252/linux.jsonl
-      - name: Verify the source bundle in the Linux graphical session
-        if: runner.os == 'Linux'
-        run: xvfb-run -a python -I -B -X utf8 packaging/desk_build.py --emit
-      - name: Exercise native Windows Tk controls and build the portable source edition
-        if: runner.os == 'Windows'
-        run: python -I -B -X utf8 packaging/desk_build.py --emit
-      - name: Compare compiling every time vs verified approved rule reuse in a new process
-        if: always()
-        run: python -I -B -X utf8 ci/desk_speed.py
-      - name: Build self-contained Windows application under a standard temporary account
-        if: runner.os == 'Windows'
+      - name: Copy only the pinned verified ZIP to an unattached Git blob without checking out or executing it
+        env:
+          TOKEN: ${{ github.token }}
         run: |
-          python -m pip install --disable-pip-version-check pyinstaller==6.16.0 pyinstaller-hooks-contrib==2026.11 pefile==2023.2.7 altgraph==0.17.5 pywin32-ctypes==0.2.3 packaging==26.4
-          python -I -B -X utf8 packaging/desk_build.py --native
-          python -I -B -X utf8 ci/desk_install.py
-      - name: Verify the installed build with the real 4B model from a Korean path
-        run: python -I -B -X utf8 ci/desk_kit.py
-      - name: Save tested executable with complete offline bundle
-        if: runner.os == 'Windows'
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: AXI-Windows-x64
-          path: ${{ runner.temp }}/ship/*
-          if-no-files-found: error
-          retention-days: 30
+          set -eu
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' \
+            -H "Authorization: Bearer $TOKEN" -o package.zip https://api.github.com/repos/hibi89/IL-LABS-VonNeumann/actions/artifacts/18418862058/zip
+          python3 -I -B - <<'PY'
+          import base64,hashlib,json,os,urllib.request,zipfile
+          from pathlib import Path
+          raw=Path("package.zip").read_bytes()
+          assert len(raw)==13240282
+          sha=hashlib.sha256(raw).hexdigest()
+          assert sha=="b596e0da7fd41f93b6039ca76102abe060520eae880f2bd3a39cc5fa41a2d631"
+          with zipfile.ZipFile("package.zip") as z:
+              expected={"AXI.pyz","AXI.exe","Install.cmd","AXI.cmd","NOTICES.txt","START.txt","SHA256SUMS.txt"}
+              assert set(z.namelist())==expected and len(z.namelist())==len(expected)
+              assert sum(m.file_size for m in z.infolist())<25000000 and z.testzip() is None
+              checks={p:hashlib.sha256(z.read(p)).hexdigest() for p in expected if p!="SHA256SUMS.txt"}
+              assert {p:h for h,p in (v.split() for v in z.read("SHA256SUMS.txt").decode().splitlines())}==checks
+          data=json.dumps(dict(content=base64.b64encode(raw).decode(),encoding="base64")).encode()
+          req=urllib.request.Request("https://api.github.com/repos/hibi89/IL-LABS-VonNeumann/git/blobs",data=data,
+             headers={"Authorization":"Bearer "+os.environ["TOKEN"],"Content-Type":"application/json"})
+          with urllib.request.urlopen(req,timeout=90) as r:
+              blob=json.load(r)["sha"]
+          assert blob==hashlib.sha1(b"blob "+str(len(raw)).encode()+bytes(1)+raw).hexdigest()
+          print("R001 "+json.dumps(dict(case="archive",artifact=18418862058,sha=sha,size=len(raw),blob=blob,checks=checks)))
+          PY
