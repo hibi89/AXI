@@ -855,6 +855,7 @@ function createWork(data) {
       ||lines.slice(1).some(v=>/^\s*\d/.test(v))));
   }
   function run(question,source=null,draft=null){
+    if(isMatch(question,source))return {result:matchResult(question,draft)};
     if(isOrder(question,source))return {result:orderResult(question,draft)};
     try{
       const {q,schema,rows,profile}=inputs(question,source);
@@ -895,5 +896,5 @@ function createWork(data) {
     if(disjunction.length&&!disjunction.some(Boolean))failed.push("선택 조건 미충족");
     return failed;
   }
-  return {run,inputs,isOrder,orderResult,extract,execute,compile,proposalFromText,same,stable,reason,original};
+  return {run,inputs,isMatch,matchResult,matchProposal,isOrder,orderResult,extract,execute,compile,proposalFromText,same,stable,reason,original};
 }

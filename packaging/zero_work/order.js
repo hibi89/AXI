@@ -91,7 +91,7 @@
       return {first,second,remaining,example:matches[0]};
     });
   }
-  function orderAudit(data,raw){
+  function orderAudit(data,raw,obligation=languageAllows,equation=byPosition,divide=nextComparison){
     const names=data.items,facts=data.facts,pool=[];
     const valid=obj(raw)&&same(keys(raw),["order"])&&Array.isArray(raw.order)&&
       raw.order.length===names.length&&raw.order.every(x=>typeof x==="string")&&same([...raw.order].sort(),[...names].sort());
@@ -108,20 +108,20 @@
     for(let step=0;step<=facts.length;step++){
       let bad=-1,trial=null;
       for(const candidate of keep){
-        bad=facts.findIndex(f=>!languageAllows(f,candidate));
+        bad=facts.findIndex(f=>!obligation(f,candidate));
         if(bad>=0){trial=candidate;break}
       }
       if(!trial)break;
       need(!used.includes(bad),"unverified");
       used.push(bad);
-      keep=keep.filter(v=>byPosition(facts[bad],positions(v)));
+      keep=keep.filter(v=>equation(facts[bad],positions(v)));
       steps.push({order:trial,clause:bad+1,left:keep.length});
     }
     const check=pool.filter(order=>{
       const pos=positions(order);let ok=true;
       for(const f of facts){
-        const pass=languageAllows(f,order);
-        need(pass===byPosition(f,pos),"unverified");
+        const pass=obligation(f,order);
+        need(pass===equation(f,pos),"unverified");
         ok=ok&&pass;
       }
       return ok;
@@ -133,12 +133,12 @@
       conflict=[...used];
       for(const i of used){
         const other=conflict.filter(j=>j!==i);
-        if(!pool.some(order=>other.every(j=>languageAllows(facts[j],order))))conflict=other;
+        if(!pool.some(order=>other.every(j=>obligation(facts[j],order))))conflict=other;
       }
       conflict=conflict.map(i=>i+1);
     }
     if(proposal)decision=!keep.includes(pool[0])?"refuted":keep.length===1?"consistent":"not_unique";
-    const ask=nextComparison(keep,names),examples=ask?ask.map(r=>r.example):keep.slice(0,2);
+    const ask=divide(keep,names),examples=ask?ask.map(r=>r.example):keep.slice(0,2);
     return {proposal,decision,checks:pool.length,remaining:keep.length,examples,conflict,steps,ask};
   }
   function orderResult(text,draft=null){

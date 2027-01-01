@@ -1,4 +1,4 @@
-name: AXI speed R064B
+name: AXI speed R064C
 on:
   push:
     branches: [research/axi-speed]
@@ -26,3 +26,6 @@ jobs:
       - name: Ensure no regression in ranking and clarification
         if: always()
         run: python -I -B -X utf8 ci/zero_order_active.py --strict
+      - name: Compare both clients to 140 independently varied graphs and validate each counterexample
+        if: always()
+        run: python -I -B -X utf8 ci/zero_match_parity.py
