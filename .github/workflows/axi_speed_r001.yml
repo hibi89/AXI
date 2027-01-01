@@ -1,4 +1,4 @@
-name: AXI speed R041
+name: AXI speed R042
 on:
   push:
     branches: [research/axi-speed]
@@ -13,7 +13,7 @@ jobs:
       matrix:
         os: [ubuntu-24.04, windows-2022]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 25
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -21,14 +21,8 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.11'
-      - name: Reproduce the original R009 and current aggregates separately
-        run: |
-          node ci/zero_history.cjs
-          node docs/speed/aggregate_text.cjs
-          node docs/speed/aggregate_recovery.cjs
-      - name: Anonymous byte check of pinned public links
-        run: python -I -B ci/zero_delivery.py
-      - name: Offline delivered package
-        run: python -I -B -X utf8 ci/zero_package_check.py --dist
-      - name: Run unchanged CLI and learning guard from distributed bytes
-        run: python -I -B -X utf8 ci/zero_acceptance.py
+      - name: Freeze ZIP proposals and paired direct model outputs
+        id: freeze
+        run: python -I -B -X utf8 ci/speed_r042.py
+      - name: Replay unchanged package and grade by expanded matching
+        run: python -I -B -X utf8 ci/grade_r042.py ${{ steps.freeze.outputs.fingerprint }}
