@@ -25,6 +25,10 @@ class SharedError(unittest.TestCase):
         q=EXAMPLES[0]
         r=answer(q,challenge_model=local)
         self.assertEqual(local.generate.call_count,3)
+        for request in local.generate.call_args_list:
+            self.assertNotIn("8개",request.args[0])
+            self.assertNotIn("7개",request.args[0])
+            self.assertIn("구슬 1개",request.args[0])
         self.assertEqual(r["audit"]["challenges"],["received"]*3)
         self.assertEqual(r["lab"]["unanimous_cases"],120)
         self.assertEqual(r["value"],5)

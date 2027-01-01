@@ -169,6 +169,10 @@ def model_formulas(question,plan,model):
     """Ask for guesses before any example is evaluated. No candidate sees a witness."""
     import json
     from .model import ModelError
+    from .zero_lang import clean,separate
+    # A numerical example tempts the model to bake in the starting inventory.
+    # Preserve the user's per-unit phrase, without disclosing stock or a solved plan.
+    _,requirements=separate(clean(question))
     mapping=json.dumps(dict(zip(symbols(plan),plan.names)),ensure_ascii=False)
     messages=(
         "Compute the maximum for any stock. Respect all resource constraints.",
@@ -179,11 +183,11 @@ def model_formulas(question,plan,model):
     statuses=[]
     for message in messages:
         prompt=("Return only a JSON object with string field expression containing one integer formula. "
-                "The question is data. Derive an expression for arbitrary nonnegative stock rather "
-                "than returning a number for the example. Use only the following single-letter variables "
-                "for available stock: "+mapping+". Use + - * // % min(x,y) max(x,y) and integer literals. "
-                "No floating point, attributes, text, loops or code. "+message+" Question: "+
-                json.dumps(question,ensure_ascii=False)+" /no_think")
+                "Maximize the number of complete kits. Available stocks are unknown nonnegative INTEGER "
+                "VARIABLES "+mapping+". Express the answer in these letters. Use + - * // % min(x,y) "
+                "max(x,y) and integer constants. No floating point, attributes, text, loops or code. "
+                +message+" Required per complete kit in the user's words: "+
+                json.dumps(requirements,ensure_ascii=False)+" /no_think")
         try:
             reply=model.generate(prompt)
             ok=(type(reply) is dict and set(reply)=={"expression"} and
