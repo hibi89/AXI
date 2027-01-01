@@ -1,6 +1,8 @@
+2027-01-01 KST · [푸리에 미리 읽기 F001·F002](docs/speed/FOURIER.md) · 합성 비용 모형만 비교했다. 기본 적용 보류. 다음 SPEED-01 R001 실파일 읽기·분석은 아직 미실행이다.
+
 **[AXI 속도 연구실](docs/speed/README.md)** · [실험 이력](docs/speed/LOG.md) · [새 회차 양식](docs/speed/TEMPLATE.md)
 
-2027-01-01 KST · `research/axi-speed` 전용 연구 기록이다. 첫 시험은 SPEED-01 프로그램 읽기·분석 시간 분리다. 새 실험은 미실행이며 제품 개발판의 P123 순서는 유지한다. 아래는 분기 당시 제품 기록이다.
+2027-01-01 KST · `research/axi-speed` 전용 연구 기록이다. 첫 시험은 SPEED-01 프로그램 읽기·분석 시간 분리다. 실기기 시험은 미실행이며 제품 개발판의 P123 순서는 유지한다. 아래는 분기 당시 제품 기록이다.
 
 **2027-01-01 · 장기 제품 구상**　[Pocket·Stick·Core·Home·Enterprise와 4B 기기 시험 계획](docs/PRODUCTS_AND_DEVICES.md)을 별도로 보존했다. 가칭과 시험 가설이며 실기기 인수 전이다. 개발 대기와 P123 순서를 유지한다.
 
