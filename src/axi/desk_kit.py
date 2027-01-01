@@ -64,7 +64,7 @@ def prepare(root,notify,stop=lambda:False):
 def launch(root,notify=lambda msg:None):
     for name,spec in PACKS:checked(root/name,spec,notify)
     executable="llama-server.exe" if WIN else "llama-server"
-    with TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
+    with TemporaryDirectory(ignore_cleanup_errors=True,dir=root) as tmp:
         here=Path(tmp)
         with zipfile.ZipFile(root/PACKS[0][0]) as files:
             for item in files.infolist():
@@ -75,6 +75,9 @@ def launch(root,notify=lambda msg:None):
                 path=here/name
                 with path.open("xb") as out,files.open(item) as f:shutil.copyfileobj(f,out)
                 path.chmod(0o700)
+        # Pin the model by file identity. Pass only an ASCII relative name to
+        # the native loader, even when the Windows profile uses Hangul.
+        os.link(root/PACKS[1][0],here/"4b.gguf")
         env=dict(HOME=tmp,TMP=tmp,TEMP=tmp,LD_LIBRARY_PATH=tmp,LANG="C.UTF-8",PATH="/usr/bin:/bin")
         if WIN:
             base=os.environ["SystemRoot"]
@@ -84,7 +87,7 @@ def launch(root,notify=lambda msg:None):
             port=sock.getsockname()[1]
         key=secrets.token_hex(32)
         notify("로컬 4B를 메모리에 올리는 중")
-        cmd=[str(here/executable),"-m",str((root/PACKS[1][0]).resolve()),"--host","127.0.0.1",
+        cmd=[str(here/executable),"-m","4b.gguf","--host","127.0.0.1",
              "--port",str(port),"--api-key",key,"-t",str(max(1,min(4,(os.cpu_count() or 2)//2))),
              "-ngl","0","-c","4096","-np","1"]
         # The child never inherits the frozen Python runtime's DLL path.
@@ -101,7 +104,10 @@ def launch(root,notify=lambda msg:None):
             try:
                 start=time.monotonic()
                 while time.monotonic()-start<100:
-                    if child.poll() is not None:raise ModelError("server boot")
+                    if child.poll() is not None:
+                        logs=(here/"diagnostics").read_bytes()[-1800:].decode("utf-8","replace").lower()
+                        hints=[s for s in ("failed to open","not found","failed to load","cannot allocate","unable to bind","invalid argument","out of memory","bad_alloc","no such file","access is denied","error loading","avx","cuda") if s in logs]
+                        raise ModelError("server boot "+str(child.returncode)+" "+",".join(hints))
                     c=http.client.HTTPConnection("127.0.0.1",port,timeout=2)
                     try:
                         c.request("GET","/health",headers={"Authorization":"Bearer "+key})
