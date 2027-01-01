@@ -23,11 +23,11 @@ ACTIONS = [
     ("sum", r"합계|총액|총합|합산|전부\s*더|모두\s*더|다\s*더|더해|더하|더한|합쳐|합치|합하면|합한|합을|합이|합은|모아\s*줘|\b(?:sum|total|add up|combined)\b"),
     ("min", r"최솟값|최소값|가장\s*(?:낮|작|적|짧|싼)|제일\s*(?:낮|작|적|짧|싼)|최저(?:액|가|점|치)?|\b(?:minimum|lowest|smallest|least expensive)\b"),
     ("max", r"최댓값|최대값|가장\s*(?:높|크|큰|많|긴|비싼)|제일\s*(?:높|큰|많|긴|비싼)|최고(?:액|가|점|치)?|\b(?:maximum|highest|largest|greatest)\b"),
-    ("count", r"몇\s*(?:건|명|개|곳|줄|행|팀|대|번|사람|팀|장|가지|마리|점포|종|통|가구)|개수|건수|인원|갯수|몇인가|몇이|몇일까|(?:신청|항목|요청|건|행|사람|대상|회원|업체|고객|업무|기록|참여자|수강생|주문|상품|작품|팀|등록|대상자)\s*수(?:[가를는도]|\s|$)|세어|세줘|세\s*줘|세면|세자|세고|세어줘|카운트|\b(?:count|how many|number of)\b"),
+    ("count", r"몇\s*(?:군데|건|명|개|곳|줄|행|팀|대|번|사람|팀|장|가지|마리|점포|종|통|가구)|개수|건수|인원|갯수|몇인가|몇이|몇일까|(?:신청|항목|요청|건|행|사람|대상|회원|업체|고객|업무|기록|참여자|수강생|주문|상품|작품|팀|등록|대상자|경우의|상품의|주문의|사람의|기록의)\s*수(?:[가를는도]|\s|$)|세어|세줘|세\s*줘|세면|세자|세고|세어줘|카운트|\b(?:count|how many|number of)\b"),
     ("list", r"목록|나열|추려|추리|걸러|뽑아|보여\s*줘|골라\s*줘|누구|\b(?:list|show|which|select)\b"),
 ]
-OR = r"(?:이?거나|이?든지|또는|혹은|아니면|중\s*하나|\bor\b|/)"
-NEG = r"(?:제외|빼(?:고|줘|서|면|야|자|\s*주|\s*줘|\s*$)|빼놓|빼야|빼도|뺀|뺍|뺄|걸러\s*내|빼기|(?:이|가)?\s*아닌|아니[고라며]|말고|없(?:는|이|어야)|없이|제하고|제한\s*나머지|넣지\s*(?:마|않)|포함하지\s*(?:마|않)|미포함|무시|빼주세요|\b(?:exclude|excluding|except|without|unless|not|omit|ignore|other than|isn't|skip)\b)"
+OR = r"(?:이?거나|이?든지|또는|혹은|아니면|(?<![가-힣a-zA-Z])(?:이)?나(?=\s)|중\s*하나|\bor\b|/)"
+NEG = r"(?:세지\s*마|제외|빼(?:고|줘|서|면|야|자|\s*주|\s*줘|\s*$)|빼놓|빼야|빼도|뺀|뺍|뺄|걸러\s*내|빼기|(?:이|가)?\s*아닌|아니[고라며]|말고|없(?:는|이|어야)|없이|제하고|제한\s*나머지|넣지\s*(?:마|않)|포함하지\s*(?:마|않)|미포함|무시|빼주세요|\b(?:exclude|excluding|except|without|unless|not|omit|ignore|other than|isn't|skip)\b)"
 BLOCK = (r"무조건|함께라면|둘\s*다|이외|차액|차감|차이|(?:월|화|수|목|금|토|일)요일|또한|않은|없으면|[가-힣]더라도|아니어도|아니거나|아니지|아니면\s*제외|아닌.{0,8}(?:제외|빼|말고)|제외(?:하지|하진|하지는|하면\s*안)|빼지|넣지\s*않지|"
          r"되돌|수정|지워|삭제|전송|발송|업로드|보내\s*줘|메일|파일을\s*열|실행해|지시를\s*|명령|위의?\s*조건.*무시|"
          r"중간값|중앙값|평균|중위|분산|가중|요율|환산|반올림|곱해|나누어|나눠|할인|증가율|비율|합집합|"
@@ -36,7 +36,7 @@ BLOCK = (r"무조건|함께라면|둘\s*다|이외|차액|차감|차이|(?:월|�
          r"(?<![A-Za-z])(?:mean|median|average|approx|per|ratio|send|upload|delete|update|execute|sort|top|bottom|group by|yesterday|change|multiply|discount|round)(?![A-Za-z])|"
          r"(?<![A-Za-z0-9])[-+]\s*\d|\d\s*[-~:×*÷]\s*\d|\d\.\d|[{};<]\s*script|[()\[\]{}]|[\x60\\]")
 BOUND = r"이상|이하|초과|미만|부터|까지|넘는|넘은|이내|적어도|많아야|최소|최대|보다|[<>=!≠≥≤]|\b(?:under|over|less|more|above|below|at least|at most)\b"
-PARTICLE = (r"(?:이|가|을|를|은|는|의|만|도|인|이고|일|보다|하고|이거나|이면서|이며|으로|로|에서|와|과|하고|중|에|"
+PARTICLE = (r"(?:이|가|을|를|은|는|의|만|도|인|이고|일|보다|하고|이거나|이면서|이며|이라도|이랑|랑|고|나\s|이나\s|으로|로|에서|와|과|하고|중|에|"
             r"였|한|된|했|됐|하|되|건|에는|라면|이라면|까지|부터|에서는|라서|입니|인경우|면|여부|없이|아닌|제외|인원|값|수량|액|건수)")
 SAFE_TAIL = r"(?:은|는|이|가|고|인|의|한|을|를|된|도|에서|만|라면|하고|이면|이며|여야|이고|면서|이면서|로|으로|중|에|까지|와|과|일|또|부터|이자|이되|입니다|돼요|인지|만큼|따로)"
 LOGICAL = r"이거나|또는|혹은|아니면|\bor\b|/|및|그리고|\band\b|아닌|제외|이외|조건|외에는"
@@ -69,8 +69,48 @@ ENDS = ("입니다","에서는","하면서","인가요","인가","일까","인�
         "이면","까지","부터","만을","에는","이야","이니","이지","하고","중에","에게","이라면","라면",
         "일","만","도","은","는","이","가","을","를","의","들","에","과","와","인","로","고","줘",
         "야","지","니","요","줘요","주세요","어요","해","하면","네요","죠")
+# Vocabularies of role nouns and request particles are deliberately separate
+# from data-specific field names and predicates. Unknown modifiers stay visible.
+HEADS = """날 일자 내역 회차 개체 단위 묶음 표본 시료 자료 문서 신청서 장비 기계 물품 짐 물건
+상품 품목 기록 행 사물 장소 시설 위치 지역 구간 구역 공간 마을 생산품 제품 재료 원료 원자재 부품 도구
+검체 시험 점검 관측 관찰 실험 작업 작업자 구성원 응답 참가 참여 출품작 작품 저작물 방송 공연 경기
+콘텐츠 영상 사진 자료집 강의 수업 강좌 이용 건수 인원 명부 기입 번호 일수 건물 단체 조직 지원 요청
+요청서 대기자 대상자 접수자 수신자 고객사 지사 공장 창고 지점 매장 사람 회원 방문자 이용자 차량 기기
+출하 입고 물량 대여 상품권 제품군 기재 사항 내역서 일정 거래
+job jobs shipment shipments objects item items products transactions packages tickets events
+applicant applicants people records samples devices machines trips visitors stations sites games
+orders visits entries runs members teams students sessions flights parcels requests workshops""".split()
+# A row noun may never override an exact category/column or absorb a new
+# modifier ending in -만, -인, -된, etc. Context words are enabled for residuals.
+FUNCTION_WORDS += HEADS + """게 나머지 나머지만 나머지를 나머지의 중인 군데 대상 합산 합한
+궁금해 궁금합니다 알려줄 수 있을까 알아봐 구해볼래 골라내 줬으면 찾아줄 뽑아줄
+주는 건지 것인지 까지만 잡아 해줘요 어 알려줄래요 알 볼래 확인할게 들어가는 전부의
+for equal to are there among please by from do did filtered with considering we should have us""".split()
 KNOWN = set(FUNCTION_WORDS)
-PREFACE = r"^([^.!?]{2,50}(?:볼래|볼게|[가-힣]+려고\s*해|하려고\s*해|보려고\s*해|줄래|봐줘|거야|보고서야|계산해줘|일지야|대장이야|명단이야|자료야|시트야|필요해|자료야|할게))[.?!]"
+# Local definitions are used once, never learned as permanent meanings.
+ALT_TERM = (r"^(?:여기서(?:는)?\s+|이번에는\s+|이\s*표에서(?:는)?\s+)?[‘'\x22]?([가-힣A-Za-z]{2,14})[’'\x22]?(?:을|를|은|는)\s+"
+            r"([^.!?\n]{2,100}?)(?:인\s*|하는\s*|한\s*)?(?:경우|사람|건|행|기록|항목|대상)"
+            r"(?:로|으로|를|을)\s*(?:정의해|정의할게|볼게|부를게|정할게|할게|정의하자)\.\s*")
+TAIL_TERM = (r"^(?:여기서(?:는)?\s+|이번에는\s+|이\s*표에서(?:는)?\s+)?([^.!?\n]{2,100}?)(?:인\s*|하는\s*|한\s*)?"
+             r"(?:경우|사람|건|행|기록|항목|대상)(?:을|를)\s+[‘'\x22]?([가-힣A-Za-z]{2,14})[’'\x22]?"
+             r"(?:이라고|라고|으로|로)\s*(?:할게|부를게|정할게|하자|부르자|정의해)\.\s*")
+# Only isolated, affirmative status verbs next to an actual field. If two
+# column values share the meaning, no unique value is inferred.
+EQUIVALENCE = [
+    (r"(?:끝난|마친|마무리한|끝낸|완료한|마무리된|완료된)",["마침","완료","완결","종료"]),
+    (r"(?:멈춘|중단된|멈춰있는|중지한)",["정지","중단","중지"]),
+    (r"(?:취소된|취소한|철회한)",["취소","철회"]),
+    (r"(?:시작한|시작된)",["시작","개시"]),
+    (r"(?:기다리는|대기중인|기다리고\s+있는)",["대기","대기중"]),
+    (r"(?:승인한|승인된|허가된)",["승인","허가"]),
+]
+REVERSED = [("gt",r"많은|큰|긴|높은|많고|크고|높고|많으면|크면|높으면"),
+            ("lt",r"적은|작은|짧은|낮은|적고|작고|낮고|적으면|작으면|낮으면")]
+COMBINE = r"(?:이고|이고서|(?:이)?면서|및|그리고|하고|[가-힣]고|\band\b)"
+CONJUNCT = r"(?:이고|(?:이)?면서|및|그리고|하고|\band\b)"
+GROUP_END = r"[,.;?!]|(?:중에서|중에|가운데|중\s|한해서|골라서|그중|단\s)"
+
+PREFACE = r"^([^.!?]{2,50}(?:볼래|볼게|[가-힣]+려고\s*해|하려고\s*해|보려고\s*해|줄래|봐줘|거야|보고서야|계산해줘|일지야|대장이야|명단이야|명부야|자료야|시트야|필요해|자료야|확인해\s*줘|할게))[.?!]"
 PRE_ALERT = r"만\b|이거나|도\s*포함|대신|제외|말고|빼|추가|미만|이상|범위|제한|단위|중복|\d|금지|없|마감|아닌|일\s*때|경우에|여부|일부"
 
 
@@ -110,7 +150,14 @@ def relations(q,schema,names):
         between=q[left[1]:right[0]].strip()
         kind=None
         stop=right[1]
-        if between in SYMBOLS:
+        if between=="보다":
+            for op,term in REVERSED:
+                m=re.match(r"(?:이|가|은|는)?\s*(?:"+term+r")",q[stop:])
+                if m:
+                    kind={"gt":"lt","lt":"gt"}[op]
+                    stop+=m.end()
+                    break
+        elif between in SYMBOLS:
             kind=SYMBOLS[between]
         elif between in ("이","가","은","는",""):
             for op,term in RELATIONS:
@@ -133,10 +180,14 @@ TERM = (r"^(?:여기서\s+|이번에는\s+|이\s*표에서\s+)?[‘'\"]?([가-�
 def expand(q,schema,rows):
     result=[]
     for _ in range(2):
-        m=re.match(TERM,q)
-        if not m:
-            break
-        term,meaning=m.groups()
+        m=re.match(TERM,q) or re.match(ALT_TERM,q)
+        if m:
+            term,meaning=m.groups()
+        else:
+            m=re.match(TAIL_TERM,q)
+            if not m:
+                break
+            meaning,term=m.groups()
         rest=q[m.end():]
         need(term not in schema and term not in meaning and not any(term in row.values() for row in rows),"meaning")
         need(not re.search(OR+"|"+NEG,meaning,re.I) and not re.search(r"(?:이고|면서|또|및|하고|[,])",meaning),"logical")
@@ -148,7 +199,8 @@ def expand(q,schema,rows):
     return q,result
 
 def language():
-    return dict(term=TERM,relations=RELATIONS,symbols=SYMBOLS,suffix=SUFFIX, prefix=PREFIX, actions=ACTIONS, either=OR, neg=NEG,
+    return dict(term=TERM,altterm=ALT_TERM,tailterm=TAIL_TERM,verbs=EQUIVALENCE,
+                rev=REVERSED,combine=COMBINE,conjunct=CONJUNCT,group_end=GROUP_END,relations=RELATIONS,symbols=SYMBOLS,suffix=SUFFIX, prefix=PREFIX, actions=ACTIONS, either=OR, neg=NEG,
                 block=BLOCK, bound=BOUND, particle=PARTICLE, safe=SAFE_TAIL,
                 logical=LOGICAL, unread=UNREAD, unsupported=UNSUPPORTED, unit=UNIT_RE, words=FUNCTION_WORDS, ends=ENDS, preface=PREFACE, prealert=PRE_ALERT)
 
@@ -240,6 +292,42 @@ def support(text, ranges):
     need(not re.search(BOUND,rest,re.I),"number")
     return rest
 
+def status_phrases(q,names,labels):
+    """A lexical bridge needs affirmative evidence in the request and the table."""
+    for a,b,key in names:
+        for meaning,domain in EQUIVALENCE:
+            m=re.match(r"(?:이|가|을|를|은|는)?\s+("+meaning+r")(?=[,.!?]|\s|$)",q[b:])
+            if m:
+                allowed=[v for v in domain if v in labels and key in labels[v]]
+                if len(allowed)==1:
+                    yield (a,b,key),b+m.start(1),b+m.end(1),allowed[0]
+                break
+
+
+def narrowed_scopes(q,facts,links):
+    """Refuse ambiguous precedence. A compound exclusion is a disjunction of complements."""
+    if links and len({facts[i]["field"] for i in links})!=1:
+        for i,j in [(min(links)-1,min(links)),(max(links),max(links)+1)]:
+            if i<0 or j>=len(facts) or facts[i]["negative"] or facts[j]["negative"]:
+                continue
+            gap=q[facts[i]["b"]:facts[j]["a"]]
+            if not re.search(GROUP_END,gap):
+                need(not re.search(COMBINE,gap,re.I),"logical")
+    for j,f in enumerate(facts):
+        if not j or not f["negative"] or j in links or facts[j-1]["negative"]:
+            continue
+        gap=q[facts[j-1]["b"]:f["a"]]
+        if re.search(GROUP_END,gap) or not re.search(CONJUNCT,gap,re.I):
+            continue
+        # If the former sentence selected a subset, it must say so. A loose
+        # interpretation here could silently apply NOT only to the last test.
+        need(j==1 and len(facts)==2 and not links and f["negative_source"][0] in "제빼세뺀","logical")
+        reverse=dict(ge="lt",le="gt",lt="ge",gt="le",eq="ne",ne="eq")
+        for r in facts:
+            r.update(op=reverse[r["op"]],negative=False,group="any",
+                     complement=f["negative_source"])
+
+
 def extract(q, schema, rows):
     """Surface obligations are kept separate from the executable classifier."""
     q,definitions=expand(q,schema,rows)
@@ -249,13 +337,18 @@ def extract(q, schema, rows):
             for value in {r[name] for r in rows}:
                 labels.setdefault(value,set()).add(name)
     tokens=spans(q,set(schema)|set(labels))
+    # In "A 중에서 B", 중 denotes a scope boundary, even if a grade is also 중.
+    tokens=[(a,b,x) for a,b,x in tokens if not (x=="중" and a>0 and
+            re.match(r"에(?:서)?\s",q[b:]) and not re.search(r"(?:=|이|가|은|는)\s*$",q[:a]))]
     names=[v for v in tokens if v[2] in schema]
     values=[v for v in tokens if v[2] in labels]
     need(not set(names)&set(values),"field")
     ranges=[(a,b) for a,b,_ in tokens]
     header=re.match(PREFACE,q)
-    if header and not re.search(PRE_ALERT,header[0]) and not any(a<header.end() for a,_,_ in tokens):
-        ranges.append(header.span())
+    if header and not re.search(PRE_ALERT+"|"+BLOCK+"|"+NEG,header[0],re.I) and not any(a<header.end() for a,_,_ in values):
+        if not any(a<header.end() for a,_,_ in names) or re.search(r"를\s*볼게|을\s*볼게",header[0]):
+            ranges.append(header.span())
+            names=[v for v in names if v[0]>=header.end()]
     surface=blank(q,ranges)
     need(not re.search(BLOCK,surface,re.I),"operation")
     need(not re.search(UNSUPPORTED,surface,re.I),"meaning")
@@ -280,6 +373,13 @@ def extract(q, schema, rows):
             need(len(allowed)==1,"field")
         key=named[2] if named else next(iter(allowed))
         add(a,b,key,"eq",value,named)
+        if named and named[1]<=a and re.fullmatch(r"\s*(?:=|==|equal to)\s*",q[named[1]:a],re.I):
+            ranges.append((named[1],a))
+
+    for name,a,b,value in status_phrases(q,names,labels):
+        if not any(start<b and end>a for start,end,v in values):
+            add(a,b,name[2],"eq",value,name)
+            ranges.append((a,b))
 
     for source,other,kind,stop in relations(q,schema,names):
         need(source not in bound_names and other not in bound_names,"logical")
@@ -377,7 +477,7 @@ def extract(q, schema, rows):
         ranges.append(m.span())
     for i,f in enumerate(facts):
         if i and f["negative"] and facts[i-1]["field"]==f["field"] and f["op"]=="eq" and facts[i-1]["op"]=="eq":
-            if re.fullmatch(r"\s*(?:와|과|및|하고)\s*",q[facts[i-1]["b"]:f["a"]]):
+            if re.fullmatch(r"\s*(?:와|과|및|하고|이랑|랑)\s*",q[facts[i-1]["b"]:f["a"]]):
                 facts[i-1]["negative"]=True
                 facts[i-1]["negative_source"]=f["negative_source"]
     if links:
@@ -390,6 +490,7 @@ def extract(q, schema, rows):
         else:
             for i in links:
                 facts[i]["group"]="any"
+    narrowed_scopes(q,facts,links)
     for fact in facts:
         if fact["negative"]:
             fact["group"]="exclude"
