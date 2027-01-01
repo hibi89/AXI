@@ -21,6 +21,7 @@ EXAMPLES = (
 REASONS = {
     "count_range":"용량와 간격, 주기는 양의 정수여야 합니다. 값은 1조까지 지원합니다.",
     "count_refund":"회복량이 시작 비용보다 작은 경우만 유한한 반복 횟수를 계산할 수 있어요.",
+    "vary":"각 줄에 재료 순서대로 수량을 쉼표로 구분하세요. 한 번에 최대 32줄을 지원합니다.",
     "length":"문장을 1~1,600자로 입력해 주세요.",
     "characters":"음수나 지원하지 않는 기호가 있습니다. 정수와 재료 이름을 확인해 주세요.",
     "quantity":"재고는 0부터 1조까지의 정수만 지원합니다.",
@@ -54,10 +55,59 @@ def propose_prompt(question):
             "explanations. Question: "+json.dumps(question,ensure_ascii=False)+" /no_think")
 
 
-def answer(question, proposals=(), model=None, *, formulas=(), lab=False, challenge_model=None):
+def parse_series(plan,lines):
+    """Explicit replacements for every input variable, always in original order."""
+    need(type(lines) in (list,tuple) and len(lines)<=32,"vary")
+    values=[]
+    for raw in lines:
+        if isinstance(raw,str):
+            need(0<len(raw)<=160,"vary")
+            parts=[s.strip() for s in raw.split(",")]
+            need(all(v.isascii() and v.isdecimal() and len(v)<=13 for v in parts),"vary")
+            row=tuple(map(int,parts))
+        else:
+            need(type(raw) in (list,tuple),"vary")
+            row=tuple(raw)
+        need(len(row)==len(plan.names) and all(natural(v,MAX_UNITS) for v in row),"vary")
+        plan.stock(dict(zip(plan.names,row)))
+        values.append(row)
+    return values
+
+
+def check_series(plan,lab,rows):
+    from .zero_active import predict
+    from .zero_lab import compile_trial
+    numeric=isinstance(plan,CountPlan)
+    score=solve_count if numeric else solve_plan
+    formula=lab["induced"]["formula"]
+    trial=compile_trial(formula,len(plan.names)) if numeric and formula else None
+    out=[]
+    for x in rows:
+        proof=score(plan,dict(zip(plan.names,x)))
+        mode="original"
+        try:
+            if lab["active"]:
+                suggested=predict(lab["active"],x)
+                mode="reconstructed"
+            elif trial:
+                suggested=trial(x)
+                mode="induced"
+            else:
+                suggested=None
+        except (ValueError,KeyError,TypeError,ArithmeticError):
+            suggested=None
+            mode="rejected"
+        if mode!="original" and (type(suggested) is not int or suggested!=proof["value"]):
+            mode="rejected"
+        out.append(dict(inputs=list(x),method=mode,**proof))
+    return out
+
+
+def answer(question, proposals=(), model=None, *, formulas=(), lab=False, challenge_model=None, vary=()):
     """Compute from the text alone. Candidate answers have no say in extraction."""
     try:
         plan,stock,units=parse_question(question)
+        variations=parse_series(plan,vary)
         need(type(proposals) in (tuple,list) and len(proposals)<=8 and
              all(natural(v,8*MAX_UNITS) for v in proposals),"proposal")
     except Hold as exc:
@@ -86,7 +136,7 @@ def answer(question, proposals=(), model=None, *, formulas=(), lab=False, challe
                 audit=dict(model=external,checks=checks,
                            corrected=any(v!=value for v in attempts),
                            shared_error=len(attempts)>=2 and len(set(attempts))==1 and attempts[0]!=value))
-    if formulas or lab or challenge_model is not None:
+    if formulas or lab or variations or challenge_model is not None:
         from .zero_lab import model_formulas, run_lab
         if challenge_model is not None:
             need(not formulas and model is None,"choose_one_model")
@@ -95,6 +145,8 @@ def answer(question, proposals=(), model=None, *, formulas=(), lab=False, challe
         solved["lab"]=run_lab(plan,stock,formulas)
         if challenge_model is not None:
             solved["lab"]["model_candidates"]=formulas
+        if variations:
+            solved["variations"]=check_series(plan,solved["lab"],variations)
     return solved
 
 
@@ -193,6 +245,12 @@ def explain(result):
                 lines.append(f"  식 {i} · 지원하지 않는 문법")
             else:
                 lines.append(f"  식 {i} · 검사 범위에서 일치")
+    if result.get("variations"):
+        lines+=["","같은 조건에서 수량만 바꾼 결과",", ".join(names)]
+        methods={"original":"조건 검산","induced":"후보식 대조","reconstructed":"복원한 조건 대조","rejected":"재사용 기각 후 다시 계산"}
+        for row in result["variations"]:
+            lines.append("  "+", ".join(map(str,row["inputs"]))+f" → {row['value']:,}"+
+                         result["contract"].get("unit","세트")+" · "+methods[row["method"]])
     return "\n".join(lines)
 
 
@@ -202,6 +260,7 @@ def configure(cli):
     cli.add_argument("--proposal",action="append",default=[],type=int,help="비교할 답. 반복 가능")
     cli.add_argument("--lab",action="store_true",help="반례 탐색과 계산식 출력")
     cli.add_argument("--formula",action="append",default=[],help="비교할 정수식. 재료 순서대로 a, b, c...")
+    cli.add_argument("--vary",action="append",default=[],help="수량을 같은 순서로 바꿔 검산. 예 12,15. 32번까지 반복 가능")
     cli.add_argument("--json",action="store_true",help="검증서가 포함된 JSON")
     cli.add_argument("--model",help="선택 사항, 설치된 로컬 Ollama 모델의 예측과 대조")
     cli.add_argument("--challenge-model",help="선택 사항, 로컬 Ollama의 풀이 세 개를 반례로 검사")
@@ -210,7 +269,7 @@ def configure(cli):
 
 def run(args):
     if args.desktop:
-        if args.question or args.model or args.challenge_model or args.demo or args.json or args.proposal or args.formula or args.lab:
+        if args.question or args.model or args.challenge_model or args.demo or args.json or args.proposal or args.formula or args.lab or args.vary:
             raise ValueError("desktop_options")
         from .zero_desktop import launch
         return launch()
@@ -229,7 +288,7 @@ def run(args):
     if args.challenge_model:
         from .model import Ollama
         challenge=Ollama(args.challenge_model,limit=3,timeout=90)
-    result=answer(question,args.proposal,model,formulas=args.formula,lab=args.lab,challenge_model=challenge)
+    result=answer(question,args.proposal,model,formulas=args.formula,lab=args.lab,challenge_model=challenge,vary=args.vary)
     print(json.dumps(result,ensure_ascii=True,sort_keys=True) if args.json else explain(result))
     return 0 if result["status"]=="SOLVED" else 3
 

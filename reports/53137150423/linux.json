@@ -1,0 +1,785 @@
+{
+  "run": 53137150423,
+  "sha": "18f75aee0b02c19059d9ce932c3e607097069758",
+  "job": 164546483251,
+  "os": "linux",
+  "frozen": "772e4e4c97c69c759eb2872194e5b32474d4c570ba98d9fcd42a9d3e04cdb5f5",
+  "groups": {
+    "old": {
+      "arms": {
+        "induced": {
+          "contracts": 16,
+          "total": 1024,
+          "solved": 9,
+          "solvePct": 56.25,
+          "ok": 710,
+          "wrong": 58,
+          "hold": 256,
+          "accuracy": 69.336,
+          "errorPct": 5.664,
+          "holdPct": 25,
+          "answeredAccuracy": 92.448
+        },
+        "active": {
+          "contracts": 16,
+          "total": 1024,
+          "solved": 16,
+          "solvePct": 100,
+          "ok": 1024,
+          "wrong": 0,
+          "hold": 0,
+          "accuracy": 100,
+          "errorPct": 0,
+          "holdPct": 0,
+          "answeredAccuracy": 100
+        },
+        "checked": {
+          "contracts": 16,
+          "total": 1024,
+          "solved": 16,
+          "solvePct": 100,
+          "ok": 1024,
+          "wrong": 0,
+          "hold": 0,
+          "accuracy": 100,
+          "errorPct": 0,
+          "holdPct": 0,
+          "answeredAccuracy": 100
+        }
+      },
+      "changes": {
+        "active": {
+          "CC": 710,
+          "CW": 0,
+          "CH": 0,
+          "WC": 58,
+          "WW": 0,
+          "WH": 0,
+          "HC": 256,
+          "HW": 0,
+          "HH": 0
+        },
+        "checked": {
+          "CC": 710,
+          "CW": 0,
+          "CH": 0,
+          "WC": 58,
+          "WW": 0,
+          "WH": 0,
+          "HC": 256,
+          "HW": 0,
+          "HH": 0
+        }
+      }
+    },
+    "fresh": {
+      "arms": {
+        "induced": {
+          "contracts": 16,
+          "total": 1024,
+          "solved": 9,
+          "solvePct": 56.25,
+          "ok": 683,
+          "wrong": 85,
+          "hold": 256,
+          "accuracy": 66.699,
+          "errorPct": 8.301,
+          "holdPct": 25,
+          "answeredAccuracy": 88.932
+        },
+        "active": {
+          "contracts": 16,
+          "total": 1024,
+          "solved": 16,
+          "solvePct": 100,
+          "ok": 1024,
+          "wrong": 0,
+          "hold": 0,
+          "accuracy": 100,
+          "errorPct": 0,
+          "holdPct": 0,
+          "answeredAccuracy": 100
+        },
+        "checked": {
+          "contracts": 16,
+          "total": 1024,
+          "solved": 16,
+          "solvePct": 100,
+          "ok": 1024,
+          "wrong": 0,
+          "hold": 0,
+          "accuracy": 100,
+          "errorPct": 0,
+          "holdPct": 0,
+          "answeredAccuracy": 100
+        }
+      },
+      "changes": {
+        "active": {
+          "CC": 683,
+          "CW": 0,
+          "CH": 0,
+          "WC": 85,
+          "WW": 0,
+          "WH": 0,
+          "HC": 256,
+          "HW": 0,
+          "HH": 0
+        },
+        "checked": {
+          "CC": 683,
+          "CW": 0,
+          "CH": 0,
+          "WC": 85,
+          "WW": 0,
+          "WH": 0,
+          "HC": 256,
+          "HW": 0,
+          "HH": 0
+        }
+      }
+    }
+  },
+  "per": {
+    "shelter": {
+      "ms": 0.124,
+      "queries": 9,
+      "minima": 1,
+      "route": "slots",
+      "old": {
+        "induced": [
+          64,
+          0,
+          0
+        ],
+        "active": [
+          64,
+          0,
+          0
+        ],
+        "checked": [
+          64,
+          0,
+          0
+        ]
+      },
+      "fresh": {
+        "induced": [
+          64,
+          0,
+          0
+        ],
+        "active": [
+          64,
+          0,
+          0
+        ],
+        "checked": [
+          64,
+          0,
+          0
+        ]
+      }
+    },
+    "mosaic": {
+      "ms": 0.198,
+      "queries": 27,
+      "minima": 4,
+      "route": "slots",
+      "old": {
+        "induced": [
+          64,
+          0,
+          0
+        ],
+        "active": [
+          64,
+          0,
+          0
+        ],
+        "checked": [
+          64,
+          0,
+          0
+        ]
+      },
+      "fresh": {
+        "induced": [
+          64,
+          0,
+          0
+        ],
+        "active": [
+          64,
+          0,
+          0
+        ],
+        "checked": [
+          64,
+          0,
+          0
+        ]
+      }
+    },
+    "samples": {
+      "ms": 0.903,
+      "queries": 91,
+      "minima": 12,
+      "route": "slots",
+      "old": {
+        "induced": [
+          64,
+          0,
+          0
+        ],
+        "active": [
+          64,
+          0,
+          0
+        ],
+        "checked": [
+          64,
+          0,
+          0
+        ]
+      },
+      "fresh": {
+        "induced": [
+          64,
+          0,
+          0
+        ],
+        "active": [
+          64,
+          0,
+          0
+        ],
+        "checked": [
+          64,
+          0,
+          0
+        ]
+      }
+    },
+    "drives": {
+      "ms": 0.096,
+      "queries": 16,
+      "minima": 2,
+      "route": "recipes",
+      "old": {
+        "induced": [
+          0,
+          0,
+          64
+        ],
+        "active": [
+          64,
+          0,
+          0
+        ],
+        "checked": [
+          64,
+          0,
+          0
+        ]
+      },
+      "fresh": {
+        "induced": [
+          0,
+          0,
+          64
+        ],
+        "active": [
+          64,
+          0,
+          0
+        ],
+        "checked": [
+          64,
+          0,
+          0
+        ]
+      }
+    },
+    "필름": {
+      "ms": 0.337,
+      "queries": 51,
+      "minima": 6,
+      "route": "slots",
+      "old": {
+        "induced": [
+          64,
+          0,
+          0
+        ],
+        "active": [
+          64,
+          0,
+          0
+        ],
+        "checked": [
+          64,
+          0,
+          0
+        ]
+      },
+      "fresh": {
+        "induced": [
+          64,
+          0,
+          0
+        ],
+        "active": [
+          64,
+          0,
+          0
+        ],
+        "checked": [
+          64,
+          0,
+          0
+        ]
+      }
+    },
+    "잔치": {
+      "ms": 0.126,
+      "queries": 23,
+      "minima": 2,
+      "route": "recipes",
+      "old": {
+        "induced": [
+          0,
+          0,
+          64
+        ],
+        "active": [
+          64,
+          0,
+          0
+        ],
+        "checked": [
+          64,
+          0,
+          0
+        ]
+      },
+      "fresh": {
+        "induced": [
+          0,
+          0,
+          64
+        ],
+        "active": [
+          64,
+          0,
+          0
+        ],
+        "checked": [
+          64,
+          0,
+          0
+        ]
+      }
+    },
+    "인쇄": {
+      "ms": 0.271,
+      "queries": 25,
+      "minima": 2,
+      "route": "slots",
+      "old": {
+        "induced": [
+          42,
+          22,
+          0
+        ],
+        "active": [
+          64,
+          0,
+          0
+        ],
+        "checked": [
+          64,
+          0,
+          0
+        ]
+      },
+      "fresh": {
+        "induced": [
+          39,
+          25,
+          0
+        ],
+        "active": [
+          64,
+          0,
+          0
+        ],
+        "checked": [
+          64,
+          0,
+          0
+        ]
+      }
+    },
+    "배지": {
+      "ms": 1.733,
+      "queries": 146,
+      "minima": 12,
+      "route": "slots",
+      "old": {
+        "induced": [
+          43,
+          21,
+          0
+        ],
+        "active": [
+          64,
+          0,
+          0
+        ],
+        "checked": [
+          64,
+          0,
+          0
+        ]
+      },
+      "fresh": {
+        "induced": [
+          29,
+          35,
+          0
+        ],
+        "active": [
+          64,
+          0,
+          0
+        ],
+        "checked": [
+          64,
+          0,
+          0
+        ]
+      }
+    },
+    "audio": {
+      "ms": 0.079,
+      "queries": 10,
+      "minima": 1,
+      "route": "slots",
+      "old": {
+        "induced": [
+          64,
+          0,
+          0
+        ],
+        "active": [
+          64,
+          0,
+          0
+        ],
+        "checked": [
+          64,
+          0,
+          0
+        ]
+      },
+      "fresh": {
+        "induced": [
+          64,
+          0,
+          0
+        ],
+        "active": [
+          64,
+          0,
+          0
+        ],
+        "checked": [
+          64,
+          0,
+          0
+        ]
+      }
+    },
+    "survey": {
+      "ms": 0.088,
+      "queries": 14,
+      "minima": 2,
+      "route": "slots",
+      "old": {
+        "induced": [
+          64,
+          0,
+          0
+        ],
+        "active": [
+          64,
+          0,
+          0
+        ],
+        "checked": [
+          64,
+          0,
+          0
+        ]
+      },
+      "fresh": {
+        "induced": [
+          64,
+          0,
+          0
+        ],
+        "active": [
+          64,
+          0,
+          0
+        ],
+        "checked": [
+          64,
+          0,
+          0
+        ]
+      }
+    },
+    "fixture": {
+      "ms": 0.516,
+      "queries": 66,
+      "minima": 9,
+      "route": "slots",
+      "old": {
+        "induced": [
+          64,
+          0,
+          0
+        ],
+        "active": [
+          64,
+          0,
+          0
+        ],
+        "checked": [
+          64,
+          0,
+          0
+        ]
+      },
+      "fresh": {
+        "induced": [
+          64,
+          0,
+          0
+        ],
+        "active": [
+          64,
+          0,
+          0
+        ],
+        "checked": [
+          64,
+          0,
+          0
+        ]
+      }
+    },
+    "studio": {
+      "ms": 0.122,
+      "queries": 20,
+      "minima": 2,
+      "route": "recipes",
+      "old": {
+        "induced": [
+          0,
+          0,
+          64
+        ],
+        "active": [
+          64,
+          0,
+          0
+        ],
+        "checked": [
+          64,
+          0,
+          0
+        ]
+      },
+      "fresh": {
+        "induced": [
+          0,
+          0,
+          64
+        ],
+        "active": [
+          64,
+          0,
+          0
+        ],
+        "checked": [
+          64,
+          0,
+          0
+        ]
+      }
+    },
+    "학습": {
+      "ms": 0.117,
+      "queries": 14,
+      "minima": 1,
+      "route": "slots",
+      "old": {
+        "induced": [
+          64,
+          0,
+          0
+        ],
+        "active": [
+          64,
+          0,
+          0
+        ],
+        "checked": [
+          64,
+          0,
+          0
+        ]
+      },
+      "fresh": {
+        "induced": [
+          64,
+          0,
+          0
+        ],
+        "active": [
+          64,
+          0,
+          0
+        ],
+        "checked": [
+          64,
+          0,
+          0
+        ]
+      }
+    },
+    "모둠": {
+      "ms": 0.385,
+      "queries": 52,
+      "minima": 6,
+      "route": "slots",
+      "old": {
+        "induced": [
+          64,
+          0,
+          0
+        ],
+        "active": [
+          64,
+          0,
+          0
+        ],
+        "checked": [
+          64,
+          0,
+          0
+        ]
+      },
+      "fresh": {
+        "induced": [
+          64,
+          0,
+          0
+        ],
+        "active": [
+          64,
+          0,
+          0
+        ],
+        "checked": [
+          64,
+          0,
+          0
+        ]
+      }
+    },
+    "영상": {
+      "ms": 0.091,
+      "queries": 15,
+      "minima": 2,
+      "route": "recipes",
+      "old": {
+        "induced": [
+          0,
+          0,
+          64
+        ],
+        "active": [
+          64,
+          0,
+          0
+        ],
+        "checked": [
+          64,
+          0,
+          0
+        ]
+      },
+      "fresh": {
+        "induced": [
+          0,
+          0,
+          64
+        ],
+        "active": [
+          64,
+          0,
+          0
+        ],
+        "checked": [
+          64,
+          0,
+          0
+        ]
+      }
+    },
+    "직물": {
+      "ms": 4.178,
+      "queries": 233,
+      "minima": 24,
+      "route": "slots",
+      "old": {
+        "induced": [
+          49,
+          15,
+          0
+        ],
+        "active": [
+          64,
+          0,
+          0
+        ],
+        "checked": [
+          64,
+          0,
+          0
+        ]
+      },
+      "fresh": {
+        "induced": [
+          39,
+          25,
+          0
+        ],
+        "active": [
+          64,
+          0,
+          0
+        ],
+        "checked": [
+          64,
+          0,
+          0
+        ]
+      }
+    }
+  }
+}

@@ -15,6 +15,7 @@ function hide(isHold,message){
   get("unit").textContent="";
   get("reason").textContent=message;
   get("detail").hidden=true;
+  get("comparison").textContent="";get("changes").value="";get("series").open=false;
   for(const k of ["notice","printq","rows","claim","split","requirements"])get(k).replaceChildren();
 }
 function clearResult(){
@@ -95,6 +96,7 @@ function render(out,claims){
   const note=(claims.length>1&&new Set(claims).size===1&&claims[0]!==k?"모두 같은 오답입니다. ":"")+claims.map(v=>num(v)+(count?count.unit:"세트")+" 예상 → "+(v===k?"일치":count?num(Math.abs(k-v))+(v>k?"만큼 큼":"만큼 작음"):v>k?"재고 부족":"최대 "+num(k-v)+"세트 더 가능")).join(" · ");
   get("claim").textContent=note;
   snapshot=out;
+  setupSeries(out);
   const analysis=labPanel(out.lab,out.sources,plan);
   display=[q,get("heading").textContent+" "+num(k)+get("unit").textContent,note,get("reason").textContent,analysis,...lines,...summary,get("split").textContent].filter(Boolean).join("\n");
 }
@@ -125,16 +127,20 @@ get("formula").addEventListener("input",clearResult);
 get("clear").onclick=()=>{get("problem").value="";get("q").value=get("guess").value=get("formula").value="";get("labControls").open=false;clearResult();get("q").focus()};
 get("go").onclick=()=>calculate(true);
 document.addEventListener("keydown",e=>{
+  if(e.target===get("changes")){
+    if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)){e.preventDefault();get("compare").click();}
+    return;
+  }
   if(e.key==="Enter"&&(e.ctrlKey||e.metaKey||e.target===get("guess"))){
     e.preventDefault();calculate(true);
   }
 });
 get("copy").onclick=async()=>{
   if(!snapshot)return;
-  const value=display;
+  const value=display+(snapshot.variations?"\n\n수량별 결과\n"+get("comparison").textContent:"");
   try {
     await navigator.clipboard.writeText(value);
-    if(value===display)get("notice").textContent="결과를 복사했습니다.";
+    if(value.startsWith(display)&&snapshot)get("notice").textContent="결과를 복사했습니다.";
   }catch(_){
     const box=node("textarea");box.value=value;box.style.position="fixed";box.style.top="0";
     document.body.append(box);box.select();
@@ -228,6 +234,66 @@ function same(a,b){
   const keys=Object.keys(a);
   return keys.length===Object.keys(b).length&&keys.every(k=>Object.prototype.hasOwnProperty.call(b,k)&&same(a[k],b[k]));
 }
+function trySeries(record,raw){
+  if(typeof raw!=="string"||!raw.trim()||raw.length>4600||raw.includes("\r"))throw Error(AX_DATA.reasons.vary);
+  const rows=raw.trim().split("\n");
+  if(rows.length>32)throw Error(AX_DATA.reasons.vary);
+  const plan=record.plan,learned=record.lab||laboratory.run(record,[]);
+  const proposal=learned.active,formula=learned.induced.formula;
+  const evaluate=plan.op&&formula?laboratory.compile(formula,plan.x.length):null;
+  const results=[];
+  for(const [ix,line] of rows.entries()){
+    const parts=line.split(",").map(z=>z.trim()),x=parts.map(Number);
+    if(x.length!==plan.names.length||parts.some(z=>!/^[0-9]{1,13}$/.test(z)||Number(z)>1e12))
+      throw Error((ix+1)+"번째 줄 · "+AX_DATA.reasons.vary);
+    const q={...plan,x};
+    if(plan.op&&!ax.counts.accepts(plan.op,x))throw Error((ix+1)+"번째 줄 · 주기, 간격, 소모와 회복 조건을 확인하세요.");
+    const proof=ax.solve(q);
+    let method="original";
+    try{
+      if(proposal){
+        const again=ax.solve({names:plan.names,x,[proposal.kind]:proposal.rows});
+        method=again.value===proof.value?"reconstructed":"rejected";
+      }else if(evaluate){
+        method=evaluate(x)===BigInt(proof.value)?"induced":"rejected";
+      }
+    }catch(_){method="rejected"}
+    results.push({x,method,...proof});
+  }
+  return {raw,results};
+}
+function showSeries(batch){
+  const title=get("comparison");
+  const unit=snapshot.plan.op?AX_DATA.rules[snapshot.plan.op].unit:"세트";
+  const verbs={original:"조건 검산",reconstructed:"복원한 조건 대조",induced:"후보식 대조",rejected:"재사용 기각 후 다시 계산"};
+  title.textContent=batch.results.map(r=>r.x.join(", ")+" → "+num(r.value)+unit+" · "+verbs[r.method]).join("\n");
+}
+function setupSeries(record){
+  const {names,x}=record.plan;
+  get("changes").placeholder=x.join(", ");
+  get("seriesHelp").textContent=names.join(", ")+" 순으로 정수를 적어 주세요. 원래 조건으로 검산한 비교 결과도 검증서에 저장됩니다.";
+  get("changes").value=record.variations?.raw||"";
+  get("comparison").textContent="";
+  get("series").open=!!record.variations;
+  if(record.variations)showSeries(record.variations);
+}
+get("changes").addEventListener("input",()=>{
+  if(snapshot)delete snapshot.variations;
+  revision++;
+  get("comparison").textContent="";
+  get("notice").textContent="";
+});
+get("compare").onclick=()=>{
+  if(!snapshot)return;
+  try{
+    const batch=trySeries(snapshot,get("changes").value);
+    snapshot.variations=batch;
+    showSeries(batch);
+  }catch(err){
+    delete snapshot.variations;
+    get("comparison").textContent=err.message||"입력을 확인하세요.";
+  }
+};
 function recheck(raw){
   if(typeof raw!=="string"||raw.length>2000000)throw Error();
   const d=JSON.parse(raw);
@@ -236,6 +302,7 @@ function recheck(raw){
      !Array.isArray(d.sources)||d.sources.length>6||d.sources.some(s=>typeof s!=="string"||s.length>1024||/[\r\n]/.test(s)||!s.length)||
      (d.sources.length&&!d.lab))throw Error();
   const out=makeRecord(d.input,d.claims,d.sources,!!d.lab);
+  if(d.variations)out.variations=trySeries(out,d.variations.raw);
   if(out.status!=="SOLVED"||!same(out,d))throw Error();
   return out;
 }

@@ -40,6 +40,10 @@ h2{font-size:19px;line-height:1.4}
 .tabs [aria-pressed=true]{border-color:#b5dccc;background:var(--ice);color:#005844}
 textarea,input{display:block;width:100%;resize:vertical;outline-offset:1px;background:#fbfcfa;border:1px solid #c9d5ce;border-radius:12px;padding:14px;line-height:1.75}
 textarea{min-height:136px;font-size:16px}
+#changes{min-height:75px;margin-top:9px;padding:9px 13px}
+#compare{padding:8px 12px;margin-top:10px;color:#075543;border-color:#b3d6c6}
+#comparison{white-space:pre-wrap;font-variant-numeric:tabular-nums;color:#183f35}
+@media print{#compare,#seriesHelp,.field:has(+ #changes){display:none}}
 input{padding:10px 14px}
 #formula{font:13px/1.6 Consolas,monospace;min-height:102px;padding:10px;margin-top:11px}
 .subtle{color:var(--accent);font-size:13px;border:0;padding:5px 0;background:none;text-decoration:underline;text-underline-offset:3px}
@@ -172,6 +176,13 @@ footer span:last-child{white-space:nowrap;letter-spacing:.08em}
         <table aria-label="재료별 사용량"><thead><tr><th>재료</th><th>재고</th><th>사용</th><th>남음</th></tr></thead><tbody id="rows"></tbody></table></div>
         <h3 class="subheading" id="needTitle">읽어낸 조건</h3><div id="requirements"></div>
         <details id="distribution"><summary id="moreLabel">배분과 검산 근거 보기</summary><p id="split"></p></details>
+        <details id="series"><summary>수량만 바꿔서 다시 계산</summary>
+          <p id="seriesHelp"></p>
+          <label class="field" for="changes">새 수량 <span>· 한 줄에 한 경우씩 최대 32줄</span></label>
+          <textarea id="changes" rows="2" maxlength="4600" spellcheck="false" aria-describedby="seriesHelp"></textarea>
+          <button type="button" id="compare">새 수량 검산하기</button>
+          <p id="comparison" role="status"></p>
+        </details>
         <div class="tools"><button id="copy">결과 복사</button><button id="save">검증서 저장</button><button id="print">인쇄</button></div>
         <div role="status" id="notice"></div>
       </div>

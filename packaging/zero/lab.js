@@ -247,5 +247,5 @@ function counterLab(engine) {
             unanimous_cases:repeated.filter(c=>c.candidates.length===sources.length).length,
             replacement:formula(out),symbols:names.map((v,i)=>alphabet[i]+" = "+v)};
   }
-  return {run};
+  return {run,compile};
 }

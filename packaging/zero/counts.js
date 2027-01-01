@@ -107,5 +107,5 @@ function countRules(rules) {
     }
     return cases;
   }
-  return {read,check,solve,world,formula:plan=>rules[plan.op].formula};
+  return {read,check,solve,world,accepts,formula:plan=>rules[plan.op].formula};
 }

@@ -1,0 +1,1124 @@
+{
+  "run": 53136803732,
+  "sha": "f90a1a63e3bdb9be145ef4867837fd498e4dec08",
+  "job": 164545395788,
+  "os": "linux",
+  "frozen": "95c143f1be2145914fa0b99ebac5ce760fd9bd8d26c9fca988d66b31e1ca2ddd",
+  "groups": {
+    "material": {
+      "arms": {
+        "induced": {
+          "contracts": 16,
+          "total": 1024,
+          "solved": 9,
+          "solvePct": 56.25,
+          "ok": 710,
+          "wrong": 58,
+          "hold": 256,
+          "accuracy": 69.336,
+          "errorPct": 5.664,
+          "holdPct": 25,
+          "answeredAccuracy": 92.448
+        },
+        "guard": {
+          "contracts": 16,
+          "total": 1024,
+          "solved": 9,
+          "solvePct": 56.25,
+          "ok": 710,
+          "wrong": 0,
+          "hold": 314,
+          "accuracy": 69.336,
+          "errorPct": 0,
+          "holdPct": 30.664,
+          "answeredAccuracy": 100
+        },
+        "certified": {
+          "contracts": 16,
+          "total": 1024,
+          "solved": 16,
+          "solvePct": 100,
+          "ok": 1024,
+          "wrong": 0,
+          "hold": 0,
+          "accuracy": 100,
+          "errorPct": 0,
+          "holdPct": 0,
+          "answeredAccuracy": 100
+        }
+      },
+      "changes": {
+        "guard": {
+          "CC": 710,
+          "CW": 0,
+          "CH": 0,
+          "WC": 0,
+          "WW": 0,
+          "WH": 58,
+          "HC": 0,
+          "HW": 0,
+          "HH": 256
+        },
+        "certified": {
+          "CC": 710,
+          "CW": 0,
+          "CH": 0,
+          "WC": 58,
+          "WW": 0,
+          "WH": 0,
+          "HC": 256,
+          "HW": 0,
+          "HH": 0
+        }
+      }
+    },
+    "counts": {
+      "arms": {
+        "induced": {
+          "contracts": 8,
+          "total": 512,
+          "solved": 8,
+          "solvePct": 100,
+          "ok": 512,
+          "wrong": 0,
+          "hold": 0,
+          "accuracy": 100,
+          "errorPct": 0,
+          "holdPct": 0,
+          "answeredAccuracy": 100
+        },
+        "guard": {
+          "contracts": 8,
+          "total": 512,
+          "solved": 8,
+          "solvePct": 100,
+          "ok": 512,
+          "wrong": 0,
+          "hold": 0,
+          "accuracy": 100,
+          "errorPct": 0,
+          "holdPct": 0,
+          "answeredAccuracy": 100
+        },
+        "certified": {
+          "contracts": 8,
+          "total": 512,
+          "solved": 8,
+          "solvePct": 100,
+          "ok": 512,
+          "wrong": 0,
+          "hold": 0,
+          "accuracy": 100,
+          "errorPct": 0,
+          "holdPct": 0,
+          "answeredAccuracy": 100
+        }
+      },
+      "changes": {
+        "guard": {
+          "CC": 512,
+          "CW": 0,
+          "CH": 0,
+          "WC": 0,
+          "WW": 0,
+          "WH": 0,
+          "HC": 0,
+          "HW": 0,
+          "HH": 0
+        },
+        "certified": {
+          "CC": 512,
+          "CW": 0,
+          "CH": 0,
+          "WC": 0,
+          "WW": 0,
+          "WH": 0,
+          "HC": 0,
+          "HW": 0,
+          "HH": 0
+        }
+      }
+    },
+    "all": {
+      "arms": {
+        "induced": {
+          "contracts": 24,
+          "total": 1536,
+          "solved": 17,
+          "solvePct": 70.833,
+          "ok": 1222,
+          "wrong": 58,
+          "hold": 256,
+          "accuracy": 79.557,
+          "errorPct": 3.776,
+          "holdPct": 16.667,
+          "answeredAccuracy": 95.469
+        },
+        "guard": {
+          "contracts": 24,
+          "total": 1536,
+          "solved": 17,
+          "solvePct": 70.833,
+          "ok": 1222,
+          "wrong": 0,
+          "hold": 314,
+          "accuracy": 79.557,
+          "errorPct": 0,
+          "holdPct": 20.443,
+          "answeredAccuracy": 100
+        },
+        "certified": {
+          "contracts": 24,
+          "total": 1536,
+          "solved": 24,
+          "solvePct": 100,
+          "ok": 1536,
+          "wrong": 0,
+          "hold": 0,
+          "accuracy": 100,
+          "errorPct": 0,
+          "holdPct": 0,
+          "answeredAccuracy": 100
+        }
+      },
+      "changes": {
+        "guard": {
+          "CC": 1222,
+          "CW": 0,
+          "CH": 0,
+          "WC": 0,
+          "WW": 0,
+          "WH": 58,
+          "HC": 0,
+          "HW": 0,
+          "HH": 256
+        },
+        "certified": {
+          "CC": 1222,
+          "CW": 0,
+          "CH": 0,
+          "WC": 58,
+          "WW": 0,
+          "WH": 0,
+          "HC": 256,
+          "HW": 0,
+          "HH": 0
+        }
+      }
+    }
+  },
+  "per": {
+    "shelter": {
+      "ms": 10.381,
+      "formula": "min(a // 3, b // 7)",
+      "material": {
+        "induced": [
+          64,
+          0,
+          0
+        ],
+        "guard": [
+          64,
+          0,
+          0
+        ],
+        "certified": [
+          64,
+          0,
+          0
+        ]
+      },
+      "all": {
+        "induced": [
+          64,
+          0,
+          0
+        ],
+        "guard": [
+          64,
+          0,
+          0
+        ],
+        "certified": [
+          64,
+          0,
+          0
+        ]
+      }
+    },
+    "mosaic": {
+      "ms": 1.344,
+      "formula": "min(a, b // 2, (a + b) // 6)",
+      "material": {
+        "induced": [
+          64,
+          0,
+          0
+        ],
+        "guard": [
+          64,
+          0,
+          0
+        ],
+        "certified": [
+          64,
+          0,
+          0
+        ]
+      },
+      "all": {
+        "induced": [
+          64,
+          0,
+          0
+        ],
+        "guard": [
+          64,
+          0,
+          0
+        ],
+        "certified": [
+          64,
+          0,
+          0
+        ]
+      }
+    },
+    "samples": {
+      "ms": 4.061,
+      "formula": "min((a + b) // 3, c, (b + c) // 3, (a + b + c) // 6)",
+      "material": {
+        "induced": [
+          64,
+          0,
+          0
+        ],
+        "guard": [
+          64,
+          0,
+          0
+        ],
+        "certified": [
+          64,
+          0,
+          0
+        ]
+      },
+      "all": {
+        "induced": [
+          64,
+          0,
+          0
+        ],
+        "guard": [
+          64,
+          0,
+          0
+        ],
+        "certified": [
+          64,
+          0,
+          0
+        ]
+      }
+    },
+    "drives": {
+      "ms": 2.144,
+      "formula": null,
+      "material": {
+        "induced": [
+          0,
+          0,
+          64
+        ],
+        "guard": [
+          0,
+          0,
+          64
+        ],
+        "certified": [
+          64,
+          0,
+          0
+        ]
+      },
+      "all": {
+        "induced": [
+          0,
+          0,
+          64
+        ],
+        "guard": [
+          0,
+          0,
+          64
+        ],
+        "certified": [
+          64,
+          0,
+          0
+        ]
+      }
+    },
+    "필름": {
+      "ms": 2.699,
+      "formula": "min(a, c // 2, (a + b + c) // 5)",
+      "material": {
+        "induced": [
+          64,
+          0,
+          0
+        ],
+        "guard": [
+          64,
+          0,
+          0
+        ],
+        "certified": [
+          64,
+          0,
+          0
+        ]
+      },
+      "all": {
+        "induced": [
+          64,
+          0,
+          0
+        ],
+        "guard": [
+          64,
+          0,
+          0
+        ],
+        "certified": [
+          64,
+          0,
+          0
+        ]
+      }
+    },
+    "잔치": {
+      "ms": 29.607,
+      "formula": null,
+      "material": {
+        "induced": [
+          0,
+          0,
+          64
+        ],
+        "guard": [
+          0,
+          0,
+          64
+        ],
+        "certified": [
+          64,
+          0,
+          0
+        ]
+      },
+      "all": {
+        "induced": [
+          0,
+          0,
+          64
+        ],
+        "guard": [
+          0,
+          0,
+          64
+        ],
+        "certified": [
+          64,
+          0,
+          0
+        ]
+      }
+    },
+    "인쇄": {
+      "ms": 3.016,
+      "formula": "min(b // 5, (a + b) // 7, (b + c) // 9)",
+      "material": {
+        "induced": [
+          42,
+          22,
+          0
+        ],
+        "guard": [
+          42,
+          0,
+          22
+        ],
+        "certified": [
+          64,
+          0,
+          0
+        ]
+      },
+      "all": {
+        "induced": [
+          42,
+          22,
+          0
+        ],
+        "guard": [
+          42,
+          0,
+          22
+        ],
+        "certified": [
+          64,
+          0,
+          0
+        ]
+      }
+    },
+    "배지": {
+      "ms": 3.588,
+      "formula": "min((a + c) // 5, (b + d) // 3)",
+      "material": {
+        "induced": [
+          43,
+          21,
+          0
+        ],
+        "guard": [
+          43,
+          0,
+          21
+        ],
+        "certified": [
+          64,
+          0,
+          0
+        ]
+      },
+      "all": {
+        "induced": [
+          43,
+          21,
+          0
+        ],
+        "guard": [
+          43,
+          0,
+          21
+        ],
+        "certified": [
+          64,
+          0,
+          0
+        ]
+      }
+    },
+    "audio": {
+      "ms": 1.097,
+      "formula": "min(a // 5, b // 2)",
+      "material": {
+        "induced": [
+          64,
+          0,
+          0
+        ],
+        "guard": [
+          64,
+          0,
+          0
+        ],
+        "certified": [
+          64,
+          0,
+          0
+        ]
+      },
+      "all": {
+        "induced": [
+          64,
+          0,
+          0
+        ],
+        "guard": [
+          64,
+          0,
+          0
+        ],
+        "certified": [
+          64,
+          0,
+          0
+        ]
+      }
+    },
+    "survey": {
+      "ms": 1.496,
+      "formula": "min(a // 2, b, (a + b) // 4)",
+      "material": {
+        "induced": [
+          64,
+          0,
+          0
+        ],
+        "guard": [
+          64,
+          0,
+          0
+        ],
+        "certified": [
+          64,
+          0,
+          0
+        ]
+      },
+      "all": {
+        "induced": [
+          64,
+          0,
+          0
+        ],
+        "guard": [
+          64,
+          0,
+          0
+        ],
+        "certified": [
+          64,
+          0,
+          0
+        ]
+      }
+    },
+    "fixture": {
+      "ms": 3.748,
+      "formula": "min(b, (a + b) // 3, (b + c) // 3, (a + b + c) // 5)",
+      "material": {
+        "induced": [
+          64,
+          0,
+          0
+        ],
+        "guard": [
+          64,
+          0,
+          0
+        ],
+        "certified": [
+          64,
+          0,
+          0
+        ]
+      },
+      "all": {
+        "induced": [
+          64,
+          0,
+          0
+        ],
+        "guard": [
+          64,
+          0,
+          0
+        ],
+        "certified": [
+          64,
+          0,
+          0
+        ]
+      }
+    },
+    "studio": {
+      "ms": 31.1,
+      "formula": null,
+      "material": {
+        "induced": [
+          0,
+          0,
+          64
+        ],
+        "guard": [
+          0,
+          0,
+          64
+        ],
+        "certified": [
+          64,
+          0,
+          0
+        ]
+      },
+      "all": {
+        "induced": [
+          0,
+          0,
+          64
+        ],
+        "guard": [
+          0,
+          0,
+          64
+        ],
+        "certified": [
+          64,
+          0,
+          0
+        ]
+      }
+    },
+    "학습": {
+      "ms": 2.176,
+      "formula": "min(a // 3, b // 2, c)",
+      "material": {
+        "induced": [
+          64,
+          0,
+          0
+        ],
+        "guard": [
+          64,
+          0,
+          0
+        ],
+        "certified": [
+          64,
+          0,
+          0
+        ]
+      },
+      "all": {
+        "induced": [
+          64,
+          0,
+          0
+        ],
+        "guard": [
+          64,
+          0,
+          0
+        ],
+        "certified": [
+          64,
+          0,
+          0
+        ]
+      }
+    },
+    "모둠": {
+      "ms": 2.683,
+      "formula": "min(a, b, c, (a + b + c) // 5)",
+      "material": {
+        "induced": [
+          64,
+          0,
+          0
+        ],
+        "guard": [
+          64,
+          0,
+          0
+        ],
+        "certified": [
+          64,
+          0,
+          0
+        ]
+      },
+      "all": {
+        "induced": [
+          64,
+          0,
+          0
+        ],
+        "guard": [
+          64,
+          0,
+          0
+        ],
+        "certified": [
+          64,
+          0,
+          0
+        ]
+      }
+    },
+    "영상": {
+      "ms": 2.115,
+      "formula": null,
+      "material": {
+        "induced": [
+          0,
+          0,
+          64
+        ],
+        "guard": [
+          0,
+          0,
+          64
+        ],
+        "certified": [
+          64,
+          0,
+          0
+        ]
+      },
+      "all": {
+        "induced": [
+          0,
+          0,
+          64
+        ],
+        "guard": [
+          0,
+          0,
+          64
+        ],
+        "certified": [
+          64,
+          0,
+          0
+        ]
+      }
+    },
+    "직물": {
+      "ms": 5.405,
+      "formula": "min(d // 2, (b + c + d) // 6, (a + b + c + d) // 8)",
+      "material": {
+        "induced": [
+          49,
+          15,
+          0
+        ],
+        "guard": [
+          49,
+          0,
+          15
+        ],
+        "certified": [
+          64,
+          0,
+          0
+        ]
+      },
+      "all": {
+        "induced": [
+          49,
+          15,
+          0
+        ],
+        "guard": [
+          49,
+          0,
+          15
+        ],
+        "certified": [
+          64,
+          0,
+          0
+        ]
+      }
+    },
+    "boxes": {
+      "ms": 2.997,
+      "formula": "(a + b - 1) // b",
+      "counts": {
+        "induced": [
+          64,
+          0,
+          0
+        ],
+        "guard": [
+          64,
+          0,
+          0
+        ],
+        "certified": [
+          64,
+          0,
+          0
+        ]
+      },
+      "all": {
+        "induced": [
+          64,
+          0,
+          0
+        ],
+        "guard": [
+          64,
+          0,
+          0
+        ],
+        "certified": [
+          64,
+          0,
+          0
+        ]
+      }
+    },
+    "empty": {
+      "ms": 2.016,
+      "formula": "(-a) % b",
+      "counts": {
+        "induced": [
+          64,
+          0,
+          0
+        ],
+        "guard": [
+          64,
+          0,
+          0
+        ],
+        "certified": [
+          64,
+          0,
+          0
+        ]
+      },
+      "all": {
+        "induced": [
+          64,
+          0,
+          0
+        ],
+        "guard": [
+          64,
+          0,
+          0
+        ],
+        "certified": [
+          64,
+          0,
+          0
+        ]
+      }
+    },
+    "extra": {
+      "ms": 30.46,
+      "formula": "max(0, (a + b - 1) // b - c)",
+      "counts": {
+        "induced": [
+          64,
+          0,
+          0
+        ],
+        "guard": [
+          64,
+          0,
+          0
+        ],
+        "certified": [
+          64,
+          0,
+          0
+        ]
+      },
+      "all": {
+        "induced": [
+          64,
+          0,
+          0
+        ],
+        "guard": [
+          64,
+          0,
+          0
+        ],
+        "certified": [
+          64,
+          0,
+          0
+        ]
+      }
+    },
+    "posts": {
+      "ms": 3.02,
+      "formula": "(a + b - 1) // b + 1",
+      "counts": {
+        "induced": [
+          64,
+          0,
+          0
+        ],
+        "guard": [
+          64,
+          0,
+          0
+        ],
+        "certified": [
+          64,
+          0,
+          0
+        ]
+      },
+      "all": {
+        "induced": [
+          64,
+          0,
+          0
+        ],
+        "guard": [
+          64,
+          0,
+          0
+        ],
+        "certified": [
+          64,
+          0,
+          0
+        ]
+      }
+    },
+    "cycles": {
+      "ms": 30.408,
+      "formula": "max(0, (a - c) // (b - c))",
+      "counts": {
+        "induced": [
+          64,
+          0,
+          0
+        ],
+        "guard": [
+          64,
+          0,
+          0
+        ],
+        "certified": [
+          64,
+          0,
+          0
+        ]
+      },
+      "all": {
+        "induced": [
+          64,
+          0,
+          0
+        ],
+        "guard": [
+          64,
+          0,
+          0
+        ],
+        "certified": [
+          64,
+          0,
+          0
+        ]
+      }
+    },
+    "both": {
+      "ms": 8.884,
+      "formula": "c // lcm(a, b)",
+      "counts": {
+        "induced": [
+          64,
+          0,
+          0
+        ],
+        "guard": [
+          64,
+          0,
+          0
+        ],
+        "certified": [
+          64,
+          0,
+          0
+        ]
+      },
+      "all": {
+        "induced": [
+          64,
+          0,
+          0
+        ],
+        "guard": [
+          64,
+          0,
+          0
+        ],
+        "certified": [
+          64,
+          0,
+          0
+        ]
+      }
+    },
+    "either": {
+      "ms": 35.933,
+      "formula": "c // a + c // b - c // lcm(a, b)",
+      "counts": {
+        "induced": [
+          64,
+          0,
+          0
+        ],
+        "guard": [
+          64,
+          0,
+          0
+        ],
+        "certified": [
+          64,
+          0,
+          0
+        ]
+      },
+      "all": {
+        "induced": [
+          64,
+          0,
+          0
+        ],
+        "guard": [
+          64,
+          0,
+          0
+        ],
+        "certified": [
+          64,
+          0,
+          0
+        ]
+      }
+    },
+    "exclusive": {
+      "ms": 38.497,
+      "formula": "c // a + c // b - 2 * (c // lcm(a, b))",
+      "counts": {
+        "induced": [
+          64,
+          0,
+          0
+        ],
+        "guard": [
+          64,
+          0,
+          0
+        ],
+        "certified": [
+          64,
+          0,
+          0
+        ]
+      },
+      "all": {
+        "induced": [
+          64,
+          0,
+          0
+        ],
+        "guard": [
+          64,
+          0,
+          0
+        ],
+        "certified": [
+          64,
+          0,
+          0
+        ]
+      }
+    }
+  }
+}

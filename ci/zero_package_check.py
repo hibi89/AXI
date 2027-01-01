@@ -124,10 +124,29 @@ QA=r"""
   check(snapshot.lab.induced.formula&&snapshot.lab.induced.validation>0,"induction");
   check(!el("replayInfo").hidden&&snapshot.value===6&&snapshot.lab.predictions[0].predicted===105,"replay-4b");
   check(snapshot.lab.shared.x.join(",")==="0,0,1"&&snapshot.lab.shared.actual===0,"replay-counterexample");
+  el("series").open=true;
+  type("changes","6, 10, 7\n9, 6, 3");
+  el("compare").click();
+  check(snapshot.variations.results.map(r=>r.value).join(",")==="2,3","reuse");
+  check(snapshot.variations.results.every(r=>r.method==="reconstructed"),"learned-module");
+  const batchRaw=JSON.stringify(snapshot);
+  putRecord(recheck(batchRaw));
+  check(el("comparison").textContent.includes("3세트")&&el("series").open,"reopen");
+  const changed=JSON.parse(batchRaw);
+  changed.variations.results[0].value++;
+  let rejectedBatch=false;
+  try{recheck(JSON.stringify(changed))}catch(_){rejectedBatch=true;}
+  check(rejectedBatch,"reject-edited-batch");
+  type("changes","1, 0, 3\nbroken");
+  el("compare").click();
+  check(!snapshot.variations&&el("comparison").textContent.includes("2번째"),"bad-series");
   for(const [op,k] of Object.entries({boxes:5,empty:2,extra:4,posts:9,cycles:4,both:2,either:8,exclusive:11})){
     el("problem").value=op;
     el("problem").dispatchEvent(new Event("change"));
     check(el("usage").hidden&&el("amount").textContent===String(k)&&snapshot.lab.microcases>0,op);
+    type("changes",snapshot.plan.x.join(","));
+    el("compare").click();
+    check(snapshot.variations.results[0].value===k&&snapshot.variations.results[0].method==="induced","transfer-"+op);
     check(recheck(JSON.stringify(snapshot)).value===k,"recheck-"+op);
     check(el("replayInfo").hidden&&doc.scrollWidth<=innerWidth,"layout-"+op);
   }
@@ -161,6 +180,8 @@ def cli(folder):
     assert out["lab"]["predictions"][0]["errors"]==118
     assert verify_answer(EXAMPLES[0],out)
     assert call("재고: 사과 10개, 배 4개. 세트당 사과 1개, 배 1개")["value"]==4
+    assert call("--demo","--vary","1,1","--vary","12,12")["variations"][1]["value"]==8
+    assert call("--demo","--vary","3,4,5",rc=3)["status"]=="HOLD"
     assert call(COUNT[5],"--formula","c // lcm(a,b) + 1")["lab"]["predictions"][0]["status"]=="refuted"
     assert call("재고: 사과 1개. 세트당 배 3개",rc=3)["status"]=="HOLD"
     src=("import sys;sys.path.insert(0,sys.argv[1]);import axi.zero_desktop,axi.model;"
