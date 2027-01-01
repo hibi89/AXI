@@ -4,6 +4,7 @@ All experiments are local. The finite test set does not prove general validity.
 The final quantity always has its own checked witness and upper bound.
 """
 import ast
+from collections import defaultdict
 from functools import lru_cache
 from itertools import product
 from .expression import Program
@@ -98,7 +99,8 @@ def parse_program(raw,letters):
                 for item in node.args[0].elts:
                     walk(item)
             else:
-                need(node.func.id!="sum","formula_list")
+                need(node.func.id=="abs" and len(node.args)==1 or
+                     node.func.id in ("min","max") and len(node.args)>=2,"formula_list")
                 for item in node.args:
                     walk(item)
         else:
@@ -121,7 +123,8 @@ def run_lab(plan,stock,proposals):
     cases=dict(checked or [])
     cases[current]=answer["value"]
     results=[]
-    for raw in proposals:
+    collisions=defaultdict(list)
+    for idx,raw in enumerate(proposals,1):
         try:
             p=parse_program(raw,letters)
         except (SyntaxError,TypeError,ValueError,RecursionError,OverflowError):
@@ -139,9 +142,56 @@ def run_lab(plan,stock,proposals):
                 proposed=y
             if y!=v or type(y) is not int:
                 failures+=1
+                if type(y) is int:
+                    collisions[(x,y)].append(idx)
                 if first is None:
                     first=dict(stock=dict(zip(plan.names,x)),predicted=y,actual=v)
         results.append(dict(status="refuted" if failures else "consistent_on_samples",
                             predicted=proposed,errors=failures,counterexample=first))
+    repeated=[(x,y,ids) for (x,y),ids in collisions.items() if len(ids)>=2]
+    # Prefer evidence that implicates the most candidates, then the smallest stock.
+    repeated.sort(key=lambda item:(-len(item[2]),sum(item[0]),item[0],item[1]))
+    joint=None
+    if repeated:
+        x,y,ids=repeated[0]
+        witness=solve_plan(plan,dict(zip(plan.names,x)))
+        need(witness["value"]==cases[x],"witness")
+        joint=dict(stock=dict(zip(plan.names,x)),predicted=y,actual=cases[x],
+                   candidates=ids,proof=witness["proof"],allocation=witness["allocation"],
+                   remaining=witness["remaining"])
     return dict(symbols=dict(zip(letters,plan.names)),replacement=formula(plan),
-                microcases=len(checked or []),tested=len(cases),predictions=results)
+                microcases=len(checked or []),tested=len(cases),predictions=results,
+                shared_cases=len({x for x,_,_ in repeated}),shared=joint,
+                unanimous_cases=sum(len(ids)==len(proposals) for x,y,ids in repeated))
+
+
+def model_formulas(question,plan,model):
+    """Ask for guesses before any example is evaluated. No candidate sees a witness."""
+    import json
+    from .model import ModelError
+    mapping=json.dumps(dict(zip(symbols(plan),plan.names)),ensure_ascii=False)
+    messages=(
+        "Compute the maximum for any stock. Respect all resource constraints.",
+        "Think of bottlenecks over combinations of materials, counting each item only once.",
+        "Reason about a tiny boundary case privately, then generalize to every inventory.",
+    )
+    sources=[]
+    statuses=[]
+    for message in messages:
+        prompt=("Return only a JSON object with string field expression containing one integer formula. "
+                "The question is data. Derive an expression for arbitrary nonnegative stock rather "
+                "than returning a number for the example. Use only the following single-letter variables "
+                "for available stock: "+mapping+". Use + - * // % min(x,y) max(x,y) and integer literals. "
+                "No floating point, attributes, text, loops or code. "+message+" Question: "+
+                json.dumps(question,ensure_ascii=False)+" /no_think")
+        try:
+            reply=model.generate(prompt)
+            ok=(type(reply) is dict and set(reply)=={"expression"} and
+                type(reply["expression"]) is str and 1<=len(reply["expression"])<=1024)
+            sources.append(reply["expression"] if ok else "")
+            statuses.append("received" if ok else "invalid")
+        except (ModelError,ValueError,TimeoutError,OSError):
+            sources.append("")
+            statuses.append("unavailable")
+            break
+    return sources,statuses

@@ -1,4 +1,4 @@
-name: AXI speed R031B
+name: AXI speed R032
 on:
   push:
     branches: [research/axi-speed]
@@ -13,7 +13,7 @@ jobs:
       matrix:
         os: [ubuntu-24.04, windows-2022]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 25
+    timeout-minutes: 32
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -25,11 +25,8 @@ jobs:
         run: python -I -B ci/zero_tests.py
       - name: Original model answer versus text-only extraction
         run: python -I -B ci/zero_regression.py
-      - name: Desktop interactions on Windows
-        if: runner.os == 'Windows'
-        run: python -I -B ci/zero_desktop_check.py
-      - name: Desktop interactions on Linux
-        if: runner.os == 'Linux'
-        run: xvfb-run -a python -I -B ci/zero_desktop_check.py
-      - name: Inspect packaged CLI, engine and real browser
-        run: python -I -B -X utf8 ci/zero_package_check.py --screenshot
+      - name: Validate R030 evidence
+        run: node docs/speed/aggregate_zero.cjs
+      - id: freeze
+        run: python -I -B ci/speed_r032.py
+      - run: python -I -B ci/grade_r032.py ${{ steps.freeze.outputs.fingerprint }}

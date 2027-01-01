@@ -39,7 +39,7 @@ def propose_prompt(question):
             "explanations. Question: "+json.dumps(question,ensure_ascii=False)+" /no_think")
 
 
-def answer(question, proposals=(), model=None, *, formulas=(), lab=False):
+def answer(question, proposals=(), model=None, *, formulas=(), lab=False, challenge_model=None):
     """Compute from the text alone. Candidate answers have no say in extraction."""
     try:
         plan,stock=extract(question)
@@ -69,9 +69,15 @@ def answer(question, proposals=(), model=None, *, formulas=(), lab=False):
                 audit=dict(model=external,checks=checks,
                            corrected=any(v!=value for v in attempts),
                            shared_error=len(attempts)>=2 and len(set(attempts))==1 and attempts[0]!=value))
-    if formulas or lab:
-        from .zero_lab import run_lab
+    if formulas or lab or challenge_model is not None:
+        from .zero_lab import model_formulas, run_lab
+        if challenge_model is not None:
+            need(not formulas and model is None,"choose_one_model")
+            formulas,states=model_formulas(question,plan,challenge_model)
+            solved["audit"]["challenges"]=states
         solved["lab"]=run_lab(plan,stock,formulas)
+        if challenge_model is not None:
+            solved["lab"]["model_candidates"]=formulas
     return solved
 
 
@@ -126,6 +132,14 @@ def explain(result):
         lines+=["","독립 검산 · 작은 재고 조합 "+str(batch["microcases"])+"건",
                "  "+", ".join(k+" = "+v for k,v in batch["symbols"].items()),
                "  "+(batch["replacement"] or "두 제조법의 가능 범위로 검산")]
+        if "challenges" in result["audit"]:
+            lines.append("  모델 응답 "+str(result["audit"]["challenges"].count("received"))+"개")
+        if batch["shared"]:
+            joint=batch["shared"]
+            lines.extend(["",f"공통 오답 · {batch['shared_cases']}건 / 전체 후보 만장일치 오답 {batch['unanimous_cases']}건",
+                          "  "+", ".join(str(i)+"번" for i in joint["candidates"])+" 식의 반례",
+                          "  "+", ".join(f"{k} {v}" for k,v in joint["stock"].items())+
+                          f" → 예상 {joint['predicted']}, 실제 {joint['actual']}"])
         for i,test in enumerate(batch["predictions"],1):
             c=test.get("counterexample")
             if c:
@@ -146,15 +160,18 @@ def configure(cli):
     cli.add_argument("--formula",action="append",default=[],help="비교할 정수식. 재료 순서대로 a, b, c...")
     cli.add_argument("--json",action="store_true",help="검증서가 포함된 JSON")
     cli.add_argument("--model",help="선택 사항, 설치된 로컬 Ollama 모델의 예측과 대조")
+    cli.add_argument("--challenge-model",help="선택 사항, 로컬 Ollama의 풀이 세 개를 반례로 검사")
     cli.add_argument("--desktop",action="store_true",help="오프라인 창 열기")
 
 
 def run(args):
     if args.desktop:
-        if args.question or args.model or args.demo or args.json or args.proposal or args.formula or args.lab:
+        if args.question or args.model or args.challenge_model or args.demo or args.json or args.proposal or args.formula or args.lab:
             raise ValueError("desktop_options")
         from .zero_desktop import launch
         return launch()
+    if args.challenge_model and (args.model or args.formula):
+        raise ValueError("choose_challenge_or_formula")
     if args.demo and args.question:
         raise ValueError("choose_demo_or_text")
     question=EXAMPLES[0] if args.demo else args.question
@@ -164,7 +181,11 @@ def run(args):
     if args.model:
         from .model import Ollama
         model=Ollama(args.model,limit=1,timeout=60)
-    result=answer(question,args.proposal,model,formulas=args.formula,lab=args.lab)
+    challenge=None
+    if args.challenge_model:
+        from .model import Ollama
+        challenge=Ollama(args.challenge_model,limit=3,timeout=90)
+    result=answer(question,args.proposal,model,formulas=args.formula,lab=args.lab,challenge_model=challenge)
     print(json.dumps(result,ensure_ascii=True,sort_keys=True) if args.json else explain(result))
     return 0 if result["status"]=="SOLVED" else 3
 

@@ -1,0 +1,810 @@
+{
+  "id": 53132620877,
+  "sha": "f58643eec95a300198de759c2dacf9324896cd44",
+  "job": 164532346808,
+  "os": "linux",
+  "frozen": "cf38f3df6667af9fb5bd2dcbaa0cc072fcf6855043eb5e1f41ce80884484e50d",
+  "byName": {
+    "axles": {
+      "state": "unchanged",
+      "witnesses": 1,
+      "matched": 4,
+      "trueErrors": 0,
+      "changed": false,
+      "arms": {
+        "first": {
+          "ok": 64,
+          "wrong": 0,
+          "hold": 0,
+          "calls": 1,
+          "ms": 5467.842
+        },
+        "retry": {
+          "ok": 64,
+          "wrong": 0,
+          "hold": 0,
+          "calls": null,
+          "ms": null
+        },
+        "base": {
+          "ok": 64,
+          "wrong": 0,
+          "hold": 0,
+          "calls": 3,
+          "ms": 16925.653
+        },
+        "auto": {
+          "ok": 0,
+          "wrong": 0,
+          "hold": 64,
+          "calls": 4,
+          "ms": 24260.974
+        },
+        "strict": {
+          "ok": 0,
+          "wrong": 0,
+          "hold": 64,
+          "calls": 4,
+          "ms": 24260.974
+        },
+        "revised": {
+          "ok": 0,
+          "wrong": 0,
+          "hold": 64,
+          "calls": 4,
+          "ms": 24260.974
+        },
+        "review": {
+          "ok": 64,
+          "wrong": 0,
+          "hold": 0,
+          "calls": 4,
+          "ms": 24260.974
+        },
+        "counter": {
+          "ok": 64,
+          "wrong": 0,
+          "hold": 0,
+          "calls": 6,
+          "ms": 37364.447
+        },
+        "text": {
+          "ok": 64,
+          "wrong": 0,
+          "hold": 0,
+          "calls": 0,
+          "ms": 0
+        }
+      }
+    },
+    "crates": {
+      "state": "inconclusive",
+      "witnesses": 5,
+      "matched": 6,
+      "trueErrors": 5,
+      "changed": false,
+      "arms": {
+        "first": {
+          "ok": 0,
+          "wrong": 64,
+          "hold": 0,
+          "calls": 1,
+          "ms": 6748.66
+        },
+        "retry": {
+          "ok": 0,
+          "wrong": 64,
+          "hold": 0,
+          "calls": null,
+          "ms": null
+        },
+        "base": {
+          "ok": 0,
+          "wrong": 64,
+          "hold": 0,
+          "calls": 3,
+          "ms": 18928.83
+        },
+        "auto": {
+          "ok": 0,
+          "wrong": 64,
+          "hold": 0,
+          "calls": 4,
+          "ms": 32974.908
+        },
+        "strict": {
+          "ok": 0,
+          "wrong": 0,
+          "hold": 64,
+          "calls": 4,
+          "ms": 32974.908
+        },
+        "revised": {
+          "ok": 0,
+          "wrong": 64,
+          "hold": 0,
+          "calls": 4,
+          "ms": 32974.908
+        },
+        "review": {
+          "ok": 0,
+          "wrong": 64,
+          "hold": 0,
+          "calls": 4,
+          "ms": 32974.908
+        },
+        "counter": {
+          "ok": 0,
+          "wrong": 64,
+          "hold": 0,
+          "calls": 6,
+          "ms": 44274.072
+        },
+        "text": {
+          "ok": 64,
+          "wrong": 0,
+          "hold": 0,
+          "calls": 0,
+          "ms": 0
+        }
+      }
+    },
+    "glue": {
+      "state": "no_agreement",
+      "witnesses": 0,
+      "matched": 0,
+      "trueErrors": 0,
+      "changed": false,
+      "arms": {
+        "first": {
+          "ok": 0,
+          "wrong": 0,
+          "hold": 64,
+          "calls": 1,
+          "ms": 5868.438
+        },
+        "retry": {
+          "ok": 36,
+          "wrong": 28,
+          "hold": 0,
+          "calls": null,
+          "ms": null
+        },
+        "base": {
+          "ok": 0,
+          "wrong": 0,
+          "hold": 64,
+          "calls": 3,
+          "ms": 17746.846
+        },
+        "auto": {
+          "ok": 0,
+          "wrong": 0,
+          "hold": 64,
+          "calls": 4,
+          "ms": 24224.359
+        },
+        "strict": {
+          "ok": 0,
+          "wrong": 0,
+          "hold": 64,
+          "calls": 4,
+          "ms": 24224.359
+        },
+        "revised": {
+          "ok": 0,
+          "wrong": 0,
+          "hold": 64,
+          "calls": 4,
+          "ms": 24224.359
+        },
+        "review": {
+          "ok": 0,
+          "wrong": 0,
+          "hold": 64,
+          "calls": 4,
+          "ms": 24224.359
+        },
+        "counter": {
+          "ok": 0,
+          "wrong": 0,
+          "hold": 64,
+          "calls": 6,
+          "ms": 37134.259
+        },
+        "text": {
+          "ok": 64,
+          "wrong": 0,
+          "hold": 0,
+          "calls": 0,
+          "ms": 0
+        }
+      }
+    },
+    "lights": {
+      "state": "no_agreement",
+      "witnesses": 0,
+      "matched": 0,
+      "trueErrors": 0,
+      "changed": false,
+      "arms": {
+        "first": {
+          "ok": 9,
+          "wrong": 55,
+          "hold": 0,
+          "calls": 1,
+          "ms": 5965.177
+        },
+        "retry": {
+          "ok": 9,
+          "wrong": 55,
+          "hold": 0,
+          "calls": null,
+          "ms": null
+        },
+        "base": {
+          "ok": 9,
+          "wrong": 55,
+          "hold": 0,
+          "calls": 3,
+          "ms": 19700.647
+        },
+        "auto": {
+          "ok": 0,
+          "wrong": 0,
+          "hold": 64,
+          "calls": 4,
+          "ms": 25427.468
+        },
+        "strict": {
+          "ok": 0,
+          "wrong": 0,
+          "hold": 64,
+          "calls": 4,
+          "ms": 25427.468
+        },
+        "revised": {
+          "ok": 0,
+          "wrong": 0,
+          "hold": 64,
+          "calls": 4,
+          "ms": 25427.468
+        },
+        "review": {
+          "ok": 0,
+          "wrong": 0,
+          "hold": 64,
+          "calls": 4,
+          "ms": 25427.468
+        },
+        "counter": {
+          "ok": 0,
+          "wrong": 0,
+          "hold": 64,
+          "calls": 6,
+          "ms": 36689.235
+        },
+        "text": {
+          "ok": 64,
+          "wrong": 0,
+          "hold": 0,
+          "calls": 0,
+          "ms": 0
+        }
+      }
+    },
+    "bouquet": {
+      "state": "no_agreement",
+      "witnesses": 0,
+      "matched": 0,
+      "trueErrors": 0,
+      "changed": false,
+      "arms": {
+        "first": {
+          "ok": 5,
+          "wrong": 59,
+          "hold": 0,
+          "calls": 1,
+          "ms": 7853.282
+        },
+        "retry": {
+          "ok": 5,
+          "wrong": 59,
+          "hold": 0,
+          "calls": null,
+          "ms": null
+        },
+        "base": {
+          "ok": 0,
+          "wrong": 0,
+          "hold": 64,
+          "calls": 3,
+          "ms": 23973.607
+        },
+        "auto": {
+          "ok": 0,
+          "wrong": 0,
+          "hold": 64,
+          "calls": 4,
+          "ms": 39003.479
+        },
+        "strict": {
+          "ok": 0,
+          "wrong": 0,
+          "hold": 64,
+          "calls": 4,
+          "ms": 39003.479
+        },
+        "revised": {
+          "ok": 0,
+          "wrong": 0,
+          "hold": 64,
+          "calls": 4,
+          "ms": 39003.479
+        },
+        "review": {
+          "ok": 0,
+          "wrong": 0,
+          "hold": 64,
+          "calls": 4,
+          "ms": 39003.479
+        },
+        "counter": {
+          "ok": 0,
+          "wrong": 0,
+          "hold": 64,
+          "calls": 6,
+          "ms": 53199.717
+        },
+        "text": {
+          "ok": 64,
+          "wrong": 0,
+          "hold": 0,
+          "calls": 0,
+          "ms": 0
+        }
+      }
+    },
+    "lunch": {
+      "state": "no_agreement",
+      "witnesses": 0,
+      "matched": 0,
+      "trueErrors": 0,
+      "changed": false,
+      "arms": {
+        "first": {
+          "ok": 13,
+          "wrong": 51,
+          "hold": 0,
+          "calls": 1,
+          "ms": 5981.998
+        },
+        "retry": {
+          "ok": 13,
+          "wrong": 51,
+          "hold": 0,
+          "calls": null,
+          "ms": null
+        },
+        "base": {
+          "ok": 0,
+          "wrong": 0,
+          "hold": 64,
+          "calls": 3,
+          "ms": 18633.756
+        },
+        "auto": {
+          "ok": 10,
+          "wrong": 54,
+          "hold": 0,
+          "calls": 4,
+          "ms": 29092.545
+        },
+        "strict": {
+          "ok": 10,
+          "wrong": 54,
+          "hold": 0,
+          "calls": 4,
+          "ms": 29092.545
+        },
+        "revised": {
+          "ok": 10,
+          "wrong": 54,
+          "hold": 0,
+          "calls": 4,
+          "ms": 29092.545
+        },
+        "review": {
+          "ok": 10,
+          "wrong": 54,
+          "hold": 0,
+          "calls": 4,
+          "ms": 29092.545
+        },
+        "counter": {
+          "ok": 10,
+          "wrong": 54,
+          "hold": 0,
+          "calls": 6,
+          "ms": 43279.633
+        },
+        "text": {
+          "ok": 64,
+          "wrong": 0,
+          "hold": 0,
+          "calls": 0,
+          "ms": 0
+        }
+      }
+    },
+    "paper": {
+      "state": "unchanged",
+      "witnesses": 2,
+      "matched": 4,
+      "trueErrors": 2,
+      "changed": false,
+      "arms": {
+        "first": {
+          "ok": 0,
+          "wrong": 64,
+          "hold": 0,
+          "calls": 1,
+          "ms": 6032.875
+        },
+        "retry": {
+          "ok": 0,
+          "wrong": 64,
+          "hold": 0,
+          "calls": null,
+          "ms": null
+        },
+        "base": {
+          "ok": 0,
+          "wrong": 64,
+          "hold": 0,
+          "calls": 3,
+          "ms": 18458.231
+        },
+        "auto": {
+          "ok": 0,
+          "wrong": 64,
+          "hold": 0,
+          "calls": 4,
+          "ms": 24051.658
+        },
+        "strict": {
+          "ok": 0,
+          "wrong": 0,
+          "hold": 64,
+          "calls": 4,
+          "ms": 24051.658
+        },
+        "revised": {
+          "ok": 0,
+          "wrong": 64,
+          "hold": 0,
+          "calls": 4,
+          "ms": 24051.658
+        },
+        "review": {
+          "ok": 0,
+          "wrong": 64,
+          "hold": 0,
+          "calls": 4,
+          "ms": 24051.658
+        },
+        "counter": {
+          "ok": 0,
+          "wrong": 64,
+          "hold": 0,
+          "calls": 6,
+          "ms": 37233.205
+        },
+        "text": {
+          "ok": 64,
+          "wrong": 0,
+          "hold": 0,
+          "calls": 0,
+          "ms": 0
+        }
+      }
+    },
+    "tools": {
+      "state": "no_agreement",
+      "witnesses": 0,
+      "matched": 0,
+      "trueErrors": 0,
+      "changed": false,
+      "arms": {
+        "first": {
+          "ok": 2,
+          "wrong": 62,
+          "hold": 0,
+          "calls": 1,
+          "ms": 10101.2
+        },
+        "retry": {
+          "ok": 2,
+          "wrong": 62,
+          "hold": 0,
+          "calls": null,
+          "ms": null
+        },
+        "base": {
+          "ok": 0,
+          "wrong": 0,
+          "hold": 64,
+          "calls": 3,
+          "ms": 27212.885
+        },
+        "auto": {
+          "ok": 0,
+          "wrong": 0,
+          "hold": 64,
+          "calls": 4,
+          "ms": 37037.98
+        },
+        "strict": {
+          "ok": 0,
+          "wrong": 0,
+          "hold": 64,
+          "calls": 4,
+          "ms": 37037.98
+        },
+        "revised": {
+          "ok": 0,
+          "wrong": 0,
+          "hold": 64,
+          "calls": 4,
+          "ms": 37037.98
+        },
+        "review": {
+          "ok": 0,
+          "wrong": 0,
+          "hold": 64,
+          "calls": 4,
+          "ms": 37037.98
+        },
+        "counter": {
+          "ok": 0,
+          "wrong": 0,
+          "hold": 64,
+          "calls": 6,
+          "ms": 53465.649
+        },
+        "text": {
+          "ok": 64,
+          "wrong": 0,
+          "hold": 0,
+          "calls": 0,
+          "ms": 0
+        }
+      }
+    }
+  },
+  "arms": {
+    "first": {
+      "contracts": 8,
+      "solved": 1,
+      "rate": 12.5,
+      "ok": 93,
+      "wrong": 355,
+      "hold": 64,
+      "correctPct": 18.164,
+      "errorPct": 69.336,
+      "holdPct": 12.5,
+      "answeredAccuracy": 20.759,
+      "calls": 8,
+      "ms": 54019.472
+    },
+    "retry": {
+      "contracts": 8,
+      "solved": 1,
+      "rate": 12.5,
+      "ok": 129,
+      "wrong": 383,
+      "hold": 0,
+      "correctPct": 25.195,
+      "errorPct": 74.805,
+      "holdPct": 0,
+      "answeredAccuracy": 25.195,
+      "calls": null,
+      "ms": null
+    },
+    "base": {
+      "contracts": 8,
+      "solved": 1,
+      "rate": 12.5,
+      "ok": 73,
+      "wrong": 183,
+      "hold": 256,
+      "correctPct": 14.258,
+      "errorPct": 35.742,
+      "holdPct": 50,
+      "answeredAccuracy": 28.516,
+      "calls": 24,
+      "ms": 161580.455
+    },
+    "auto": {
+      "contracts": 8,
+      "solved": 0,
+      "rate": 0,
+      "ok": 10,
+      "wrong": 182,
+      "hold": 320,
+      "correctPct": 1.953,
+      "errorPct": 35.547,
+      "holdPct": 62.5,
+      "answeredAccuracy": 5.208,
+      "calls": 32,
+      "ms": 236073.371
+    },
+    "strict": {
+      "contracts": 8,
+      "solved": 0,
+      "rate": 0,
+      "ok": 10,
+      "wrong": 54,
+      "hold": 448,
+      "correctPct": 1.953,
+      "errorPct": 10.547,
+      "holdPct": 87.5,
+      "answeredAccuracy": 15.625,
+      "calls": 32,
+      "ms": 236073.371
+    },
+    "revised": {
+      "contracts": 8,
+      "solved": 0,
+      "rate": 0,
+      "ok": 10,
+      "wrong": 182,
+      "hold": 320,
+      "correctPct": 1.953,
+      "errorPct": 35.547,
+      "holdPct": 62.5,
+      "answeredAccuracy": 5.208,
+      "calls": 32,
+      "ms": 236073.371
+    },
+    "review": {
+      "contracts": 8,
+      "solved": 1,
+      "rate": 12.5,
+      "ok": 74,
+      "wrong": 182,
+      "hold": 256,
+      "correctPct": 14.453,
+      "errorPct": 35.547,
+      "holdPct": 50,
+      "answeredAccuracy": 28.906,
+      "calls": 32,
+      "ms": 236073.371
+    },
+    "counter": {
+      "contracts": 8,
+      "solved": 1,
+      "rate": 12.5,
+      "ok": 74,
+      "wrong": 182,
+      "hold": 256,
+      "correctPct": 14.453,
+      "errorPct": 35.547,
+      "holdPct": 50,
+      "answeredAccuracy": 28.906,
+      "calls": 48,
+      "ms": 342640.217
+    },
+    "text": {
+      "contracts": 8,
+      "solved": 8,
+      "rate": 100,
+      "ok": 512,
+      "wrong": 0,
+      "hold": 0,
+      "correctPct": 100,
+      "errorPct": 0,
+      "holdPct": 0,
+      "answeredAccuracy": 100,
+      "calls": 0,
+      "ms": 0
+    }
+  },
+  "transitions": {
+    "first": {
+      "CC": 93,
+      "CW": 0,
+      "CH": 0,
+      "WC": 355,
+      "WW": 0,
+      "WH": 0,
+      "HC": 64,
+      "HW": 0,
+      "HH": 0
+    },
+    "retry": {
+      "CC": 129,
+      "CW": 0,
+      "CH": 0,
+      "WC": 383,
+      "WW": 0,
+      "WH": 0,
+      "HC": 0,
+      "HW": 0,
+      "HH": 0
+    },
+    "base": {
+      "CC": 73,
+      "CW": 0,
+      "CH": 0,
+      "WC": 183,
+      "WW": 0,
+      "WH": 0,
+      "HC": 256,
+      "HW": 0,
+      "HH": 0
+    },
+    "auto": {
+      "CC": 10,
+      "CW": 0,
+      "CH": 0,
+      "WC": 182,
+      "WW": 0,
+      "WH": 0,
+      "HC": 320,
+      "HW": 0,
+      "HH": 0
+    },
+    "strict": {
+      "CC": 10,
+      "CW": 0,
+      "CH": 0,
+      "WC": 54,
+      "WW": 0,
+      "WH": 0,
+      "HC": 448,
+      "HW": 0,
+      "HH": 0
+    },
+    "revised": {
+      "CC": 10,
+      "CW": 0,
+      "CH": 0,
+      "WC": 182,
+      "WW": 0,
+      "WH": 0,
+      "HC": 320,
+      "HW": 0,
+      "HH": 0
+    },
+    "review": {
+      "CC": 74,
+      "CW": 0,
+      "CH": 0,
+      "WC": 182,
+      "WW": 0,
+      "WH": 0,
+      "HC": 256,
+      "HW": 0,
+      "HH": 0
+    },
+    "counter": {
+      "CC": 74,
+      "CW": 0,
+      "CH": 0,
+      "WC": 182,
+      "WW": 0,
+      "WH": 0,
+      "HC": 256,
+      "HW": 0,
+      "HH": 0
+    }
+  },
+  "directMs": {
+    "sum": 70.357,
+    "min": 0.075,
+    "p50": 0.11,
+    "p95": 0.133,
+    "max": 7.211
+  }
+}
