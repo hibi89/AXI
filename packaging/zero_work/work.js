@@ -267,6 +267,8 @@ function createWork(data) {
       const [a,b,op,value,unit]=number(words,m);
       need(!consumed.some(([u,v])=>a<v&&b>u),"number");
       let name=anchor(q,names,a,b,numbers),k;
+      const left=names.filter(t=>t[1]<=a&&numbers.includes(t[2])&&/^\s*(?:[이가은는을를]|is)?\s*$/i.test(q.slice(t[1],a)));
+      if(left.length)name=left.at(-1);
       if(name&&name[0]>=b&&q.slice(b,name[0]).trim())name=null;
       if(consumed.length&&/^\s*(?:이고|이며|이면서|(?:이)?고|이면|면서|and|or|또는|거나|이거나|[,])?\s*$/i.test(q.slice(consumed.at(-1)[1],a))){
         k=facts.at(-1).field;name=null;

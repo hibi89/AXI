@@ -8,7 +8,7 @@ MAX_VALUE = 1_000_000_000
 UNITS = ("시간", "개월", "만원", "분", "초", "회", "일", "명", "원", "점", "개", "건", "장",
          "대", "권", "곳", "병", "매", "개입", "박", "주", "달", "년", "통", "잔", "박스",
          "kg", "g", "km", "cm", "mm", "m", "h", "L", "ml", "%")
-UNIT_RE = "|".join(sorted(UNITS, key=len, reverse=True))
+UNIT_RE = "|".join("초(?!과)" if u=="초" else u for u in sorted(UNITS, key=len, reverse=True))
 KEY = r"[A-Za-z가-힣][A-Za-z0-9_가-힣]{0,23}"
 VALUE = r"[a-zA-Z가-힣0-9_][가-힣A-Za-z0-9_ -]{0,47}"
 HEADER = re.compile(rf"({KEY})(?:\(({UNIT_RE})\))?")

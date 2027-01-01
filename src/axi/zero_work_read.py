@@ -54,7 +54,7 @@ FUNCTION_WORDS = """이 가 으로 의 고 은 는 을 를 에 와 과 면 한 �
 것 것들 이들 그중 중에서 중에 남은 남는 같은 아래 역시 자료 거래 기록 내역 항목 신청 신청자 건 장
 곳 경우 사람 수강생 팀 회원 고객 학생 이용자 참가자 지원자 명단 줄 행 대상자 대상 정보 데이터 파일
 목록 결과 전체 전부 모두 표 시트 명부 요청 자재 상품 물건 기기 장부 업무 확인 등록 제출 보고 현황
-일지 수 값 종류 개 대 분 명 인원 총 총수 단 이미 모든 대수 실제 최종 아닌 경우만 금액만 사례 업체 직원 지점 점포 주문 주문서 주어진 내 남아 정리 정리해 계산해 집계해주면 그럼 알아보자 더한 합한 목록으로 몇이나 진행된 수를 계산해봐 집계한 명씩 보고싶어 기사 숫자 해당만 아이디
+일지 수 값 종류 개 대 분 명 인원 총 총수 단 이미 모든 대수 실제 최종 원문 해당 아닌 경우만 금액만 사례 업체 직원 지점 점포 주문 주문서 주어진 내 남아 정리 정리해 계산해 집계해주면 그럼 알아보자 더한 합한 목록으로 몇이나 진행된 수를 계산해봐 집계한 명씩 보고싶어 기사 숫자 해당만 아이디
 좀 다 함께 한번 딱 그럼 그 저 우리 내 여기 이걸 보고 줘 알려줘 알려 줄래 주라 주세요 줘봐 봐줘
 보자 한번만 알고 싶어 합니다 부탁해 부탁합니다 필요해 구해줘 구해 구하면 찾아줘 찾아 계산해줘 계산하고 계산
 구하고 계산해서 세서 남겨서 골라서 골라 추려서 한해서 해 알려주면 얼마 얼마일까 얼마야 얼마인지 얼마인가
@@ -292,6 +292,12 @@ def extract(q, schema, rows):
         a,b,op,value,unit=read_number(words,m)
         need(not any(a<v and b>u for u,v in consumed),"number")
         named=anchor(q,names,a,b,allowed=numbers)
+        # A named subject before a threshold outranks a closer object
+        # ("지연이 2분을 넘는 비용 합계" is a condition on 지연).
+        left=[n for n in names if n[1]<=a and n[2] in numbers and
+              re.fullmatch(r"\s*(?:[이가은는을를]|is)?\s*",q[n[1]:a],re.I)]
+        if left:
+            named=left[-1]
         if named and named[0]>=b and q[b:named[0]].strip():
             named=None
         if consumed and re.fullmatch(r"\s*(?:이고|이며|이면서|(?:이)?고|이면|면서|and|or|또는|거나|이거나|[,])?\s*",
