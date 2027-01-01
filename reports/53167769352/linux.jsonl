@@ -1,0 +1,44 @@
+{"case":"package","os":"linux","dist":false,"zip":"b1a2cac4c0260eba724fb23a32d317d524487edd94989acc5b5f283e975bc4c6","html":"56e30c9693f12541591d2e9cfa5bd4791ccc8d9d3bdf4e917db5d6c6779db8fe","pyz":"1cef09ffda92a9a72835fa1295c2fbb6913b985850c7bdc94e9b4b2aa2859917","cli":14,"ui":{"widths":[320,390,768,1366],"offline":true,"networkRequests":0,"workExamples":14,"orderRestore":true,"orderReject":true,"orderAmbiguous":true,"orderConflict":true,"workSaved":4503,"workReject":true,"oldMode":true,"saved":5661,"reloaded":true,"alteredRejected":true,"retainedGood":true}}
+{"case":"file","name":"ZIP","size":180261,"sha":"b1a2cac4c0260eba724fb23a32d317d524487edd94989acc5b5f283e975bc4c6"}
+{"case":"file","name":"HTML","size":241485,"sha":"56e30c9693f12541591d2e9cfa5bd4791ccc8d9d3bdf4e917db5d6c6779db8fe"}
+{"case":"file","name":"SCREENORDER","size":249672,"sha":"45024251d9148c1cb6c613bdabf0222c4475b23f5577a54d4f082eaea4f9746d"}
+{"case":"file","name":"SCREEN390","size":190117,"sha":"c64ae8fb4a6e0fdbf841b1f94ccf4da5a202d936a7b9e4efe5a88f24e25695bc"}
+{"case":"file","name":"SCREEN1366","size":215522,"sha":"c7ff09baea1a17e4226d02f073de006b79c641267e100c8654227f25ec3eac4e"}
+{"case":"parity","os":"linux","solved":147,"hold":176,"bad":0,"examples":[],"total":323}
+{"case":"order_test","required":16,"guard":16,"wrong":0}
+{"case":"changed","name":"monitor","outcome":"HOLD","reason":["action",null,385,null]}
+{"case":"changed","name":"piano","outcome":"HOLD","reason":["action",null,385,null]}
+{"case":"changed","name":"roof","outcome":"HOLD","reason":["action",null,471,null]}
+{"case":"changed","name":"tape","outcome":"HOLD","reason":["action",null,385,null]}
+{"case":"changed","name":"locker","outcome":"HOLD","reason":["action",null,385,null]}
+{"case":"changed","name":"sketch","outcome":"HOLD","reason":["coverage","받은",533,"          받은 참가자   을      ."]}
+{"case":"changed","name":"parks","outcome":"HOLD","reason":["operation",null,380,null]}
+{"case":"changed","name":"violin","outcome":"HOLD","reason":["action",null,385,null]}
+{"case":"changed","name":"tools","outcome":"HOLD","reason":["action",null,385,null]}
+{"case":"syntax_regression","failed":{},"proof":{"good":3},"report":"53165253459","safety":{},"score":{"C":448},"solved":7}
+{"case":"syntax_regression","failed":{"parking":[["number",null,422,null],0,null,{"selected":[1,2,3,4,5,6,7,8,9,10,11,12,13],"value":11500}],"ribbons":[["operation",null,380,null],0,null,{"selected":[2,3,4,6,9,10,11,12],"value":1003}],"score":[["coverage",null,475,null],0,null,{"selected":[11,7,2],"value":["파도","보라","가을"]}],"totals":[["operation",null,380,null],0,null,{"selected":[1,2,5,10,12],"value":2853}]},"proof":{"good":20},"report":"53165022111","safety":{"H":768},"score":{"C":2048,"H":256},"solved":32}
+{"case":"parity","os":"linux","solved":276,"hold":188,"bad":0,"examples":[],"total":464}
+{"case":"work_tests","os":"linux","python":"3.11.18","tests":39,"failures":0,"errors":0,"skipped":0,"ms":1036.042}
+{"case":"syntax","i":45,"q":"등급이 금인 것과 등급이 은인 것 중 판매가 6 이상인 것은 몇 건?","got":null,"wanted":[1,2,4],"detail":[],"code":"miss"}
+{"case":"syntax","i":48,"q":"판매가 재고보다 2 이상 많으면 몇 건이야?","got":null,"wanted":[1,4],"detail":["coverage",345,null],"code":"miss"}
+{"case":"diagnostic","counts":{"ok":30,"held":18,"miss":2}}
+{"case":"trace","name":"unclear","detail":["coverage",345,null]}
+{"case":"trace","name":"relative","detail":["coverage",345,null]}
+{"case":"trace","name":"conversion","detail":["unit",345,null]}
+{"case":"trace","name":"missing","detail":["coverage",345,null]}
+{"case":"trace","name":"unknown","detail":["coverage",345,null]}
+{"case":"trace","name":"override","detail":["coverage",345,null]}
+{"case":"trace","name":"scope","detail":["logical",345,null]}
+{"case":"trace","name":"action","detail":["operation",345,null]}
+{"case":"trace","name":"badunit","detail":["unit",345,null]}
+{"case":"trace","name":"unsure","detail":["coverage",345,null]}
+{"case":"trace","name":"opaque","detail":["coverage",345,null]}
+{"case":"syntax_regression","failed":{},"proof":{"good":17},"report":"53161678638","safety":{"H":768},"score":{"C":2048},"solved":32}
+{"case":"syntax_regression","failed":{},"proof":{"good":13},"report":"53161901706","safety":{},"score":{"C":1216},"solved":19}
+{"case":"parity","os":"linux","solved":348,"hold":110,"bad":0,"examples":[],"total":458}
+{"case":"complete","os":"linux","invalid_answers":0,"unneeded_holds":0,"valid":38,"unsafe":41}
+{"case":"parity","os":"linux","solved":489,"hold":136,"bad":0,"examples":[],"total":625}
+{"case":"mutation","os":"linux","counts":{"correct":1766,"required_hold":34},"reasons":{},"sample":[]}
+{"case":"parity","os":"linux","solved":1766,"hold":34,"bad":0,"examples":[],"total":1800}
+{"bad":[],"case":"crosscheck","counts":{"correct":576,"required_hold":384}}
+{"case":"parity","os":"linux","solved":576,"hold":384,"bad":0,"examples":[],"total":960}
