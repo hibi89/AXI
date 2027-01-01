@@ -155,9 +155,14 @@ class Index:
         self.root=root
         self.allowed=frozenset(allowed)
         self.pool=pool
-        self.retain=mode in ("keepH","keepM","mru")
+        self.router=None
+        if isinstance(mode,tuple):
+            from speed_router import Router
+            self.router=Router(*mode)
+            mode="route"
+        self.retain=mode in ("keepH","keepM","mru","route")
         self.eviction=mode
-        mode={"keepH":"H","keepM":"M","mru":"base"}.get(mode,mode)
+        mode={"route":"base","keepH":"H","keepM":"M","mru":"base"}.get(mode,mode)
         self.full=mode=="full"
         self.paired=mode!="serial"
         self.sel=Selector("base" if self.full else "M" if mode=="serial" else mode)
@@ -194,6 +199,8 @@ class Index:
         text,pin=inspect_file(self.root,name)
         self.stats["read_ns"]+=clock()-start
         self.stats["bytes"]+=len(text.encode())
+        if self.router:
+            self.router.step(name)
         self.sel.step(name)
         forecast=self.sel.predict()
         entry=self.cache.pop(name,None)
@@ -223,7 +230,13 @@ class Index:
             raise ValueError("file changed during indexing")
         if not self.full:
             if len(self.cache)==4:
-                if self.eviction=="mru":
+                if self.router:
+                    victim=self.router.evict([*self.cache,name])
+                    if victim==name:
+                        self.stats["bypass"]+=1
+                        return value
+                    del self.cache[victim]
+                elif self.eviction=="mru":
                     self.cache.popitem(last=True)
                 elif self.retain and self.sel.p:
                     # Forecast only from previously observed keys. The new analysis

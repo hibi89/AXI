@@ -1,0 +1,56 @@
+"""Online eviction for four verified entries. Shadows contain names, never ASTs."""
+from collections import deque, Counter
+
+ARMS = ("base", "mru", "cycle", "freq")
+
+
+def victim(keys, arm, history):
+    if arm == "mru":
+        return keys[-2]
+    if arm == "cycle":
+        # Replay what followed the previous occurrence, not future input.
+        for lag in range(5, min(len(history), 25)):
+            if history[-lag-1] == history[-1]:
+                order = history[-lag:]
+                return max(keys, key=lambda k: order.index(k) if k in order else lag)
+    if arm == "freq":
+        return min(keys, key=history.count)
+    return keys[0]
+
+
+class Router:
+    def __init__(self, arms, window, margin):
+        self.arms = arms
+        self.history = []
+        self.shadow = {a: [] for a in arms}
+        self.credit = {a: deque(maxlen=window) for a in arms}
+        self.margin = margin
+        self.active = arms[0]
+        self.switches = 0
+        self.routes = Counter()
+
+    def step(self, key):
+        # Select before scoring this request. No data or cache transfer on a switch.
+        if len(self.arms)>1 and len(self.history)>=4:
+            scores = {a: sum(c) for a,c in self.credit.items()}
+            best = max(scores, key=scores.get)
+            if scores[best] > scores[self.active]+self.margin:
+                self.active = best
+                self.switches += 1
+        self.routes[self.active] += 1
+        self.history.append(key)
+        if len(self.history)>32:
+            self.history.pop(0)
+        if len(self.arms)>1:
+            for a, keys in self.shadow.items():
+                hit = key in keys
+                self.credit[a].append(int(hit))
+                if hit:
+                    keys.remove(key)
+                keys.append(key)
+                if len(keys)>4:
+                    keys.remove(victim(keys,a,self.history))
+        return self.active
+
+    def evict(self, keys):
+        return victim(keys,self.active,self.history)
