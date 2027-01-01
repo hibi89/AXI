@@ -1,0 +1,59 @@
+{
+  "id": 53123644627,
+  "sha": "7ebcde7c2245d8902001a99025f7b8aa9e8ecf50",
+  "job": 164504322920,
+  "parcel": {
+    "verified": 8,
+    "action": "resolve",
+    "checked": 40,
+    "ok": 32,
+    "wrong": 0,
+    "hold": 0,
+    "elapsed": 320.325
+  },
+  "billing": {
+    "verified": 8,
+    "action": "resolve",
+    "checked": 40,
+    "ok": 32,
+    "wrong": 0,
+    "hold": 0,
+    "elapsed": 311.263
+  },
+  "packing": {
+    "verified": 8,
+    "action": "resolve",
+    "checked": 40,
+    "ok": 32,
+    "wrong": 0,
+    "hold": 0,
+    "elapsed": 320.693
+  },
+  "stock": {
+    "verified": 8,
+    "action": "resolve",
+    "checked": 40,
+    "ok": 32,
+    "wrong": 0,
+    "hold": 0,
+    "elapsed": 311.698
+  },
+  "names": {
+    "verified": 8,
+    "action": "resolve",
+    "checked": 40,
+    "ok": 32,
+    "wrong": 0,
+    "hold": 0,
+    "elapsed": 364.076
+  },
+  "typography": {
+    "verified": 8,
+    "action": "resolve",
+    "checked": 40,
+    "ok": 32,
+    "wrong": 0,
+    "hold": 0,
+    "elapsed": 287.535
+  }
+}

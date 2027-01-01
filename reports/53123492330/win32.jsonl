@@ -1,0 +1,14 @@
+{"case":"controls","operator":true,"trim":true,"unsafe_rejected":true}
+{"action":"synthesize","case":"local","expression":"725386d49a1d08a400533a56320112f2a58eabadeecf7ba499762551a16e1f5f","heldout":"e78500ba7cea8b2b0761689c3ecbce2605ef372e3620eb638cf0f544429f1a79","initial":"syntax_or_operator","name":"parcel","prior":"no_candidate","tested":69,"verified":8}
+{"arm":"local","case":"test","hold":0,"ms":2784.58,"name":"parcel","ok":30,"wrong":2}
+{"action":"synthesize","case":"local","expression":"4d4550cae326971c42f2712627d35119242cd5239dabd0982302aceb1de89b38","heldout":"a0d08bcf41d5c8073c35c5b484c6a9b62215ee5b06e0dd04bfa7e4547999f1c1","initial":"syntax_or_operator","name":"billing","prior":"no_candidate","tested":144,"verified":8}
+{"arm":"local","case":"test","hold":0,"ms":2920.375,"name":"billing","ok":32,"wrong":0}
+{"action":"synthesize","case":"local","expression":"06be3987f018ab9ac5ed2e176c0d42c5b2b68ffb4b0e4824ee2c46f61a5cb2cf","heldout":"b4982b850754de7e1bdc609123703baf654a2ed55c6e2dfbc474f0d555fab185","initial":"syntax_or_operator","name":"packing","prior":"no_candidate","tested":4,"verified":8}
+{"arm":"local","case":"test","hold":0,"ms":3040.14,"name":"packing","ok":32,"wrong":0}
+{"action":"synthesize","case":"local","expression":"5df9768a1bdf94dfa41b5367e637058d2a49216883ae9d30f1ae451802cbecc6","heldout":"0ed9b1d7cd3041fed405db5dfc7c001c0bb4808d76557ef8cc528391c1d35ba8","initial":"syntax_or_operator","name":"stock","prior":"no_candidate","tested":104,"verified":8}
+{"arm":"local","case":"test","hold":0,"ms":3111.92,"name":"stock","ok":32,"wrong":0}
+{"action":"synthesize","case":"local","expression":"d82c819cf9017599e6dcc06650c9d56c07b4730105a1bde355ee52383807b978","heldout":"b172b031456b95265f98030130d3ca0064ff8a19217fb0ae0d4a3624b2481559","initial":"syntax_or_operator","name":"names","prior":"wrong_value","tested":31,"verified":8}
+{"arm":"local","case":"test","hold":0,"ms":2980.385,"name":"names","ok":32,"wrong":0}
+{"action":"synthesize","case":"local","expression":"964df1a93a55f14116a3b56913241ba7e175b879bf2cde815097016e08e654dd","heldout":"d97b0eb073557c40d4a4eb9ebbbcab04f43bb8b8464ad9dc074f560896771766","initial":"syntax_or_operator","name":"typography","prior":"no_candidate","tested":2605,"verified":8}
+{"arm":"local","case":"test","hold":0,"ms":3008.253,"name":"typography","ok":32,"wrong":0}
+{"case":"complete","model_calls":0,"os":"win32","tests":192}
