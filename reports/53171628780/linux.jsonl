@@ -1,0 +1,6 @@
+{"case":"work_tests","os":"linux","python":"3.11.18","tests":47,"failures":0,"errors":0,"skipped":0,"ms":2192.981}
+{"case":"order_active","cases":28,"counts":{"proof":16,"solved":40},"variants":2}
+{"branch_tests":178,"case":"question_tests","problems":90}
+{"case":"parity","os":"linux","solved":87,"hold":286,"bad":0,"examples":[],"total":373}
+{"case":"match_test","counts":{"impossible":39,"multiple":54,"steps":417,"unique":47},"generated":140}
+{"case":"parity","os":"linux","solved":89,"hold":207,"bad":0,"examples":[],"total":296}

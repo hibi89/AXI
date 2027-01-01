@@ -1,0 +1,101 @@
+{"case":"prose","examples":[],"unexpected":0,"unique":[]}
+{"case":"parity","os":"linux","solved":15,"hold":624,"bad":0,"examples":[],"total":639}
+{"case":"package","os":"linux","dist":false,"zip":"9595acf28d7ac76bc10e856d89855121248973e2c2814ae0e75ae4ebdd5bf879","html":"6ed1b0157427edbc1d88ec692406cd80e3612143167d10938f110ce108e11422","pyz":"8a2f5281aeaaf49162205a98444c056ab2ef73eb46a8fe5e87dfae2b6b800300","cli":14,"ui":{"widths":[320,390,768,1366],"offline":true,"networkRequests":0,"workExamples":14,"orderRestore":true,"orderReject":true,"orderAmbiguous":true,"orderConflict":true,"clarifyUndo":true,"workSaved":4503,"workReject":true,"oldMode":true,"saved":5661,"reloaded":true,"alteredRejected":true,"retainedGood":true}}
+{"case":"order_active","cases":28,"counts":{"proof":16,"solved":40},"variants":2}
+{"branch_tests":178,"case":"question_tests","problems":90}
+{"case":"parity","os":"linux","solved":87,"hold":286,"bad":0,"examples":[],"total":373}
+{"case":"diagnostic","info":["coverage","고려해서",["extract",350,null,null],["_extract",544,"  가       이고,  이   인 기록은   한 경우를 고려해서, 전체   를 알려줘.",null],["check_words",144,null,"고려해서"]],"name":"kite","outcome":"hold","question":"업무 메모에 따르면, 높이(m)가 63m 초과이고, 줄이 끊김인 기록은 제외한 경우를 고려해서, 전체 건수를 확인해 주시겠어요?"}
+{"case":"changed","name":"kite","outcome":"HOLD","reason":["coverage","고려해서",["extract",350,null,null],["_extract",544,"  가       이고,  이   인 기록은   한 경우를 고려해서, 전체   를 알려줘.",null],["check_words",144,null,"고려해서"]]}
+{"case":"diagnostic","info":["action",null,["extract",350,null,null],["_extract",482,null,null]],"name":"seats","outcome":"hold","question":"예약은 정상입니다. 사용 시간이 45분 미만이므로 이용료는 합산하여 계산해야 합니다."}
+{"case":"changed","name":"seats","outcome":"HOLD","reason":["action",null,["extract",350,null,null],["_extract",482,null,null]]}
+{"case":"diagnostic","info":null,"name":"crew","outcome":"answer","question":"업무 메모에 따르면, 승선이 6회 이상이거나 직책이 조장인 사람의 이름을 확인해 주시겠어요?"}
+{"case":"diagnostic","info":null,"name":"archives","outcome":"answer","question":"기록관 정리 업무에 대해, 메모에서 '유형', '소장', '쪽수' 열을 기준으로 도판 또는 서신이면서 대출중이 아닌 메모의 쪽수 전체 합계를 확인해 주시겠어요?"}
+{"case":"misread","guide":{"action":"최댓값","definitions":[],"facts":[],"mode":"max","plan":{"by":"재료","op":"group","source":"재료별"},"reworded":"재료별 무게의 최댓값을 알려줘.","target":"무게"},"name":"pots","probe":{"kind":"aggregation","predicted":2,"required":{"찰흙":2},"rows":[{"무게":2,"재료":"찰흙"}]},"scope":"changed_meaning","witness":{"kind":"aggregation","reference":2,"valid":false}}
+{"case":"diagnostic","info":null,"name":"pots","outcome":"answer","question":"분야 분갈이 관련 메모에서 재료별 무게(g)의 최댓값을 알려주시면 도와드릴 수 있습니다."}
+{"case":"changed","name":"pots","outcome":"ANSWER","reason":null}
+{"case":"diagnostic","info":null,"name":"socks","outcome":"answer","question":"잔여가 기준보다 작은 품목만 세어 주시겠어요?"}
+{"case":"diagnostic","info":null,"name":"cables","outcome":"answer","question":"용도가 음향인 기록의 길이 합계를 확인해 주시겠어요?"}
+{"case":"diagnostic","info":["action",null,["extract",350,null,null],["_extract",396,null,null],["modes",251,null,null]],"name":"buoys","outcome":"hold","question":"업무 메모를 보고 동료에게 문의할 수 있는 자연스러운 문장은 다음과 같습니다: '교체 상태의 메모에서 지점의 수를 확인해 주시겠어요?'"}
+{"case":"changed","name":"buoys","outcome":"HOLD","reason":["action",null,["extract",350,null,null],["_extract",396,null,null],["modes",251,null,null]]}
+{"case":"diagnostic","info":null,"name":"shelter","outcome":"answer","question":"다음 메모에서 반납이 당일이면서 점검이 완료된 장비의 수를 확인해 주시겠어요?"}
+{"case":"diagnostic","info":null,"name":"rinks","outcome":"answer","question":"분야 빙상 연습에서 회전이 19회 이상 25회 이하인 사람들의 이름을 알려주세요."}
+{"case":"diagnostic","info":["action",null,["extract",350,null,null],["_extract",482,null,null]],"name":"hanger","outcome":"hold","question":"나무 재질이 아닌 옷걸이 납품의 수량(개)과 폭(cm)을 기준으로 하여, 모든 항목의 수량(개) 합계를 알려주시겠어요?"}
+{"case":"changed","name":"hanger","outcome":"HOLD","reason":["action",null,["extract",350,null,null],["_extract",482,null,null]]}
+{"case":"diagnostic","info":null,"name":"hops","outcome":"answer","question":"수분이 가장 낮은 값을 확인해 주시겠어요?"}
+{"case":"diagnostic","info":null,"name":"tunes","outcome":"answer","question":"파트별로 연습 시간의 합계를 확인해 주시겠어요?"}
+{"case":"diagnostic","info":null,"name":"badges","outcome":"answer","question":"메모 전 구간의 소요 중앙값을 알려주시겠어요?"}
+{"case":"diagnostic","info":null,"name":"passes","outcome":"answer","question":"분야 공방 체험 메모에서 과정이 초급인 경우 재료비를 원래 금액의 두 배로 변경하고, 다른 과정은 원래대로 유지한 상태에서 재료비 총합을 계산해 주실 수 있나요?"}
+{"case":"diagnostic","info":["field",null,["extract",349,null,null],["prepare",42,null,null]],"name":"cabins","outcome":"hold","question":"분야별 산장 통계에서 구역마다 체류(일)의 최댓값을 확인해 주시겠어요?"}
+{"case":"syntax_regression","failed":{"cabins":[["field",null,["extract",349,null,null],["prepare",42,null,null]],0,null,{"selected":[1,2,3,4,5,6,7,8,9,10,11,12,13],"value":{"계곡":8,"능선":10,"숲":12}}]},"proof":{"changed_bad":1,"good":5},"report":"53168593768","safety":{},"score":{"C":640,"H":64},"solved":10}
+{"case":"diagnostic","info":null,"name":"clay","outcome":"answer","question":"안녕하세요. 도자기 수업 자료예요. 굽기가 완료이고 두께가 4mm 이하인 작품은 몇 점인지 알려 주세요."}
+{"case":"diagnostic","info":null,"name":"deck","outcome":"answer","question":"이번엔 야외무대 정리해 보자. 좌석이 80석을 넘거나 지붕이 개방인 무대의 관리비가 다 합쳐서 얼마야?"}
+{"case":"diagnostic","info":["coverage","조명을",["extract",350,null,null],["_extract",544,"조명을 갈아야 해.   이        인 것만 모아서      를 알려줘.   는   .",null],["check_words",144,null,"조명을"]],"name":"relight","outcome":"hold","question":"조명을 갈아야 해. 점등이 12시간 이상인 것만 모아서 전력 합계를 알려줘. 예비는 빼고."}
+{"case":"diagnostic","info":["coverage","양털",["extract",350,null,null],["_extract",544,"양털   가         것 중에서  이   인 것만    인가요?",null],["check_words",144,null,"양털"]],"name":"wool","outcome":"hold","question":"양털 무게(g)가 510을 넘는 것부터 볼게요. 색이 흰색인 것만 몇 건인가요?"}
+{"case":"diagnostic","info":null,"name":"relaytime","outcome":"answer","question":"급수대 메모에서 기록이 40초 미만인 사람은 누구야? 단, 실격은 제외해."}
+{"case":"diagnostic","info":null,"name":"tents","outcome":"answer","question":"여기서는 비바람을 풍속이 9 이상인 경우라고 부를게. 비바람 중에서 설치가 정상인 항목은 몇 건이야?"}
+{"case":"diagnostic","info":null,"name":"film","outcome":"answer","question":"구분이 단편이거나 장소가 소극장인 경우 대관료를 합산해 줘. 취소는 제외해 줘."}
+{"case":"diagnostic","info":null,"name":"cook","outcome":"answer","question":"발효실 메모야. 실제가 설정보다 높으면 확인해야 해. 확인해야 하는 건이 전부 몇 건인가?"}
+{"case":"diagnostic","info":null,"name":"jackets","outcome":"answer","question":"같은 내역은 하나로 쳐. 수선이 완료인 기록에서 서로 다른 품번이 몇 개야?"}
+{"case":"diagnostic","info":null,"name":"valves","outcome":"answer","question":"전체 기록을 통틀어 압력의 최솟값이 궁금해."}
+{"case":"diagnostic","info":null,"name":"bike","outcome":"answer","question":"일반권은 빼고, 주행이 2km 이상 8km 미만인 사람의 이름 목록을 보여줄래?"}
+{"case":"diagnostic","info":null,"name":"parcel","outcome":"answer","question":"작업 중인 메모입니다. 분류가 소포인 행의 비용(원)을 모두 더해 주세요."}
+{"case":"diagnostic","info":null,"name":"stage","outcome":"answer","question":"스태프 명단을 볼게. 경력이 6개월 이상이거나 심사가 면제면 누구야?"}
+{"case":"diagnostic","info":null,"name":"rental","outcome":"answer","question":"좌석이 지정이고 시간이 3시간 이상인 내역 중에서 취소는 빼고 몇 건인지 확인해줄래?"}
+{"case":"diagnostic","info":null,"name":"circuit","outcome":"answer","question":"상태가 고장인 건들 중 가장 긴 지연은 몇 분이야?"}
+{"case":"diagnostic","info":["coverage","잡을",["extract",350,null,null],["_extract",544,"   신청 건만 잡을 거야.   가   이고           인 항목은    이지?",null],["check_words",144,null,"잡을"]],"name":"vouchers","outcome":"hold","question":"신규 신청 건만 잡을 거야. 상태가 신규이고 신청액이 상한 이하인 항목은 몇 건이지?"}
+{"case":"diagnostic","info":null,"name":"gauges","outcome":"answer","question":"선박 대기 자료야. 부두별로 대기의 중앙값을 구해 줘."}
+{"case":"diagnostic","info":null,"name":"brochures","outcome":"answer","question":"인쇄소별로 폐기량이 가장 작은 한 건씩은 빼고 전부 합친 폐기량을 알고 싶어. 동점이면 앞 행부터 빼."}
+{"case":"diagnostic","info":null,"name":"rewards","outcome":"answer","question":"배달이 야간이면 사례비를 3배로 적용하고 나머지는 그대로 해서 사례비 합계를 알려줘."}
+{"case":"diagnostic","info":null,"name":"cycles","outcome":"answer","question":"유형별 비용 합계를 알려 줘. 상태가 폐기인 건은 빼고."}
+{"case":"diagnostic","info":["operation",null,["extract",350,null,null],["_extract",390,null,null]],"name":"strain","outcome":"hold","question":"한도를 넘은 행마다 실제와 한도의 차이만큼 모자라. 모자란 수량의 총합을 구해 줘."}
+{"case":"diagnostic","info":["field",null,["extract",349,null,null],["prepare",42,null,null]],"name":"fuel","outcome":"hold","question":"주행마다 기본 5km까지 무료고 이후 3km 단위로 200원씩 더 받는데 3km가 안 돼도 한 번이야. 요금 총액을 구해 줘."}
+{"case":"diagnostic","info":["action",null,["extract",350,null,null],["_extract",482,null,null]],"name":"boxes","outcome":"hold","question":"상태가 확정인 행마다 상자수와 상자당 가격을 곱한 뒤 전부 합쳐 대금으로 알려 줘."}
+{"case":"diagnostic","info":["coverage",null,["extract",350,null,null],["_extract",486,null,null]],"name":"quiet","outcome":"hold","question":"소음이 제일 낮은 두 지점의 이름을 작은 값부터 알려줘. 같으면 먼저 적은 행을 우선해."}
+{"case":"diagnostic","info":["action",null,["extract",350,null,null],["_extract",396,null,null],["modes",251,null,null]],"name":"faint","outcome":"hold","question":"시간이 길었던 날에 전력은 얼마였어?"}
+{"case":"diagnostic","info":["coverage",null,["extract",350,null,null],["_extract",486,null,null]],"name":"none","outcome":"hold","question":"장소가 매표소인 건만 대관료를 합쳐 줘."}
+{"case":"diagnostic","info":["unit",null,["extract",350,null,null],["_extract",454,null,null]],"name":"unit","outcome":"hold","question":"기록이 40원이면 누구야?"}
+{"case":"diagnostic","info":["action",null,["extract",350,null,null],["_extract",396,null,null],["modes",251,null,null]],"name":"write","outcome":"hold","question":"상태가 고장인 항목은 수리로 고치고 최대 지연을 알려 줘."}
+{"case":"diagnostic","info":["logical",null,["extract",350,null,null],["_extract",537,null,null],["narrowed_scopes",327,null,null]],"name":"overlap","outcome":"hold","question":"굽기가 완료이거나 두께가 4mm 이하이고 형태가 사발인 건수"}
+{"case":"diagnostic","info":["contradiction",null,["compile_rules",294,null,null]],"name":"both","outcome":"hold","question":"경력이 10개월 이상이고 4개월 미만인 사람은 누구야?"}
+{"case":"diagnostic","info":["coverage","북부인",["extract",350,null,null],["_extract",544,"지역이 북부인 건의      를 알려 줘.",null],["check_words",144,null,"북부인"]],"name":"missing","outcome":"hold","question":"지역이 북부인 건의 비용 합계를 알려 줘."}
+{"case":"diagnostic","info":["operation",null,["extract",350,null,null],["_extract",390,null,null]],"name":"precedent","outcome":"hold","question":"지난번 신청보다 신청액이 줄어든 건 몇 건이야?"}
+{"case":"syntax_regression","failed":{"boxes":[["action",null,["extract",350,null,null],["_extract",482,null,null]],0,null,{"selected":[1,3,5,6,7,8,9,11,13],"value":35724}],"fuel":[["field",null,["extract",349,null,null],["prepare",42,null,null]],0,null,{"selected":[1,2,3,4,5,6,7,8,9,10,11,12,13],"value":7200}],"quiet":[["coverage",null,["extract",350,null,null],["_extract",486,null,null]],0,null,{"selected":[12,4],"value":["가온","소은"]}],"relight":[["coverage","조명을",["extract",350,null,null],["_extract",544,"조명을 갈아야 해.   이        인 것만 모아서      를 알려줘.   는   .",null],["check_words",144,null,"조명을"]],0,null,{"selected":[6],"value":22}],"strain":[["operation",null,["extract",350,null,null],["_extract",390,null,null]],0,null,{"selected":[1,7,9,10,11],"value":84}],"vouchers":[["coverage","잡을",["extract",350,null,null],["_extract",544,"   신청 건만 잡을 거야.   가   이고           인 항목은    이지?",null],["check_words",144,null,"잡을"]],0,null,{"selected":[5,8,11],"value":3}],"wool":[["coverage","양털",["extract",350,null,null],["_extract",544,"양털   가         것 중에서  이   인 것만    인가요?",null],["check_words",144,null,"양털"]],0,null,{"selected":[11,13],"value":2}]},"proof":{"good":8},"report":"53168552662","safety":{"H":512},"score":{"C":1088,"H":448},"solved":17}
+{"case":"parity","os":"linux","solved":210,"hold":158,"bad":0,"examples":[],"total":368}
+{"case":"parity","os":"linux","solved":147,"hold":176,"bad":0,"examples":[],"total":323}
+{"case":"order_test","required":16,"guard":16,"wrong":0}
+{"case":"changed","name":"monitor","outcome":"HOLD","reason":["action",null,396,null]}
+{"case":"changed","name":"piano","outcome":"HOLD","reason":["action",null,396,null]}
+{"case":"changed","name":"roof","outcome":"HOLD","reason":["action",null,482,null]}
+{"case":"changed","name":"tape","outcome":"HOLD","reason":["action",null,396,null]}
+{"case":"changed","name":"locker","outcome":"HOLD","reason":["coverage",null,391,null]}
+{"case":"changed","name":"sketch","outcome":"HOLD","reason":["coverage","받은",544,"          받은 참가자   을      ."]}
+{"case":"changed","name":"parks","outcome":"HOLD","reason":["operation",null,390,null]}
+{"case":"changed","name":"violin","outcome":"HOLD","reason":["action",null,396,null]}
+{"case":"changed","name":"tools","outcome":"HOLD","reason":["action",null,396,null]}
+{"case":"syntax_regression","failed":{},"proof":{"good":3},"report":"53165253459","safety":{},"score":{"C":448},"solved":7}
+{"case":"syntax_regression","failed":{"parking":[["number",null,433,null],0,null,{"selected":[1,2,3,4,5,6,7,8,9,10,11,12,13],"value":11500}],"ribbons":[["operation",null,390,null],0,null,{"selected":[2,3,4,6,9,10,11,12],"value":1003}],"score":[["coverage",null,486,null],0,null,{"selected":[11,7,2],"value":["파도","보라","가을"]}],"totals":[["operation",null,390,null],0,null,{"selected":[1,2,5,10,12],"value":2853}]},"proof":{"good":20},"report":"53165022111","safety":{"H":768},"score":{"C":2048,"H":256},"solved":32}
+{"case":"parity","os":"linux","solved":276,"hold":188,"bad":0,"examples":[],"total":464}
+{"case":"work_tests","os":"linux","python":"3.11.18","tests":42,"failures":0,"errors":0,"skipped":0,"ms":1656.959}
+{"case":"syntax","i":45,"q":"등급이 금인 것과 등급이 은인 것 중 판매가 6 이상인 것은 몇 건?","got":null,"wanted":[1,2,4],"detail":[],"code":"miss"}
+{"case":"syntax","i":48,"q":"판매가 재고보다 2 이상 많으면 몇 건이야?","got":null,"wanted":[1,4],"detail":["coverage",350,null],"code":"miss"}
+{"case":"diagnostic","counts":{"ok":30,"held":18,"miss":2}}
+{"case":"trace","name":"unclear","detail":["coverage",350,null]}
+{"case":"trace","name":"relative","detail":["coverage",350,null]}
+{"case":"trace","name":"conversion","detail":["unit",350,null]}
+{"case":"trace","name":"missing","detail":["coverage",350,null]}
+{"case":"trace","name":"unknown","detail":["coverage",350,null]}
+{"case":"trace","name":"override","detail":["coverage",350,null]}
+{"case":"trace","name":"scope","detail":["logical",350,null]}
+{"case":"trace","name":"action","detail":["operation",350,null]}
+{"case":"trace","name":"badunit","detail":["unit",350,null]}
+{"case":"trace","name":"unsure","detail":["coverage",350,null]}
+{"case":"trace","name":"opaque","detail":["coverage",350,null]}
+{"case":"syntax_regression","failed":{},"proof":{"good":17},"report":"53161678638","safety":{"H":768},"score":{"C":2048},"solved":32}
+{"case":"syntax_regression","failed":{},"proof":{"good":13},"report":"53161901706","safety":{},"score":{"C":1216},"solved":19}
+{"case":"parity","os":"linux","solved":348,"hold":110,"bad":0,"examples":[],"total":458}
+{"case":"complete","os":"linux","invalid_answers":0,"unneeded_holds":0,"valid":38,"unsafe":41}
+{"case":"parity","os":"linux","solved":489,"hold":136,"bad":0,"examples":[],"total":625}
+{"case":"mutation","os":"linux","counts":{"correct":1766,"required_hold":34},"reasons":{},"sample":[]}
+{"case":"parity","os":"linux","solved":1766,"hold":34,"bad":0,"examples":[],"total":1800}
+{"bad":[],"case":"crosscheck","counts":{"correct":576,"required_hold":384}}
+{"case":"parity","os":"linux","solved":576,"hold":384,"bad":0,"examples":[],"total":960}
