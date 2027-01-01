@@ -58,6 +58,10 @@ class Workspace:
         return decode_memory(m["data"],m["sha"])
 
     def enqueue(self,kind,q,*,path="",data="",tests="",memory=None,model=""):
+        if kind=="auto":
+            from .desk_route import route
+            kind=route(q,path,tests,model)
+            if kind not in ("draft","work"):model=""
         require(kind in TYPES and 0<len(q.strip())<=2400 and len(tests)<=6000,"요청을 확인하세요.")
         require(not (path and data),"파일과 직접 입력 중 하나만 사용하세요.")
         require(not tests.strip() or kind=="repair","검사 예시는 Python 수정에서만 사용합니다.")
@@ -94,8 +98,17 @@ class Workspace:
         from .desk_kit import launch,MODEL
         j=self.get(i)
         if j["model"]==MODEL and adapter is None:
-            with launch(self.root.parent/"models",notify) as managed:
-                return self._run(i,managed)
+            try:
+                with launch(self.root.parent/"models",notify) as managed:
+                    return self._run(i,managed)
+            except (OSError,ValueError,ModelError) as error:
+                if self.get(i)["status"]!="READY":raise
+                if j["kind"]=="work":
+                    class Unavailable:
+                        history=[]
+                        def generate(self,q):raise ModelError("offline")
+                    return self._run(i,Unavailable())
+                raise ValueError("모델을 열지 못해 대기열에 남겼습니다. 4B 모델 준비를 다시 확인하세요. "+str(error)[:120]) from error
         return self._run(i,adapter)
 
     def _run(self,i,adapter=None):

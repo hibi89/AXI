@@ -21,7 +21,7 @@ def check(root):
         messagebox.askyesno=lambda *args,**kwargs:True
         ui.new()
         tested={}
-        for kind in TYPES[:-1]:
+        for kind in ('auto','work','settle','repair','edit'):
             ui.mode.current(TYPES.index(kind))
             ui.switch()
             ui.sample()
@@ -42,7 +42,10 @@ def check(root):
                 if store.get(i)["status"]!="APPLIED":raise RuntimeError("write")
                 ui.undo.invoke()
                 if store.get(i)["status"]!="RESTORED":raise RuntimeError("restore")
-            if kind=="settle":ui.save.invoke()
+            if kind=="settle":
+                ui.save.invoke()
+                ui.take.invoke()
+                if "250" not in val(ui.data):raise RuntimeError("broken handoff")
             if kind=="repair":layout=[root.winfo_width(),root.winfo_height(),ui.submit.winfo_rooty()-root.winfo_rooty()+ui.submit.winfo_height()]
         if not ui.models:raise RuntimeError("missing experience")
         ui.new()

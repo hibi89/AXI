@@ -7,17 +7,19 @@ from tkinter.scrolledtext import ScrolledText
 from .desk_kit import prepare,present,MODEL
 from .desk_store import Workspace,read,unpack,EDITION,TYPES
 
-NAMES=dict(zip(TYPES,("업무 검산","중복 정산","Python 수정","문서 교체","로컬 초안")))
+NAMES=dict(zip(TYPES,("업무 검산","중복 정산","Python 수정","문서 교체","로컬 초안","자동 선택")))
 STATES={"READY":"대기","HOLD":"보류","DRAFT":"초안","SOLVED":"검산 완료","APPLIED":"사본 저장",
         "WRITING":"저장 확인","RESTORING":"복구 확인","REVIEW":"수동 확인","RESTORED":"복구 완료"}
 SAMPLES={
+ "auto":("이용권이 있으면 입장이 가능하다. 입장이 불가능하다. 이용권이 있나요?","",""),
  "work":("응답이 긴급이거나 지연이 15분을 넘는 건 몇 건일까? 단, 이미 종료된 건 제외해.",
          "응답,지연,상태\n긴급,2분,접수\n보통,15분,접수\n보통,16분,접수\n긴급,42분,종료",""),
  "settle":("거래처별로 전표 번호를 따로 세 줘","거래처,전표,금액\n바다,A,100\n바다,A,100\n산,A,100\n산,B,50",""),
  "repair":("예시대로 고쳐 줘","def eligible(score):\n    return score > 80\n","79 → 거짓\n80 → 참\n81 → 참"),
  "edit":("“금요일”을 “목요일”로 바꿔 줘","회의 일정\n다음 회의는 금요일 오전입니다.\n",""),
  "draft":("회의 내용을 두 문장으로 요약해 줘.","책자 인쇄는 수요일에 마치고 금요일에 전시합니다.","")}
-TIPS={"work":"표·메모를 붙이거나 자료 없이 규칙, 작업 순서, 일대일 배정을 질문하세요.",
+TIPS={"auto":"무엇을 맡길지 적어 주세요. 규칙과 자료를 먼저 확인하고 문안이나 요약은 선택한 모델로 처리합니다.",
+      "work":"표·메모를 붙이거나 자료 없이 규칙, 작업 순서, 일대일 배정을 질문하세요.",
       "settle":"거래처,전표,금액 세 열의 CSV·TSV 또는 JSON 배열. 같은 전표의 금액이 다르면 보류합니다.",
       "repair":"정수 비교 또는 두 수의 합·차·곱을 반환하는 함수를 검사합니다. 파일 자체는 실행하지 않습니다.",
       "edit":"문서에서 한 번만 나오는 문장을 큰따옴표로 감싸 요청하세요. TXT, MD, RST만 지원합니다.",
@@ -138,7 +140,8 @@ class Desk:
         self.export=self.button(line,"보고서 저장",self.report)
         self.load=self.button(line,"입력 불러오기",self.reopen)
         for btn in (self.copy,self.export,self.load):btn.pack(side="left",fill="x",expand=True,padx=2)
-        self.label(right,"표시된 작업 번호에만 적용됩니다.",9,MUTE).pack(anchor="w")
+        self.take=self.button(right,"결과를 다음 업무의 자료로",self.next_job)
+        self.take.pack(fill="x",pady=2)
         self.store.resume()
         self.refresh()
         self.new()
@@ -167,8 +170,8 @@ class Desk:
         self.caseframe.pack_forget()
         if self.kind()=="repair":self.caseframe.pack(fill="x",before=self.options)
         self.tip.configure(text=TIPS[self.kind()])
-        if self.kind() not in ("work","draft"):self.model.set("")
-        if self.kind()=="draft" and not self.model.get() and present(self.store.root.parent/"models"):
+        if self.kind() not in ("work","draft","auto"):self.model.set("")
+        if self.kind() in ("draft","auto") and not self.model.get() and present(self.store.root.parent/"models"):
             self.model.set(MODEL)
         self.memory.current(0)
     def unlink(self):
@@ -176,7 +179,7 @@ class Desk:
         put(self.data,"")
         self.file_hint.configure(text="직접 입력 또는 UTF-8 파일")
     def new(self):
-        self.mode.current(0)
+        self.mode.current(TYPES.index("auto"))
         self.unlink()
         put(self.q,"")
         put(self.tests,"")
@@ -306,7 +309,7 @@ class Desk:
                 elif state=="progress":self.progress.configure(text=i)
                 elif state=="error":messagebox.showerror("처리 중단",i)
                 elif state=="prepared":
-                    if self.kind() in ("draft","work"):self.model.set(MODEL)
+                    if self.kind() in ("draft","work","auto"):self.model.set(MODEL)
                     messagebox.showinfo("준비 완료","모델 지문을 확인했습니다. 업무 검산 또는 로컬 초안에서 Qwen3-4B · AXI를 선택하세요.")
                 else:
                     self.kit.configure(state="normal")
@@ -321,6 +324,7 @@ class Desk:
         positions=self.list.curselection()
         if positions:self.display(self.rows[positions[0]]["id"])
     def actions(self,j,r):
+        self.take.configure(state="normal" if r and r["status"] in ("SOLVED","DRAFT") else "disabled")
         flags=[j and j["status"]=="SOLVED" and r and r["after"] is not None,
                j and j["status"]=="APPLIED",j and j["status"] in ("APPLIED","SOLVED") and r and r["rule"],r,r,j]
         for btn,flag in zip((self.apply,self.undo,self.save,self.copy,self.export,self.load),flags):
@@ -356,6 +360,17 @@ class Desk:
             n=self.store.approve(i)
             self.refresh()
             self.progress.configure(text=f"경험 #{n} 저장 완료   ·   승인 경험 목록에서 선택하세요.")
+    def next_job(self):
+        r=self.store.result(self.selected)
+        if r["after"] is not None:text=r["after"]
+        elif r["status"]=="DRAFT":text=r["summary"].partition("\n\n")[2]
+        else:text=r["summary"]
+        origin=self.selected
+        self.new()
+        self.mode.current(TYPES.index("draft" if r["after"] is None else r["task"]))
+        self.switch()
+        put(self.data,text)
+        self.file_hint.configure(text=f"#{origin} 결과 사본 · 필요하면 직접 수정하세요.")
     def clip(self):
         self.root.clipboard_clear()
         self.root.clipboard_append(val(self.out))

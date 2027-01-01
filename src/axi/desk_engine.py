@@ -4,19 +4,15 @@ import hashlib
 import http.client
 import io
 import json
-import os
 from pathlib import Path
 import re
-import sqlite3
-import time
-import uuid
 from . import node,zero_work
 from .desk_repair import repair,edit_text,difference
 from .task import canonical,digest,parse,require
 from .model import Ollama,ModelError
 
 EDITION="AXI 0.9.0"
-TYPES=("work","settle","repair","edit","draft")
+TYPES=("work","settle","repair","edit","draft","auto")
 LIMIT=160000
 REPEAT=("지난번처럼","지난번처럼 해 줘","지난번처럼 고쳐 줘","지난번처럼 고쳐줘")
 LOCAL="llama.cpp"
@@ -133,7 +129,11 @@ def analyze(kind,q,data,tests="",memory=None,model="",adapter=None):
     info={}
     status="SOLVED"
     rule=None
-    if kind=="repair":
+    if kind=="work" and repeated:
+        from .desk_route import use_tree
+        rule=memory["rule"]
+        info,summary=use_tree(q,data,rule)
+    elif kind=="repair":
         changed,summary,rule=repair(data,q,tests,memory["rule"] if repeated else None)
     elif kind=="edit":
         changed,summary,rule=edit_text(data,q)
@@ -160,7 +160,7 @@ def analyze(kind,q,data,tests="",memory=None,model="",adapter=None):
             summary+="\n로컬 모델 연결 실패. 내장 검사기 결과만 표시합니다."
         info=result
         if status=="SOLVED" and doc and result.get("schema"):
-            rule=dict(kind="work",schema=result["schema"],guide=result["guide"])
+            rule=dict(kind="work",schema=result["schema"],guide=result["guide"],program=result["audit"]["program"])
     if changed is not None:
         require(0<len(changed.encode())<=LIMIT,"수정 결과가 비었거나 크기 제한을 초과합니다.")
         summary+="\n\n"+difference(data,changed)
