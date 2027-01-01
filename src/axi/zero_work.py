@@ -4,7 +4,7 @@ import json
 import sys
 from .task import parse,canonical
 from .zero_work_learn import compile_rules,execute
-from .zero_work_model import proposal_prompt
+from .zero_work_model import proposal_prompt,resolve
 from .zero_work_read import extract
 from .zero_work_schema import inputs,normalize,table,profile,need,hold,Hold,equal
 
@@ -16,7 +16,7 @@ LINKS = {"all":"필수","any":"하나 이상","exclude":"제외"}
 
 class Session:
     """A read-only, in-memory rule. Never accept executable state from a saved file."""
-    def __init__(self, question, records=None, *, model=None, draft=None):
+    def __init__(self, question, records=None, *, model=None, draft=None, _reading=None):
         self.question,raw=inputs(question,records)
         self.schema,self.rows=normalize(raw)
         need(model is None or draft is None,"candidate")
@@ -34,18 +34,37 @@ class Session:
             except (OSError,ModelError,TimeoutError,ValueError,RecursionError):
                 self.model="unavailable"
                 self.draft=None
-        self.guide=extract(self.question,self.schema,self.rows)
-        self.audit=compile_rules(self.guide,self.schema,self.draft)
-        self._sealed=canonical([self.schema,self.guide,self.audit["program"]])
+        self.reading=None
+        try:
+            self.guide=extract(self.question,self.schema,self.rows)
+            need(_reading is None,"model")
+        except Hold as err:
+            if (model is None and _reading is None) or str(err) not in ("coverage","meaning"):
+                raise
+            try:
+                new,self.reading=resolve(self.question,self.schema,self.rows,model,_reading)
+            except Hold:
+                raise err
+            except (OSError,RuntimeError,TimeoutError,ValueError,RecursionError):
+                raise Hold("model") from None
+            self.guide=extract(new,self.schema,self.rows)
+            valid=[r for r in self.guide["facts"] if r["field"]==self.reading["field"]]
+            need(len(valid)==1 and valid[0]["value"] in self.reading["allow"] and
+                 valid[0]["group"]=="all","model")
+            valid[0]["source"]=self.reading["phrase"]
+        self.audit=compile_rules(self.guide,self.schema,self.draft,self.profile)
+        self._sealed=canonical([self.schema,self.guide,self.audit["program"],self.reading])
 
     def apply(self, records=None):
         try:
-            need(self._sealed==canonical([self.schema,self.guide,self.audit["program"]]),"unverified")
+            need(self._sealed==canonical([self.schema,self.guide,self.audit["program"],self.reading]),"unverified")
             if records is None:
                 rows=self.rows
             else:
                 schema,rows=normalize(table(records))
                 need(equal(schema,self.schema),"schema")
+            if self.reading:
+                need(all(row[self.reading["field"]] in self.reading["domain"] for row in rows),"schema")
             outcome=execute(self.guide,self.audit["program"],rows)
             return dict(status="SOLVED",**outcome)
         except Hold as error:
@@ -56,7 +75,7 @@ class Session:
         if output["status"]!="SOLVED":
             return output
         return parse(canonical(dict(version=VERSION,question=self.question,schema=self.schema,
-                   guide=self.guide,audit=self.audit,model=self.model,rows=len(self.rows),**output)))
+                   guide=self.guide,audit=self.audit,model=self.model,reading=self.reading,rows=len(self.rows),**output)))
 
 
 def answer(question, records=None, *, model=None, draft=None):
@@ -74,7 +93,7 @@ def verify(question, records, result, *, draft=None):
         given=result["audit"]["proposal"] if draft is None else draft
         if given is None and result["audit"]["decision"]=="invalid":
             given={}
-        fresh=answer(question,records,draft=given)
+        fresh=Session(question,records,draft=given,_reading=result.get("reading")).certificate()
         if result["model"] not in ("off","received","unavailable"):
             return False
         # Request origin is metadata, not a verified identity.
@@ -98,6 +117,9 @@ def explain(result):
     for r in g["facts"]:
         out.append("  "+LINKS[r["group"]]+" · "+r["field"]+" "+OPS[r["op"]]+" "+str(r["value"])+"  ←  "+r["source"]+" "+r.get("negative_source",""))
     out+=["",f"가상 기록 {audit['checks']}개 검산 · 분류 규칙 {audit['refinements']}회 보완"]
+    if result["reading"]:
+        r=result["reading"]
+        out.append("확인 필요 · 모델이 ‘"+r["phrase"]+"’를 ‘"+r["allow"][0]+"’로 해석했습니다.")
     if audit["counterexample"]:
         x=audit["counterexample"]
         out.append("이전 해석이 틀리는 예 · "+json.dumps(x.get("row",x.get("rows")),ensure_ascii=False))

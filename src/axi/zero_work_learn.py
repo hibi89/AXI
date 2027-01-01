@@ -123,7 +123,7 @@ def first_answer(rule,rows):
     return dict(value=value,selected=[i+1 for i in selected])
 
 
-def partition(guide,schema,draft=None):
+def partition(guide,schema,draft=None,examples=None):
     """For every tested predicate, the truth value is constant between cuts."""
     cuts={name:set() for name in schema}
     for claim in guide["facts"]:
@@ -136,13 +136,15 @@ def partition(guide,schema,draft=None):
     total=1
     for j,(key,values) in enumerate(cuts.items()):
         if schema[key]["type"]=="int":
-            choices={0} if not values else {0, MAX_VALUE}
+            choices={j+1} if not values else {0, MAX_VALUE}
             for x in values:
                 choices.update(i for i in (x-1,x,x+1) if 0<=i<=MAX_VALUE)
         else:
             other="기타"
             while other in values:
                 other+="X"
+            if examples:
+                other=next((x for x in examples[key] if x not in values),other)
             choices=values|{other}
         total*=len(choices)
         need(total<=LIMIT,"budget")
@@ -246,7 +248,7 @@ def action_witness(guide,schema,draft,good):
     return None
 
 
-def compile_rules(guide,schema,raw=None):
+def compile_rules(guide,schema,raw=None,examples=None):
     """Cross-examine a draft, then synthesize and check a decision tree."""
     draft=None
     review="absent"
@@ -256,7 +258,7 @@ def compile_rules(guide,schema,raw=None):
             review="consistent"
         except Hold:
             review="invalid"
-    points=partition(guide,schema)
+    points=partition(guide,schema,examples=examples)
     truth=[admissible(guide,r) for r in points]
     need(any(truth),"contradiction")
     need(not guide["facts"] or not all(truth) or len(guide["facts"])==1,"logical")
@@ -265,7 +267,7 @@ def compile_rules(guide,schema,raw=None):
     compared=0
     if draft is not None:
         try:
-            trial=partition(guide,schema,draft)
+            trial=partition(guide,schema,draft,examples)
         except Hold:
             trial=[]
             review="too_large"
