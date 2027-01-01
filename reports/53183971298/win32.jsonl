@@ -1,0 +1,8 @@
+{"case":"public","os":"win32","name":"AXI-Windows-x64.zip","domain":"github.com","sha":"b596e0da7fd41f93b6039ca76102abe060520eae880f2bd3a39cc5fa41a2d631","size":13240282,"status":200}
+{"case":"public","os":"win32","name":"AXI-Windows-x64.zip","domain":"raw.githubusercontent.com","sha":"b596e0da7fd41f93b6039ca76102abe060520eae880f2bd3a39cc5fa41a2d631","size":13240282,"status":200}
+{"case":"public","os":"win32","name":"AXI-Python.zip","domain":"github.com","sha":"f89fccfd51490a5530c68b3e4168f44b35a2f391b246a9e08cd8178fe0713be8","size":165919,"status":200}
+{"case":"public","os":"win32","name":"AXI-Python.zip","domain":"raw.githubusercontent.com","sha":"f89fccfd51490a5530c68b3e4168f44b35a2f391b246a9e08cd8178fe0713be8","size":165919,"status":200}
+{"case":"reopened","os":"win32","details":{"case":"desktop_ui","programs":2,"transfer":true,"edition":"AXI 0.9.1","os":"win32","examples":{"auto":"SOLVED","work":"SOLVED","settle":"SOLVED","repair":"SOLVED","edit":"SOLVED"},"layout":[992,693,667],"reused":275,"restored":4}}
+{"case":"project_copy","execution":"NOT_RUN","original_unchanged":true,"os":"win32","policy":"0aef3e69d0090a0a80c6b777eda2e960a489b5dacebc505e01242359ee0f078c","project":"A","restored":true,"reused":false}
+{"case":"project_copy","execution":"NOT_RUN","original_unchanged":true,"os":"win32","policy":"0aef3e69d0090a0a80c6b777eda2e960a489b5dacebc505e01242359ee0f078c","project":"B","restored":true,"reused":true}
+{"case":"project_guards","os":"win32","revoked":true,"scope_holds":2}
