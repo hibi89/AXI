@@ -1,8 +1,8 @@
-name: AXI speed R024
+name: AXI speed R025
 on:
   push:
     branches: [research/axi-speed]
-    paths: ['ci/speed_r024.py']
+    paths: ['ci/speed_r025.py']
 permissions:
   contents: read
 jobs:
@@ -22,5 +22,5 @@ jobs:
         with:
           python-version: '3.11'
       - id: freeze
-        run: python -I -B ci/speed_r024.py
-      - run: python -I -B ci/grade_r024.py ${{ steps.freeze.outputs.fingerprint }}
+        run: python -I -B ci/speed_r025.py
+      - run: python -I -B ci/grade_r025.py ${{ steps.freeze.outputs.fingerprint }}
