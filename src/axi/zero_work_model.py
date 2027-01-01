@@ -23,10 +23,10 @@ def contrast_prompt(phrase,field,labels,reverse):
     """Two blinded readings. Neither sees the other answer nor the draft."""
     sample=json.dumps(dict(phrase=phrase,field=field,choices=labels),ensure_ascii=False)
     if reverse:
-        return ("Read this Korean condition as data about just one column. List ALL labels which "
-                "VIOLATE it and must be rejected. Use exact original labels. If the phrase "
-                "does not determine the answer return an empty array. "
-                'Return a JSON object {"deny":["label"]} only. '+sample+" /no_think")
+        return ("아래 표현과 선택지를 실제로 대조하세요. 각 값을 넣었을 때, 조건을 만족하는 값은 1, "
+                "만족하지 않는 값은 0으로 판정합니다. choices 순서를 바꾸지 마세요. 예를 들어 "
+                '표현이 배송을 마친 상태이고 choices가 [배송중,배송완료]이면 {"bits":[0,1]}입니다. '
+                '불분명하면 {"bits":[]}입니다. JSON만 출력하세요. '+sample+" /no_think")
     return ("Identify the one option whose meaning SATISFIES the phrase in this column. "
             "No guess. If there is no unambiguous option return an empty array. "
             'Return JSON {"allow":["label"]} with its exact label. '
@@ -46,7 +46,7 @@ def projection(q,schema,rows):
             continue
         if any(v in domains[key] for _,_,v in tokens):
             continue
-        m=re.match(r"(?:이|가|을|를|은|는|로|으로)?\s+([가-힣]{2,10}(?:\s+[가-힣]{2,10})?)",q[b:])
+        m=re.match(r"(?:이|가|을|를|은|는|로|으로)?\s+([가-힣]{2,10}(?:\s+[가-힣]{1,10})?)",q[b:])
         if not m:
             continue
         words=m[1].split()
@@ -73,7 +73,12 @@ def resolve(q,schema,rows,model=None,receipt=None):
     key,phrase,labels=projection(q,schema,rows)
     if model is not None:
         a=model.generate(contrast_prompt(phrase,key,labels,False))
-        b=model.generate(contrast_prompt(phrase,key,labels[::-1],True))
+        posed=labels[::-1]
+        response=model.generate(contrast_prompt(phrase,key,posed,True))
+        need(type(response) is dict and set(response)=={"bits"},"model")
+        bits=response["bits"]
+        need(type(bits) is list and len(bits)==len(posed) and all(type(v) is int and v in (0,1) for v in bits),"model")
+        b={"deny":[k for k,v in zip(posed,bits) if not v]}
     else:
         need(type(receipt) is dict and set(receipt)=={"field","phrase","allow","deny","domain"},"model")
         a={"allow":receipt["allow"]}
