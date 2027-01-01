@@ -1,0 +1,29 @@
+{"case":"package","os":"win32","dist":false,"zip":"7b6bd84cb8f5463d5f258e68d03fc00505e5760c8ce68e284853db51993df354","html":"0a4f71c46916337ab58c9b8dffb09a9b5004d0c12c839b37916f98934bd4ac21","pyz":"56ca81cbe91be91ebb520d101da4fab8d4daccbb93752504adac37ad6668e815","cli":11,"ui":{"widths":[320,390,768,1366],"offline":true,"networkRequests":0,"workExamples":11,"workSaved":4503,"workReject":true,"oldMode":true,"saved":5661,"reloaded":true,"alteredRejected":true,"retainedGood":true}}
+{"case":"file","name":"ZIP","size":161853,"sha":"7b6bd84cb8f5463d5f258e68d03fc00505e5760c8ce68e284853db51993df354"}
+{"case":"file","name":"HTML","size":203485,"sha":"0a4f71c46916337ab58c9b8dffb09a9b5004d0c12c839b37916f98934bd4ac21"}
+{"case":"file","name":"SCREEN390","size":103552,"sha":"62cf4e0ef5710fbf56db139f045c3cd9bad0a82163f89dffbdc3cabdcd1b164d"}
+{"case":"file","name":"SCREEN1366","size":120554,"sha":"a192143775977ded619e4ee128b414dafc39e7c57c7a7e24fe77737742b8200c"}
+{"case":"work_tests","os":"win32","python":"3.11.9","tests":29,"failures":0,"errors":0,"skipped":0,"ms":746.526}
+{"case":"syntax","i":45,"q":"등급이 금인 것과 등급이 은인 것 중 판매가 6 이상인 것은 몇 건?","got":null,"wanted":[1,2,4],"detail":[],"code":"miss"}
+{"case":"syntax","i":48,"q":"판매가 재고보다 2 이상 많으면 몇 건이야?","got":null,"wanted":[1,4],"detail":["coverage",336,null],"code":"miss"}
+{"case":"diagnostic","counts":{"ok":30,"held":18,"miss":2}}
+{"case":"trace","name":"unclear","detail":["coverage",336,null]}
+{"case":"trace","name":"relative","detail":["coverage",336,null]}
+{"case":"trace","name":"conversion","detail":["unit",336,null]}
+{"case":"trace","name":"missing","detail":["coverage",336,null]}
+{"case":"trace","name":"unknown","detail":["coverage",336,null]}
+{"case":"trace","name":"override","detail":["coverage",336,null]}
+{"case":"trace","name":"scope","detail":["logical",336,null]}
+{"case":"trace","name":"action","detail":["operation",336,null]}
+{"case":"trace","name":"badunit","detail":["unit",336,null]}
+{"case":"trace","name":"unsure","detail":["coverage",336,null]}
+{"case":"trace","name":"opaque","detail":["coverage",336,null]}
+{"case":"syntax_regression","failed":{},"proof":{"good":17},"report":"53161678638","safety":{"H":768},"score":{"C":2048},"solved":32}
+{"case":"syntax_regression","failed":{},"proof":{"good":13},"report":"53161901706","safety":{},"score":{"C":1216},"solved":19}
+{"case":"parity","os":"win32","solved":348,"hold":110,"bad":0,"examples":[],"total":458}
+{"case":"complete","os":"win32","invalid_answers":0,"unneeded_holds":0,"valid":38,"unsafe":41}
+{"case":"parity","os":"win32","solved":489,"hold":136,"bad":0,"examples":[],"total":625}
+{"case":"mutation","os":"win32","counts":{"correct":1766,"required_hold":34},"reasons":{},"sample":[]}
+{"case":"parity","os":"win32","solved":1766,"hold":34,"bad":0,"examples":[],"total":1800}
+{"bad":[],"case":"crosscheck","counts":{"correct":576,"required_hold":384}}
+{"case":"parity","os":"win32","solved":576,"hold":384,"bad":0,"examples":[],"total":960}
