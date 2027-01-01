@@ -226,7 +226,11 @@ def run_lab(plan,stock,proposals):
                    candidates=ids,proof=witness["proof"])
         if not count:
             joint.update(allocation=witness["allocation"],remaining=witness["remaining"])
-    return dict(symbols=dict(zip(letters,plan.names)),induced=learned,active=active,replacement=plan.rule["formula"] if count else formula(plan),
+    extra={}
+    if count and plan.kind=="flow":
+        from .zero_process import infer_line
+        extra["sequence"]=infer_line(checked)
+    return dict(symbols=dict(zip(letters,plan.names)),induced=learned,active=active,**extra,replacement=plan.rule["formula"] if count else formula(plan),
                 microcases=len(checked or []),tested=len(cases),predictions=results,
                 shared_cases=len({x for x,_,_ in repeated}),shared=joint,
                 unanimous_cases=sum(len(ids)==len(proposals) for x,y,ids in repeated))
@@ -241,6 +245,9 @@ def model_formulas(question,plan,model):
     # Preserve the user's per-unit phrase, without disclosing stock or a solved plan.
     count=isinstance(plan,CountPlan)
     requirements=plan.rule["english"] if count else separate(clean(question))[1]
+    if count and plan.kind=="flow":
+        from .zero_process import describe
+        requirements+=" "+describe(plan.steps)
     mapping=json.dumps(dict(zip(symbols(plan),plan.names)),ensure_ascii=False)
     messages=(
         "Compute the maximum for any stock. Respect all resource constraints.",
@@ -261,7 +268,7 @@ def model_formulas(question,plan,model):
                    "Check the first and last valid positions privately before answering.",
                    "Derive a direct integer formula, including exact boundaries.")[len(sources)]
             prompt=("Return only a JSON object with field expression containing a single integer formula. "
-                    "Use the variables a, b"+(", c" if len(plan.names)==3 else "")+
+                    "Use the variables "+", ".join(symbols(plan))+
                     ". Use only integer literals, + - * // % min max abs and lcm(a,b) for least common multiple. "
                     "No assignment, floating point, attributes or loops. "+intro+" "+requirements+" /no_think")
         try:

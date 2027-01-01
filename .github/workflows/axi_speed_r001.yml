@@ -1,4 +1,4 @@
-name: AXI speed R042
+name: AXI speed R043A
 on:
   push:
     branches: [research/axi-speed]
@@ -13,7 +13,7 @@ jobs:
       matrix:
         os: [ubuntu-24.04, windows-2022]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 30
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -21,8 +21,10 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.11'
-      - name: Freeze ZIP proposals and paired direct model outputs
-        id: freeze
-        run: python -I -B -X utf8 ci/speed_r042.py
-      - name: Replay unchanged package and grade by expanded matching
-        run: python -I -B -X utf8 ci/grade_r042.py ${{ steps.freeze.outputs.fingerprint }}
+      - name: Verify processing rules and guarded learning
+        run: python -I -B -X utf8 ci/zero_tests.py
+      - name: Re-evaluate every R042 quantity with the unchanged external grader
+        if: always()
+        run: python -I -B -X utf8 ci/zero_process_check.py
+      - name: Preserve the existing six frozen studies
+        run: python -I -B -X utf8 ci/zero_evidence.py

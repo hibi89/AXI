@@ -19,7 +19,15 @@ EXAMPLES = (
 )
 
 REASONS = {
-    "count_range":"용량와 간격, 주기는 양의 정수여야 합니다. 값은 1조까지 지원합니다.",
+    "flow":"흐름은 ‘흐름: 125 | 화면 8 1 | 포장 4 | 대진 2’처럼 최대 6단계로 적어 주세요.",
+    "flow_budget":"연결 계산에서 보충 일수의 합은 1,200일까지입니다.",
+    "overlap":"화면 용량이 앞 화면과 겹치는 수보다 커야 합니다.",
+    "marker":"시작 위치는 0부터 전체 칸 수보다 하나 작은 값까지입니다.",
+    "stairs":"계단은 0~55칸, 큰 걸음은 2~55칸입니다.",
+    "growth":"날짜는 0~36일, 전달 수는 1~1,000명, 누계는 1조 명까지입니다.",
+    "tank":"일수는 1만까지, 차감과 보충은 1억까지, 최종 잔량은 1조까지입니다.",
+    "process_range":"수량 또는 단계 조건을 확인하세요. 간격과 용량은 양수입니다.",
+    "count_range":"용량과 간격, 주기는 양의 정수여야 합니다. 값은 1조까지 지원합니다.",
     "count_refund":"회복량이 시작 비용보다 작은 경우만 유한한 반복 횟수를 계산할 수 있어요.",
     "formula_count":"비교할 수식은 6개까지 지원합니다.",
     "choose_one_model":"수식 직접 입력, 모델 수식 생성, 수치 예측 중 실행 옵션을 확인하세요.",
@@ -91,6 +99,10 @@ def check_series(plan,lab,rows):
             if lab["active"]:
                 suggested=predict(lab["active"],x)
                 mode="reconstructed"
+            elif lab.get("sequence",{}).get("status")=="checked":
+                from .zero_process import extrapolate
+                suggested=extrapolate(lab["sequence"],x[0])
+                mode="periodic"
             elif trial:
                 suggested=trial(x)
                 mode="induced"
@@ -243,6 +255,11 @@ def explain(result):
                           "  표본에서 확인한 식입니다. 실제 입력은 계산 근거와 대조합니다."])
         else:
             lines.append("  표본만으로 식을 확정하기 어려워 입력 조건으로 검산했습니다.")
+        cycle=batch.get("sequence",{})
+        if cycle.get("status")=="checked":
+            lines.append(f"  시작 수량 {cycle['start']}부터 {cycle['period']}씩 늘면 결과가 {cycle['delta']}씩 변하는 가설을 세웠습니다. 수량을 바꿀 때마다 검산합니다.")
+        elif cycle.get("status")=="rejected":
+            lines.append(f"  반복 가설 기각 · 수량 {cycle['at']}에서 예상 {cycle['predicted']}, 실제 {cycle['actual']}")
         if batch["active"]:
             a=batch["active"]
             lines+=["","한 세트 가능 여부로 다시 찾은 조건",
@@ -267,7 +284,7 @@ def explain(result):
                 lines.append(f"  식 {i} · 검사 범위에서 일치")
     if result.get("variations"):
         lines+=["","같은 조건에서 수량만 바꾼 결과",", ".join(names)]
-        methods={"original":"조건 검산","induced":"후보식 대조","reconstructed":"복원한 조건 대조","rejected":"재사용 기각 후 다시 계산"}
+        methods={"periodic":"주기 가설 대조","original":"조건 검산","induced":"후보식 대조","reconstructed":"복원한 조건 대조","rejected":"재사용 기각 후 다시 계산"}
         for row in result["variations"]:
             lines.append("  "+", ".join(map(str,row["inputs"]))+f" → {row['value']:,}"+
                          result["contract"].get("unit","세트")+" · "+methods[row["method"]])
@@ -275,7 +292,7 @@ def explain(result):
 
 
 def configure(cli):
-    cli.add_argument("question",nargs="?",help="재고 배분, 포장, 간격, 소모와 회복, 두 주기 문제")
+    cli.add_argument("question",nargs="?",help="재고 배분, 이산 수량, 일정, 반복 과정과 연결 계산")
     cli.add_argument("--demo",action="store_true",help="내장 구슬 예시 실행")
     cli.add_argument("--proposal",action="append",default=[],type=int,help="비교할 답. 반복 가능")
     cli.add_argument("--lab",action="store_true",help="반례 탐색과 계산식 출력")

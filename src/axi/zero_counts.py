@@ -6,6 +6,7 @@ import re
 
 from .zero_engine import MAX_UNITS, natural, need
 from .zero_lang import clean
+from . import zero_process as process
 
 D=r"([0-9]{1,13})"
 PACK_KO=rf"(?:물건|상품|제품|쿠키|사과|부품|물품)\s*{D}개를\s*(?:한\s*상자에|상자당|상자 하나에)\s*{D}개씩\s*(?:담으면|넣으면|포장하면)\s*"
@@ -81,22 +82,28 @@ EXAMPLES=tuple(rule["example"] for rule in RULES.values())
 @dataclass(frozen=True)
 class CountPlan:
     kind:str
+    steps:tuple = ()
 
     @property
     def rule(self):
-        return RULES[self.kind]
+        return (process.RULES if self.kind in process.RULES else RULES)[self.kind]
 
     @property
     def names(self):
         return tuple(self.rule["names"])
 
     def describe(self):
-        return dict(kind="count",operation=self.kind,materials=list(self.names),
+        extra = {"stages":[[name,*params] for name,_,params in self.steps]} if self.steps else {}
+        return dict(kind="count",operation=self.kind,materials=list(self.names),**extra,
                     title=self.rule["title"],unit=self.rule["unit"],explanation=self.rule["explanation"])
 
     def stock(self,supply):
         need(type(supply) is dict and set(supply)==set(self.names),"stock_mismatch")
         x=tuple(supply[key] for key in self.names)
+        if self.kind in process.RULES:
+            need(all(natural(v,MAX_UNITS) for v in x),"process_range")
+            process.fields(self.kind,x,self.steps)
+            return x
         need(all(natural(v,MAX_UNITS) for v in x) and x[1]>0,"count_range")
         if self.kind in ("posts","both","either","exclusive"):
             need(x[0]>0,"count_range")
@@ -106,7 +113,29 @@ class CountPlan:
 
 
 def parse_count(question):
-    t=clean(question)
+    text=question
+    if isinstance(text,str):
+        text=re.sub(r"\bsingle-elimination\b","single elimination",text,flags=re.I)
+    t=clean(text)
+    chain=process.flow(t)
+    if chain:
+        x,steps=chain
+        plan=CountPlan("flow",steps)
+        stock=dict(zip(plan.names,x,strict=True))
+        plan.stock(stock)
+        return plan,stock,dict.fromkeys(plan.names)
+    for kind,rule in process.RULES.items():
+        for i,pattern in enumerate(rule["patterns"]):
+            m=re.fullmatch(pattern,t)
+            if not m:
+                continue
+            x=tuple(map(int,m.groups()))
+            if not i and "order" in rule:
+                x=tuple(x[j] for j in rule["order"])
+            plan=CountPlan(kind)
+            stock=dict(zip(plan.names,x,strict=True))
+            plan.stock(stock)
+            return plan,stock,dict.fromkeys(plan.names)
     for kind,rule in RULES.items():
         for pattern in rule["patterns"]:
             m=re.fullmatch(pattern,t)
@@ -140,6 +169,8 @@ def verify_count(plan,stock,result):
     """Check exact inequalities for divisions, last possible step, or shared multiples."""
     try:
         x=plan.stock(stock)
+        if plan.kind in process.RULES:
+            return process.verify(plan.kind,x,plan.steps,result["value"],result["proof"])
         a,b=x[:2]
         k=result["value"]
         p=result["proof"]
@@ -174,7 +205,11 @@ def verify_count(plan,stock,result):
 
 
 def solve_count(plan,stock):
-    k,proof=fields(plan.kind,plan.stock(stock))
+    x=plan.stock(stock)
+    if plan.kind in process.RULES:
+        k,proof=process.fields(plan.kind,x,plan.steps)
+    else:
+        k,proof=fields(plan.kind,x)
     out=dict(value=k,proof=proof)
     if not verify_count(plan,stock,out):
         raise ArithmeticError("count certificate mismatch")
@@ -216,6 +251,8 @@ def simulate(kind,x):
 
 def small_counts(plan):
     kind=plan.kind
+    if kind in process.RULES:
+        return process.small(kind,plan.steps)
     if kind in ("both","either","exclusive"):
         cases=product(range(1,7),range(1,7),(0,1,2,3,5,6,10,12,15,30,31))
     elif kind=="cycles":
