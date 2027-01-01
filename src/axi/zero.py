@@ -164,6 +164,13 @@ def explain(result):
         lines+=["","독립 검산 · 작은 입력 조합 "+str(batch["microcases"])+"건",
                "  "+", ".join(k+" = "+v for k,v in batch["symbols"].items()),
                "  "+(batch["replacement"] or "두 제조법의 가능 범위로 검산")]
+        learned=batch["induced"]
+        if learned["formula"]:
+            lines.extend(["","작은 입력에서 자동으로 찾은 후보식", "  "+learned["formula"],
+                          f"  탐색 {learned['training']}건 · 별도 확인 {learned['validation']}건",
+                          "  표본에서 확인한 식입니다. 실제 입력은 계산 근거와 대조합니다."])
+        else:
+            lines.append("  표본만으로 식을 확정하기 어려워 입력 조건으로 검산했습니다.")
         if "challenges" in result["audit"]:
             lines.append("  모델 응답 "+str(result["audit"]["challenges"].count("received"))+"개")
         if batch["shared"]:

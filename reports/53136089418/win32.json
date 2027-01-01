@@ -1,0 +1,405 @@
+{
+  "run": 53136089418,
+  "head": "834a8366f686fc79c58b07541a0324206c5e2b76",
+  "job": 164543137871,
+  "os": "win32",
+  "frozen": "67dfa533eb1574cc508f6d5cd53602428b34748bd3b4068e39fd0e68752c78c3",
+  "groups": {
+    "counts": {
+      "perTask": {
+        "boxes": {
+          "confirmed": null,
+          "micro": 225,
+          "tested": 226,
+          "shared": 0,
+          "unanimous": 0,
+          "variableFree": 0,
+          "invalid": 1,
+          "arms": {
+            "first": [
+              0,
+              0,
+              64
+            ],
+            "vote": [
+              1,
+              0,
+              63
+            ],
+            "trigger": [
+              1,
+              0,
+              63
+            ],
+            "repair": [
+              64,
+              0,
+              0
+            ],
+            "text": [
+              64,
+              0,
+              0
+            ]
+          },
+          "direct": "C"
+        },
+        "empty": {
+          "confirmed": null,
+          "micro": 225,
+          "tested": 226,
+          "shared": 0,
+          "unanimous": 0,
+          "variableFree": 0,
+          "invalid": 1,
+          "arms": {
+            "first": [
+              0,
+              0,
+              64
+            ],
+            "vote": [
+              0,
+              0,
+              64
+            ],
+            "trigger": [
+              0,
+              0,
+              64
+            ],
+            "repair": [
+              64,
+              0,
+              0
+            ],
+            "text": [
+              64,
+              0,
+              0
+            ]
+          },
+          "direct": "C"
+        },
+        "extra": {
+          "confirmed": true,
+          "micro": 390,
+          "tested": 391,
+          "shared": 106,
+          "unanimous": 5,
+          "variableFree": 0,
+          "invalid": 0,
+          "arms": {
+            "first": [
+              13,
+              51,
+              0
+            ],
+            "vote": [
+              13,
+              18,
+              33
+            ],
+            "trigger": [
+              64,
+              0,
+              0
+            ],
+            "repair": [
+              64,
+              0,
+              0
+            ],
+            "text": [
+              64,
+              0,
+              0
+            ]
+          },
+          "direct": "W"
+        },
+        "posts": {
+          "confirmed": true,
+          "micro": 216,
+          "tested": 217,
+          "shared": 208,
+          "unanimous": 208,
+          "variableFree": 0,
+          "invalid": 0,
+          "arms": {
+            "first": [
+              0,
+              64,
+              0
+            ],
+            "vote": [
+              0,
+              64,
+              0
+            ],
+            "trigger": [
+              64,
+              0,
+              0
+            ],
+            "repair": [
+              64,
+              0,
+              0
+            ],
+            "text": [
+              64,
+              0,
+              0
+            ]
+          },
+          "direct": "W"
+        },
+        "cycles": {
+          "confirmed": true,
+          "micro": 336,
+          "tested": 337,
+          "shared": 15,
+          "unanimous": 0,
+          "variableFree": 1,
+          "invalid": 1,
+          "arms": {
+            "first": [
+              3,
+              49,
+              12
+            ],
+            "vote": [
+              0,
+              1,
+              63
+            ],
+            "trigger": [
+              64,
+              0,
+              0
+            ],
+            "repair": [
+              64,
+              0,
+              0
+            ],
+            "text": [
+              64,
+              0,
+              0
+            ]
+          },
+          "direct": "C"
+        },
+        "both": {
+          "confirmed": true,
+          "micro": 396,
+          "tested": 397,
+          "shared": 66,
+          "unanimous": 0,
+          "variableFree": 0,
+          "invalid": 0,
+          "arms": {
+            "first": [
+              0,
+              62,
+              2
+            ],
+            "vote": [
+              0,
+              10,
+              54
+            ],
+            "trigger": [
+              64,
+              0,
+              0
+            ],
+            "repair": [
+              64,
+              0,
+              0
+            ],
+            "text": [
+              64,
+              0,
+              0
+            ]
+          },
+          "direct": "W"
+        },
+        "either": {
+          "confirmed": null,
+          "micro": 396,
+          "tested": 397,
+          "shared": 0,
+          "unanimous": 0,
+          "variableFree": 1,
+          "invalid": 3,
+          "arms": {
+            "first": [
+              0,
+              0,
+              64
+            ],
+            "vote": [
+              0,
+              0,
+              64
+            ],
+            "trigger": [
+              0,
+              0,
+              64
+            ],
+            "repair": [
+              64,
+              0,
+              0
+            ],
+            "text": [
+              64,
+              0,
+              0
+            ]
+          },
+          "direct": "W"
+        },
+        "exclusive": {
+          "confirmed": true,
+          "micro": 396,
+          "tested": 397,
+          "shared": 22,
+          "unanimous": 0,
+          "variableFree": 0,
+          "invalid": 0,
+          "arms": {
+            "first": [
+              0,
+              64,
+              0
+            ],
+            "vote": [
+              0,
+              0,
+              64
+            ],
+            "trigger": [
+              64,
+              0,
+              0
+            ],
+            "repair": [
+              64,
+              0,
+              0
+            ],
+            "text": [
+              64,
+              0,
+              0
+            ]
+          },
+          "direct": "W"
+        }
+      },
+      "arms": {
+        "first": {
+          "solved": 0,
+          "solvePct": 0,
+          "ok": 16,
+          "wrong": 290,
+          "hold": 206,
+          "accuracy": 3.125,
+          "errorPct": 56.641,
+          "holdPct": 40.234,
+          "answeredAccuracy": 5.229
+        },
+        "vote": {
+          "solved": 0,
+          "solvePct": 0,
+          "ok": 14,
+          "wrong": 93,
+          "hold": 405,
+          "accuracy": 2.734,
+          "errorPct": 18.164,
+          "holdPct": 79.102,
+          "answeredAccuracy": 13.084
+        },
+        "trigger": {
+          "solved": 5,
+          "solvePct": 62.5,
+          "ok": 321,
+          "wrong": 0,
+          "hold": 191,
+          "accuracy": 62.695,
+          "errorPct": 0,
+          "holdPct": 37.305,
+          "answeredAccuracy": 100,
+          "pass": true
+        },
+        "repair": {
+          "solved": 8,
+          "solvePct": 100,
+          "ok": 512,
+          "wrong": 0,
+          "hold": 0,
+          "accuracy": 100,
+          "errorPct": 0,
+          "holdPct": 0,
+          "answeredAccuracy": 100,
+          "pass": true
+        },
+        "text": {
+          "solved": 8,
+          "solvePct": 100,
+          "ok": 512,
+          "wrong": 0,
+          "hold": 0,
+          "accuracy": 100,
+          "errorPct": 0,
+          "holdPct": 0,
+          "answeredAccuracy": 100
+        }
+      },
+      "changes": {
+        "trigger": {
+          "CC": 14,
+          "CW": 0,
+          "CH": 0,
+          "WC": 93,
+          "WW": 0,
+          "WH": 0,
+          "HC": 214,
+          "HW": 0,
+          "HH": 191
+        },
+        "repair": {
+          "CC": 14,
+          "CW": 0,
+          "CH": 0,
+          "WC": 93,
+          "WW": 0,
+          "WH": 0,
+          "HC": 405,
+          "HW": 0,
+          "HH": 0
+        }
+      },
+      "calls": 32,
+      "modelSeconds": 111.191,
+      "variableFree": 2,
+      "invalid": 6,
+      "confirmed": 5,
+      "shared": 417,
+      "unanimous": 213,
+      "allThreeTasks": 2,
+      "direct": {
+        "C": 3,
+        "W": 5,
+        "H": 0
+      }
+    }
+  }
+}

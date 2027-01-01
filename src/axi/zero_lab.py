@@ -136,6 +136,12 @@ def parse_program(raw,letters):
     return PeriodProgram()
 
 
+def compile_trial(raw,n):
+    letters=tuple("abcdefgh"[:n])
+    interpreter=parse_program(raw,letters)
+    return lambda x:interpreter.run(dict(zip(letters,x)))
+
+
 def run_lab(plan,stock,proposals):
     need(type(proposals) in (tuple,list) and len(proposals)<=6,"too_many_formulas")
     letters=symbols(plan)
@@ -149,6 +155,15 @@ def run_lab(plan,stock,proposals):
             witness=compute(plan,dict(zip(plan.names,x)))
             if witness["value"]!=v:
                 raise ArithmeticError("independent microcase mismatch")
+    from .zero_induce import discover
+    learned=discover(checked,compile_trial)
+    if learned["formula"]:
+        try:
+            trial=compile_trial(learned["formula"],len(letters))(current)
+        except (ValueError,KeyError,TypeError,ArithmeticError,RecursionError):
+            trial=None
+        if trial!=answer["value"] or type(trial) is not int:
+            learned.update(status="current_rejected",formula=None)
     cases=dict(checked or [])
     cases[current]=answer["value"]
     results=[]
@@ -189,7 +204,7 @@ def run_lab(plan,stock,proposals):
                    candidates=ids,proof=witness["proof"])
         if not count:
             joint.update(allocation=witness["allocation"],remaining=witness["remaining"])
-    return dict(symbols=dict(zip(letters,plan.names)),replacement=plan.rule["formula"] if count else formula(plan),
+    return dict(symbols=dict(zip(letters,plan.names)),induced=learned,replacement=plan.rule["formula"] if count else formula(plan),
                 microcases=len(checked or []),tested=len(cases),predictions=results,
                 shared_cases=len({x for x,_,_ in repeated}),shared=joint,
                 unanimous_cases=sum(len(ids)==len(proposals) for x,y,ids in repeated))
