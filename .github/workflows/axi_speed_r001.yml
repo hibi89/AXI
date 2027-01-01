@@ -1,4 +1,4 @@
-name: AXI speed R067A
+name: AXI speed R066I
 on:
   push:
     branches: [research/axi-speed]
@@ -11,9 +11,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04]
+        os: [ubuntu-24.04, windows-2022]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 12
+    timeout-minutes: 28
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -21,5 +21,13 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.11'
+      - name: Check frozen 1.6 ZIP and HTML against both public origins
+        run: python -I -B -X utf8 ci/zero_work_delivery16.py
+      - name: Verify the first table answers and replay all browser checks R066C
+        run: |
+          python -I -B -X utf8 ci/grade_r066.py reports/53173293955/linux.jsonl --words reports/53172630349/linux.jsonl --labels ci/meaning_r066.json
+          python -I -B -X utf8 ci/embedded_r066.py reports/53173293955/linux.jsonl reports/53172630349/linux.jsonl
+      - name: Check the first assignments by complete independent enumeration R066F2
+        run: python -I -B -X utf8 ci/order_grade_r066.py reports/53174033334/linux.jsonl reports/53173049160/linux.jsonl ci/order_meaning_r066.json
       - name: Inspect where 1.6 lost supported evidence on the now-scored first tasks
-        run: python -I -B -X utf8 ci/zero_prose_diagnostic.py --strict
+        run: python -I -B -X utf8 ci/zero_prose_diagnostic.py --all --strict

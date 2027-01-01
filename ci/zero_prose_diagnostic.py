@@ -30,7 +30,7 @@ def benchmark(report,words=False):
     for rec,(name,q,source,fields) in zip(captured,work,strict=True):
         assert rec["name"]==name and rec["request"]==q
         profile,tables=inputs(source,fields)
-        draft=rec["calls"][0]["reply"]
+        draft=rec["calls"][0]["reply"] if rec["calls"] else None
 
         for prompt in (profile,*tables[:2]):
             prompts.extend([(q,prompt,draft),(q,prompt,None)])
@@ -122,5 +122,5 @@ if __name__=="__main__":
     assert __debug__
     checks=benchmark("53172754813")+planning("53173057942")
     if "--all" in sys.argv:
-        checks+=benchmark("53173293955",True)+planning("53173698342",True)
+        checks+=benchmark("53173293955",True)+planning("53174033334",True)
     compare(checks,web_engine())
