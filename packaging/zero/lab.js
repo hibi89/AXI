@@ -34,6 +34,18 @@ function counterLab(engine) {
       if(t.length===1&&alphabet.slice(0,n).includes(t)){
         charge(2);const i=alphabet.indexOf(t);return x=>BigInt(x[i]);
       }
+      if(t==="lcm"){
+        charge(7);
+        eat("(");const a=read();eat(",");const b=read();eat(")");
+        if(![a,b].every(v=>v&&v.length===1&&alphabet.slice(0,n).includes(v)))fail();
+        return x=>{
+          const l=BigInt(x[alphabet.indexOf(a)]),r=BigInt(x[alphabet.indexOf(b)]);
+          if(!l||!r)return 0n;
+          let u=l,v=r;
+          while(v){[u,v]=[v,u%v];}
+          return l/u*r;
+        };
+      }
       if(!["sum","min","max","abs"].includes(t))fail();
       charge(3);eat("(");
       const list=peek()==="[";
@@ -75,6 +87,7 @@ function counterLab(engine) {
   }
 
   function world(plan) {
+    if(plan.op)return engine.counts.world(plan);
     const {slots,recipes,x}=plan,n=x.length;
     if(n>4||(slots&&total(slots.map(s=>s[1]))>12)||(recipes&&recipes.some(row=>total(row)>12)))return [];
     let vectors=recipes?[...new Map(recipes.map(y=>[y.join(),y])).values()]:[Array(n).fill(0)];
@@ -126,6 +139,7 @@ function counterLab(engine) {
     });
   }
   function formula(out){
+    if(out.plan.op)return engine.counts.formula(out.plan);
     if(!out.plan.slots)return null;
     const terms=out.proof.cuts.map(({ids,per})=>{
       const v=ids.map(i=>alphabet[i]).join(" + ");

@@ -7,7 +7,7 @@ const words=(row,plan)=>row.map((v,i)=>v?plan.names[i]+" "+num(v)+(plan.units[i]
 let snapshot=null, display="",revision=0;
 function hide(isHold,message){
   snapshot=null;display="";revision++;
-  get("loadStatus").textContent="";get("lab").replaceChildren();get("lab").hidden=true;
+  get("loadStatus").textContent="";get("replayInfo").hidden=true;get("lab").replaceChildren();get("lab").hidden=true;
   get("hero").className=isHold?"hero hold":"hero wait";
   get("heading").textContent=isHold?"계산 보류":"재고 계산";
   get("badge").textContent=isHold?"입력 확인":"계산 전";
@@ -24,13 +24,17 @@ function clearResult(){
 function render(out,claims){
   const q=get("q").value;
   const {plan,value:k,allocation,proof:p,left}=out;
+  const count=plan.op&&AX_DATA.rules[plan.op];
+  get("usage").hidden=!!count;
+  get("moreLabel").textContent=count?"계산 근거 보기":"배분과 검산 근거 보기";
   get("printq").textContent=q;
+  get("replayInfo").hidden=!(q===AX_DATA.replay.question&&JSON.stringify(out.sources)===JSON.stringify(AX_DATA.replay.sources));
   get("hero").className="hero";
-  get("heading").textContent="최대 제작 수량";
+  get("heading").textContent=count?count.title:"최대 제작 수량";
   get("amount").textContent=num(k);
   get("amount").className=k>999999?"long":"";
-  get("unit").textContent="세트";
-  get("badge").textContent="배분 검산 완료";
+  get("unit").textContent=count?count.unit:"세트";
+  get("badge").textContent=count?"수량 검산 완료":"배분 검산 완료";
   get("reason").replaceChildren();
   const detail=get("detail");detail.hidden=false;
   get("notice").textContent="";
@@ -43,7 +47,13 @@ function render(out,claims){
   }
   get("requirements").replaceChildren();
   get("needTitle").textContent=plan.slots?"한 세트에 필요한 재료":"제조법별 완성 수량";
-  if(plan.slots){
+  if(count){
+    get("needTitle").textContent="입력 조건";
+    get("reason").textContent=count.explanation;
+    plan.names.forEach((name,i)=>add(name,num(plan.x[i])));
+    for(const [name,v] of Object.entries(p))text.push(name+" · "+(v===null?"해당 없음":num(v)));
+    text.push("","계산식",plan.names.map((name,i)=>"abcdefgh"[i]+" = "+name).join(", "),count.formula);
+  }else if(plan.slots){
     const names=p.ids.map(i=>plan.names[i]).join(" + ");
     get("reason").append(node("b",num(k+1)+"세트"),"에 필요한 "+names+"의 합계는 "+num(p.required)+"입니다. 재고가 "+num(p.have)+"이므로 ",node("b",num(p.required-p.have)+"만큼 부족"),"합니다.");
     plan.slots.forEach(([mask,qty],j)=>{
@@ -70,7 +80,7 @@ function render(out,claims){
   }
   get("rows").replaceChildren();
   const summary=[];
-  plan.names.forEach((name,i)=>{
+  if(!count)plan.names.forEach((name,i)=>{
     const have=plan.x[i],used=have-left[i];
     const row=node("tr"),title=node("td",name+(plan.units[i]?" ("+plan.units[i]+")":""));
     const rail=node("div"),fill=node("span");rail.className="rail";
@@ -79,13 +89,13 @@ function render(out,claims){
     get("rows").append(row);
     summary.push(name+" · 재고 "+num(have)+" / 사용 "+num(used)+" / 남음 "+num(left[i]));
   });
-  get("split").textContent="전체 배분 내역\n"+text.join("\n");
+  get("split").textContent=(count?"":"전체 배분 내역\n")+text.join("\n");
   get("claim").hidden=!claims.length;
-  const note=(claims.length>1&&new Set(claims).size===1&&claims[0]!==k?"모두 같은 오답입니다. ":"")+claims.map(v=>num(v)+"세트 예상 → "+(v===k?"일치":v>k?"재고 부족":"최대 "+num(k-v)+"세트 더 가능")).join(" · ");
+  const note=(claims.length>1&&new Set(claims).size===1&&claims[0]!==k?"모두 같은 오답입니다. ":"")+claims.map(v=>num(v)+(count?count.unit:"세트")+" 예상 → "+(v===k?"일치":count?num(Math.abs(k-v))+(v>k?"만큼 큼":"만큼 작음"):v>k?"재고 부족":"최대 "+num(k-v)+"세트 더 가능")).join(" · ");
   get("claim").textContent=note;
   snapshot=out;
   const analysis=labPanel(out.lab,out.sources,plan);
-  display=[q,"최대 "+num(k)+"세트",note,get("reason").textContent,analysis,...lines,...summary,get("split").textContent].filter(Boolean).join("\n");
+  display=[q,get("heading").textContent+" "+num(k)+get("unit").textContent,note,get("reason").textContent,analysis,...lines,...summary,get("split").textContent].filter(Boolean).join("\n");
 }
 function calculate(user=false){
   get("loadStatus").textContent="";
@@ -104,13 +114,14 @@ function calculate(user=false){
   if(user&&matchMedia("(max-width:830px)").matches)get("result").scrollIntoView({block:"start"});
 }
 function sample(i){
+  get("problem").value="";
   get("q").value=AX_DATA.examples[i];get("guess").value=get("formula").value="";get("labControls").open=false;clearResult();calculate();
 }
 for(const b of document.querySelectorAll("[data-n]"))b.addEventListener("click",()=>sample(+b.dataset.n));
 get("q").addEventListener("input",clearResult);
 get("guess").addEventListener("input",clearResult);
 get("formula").addEventListener("input",clearResult);
-get("clear").onclick=()=>{get("q").value=get("guess").value=get("formula").value="";get("labControls").open=false;clearResult();get("q").focus()};
+get("clear").onclick=()=>{get("problem").value="";get("q").value=get("guess").value=get("formula").value="";get("labControls").open=false;clearResult();get("q").focus()};
 get("go").onclick=()=>calculate(true);
 document.addEventListener("keydown",e=>{
   if(e.key==="Enter"&&(e.ctrlKey||e.metaKey||e.target===get("guess"))){
@@ -141,6 +152,7 @@ get("save").onclick=()=>{
 get("print").onclick=()=>{if(snapshot)window.print()};
 const laboratory=counterLab(ax);
 function labPanel(batch,sources,plan) {
+  const count=plan.op&&AX_DATA.rules[plan.op];
   const box=get("lab");
   box.replaceChildren();
   box.hidden=!batch;
@@ -149,14 +161,15 @@ function labPanel(batch,sources,plan) {
   const line=(tag,s,style="")=>{
     const e=node(tag,s);e.className=style;box.append(e);result.push(s);
   };
-  line("h3",batch.microcases?"작은 재고 "+num(batch.microcases)+"건 독립 검산":"현재 재고만 검산");
+  line("h3",batch.microcases?"작은 입력 "+num(batch.microcases)+"건 독립 검산":"현재 입력만 검산");
   if(!batch.microcases)line("p","재료 종류나 사용량이 탐색 범위를 넘었습니다. 이 경우 다른 재고에서의 오답은 찾을 수 없습니다.");
   line("p",batch.symbols.join(", "));
   const joint=batch.shared;
   const show=(v)=>v===null?"계산 불가":String(v);
-  const example=r=>r.x.map((k,i)=>plan.names[i]+" "+num(k)+(plan.units[i]||"개")).join(", ");
+  const example=r=>r.x.map((k,i)=>plan.names[i]+" "+num(k)+(count?"":plan.units[i]||"개")).join(", ");
   if(joint){
-    const msg=joint.candidates.join("·")+"번 식이 "+example(joint)+"일 때 모두 "+show(joint.predicted)+"세트라고 답했습니다. 실제 최대 수량은 "+num(joint.actual)+"세트입니다.";
+    const unit=count?count.unit:"세트";
+    const msg=joint.candidates.join("·")+"번 식이 "+example(joint)+"일 때 모두 "+show(joint.predicted)+unit+"라고 답했습니다. 검산 결과는 "+num(joint.actual)+unit+"입니다.";
     let reason="";
     if(plan.slots){
       const p=joint.certificate.proof;
@@ -174,10 +187,10 @@ function labPanel(batch,sources,plan) {
     }else line("p",num(batch.tested)+"건에서 일치했습니다. 확인한 범위에만 해당합니다.");
   }
   if(batch.replacement){
-    line("p","배분 조건에서 도출한 최대 수량 계산식","ok");
+    line("p",count?"조건에 맞는 계산식":"배분 조건에서 도출한 최대 수량 계산식","ok");
     line("code",batch.replacement);
   }else line("p","교정 방법은 두 제조법을 섞는 범위가 겹치는지 확인해 최대 제작 수를 찾는 것입니다.","ok");
-  line("p","식과 관계없이 재고와 조건에서 다시 계산한 수량을 최종 답으로 사용합니다.");
+  line("p","입력 조건에서 다시 계산한 수량을 최종 답으로 사용합니다.");
   return result.join("\n");
 }
 function makeRecord(q,claims,sources,runLab){
@@ -208,6 +221,7 @@ function recheck(raw){
   return out;
 }
 function putRecord(out){
+  get("problem").value=out.plan.op||"";
   get("q").value=out.input;
   get("guess").value=out.claims.join(", ");
   get("formula").value=out.sources.join("\n");
@@ -232,10 +246,32 @@ get("upload").onchange=async e=>{
   }
 };
 get("demo").onclick=()=>{
+  get("problem").value="";
   get("q").value=AX_DATA.examples[0];
   get("guess").value="";
   get("labControls").open=true;
   get("formula").value="sum([min(a,b),(a+b)//2])\na+b\n2*min(a,b)";
   clearResult();calculate(true);
 };
+get("replay").onclick=()=>{
+  get("problem").value="";
+  get("q").value=AX_DATA.replay.question;
+  get("guess").value="";
+  get("labControls").open=true;
+  get("formula").value=AX_DATA.replay.sources.join("\n");
+  clearResult();calculate(true);
+};
+for(const key of ["boxes","empty","extra","posts","cycles","both","either","exclusive"]){
+  const rule=AX_DATA.rules[key];
+  const item=node("option",rule.title);item.value=key;get("problem").append(item);
+}
+get("problem").onchange=()=>{
+  const key=get("problem").value;
+  if(!key)return;
+  get("q").value=AX_DATA.rules[key].example;
+  get("guess").value=get("formula").value="";
+  get("labControls").open=true;
+  clearResult();calculate();
+};
+get("q").addEventListener("input",()=>get("problem").value="");
 sample(0);

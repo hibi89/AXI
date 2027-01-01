@@ -12,9 +12,10 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"src"))
 from axi.zero import EXAMPLES, REASONS
 from axi.zero_lang import GRAMMAR
+from axi.zero_counts import RULES
 
 WEB=ROOT/"packaging"/"zero"
-FILES=("__init__","zero","zero_engine","zero_lang","zero_lab","zero_desktop","expression","task","model")
+FILES=("__init__","zero","zero_engine","zero_counts","zero_lang","zero_lab","zero_desktop","expression","task","model")
 
 
 def text(path):
@@ -22,9 +23,10 @@ def text(path):
 
 
 def browser():
-    data=json.dumps(dict(**GRAMMAR,examples=EXAMPLES,reasons=REASONS),ensure_ascii=False,sort_keys=True)
+    demo=json.loads(text(WEB/"replay.json"))
+    data=json.dumps(dict(**GRAMMAR,examples=EXAMPLES,reasons=REASONS,rules=RULES,replay=demo),ensure_ascii=False,sort_keys=True)
     assert "</script" not in data.lower()
-    core="const AX_DATA="+data+";\n"+text(WEB/"engine.js")+"\n"+text(WEB/"lab.js")
+    core="const AX_DATA="+data+";\n"+text(WEB/"counts.js")+"\n"+text(WEB/"engine.js")+"\n"+text(WEB/"lab.js")
     html=text(WEB/"page.html").replace("/* ENGINE */",core).replace("/* VIEW */",text(WEB/"view.js"))
     assert "/* ENGINE */" not in html and html.count("</script>")==2
     return html.encode()

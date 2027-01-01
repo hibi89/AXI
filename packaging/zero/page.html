@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
 <meta name="color-scheme" content="light">
-<title>AX ZERO · 재고로 만드는 세트</title>
+<title>AX ZERO · 오프라인 반례 검산</title>
 <style>
 :root{--bg:#f3f4ef;--paper:#fff;--ink:#172f31;--muted:#536964;--line:#d8e0d9;--accent:#006b55;--ice:#e2f4eb;--red:#93431e;--gold:#f6d37c;--hero:#103e38;--soft:#f3f7f4}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);font:16px/1.58 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere;letter-spacing:-.025em}
-button,input,textarea{color:inherit;font:inherit;letter-spacing:inherit}
+button,input,textarea,select{color:inherit;font:inherit;letter-spacing:inherit}
 button,summary{cursor:pointer}
 button{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:14px;font-weight:650;line-height:1.4;background:var(--paper);transition:background .15s ease}
 button:hover{background:var(--soft)}
@@ -45,7 +45,19 @@ input{padding:10px 14px}
 .subtle{color:var(--accent);font-size:13px;border:0;padding:5px 0;background:none;text-decoration:underline;text-underline-offset:3px}
 #demo{padding:8px 12px;border-color:#b8d9cb;background:#eff8f3;color:#005844;margin-top:12px}
 #demo:hover{background:#e2f4eb}
-#lab{margin-top:15px}
+#lab{margin:4px 0 18px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+#lab code{margin-top:10px}
+#problem{font-size:14px;font-weight:600;padding:10px 12px;max-width:100%;width:100%;background:#fff;border:1px solid #c9d5ce;border-radius:10px;margin-bottom:12px}
+#problem option{font-weight:400}
+#replayInfo{line-height:1.6;color:#395e53;background:#e8f4ee;border-radius:10px;padding:11px 13px;margin-top:12px;font-size:13px}
+#replay{background:#e6f4ec;color:#075543;border:1px solid #b6dccc;padding:9px 13px;font-size:13px}
+#replay:hover{background:#d3eadc}
+#tools{margin-top:14px}
+#demo{font-size:13px}
+#lab .found{margin-bottom:11px}
+#split{overflow-wrap:anywhere}
+#claim{overflow-wrap:anywhere}
+@media(max-width:540px){.total{flex-wrap:wrap}.hrow{gap:7px}.line{gap:7px}.line span{min-width:0}#tools button{font-size:12px}.tools button{font-size:12px}}
 #lab h3{margin-bottom:5px}
 #lab p{font-size:14px;line-height:1.6;margin-top:7px}
 #lab .found{background:#fff3df;color:#6b4116;border-radius:9px;padding:12px 14px}
@@ -102,7 +114,7 @@ footer{border-top:1px solid #d2dad1;margin:28px 0 20px;padding-top:15px;display:
 footer span:last-child{white-space:nowrap;letter-spacing:.08em}
 @media(max-width:830px){.wrap{width:min(640px,92%)}.grid{grid-template-columns:1fr}.intro{padding:23px 0 19px}.body,.hero{padding:20px}.tabs{margin-top:14px}.hint{display:none}.input{padding:20px}.intro p{font-size:14px}header{padding:15px 0}}
 @media(max-width:440px){.mark small{display:none}.hero,.input,.body{padding:17px}.tabs button{font-size:12px;padding:6px 10px}textarea{min-height:155px}.tools button{padding:10px 7px;min-width:70px}.online{font-size:12px}table{font-size:13px}td,th{padding-left:6px}footer{flex-direction:column;gap:8px}}
-@media print{body{background:white}.intro,.tabs,.actions,.tools,.hint,footer,#notice,#tools,#loadStatus,#labControls,#guess,.field,details:not([open]){display:none}.grid{display:block}.box{box-shadow:none;border:none}.hero,.hero h2,.hero #reason,.hero #badge,.hero #reason b{background:white;color:black}.hero{padding-bottom:0}.hero:after{display:none}textarea{display:none}#printq{display:block!important;white-space:pre-wrap}#amount{font-size:36px}.body{padding-top:5px}.input{padding-bottom:5px}tr{break-inside:avoid}}
+@media print{body{background:white}.intro,.tabs,.actions,.tools,.hint,footer,#notice,#tools,#problem,#guide,#loadStatus,#labControls,#guess,.field,details:not([open]){display:none}.grid{display:block}.box{box-shadow:none;border:none}.hero,.hero h2,.hero #reason,.hero #badge,.hero #reason b{background:white;color:black}.hero{padding-bottom:0}.hero:after{display:none}textarea{display:none}#printq{display:block!important;white-space:pre-wrap}#amount{font-size:36px}.body{padding-top:5px}.input{padding-bottom:5px}tr{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -112,34 +124,38 @@ footer span:last-child{white-space:nowrap;letter-spacing:.08em}
   <div class="online">오프라인 계산</div>
 </header>
 <main>
-  <div class="intro"><h1>지금 재고로 몇 세트까지 만들 수 있을까?</h1>
-  <p>재료와 한 세트의 구성만 적으세요. 조건을 읽고 실제 배분과 최대 수량을 검산합니다.</p></div>
+  <div class="intro"><h1>수량을 계산하고, 반례로 검산하세요</h1>
+  <p>재고 배분부터 반복 작업까지, 조건을 읽어 계산한 뒤 여러 풀이가 함께 틀리는 경우를 찾습니다.</p></div>
   <div class="grid">
     <section class="box input">
-      <div class="hrow"><h2><label for="q">재고와 조건</label></h2><span class="caption">한국어 · English</span></div>
+      <div class="hrow"><h2><label for="q">계산할 문제</label></h2><span class="caption">한국어 · English</span></div>
       <div class="tabs" aria-label="예시 선택" role="group">
         <button type="button" data-n="0">구슬 세트</button><button type="button" data-n="1">혼합 재료</button>
         <button type="button" data-n="2">두 제조법</button><button type="button" data-n="3">English</button>
       </div>
+      <select id="problem" aria-label="포장, 기둥, 반복, 신호 문제 예시 선택"><option value="">다른 예시 · 포장, 기둥, 반복, 신호</option></select>
       <textarea id="q" maxlength="1600" rows="5" spellcheck="false" autocomplete="off" placeholder="재고와 세트당 필요량을 적어 주세요."></textarea>
       <p id="printq" hidden></p>
-      <label class="field" for="guess">비교할 예상 수량 <span>· 선택</span></label>
+      <label class="field" for="guess">비교할 예상 답 <span>· 선택</span></label>
       <input type="text" id="guess" autocomplete="off" maxlength="132" placeholder="예를 들어 6 또는 6, 6, 7">
       <details id="labControls"><summary>여러 풀이를 반례로 검사하기</summary>
-        <p>재고에 쓴 순서대로 재료는 a, b, c입니다. 식을 한 줄에 하나씩 6개까지 적으세요. 조건에 맞는 작은 재고 조합을 만들어 따로 계산합니다.</p>
+        <p>조건에 쓴 수량은 차례대로 a, b, c입니다. 식을 한 줄에 하나씩 6개까지 적으세요. 작은 입력들을 만들어 따로 계산합니다.</p>
+        <p id="replayInfo" hidden>R034에서 Qwen3-4B가 세 번 모두 같은 식을 냈습니다. 저장된 세 응답을 사용하며 모델을 새로 호출하지 않습니다.</p>
         <label class="field" for="formula">비교할 식 <span>· 선택</span></label>
         <textarea id="formula" maxlength="6150" rows="3" spellcheck="false" autocapitalize="off" placeholder="min(a,b)&#10;(a+b)//2"></textarea>
-        <p>정수와 + − * // % min max abs sum([…])을 씁니다. // 는 내림 나눗셈입니다. 식이 없어도 작은 재고를 검사할 수 있습니다.</p>
+        <p>정수와 + - * // % min max abs sum([…])을 씁니다. // 는 내림 나눗셈, lcm(a,b)는 최소공배수입니다. 식을 비워도 가능한 범위에서 작은 입력으로 검산합니다.</p>
       </details>
       <div class="actions"><button id="clear">지우기</button><button class="primary" id="go">계산하고 검증하기 <span aria-hidden="true">→</span></button></div>
-      <div id="tools"><button id="demo">세 풀이의 공통 오답 찾기</button>
+      <div id="tools"><button id="replay">4B 공통 오답 재현</button>
         <button class="subtle" id="restore">검증서 열기</button><input type="file" accept=".json,application/json" id="upload" hidden></div>
       <p id="loadStatus" role="status"></p>
-      <p class="hint">공통 오답 예시는 구슬 문제와 세 식을 불러옵니다. 계산 단축키는 Ctrl + Enter입니다.</p>
+      <p class="hint">재현은 실험 당시 질문과 세 식을 불러옵니다. Ctrl + Enter로도 계산할 수 있어요.</p>
       <details id="guide"><summary>어떻게 입력하나요?</summary>
         <p>먼저 <code>재고: 사과 10개, 배 6개</code>처럼 적고, 다음 줄에 <code>세트당 사과 2개, 배 1개</code>를 적으세요.</p>
         <p><b>섞어서 사용</b> · <code>사과/배 2개</code>는 두 종류에서 합쳐 2개를 씁니다. <code>아무거나 1개</code>는 전체 재료 중 1개입니다.</p>
         <p><b>두 제조법</b> · <code>사과 2개 + 배 1개 | 사과 1개 + 배 2개</code>처럼 두 가지 완성 조건을 분리합니다. 세트마다 다른 제조법을 쓸 수 있습니다.</p>
+        <p>반복, 포장, 간격, 신호는 위 목록의 예시를 고른 뒤 숫자를 바꿔 보세요. 신호는 0초를 제외하고 마지막 초를 포함합니다. 반복 작업은 끝난 뒤에만 회복합니다.</p>
+        <button id="demo">구슬 문제로 서로 다른 세 식 비교</button>
         <p>재료는 1~8가지, 수량은 정수입니다. 가격, 예외, 단위 환산은 지원하지 않아요. 결과의 조건이 의도와 같은지 확인하세요.</p>
       </details>
     </section>
@@ -152,10 +168,10 @@ footer span:last-child{white-space:nowrap;letter-spacing:.08em}
       <div class="body" id="detail">
         <p id="claim" hidden></p>
         <div id="lab" hidden></div>
-        <h3>재고 사용량</h3>
-        <table aria-label="재료별 사용량"><thead><tr><th>재료</th><th>재고</th><th>사용</th><th>남음</th></tr></thead><tbody id="rows"></tbody></table>
+        <div id="usage"><h3>재고 사용량</h3>
+        <table aria-label="재료별 사용량"><thead><tr><th>재료</th><th>재고</th><th>사용</th><th>남음</th></tr></thead><tbody id="rows"></tbody></table></div>
         <h3 class="subheading" id="needTitle">읽어낸 조건</h3><div id="requirements"></div>
-        <details id="distribution"><summary>배분과 검산 근거 보기</summary><p id="split"></p></details>
+        <details id="distribution"><summary id="moreLabel">배분과 검산 근거 보기</summary><p id="split"></p></details>
         <div class="tools"><button id="copy">결과 복사</button><button id="save">검증서 저장</button><button id="print">인쇄</button></div>
         <div role="status" id="notice"></div>
       </div>

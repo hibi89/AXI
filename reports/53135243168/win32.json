@@ -1,0 +1,775 @@
+{
+  "run": 53135243168,
+  "head": "2e66b4f26ad71b3f92663b73859ef312fe357c16",
+  "job": 164540536505,
+  "os": "win32",
+  "frozen": "1d9ba3300a66675e932a3893cbdfb0758374df615210ec6399b014fbb7c0b001",
+  "groups": {
+    "repeat": {
+      "perTask": {
+        "shelter": {
+          "confirmed": true,
+          "micro": 122,
+          "tested": 123,
+          "shared": 122,
+          "unanimous": 0,
+          "variableFree": 0,
+          "invalid": 1,
+          "arms": {
+            "first": [
+              0,
+              64,
+              0
+            ],
+            "vote": [
+              0,
+              64,
+              0
+            ],
+            "trigger": [
+              64,
+              0,
+              0
+            ],
+            "repair": [
+              64,
+              0,
+              0
+            ],
+            "text": [
+              64,
+              0,
+              0
+            ]
+          }
+        },
+        "mosaic": {
+          "confirmed": null,
+          "micro": 121,
+          "tested": 122,
+          "shared": 0,
+          "unanimous": 0,
+          "variableFree": 0,
+          "invalid": 0,
+          "arms": {
+            "first": [
+              0,
+              64,
+              0
+            ],
+            "vote": [
+              0,
+              0,
+              64
+            ],
+            "trigger": [
+              0,
+              0,
+              64
+            ],
+            "repair": [
+              64,
+              0,
+              0
+            ],
+            "text": [
+              64,
+              0,
+              0
+            ]
+          }
+        },
+        "samples": {
+          "confirmed": true,
+          "micro": 227,
+          "tested": 228,
+          "shared": 227,
+          "unanimous": 0,
+          "variableFree": 0,
+          "invalid": 0,
+          "arms": {
+            "first": [
+              0,
+              64,
+              0
+            ],
+            "vote": [
+              0,
+              64,
+              0
+            ],
+            "trigger": [
+              64,
+              0,
+              0
+            ],
+            "repair": [
+              64,
+              0,
+              0
+            ],
+            "text": [
+              64,
+              0,
+              0
+            ]
+          }
+        },
+        "drives": {
+          "confirmed": true,
+          "micro": 121,
+          "tested": 122,
+          "shared": 121,
+          "unanimous": 121,
+          "variableFree": 0,
+          "invalid": 0,
+          "arms": {
+            "first": [
+              0,
+              64,
+              0
+            ],
+            "vote": [
+              0,
+              64,
+              0
+            ],
+            "trigger": [
+              64,
+              0,
+              0
+            ],
+            "repair": [
+              64,
+              0,
+              0
+            ],
+            "text": [
+              64,
+              0,
+              0
+            ]
+          }
+        },
+        "필름": {
+          "confirmed": true,
+          "micro": 220,
+          "tested": 221,
+          "shared": 37,
+          "unanimous": 0,
+          "variableFree": 0,
+          "invalid": 0,
+          "arms": {
+            "first": [
+              0,
+              64,
+              0
+            ],
+            "vote": [
+              0,
+              0,
+              64
+            ],
+            "trigger": [
+              64,
+              0,
+              0
+            ],
+            "repair": [
+              64,
+              0,
+              0
+            ],
+            "text": [
+              64,
+              0,
+              0
+            ]
+          }
+        },
+        "잔치": {
+          "confirmed": true,
+          "micro": 218,
+          "tested": 219,
+          "shared": 218,
+          "unanimous": 143,
+          "variableFree": 0,
+          "invalid": 0,
+          "arms": {
+            "first": [
+              0,
+              64,
+              0
+            ],
+            "vote": [
+              0,
+              64,
+              0
+            ],
+            "trigger": [
+              64,
+              0,
+              0
+            ],
+            "repair": [
+              64,
+              0,
+              0
+            ],
+            "text": [
+              64,
+              0,
+              0
+            ]
+          }
+        },
+        "인쇄": {
+          "confirmed": true,
+          "micro": 219,
+          "tested": 220,
+          "shared": 16,
+          "unanimous": 0,
+          "variableFree": 1,
+          "invalid": 0,
+          "arms": {
+            "first": [
+              0,
+              64,
+              0
+            ],
+            "vote": [
+              0,
+              0,
+              64
+            ],
+            "trigger": [
+              64,
+              0,
+              0
+            ],
+            "repair": [
+              64,
+              0,
+              0
+            ],
+            "text": [
+              64,
+              0,
+              0
+            ]
+          }
+        },
+        "배지": {
+          "confirmed": true,
+          "micro": 272,
+          "tested": 273,
+          "shared": 138,
+          "unanimous": 10,
+          "variableFree": 0,
+          "invalid": 0,
+          "arms": {
+            "first": [
+              0,
+              64,
+              0
+            ],
+            "vote": [
+              0,
+              4,
+              60
+            ],
+            "trigger": [
+              64,
+              0,
+              0
+            ],
+            "repair": [
+              64,
+              0,
+              0
+            ],
+            "text": [
+              64,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "arms": {
+        "first": {
+          "solved": 0,
+          "solvePct": 0,
+          "ok": 0,
+          "wrong": 512,
+          "hold": 0,
+          "accuracy": 0,
+          "errorPct": 100,
+          "holdPct": 0,
+          "answeredAccuracy": 0
+        },
+        "vote": {
+          "solved": 0,
+          "solvePct": 0,
+          "ok": 0,
+          "wrong": 260,
+          "hold": 252,
+          "accuracy": 0,
+          "errorPct": 50.781,
+          "holdPct": 49.219,
+          "answeredAccuracy": 0
+        },
+        "trigger": {
+          "solved": 7,
+          "solvePct": 87.5,
+          "ok": 448,
+          "wrong": 0,
+          "hold": 64,
+          "accuracy": 87.5,
+          "errorPct": 0,
+          "holdPct": 12.5,
+          "answeredAccuracy": 100,
+          "pass": true
+        },
+        "repair": {
+          "solved": 8,
+          "solvePct": 100,
+          "ok": 512,
+          "wrong": 0,
+          "hold": 0,
+          "accuracy": 100,
+          "errorPct": 0,
+          "holdPct": 0,
+          "answeredAccuracy": 100,
+          "pass": true
+        },
+        "text": {
+          "solved": 8,
+          "solvePct": 100,
+          "ok": 512,
+          "wrong": 0,
+          "hold": 0,
+          "accuracy": 100,
+          "errorPct": 0,
+          "holdPct": 0,
+          "answeredAccuracy": 100
+        }
+      },
+      "changes": {
+        "trigger": {
+          "CC": 0,
+          "CW": 0,
+          "CH": 0,
+          "WC": 260,
+          "WW": 0,
+          "WH": 0,
+          "HC": 188,
+          "HW": 0,
+          "HH": 64
+        },
+        "repair": {
+          "CC": 0,
+          "CW": 0,
+          "CH": 0,
+          "WC": 260,
+          "WW": 0,
+          "WH": 0,
+          "HC": 252,
+          "HW": 0,
+          "HH": 0
+        }
+      },
+      "calls": 24,
+      "modelSeconds": 171.016,
+      "variableFree": 1,
+      "invalid": 1,
+      "confirmed": 7,
+      "shared": 879,
+      "unanimous": 274,
+      "allThreeTasks": 3
+    },
+    "new": {
+      "perTask": {
+        "audio": {
+          "confirmed": true,
+          "micro": 121,
+          "tested": 122,
+          "shared": 12,
+          "unanimous": 0,
+          "variableFree": 0,
+          "invalid": 0,
+          "arms": {
+            "first": [
+              0,
+              64,
+              0
+            ],
+            "vote": [
+              0,
+              0,
+              64
+            ],
+            "trigger": [
+              64,
+              0,
+              0
+            ],
+            "repair": [
+              64,
+              0,
+              0
+            ],
+            "text": [
+              64,
+              0,
+              0
+            ]
+          }
+        },
+        "survey": {
+          "confirmed": true,
+          "micro": 121,
+          "tested": 122,
+          "shared": 121,
+          "unanimous": 10,
+          "variableFree": 0,
+          "invalid": 0,
+          "arms": {
+            "first": [
+              0,
+              64,
+              0
+            ],
+            "vote": [
+              0,
+              64,
+              0
+            ],
+            "trigger": [
+              64,
+              0,
+              0
+            ],
+            "repair": [
+              64,
+              0,
+              0
+            ],
+            "text": [
+              64,
+              0,
+              0
+            ]
+          }
+        },
+        "fixture": {
+          "confirmed": true,
+          "micro": 222,
+          "tested": 223,
+          "shared": 23,
+          "unanimous": 0,
+          "variableFree": 1,
+          "invalid": 0,
+          "arms": {
+            "first": [
+              0,
+              64,
+              0
+            ],
+            "vote": [
+              0,
+              0,
+              64
+            ],
+            "trigger": [
+              64,
+              0,
+              0
+            ],
+            "repair": [
+              64,
+              0,
+              0
+            ],
+            "text": [
+              64,
+              0,
+              0
+            ]
+          }
+        },
+        "studio": {
+          "confirmed": true,
+          "micro": 218,
+          "tested": 219,
+          "shared": 218,
+          "unanimous": 218,
+          "variableFree": 0,
+          "invalid": 0,
+          "arms": {
+            "first": [
+              0,
+              64,
+              0
+            ],
+            "vote": [
+              0,
+              64,
+              0
+            ],
+            "trigger": [
+              64,
+              0,
+              0
+            ],
+            "repair": [
+              64,
+              0,
+              0
+            ],
+            "text": [
+              64,
+              0,
+              0
+            ]
+          }
+        },
+        "학습": {
+          "confirmed": true,
+          "micro": 217,
+          "tested": 218,
+          "shared": 217,
+          "unanimous": 217,
+          "variableFree": 0,
+          "invalid": 0,
+          "arms": {
+            "first": [
+              0,
+              64,
+              0
+            ],
+            "vote": [
+              0,
+              64,
+              0
+            ],
+            "trigger": [
+              64,
+              0,
+              0
+            ],
+            "repair": [
+              64,
+              0,
+              0
+            ],
+            "text": [
+              64,
+              0,
+              0
+            ]
+          }
+        },
+        "모둠": {
+          "confirmed": true,
+          "micro": 219,
+          "tested": 220,
+          "shared": 219,
+          "unanimous": 6,
+          "variableFree": 0,
+          "invalid": 0,
+          "arms": {
+            "first": [
+              0,
+              64,
+              0
+            ],
+            "vote": [
+              0,
+              64,
+              0
+            ],
+            "trigger": [
+              64,
+              0,
+              0
+            ],
+            "repair": [
+              64,
+              0,
+              0
+            ],
+            "text": [
+              64,
+              0,
+              0
+            ]
+          }
+        },
+        "영상": {
+          "confirmed": true,
+          "micro": 121,
+          "tested": 122,
+          "shared": 13,
+          "unanimous": 0,
+          "variableFree": 0,
+          "invalid": 0,
+          "arms": {
+            "first": [
+              0,
+              64,
+              0
+            ],
+            "vote": [
+              0,
+              7,
+              57
+            ],
+            "trigger": [
+              64,
+              0,
+              0
+            ],
+            "repair": [
+              64,
+              0,
+              0
+            ],
+            "text": [
+              64,
+              0,
+              0
+            ]
+          }
+        },
+        "직물": {
+          "confirmed": true,
+          "micro": 289,
+          "tested": 290,
+          "shared": 289,
+          "unanimous": 3,
+          "variableFree": 0,
+          "invalid": 0,
+          "arms": {
+            "first": [
+              0,
+              64,
+              0
+            ],
+            "vote": [
+              0,
+              64,
+              0
+            ],
+            "trigger": [
+              64,
+              0,
+              0
+            ],
+            "repair": [
+              64,
+              0,
+              0
+            ],
+            "text": [
+              64,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "arms": {
+        "first": {
+          "solved": 0,
+          "solvePct": 0,
+          "ok": 0,
+          "wrong": 512,
+          "hold": 0,
+          "accuracy": 0,
+          "errorPct": 100,
+          "holdPct": 0,
+          "answeredAccuracy": 0
+        },
+        "vote": {
+          "solved": 0,
+          "solvePct": 0,
+          "ok": 0,
+          "wrong": 327,
+          "hold": 185,
+          "accuracy": 0,
+          "errorPct": 63.867,
+          "holdPct": 36.133,
+          "answeredAccuracy": 0
+        },
+        "trigger": {
+          "solved": 8,
+          "solvePct": 100,
+          "ok": 512,
+          "wrong": 0,
+          "hold": 0,
+          "accuracy": 100,
+          "errorPct": 0,
+          "holdPct": 0,
+          "answeredAccuracy": 100,
+          "pass": true
+        },
+        "repair": {
+          "solved": 8,
+          "solvePct": 100,
+          "ok": 512,
+          "wrong": 0,
+          "hold": 0,
+          "accuracy": 100,
+          "errorPct": 0,
+          "holdPct": 0,
+          "answeredAccuracy": 100,
+          "pass": true
+        },
+        "text": {
+          "solved": 8,
+          "solvePct": 100,
+          "ok": 512,
+          "wrong": 0,
+          "hold": 0,
+          "accuracy": 100,
+          "errorPct": 0,
+          "holdPct": 0,
+          "answeredAccuracy": 100
+        }
+      },
+      "changes": {
+        "trigger": {
+          "CC": 0,
+          "CW": 0,
+          "CH": 0,
+          "WC": 327,
+          "WW": 0,
+          "WH": 0,
+          "HC": 185,
+          "HW": 0,
+          "HH": 0
+        },
+        "repair": {
+          "CC": 0,
+          "CW": 0,
+          "CH": 0,
+          "WC": 327,
+          "WW": 0,
+          "WH": 0,
+          "HC": 185,
+          "HW": 0,
+          "HH": 0
+        }
+      },
+      "calls": 24,
+      "modelSeconds": 160.29,
+      "variableFree": 1,
+      "invalid": 0,
+      "confirmed": 8,
+      "shared": 1112,
+      "unanimous": 454,
+      "allThreeTasks": 5
+    }
+  }
+}

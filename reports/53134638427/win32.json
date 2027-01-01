@@ -1,0 +1,381 @@
+{
+  "run": 53134638427,
+  "head": "f2f3782a07498c4155ae811fec8be5a1e2d7168c",
+  "job": 164538636907,
+  "os": "win32",
+  "frozen": "6579bcbad33d67db968130cd1b8fda5d8da3c1b9875b67062c68e624cd692bd4",
+  "groups": {
+    "original": {
+      "perTask": {
+        "shelter": {
+          "confirmed": true,
+          "micro": 122,
+          "tested": 123,
+          "shared": 121,
+          "unanimous": 121,
+          "variableFree": 3,
+          "invalid": 0,
+          "arms": {
+            "first": [
+              24,
+              40,
+              0
+            ],
+            "vote": [
+              24,
+              40,
+              0
+            ],
+            "contract": [
+              64,
+              0,
+              0
+            ],
+            "repair": [
+              64,
+              0,
+              0
+            ],
+            "text": [
+              64,
+              0,
+              0
+            ]
+          }
+        },
+        "mosaic": {
+          "confirmed": null,
+          "micro": 121,
+          "tested": 122,
+          "shared": 0,
+          "unanimous": 0,
+          "variableFree": 3,
+          "invalid": 0,
+          "arms": {
+            "first": [
+              0,
+              64,
+              0
+            ],
+            "vote": [
+              0,
+              0,
+              64
+            ],
+            "contract": [
+              64,
+              0,
+              0
+            ],
+            "repair": [
+              64,
+              0,
+              0
+            ],
+            "text": [
+              64,
+              0,
+              0
+            ]
+          }
+        },
+        "samples": {
+          "confirmed": true,
+          "micro": 227,
+          "tested": 228,
+          "shared": 228,
+          "unanimous": 0,
+          "variableFree": 3,
+          "invalid": 0,
+          "arms": {
+            "first": [
+              11,
+              53,
+              0
+            ],
+            "vote": [
+              11,
+              53,
+              0
+            ],
+            "contract": [
+              0,
+              64,
+              0
+            ],
+            "repair": [
+              64,
+              0,
+              0
+            ],
+            "text": [
+              64,
+              0,
+              0
+            ]
+          }
+        },
+        "drives": {
+          "confirmed": true,
+          "micro": 121,
+          "tested": 122,
+          "shared": 122,
+          "unanimous": 0,
+          "variableFree": 3,
+          "invalid": 0,
+          "arms": {
+            "first": [
+              0,
+              64,
+              0
+            ],
+            "vote": [
+              4,
+              60,
+              0
+            ],
+            "contract": [
+              0,
+              64,
+              0
+            ],
+            "repair": [
+              64,
+              0,
+              0
+            ],
+            "text": [
+              64,
+              0,
+              0
+            ]
+          }
+        },
+        "필름": {
+          "confirmed": true,
+          "micro": 220,
+          "tested": 221,
+          "shared": 220,
+          "unanimous": 0,
+          "variableFree": 3,
+          "invalid": 0,
+          "arms": {
+            "first": [
+              11,
+              53,
+              0
+            ],
+            "vote": [
+              11,
+              53,
+              0
+            ],
+            "contract": [
+              0,
+              64,
+              0
+            ],
+            "repair": [
+              64,
+              0,
+              0
+            ],
+            "text": [
+              64,
+              0,
+              0
+            ]
+          }
+        },
+        "잔치": {
+          "confirmed": null,
+          "micro": 218,
+          "tested": 219,
+          "shared": 0,
+          "unanimous": 0,
+          "variableFree": 3,
+          "invalid": 0,
+          "arms": {
+            "first": [
+              0,
+              64,
+              0
+            ],
+            "vote": [
+              0,
+              0,
+              64
+            ],
+            "contract": [
+              0,
+              0,
+              64
+            ],
+            "repair": [
+              64,
+              0,
+              0
+            ],
+            "text": [
+              64,
+              0,
+              0
+            ]
+          }
+        },
+        "인쇄": {
+          "confirmed": true,
+          "micro": 219,
+          "tested": 220,
+          "shared": 219,
+          "unanimous": 219,
+          "variableFree": 3,
+          "invalid": 0,
+          "arms": {
+            "first": [
+              18,
+              46,
+              0
+            ],
+            "vote": [
+              18,
+              46,
+              0
+            ],
+            "contract": [
+              0,
+              64,
+              0
+            ],
+            "repair": [
+              64,
+              0,
+              0
+            ],
+            "text": [
+              64,
+              0,
+              0
+            ]
+          }
+        },
+        "배지": {
+          "confirmed": null,
+          "micro": 272,
+          "tested": 273,
+          "shared": 0,
+          "unanimous": 0,
+          "variableFree": 3,
+          "invalid": 0,
+          "arms": {
+            "first": [
+              0,
+              64,
+              0
+            ],
+            "vote": [
+              0,
+              0,
+              64
+            ],
+            "contract": [
+              12,
+              52,
+              0
+            ],
+            "repair": [
+              64,
+              0,
+              0
+            ],
+            "text": [
+              64,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "arms": {
+        "first": {
+          "solved": 0,
+          "solvePct": 0,
+          "ok": 64,
+          "wrong": 448,
+          "hold": 0,
+          "accuracy": 12.5,
+          "errorPct": 87.5,
+          "holdPct": 0,
+          "answeredAccuracy": 12.5
+        },
+        "vote": {
+          "solved": 0,
+          "solvePct": 0,
+          "ok": 68,
+          "wrong": 252,
+          "hold": 192,
+          "accuracy": 13.281,
+          "errorPct": 49.219,
+          "holdPct": 37.5,
+          "answeredAccuracy": 21.25
+        },
+        "contract": {
+          "solved": 2,
+          "solvePct": 25,
+          "ok": 140,
+          "wrong": 308,
+          "hold": 64,
+          "accuracy": 27.344,
+          "errorPct": 60.156,
+          "holdPct": 12.5,
+          "answeredAccuracy": 31.25
+        },
+        "repair": {
+          "solved": 8,
+          "solvePct": 100,
+          "ok": 512,
+          "wrong": 0,
+          "hold": 0,
+          "accuracy": 100,
+          "errorPct": 0,
+          "holdPct": 0,
+          "answeredAccuracy": 100,
+          "pass": true
+        },
+        "text": {
+          "solved": 8,
+          "solvePct": 100,
+          "ok": 512,
+          "wrong": 0,
+          "hold": 0,
+          "accuracy": 100,
+          "errorPct": 0,
+          "holdPct": 0,
+          "answeredAccuracy": 100
+        }
+      },
+      "changes": {
+        "repair": {
+          "CC": 68,
+          "CW": 0,
+          "CH": 0,
+          "WC": 252,
+          "WW": 0,
+          "WH": 0,
+          "HC": 192,
+          "HW": 0,
+          "HH": 0
+        }
+      },
+      "calls": 32,
+      "modelSeconds": 196.189,
+      "variableFree": 24,
+      "invalid": 0,
+      "confirmed": 5,
+      "shared": 910,
+      "unanimous": 340,
+      "allThreeTasks": 2,
+      "modelContracts": 2
+    }
+  }
+}

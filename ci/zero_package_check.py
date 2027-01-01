@@ -20,6 +20,9 @@ import zero_build as build
 from axi.zero import EXAMPLES,answer,verify_answer
 from zero_domains30 import TEXT,inputs
 from zero_language_audit import GOOD,HOLD
+from axi.zero_counts import EXAMPLES as COUNT,RULES
+from zero_domains34 import TEMPLATES as TRAIN,rows as material_rows
+from zero_domains35 import TEMPLATES as NUMERIC,rows as count_rows
 
 NODE=r"""
 const engine=createZero(AX_DATA);
@@ -34,11 +37,11 @@ for(const [q,value] of cases){
   solved++;
   const ok=x=>engine.verify(r.plan,x);
   if(!ok(r))throw Error("witness");
-  for(const part of ["value","left","proof","allocation"]){
+  for(const part of r.plan.op?["value","proof"]:["value","left","proof","allocation"]){
     const x=JSON.parse(JSON.stringify(r));
     if(part==="value")x.value++;
     if(part==="left")x.left[0]++;
-    if(part==="proof")x.proof[x.plan.slots?"required":"min"]++;
+    if(part==="proof")x.proof[x.plan.op?Object.keys(x.proof)[0]:x.plan.slots?"required":"min"]++;
     if(part==="allocation")x.allocation[0][0]++;
     if(ok(x))throw Error("bad "+part);
     altered++;
@@ -117,6 +120,19 @@ QA=r"""
   el("go").click();
   check(el("detail").hidden,"too-many");
   el("clear").click();
+  el("replay").click();
+  check(!el("replayInfo").hidden&&snapshot.value===6&&snapshot.lab.predictions[0].predicted===105,"replay-4b");
+  check(snapshot.lab.shared.x.join(",")==="0,0,1"&&snapshot.lab.shared.actual===0,"replay-counterexample");
+  for(const [op,k] of Object.entries({boxes:5,empty:2,extra:4,posts:9,cycles:4,both:2,either:8,exclusive:11})){
+    el("problem").value=op;
+    el("problem").dispatchEvent(new Event("change"));
+    check(el("usage").hidden&&el("amount").textContent===String(k)&&snapshot.lab.microcases>0,op);
+    check(recheck(JSON.stringify(snapshot)).value===k,"recheck-"+op);
+    check(el("replayInfo").hidden&&doc.scrollWidth<=innerWidth,"layout-"+op);
+  }
+  document.querySelector('[data-n="1"]').click();
+  check(!el("usage").hidden,"redisplay");
+  el("clear").click();
   el("guide").open=true;
   check(doc.scrollWidth<=innerWidth,"guide");
   doc.dataset.qa="pass";
@@ -144,6 +160,7 @@ def cli(folder):
     assert out["lab"]["predictions"][0]["errors"]==118
     assert verify_answer(EXAMPLES[0],out)
     assert call("재고: 사과 10개, 배 4개. 세트당 사과 1개, 배 1개")["value"]==4
+    assert call(COUNT[5],"--formula","c // lcm(a,b) + 1")["lab"]["predictions"][0]["status"]=="refuted"
     assert call("재고: 사과 1개. 세트당 배 3개",rc=3)["status"]=="HOLD"
     src=("import sys;sys.path.insert(0,sys.argv[1]);import axi.zero_desktop,axi.model;"
          "assert sys.argv[1] in axi.zero_desktop.__file__")
@@ -157,7 +174,10 @@ def node_checks(html,folder):
         for obj in ast.walk(ast.parse(path.read_text(encoding="utf8"))):
             if isinstance(obj,ast.Constant) and isinstance(obj.value,str) and len(obj.value)>=16:
                 samples.append(obj.value)
-    samples.extend([q for q,_ in GOOD]+HOLD)
+    samples.extend([q for q,_ in GOOD]+HOLD+list(COUNT))
+    for tasks,rows in [(NUMERIC,count_rows),(TRAIN,material_rows)]:
+        for name,line in tasks.items():
+            samples.extend(line.format(*row) for row in rows(name))
     for name,template in TEXT.items():
         samples.extend(template.format(**x) for x in inputs(name,"qa-031",64,True))
     for t in range(320):
@@ -176,14 +196,24 @@ def node_checks(html,folder):
         assert answer(q)["status"]=="SOLVED",(q,answer(q))
         samples.append(q)
     cases=[[q,answer(q).get("value")] for q in dict.fromkeys(samples)]
+    replay=json.loads((ROOT/"packaging"/"zero"/"replay.json").read_bytes())
+    evidence=ROOT/"reports"/str(replay["run"])/"win32.jsonl"
+    row=next(r for r in map(json.loads,evidence.read_bytes().splitlines())
+             if r.get("name")==replay["name"] and r["case"]=="choice")
+    assert row["lab"]["model_candidates"]==replay["sources"] and row["question"]==replay["question"]
     challenge=[]
     probes=[
         ["sum([min(a,b),(a+b)//2])","a+b","2*min(a,b)","min(a,b,(a+b)//3)"],
         ["a//0","abs(a-b)","a//-3","b%(-2)","min(a)","x"],
         ["2**8","__import__('os')","(b+c)*2%3","min([a,b])","sum([a,-b])","a//3"],
     ]
-    for i,q in enumerate(list(EXAMPLES)+[s.format(**inputs(k,"lab-31",1)[0]) for k,s in TEXT.items()]):
-        for src in probes:
+    for i,q in enumerate(list(EXAMPLES)+[s.format(**inputs(k,"lab-31",1)[0]) for k,s in TEXT.items()]+list(COUNT)+[replay["question"]]):
+        suite=list(probes)
+        if q in COUNT:
+            suite.append([list(RULES.values())[COUNT.index(q)]["formula"],"a+b","b+a"])
+        if q==replay["question"]:
+            suite.append(replay["sources"])
+        for src in suite:
             lab=answer(q,formulas=src)["lab"]
             joint=lab["shared"]
             expected=[lab["microcases"],lab["tested"],lab["shared_cases"],lab["unanimous_cases"],
@@ -227,7 +257,7 @@ def chrome_checks(path,screenshot=False):
         widths.append(int(re.search('data-width="([0-9]+)"',dom)[1]))
     if screenshot:
         screen=folder/"demo.html"
-        screen.write_text(html.replace("</body>",'<script>document.getElementById("demo").click()</script></body>'),encoding="utf8")
+        screen.write_text(html.replace("</body>",'<script>document.getElementById("replay").click()</script></body>'),encoding="utf8")
         start=[arg if not arg.startswith("--window-size") else "--window-size=1376,1700" for arg in start]
         preview=folder/"screen.png"
         subprocess.run([*start,"--screenshot="+str(preview),screen.as_uri()],

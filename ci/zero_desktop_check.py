@@ -5,6 +5,7 @@ root=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(root/"src"))
 import tkinter as tk
 from axi.zero_desktop import build
+from axi.zero_counts import EXAMPLES as COUNT
 
 def check():
     window=tk.Tk()
@@ -36,8 +37,14 @@ def check():
             assert str(ui["copy"]["state"])=="disabled"
             ui["fill"](None)
             assert title()=="—"
+            for i,expected in enumerate(("5개","2칸","4개","9개","4회","2회","8회","11회")):
+                ui["fill"](None)
+                ui["question"].insert("end",COUNT[i])
+                ui["calculate"]()
+                assert title()==expected,(i,title())
+                assert "계산 근거" in ui["details"].get("1.0","end")
         assert not errors,errors
-        print("R001 "+json.dumps(dict(case="tk",os=sys.platform,geometry=3,examples=12,
+        print("R001 "+json.dumps(dict(case="tk",os=sys.platform,geometry=3,examples=36,
             holds=3,stale_cleared=True,tk=window.tk.call("info","patchlevel"))))
     finally:
         window.destroy()
