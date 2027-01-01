@@ -1,4 +1,4 @@
-name: AXI speed R063E
+name: AXI speed R063F
 on:
   push:
     branches: [research/axi-speed]
@@ -22,10 +22,13 @@ jobs:
         with:
           python-version: '3.11'
       - name: Independently verify every narrowing step and smallest possible worst-case clarification over each pair
-        run: python -I -B -X utf8 ci/zero_order_active.py
+        run: python -I -B -X utf8 ci/zero_order_active.py --strict
       - name: Check all ordering variants across both engines
         if: always()
         run: python -I -B -X utf8 ci/zero_order_parity.py
       - name: Verify the workbench and orders together
         if: always()
         run: python -I -B -X utf8 ci/zero_work_tests.py
+      - name: Answer a clarification in the offline UI, check uniqueness and undo
+        if: always()
+        run: python -I -B -X utf8 ci/zero_work_package.py

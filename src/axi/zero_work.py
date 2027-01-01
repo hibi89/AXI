@@ -95,6 +95,10 @@ def proposal_from_text(question,records):
     return out
 
 
+def no_records(value):
+    return value is None or (isinstance(value,str) and len(value)<=160000 and not value.strip())
+
+
 def looks_like_table(text):
     lines=text.splitlines()
     return len(lines)>2 and (any(sum(s in line for line in lines)>1 for s in ("\t","|",",")) or any(line.strip()[:1].isdigit() for line in lines[1:]))
@@ -103,7 +107,7 @@ def looks_like_table(text):
 def answer(question, records=None, *, model=None, draft=None, compare=None):
     try:
         from .zero_order_read import is_sequence
-        if records is None and is_sequence(question) and not looks_like_table(question):
+        if no_records(records) and is_sequence(question) and not looks_like_table(question):
             from .zero_order import answer_order
             if compare is not None:
                 need(draft is None and model is None and type(compare) is str,"candidate")
@@ -121,7 +125,7 @@ def answer(question, records=None, *, model=None, draft=None, compare=None):
 def verify(question, records, result, *, draft=None):
     """Recompute from original data, not the submitted tree. No model requests."""
     try:
-        if type(result) is dict and result.get("kind")=="order" and records is None:
+        if type(result) is dict and result.get("kind")=="order" and no_records(records):
             from .zero_order import verify_order
             return verify_order(question,result,draft=draft)
         if type(result) is not dict or result.get("status")!="SOLVED":

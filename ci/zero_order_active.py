@@ -87,4 +87,7 @@ def explore():
 
 if __name__=="__main__":
     assert __debug__
-    compare(list(audited())+list(explore()),web_engine())
+    sys.path.insert(0,str(ROOT/"tests"))
+    from test_zero_work_clarify import DATA,POS,NEG,ORDER_NEG
+    more=[(q,DATA,None) for q,_ in POS]+[(q,DATA,None) for q in NEG]+[(q,None,None) for q in ORDER_NEG]
+    compare(list(audited())+list(explore())+more,web_engine())

@@ -8,7 +8,7 @@
     Array.isArray(n)?(n.map(fmt).join(", ")||"없음"):typeof n==="object"?
       (Object.entries(n).map(([k,v])=>k+" "+fmt(v)).join(", ")||"없음"):typeof n==="number"?n.toLocaleString("ko-KR"):String(n);
   const replay=q=>samples.find(s=>s.trial&&s.question===q)?.trial;
-  const buttons=[];
+  const buttons=[],answersAdded=[];
   const describe=(row,schema)=>Object.entries(row).map(([k,v])=>k+" "+fmt(v)+(schema[k]?.unit||"")).join(" · ");
   let trace=null,revision=0,filter=false,trial=false;
   const nav=useWork=>{
@@ -127,9 +127,44 @@
     if(!ok&&a.remaining){
       box.append(make("strong","두 가지 예를 비교해 보세요."));
       for(const v of a.examples)box.append(make("p",seq(v),"w-sequence"));
-      const index=a.examples[0].findIndex((v,i)=>v!==a.examples[1][i]);
-      const names=a.examples.map(v=>v[index]);
-      box.append(make("p","‘"+names[0]+"’, ‘"+names[1]+"’ 중 어느 쪽이 먼저인가요? 조건을 추가하고 다시 검산하세요."));
+      const [m,n]=a.ask;
+      box.append(make("p","‘"+m.first+"’, ‘"+n.first+"’ 중 어느 쪽이 먼저인가요?"));
+      box.append(make("p","어느 쪽을 골라도 남는 경우가 적도록 두 작업을 골랐습니다. 실제로 아는 조건만 추가하세요."));
+      const options=make("div","","w-options");
+      for(const row of a.ask){
+        const last=row.first.at(-1),particle=/[가-힣]/.test(last)&&(last.charCodeAt(0)-44032)%28?"이":"가";
+        const clause=row.first+particle+" "+row.second+"보다 먼저야.";
+        const question=$("wQuestion").value.trim();
+        const joined=question+(/[.?!;]$/.test(question)?" ":". ")+clause;
+        const choose=make("button",row.first+" 먼저 · "+fmt(row.remaining)+"가지");
+        choose.type="button";choose.title=clause;
+        choose.disabled=r.facts.length>=18||joined.length>800;
+        choose.onclick=()=>{
+          const previous=state();
+          const fresh=compute({...previous,question:joined});
+          if(!fresh.result.audit||fresh.result.audit.remaining!==row.remaining||
+             !engine.same(fresh.result.items,r.items)||!engine.same(fresh.result.facts.slice(0,-1),r.facts)){
+            $("wNotice").textContent="조건을 추가한 결과가 예상과 달라서 원래 질문을 유지했습니다.";
+            return;
+          }
+          answersAdded.push(previous.question);
+          $("wQuestion").value=joined;
+          buttons.forEach(b=>b.setAttribute("aria-pressed","false"));
+          reset();render(fresh);$("wResult").focus();
+        };
+        options.append(choose);
+      }
+      box.append(options);
+      if([...options.children].some(v=>v.disabled))box.append(make("p","입력 길이나 조건 수가 한도에 이르렀습니다. 문장을 줄인 뒤 다시 시도하세요."));
+    }
+    if(answersAdded.length){
+      const undo=make("button","마지막 조건 취소","subtle");
+      undo.id="wUndo";undo.type="button";
+      undo.onclick=()=>{
+        $("wQuestion").value=answersAdded.pop();
+        calculate();$("wResult").focus();
+      };
+      box.append(make("p","직접 추가한 조건 "+answersAdded.length+"개"),undo);
     }
     if(!a.remaining){
       box.append(make("strong","함께 지킬 수 없는 조건"));
@@ -229,6 +264,7 @@
     if(focus&&matchMedia("(max-width:830px)").matches)$("wResult").focus();
   }
   function put(input){
+    answersAdded.length=0;
     $("wQuestion").value=input.question;$("wData").value=input.records;
     $("wPrevious").value=input.previous;
     $("wPrior").open=!!input.previous;chooseSource(input.trial);
@@ -251,6 +287,7 @@
   $("wFilter").onclick=()=>{if(trace&&trace.rows){filter=!filter;renderRows()}};
   for(const id of ["wQuestion","wData","wPrevious"]){
     $(id).addEventListener("input",()=>{
+      answersAdded.length=0;
       if(id!=="wData"&&trial)chooseSource(false);
       for(const b of buttons)b.setAttribute("aria-pressed","false");
       reset("입력이 바뀌었습니다. 조건을 다시 검산해 주세요.",true);

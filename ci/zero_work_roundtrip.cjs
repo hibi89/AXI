@@ -132,6 +132,19 @@ async function main(){
       fs.copyFileSync(path.join(downloads,savedOrder),orderFile);
     }
     if(i===1)assert.match(await field("wEvidence"),/두 가지 예.*어느 쪽이 먼저/);
+    if(i===1){
+      const pick='Array.from(document.querySelectorAll("#wEvidence button")).find(b=>b.textContent.includes("1가지")).click()';
+      const text=await field("wQuestion","value");
+      assert.equal(await page('document.querySelectorAll(".w-options button").length'),2);
+      await page(pick);
+      assert.equal(await field("wBadge"),"유일한 순서");
+      assert.equal(await field("wSave","hidden"),false);
+      assert.ok((await field("wQuestion","value")).length>text.length);
+      await click("wUndo");
+      assert.equal(await field("wAmount"),want);
+      assert.equal(await field("wQuestion","value"),text);
+      assert.equal(await field("wSave","hidden"),true);
+    }
     if(i===2)assert.match(await field("wEvidence"),/지킬 수 없는 조건.*처음이야/);
     await page('document.getElementById("wPath").open=true');
     for(const w of widths)await dimensions(w);
@@ -203,7 +216,7 @@ async function main(){
   assert.deepEqual(contacts,[]);
   assert.deepEqual(exceptions,[]);
   console.log(JSON.stringify({widths:[320,390,768,1366],offline:true,networkRequests:contacts.length,
-    workExamples:14,orderRestore:true,orderReject:true,orderAmbiguous:true,orderConflict:true,workSaved:fs.statSync(workfile).size,workReject:true,oldMode:true,saved:fs.statSync(saved).size,reloaded:true,alteredRejected:true,retainedGood:true}));
+    workExamples:14,orderRestore:true,orderReject:true,orderAmbiguous:true,orderConflict:true,clarifyUndo:true,workSaved:fs.statSync(workfile).size,workReject:true,oldMode:true,saved:fs.statSync(saved).size,reloaded:true,alteredRejected:true,retainedGood:true}));
 }
 const guard=setTimeout(()=>{browser.kill();process.exit(2)},60000);
 main().catch(e=>{console.error(e.stack||e);process.exitCode=1}).finally(async()=>{

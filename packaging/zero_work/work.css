@@ -57,3 +57,8 @@
 #wAmount.w-order{font-size:clamp(19px,2.1vw,28px);line-height:1.55;letter-spacing:-.035em}
 #wBody .w-sequence{font-weight:700;line-height:1.8;margin:.4em 0 .8em}
 #wDetail p{margin:.5em 0}
+
+.w-options{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 5px}
+.w-options button{font-size:14px;white-space:normal;overflow-wrap:anywhere;padding:10px 12px;min-width:0;text-align:left}
+.w-options button:disabled{opacity:.6;cursor:default}
+@media print{.w-options,#wUndo{display:none}}
