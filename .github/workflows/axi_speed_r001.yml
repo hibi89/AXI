@@ -1,4 +1,4 @@
-name: AXI speed R068D
+name: AXI speed R068E
 on:
   push:
     branches: [research/axi-speed]
@@ -13,7 +13,7 @@ jobs:
       matrix:
         os: [ubuntu-24.04]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 25
+    timeout-minutes: 16
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -21,5 +21,28 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.11'
-      - name: Obtain first CPU model drafts for ungraded offline demonstrations
-        run: python -I -B -X utf8 ci/zero_policy_model.py
+      - name: Provide a Korean system font to the temporary Linux browser profile
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          set -eu
+          if ! fc-list :lang=ko | grep -q .; then
+            cd "$RUNNER_TEMP"
+            apt-get download fonts-nanum || { sudo apt-get update -qq && apt-get download fonts-nanum; }
+            dpkg-deb -x fonts-nanum_*.deb "$RUNNER_TEMP/font-test"
+            mkdir -p "$HOME/.local/share/fonts"
+            find "$RUNNER_TEMP/font-test" -name '*.ttf' -exec cp '{}' "$HOME/.local/share/fonts/" \;
+            fc-cache -f "$HOME/.local/share/fonts"
+          fi
+          fc-match :lang=ko
+          test -n "$(fc-list :lang=ko)"
+      - name: Test and restore all twenty-four examples inside the offline browser and Windows-compatible zipapp
+        run: python -I -B -X utf8 ci/zero_work_package.py --capture
+      - name: Diagnose statement splits and adverse controls with no dependency on model outputs
+        run: python -I -B -X utf8 ci/zero_policy_debug.py --strict
+      - name: Check conclusions and witness receipts through AXI public API
+        if: always()
+        run: python -I -B -X utf8 ci/zero_work_tests.py
+      - name: Test arbitrary implications and independent proofs on 240 fresh policies
+        if: always()
+        run: python -I -B -X utf8 ci/zero_policy_random.py

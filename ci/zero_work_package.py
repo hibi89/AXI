@@ -1,4 +1,4 @@
-"""Test the extracted 1.6 files, including offline Chrome and the isolated zipapp."""
+"""Test the extracted 1.7 files, including offline Chrome and the isolated zipapp."""
 from pathlib import Path
 import sys
 ROOT=Path(__file__).resolve().parents[1]
@@ -37,11 +37,11 @@ def cli(work):
         if draft is not None:
             r=item["trial"]
             path=ROOT/"reports"/str(r["run"])/"linux.jsonl"
-            archived=[x for x in map(json.loads,path.read_bytes().splitlines()) if (x.get("name")==r["name"] and x["case"]=="draft") or
+            archived=[x for x in map(json.loads,path.read_bytes().splitlines()) if (x.get("name")==r["name"] and x["case"] in ("draft","policy_demo")) or
                        x.get("result",{}).get("name")==r["name"]]
             assert len(archived)==1
             found=archived[0]
-            raw=(found["result"]["call"] if found["case"]=="order_prediction" else
+            raw=(found["result"]["call"] if found["case"] in ("order_prediction","assignment_prediction") else
                  found["call"] if "call" in found else found["result"]["calls"][0])
             assert raw["output"]==r["output"] and raw["reply"]==draft
             opts+=["--draft",json.dumps(draft)]
@@ -52,12 +52,12 @@ def cli(work):
             opts.append(q)
             content=data
         completed=subprocess.run(base+opts,input=content.encode(),capture_output=True,cwd=work,timeout=30)
-        assert completed.returncode==(3 if i in (5,12,13,15,16) else 0),(i,completed.stdout[:260],completed.stderr[:360])
+        assert completed.returncode==(3 if i in (5,12,13,15,16,19,20,21) else 0),(i,completed.stdout[:260],completed.stderr[:360])
         reply=json.loads(completed.stdout)
         assert reply==expected,(i,reply,expected)
         if i!=5:
             assert verify(q,data or None,reply,draft=draft)
-        if i in (5,12,13,15,16):
+        if i in (5,12,13,15,16,19,20,21):
             assert "value" not in reply
     classic=subprocess.run(base+["--demo","--lab","--json"],cwd=work,capture_output=True,timeout=30)
     assert classic.returncode==0,classic.stderr[:300]
@@ -95,7 +95,7 @@ def main():
     body=bundle()
     html=browser()
     if args.dist:
-        folder=ROOT/"zero-dist"/"1.6"
+        folder=ROOT/"zero-dist"/"1.7"
         check(folder,{"AX-ZERO.zip","AX-ZERO.html"})
         assert body==(folder/"AX-ZERO.zip").read_bytes()
         assert html==(folder/"AX-ZERO.html").read_bytes()
@@ -119,6 +119,7 @@ def main():
             old.emit("ZIP",body)
             old.emit("HTML",html)
         if args.capture:
+            old.emit("SCREENPOLICY",(work/"browser-policy.png").read_bytes())
             old.emit("SCREENMATCH",(work/"browser-match.png").read_bytes())
             old.emit("SCREENORDER",(work/"browser-order.png").read_bytes())
             for width in (390,1366):

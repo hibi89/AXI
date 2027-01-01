@@ -210,6 +210,68 @@ async function main(){
   assert.match(await field("wEvidence"),/4B.*반례.*봉함/);
   assert.equal(await field("wSource","hidden"),false);
   assert.equal(await field("wData","rows"),2);
+  const policyFile=path.join(downloads,"AX-ZERO-policy.json");
+  await page('document.getElementById("wDirect").children[2].click()');
+  assert.equal(await field("wAmount"),"아니요",await field("wWhy"));
+  assert.match(await field("wEvidence"),/초안.*반례/);
+  assert.match(await field("wConditions"),/입장이 불가능/);
+  await click("wSave");
+  await until(()=>fs.existsSync(policyFile)&&fs.statSync(policyFile).size>10,"save policy");
+  const policy=JSON.parse(fs.readFileSync(policyFile,"utf8"));
+  assert.deepEqual(policy.result.audit.core,[1,2]);
+  assert.deepEqual(policy.result.audit.counterexample,[-1,-2]);
+  assert.equal(policy.result.audit.checks,4);
+  await page('document.getElementById("wPath").open=true');
+  for(const w of widths)await dimensions(w);
+  if(process.argv.includes("--capture")){
+    const shot=await command("Page.captureScreenshot",{format:"png",captureBeyondViewport:true});
+    fs.writeFileSync(path.join(dir,"browser-policy.png"),Buffer.from(shot.data,"base64"));
+  }
+  const extra=async i=>page('document.getElementById("wMore").open=true;document.getElementById("wExtra").children['+i+'].click()');
+  await extra(10);
+  const undecided=await field("wQuestion","value");
+  assert.equal(await field("wAmount"),"근거 부족");
+  assert.equal(await field("wSave","hidden"),true);
+  assert.match(await field("wEvidence"),/사진이 있다.*맞나요/);
+  for(const w of widths)await dimensions(w);
+  await page('document.querySelectorAll("#wEvidence .w-options button")[0].click()');
+  assert.equal(await field("wAmount"),"예",await field("wNotice"));
+  assert.match(await field("wQuestion","value"),/사진이 있다\./);
+  await click("wUndo");
+  assert.equal(await field("wQuestion","value"),undecided);
+  await page('document.querySelectorAll("#wEvidence .w-options button")[1].click()');
+  assert.match(await field("wQuestion","value"),/사진이 없다\./);
+  assert.equal(await field("wAmount"),"근거 부족");
+  await click("wUndo");
+  assert.equal(await field("wQuestion","value"),undecided);
+  await extra(11);
+  assert.equal(await field("wAmount"),"조건 충돌");
+  assert.equal(await field("wSave","hidden"),true);
+  assert.match(await field("wConditions"),/지킬 수 없는 조건/);
+  await extra(12);
+  assert.equal(await field("wAmount"),"근거 부족");
+  assert.match(await field("wEvidence"),/4B.*반례.*열쇠/);
+  assert.equal(await field("wSource","hidden"),false);
+  await page('document.querySelector("#wSource button").click()');
+  assert.equal(await field("wSource","hidden"),true);
+  assert.equal(await field("wAmount"),"근거 부족");
+  await extra(13);
+  assert.equal(await field("wAmount"),"아니요");
+  assert.match(await field("wEvidence"),/다른 결론/);
+  await extra(14);
+  assert.equal(await field("wAmount"),"4쌍 모두 확인");
+  assert.match(await field("wGroups"),/물결국수풀잎김밥바위과일산새감자/);
+  assert.match(await field("wEvidence"),/4B.*반례/);
+  await choose(policyFile,"#wUpload");
+  await until(()=>page('document.getElementById("wLoad").textContent.includes("대조")'),"policy restore");
+  assert.equal(await field("wAmount"),"아니요");
+  policy.result.audit.core.pop();
+  const modified=path.join(downloads,"altered-policy.json");
+  fs.writeFileSync(modified,JSON.stringify(policy),{flag:"wx"});
+  await choose(modified,"#wUpload");
+  await until(()=>page('document.getElementById("wLoad").textContent.includes("손상")'),"reject tampered policy");
+  assert.equal(await field("wAmount"),"아니요");
+  for(const w of widths)await dimensions(w);
   await click("wClear");
   assert.equal(await field("wData","rows"),6);
   await page('document.getElementById("wQuestion").value="방문이 3회 이상인 사람은 누구야? 소라는 방문 2회, 분류 일반. 아라는 방문 4회, 분류 특별."');
@@ -264,7 +326,7 @@ async function main(){
   assert.deepEqual(contacts,[]);
   assert.deepEqual(exceptions,[]);
   console.log(JSON.stringify({widths:[320,390,768,1366],offline:true,networkRequests:contacts.length,
-    workExamples:18,liveDraftReceipt:true,matchRestore:true,matchChoices:true,matchReject:true,orderRestore:true,orderReject:true,orderAmbiguous:true,orderConflict:true,clarifyUndo:true,workSaved:fs.statSync(workfile).size,workReject:true,oldMode:true,saved:fs.statSync(saved).size,reloaded:true,alteredRejected:true,retainedGood:true}));
+    workExamples:24,policyRestore:true,policyChoices:true,policyReject:true,policyReplay:true,liveDraftReceipt:true,matchRestore:true,matchChoices:true,matchReject:true,orderRestore:true,orderReject:true,orderAmbiguous:true,orderConflict:true,clarifyUndo:true,workSaved:fs.statSync(workfile).size,workReject:true,oldMode:true,saved:fs.statSync(saved).size,reloaded:true,alteredRejected:true,retainedGood:true}));
 }
 const guard=setTimeout(()=>{browser.kill();process.exit(2)},60000);
 main().catch(e=>{console.error(e.stack||e);process.exitCode=1}).finally(async()=>{

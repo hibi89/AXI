@@ -64,7 +64,10 @@
 @media print{.w-options,#wUndo{display:none}}
 
 #workMain #wExamples,#workMain #wDirect{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
-#workMain #wDirect{margin-top:7px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#workMain #wDirect{margin-top:7px;grid-template-columns:repeat(3,minmax(0,1fr))}
+#wEvidence .w-world,#wDetail .w-world{white-space:pre-line;overflow-wrap:anywhere;line-height:1.65}
+#workMain #wTitle{overflow-wrap:anywhere;min-width:0}
+#workMain #wBadge{flex-shrink:0}
 #workMain #wDirect button,#workMain #wExamples button{white-space:normal;font-size:13px;line-height:1.4;padding:8px 4px;min-width:0}
 #workMain .w-options button{background-color:#fff;border-color:#e5c788;color:#5c421d}
 #workMain .w-options button:hover{background-color:#fffaf0;border-color:#9e7136}

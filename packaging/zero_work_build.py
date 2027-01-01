@@ -19,7 +19,7 @@ from axi.zero_match_read import language as match_language
 
 FILES=("zero_work","zero_work_model","zero_work_schema","zero_work_read","zero_work_learn","zero_work_plan","zero_work_batch","zero_work_prose","zero_order","zero_order_read","zero_match","zero_match_read","zero_policy","zero_policy_read")
 WEB=Path(__file__).parent/"zero_work"
-VERSION_NAME="1.6"
+VERSION_NAME="1.7"
 
 
 def web_engine():
@@ -41,8 +41,8 @@ def browser():
     html=legacy.replace("</style>",old.text(WEB/"work.css")+"\n</style>",1)
     html=html.replace("<main>",old.text(WEB/"main.html")+'\n<main id="classic" hidden>',1)
     html=html.replace("</body>","<script>\n"+script+"\n</script>\n</body>",1)
-    html=html.replace("AX ZERO · 오프라인 반례 검산","AX ZERO 1.6 · 자연어 업무와 반례 검산",1)
-    html=html.replace("/ &nbsp; AX ZERO 1.2</span>","/ &nbsp; AX ZERO 1.6</span>")
+    html=html.replace("AX ZERO · 오프라인 반례 검산","AX ZERO 1.7 · 자연어 업무와 반례 검산",1)
+    html=html.replace("/ &nbsp; AX ZERO 1.2</span>","/ &nbsp; AX ZERO 1.7</span>")
     assert html.count('id="workMain"')==1 and html.count("</script>")==3
     return html.encode("utf8")
 

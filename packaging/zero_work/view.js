@@ -167,7 +167,7 @@
     const box=$("wEvidence");box.replaceChildren();
     if(a.decision==="refuted"){
       const s=a.steps[0];
-      box.append(make("strong","배정 초안에서 반례를 찾았습니다"),
+      box.append(make("strong",trial?"4B 배정 초안에서 반례를 찾았습니다":"배정 초안에서 반례를 찾았습니다"),
         make("div",pairs(a.proposal),"w-example"),
         make("p",s.clause+"번 조건 ‘"+r.facts[s.clause-1].source+"’에 어긋납니다."));
     }else if(a.decision==="consistent")box.append(make("strong","제안한 배정이 모든 조건과 일치합니다."));
@@ -252,7 +252,129 @@
     }
     details.append(make("p","마지막으로 처음의 "+fmt(a.checks)+"가지 순서를 모든 조건에 다시 대조했습니다. 실제 작업은 실행하지 않습니다."));
   }
+  const policyLabel=v=>({YES:"예",NO:"아니요",UNKNOWN:"근거 부족",CONFLICT:"조건 충돌"})[v];
+  function policyFact(atom,yes){
+    if(atom.endsWith(" 있다"))return atom.slice(0,-2)+(yes?"있다":"없다");
+    if(atom.endsWith(" 가능하다"))return atom.slice(0,-4)+(yes?"가능하다":"불가능하다");
+    const root=atom.slice(0,-1);
+    if(atom.endsWith("이다")){
+      if(yes)return atom;
+      const word=atom.slice(0,-2),code=word.at(-1).charCodeAt(0);
+      return word+(code>=44032&&code<=55203&&(code-44032)%28?"이":"가")+" 아니다";
+    }
+    if(!yes)return root+"지 않는다";
+    if(atom.endsWith("하다"))return atom;
+    if(atom.endsWith("되다"))return atom.slice(0,-2)+"된다";
+    return root+"는다";
+  }
+  function policyChoice(box,r){
+    const pair=r.audit.clarify;
+    if(pair){
+      const base=r.atoms[pair[0].literal-1];
+      box.append(make("strong","추가로 확인할 사실"),make("p","‘"+base+"’가 맞나요? 아는 사실만 추가하세요."));
+      if(trial){
+        box.append(make("p","새 사실을 넣으려면 먼저 초안 비교를 끄세요."));
+      }else{
+        const options=make("div","","w-options");
+        for(const row of pair){
+          const sentence=policyFact(base,row.literal>0)+". ";
+          const joined=r.question.slice(0,-r.ask.length)+sentence+r.ask;
+          const button=make("button",row.literal>0?"맞아요":"아니에요");
+          button.title=sentence.trim();
+          button.type="button";
+          button.disabled=joined.length>800||r.facts.length>=16;
+          button.onclick=()=>{
+            const previous=state();
+            const fresh=compute({...previous,question:joined});
+            const next=fresh.result,a=next.audit;
+            if(next.kind!=="policy"||!a||a.yes!==row.yes||a.no!==row.no||
+               !engine.same(r.atoms,next.atoms)||r.query!==next.query||
+               !engine.same(next.facts.slice(0,-1),r.facts)||next.facts.at(-1).head!==row.literal||
+               next.facts.at(-1).terms.length){
+              $("wNotice").textContent="새 조건을 원문과 대조할 수 없어 원래 질문을 유지했습니다.";
+              return;
+            }
+            answersAdded.push(previous.question);
+            $("wQuestion").value=joined;
+            buttons.forEach(b=>b.setAttribute("aria-pressed","false"));
+            reset();render(fresh);$("wResult").focus();
+          };
+          options.append(button);
+        }
+        box.append(options);
+        if([...options.children].some(b=>b.disabled))box.append(make("p","길이나 조건 수가 한도에 이르렀어요. 문장을 줄인 뒤 다시 시도하세요."));
+      }
+    }
+    choiceButtons(box,r);
+  }
+  function renderPolicy(payload){
+    const r=payload.result,a=r.audit,ok=r.status==="SOLVED";
+    const caption=lit=>r.atoms[Math.abs(lit)-1]+(lit>0?"":" [거짓]");
+    const example=w=>w.map(i=>r.atoms[Math.abs(i)-1]+" · "+(i>0?"참":"거짓")).join("\n");
+    trace=payload;
+    $("wBody").hidden=false;$("wRecordTable").hidden=true;
+    $("wData").rows=2;$("wData").placeholder="규칙과 사실, 질문을 위에 함께 적으세요.";
+    $("wHero").className=ok?"hero":"hero hold";
+    $("wTitle").textContent=r.ask;
+    $("wBadge").textContent=ok?"조건 검산 완료":"판단 보류";
+    $("wAmount").className="w-order";
+    $("wAmount").textContent=policyLabel(a.verdict);
+    $("wUnit").textContent="";
+    $("wWhy").textContent="조건을 지키는 경우 "+fmt(a.remaining)+"가지 · 예 "+fmt(a.yes)+"가지 · 아니요 "+fmt(a.no)+"가지";
+    $("wSave").hidden=!ok;$("wCopy").hidden=!ok;$("wQuoted").textContent=r.question;
+    const groups=$("wGroups");groups.replaceChildren();
+    const terms=$("wConditions");terms.replaceChildren(make("h3",!a.remaining?"함께 지킬 수 없는 조건":ok?"결론을 정하는 근거":"조건과 사실"));
+    const line=(f,i)=>{
+      const row=make("div","","w-rule");
+      const text=f.terms.length?f.terms.map(caption).join(f.join==="all"?" 그리고 ":" 또는 ")+" → "+caption(f.head):caption(f.head);
+      const phrase=make("span",text);
+      phrase.append(make("small","‘"+f.source+"’"));
+      row.append(make("b",(i+1)+" · "+(f.terms.length?"규칙":"사실")),phrase);
+      return row;
+    };
+    r.facts.forEach((f,i)=>{if(!a.core.length||a.core.includes(i+1))terms.append(line(f,i))});
+    const box=$("wEvidence");box.replaceChildren();
+    if(a.counterexample){
+      box.append(make("strong",(trial?"4B의 ":"")+"초안 ‘"+policyLabel(a.proposal)+"’에 대한 반례"),
+        make("p","다음 경우는 원문의 조건을 모두 지켜요."),make("div",example(a.counterexample),"w-example w-world"));
+    }else if(a.decision==="disproved_by_exhaustion"){
+      box.append(make("strong","초안과 다른 결론입니다"),make("p","모든 경우를 검사해 ‘"+policyLabel(a.proposal)+"’를 기각했습니다."));
+    }else if(a.decision==="consistent"){
+      box.append(make("strong","초안과 검산 결과가 일치합니다."));
+    }else if(a.decision==="invalid"){
+      box.append(make("p","초안 형식이 맞지 않아 원문만 검산했습니다."));
+    }
+    if(!ok){
+      box.append(make("p",r.message));
+      for(const w of a.examples){
+        if(engine.same(w,a.counterexample))continue;
+        box.append(make("strong",w.includes(r.query)?"‘예’가 되는 경우":"‘아니요’가 되는 경우"),make("div",example(w),"w-example w-world"));
+      }
+    }else if(!a.counterexample){
+      box.append(make("strong","모든 조건을 만족하는 한 가지 예"),make("div",example(a.examples[0]),"w-example w-world"));
+    }
+    if(trial)box.append(make("p",replay(state().question).note));
+    policyChoice(box,r);
+    $("wTrace").textContent=fmt(a.checks)+"가지 가정 검산 · 조건을 좁힌 과정";
+    const details=$("wDetail");details.replaceChildren();
+    details.append(make("p","원문 전체를 확인한 뒤, 각 규칙을 논리식으로 바꿔 다시 검사했습니다. 경우의 수는 확률이 아닙니다."));
+    for(const [i,f] of r.facts.entries()){
+      if(a.core.length&&!a.core.includes(i+1))details.append(make("p",(i+1)+"번은 위 근거에서 생략해도 결론이 같습니다."),line(f,i));
+    }
+    for(const step of a.steps){
+      details.append(make("p",step.clause+"번을 위반한 예 · 이 조건까지 적용하면 "+fmt(step.left)+"가지가 남습니다."),
+        make("div",example(step.world),"w-example w-world"));
+    }
+    if(a.necessary.length){
+      details.append(make("h3","표시한 근거에서 한 문장씩 뺀다면"));
+      for(const test of a.necessary){
+        details.append(make("p",test.clause+"번을 빼면 "+(ok?"반대 결론도 가능해요.":"이런 경우가 남아요.")),
+          make("div",example(test.world),"w-example w-world"));
+      }
+    }
+  }
   function render(payload){
+    if(payload.result.kind==="policy")return renderPolicy(payload);
     if(payload.result.kind==="match")return renderMatch(payload);
     if(payload.result.kind==="order")return renderOrder(payload);
     const {result}=payload,g=result.guide,a=result.audit,schema=result.schema;
@@ -325,6 +447,12 @@
       }
     }else if(engine.isOrder(s.question,s.records)){
       if(s.previous.trim())draft={order:s.previous.replaceAll("→",",").split(",").map(v=>v.trim())};
+    }else if(engine.isPolicy(s.question,s.records)){
+      if(s.previous.trim()){
+        const key=s.previous.trim().toUpperCase();
+        if(!["예","네","아니요","아니오","YES","NO"].includes(key))return {result:{status:"HOLD",message:data.policy.reasons.candidate}};
+        draft={verdict:["예","네","YES"].includes(key)?"YES":"NO"};
+      }
     }else if(s.previous.trim()){
       try{
         const records=s.records.trim()?s.records:engine.inputs(s.question,null).rows;
@@ -337,7 +465,7 @@
     reset();
     try {
       const answer=compute(state());
-      if(answer.result.status==="SOLVED"||["order","match"].includes(answer.result.kind)&&answer.result.audit)render(answer);
+      if(answer.result.status==="SOLVED"||["order","match","policy"].includes(answer.result.kind)&&answer.result.audit)render(answer);
       else reset(answer.result.message);
     }catch(_){reset("계산을 검증할 수 없습니다. 입력을 확인하세요.")}
     if(focus&&matchMedia("(max-width:830px)").matches)$("wResult").focus();
@@ -347,7 +475,7 @@
     $("wQuestion").value=input.question;$("wData").value=input.records;
     $("wPrevious").value=input.previous;
     $("wPrior").open=!!input.previous;chooseSource(input.trial);
-    $("wMore").open=samples.some((s,i)=>i>=6&&![11,14].includes(i)&&s.question===input.question);
+    $("wMore").open=samples.some((s,i)=>i>=6&&![11,14,18].includes(i)&&s.question===input.question);
     buttons.forEach((b,i)=>b.setAttribute("aria-pressed",String(samples[i].question===input.question&&samples[i].records===input.records)));
   }
   function sample(i){
@@ -359,7 +487,7 @@
     const b=make("button",x.title);
     b.type="button";b.onclick=()=>sample(i);
     buttons.push(b);
-    $(i<6?"wExamples":[11,14].includes(i)?"wDirect":"wExtra").append(b);
+    $(i<6?"wExamples":[11,14,18].includes(i)?"wDirect":"wExtra").append(b);
   });
   $("wRun").onclick=()=>calculate(true);
   $("wClear").onclick=()=>{put({question:"",records:"",previous:"",trial:false});reset();$("wQuestion").focus()};
@@ -380,7 +508,7 @@
     const payload={version:data.version,input:state(),result:trace.result};
     const body=JSON.stringify(payload,null,2);
     const url=URL.createObjectURL(new Blob([body],{type:"application/json"}));
-    const a=document.createElement("a");a.href=url;a.download=trace.result.kind==="order"?"AX-ZERO-order.json":trace.result.kind==="match"?"AX-ZERO-match.json":"AX-ZERO-work.json";document.body.append(a);
+    const a=document.createElement("a");a.href=url;a.download=trace.result.kind==="policy"?"AX-ZERO-policy.json":trace.result.kind==="order"?"AX-ZERO-order.json":trace.result.kind==="match"?"AX-ZERO-match.json":"AX-ZERO-work.json";document.body.append(a);
     a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
     $("wNotice").textContent="검증서에 자료가 함께 저장됩니다. 공유하기 전에 내용을 확인하세요.";
   };
@@ -411,7 +539,7 @@
     if(!trace||trace.result.status!=="SOLVED")return;
     const r=trace.result;
     const suffix=r.guide?.plan?.op==="group"?"":$("wUnit").textContent;
-    const lines=r.kind==="match"?[r.question,...r.slots.map(k=>k+" → "+r.value[k]),"검산 · "+r.audit.checks+"개 중 1개",...r.facts.map(f=>f.source)]:r.kind==="order"?[r.question,"순서 · "+r.value.join(" → "),"검산 · "+r.audit.checks+"개 중 1개",...r.facts.map(f=>f.source)]:[r.question,$("wTitle").textContent+" · "+fmt(r.value)+suffix,
+    const lines=r.kind==="policy"?[r.question,"결론 · "+policyLabel(r.value),"검산 · "+fmt(r.audit.checks)+"가지 중 "+fmt(r.audit.remaining)+"가지가 조건과 일치",...r.audit.core.map(n=>r.facts[n-1].source)]:r.kind==="match"?[r.question,...r.slots.map(k=>k+" → "+r.value[k]),"검산 · "+r.audit.checks+"개 중 1개",...r.facts.map(f=>f.source)]:r.kind==="order"?[r.question,"순서 · "+r.value.join(" → "),"검산 · "+r.audit.checks+"개 중 1개",...r.facts.map(f=>f.source)]:[r.question,$("wTitle").textContent+" · "+fmt(r.value)+suffix,
       "선택한 행 · "+fmt(r.selected),...r.guide.facts.map(f=>data.links[f.group]+" · "+formatFact(f,r))];
     const update=revision;
     try{
