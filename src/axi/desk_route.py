@@ -12,7 +12,7 @@ def route(q,file="",tests="",model=""):
     if tests.strip() or re.search(r"예시대로|예시에 맞게|함수|곱하기로|더하기로|빼기로",q) and re.search(r"고쳐|바꿔|수정해|변경해",q):
         return "repair"
     if str(file).lower().endswith(".py") and re.search("고쳐|바꿔|수정해|변경해",q):return "repair"
-    if "거래처" in q and "전표" in q:return "settle"
+    if "거래처" in q and "전표" in q:return "repair" if str(file).lower().endswith(".py") else "settle"
     if re.search(r"요약|번역해|정리해서 써|초안|작성해|설명해|문장을 다듬|검토해|추천해|안내문|문안|설명문|리뷰해",q) or (
             model and not file and not re.search(r"[?？]|합계|합산|세어|몇 |순서|배정|연결|알려|계산|골라|뽑아",q)):
         return "draft"

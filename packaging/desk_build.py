@@ -8,7 +8,7 @@ from axi.desk_engine import EDITION
 
 DIR=ROOT/"packaging"/"desk"
 ENTRY=b"from axi.desk_app import start\nraise SystemExit(start())\n"
-MODULES=old.FILES+FILES+("node","desk_sections","desk_route","desk_kit","desk_engine","desk_repair","desk_store","desk_ui","desk_app")
+MODULES=old.FILES+FILES+("node","repair","backend","desk_mission","desk_sections","desk_route","desk_kit","desk_engine","desk_repair","desk_store","desk_ui","desk_app")
 
 def hashof(blob):return hashlib.sha256(blob).hexdigest()
 
@@ -52,7 +52,7 @@ def build():
         items=package(native)
         bundle=old.archive(items)
         if "--dist" in sys.argv:
-            expected=ROOT/"desk-dist"/"0.9"/"AXI-Python.zip"
+            expected=ROOT/"desk-dist"/"0.9.1"/"AXI-Python.zip"
             assert expected.read_bytes()==bundle
         with zipfile.ZipFile(io.BytesIO(bundle)) as z:
             assert not z.testzip()

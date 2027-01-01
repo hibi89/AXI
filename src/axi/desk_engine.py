@@ -11,7 +11,7 @@ from .desk_repair import repair,edit_text,difference
 from .task import canonical,digest,parse,require
 from .model import Ollama,ModelError
 
-EDITION="AXI 0.9.0"
+EDITION="AXI 0.9.1"
 TYPES=("work","settle","repair","edit","draft","auto")
 LIMIT=160000
 REPEAT=("지난번처럼","지난번처럼 해 줘","지난번처럼 고쳐 줘","지난번처럼 고쳐줘")
@@ -86,7 +86,7 @@ def settlement(text,q):
     require(type(rows) is list and 0<len(rows)<=2000 and type(rows[0]) is dict,"자료는 1~2,000건의 표 또는 JSON 배열이어야 합니다.")
     cols=list(rows[0])
     keys=next((k for k in (("거래처","전표","금액"),("거래처","전표번호","금액"),
-                    ("vendor","invoice","amount"),("supplier","receipt","cents")) if set(k)==set(cols)),None)
+                    ("vendor","invoice","amount"),("supplier","receipt","cents"),("vendor","receipt","cents"),("shop","ref","minor")) if set(k)==set(cols)),None)
     require(keys,"열은 거래처,전표,금액 또는 vendor,invoice,amount 등 안내된 세 열만 사용하세요.")
     seen={}
     groups={}
@@ -134,7 +134,12 @@ def analyze(kind,q,data,tests="",memory=None,model="",adapter=None):
         rule=memory["rule"]
         info,summary=use_tree(q,data,rule)
     elif kind=="repair":
-        changed,summary,rule=repair(data,q,tests,memory["rule"] if repeated else None)
+        from .desk_mission import migration,INTENTS
+        if (not repeated and q in INTENTS|{"중복을 빼 줘"}) or (repeated and memory["rule"]["kind"]=="receipt_key"):
+            require(not tests.strip(),"정산 프로젝트 수정에서는 정수 함수용 검사 예시를 사용하지 않습니다.")
+            changed,summary,rule=migration(data,q,memory["rule"] if repeated else None)
+        else:
+            changed,summary,rule=repair(data,q,tests,memory["rule"] if repeated else None)
     elif kind=="edit":
         changed,summary,rule=edit_text(data,q)
     elif kind=="settle":
