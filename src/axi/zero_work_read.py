@@ -1,6 +1,6 @@
 """Read evidence from field names, literals and local language cues, without a proposed plan."""
 import re
-from .zero_work_schema import MAX_VALUE, UNIT_RE, need
+from .zero_work_schema import MAX_VALUE, UNIT_RE, need, Hold
 from .zero_work_plan import prepare,validate,syntax
 
 # These are word-level meanings. No industry, schema, full question or expected answer.
@@ -131,7 +131,8 @@ def readable_token(token):
 def check_words(text):
     need(not re.search(r"""[^가-힣A-Za-z\s.,!?'"‘’“”·…:~]""",text),"coverage")
     for word in re.findall(r"[a-zA-Z가-힣]+",text.lower()):
-        need(readable_token(word),"coverage")
+        if not readable_token(word):
+            raise Hold("coverage",word=word[:30])
 
 
 # Cross-column comparisons do not need a fixed numerical threshold.

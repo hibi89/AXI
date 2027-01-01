@@ -433,7 +433,11 @@ function createWork(data) {
     need(!pattern(L.bound).test(rest),"number");
     need(!/\d|[&|/]|(?:이외|외에는|말고|예외로|빼면|외의)|\b(?:unless|except|not|or)\b/i.test(rest),"coverage");
     need(!/[^가-힣A-Za-z\s.,!?'"‘’“”·…:~]/.test(rest),"coverage");
-    for(const word of rest.match(/[가-힣a-z]+/g)||[])need(readable(word),"coverage");
+    for(const word of rest.match(/[가-힣a-z]+/g)||[]){
+      if(!readable(word)){
+        const issue=new Hold("coverage");issue.word=word.slice(0,30);throw issue;
+      }
+    }
     need(facts.length||/전체|모든|모두|전부|총합|\ball\b/i.test(q),"meaning");
     for(const f of facts){delete f.a;delete f.b}
     return {mode,target,action:hits[0][0],facts,definitions};
@@ -788,7 +792,9 @@ function createWork(data) {
       return {result,rows};
     }catch(e){
       if(!(e instanceof Hold))throw e;
-      return {result:{status:"HOLD",reason:e.message,message:data.reasons[e.message]||data.reasons.meaning}};
+      const result={status:"HOLD",reason:e.message,message:data.reasons[e.message]||data.reasons.meaning};
+      if(e.word){result.unresolved=e.word;result.message="‘"+e.word+"’ "+result.message;}
+      return {result};
     }
   }
   function proposalFromText(q,source) {

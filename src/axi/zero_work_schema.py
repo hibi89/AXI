@@ -25,7 +25,7 @@ REASONS = {
     "size": "한 번에 12열, 512행까지 처리합니다. 도중에 잘라 계산하지 않습니다.",
     "meaning": "대상 조건이나 예외의 뜻이 불명확해요. 열 이름과 기준을 한 번 더 적어 주세요.",
     "field": "어느 항목을 가리키는지 정할 수 없어요. 해당 열 이름과 분류 값을 함께 적어 주세요.",
-    "action": "구할 값이 불분명해요. 건수, 합계, 최솟값, 최댓값, 중복 제거 후 개수 중 하나를 지정해 주세요.",
+    "action": "구할 값이 불분명해요. 건수, 합계, 최솟값, 최댓값, 중앙값, 중복 제거 후 개수, 목록 중 하나를 지정해 주세요.",
     "operation": "단순 선별과 집계를 벗어난 변경이나 별도 계산 조건이 있어 보류합니다.",
     "number": "숫자와 조건을 연결하지 못했어요. 열, 기준값, 포함 여부를 적어 주세요.",
     "logical": "조건의 묶음이나 적용 순서를 한 가지로 정할 수 없습니다.",
@@ -33,7 +33,7 @@ REASONS = {
     "coverage": "해석되지 않은 조건이 남아 있습니다. 누락된 내용을 확인해 주세요.",
     "budget": "검사할 조합이 너무 많아요. 독립적인 업무로 나눠 주세요.",
     "unverified": "검산을 통과한 단일 해석을 찾지 못했습니다.",
-    "empty": "대상 행이 없어 최솟값 또는 최댓값을 정할 수 없어요.",
+    "empty": "대상 행이 없어 최솟값, 최댓값 또는 중앙값을 정할 수 없어요.",
     "candidate": "후보가 허용된 비교와 집계 형태를 벗어났습니다.",
     "model": "모델의 해석을 독립적으로 확인할 수 없습니다.",
     "certificate": "원문과 검증 결과가 일치하지 않습니다.",
@@ -41,7 +41,9 @@ REASONS = {
 
 
 class Hold(ValueError):
-    pass
+    def __init__(self, reason, *, word=None):
+        super().__init__(reason)
+        self.word=word
 
 
 def need(check, reason):
@@ -50,7 +52,12 @@ def need(check, reason):
 
 
 def hold(reason):
-    return dict(status="HOLD", reason=reason, message=REASONS.get(reason, REASONS["meaning"]))
+    key=str(reason)
+    out=dict(status="HOLD",reason=key,message=REASONS.get(key,REASONS["meaning"]))
+    if getattr(reason,"word",None):
+        out["unresolved"]=reason.word
+        out["message"]="‘"+reason.word+"’ "+out["message"]
+    return out
 
 
 def clean(s):

@@ -72,7 +72,7 @@ class Session:
             outcome=execute(self.guide,self.audit["program"],rows)
             return dict(status="SOLVED",**outcome)
         except Hold as error:
-            return hold(str(error))
+            return hold(error)
 
     def certificate(self):
         output=self.apply()
@@ -103,7 +103,7 @@ def answer(question, records=None, *, model=None, draft=None, compare=None):
             draft=proposal_from_text(compare,raw)
         return Session(question,records,model=model,draft=draft).certificate()
     except Hold as error:
-        return hold(str(error))
+        return hold(error)
 
 
 def verify(question, records, result, *, draft=None):
@@ -189,7 +189,7 @@ def main(argv=None):
         if result["status"]=="SOLVED" and not verify(q,data,result,draft=draft):
             result=hold("unverified")
     except Hold as error:
-        result=hold(str(error))
+        result=hold(error)
     except (OSError,ValueError,TypeError,RecursionError):
         result=hold("input")
     print(canonical(result) if args.json else explain(result))
