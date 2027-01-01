@@ -18,7 +18,7 @@ def build(root):
     import tkinter as tk
     from tkinter import font
 
-    root.title("AX ZERO  ·  재고로 만드는 세트")
+    root.title("AX ZERO  ·  오프라인 반례 검산")
     root.configure(bg=PAPER)
     root.minsize(720,555)
     root.geometry("%dx%d" % (min(1100,max(720,root.winfo_screenwidth()-92)),
@@ -56,7 +56,7 @@ def build(root):
     top=tk.Frame(root,bg=INK,padx=24,pady=14)
     top.pack(fill="x")
     label(top,"AX ZERO",15,True,WHITE).pack(side="left")
-    label(top,"  /  세트 계산",11,False,"#c1cdd3").pack(side="left")
+    label(top,"  /  수량 검산",11,False,"#c1cdd3").pack(side="left")
     label(top,"●  오프라인",10,True,"#85e0bd").pack(side="right")
     frame=tk.Frame(root,bg=PAPER,padx=20,pady=15)
     frame.pack(fill="both",expand=True)
@@ -67,7 +67,7 @@ def build(root):
     left.grid(row=0,column=0,sticky="nsew",padx=(0,10))
     right=tk.Frame(frame,bg=WHITE,highlightbackground=LINE,highlightthickness=1,padx=16,pady=14)
     right.grid(row=0,column=1,sticky="nsew",padx=(10,0))
-    label(left,"재고와 한 세트의 조건",14,True).pack(fill="x",pady=(2,4))
+    label(left,"계산할 문제와 조건",14,True).pack(fill="x",pady=(2,4))
     label(left,"수량을 바꾸거나 다른 예시를 선택하세요.",10,False,MUTED).pack(fill="x")
     samples=tk.Frame(left,bg=PAPER)
     samples.pack(fill="x",pady=10)
@@ -99,7 +99,7 @@ def build(root):
     def reset(*_):
         state.configure(text="계산 전",fg=MUTED)
         number.configure(text="—",fg=INK)
-        write("재고와 조건을 입력한 뒤 계산을 눌러 주세요.")
+        write("문제와 조건을 입력한 뒤 계산을 눌러 주세요.")
         note.configure(text="Ctrl + Enter로도 계산할 수 있습니다.")
         copy.configure(state="disabled")
 
@@ -128,10 +128,13 @@ def build(root):
                 if not verify_answer(text,result):
                     raise ArithmeticError
                 corrected=result["audit"]["corrected"]
-                state.configure(text="예상 수량 교정" if corrected else "배분과 최대치 확인",fg=TEAL)
-                number.configure(text=f"최대 {display_number(result['value'])}세트",fg=INK)
-                write(explain(result).split("\n",2)[2])
-                note.configure(text="읽어낸 재료와 조건이 맞는지 확인하세요.")
+                count=result["contract"]["kind"]=="count"
+                state.configure(text="예상 수량 교정" if corrected else "검산 완료",fg=TEAL)
+                label=result["contract"].get("unit","세트")
+                title="" if count else "최대 "
+                number.configure(text=title+display_number(result["value"])+label,fg=INK)
+                write((result["contract"]["title"]+"\n" if count else "")+explain(result).split("\n",2)[2])
+                note.configure(text="읽어낸 조건이 맞는지 확인하세요.")
                 copy.configure(state="normal")
         except (ArithmeticError,ValueError) as exc:
             reset()

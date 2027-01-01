@@ -24,7 +24,7 @@ REASONS = {
     "length":"문장을 1~1,600자로 입력해 주세요.",
     "characters":"음수나 지원하지 않는 기호가 있습니다. 정수와 재료 이름을 확인해 주세요.",
     "quantity":"재고는 0부터 1조까지의 정수만 지원합니다.",
-    "missing_per_unit":"한 묶음에 필요한 재료를 ‘세트당’ 뒤에 적어 주세요.",
+    "missing_per_unit":"조건을 읽지 못했습니다. 재고는 ‘세트당’으로 구분하고, 다른 계산은 해당 예시의 문장을 참고하세요.",
     "missing_stock":"먼저 재료 이름과 보유 수량을 적어 주세요.",
     "stock_syntax":"재고를 ‘사과 10개, 배 6개’처럼 구분해 주세요.",
     "stock_label":"재료 이름이 겹치거나 수량에 별도 조건이 있습니다.",
@@ -145,11 +145,12 @@ def explain(result):
         for i,(row,c) in enumerate(zip(result["contract"]["recipes"],proof["counts"]),1):
             lines.append(f"  {i}번 · {items(row.items())} → {c:,}세트")
         lines.append(f"{k+1:,}세트는 두 제조법을 어떤 비율로 섞어도 재고가 부족합니다.")
-    lines+=["","실제 사용량"]
-    left=result["remaining"]
-    for name in names:
-        suffix=f" ({units[name]})" if units.get(name) else ""
-        lines.append(f"  {name}{suffix} · 재고 {result['stock'][name]:,} / 사용 {result['stock'][name]-left[name]:,} / 남음 {left[name]:,}")
+    if result["contract"]["kind"]!="count":
+        lines+=["","실제 사용량"]
+        left=result["remaining"]
+        for name in names:
+            suffix=f" ({units[name]})" if units.get(name) else ""
+            lines.append(f"  {name}{suffix} · 재고 {result['stock'][name]:,} / 사용 {result['stock'][name]-left[name]:,} / 남음 {left[name]:,}")
     if result["audit"]["checks"]:
         lines+=["","기존 답 검토"]
         notes={"equal":"일치","impossible":"재고 부족","not_maximal":"더 만들 수 있음",
