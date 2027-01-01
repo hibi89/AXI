@@ -6,7 +6,7 @@ from .zero_work_schema import MAX_VALUE, UNIT_RE, need
 SUFFIX = [
     ("le", r"을?\s*넘지\s*않|를?\s*초과하지\s*않|보다\s*크지\s*않|이하|까지|이내|or\s+(?:less|fewer|lower)\b"),
     ("ge", r"에?\s*못\s*미치지\s*않|보다\s*작지\s*않|이상|부터|or\s+(?:more|higher|greater)\b"),
-    ("gt", r"초과|(?:을|를)?\s*넘(?:는|은|었|어|을|으|긴|기|으면서)|보다\s*(?:큰|많|높|긴|오래|크|넘)|보다\s*더\s*(?:많|높|큰|긴)"),
+    ("gt", r"초과|(?:을|를|이|가)?\s*넘(?:는|은|었|어|을|으|긴|기|으면서)|보다\s*(?:큰|많|높|긴|길|오래|크|넘)|보다\s*더\s*(?:많|높|큰|긴)"),
     ("lt", r"미만|(?:이|가)?\s*(?:안\s*되|안\s*된|안\s*돼|안\s*되는|되지\s*않)|에?\s*못\s*미치|보다\s*(?:작|적|낮|짧)"),
     ("eq", r"인|일\s*(?:때|경우)|(?:이|하)?고|이며|이면|와\s*같|과\s*같|만(?:인|$|\s)|로\s*같|짜리|에\s*해당"),
 ]
@@ -28,7 +28,7 @@ ACTIONS = [
 ]
 OR = r"(?:이?거나|이?든지|또는|혹은|아니면|중\s*하나|\bor\b|/)"
 NEG = r"(?:제외|빼(?:고|줘|서|면|야|자|\s*주|\s*줘|\s*$)|빼놓|빼야|빼도|뺀|뺍|뺄|걸러\s*내|빼기|(?:이|가)?\s*아닌|아니[고라며]|말고|없(?:는|이|어야)|없이|제하고|제한\s*나머지|넣지\s*(?:마|않)|포함하지\s*(?:마|않)|미포함|무시|빼주세요|\b(?:exclude|excluding|except|without|unless|not|omit|ignore|other than|isn't|skip)\b)"
-BLOCK = (r"아니지|아니면\s*제외|아닌.{0,8}(?:제외|빼|말고)|제외(?:하지|하진|하지는|하면\s*안)|빼지|넣지\s*않지|"
+BLOCK = (r"무조건|둘\s*다|이외|차액|차감|차이|(?:월|화|수|목|금|토|일)요일|또한|않은|없으면|[가-힣]더라도|아니어도|아니거나|아니지|아니면\s*제외|아닌.{0,8}(?:제외|빼|말고)|제외(?:하지|하진|하지는|하면\s*안)|빼지|넣지\s*않지|"
          r"되돌|수정|지워|삭제|전송|발송|업로드|보내\s*줘|메일|파일을\s*열|실행해|지시를\s*|명령|위의?\s*조건.*무시|"
          r"중간값|중앙값|평균|중위|분산|가중|요율|환산|반올림|곱해|나누어|나눠|할인|증가율|비율|합집합|"
          r"할증|세금|선착순|할당|순서대로|순위|상위|하위|로\s*정렬|별로|마지막|첫\s*번째|지난|어제|이번\s*달|"
@@ -46,10 +46,55 @@ UNREAD = (r"(?:[가-힣A-Za-z0-9]+(?:만|아닌|없이|여부|인\s*(?:것|건|�
 UNSUPPORTED = r"보류\s*하지|일단\s*통과|조건\s*없이\s*포함|아무거나|충돌|복수\s*조건|정해지지|미정|모호|상관없이|아직\s*몰라|특별히|비어|누락|결측|없다면|누구든|모르겠|미확인|대충"
 
 
+# Check the residue after removing cited words. Unknown modifiers must not
+# disappear just because other constraints are clear.
+FUNCTION_WORDS = """이 가 으로 의 고 은 는 을 를 에 와 과 면 한 인 일 도 더 때 로 만 중 쪽 들
+이자 이면서 이고 이면 이며 이라면 라면 여야 에서 가운데 하고 였던 였고 된 되는 되면 했어도 됐어도
+해서 하는 하면서 했거나 이었던 만을 서로 중인 해당하고 해당하는 해당하며 해당하면 있으면 있고 있는 있다면
+것 것들 이들 그중 중에서 중에 남은 남는 같은 아래 역시 자료 거래 기록 내역 항목 신청 신청자 건 장
+곳 경우 사람 수강생 팀 회원 고객 학생 이용자 참가자 지원자 명단 줄 행 대상자 대상 정보 데이터 파일
+목록 결과 전체 전부 모두 표 시트 명부 요청 자재 상품 물건 기기 장부 업무 확인 등록 제출 보고 현황
+일지 수 값 종류 개 대 분 명 인원 총 총수 업체 직원 지점 점포 주문 주문서
+좀 다 함께 한번 딱 그럼 그 저 우리 내 여기 이걸 보고 줘 알려줘 알려 줄래 주라 주세요 줘봐 봐줘
+보자 한번만 알고 싶어 합니다 부탁해 부탁합니다 필요해 구해줘 구해 구하면 찾아줘 찾아 계산해줘 계산하고 계산
+구하고 계산해서 세서 남겨서 골라서 골라 추려서 한해서 해 알려주면 얼마 얼마일까 얼마야 얼마인지 얼마인가
+얼마나 되는지 되지 되나요 되나 돼 되니 있나 있니 야 일까 인가 인지 이야 이지 인가요 이니
+뿐 집계 집계해 줘요 합 집계해줘 부탁 되나요 남기고 보려고 나 기 아 어 라 니 지 까 해주라 알려주라
+해줘 해줄래 할까 합시다 주면 구해봐 뽑아서 주고 요 나요 니까 죠 주시겠어요 알려줄래 알려주세요
+and that is are was were with whose to from the in of as by where has have a an only for on all rows if
+items item entries entry requests request data records record values value cases case transactions lines
+customers people users orders members applications names row please show me how many tell give calculate
+find could would can you get return what only there do i need should we those also report now just together""".split()
+ENDS = ("입니다","에서는","하면서","인가요","인가","일까","인지","으로","들은","들만","들에","에서","이고",
+        "이면","까지","부터","만을","에는","이야","이니","이지","하고","중에","에게","이라면","라면",
+        "일","만","도","은","는","이","가","을","를","의","들","에","과","와","인","로","고","줘",
+        "야","지","니","요","줘요","주세요","어요","해","하면","네요","죠")
+KNOWN = set(FUNCTION_WORDS)
+PREFACE = r"^([^.!?]{2,50}(?:볼래|볼게|하려고\s*해|보려고\s*해|줄래|봐줘|거야|보고서야|일지야|대장이야|명단이야|시트야|필요해|자료야|할게))[.?!]"
+PRE_ALERT = r"만\b|이거나|도\s*포함|대신|제외|말고|빼|추가|미만|이상|범위|제한|단위|중복|\d|금지|없|마감|아닌|일\s*때|경우에|여부|일부"
+
+
+def readable_token(token):
+    if token in KNOWN:
+        return True
+    todo=[token]
+    for _ in range(2):
+        more={t[:-len(end)] for t in todo for end in ENDS if len(t)>len(end) and t.endswith(end)}
+        if more & KNOWN:
+            return True
+        todo=more
+    return False
+
+
+def check_words(text):
+    need(not re.search(r"""[^가-힣A-Za-z\s.,!?'"‘’“”·…:~]""",text),"coverage")
+    for word in re.findall(r"[a-zA-Z가-힣]+",text.lower()):
+        need(readable_token(word),"coverage")
+
 def language():
     return dict(suffix=SUFFIX, prefix=PREFIX, actions=ACTIONS, either=OR, neg=NEG,
                 block=BLOCK, bound=BOUND, particle=PARTICLE, safe=SAFE_TAIL,
-                logical=LOGICAL, unread=UNREAD, unsupported=UNSUPPORTED, unit=UNIT_RE)
+                logical=LOGICAL, unread=UNREAD, unsupported=UNSUPPORTED, unit=UNIT_RE, words=FUNCTION_WORDS, ends=ENDS, preface=PREFACE, prealert=PRE_ALERT)
 
 
 def spans(text, symbols):
@@ -122,7 +167,10 @@ def read_number(text, m):
                 op=kind
             end+=word.end()
             break
-    need(op, "number")
+    if not op and re.match(r"\s*에서\s*[0-9][0-9,]*\s*(?:"+UNIT_RE+r")?\s*까지",post):
+        op="ge"
+        end+=re.match(r"\s*에서",post).end()
+    need(op,"number")
     value=int(m[1].replace(",",""))
     need(value <= MAX_VALUE,"number")
     return start,end,op,value,m[2] or ""
@@ -148,6 +196,9 @@ def extract(q, schema, rows):
     values=[v for v in tokens if v[2] in labels]
     need(not set(names)&set(values),"field")
     ranges=[(a,b) for a,b,_ in tokens]
+    header=re.match(PREFACE,q)
+    if header and not re.search(PRE_ALERT,header[0]) and not any(a<header.end() for a,_,_ in tokens):
+        ranges.append(header.span())
     surface=blank(q,ranges)
     need(not re.search(BLOCK,surface,re.I),"operation")
     need(not re.search(UNSUPPORTED,surface,re.I),"meaning")
@@ -179,11 +230,14 @@ def extract(q, schema, rows):
         a,b,op,value,unit=read_number(words,m)
         need(not any(a<v and b>u for u,v in consumed),"number")
         named=anchor(q,names,a,b,allowed=numbers)
-        if named:
-            key=named[2]
-        elif consumed and re.fullmatch(r"\s*(?:이고|이며|이면서|(?:이)?고|이면|면서|and|or|또는|거나|이거나|[,])?\s*",
+        if named and named[0]>=b and q[b:named[0]].strip():
+            named=None
+        if consumed and re.fullmatch(r"\s*(?:이고|이며|이면서|(?:이)?고|이면|면서|and|or|또는|거나|이거나|[,])?\s*",
                                        q[consumed[-1][1]:a],re.I):
             key=facts[-1]["field"]
+            named=None
+        elif named:
+            key=named[2]
         else:
             same=[k for k in numbers if unit and schema[k]["unit"]==unit]
             need(len(same)==1,"field")
@@ -245,6 +299,11 @@ def extract(q, schema, rows):
         facts[i]["negative"]=True
         facts[i]["negative_source"]=q[m.start():m.end()]
         ranges.append(m.span())
+    for i,f in enumerate(facts):
+        if i and f["negative"] and facts[i-1]["field"]==f["field"] and f["op"]=="eq" and facts[i-1]["op"]=="eq":
+            if re.fullmatch(r"\s*(?:와|과|및|하고)\s*",q[facts[i-1]["b"]:f["a"]]):
+                facts[i-1]["negative"]=True
+                facts[i-1]["negative_source"]=f["negative_source"]
     if links:
         negatives=[i for i in links if facts[i]["negative"]]
         if negatives:
@@ -261,19 +320,7 @@ def extract(q, schema, rows):
 
     residual=support(q,ranges)
     need(not re.search(r"\d|[&|/]|(?:이외|외에는|말고|예외로|빼면|외의)|\b(?:unless|except|not|or)\b",residual,re.I),"coverage")
-    # Unknown qualifications must not silently disappear behind good arithmetic.
-    residual=re.sub(r"중복\s*|서로\s*다른|한\s*명으로|한\s*번씩만|한\s*번|(?:인|한|된|하는|받은|되는|될|했던)\s*(?:경우|행|건|기록|사람|분|대상|것)|(?:전부|모두|다)\s*더"," ",residual)
-    stop=r"(?:요청|거래|기록|항목|대상|행|건|경우|사람|분|것|내역|자료|곳|줄|주문|개월|업무|결과|중|이들|신청|일|개|열|금액|금|부분|인원|개수|이름|행들|걸|표|수량|만|합|총|사람들|데이터|정보|완료)"
-    def keep(m):
-        token=m[0]
-        while token:
-            head=re.match(stop+"|"+SAFE_TAIL,token)
-            if not head:
-                return m[0]
-            token=token[head.end():]
-        return " "
-    residual=re.sub(r"[가-힣]+",keep,residual)
-    need(not re.search(UNREAD,residual),"coverage")
+    check_words(residual)
     need(facts or re.search(r"전체|모든|모두|전부|총합|\ball\b",q,re.I),"meaning")
     for f in facts:
         del f["a"],f["b"]
