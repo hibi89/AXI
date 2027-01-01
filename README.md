@@ -1,5 +1,13 @@
 # A×I | AXI
 
+## 2027-01-02 · AXI 0.9.1 개인 작업실
+
+[Windows x64 ZIP · 13.24 MB](https://github.com/hibi89/IL-LABS-VonNeumann/raw/7f5f5db7731c32d534cc9c74cd68f7ef17278164/desk-dist/0.9.1/AXI-Windows-x64.zip) · [설치와 첫 업무](desk-dist/README.md) · [검증 기록](reports/53183440785/summary.md) · [AX ZERO 1.7 평가](reports/53177628252/summary.md)
+
+압축을 모두 풀고 **AXI.exe**를 실행합니다. 시작 메뉴 등록은 **Install.cmd**를 사용합니다. 표 검산과 정산, 문서 교체, 제한된 Python 식 수정은 모델 없이 가능합니다. CPU용 4B 모델은 선택 시 별도로 약 2.51 GB를 받습니다. 서명하지 않은 연구판입니다.
+
+---
+
 **[AXI 속도 연구실](docs/speed/README.md)** · [실험 이력](docs/speed/LOG.md) · [새 회차 양식](docs/speed/TEMPLATE.md)
 
 2027-01-01 22시 18분 KST · [AX ZERO 1.2 실행 ZIP](https://github.com/hibi89/IL-LABS-VonNeumann/raw/1df0505c6e4b72708059811307f11438f0870493/zero-dist/AX-ZERO.zip) · [사용법](zero-dist/README.md) · [R029~050 결과와 한계](docs/speed/ZERO.md)

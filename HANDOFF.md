@@ -1,3 +1,15 @@
+## 2027-01-02 · AXI 0.9.1 개인 작업실
+
+[Windows x64 ZIP · 13.24 MB](https://github.com/hibi89/IL-LABS-VonNeumann/raw/7f5f5db7731c32d534cc9c74cd68f7ef17278164/desk-dist/0.9.1/AXI-Windows-x64.zip) · [설치와 첫 업무](desk-dist/README.md) · [검증 기록](reports/53183440785/summary.md) · [AX ZERO 1.7 평가](reports/53177628252/summary.md)
+
+압축을 모두 풀고 **AXI.exe**를 실행합니다. 시작 메뉴 등록은 **Install.cmd**를 사용합니다. 표 검산과 정산, 문서 교체, 제한된 Python 식 수정은 모델 없이 가능합니다. CPU용 4B 모델은 선택 시 별도로 약 2.51 GB를 받습니다. 서명하지 않은 연구판입니다.
+
+- R081에서 실제 Windows 설치와 한글 경로 모델 응답, Ubuntu 격리 실행을 확인했습니다. R083은 공개 ZIP을 다시 받아 검증했습니다. 연구용 임시 워크플로를 제거했습니다.
+- 승인된 표 조건 재사용으로 Windows 검산 중앙값이 3.025 ms에서 1.008 ms로 줄었습니다. 합성 표 100개에 대한 결과입니다. 모델 추론과 작업 저장 시간은 포함하지 않습니다.
+- 다음 APP03-05~06에서 후보 선택 직후와 재시작 뒤 파일 변경을 검사합니다. A·B 고정 예제를 넘어선 적용은 별도 검증이 필요합니다. 개발 브랜치와 main에 병합하지 않았습니다.
+
+---
+
 2027-01-02 02시 42분 KST · [AX ZERO 1.6 고정 ZIP](https://github.com/hibi89/IL-LABS-VonNeumann/raw/a73dff3e517e7e4c1a06027cdc468f1e0626ebf0/zero-dist/1.6/AX-ZERO.zip) · [R066 표·메모](reports/53172754813/summary.md) · [R066 순서·배정](reports/53173057942/summary.md)
 
 - `research/axi-speed`의 첫 실험에서 새 순서 8/16, 일대일 배정 12/16, 표와 메모 6/24를 해결했다. 4B 첫 제안은 7/16, 2/16, 7/24였다. 각 분모와 표현 변경 시험을 구분한다. 별도 안전 질문은 표 8개와 순서·배정 12개를 모두 보류했다. 4B가 다시 쓴 질문은 순서 0/8, 배정 2/8로 취약했다.
