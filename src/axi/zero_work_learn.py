@@ -324,13 +324,13 @@ def compile_rules(guide,schema,raw=None,examples=None):
             review="refuted"
     program,changes=induce(guide,points,truth,anchor)
     yes=truth.index(True)
-    probe=points[yes]
-    need(admissible(guide,probe),"unverified")
+    positive=points[yes]
+    need(admissible(guide,positive),"unverified")
     if witness and witness["kind"]=="selection":
         need(classify(program["tree"],vector(program["gates"],witness["row"]))==witness["required"],"unverified")
     return dict(program=program,checks=len(points),batch_checks=len(tests),compared=compared,decision=review,
                 proposal=draft,counterexample=witness,refinements=len(changes),steps=changes[:4],
-                positive=probe,negative=points[truth.index(False)] if not all(truth) else None)
+                positive=positive,negative=points[truth.index(False)] if not all(truth) else None)
 
 
 def execute(guide,program,rows):
