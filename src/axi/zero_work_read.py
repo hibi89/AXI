@@ -36,7 +36,7 @@ BLOCK = (r"무조건|둘\s*다|이외|차액|차감|차이|(?:월|화|수|목|�
          r"(?<![A-Za-z])(?:mean|median|average|approx|per|ratio|send|upload|delete|update|execute|sort|top|bottom|group by|yesterday|change|multiply|discount|round)(?![A-Za-z])|"
          r"(?<![A-Za-z0-9])[-+]\s*\d|\d\s*[-~:×*÷]\s*\d|\d\.\d|[{};<]\s*script|[()\[\]{}]|[\x60\\]")
 BOUND = r"이상|이하|초과|미만|부터|까지|넘는|넘은|이내|적어도|많아야|최소|최대|보다|[<>=!≠≥≤]|\b(?:under|over|less|more|above|below|at least|at most)\b"
-PARTICLE = (r"(?:이|가|을|를|은|는|의|만|도|인|이고|이거나|이면서|이며|으로|로|에서|와|과|하고|중|에|"
+PARTICLE = (r"(?:이|가|을|를|은|는|의|만|도|인|이고|일|보다|하고|이거나|이면서|이며|으로|로|에서|와|과|하고|중|에|"
             r"였|한|된|했|됐|하|되|건|에는|라면|이라면|까지|부터|에서는|라서|입니|인경우|면|여부|없이|아닌|제외|인원|값|수량|액|건수)")
 SAFE_TAIL = r"(?:은|는|이|가|고|인|의|한|을|를|된|도|에서|만|라면|하고|이면|이며|여야|이고|면서|이면서|로|으로|중|에|까지|와|과|일|또|부터|이자|이되|입니다|돼요|인지|만큼|따로)"
 LOGICAL = r"이거나|또는|혹은|아니면|\bor\b|/|및|그리고|\band\b|아닌|제외|이외|조건|외에는"
@@ -54,7 +54,7 @@ FUNCTION_WORDS = """이 가 으로 의 고 은 는 을 를 에 와 과 면 한 �
 것 것들 이들 그중 중에서 중에 남은 남는 같은 아래 역시 자료 거래 기록 내역 항목 신청 신청자 건 장
 곳 경우 사람 수강생 팀 회원 고객 학생 이용자 참가자 지원자 명단 줄 행 대상자 대상 정보 데이터 파일
 목록 결과 전체 전부 모두 표 시트 명부 요청 자재 상품 물건 기기 장부 업무 확인 등록 제출 보고 현황
-일지 수 값 종류 개 대 분 명 인원 총 총수 업체 직원 지점 점포 주문 주문서
+일지 수 값 종류 개 대 분 명 인원 총 총수 단 이미 모든 대수 실제 최종 아닌 경우만 금액만 사례 업체 직원 지점 점포 주문 주문서
 좀 다 함께 한번 딱 그럼 그 저 우리 내 여기 이걸 보고 줘 알려줘 알려 줄래 주라 주세요 줘봐 봐줘
 보자 한번만 알고 싶어 합니다 부탁해 부탁합니다 필요해 구해줘 구해 구하면 찾아줘 찾아 계산해줘 계산하고 계산
 구하고 계산해서 세서 남겨서 골라서 골라 추려서 한해서 해 알려주면 얼마 얼마일까 얼마야 얼마인지 얼마인가
@@ -70,7 +70,7 @@ ENDS = ("입니다","에서는","하면서","인가요","인가","일까","인�
         "일","만","도","은","는","이","가","을","를","의","들","에","과","와","인","로","고","줘",
         "야","지","니","요","줘요","주세요","어요","해","하면","네요","죠")
 KNOWN = set(FUNCTION_WORDS)
-PREFACE = r"^([^.!?]{2,50}(?:볼래|볼게|하려고\s*해|보려고\s*해|줄래|봐줘|거야|보고서야|일지야|대장이야|명단이야|시트야|필요해|자료야|할게))[.?!]"
+PREFACE = r"^([^.!?]{2,50}(?:볼래|볼게|[가-힣]+려고\s*해|하려고\s*해|보려고\s*해|줄래|봐줘|거야|보고서야|일지야|대장이야|명단이야|자료야|시트야|필요해|자료야|할게))[.?!]"
 PRE_ALERT = r"만\b|이거나|도\s*포함|대신|제외|말고|빼|추가|미만|이상|범위|제한|단위|중복|\d|금지|없|마감|아닌|일\s*때|경우에|여부|일부"
 
 
@@ -91,8 +91,41 @@ def check_words(text):
     for word in re.findall(r"[a-zA-Z가-힣]+",text.lower()):
         need(readable_token(word),"coverage")
 
+
+# Cross-column comparisons do not need a fixed numerical threshold.
+RELATIONS=[
+    ("le", r"보다\s*(?:높지\s*않|크지\s*않|많지\s*않)|(?:을|를)?\s*넘지\s*않|이하"),
+    ("ge", r"보다\s*(?:낮지\s*않|적지\s*않|작지\s*않)|이상"),
+    ("lt", r"보다\s*(?:적은|적으면|작은|작으면|낮은|낮으면|짧은|짧으면|적고|낮고|작고|적을|작을|낮을)|미만|에?\s*못\s*미치는"),
+    ("gt", r"보다\s*(?:많은|많으면|큰|크면|높은|높으면|긴|길면|많고|높고|크고|많을|높을|클)|초과|(?:을|를)?\s*넘(?:은|는|으면|어서)"),
+    ("eq", r"(?:와|과)\s*(?:같은|같으면|동일한)"),
+    ("ne", r"(?:와|과)\s*(?:다른|다르면|같지\s*않은)"),
+]
+SYMBOLS={"<":"lt","<=":"le","≤":"le",">":"gt",">=":"ge","≥":"ge","=":"eq","==":"eq","!=":"ne","≠":"ne"}
+
+
+def relations(q,schema,names):
+    for left,right in zip(names,names[1:]):
+        k,h=left[2],right[2]
+        between=q[left[1]:right[0]].strip()
+        kind=None
+        stop=right[1]
+        if between in SYMBOLS:
+            kind=SYMBOLS[between]
+        elif between in ("이","가","은","는",""):
+            for op,term in RELATIONS:
+                m=re.match(r"\s*(?:"+term+r")",q[stop:])
+                if m:
+                    stop+=m.end()
+                    kind=op
+                    break
+        if kind:
+            need(k!=h and schema[k]["type"]=="int" and schema[h]["type"]=="int","field")
+            need(schema[k]["unit"]==schema[h]["unit"],"unit")
+            yield left,right,kind,stop
+
 def language():
-    return dict(suffix=SUFFIX, prefix=PREFIX, actions=ACTIONS, either=OR, neg=NEG,
+    return dict(relations=RELATIONS,symbols=SYMBOLS,suffix=SUFFIX, prefix=PREFIX, actions=ACTIONS, either=OR, neg=NEG,
                 block=BLOCK, bound=BOUND, particle=PARTICLE, safe=SAFE_TAIL,
                 logical=LOGICAL, unread=UNREAD, unsupported=UNSUPPORTED, unit=UNIT_RE, words=FUNCTION_WORDS, ends=ENDS, preface=PREFACE, prealert=PRE_ALERT)
 
@@ -224,6 +257,11 @@ def extract(q, schema, rows):
         key=named[2] if named else next(iter(allowed))
         add(a,b,key,"eq",value,named)
 
+    for source,other,kind,stop in relations(q,schema,names):
+        need(source not in bound_names and other not in bound_names,"logical")
+        add(source[0],stop,source[2],kind,"$"+other[2],source)
+        bound_names.add(other)
+        ranges.append((source[0],stop))
     consumed=[]
     marker=rf"(?<![0-9,])([1-9][0-9]{{0,2}}(?:,[0-9]{{3}})+|[0-9]{{1,11}})(?:\s*({UNIT_RE}))?"
     for m in re.finditer(marker,words):
@@ -255,6 +293,14 @@ def extract(q, schema, rows):
 
     # Resolve the requested output field independently of filter evaluation.
     target=""
+    if mode=="list":
+        choices=[k for a,b,k in names if (a,b,k) not in bound_names]
+        need(len(set(choices))<=1,"action")
+        if choices:
+            target=choices[0]
+        elif "누구" in q:
+            need("이름" in schema,"field")
+            target="이름"
     if mode not in ("count","list"):
         eligible=list(schema) if mode=="distinct" else numbers
         candidates=[n for n in names if n[2] in eligible and n not in bound_names]

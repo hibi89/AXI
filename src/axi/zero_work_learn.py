@@ -18,11 +18,11 @@ def candidate(raw, schema):
     need(type(raw) is dict and set(raw)=={"mode","target",*GROUPS},"candidate")
     kind,key=raw["mode"],raw["target"]
     need(type(kind) is str and kind in MODES and type(key) is str,"candidate")
-    if kind in ("count","list"):
+    if kind=="count" or (kind=="list" and not key):
         need(not key or key in schema,"candidate")
         key=""
     else:
-        need(key in schema and (kind=="distinct" or schema[key]["type"]=="int"),"candidate")
+        need(key in schema and (kind in ("distinct","list") or schema[key]["type"]=="int"),"candidate")
     rule=dict(mode=kind,target=key)
     for group in GROUPS:
         entries=raw[group]
@@ -32,7 +32,10 @@ def candidate(raw, schema):
             need(type(item) is list and len(item)==3,"candidate")
             field,op,x=item
             need(type(field) is str and field in schema and type(op) is str and op in OPS,"candidate")
-            if schema[field]["type"]=="int":
+            if type(x) is str and x.startswith("$"):
+                need(x[1:] in schema and x[1:]!=field and schema[field]["type"]=="int" and
+                     schema[field]==schema[x[1:]],"candidate")
+            elif schema[field]["type"]=="int":
                 if type(x) is str and len(x)<=10 and x.isascii() and x.isdigit():
                     x=int(x)
                 need(type(x) is int and 0<=x<=MAX_VALUE,"candidate")
@@ -44,10 +47,14 @@ def candidate(raw, schema):
     return rule
 
 
+def resolve_value(x,row):
+    return row[x[1:]] if type(x) is str and x.startswith("$") else x
+
+
 def matches(rule, row):
     def check(item):
         field,op,x=item
-        return OPS[op](row[field],x)
+        return OPS[op](row[field],resolve_value(x,row))
     return (all(map(check,rule["all"])) and (not rule["any"] or any(map(check,rule["any"])))
             and not any(map(check,rule["exclude"])))
 
@@ -55,6 +62,7 @@ def matches(rule, row):
 def grounded(fact,row):
     """Interpret a surface constraint through range endpoints or a singleton."""
     x,n,k=row[fact["field"]],fact["value"],fact["op"]
+    n=resolve_value(n,row)
     if k in ("eq","ne"):
         return (x==n) != (k=="ne")
     if k in ("le","lt"):
@@ -77,7 +85,7 @@ def admissible(guide,row):
 def reduce_rows(mode,key,rows,indices):
     """Execute an aggregation with zero-based indices."""
     if mode=="list":
-        return [i+1 for i in indices]
+        return [rows[i][key] if key else i+1 for i in indices]
     if mode=="count":
         return len(indices)
     values=[rows[i][key] for i in indices]
@@ -100,7 +108,7 @@ def reference(mode,key,rows,indices):
         result=[]
     for i in indices:
         if mode=="list":
-            result.append(i+1)
+            result.append(rows[i][key] if key else i+1)
         elif mode=="count":
             result+=1
         elif mode=="distinct":
@@ -126,16 +134,31 @@ def first_answer(rule,rows):
 def partition(guide,schema,draft=None,examples=None):
     """For every tested predicate, the truth value is constant between cuts."""
     cuts={name:set() for name in schema}
+    coupled=set()
+
+    def add(k,value):
+        if type(value) is str and value.startswith("$"):
+            coupled.update((k,value[1:]))
+        else:
+            cuts[k].add(value)
     for claim in guide["facts"]:
-        cuts[claim["field"]].add(claim["value"])
+        add(claim["field"],claim["value"])
     if draft:
         for group in GROUPS:
             for key,op,v in draft[group]:
-                cuts[key].add(v)
+                add(key,v)
+    # At most |coupled| ordered values suffice to realize the weak order
+    # within any interval between consecutive constants.
+    boundaries=sorted({0,MAX_VALUE}|{n for k in coupled for n in cuts[k]})
+    representative=set(boundaries)
+    for lo,hi in zip(boundaries,boundaries[1:]):
+        representative.update(range(lo+1,min(hi,lo+len(coupled)+1)))
     samples=[]
     total=1
     for j,(key,values) in enumerate(cuts.items()):
-        if schema[key]["type"]=="int":
+        if key in coupled:
+            choices=representative
+        elif schema[key]["type"]=="int":
             choices={j+1} if not values else {0, MAX_VALUE}
             for x in values:
                 choices.update(i for i in (x-1,x,x+1) if 0<=i<=MAX_VALUE)
@@ -158,14 +181,14 @@ def features(guide):
     tests=[]
     for item in guide["facts"]:
         k,x=item["field"],item["value"]
-        for op in (("=","<","<=") if type(x) is int else ("=",)):
+        for op in (("=","<","<=") if type(x) is int or x.startswith("$") else ("=",)):
             if [k,op,x] not in tests:
                 tests.append([k,op,x])
     return tests
 
 
 def vector(tests,row):
-    return tuple(OPS[op](row[key],value) for key,op,value in tests)
+    return tuple(OPS[op](row[key],resolve_value(value,row)) for key,op,value in tests)
 
 
 def grow(memory, columns):

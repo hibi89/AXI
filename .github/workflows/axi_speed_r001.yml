@@ -1,4 +1,4 @@
-name: AXI speed R052F
+name: AXI speed R052G
 on:
   push:
     branches: [research/axi-speed]
@@ -25,3 +25,5 @@ jobs:
         run: python -I -B -X utf8 ci/zero_work_pilot.py
       - name: Inspect missing conditions, incorrect targets and false acceptances
         run: python -I -B -X utf8 ci/zero_work_coverage.py
+      - name: Try named notes and changing thresholds without a fixed task format
+        run: python -I -B -X utf8 ci/zero_work_details.py

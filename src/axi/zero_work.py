@@ -24,6 +24,7 @@ class Session:
         self.model="off"
         self.draft=draft
         if model is not None:
+            need(_reading is None,"model")
             from .model import ModelError
             message=proposal_prompt(self.question,self.profile)
             try:
@@ -64,7 +65,10 @@ class Session:
                 schema,rows=normalize(table(records))
                 need(equal(schema,self.schema),"schema")
             if self.reading:
-                need(all(row[self.reading["field"]] in self.reading["domain"] for row in rows),"schema")
+                # Correlated model judgments are not independent source evidence.
+                r=self.reading
+                return {**hold("model"),"suggestion":r,
+                        "message":"‘"+r["phrase"]+"’를 ‘"+r["allow"][0]+"’로 읽었습니다. 표의 정확한 값으로 조건을 확인해 주세요."}
             outcome=execute(self.guide,self.audit["program"],rows)
             return dict(status="SOLVED",**outcome)
         except Hold as error:
@@ -111,15 +115,12 @@ def explain(result):
     value=result["value"]
     text=", ".join(map(str,value)) if type(value) is list else f"{value:,}"
     unit=result["schema"].get(g["target"],{}).get("unit","") if g["mode"] in ("sum","max","min") else ""
-    out=[(g["target"]+" "+TITLES[g["mode"]]).strip()+" · "+(text or "없음")+unit,
+    out=[(g["target"]+" "+("목록" if g["mode"]=="list" and g["target"] else TITLES[g["mode"]])).strip()+" · "+(text or "없음")+unit,
          f"전체 {result['rows']}행 중 {len(result['selected'])}행 선택",
          "행 번호 · "+(", ".join(map(str,result["selected"])) or "없음"),"","원문에서 확인한 조건"]
     for r in g["facts"]:
         out.append("  "+LINKS[r["group"]]+" · "+r["field"]+" "+OPS[r["op"]]+" "+str(r["value"])+"  ←  "+r["source"]+" "+r.get("negative_source",""))
     out+=["",f"가상 기록 {audit['checks']}개 검산 · 분류 규칙 {audit['refinements']}회 보완"]
-    if result["reading"]:
-        r=result["reading"]
-        out.append("확인 필요 · 모델이 ‘"+r["phrase"]+"’를 ‘"+r["allow"][0]+"’로 해석했습니다.")
     if audit["counterexample"]:
         x=audit["counterexample"]
         out.append("이전 해석이 틀리는 예 · "+json.dumps(x.get("row",x.get("rows")),ensure_ascii=False))

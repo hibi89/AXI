@@ -110,12 +110,18 @@ def table(text):
 def inputs(text, data=None):
     if data is None:
         raw = clean(text)
-        if "\n" in raw:
-            text, data = raw.split("\n", 1)
+        lines=raw.splitlines()
+        if len(lines)>1:
+            text,data=raw.split("\n",1)
+            if lines[-1].strip().endswith("?") and not lines[0].strip().endswith("?"):
+                text=lines[-1]
+                data="\n".join(lines[:-1])
+        elif raw.endswith("?") and ". " in raw:
+            data,text=raw.rsplit(". ",1)
         else:
-            prefix, marker, rest = raw.partition("?")
-            need(marker and rest.strip(), "table")
-            text, data = prefix+marker, rest
+            prefix,marker,rest=raw.partition("?")
+            need(marker and rest.strip(),"table")
+            text,data=prefix+marker,rest
     return question(text), table(data)
 
 
