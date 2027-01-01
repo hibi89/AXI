@@ -171,6 +171,11 @@ def explain(result):
                           "  표본에서 확인한 식입니다. 실제 입력은 계산 근거와 대조합니다."])
         else:
             lines.append("  표본만으로 식을 확정하기 어려워 입력 조건으로 검산했습니다.")
+        if batch["active"]:
+            a=batch["active"]
+            lines+=["","한 세트 가능 여부로 다시 찾은 조건",
+                    f"  질문 {a['queries']}건 · 최소 재료 조합 {a['minima']}개",
+                    "  작은 입력과 현재 입력을 모두 다시 확인했습니다."]
         if "challenges" in result["audit"]:
             lines.append("  모델 응답 "+str(result["audit"]["challenges"].count("received"))+"개")
         if batch["shared"]:

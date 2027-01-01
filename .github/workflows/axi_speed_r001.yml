@@ -1,4 +1,4 @@
-name: AXI speed R037
+name: AXI speed R038
 on:
   push:
     branches: [research/axi-speed]
@@ -22,8 +22,8 @@ jobs:
         with:
           python-version: '3.11'
       - id: freeze
-        run: python -I -B ci/speed_r037.py
-      - run: python -I -B ci/grade_r037.py ${{ steps.freeze.outputs.fingerprint }}
+        run: python -I -B ci/speed_r038.py
+      - run: python -I -B ci/grade_r038.py ${{ steps.freeze.outputs.fingerprint }}
       - name: AX ZERO tests
         run: python -I -B ci/zero_tests.py
       - name: Original model answer versus text-only extraction

@@ -164,6 +164,12 @@ def run_lab(plan,stock,proposals):
             trial=None
         if trial!=answer["value"] or type(trial) is not int:
             learned.update(status="current_rejected",formula=None)
+    active=None
+    if not count and checked:
+        from .zero_active import learn,predict
+        active=learn(plan,checked)
+        if active and predict(active,current)!=answer["value"]:
+            active=None
     cases=dict(checked or [])
     cases[current]=answer["value"]
     results=[]
@@ -204,7 +210,7 @@ def run_lab(plan,stock,proposals):
                    candidates=ids,proof=witness["proof"])
         if not count:
             joint.update(allocation=witness["allocation"],remaining=witness["remaining"])
-    return dict(symbols=dict(zip(letters,plan.names)),induced=learned,replacement=plan.rule["formula"] if count else formula(plan),
+    return dict(symbols=dict(zip(letters,plan.names)),induced=learned,active=active,replacement=plan.rule["formula"] if count else formula(plan),
                 microcases=len(checked or []),tested=len(cases),predictions=results,
                 shared_cases=len({x for x,_,_ in repeated}),shared=joint,
                 unanimous_cases=sum(len(ids)==len(proposals) for x,y,ids in repeated))
