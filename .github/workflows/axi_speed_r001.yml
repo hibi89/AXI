@@ -1,4 +1,4 @@
-name: AXI speed R059B
+name: AXI speed R059C
 on:
   push:
     branches: [research/axi-speed]
@@ -11,9 +11,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, windows-2022]
+        os: [ubuntu-24.04]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 40
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -21,6 +21,6 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: '3.11'
-      - name: Run the locked 1.2, 1.3 and 1.4 ZIPs and first live Qwen3-4B proposals without a grader
+      - name: Run the original 16 model-authored requests unchanged before grading
         id: freeze
-        run: python -I -B -X utf8 ci/speed_r059.py
+        run: python -I -B -X utf8 ci/speed_r059.py --words reports/53164765671/linux.jsonl
