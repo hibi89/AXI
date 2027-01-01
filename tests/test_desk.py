@@ -1,150 +1,132 @@
-import os
-import time
-import tempfile
-import unittest
+"""Hosted integration tests with public synthetic documents. No arbitrary code execution."""
+import os,sys,unittest,json,sqlite3
 from pathlib import Path
-from unittest.mock import patch
-
-from axi.storage import report, submit, transition
+from tempfile import TemporaryDirectory
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/"src"))
+from axi.desk_store import Workspace
+from axi.desk_engine import analyze,settlement
+from axi.desk_repair import repair
 from axi.task import parse
+from axi.node import Container
 
-SPEC = Path(__file__).resolve().parents[1] / "fixtures" / "settlement.json"
+A="def qualified(score):\n    return score > 80\n"
+B="def 통과(점수):\n    return 점수 > 80\n"
+Q="80 이상으로 고쳐 줘"
+T="79 → 거짓\n80 → 참\n81 → 참"
+ASK="거래처별로 전표 번호를 따로 세 줘"
+CSV="거래처,전표,금액\n가,A,100\n가,A,100\n나,A,100\n나,B,50\n"
 
-
-class DeskTests(unittest.TestCase):
+class DeskTest(unittest.TestCase):
     def setUp(self):
-        tmp = tempfile.TemporaryDirectory()
-        self.addCleanup(tmp.cleanup)
-        self.addCleanup(os.chdir, os.getcwd())
-        os.chdir(tmp.name)
+        self.tmp=TemporaryDirectory()
+        self.root=Path(self.tmp.name)/"사본 & 업무"
+        self.w=Workspace(self.root)
+    def restart(self):
+        self.w.close()
+        self.w=Workspace(self.root)
+        return self.w.resume()
+    def tearDown(self):
+        self.w.close()
+        self.tmp.cleanup()
+    def start(self,kind,q,s,**kw):
+        i=self.w.enqueue(kind,q,data=s,**kw)
+        self.assertEqual(self.w.run(i)["status"],"SOLVED",self.w.result(i)["summary"])
+        return i
+    def test_loop(self):
+        path=self.root.parent/"가.py"
+        body=b"\xef\xbb\xbf"+A.replace("\n","\r\n").encode()
+        path.write_bytes(body)
+        i=self.w.enqueue("repair",Q,path=path,tests=T)
+        self.assertEqual(self.w.queue(),[i])
+        self.restart()
+        r=self.w.run(i)
+        self.assertEqual(r["status"],"SOLVED",r["summary"])
+        self.assertEqual(len(self.w.memories()),0)
+        copy=self.w.apply(i)
+        self.assertEqual(copy.read_bytes(),body.replace(b">",b">="))
+        n=self.w.approve(i)
+        self.assertEqual(self.w.approve(i),n)
+        self.restart()
+        j=self.start("repair","지난번처럼",B,memory=n,tests=T)
+        self.assertEqual(self.w.apply(j).read_text(encoding="utf8"),B.replace(">",">="))
+        self.assertTrue(self.w.result(j)["reused"])
+        self.assertEqual(self.w.restore(i).read_bytes(),body)
+        self.assertEqual(path.read_bytes(),body)
+        self.assertTrue(self.w.export(i).exists())
+        self.w.forget(n)
+        with self.assertRaises(ValueError):self.w.recall(n)
+    def test_protect(self):
+        path=self.root.parent/"b.py"
+        path.write_text(A,encoding="utf8")
+        i=self.w.enqueue("repair",Q,path=path)
+        self.w.run(i)
+        path.write_bytes(b"# changed")
+        with self.assertRaises(ValueError):self.w.apply(i)
+        j=self.start("repair",Q,B)
+        p=self.w.apply(j)
+        p.write_bytes(b"# manual")
+        with self.assertRaises(ValueError):self.w.restore(j)
+        self.assertEqual(p.read_bytes(),b"# manual")
+    def test_power(self):
+        for stop in ("written","intent"):
+            i=self.start("repair",Q,A)
+            self.w.apply(i,stop)
+            self.assertEqual(self.restart(),[(i,"APPLIED" if stop=="written" else "SOLVED")])
+            if stop=="intent":self.w.apply(i)
+            self.w.restore(i,"moved")
+            self.assertEqual(self.restart(),[(i,"RESTORED")])
+            self.assertEqual(self.w.path(self.w.get(i)).read_bytes(),A.encode())
+    def test_repeat(self):
+        i=self.start("settle",ASK,CSV)
+        self.assertEqual(self.w.result(i)["info"]["value"],250)
+        self.assertEqual(self.w.result(i)["info"]["count"],3)
+        n=self.w.approve(i)
+        self.restart()
+        j=self.start("settle","지난번처럼",CSV.replace("50","77"),memory=n)
+        self.assertEqual(self.w.result(j)["info"]["value"],277)
+        data=json.dumps([{"vendor":"A","invoice":"0","amount":5},{"vendor":"B","invoice":"0","amount":6}])
+        self.assertEqual(settlement(data,ASK)[0]["value"],11)
+        for bad in (CSV+"가,A,101\n",CSV+"가,C,-30\n",CSV+"가,D\n",CSV+"가,C,10,100\n","거래처,거래처,금액\n가,가,3"):
+            k=self.w.enqueue("settle",ASK,data=bad)
+            self.assertEqual(self.w.run(k)["status"],"HOLD")
+            self.assertNotIn("value",self.w.result(k))
+    def test_deny(self):
+        for src,req,t in [(A,"50 이상으로 바꾸고 서버에 보내 줘",""),(A,Q,"80 -> 거짓"),
+            ("def cost(x):\n return print(x)",Q,""),(A+A,Q,""),(A,"예시대로 고쳐 줘","1 -> 거짓\n2 -> 거짓"),
+            (A,"예시대로 고쳐 줘","80 -> 참\n80 -> 거짓")]:
+            with self.assertRaises(ValueError):repair(src,req,t)
+    def test_discovery(self):
+        i=self.start("repair","예시대로 고쳐 줘",A,tests=T)
+        self.assertIn(">=",self.w.result(i)["after"])
+        src="def cost(price,number):\n    return price + number\n"
+        for q in ("cost 함수를 곱하기로 바꿔 줘","예시대로 고쳐 줘"):
+            i=self.start("repair",q,src,tests="3,4 -> 12\n7,2 -> 14")
+            self.assertIn("*",self.w.result(i)["after"])
+    def test_receipt(self):
+        i=self.start("edit","“보통”을 “긴급”으로 바꿔 줘","업무 분류 보통\n")
+        self.assertEqual(self.w.apply(i).read_bytes(),"업무 분류 긴급\n".encode())
+        n=self.w.approve(i)
+        with self.w.db:
+            self.w.db.execute("update learned set data=zeroblob(75)")
+            self.w.db.execute("update job set q='changed'")
+        with self.assertRaises(ValueError):self.w.recall(n)
+        with self.assertRaises(ValueError):self.w.result(i)
+    def test_work(self):
+        i=self.start("work","상태가 완료인 기록의 금액을 합산해 줘.","상태,금액\n완료,20\n대기,5")
+        n=self.w.approve(i)
+        j=self.start("work","지난번처럼","상태,금액\n대기,4\n완료,35",memory=n)
+        self.assertEqual(self.w.result(j)["info"]["value"],35)
+        r=analyze("work","이용권이 있으면 입장이 가능하다. 입장이 불가능하다. 이용권이 있나요?","")
+        self.assertEqual(r["info"]["value"],"NO")
+    def test_model(self):
+        class Mock:
+            history=[]
+            def generate(self,q):
+                self.history.append(1)
+                return {"verdict":"YES"}
+        r=analyze("work","이용권이 있으면 입장이 가능하다. 입장이 불가능하다. 이용권이 있나요?","",model="test",adapter=Mock())
+        self.assertEqual(r["info"]["audit"]["decision"],"refuted")
+        self.assertEqual(r["calls"],1)
 
-    def test_cancel(self):
-        run = submit(parse(SPEC.read_bytes()))
-        for state in ("PAUSED", "QUEUED", "CANCELLED"):
-            transition(run, state)
-            self.assertEqual(report(run)["events"][-1]["state"], state)
-        with self.assertRaises(ValueError):
-            transition(run, "QUEUED")
-
-    @unittest.skipUnless(os.name == "nt" or os.environ.get("DISPLAY"), "requires desktop")
-    def test_native_flow(self):
-        from axi.ui import Desk, tk
-        from desktop_support import desktop_window
-        window = desktop_window(self, tk)
-        desk = Desk(window)
-        with patch("axi.ui.filedialog.askopenfilename", return_value=str(SPEC)):
-            desk.buttons["명세 열기"].invoke()
-        window.update()
-        run = desk.selected()
-        desk.model.insert(0, "absent")
-        for button, state in [("일시정지", "PAUSED"), ("계속", "QUEUED"), ("실행", "COMPLETED")]:
-            desk.buttons[button].invoke()
-            self.pump(window, lambda: desk.pending is None)
-            self.assertEqual(report(run)["events"][-1]["state"], state)
-        self.assertEqual(report(run)["events"][-2]["detail"]["selection_reason"], "settlement_rule")
-        desk.buttons["결과"].invoke()
-        window.update()
-        self.assertIn('"total_cents": 150', desk.view.get("1.0", "end"))
-
-    @unittest.skipUnless(os.name == "nt" or os.environ.get("DISPLAY"), "requires desktop")
-    def test_save_table(self):
-        from axi.ui import Desk, tk
-        from desktop_support import desktop_window
-        window = desktop_window(self, tk)
-        desk = Desk(window)
-        path = SPEC.with_name("frontend.table.json")
-        with patch("axi.ui.filedialog.askopenfilename", return_value=str(path)):
-            desk.buttons["명세 열기"].invoke()
-        window.update()
-        desk.buttons["실행"].invoke()
-        self.pump(window, lambda: desk.pending is None)
-        desk.buttons["표 저장"].invoke()
-        saved, = Path(".axi/exports").glob("*.html")
-        self.assertIn("&lt;script&gt;", saved.read_text(encoding="utf8"))
-
-    def pump(self, window, predicate):
-        deadline = time.monotonic() + 15
-        while time.monotonic() < deadline:
-            window.update()
-            if predicate():
-                return
-            time.sleep(0.02)
-        self.fail("desktop control timeout")
-
-    @unittest.skipUnless(os.name == "nt" or os.environ.get("DISPLAY"), "requires desktop")
-    def test_native_inflight_cancel(self):
-        from threading import Event
-        from axi.ui import Desk, tk
-        from axi.__main__ import solve
-        entered, release = Event(), Event()
-        def slow(task, model):
-            entered.set()
-            if not release.wait(12):
-                raise TimeoutError()
-            return solve(task, model)
-        from desktop_support import desktop_window
-        window = desktop_window(self, tk)
-        desk = Desk(window)
-        run = submit(parse(SPEC.read_bytes()))
-        desk.refresh(run)
-        try:
-            with patch("axi.ui.solve", slow):
-                desk.auto.set(False)
-                desk.buttons["실행"].invoke()
-                self.pump(window, entered.is_set)
-                self.assertTrue(desk.buttons["실행"].instate(["disabled"]))
-                desk.buttons["일시정지"].invoke()
-                release.set()
-                self.pump(window, lambda: report(run)["events"][-1]["state"] == "SUSPENDED")
-                desk.buttons["취소"].invoke()
-                self.pump(window, lambda: desk.pending is None)
-                self.assertEqual(report(run)["events"][-1]["state"], "CANCELLED")
-                self.assertFalse(Path(".axi/objects").exists())
-        finally:
-            release.set()
-            if report(run)["events"][-1]["state"] in ("SUSPENDED", "PAUSE_REQUESTED"):
-                desk.change("cancel")
-            desk.worker.shutdown(wait=True)
-
-    @unittest.skipUnless(os.name == "nt" or os.environ.get("DISPLAY"), "requires desktop")
-    def test_cart_lifecycle(self):
-        from axi.ui import Desk, tk
-        from axi.registry import search
-        from axi.node import write_package
-        from desktop_support import desktop_window
-        root = desktop_window(self, tk)
-        desk = Desk(root)
-        self.addCleanup(desk.worker.shutdown)
-        fixture = SPEC.parent
-        with patch("axi.ui.filedialog.askopenfilename", side_effect=[
-                str(fixture / name) for name in ("cart.json", "cart-expression.json", "cart-validation.json")]), \
-                patch("axi.ui.messagebox.askokcancel", return_value=True), \
-                patch("axi.ui.simpledialog.askstring", return_value="synthetic test"), \
-                patch("axi.ui.messagebox.showinfo") as info:
-            desk.buttons["명세 열기"].invoke()
-            root.update()
-            run = desk.selected()
-            desk.buttons["계산식 실행"].invoke()
-            self.pump(root, lambda: desk.pending is None)
-            self.assertEqual(report(run)["events"][-1]["state"], "COMPLETED")
-            desk.buttons["초안 추출"].invoke()
-            desk.buttons["경험 관리"].invoke()
-            root.update()
-            manager = desk.manager
-            self.assertTrue(manager.buttons["promote"].instate(["disabled"]))
-            for operation, target in [("verify", "validated"), ("promote", "promoted")]:
-                manager.buttons[operation].invoke()
-                root.update()
-                self.assertEqual(manager.item["status"], target)
-            with self.assertRaises(ValueError):
-                write_package(manager.item["node"], expected_version=9)
-            self.assertIn('"costs"', manager.info.get("1.0", "end"))
-            manager.buttons["export"].invoke()
-            self.assertTrue(Path(info.call_args.args[1]).is_file())
-            with patch("axi.ui.messagebox.askyesno", return_value=False):
-                manager.buttons["revoke"].invoke()
-            self.assertEqual(search("")[0]["status"], "promoted")
-            with patch("axi.ui.messagebox.askyesno", return_value=True):
-                manager.buttons["revoke"].invoke()
-            self.assertEqual(search("")[0]["status"], "revoked")
-            self.assertTrue(manager.buttons["export"].instate(["disabled"]))
+if __name__=="__main__":unittest.main(verbosity=2)
