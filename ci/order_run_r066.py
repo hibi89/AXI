@@ -41,8 +41,14 @@ def panel(words=None):
     return result
 
 
-def run(previous=None,words=None):
+def run(previous=None,words=None,resume=None):
     requests=panel(words)
+    partial=[]
+    if resume:
+        assert words and previous is None
+        partial=[x for x in map(json.loads,Path(resume).read_bytes().splitlines())
+                 if x["case"]=="assignment_prediction"]
+        assert len(partial)==15
     if previous is None:
         assert os.environ["RUNNER_ENVIRONMENT"]=="github-hosted"
     with TemporaryDirectory() as tmp:
@@ -56,7 +62,9 @@ def run(previous=None,words=None):
         records=[]
         with (runtime(home) if previous is None else nullcontext()):
             for i,(name,kind,q) in enumerate(requests):
-                model=Caller(1) if previous is None else Replay([previous[i]["call"]])
+                reuse=partial[i] if i<len(partial) else None
+                model=(Replay([previous[i]["call"]]) if previous is not None else
+                       Replay([reuse["result"]["call"]]) if reuse else Caller(1))
                 clean=" ".join(re.sub(r"\s*[\r\n]+\s*",". ",q.strip()).split())
                 msg=(pairs if kind=="match" else prompt)(clean)
                 draft=model.generate(msg)
@@ -72,13 +80,27 @@ def run(previous=None,words=None):
                     if result.get("audit"):
                         assert current.verify(q,None,result,draft=used),name
                 replay=Replay([call])
-                live=current.answer(q,model=replay)
-                if replay.calls:
-                    assert live["model"]=="received" and dict(live,model="off")==checked
-                else:
+                extra={}
+                if words and not checked.get("kind"):
+                    # This catalogued assignment may have been read as a table.
+                    # Preserve the separate live prompt and never swap the two.
+                    routed=(Replay(previous[i].get("route_calls",[])) if previous is not None else
+                            Replay([]) if reuse else Caller(3))
+                    live=current.answer(q,model=routed)
                     assert checked==live==offline
+                    if routed.calls:
+                        extra=dict(route_calls=routed.calls,route_result=live)
+                else:
+                    live=current.answer(q,model=replay)
+                    if replay.calls:
+                        assert live["model"]=="received" and dict(live,model="off")==checked
+                    else:
+                        assert checked==live==offline
                 rec=dict(name=name,q=q,kind=kind,prior=old[i],call=call,offline=offline,checked=checked,
-                         model_requested=bool(replay.calls))
+                         model_requested=bool(replay.calls),**extra)
+                if reuse:
+                    assert rec==reuse["result"]
+                    local_us,compute_us=reuse["local_us"],reuse["compute_us"]
                 if previous is None:
                     emit("assignment_prediction",result=rec,local_us=local_us,compute_us=compute_us)
                 else:
@@ -88,7 +110,7 @@ def run(previous=None,words=None):
             target=Path(os.environ["RUNNER_TEMP"])/"axi-r066-order.json"
             with target.open("xb") as f:
                 f.write(canonical(records).encode())
-            emit("frozen",sha=digest(records),count=len(records),os=sys.platform,calls=len(records))
+            emit("frozen",sha=digest(records),count=len(records),os=sys.platform,calls=len(records),reused=len(partial),extra=sum(len(r.get("route_calls",[])) for r in records))
         else:
             assert digest(records)==digest(previous)
             emit("order_replay",sha=digest(records),count=len(records),os=sys.platform)
@@ -100,4 +122,6 @@ if __name__=="__main__":
     emit("env",os=sys.platform,prior=PRIOR,new=NEW,model=SHA,cpu=os.cpu_count(),threads=4,gpu="NOT_RUN")
     parser=argparse.ArgumentParser()
     parser.add_argument("--words",type=Path)
-    run(words=parser.parse_args().words)
+    parser.add_argument("--resume",type=Path)
+    args=parser.parse_args()
+    run(words=args.words,resume=args.resume)
