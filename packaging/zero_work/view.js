@@ -265,6 +265,8 @@
     if(!yes)return root+"지 않는다";
     if(atom.endsWith("하다"))return atom;
     if(atom.endsWith("되다"))return atom.slice(0,-2)+"된다";
+    const c=root.charCodeAt(root.length-1);
+    if(c>=44032&&c<=55203&&(c-44032)%28===0)return root.slice(0,-1)+String.fromCharCode(c+4)+"다";
     return root+"는다";
   }
   function policyChoice(box,r){

@@ -67,6 +67,15 @@
     const query=literal(cleanPart(pieces.at(-1)),"ask");
     need(atoms.length>=2&&atoms.length<=10,"size");
     need(facts.some(f=>[f.head,...f.terms].map(Math.abs).includes(Math.abs(query))),"query");
+    const linked=new Set([Math.abs(query)]);
+    for(let i=0;i<atoms.length;i++){
+      for(const f of facts){
+        const group=[f.head,...f.terms].map(Math.abs);
+        if(group.some(v=>linked.has(v)))group.forEach(v=>linked.add(v));
+      }
+    }
+    for(const f of facts)if(!linked.has(Math.abs(f.head)))
+      need(!f.terms.length&&rx("observation").test(cleanPart(f.source)),"scope");
     return {text,atoms,facts,query,ask:pieces.at(-1)+"?"};
   }
   function policyAudit({facts,atoms,query},draft){

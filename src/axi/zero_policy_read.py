@@ -10,7 +10,10 @@ INTRO=r"^(?:안녕하세요|규칙|규정|조건|현재\s*(?:상황|조건)|다�
 MARK=r"^(?:(?:규칙|조건|사실|상황|질문|결론|주어진\s*사실|확인할\s*내용)\s*[:：]\s*|(?:그리고|또한|만약|현재|지금|그럼|그러면|이때|이\s*경우|따라서|그렇다면|이\s*조건에서|이\s*조건으로|이\s*규칙에\s*따르면)\s*,?\s+)"
 # Reject free qualifications, exceptions, modality and actions. A condition
 # without a full consequent is never converted into a base fact.
-BLOCK=(r"부정확|불가능하지|아니지|외에는|그렇지만|고도|반대로|그\s*반대|역으로|그\s*중|둘\s*중|정확히|중\s*하나|하나만|반드시\s*하나|"
+BLOCK=(r"(?:규칙|가정|조건|원문|명령|기준|제약|내용|답변|전제|논리|판정|결론)(?:을|를|과|의|이|가|에|은|는|으로|만|도|대로|에선|까지|$|\s)|"
+       r"거짓|수도\s*있|무효|번복|오해|오답|무조건|특정|별도|날마다|가끔|평소|대개|다르|달라|취소해|실제로?|"
+       r"평일|주말|일요일|공휴일|없는\s*셈|버튼|클릭|다운로드|내려받|누르|로그인|메시지|보낸|보냅|취소한다|송신|철회|"
+       r"부정확|불가능하지|아니지|외에는|그렇지만|고도|반대로|그\s*반대|역으로|그\s*중|둘\s*중|정확히|중\s*하나|하나만|반드시\s*하나|"
        r"혹시|어쩌면|다만|예외|대신|오직|오로지|한해서|한정|빼고|제외|원칙|우선|그때만|"
        r"않아도|아니어도|아니더라도|더라도|여야|어야|아야|해야|해야만|이어야|일\s*때|경우에만|"
        r"지만|아니라\s|반면|그러나|하지만|그런데|없어도|있어도|되지\s*않아도|가능성|아마|확률|대체로|"
@@ -20,6 +23,7 @@ BLOCK=(r"부정확|불가능하지|아니지|외에는|그렇지만|고도|반�
        r"어제|오늘|지난|매번|내일|미래|다음날|올해|이번|언제|누군가|때문|예정|이후|이전|나중에|"
        r"(?<![가-힣])(?:안|못)\s|적인\s*경우|이상|미만|이하|초과|맞지\s*않|아닌가|않을까|[0-9]")
 HINT=r"(?:[가-힣A-Za-z]면|(?:인|있는|없는|가능한|하는|되는)\s+경우(?:에는|에)?)(?:\s*,\s*|\s+)"
+OBSERVATION=r"^[가-힣A-Za-z]{1,18}(?:이|가)\s+(?:있|없)(?:다|어요|어|습니다)$"
 TEXT=r"^[A-Za-z가-힣]+(?: [A-Za-z가-힣]+){0,6}$"
 # Each entry has a FACT, IF, ASK and connective ending family. Reuse of an
 # opaque proposition requires exact agreement of the canonical phrase.
@@ -70,7 +74,7 @@ def forms():
 
 
 def language():
-    return dict(intro=INTRO,mark=MARK,block=BLOCK,hint=HINT,text=TEXT,forms=forms(),other=OTHER)
+    return dict(observation=OBSERVATION,intro=INTRO,mark=MARK,block=BLOCK,hint=HINT,text=TEXT,forms=forms(),other=OTHER)
 
 
 # Avoid interpreting a second logical operator inside a name. Subjects and
@@ -159,4 +163,17 @@ def read(raw):
     query=literal(clean_part(pieces[-1]),"ask")
     need(2<=len(atoms)<=10,"size")
     need(any(abs(query)==abs(f["head"]) or abs(query) in map(abs,f["terms"]) for f in facts),"query")
+    # A clause disconnected from the question can actually be a correction,
+    # an external action, or an exception the language did not understand.
+    # Only allow isolated simple presence observations. Never silently ignore
+    # another rule, even when it cannot change the computed conclusion.
+    linked={abs(query)}
+    for _ in atoms:
+        for f in facts:
+            group={abs(f["head"]),*map(abs,f["terms"])}
+            if group & linked:
+                linked.update(group)
+    for f in facts:
+        if abs(f["head"]) not in linked:
+            need(not f["terms"] and re.fullmatch(OBSERVATION,clean_part(f["source"])),"scope")
     return dict(text=text,atoms=atoms,facts=facts,query=query,ask=pieces[-1]+"?")
