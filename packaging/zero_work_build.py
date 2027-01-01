@@ -13,9 +13,11 @@ from axi.zero_work_read import language
 from axi.zero_order_read import language as order_language
 from axi.zero_order import REASONS as ORDER_REASONS, LABELS
 from axi.zero_match import REASONS as MATCH_REASONS
+from axi.zero_policy_read import language as policy_language
+from axi.zero_policy import REASONS as POLICY_REASONS
 from axi.zero_match_read import language as match_language
 
-FILES=("zero_work","zero_work_model","zero_work_schema","zero_work_read","zero_work_learn","zero_work_plan","zero_work_batch","zero_work_prose","zero_order","zero_order_read","zero_match","zero_match_read")
+FILES=("zero_work","zero_work_model","zero_work_schema","zero_work_read","zero_work_learn","zero_work_plan","zero_work_batch","zero_work_prose","zero_order","zero_order_read","zero_match","zero_match_read","zero_policy","zero_policy_read")
 WEB=Path(__file__).parent/"zero_work"
 VERSION_NAME="1.6"
 
@@ -23,9 +25,10 @@ VERSION_NAME="1.6"
 def web_engine():
     sequence=dict(**order_language(),reasons=ORDER_REASONS,labels=LABELS)
     matching=dict(**match_language(),reasons=MATCH_REASONS)
-    raw=json.dumps(dict(matching=matching,sequence=sequence,version=VERSION,language=language(),titles=TITLES,links=LINKS,ops=OPS,reasons=REASONS),
+    policy=dict(**policy_language(),reasons=POLICY_REASONS)
+    raw=json.dumps(dict(policy=policy,matching=matching,sequence=sequence,version=VERSION,language=language(),titles=TITLES,links=LINKS,ops=OPS,reasons=REASONS),
                    ensure_ascii=False,sort_keys=True,separators=(",",":"))
-    code=old.text(WEB/"work.js").replace("  // EMBED_ORDER",old.text(WEB/"order.js")+"\n"+old.text(WEB/"match.js"))
+    code=old.text(WEB/"work.js").replace("  // EMBED_ORDER",old.text(WEB/"order.js")+"\n"+old.text(WEB/"match.js")+"\n"+old.text(WEB/"policy.js"))
     body="const AX_WORK="+raw+";\n"+code+"\n"
     assert "</script" not in body.lower()
     return body

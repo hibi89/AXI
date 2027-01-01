@@ -74,6 +74,7 @@ OTHER=(r"(?:지\s*않|아니|못하|아님|불가(?:\s|$)|않|아닌|만$|라도
 
 def detect(raw):
     return (isinstance(raw,str) and len(raw)<=2400 and raw.rstrip().endswith("?") and
+            not re.search(r"[0-9|\t]",raw) and
             bool(re.search(HINT,raw)) and bool(re.search(r"[.!;\n]",raw)))
 
 

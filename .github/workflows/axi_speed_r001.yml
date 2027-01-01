@@ -1,4 +1,4 @@
-name: AXI speed R068B
+name: AXI speed R068C
 on:
   push:
     branches: [research/axi-speed]
@@ -13,7 +13,7 @@ jobs:
       matrix:
         os: [ubuntu-24.04]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 14
+    timeout-minutes: 18
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -22,10 +22,51 @@ jobs:
         with:
           python-version: '3.11'
       - name: Diagnose statement splits and adverse controls with no dependency on model outputs
-        run: python -I -B -X utf8 ci/zero_policy_debug.py
+        run: python -I -B -X utf8 ci/zero_policy_debug.py --strict
       - name: Check conclusions and witness receipts through AXI public API
         if: always()
         run: python -I -B -X utf8 ci/zero_work_tests.py
       - name: Test arbitrary implications and independent proofs on 240 fresh policies
         if: always()
-        run: python -I -B -X utf8 ci/zero_policy_random.py --native
+        run: python -I -B -X utf8 ci/zero_policy_random.py
+      - name: Check already scored expressions as a development regression only
+        run: python -I -B -X utf8 ci/zero_prose_diagnostic.py --all --strict
+      - name: Exercise 140 random matchings with independent enumeration
+        if: always()
+        run: python -I -B -X utf8 ci/zero_match_parity.py
+      - name: Preserve contextual restrictions and refuse unknown filters
+        run: python -I -B -X utf8 ci/zero_work_boundary.py --strict
+      - name: Independently verify every narrowing step and smallest possible worst-case clarification over each pair
+        if: always()
+        run: python -I -B -X utf8 ci/zero_order_active.py --strict
+      - name: Identify what the frozen 1.5 missed in the R062 prose without modifying inputs
+        if: always()
+        run: python -I -B -X utf8 ci/zero_work_open62.py --trace --all --strict
+      - name: Compare ordered, unconstrained and conflicting proposals across both clients
+        run: python -I -B -X utf8 ci/zero_order_parity.py
+      - name: Challenge ordering in text alone with reversed proposals, contradictions and multiple valid schedules
+        run: python -I -B -X utf8 ci/zero_order_test.py --strict
+      - name: Inspect unresolved record requests after first scoring
+        if: always()
+        run: python -I -B -X utf8 ci/zero_work_open_check.py --all --strict
+      - name: Verify policy synthesis, reducers on synthetic batches, held inputs and repeated replay
+        if: always()
+        run: python -I -B -X utf8 ci/zero_work_tests.py
+      - name: Investigate ambiguity
+        if: always()
+        run: python -I -B -X utf8 ci/zero_work_scope.py --trace --strict
+      - name: Rerun archived prior questions as development diagnostics only
+        if: always()
+        run: python -I -B -X utf8 ci/zero_work_regression.py --strict
+      - name: All prior development questions
+        if: always()
+        run: python -I -B -X utf8 ci/zero_work_coverage.py --strict
+      - name: Compare complete Python and browser decisions, evidence and counterexamples
+        if: always()
+        run: python -I -B -X utf8 ci/zero_work_parity.py
+      - name: Check 1800 threshold, scope and aggregate variants from both engines
+        if: always()
+        run: python -I -B -X utf8 ci/zero_work_mutations.py --strict
+      - name: Cross-check random field permutations, independent row selection, group ties and ambiguous phrases
+        if: always()
+        run: python -I -B -X utf8 ci/zero_work_compositions.py --strict

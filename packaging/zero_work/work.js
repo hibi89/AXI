@@ -873,6 +873,7 @@ function createWork(data) {
   function run(question,source=null,draft=null){
     if(isMatch(question,source))return {result:matchResult(question,draft)};
     if(isOrder(question,source))return {result:orderResult(question,draft)};
+    if(isPolicy(question,source))return {result:policyResult(question,draft)};
     try{
       const {q,schema,rows,profile}=inputs(question,source);
       const guide=extract(q,schema,rows);
@@ -912,5 +913,5 @@ function createWork(data) {
     if(disjunction.length&&!disjunction.some(Boolean))failed.push("선택 조건 미충족");
     return failed;
   }
-  return {run,inputs,isMatch,matchResult,matchProposal,isOrder,orderResult,extract,execute,compile,proposalFromText,same,stable,reason,original};
+  return {run,inputs,isPolicy,isMatch,matchResult,matchProposal,isOrder,orderResult,extract,execute,compile,proposalFromText,same,stable,reason,original};
 }
