@@ -1,0 +1,944 @@
+{
+  "sha": "eca497703bb0871ebfc72c2345e191ba9e0a81a3",
+  "id": 53114502996,
+  "job": 164475589801,
+  "trace": [
+    "mission_plan.py",
+    "task.py",
+    "mission_plan.py",
+    "task.py",
+    "mission_plan.py",
+    "task.py",
+    "mission_plan.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "B/lib/reconcile.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "B/lib/reconcile.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "repair.py",
+    "task.py",
+    "repair.py",
+    "task.py",
+    "repair.py",
+    "task.py",
+    "repair.py",
+    "task.py",
+    "repair.py",
+    "task.py",
+    "mission_plan.py",
+    "repair.py",
+    "task.py",
+    "repair.py",
+    "task.py",
+    "mission_plan.py",
+    "task.py",
+    "repair.py",
+    "task.py",
+    "mission_plan.py",
+    "task.py",
+    "mission_plan.py",
+    "task.py",
+    "mission_plan.py",
+    "task.py",
+    "mission_plan.py",
+    "task.py",
+    "mission_plan.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "A/settle.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "A/settle.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "repair.py",
+    "task.py",
+    "repair.py",
+    "task.py",
+    "repair.py",
+    "task.py",
+    "repair.py",
+    "task.py",
+    "repair.py",
+    "task.py",
+    "mission_plan.py",
+    "repair.py",
+    "task.py",
+    "repair.py",
+    "task.py",
+    "mission_plan.py",
+    "task.py",
+    "repair.py",
+    "task.py",
+    "mission_plan.py",
+    "task.py",
+    "repair.py",
+    "task.py",
+    "mission_plan.py",
+    "task.py"
+  ],
+  "scores": {
+    "base": {
+      "avg": 0,
+      "worst": 0,
+      "gate": false,
+      "misses": 11010
+    },
+    "guard": {
+      "avg": 15.095,
+      "worst": -8.303,
+      "gate": false,
+      "misses": 7761
+    },
+    "guard2": {
+      "avg": 12.707,
+      "worst": -3.95,
+      "gate": true,
+      "misses": 7951
+    },
+    "guardF": {
+      "avg": 14.026,
+      "worst": -42.251,
+      "gate": false,
+      "misses": 7832
+    }
+  },
+  "out": {
+    "repeat": {
+      "base": {
+        "med": 161.7985,
+        "max": 183.928,
+        "misses": 1792,
+        "switches": 0,
+        "used": {},
+        "gain": 0,
+        "wins": 0
+      },
+      "guard": {
+        "med": 92.7585,
+        "max": 148.176,
+        "misses": 920,
+        "switches": 32,
+        "used": {
+          "cycle": 780,
+          "mru": 76
+        },
+        "gain": 42.67,
+        "wins": 16
+      },
+      "guard2": {
+        "med": 118.6495,
+        "max": 154.725,
+        "misses": 948,
+        "switches": 16,
+        "used": {
+          "base": 76,
+          "cycle": 808
+        },
+        "gain": 26.668,
+        "wins": 16
+      },
+      "guardF": {
+        "med": 93.007,
+        "max": 141.83,
+        "misses": 920,
+        "switches": 32,
+        "used": {
+          "cycle": 780,
+          "mru": 76
+        },
+        "gain": 42.517,
+        "wins": 16
+      }
+    },
+    "noise": {
+      "base": {
+        "med": 150.949,
+        "max": 170.974,
+        "misses": 1581,
+        "switches": 0,
+        "used": {},
+        "gain": 0,
+        "wins": 0
+      },
+      "guard": {
+        "med": 112.534,
+        "max": 192.744,
+        "misses": 1145,
+        "switches": 319,
+        "used": {
+          "base": 209,
+          "cycle": 719,
+          "mru": 153
+        },
+        "gain": 25.449,
+        "wins": 15
+      },
+      "guard2": {
+        "med": 117.169,
+        "max": 147.401,
+        "misses": 1151,
+        "switches": 315,
+        "used": {
+          "base": 345,
+          "cycle": 742
+        },
+        "gain": 22.378,
+        "wins": 16
+      },
+      "guardF": {
+        "med": 112.0035,
+        "max": 145.82,
+        "misses": 1144,
+        "switches": 324,
+        "used": {
+          "base": 200,
+          "cycle": 717,
+          "freq": 10,
+          "mru": 153
+        },
+        "gain": 25.8,
+        "wins": 16
+      }
+    },
+    "switch": {
+      "base": {
+        "med": 164.213,
+        "max": 187.718,
+        "misses": 1783,
+        "switches": 0,
+        "used": {},
+        "gain": 0,
+        "wins": 0
+      },
+      "guard": {
+        "med": 91.1285,
+        "max": 114.407,
+        "misses": 865,
+        "switches": 70,
+        "used": {
+          "cycle": 659,
+          "mru": 136,
+          "base": 6
+        },
+        "gain": 44.506,
+        "wins": 16
+      },
+      "guard2": {
+        "med": 97.794,
+        "max": 139.752,
+        "misses": 856,
+        "switches": 42,
+        "used": {
+          "base": 136,
+          "cycle": 656
+        },
+        "gain": 40.447,
+        "wins": 16
+      },
+      "guardF": {
+        "med": 87.3455,
+        "max": 111.511,
+        "misses": 865,
+        "switches": 70,
+        "used": {
+          "cycle": 659,
+          "mru": 136,
+          "base": 6
+        },
+        "gain": 46.81,
+        "wins": 16
+      }
+    },
+    "random": {
+      "base": {
+        "med": 119.772,
+        "max": 140.207,
+        "misses": 1253,
+        "switches": 0,
+        "used": {},
+        "gain": 0,
+        "wins": 0
+      },
+      "guard": {
+        "med": 120.461,
+        "max": 137.933,
+        "misses": 1262,
+        "switches": 564,
+        "used": {
+          "base": 588,
+          "cycle": 406,
+          "mru": 204
+        },
+        "gain": -0.575,
+        "wins": 7
+      },
+      "guard2": {
+        "med": 119.9345,
+        "max": 172.317,
+        "misses": 1259,
+        "switches": 455,
+        "used": {
+          "base": 761,
+          "cycle": 434
+        },
+        "gain": -0.136,
+        "wins": 8
+      },
+      "guardF": {
+        "med": 119.1855,
+        "max": 136.952,
+        "misses": 1267,
+        "switches": 597,
+        "used": {
+          "base": 523,
+          "cycle": 404,
+          "freq": 72,
+          "mru": 204
+        },
+        "gain": 0.49,
+        "wins": 7
+      }
+    },
+    "hot": {
+      "base": {
+        "med": 43.354,
+        "max": 55.163,
+        "misses": 279,
+        "switches": 0,
+        "used": {},
+        "gain": 0,
+        "wins": 0
+      },
+      "guard": {
+        "med": 44.3075,
+        "max": 56.734,
+        "misses": 285,
+        "switches": 42,
+        "used": {
+          "base": 195,
+          "mru": 15,
+          "cycle": 11
+        },
+        "gain": -2.199,
+        "wins": 4
+      },
+      "guard2": {
+        "med": 44.319,
+        "max": 56.748,
+        "misses": 286,
+        "switches": 32,
+        "used": {
+          "base": 206,
+          "cycle": 16
+        },
+        "gain": -2.226,
+        "wins": 5
+      },
+      "guardF": {
+        "med": 42.0035,
+        "max": 52.736,
+        "misses": 245,
+        "switches": 104,
+        "used": {
+          "base": 68,
+          "freq": 93,
+          "mru": 15,
+          "cycle": 5
+        },
+        "gain": 3.115,
+        "wins": 11
+      }
+    },
+    "scan": {
+      "base": {
+        "med": 60.2825,
+        "max": 83.995,
+        "misses": 496,
+        "switches": 0,
+        "used": {},
+        "gain": 0,
+        "wins": 0
+      },
+      "guard": {
+        "med": 61.7325,
+        "max": 77.537,
+        "misses": 496,
+        "switches": 144,
+        "used": {
+          "base": 64,
+          "cycle": 304,
+          "mru": 64
+        },
+        "gain": -2.405,
+        "wins": 6
+      },
+      "guard2": {
+        "med": 57.864,
+        "max": 78.662,
+        "misses": 432,
+        "switches": 16,
+        "used": {
+          "base": 64,
+          "cycle": 304
+        },
+        "gain": 4.012,
+        "wins": 13
+      },
+      "guardF": {
+        "med": 58.9925,
+        "max": 85.958,
+        "misses": 496,
+        "switches": 144,
+        "used": {
+          "base": 64,
+          "cycle": 304,
+          "mru": 64
+        },
+        "gain": 2.14,
+        "wins": 9
+      }
+    },
+    "phases": {
+      "base": {
+        "med": 99.4825,
+        "max": 110.067,
+        "misses": 989,
+        "switches": 0,
+        "used": {},
+        "gain": 0,
+        "wins": 0
+      },
+      "guard": {
+        "med": 78.9005,
+        "max": 94.105,
+        "misses": 659,
+        "switches": 132,
+        "used": {
+          "base": 86,
+          "cycle": 302,
+          "mru": 207
+        },
+        "gain": 20.689,
+        "wins": 16
+      },
+      "guard2": {
+        "med": 83.27,
+        "max": 95.375,
+        "misses": 675,
+        "switches": 76,
+        "used": {
+          "base": 287,
+          "cycle": 324
+        },
+        "gain": 16.297,
+        "wins": 16
+      },
+      "guardF": {
+        "med": 81.2105,
+        "max": 122.059,
+        "misses": 677,
+        "switches": 151,
+        "used": {
+          "base": 57,
+          "cycle": 312,
+          "freq": 37,
+          "mru": 207
+        },
+        "gain": 18.367,
+        "wins": 15
+      }
+    },
+    "bursts": {
+      "base": {
+        "med": 94.969,
+        "max": 103.338,
+        "misses": 909,
+        "switches": 0,
+        "used": {},
+        "gain": 0,
+        "wins": 0
+      },
+      "guard": {
+        "med": 82.029,
+        "max": 100.03,
+        "misses": 771,
+        "switches": 244,
+        "used": {
+          "base": 246,
+          "cycle": 71,
+          "mru": 390
+        },
+        "gain": 13.625,
+        "wins": 16
+      },
+      "guard2": {
+        "med": 98.7205,
+        "max": 138.822,
+        "misses": 1021,
+        "switches": 208,
+        "used": {
+          "base": 762,
+          "cycle": 195
+        },
+        "gain": -3.95,
+        "wins": 1
+      },
+      "guardF": {
+        "med": 72.24,
+        "max": 81.617,
+        "misses": 643,
+        "switches": 233,
+        "used": {
+          "base": 107,
+          "freq": 79,
+          "mru": 390,
+          "cycle": 3
+        },
+        "gain": 23.933,
+        "wins": 16
+      }
+    },
+    "drift": {
+      "base": {
+        "med": 52.77,
+        "max": 60.511,
+        "misses": 392,
+        "switches": 0,
+        "used": {},
+        "gain": 0,
+        "wins": 0
+      },
+      "guard": {
+        "med": 57.1515,
+        "max": 68.806,
+        "misses": 411,
+        "switches": 58,
+        "used": {
+          "base": 318,
+          "mru": 19,
+          "cycle": 10
+        },
+        "gain": -8.303,
+        "wins": 5
+      },
+      "guard2": {
+        "med": 53.7415,
+        "max": 70.848,
+        "misses": 401,
+        "switches": 24,
+        "used": {
+          "base": 325,
+          "cycle": 12
+        },
+        "gain": -1.841,
+        "wins": 5
+      },
+      "guardF": {
+        "med": 75.066,
+        "max": 82.991,
+        "misses": 633,
+        "switches": 263,
+        "used": {
+          "base": 199,
+          "freq": 344,
+          "mru": 19,
+          "cycle": 7
+        },
+        "gain": -42.251,
+        "wins": 1
+      }
+    },
+    "near": {
+      "base": {
+        "med": 129.3165,
+        "max": 194.076,
+        "misses": 1392,
+        "switches": 0,
+        "used": {},
+        "gain": 0,
+        "wins": 0
+      },
+      "guard": {
+        "med": 83.196,
+        "max": 116.644,
+        "misses": 803,
+        "switches": 326,
+        "used": {
+          "base": 136,
+          "cycle": 465,
+          "mru": 138
+        },
+        "gain": 35.665,
+        "wins": 16
+      },
+      "guard2": {
+        "med": 78.889,
+        "max": 96.718,
+        "misses": 778,
+        "switches": 310,
+        "used": {
+          "base": 264,
+          "cycle": 450
+        },
+        "gain": 38.995,
+        "wins": 16
+      },
+      "guardF": {
+        "med": 83.835,
+        "max": 112.769,
+        "misses": 798,
+        "switches": 343,
+        "used": {
+          "base": 110,
+          "cycle": 457,
+          "freq": 29,
+          "mru": 138
+        },
+        "gain": 35.171,
+        "wins": 16
+      }
+    },
+    "planner": {
+      "base": {
+        "med": 77.2735,
+        "max": 83.524,
+        "misses": 144,
+        "switches": 0,
+        "used": {},
+        "gain": 0,
+        "wins": 0
+      },
+      "guard": {
+        "med": 79.6485,
+        "max": 83.932,
+        "misses": 144,
+        "switches": 0,
+        "used": {
+          "base": 80
+        },
+        "gain": -3.073,
+        "wins": 5
+      },
+      "guard2": {
+        "med": 77.9465,
+        "max": 81.497,
+        "misses": 144,
+        "switches": 0,
+        "used": {
+          "base": 80
+        },
+        "gain": -0.871,
+        "wins": 7
+      },
+      "guardF": {
+        "med": 78.666,
+        "max": 82.544,
+        "misses": 144,
+        "switches": 0,
+        "used": {
+          "base": 80
+        },
+        "gain": -1.802,
+        "wins": 9
+      }
+    }
+  }
+}

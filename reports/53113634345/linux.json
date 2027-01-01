@@ -1,0 +1,1140 @@
+{
+  "sha": "ec4af8e0a210c355e4b06f56995d0b6b4fb359ec",
+  "id": 53113634345,
+  "job": 164472847373,
+  "trace": [
+    "mission_plan.py",
+    "task.py",
+    "mission_plan.py",
+    "task.py",
+    "mission_plan.py",
+    "task.py",
+    "mission_plan.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "A/settle.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "A/settle.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "repair.py",
+    "task.py",
+    "repair.py",
+    "task.py",
+    "repair.py",
+    "task.py",
+    "repair.py",
+    "task.py",
+    "repair.py",
+    "task.py",
+    "mission_plan.py",
+    "repair.py",
+    "task.py",
+    "repair.py",
+    "task.py",
+    "mission_plan.py",
+    "task.py",
+    "repair.py",
+    "task.py",
+    "mission_plan.py",
+    "task.py",
+    "repair.py",
+    "task.py",
+    "mission_plan.py",
+    "task.py",
+    "mission_plan.py",
+    "task.py",
+    "mission_plan.py",
+    "task.py",
+    "mission_plan.py",
+    "task.py",
+    "mission_plan.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "B/lib/reconcile.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "B/lib/reconcile.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "mission_scope.py",
+    "task.py",
+    "repair.py",
+    "task.py",
+    "repair.py",
+    "task.py",
+    "repair.py",
+    "task.py",
+    "repair.py",
+    "task.py",
+    "repair.py",
+    "task.py",
+    "mission_plan.py",
+    "repair.py",
+    "task.py",
+    "repair.py",
+    "task.py",
+    "mission_plan.py",
+    "task.py",
+    "repair.py",
+    "task.py",
+    "mission_plan.py",
+    "task.py"
+  ],
+  "scores": {
+    "auto": {
+      "avg": 13.394,
+      "worst": -15.673,
+      "gate": false,
+      "misses": 6023
+    },
+    "base": {
+      "avg": 0,
+      "worst": 0,
+      "gate": false,
+      "misses": 8415
+    },
+    "cycle": {
+      "avg": 16.683,
+      "worst": -16.857,
+      "gate": false,
+      "misses": 5808
+    },
+    "duo": {
+      "avg": 9.377,
+      "worst": -4.465,
+      "gate": true,
+      "misses": 6793
+    },
+    "four": {
+      "avg": 14.311,
+      "worst": -15.636,
+      "gate": false,
+      "misses": 5913
+    },
+    "freq": {
+      "avg": 0.541,
+      "worst": -23.202,
+      "gate": false,
+      "misses": 8134
+    },
+    "keepM": {
+      "avg": 0.411,
+      "worst": -7.597,
+      "gate": false,
+      "misses": 8066
+    },
+    "mru": {
+      "avg": -58.764,
+      "worst": -318.306,
+      "gate": false,
+      "misses": 9249
+    }
+  },
+  "out": {
+    "repeat": {
+      "base": {
+        "med": 252.1145,
+        "max": 346.425,
+        "misses": 1792,
+        "switches": 0,
+        "used": {},
+        "gain": 0,
+        "wins": 0
+      },
+      "auto": {
+        "med": 146.1085,
+        "max": 223.54,
+        "misses": 982,
+        "switches": 119,
+        "used": {
+          "base": 156,
+          "cycle": 1242,
+          "mru": 394
+        },
+        "gain": 42.047,
+        "wins": 16
+      },
+      "cycle": {
+        "med": 150.4415,
+        "max": 231.164,
+        "misses": 948,
+        "switches": 0,
+        "used": {
+          "cycle": 1792
+        },
+        "gain": 40.328,
+        "wins": 16
+      },
+      "duo": {
+        "med": 173.6405,
+        "max": 237.955,
+        "misses": 1060,
+        "switches": 16,
+        "used": {
+          "base": 172,
+          "mru": 1620
+        },
+        "gain": 31.126,
+        "wins": 16
+      },
+      "four": {
+        "med": 149.8795,
+        "max": 221.718,
+        "misses": 982,
+        "switches": 119,
+        "used": {
+          "base": 156,
+          "cycle": 1242,
+          "mru": 394
+        },
+        "gain": 40.551,
+        "wins": 16
+      },
+      "freq": {
+        "med": 252.168,
+        "max": 349.85,
+        "misses": 1792,
+        "switches": 0,
+        "used": {
+          "freq": 1792
+        },
+        "gain": -0.021,
+        "wins": 2
+      },
+      "keepM": {
+        "med": 219.501,
+        "max": 282.483,
+        "misses": 1535,
+        "switches": 0,
+        "used": {},
+        "gain": 12.936,
+        "wins": 16
+      },
+      "mru": {
+        "med": 169.2695,
+        "max": 228.794,
+        "misses": 1015,
+        "switches": 0,
+        "used": {},
+        "gain": 32.86,
+        "wins": 16
+      }
+    },
+    "noise": {
+      "base": {
+        "med": 234.663,
+        "max": 320.04,
+        "misses": 1623,
+        "switches": 0,
+        "used": {},
+        "gain": 0,
+        "wins": 0
+      },
+      "auto": {
+        "med": 180.88,
+        "max": 236.728,
+        "misses": 1128,
+        "switches": 86,
+        "used": {
+          "base": 163,
+          "cycle": 1048,
+          "mru": 581
+        },
+        "gain": 22.919,
+        "wins": 16
+      },
+      "cycle": {
+        "med": 172.863,
+        "max": 238.574,
+        "misses": 1093,
+        "switches": 0,
+        "used": {
+          "cycle": 1792
+        },
+        "gain": 26.336,
+        "wins": 16
+      },
+      "duo": {
+        "med": 181.4685,
+        "max": 243.974,
+        "misses": 1266,
+        "switches": 38,
+        "used": {
+          "base": 270,
+          "mru": 1522
+        },
+        "gain": 22.668,
+        "wins": 16
+      },
+      "four": {
+        "med": 179.3435,
+        "max": 234.67,
+        "misses": 1122,
+        "switches": 107,
+        "used": {
+          "base": 162,
+          "cycle": 889,
+          "freq": 167,
+          "mru": 574
+        },
+        "gain": 23.574,
+        "wins": 16
+      },
+      "freq": {
+        "med": 210.6385,
+        "max": 276.172,
+        "misses": 1386,
+        "switches": 0,
+        "used": {
+          "freq": 1792
+        },
+        "gain": 10.238,
+        "wins": 13
+      },
+      "keepM": {
+        "med": 221.0325,
+        "max": 292.033,
+        "misses": 1531,
+        "switches": 0,
+        "used": {},
+        "gain": 5.809,
+        "wins": 10
+      },
+      "mru": {
+        "med": 193.941,
+        "max": 266.392,
+        "misses": 1272,
+        "switches": 0,
+        "used": {},
+        "gain": 17.353,
+        "wins": 16
+      }
+    },
+    "switch": {
+      "base": {
+        "med": 267.42,
+        "max": 289.49,
+        "misses": 1783,
+        "switches": 0,
+        "used": {},
+        "gain": 0,
+        "wins": 0
+      },
+      "auto": {
+        "med": 149.2175,
+        "max": 189.562,
+        "misses": 904,
+        "switches": 58,
+        "used": {
+          "base": 156,
+          "cycle": 1321,
+          "mru": 315
+        },
+        "gain": 44.201,
+        "wins": 16
+      },
+      "cycle": {
+        "med": 139.5625,
+        "max": 182.891,
+        "misses": 856,
+        "switches": 0,
+        "used": {
+          "cycle": 1792
+        },
+        "gain": 47.811,
+        "wins": 16
+      },
+      "duo": {
+        "med": 208.673,
+        "max": 249.738,
+        "misses": 1369,
+        "switches": 16,
+        "used": {
+          "base": 172,
+          "mru": 1620
+        },
+        "gain": 21.968,
+        "wins": 16
+      },
+      "four": {
+        "med": 151.4465,
+        "max": 188.684,
+        "misses": 904,
+        "switches": 76,
+        "used": {
+          "base": 156,
+          "cycle": 1291,
+          "mru": 315,
+          "freq": 30
+        },
+        "gain": 43.368,
+        "wins": 16
+      },
+      "freq": {
+        "med": 258.861,
+        "max": 281.126,
+        "misses": 1693,
+        "switches": 0,
+        "used": {
+          "freq": 1792
+        },
+        "gain": 3.201,
+        "wins": 12
+      },
+      "keepM": {
+        "med": 268.0645,
+        "max": 290.6,
+        "misses": 1783,
+        "switches": 0,
+        "used": {},
+        "gain": -0.241,
+        "wins": 6
+      },
+      "mru": {
+        "med": 193.016,
+        "max": 243.345,
+        "misses": 1291,
+        "switches": 0,
+        "used": {},
+        "gain": 27.823,
+        "wins": 16
+      }
+    },
+    "random": {
+      "base": {
+        "med": 200.747,
+        "max": 224.227,
+        "misses": 1254,
+        "switches": 0,
+        "used": {},
+        "gain": 0,
+        "wins": 0
+      },
+      "auto": {
+        "med": 207.115,
+        "max": 232.026,
+        "misses": 1274,
+        "switches": 146,
+        "used": {
+          "base": 598,
+          "cycle": 538,
+          "mru": 656
+        },
+        "gain": -3.172,
+        "wins": 4
+      },
+      "cycle": {
+        "med": 195.48,
+        "max": 222.642,
+        "misses": 1243,
+        "switches": 0,
+        "used": {
+          "cycle": 1792
+        },
+        "gain": 2.624,
+        "wins": 10
+      },
+      "duo": {
+        "med": 196.8105,
+        "max": 239.06,
+        "misses": 1261,
+        "switches": 79,
+        "used": {
+          "base": 922,
+          "mru": 870
+        },
+        "gain": 1.961,
+        "wins": 8
+      },
+      "four": {
+        "med": 199.877,
+        "max": 238.815,
+        "misses": 1263,
+        "switches": 164,
+        "used": {
+          "base": 460,
+          "cycle": 414,
+          "freq": 413,
+          "mru": 505
+        },
+        "gain": 0.433,
+        "wins": 6
+      },
+      "freq": {
+        "med": 193.962,
+        "max": 223.18,
+        "misses": 1233,
+        "switches": 0,
+        "used": {
+          "freq": 1792
+        },
+        "gain": 3.38,
+        "wins": 10
+      },
+      "keepM": {
+        "med": 205.627,
+        "max": 227.197,
+        "misses": 1254,
+        "switches": 0,
+        "used": {},
+        "gain": -2.431,
+        "wins": 3
+      },
+      "mru": {
+        "med": 200.0945,
+        "max": 230.011,
+        "misses": 1241,
+        "switches": 0,
+        "used": {},
+        "gain": 0.325,
+        "wins": 11
+      }
+    },
+    "hot": {
+      "base": {
+        "med": 60.0525,
+        "max": 87.471,
+        "misses": 334,
+        "switches": 0,
+        "used": {},
+        "gain": 0,
+        "wins": 0
+      },
+      "auto": {
+        "med": 64.2405,
+        "max": 98.525,
+        "misses": 355,
+        "switches": 28,
+        "used": {
+          "base": 1494,
+          "cycle": 221,
+          "mru": 77
+        },
+        "gain": -6.974,
+        "wins": 3
+      },
+      "cycle": {
+        "med": 70.1755,
+        "max": 96.513,
+        "misses": 403,
+        "switches": 0,
+        "used": {
+          "cycle": 1792
+        },
+        "gain": -16.857,
+        "wins": 3
+      },
+      "duo": {
+        "med": 61.425,
+        "max": 90.802,
+        "misses": 343,
+        "switches": 7,
+        "used": {
+          "base": 1728,
+          "mru": 64
+        },
+        "gain": -2.286,
+        "wins": 3
+      },
+      "four": {
+        "med": 58.1125,
+        "max": 92.832,
+        "misses": 290,
+        "switches": 30,
+        "used": {
+          "base": 678,
+          "freq": 1003,
+          "cycle": 67,
+          "mru": 44
+        },
+        "gain": 3.231,
+        "wins": 13
+      },
+      "freq": {
+        "med": 52.7045,
+        "max": 71.301,
+        "misses": 255,
+        "switches": 0,
+        "used": {
+          "freq": 1792
+        },
+        "gain": 12.236,
+        "wins": 13
+      },
+      "keepM": {
+        "med": 64.6145,
+        "max": 90.189,
+        "misses": 334,
+        "switches": 0,
+        "used": {},
+        "gain": -7.597,
+        "wins": 3
+      },
+      "mru": {
+        "med": 139.96,
+        "max": 210.765,
+        "misses": 823,
+        "switches": 0,
+        "used": {},
+        "gain": -133.063,
+        "wins": 2
+      }
+    },
+    "scan": {
+      "base": {
+        "med": 99.8025,
+        "max": 126.111,
+        "misses": 496,
+        "switches": 0,
+        "used": {},
+        "gain": 0,
+        "wins": 0
+      },
+      "auto": {
+        "med": 92.629,
+        "max": 103.153,
+        "misses": 448,
+        "switches": 16,
+        "used": {
+          "base": 640,
+          "cycle": 1152
+        },
+        "gain": 7.188,
+        "wins": 13
+      },
+      "cycle": {
+        "med": 85.024,
+        "max": 102.066,
+        "misses": 432,
+        "switches": 0,
+        "used": {
+          "cycle": 1792
+        },
+        "gain": 14.808,
+        "wins": 16
+      },
+      "duo": {
+        "med": 100.1855,
+        "max": 115.264,
+        "misses": 496,
+        "switches": 0,
+        "used": {
+          "base": 1792
+        },
+        "gain": -0.384,
+        "wins": 7
+      },
+      "four": {
+        "med": 94.3435,
+        "max": 105.065,
+        "misses": 448,
+        "switches": 16,
+        "used": {
+          "base": 640,
+          "cycle": 1152
+        },
+        "gain": 5.47,
+        "wins": 14
+      },
+      "freq": {
+        "med": 101.236,
+        "max": 121.697,
+        "misses": 496,
+        "switches": 0,
+        "used": {
+          "freq": 1792
+        },
+        "gain": -1.436,
+        "wins": 10
+      },
+      "keepM": {
+        "med": 99.3585,
+        "max": 118.335,
+        "misses": 496,
+        "switches": 0,
+        "used": {},
+        "gain": 0.445,
+        "wins": 6
+      },
+      "mru": {
+        "med": 169.6625,
+        "max": 223.063,
+        "misses": 1072,
+        "switches": 0,
+        "used": {},
+        "gain": -69.998,
+        "wins": 1
+      }
+    },
+    "phases": {
+      "base": {
+        "med": 148.3175,
+        "max": 189.47,
+        "misses": 989,
+        "switches": 0,
+        "used": {},
+        "gain": 0,
+        "wins": 0
+      },
+      "auto": {
+        "med": 123.675,
+        "max": 184.202,
+        "misses": 740,
+        "switches": 75,
+        "used": {
+          "base": 182,
+          "cycle": 1101,
+          "mru": 509
+        },
+        "gain": 16.615,
+        "wins": 14
+      },
+      "cycle": {
+        "med": 120.7,
+        "max": 171.376,
+        "misses": 689,
+        "switches": 0,
+        "used": {
+          "cycle": 1792
+        },
+        "gain": 18.621,
+        "wins": 15
+      },
+      "duo": {
+        "med": 141.75,
+        "max": 174.15,
+        "misses": 854,
+        "switches": 61,
+        "used": {
+          "base": 865,
+          "mru": 927
+        },
+        "gain": 4.428,
+        "wins": 10
+      },
+      "four": {
+        "med": 128.293,
+        "max": 160.108,
+        "misses": 712,
+        "switches": 84,
+        "used": {
+          "base": 156,
+          "cycle": 1085,
+          "mru": 464,
+          "freq": 87
+        },
+        "gain": 13.501,
+        "wins": 15
+      },
+      "freq": {
+        "med": 182.73,
+        "max": 207.433,
+        "misses": 1135,
+        "switches": 0,
+        "used": {
+          "freq": 1792
+        },
+        "gain": -23.202,
+        "wins": 3
+      },
+      "keepM": {
+        "med": 153.453,
+        "max": 193.007,
+        "misses": 989,
+        "switches": 0,
+        "used": {},
+        "gain": -3.463,
+        "wins": 5
+      },
+      "mru": {
+        "med": 188.5265,
+        "max": 236.764,
+        "misses": 1063,
+        "switches": 0,
+        "used": {},
+        "gain": -27.11,
+        "wins": 5
+      }
+    },
+    "planner": {
+      "base": {
+        "med": 68.7815,
+        "max": 70.445,
+        "misses": 144,
+        "switches": 0,
+        "used": {},
+        "gain": 0,
+        "wins": 0
+      },
+      "auto": {
+        "med": 79.5615,
+        "max": 86.223,
+        "misses": 192,
+        "switches": 32,
+        "used": {
+          "base": 5712,
+          "mru": 208
+        },
+        "gain": -15.673,
+        "wins": 0
+      },
+      "cycle": {
+        "med": 68.922,
+        "max": 73.124,
+        "misses": 144,
+        "switches": 0,
+        "used": {
+          "cycle": 5920
+        },
+        "gain": -0.204,
+        "wins": 6
+      },
+      "duo": {
+        "med": 71.8525,
+        "max": 76.694,
+        "misses": 144,
+        "switches": 0,
+        "used": {
+          "base": 5920
+        },
+        "gain": -4.465,
+        "wins": 0
+      },
+      "four": {
+        "med": 79.536,
+        "max": 85.239,
+        "misses": 192,
+        "switches": 32,
+        "used": {
+          "base": 5712,
+          "mru": 208
+        },
+        "gain": -15.636,
+        "wins": 0
+      },
+      "freq": {
+        "med": 68.8265,
+        "max": 69.434,
+        "misses": 144,
+        "switches": 0,
+        "used": {
+          "freq": 5920
+        },
+        "gain": -0.065,
+        "wins": 7
+      },
+      "keepM": {
+        "med": 70.271,
+        "max": 74.706,
+        "misses": 144,
+        "switches": 0,
+        "used": {},
+        "gain": -2.166,
+        "wins": 1
+      },
+      "mru": {
+        "med": 287.717,
+        "max": 292.062,
+        "misses": 1472,
+        "switches": 0,
+        "used": {},
+        "gain": -318.306,
+        "wins": 0
+      }
+    }
+  }
+}
