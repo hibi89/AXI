@@ -35,6 +35,35 @@ QUESTION = re.compile(rf"(?:{KQ}|{EQ})[.?! ]*$")
 JOIN = r"\s*(?:[,;]\s*(?:and\s+|그리고\s*)?|\s+(?:and|plus|그리고|및)\s+|\s*\+\s*|(?<=개)[와과랑]|(?<=장)[과와]|(?<=병)[과와]|(?<=알)[과와]|(?<=봉)[과와]|(?<=권)[과와]|(?<=팩)[과와]|(?<=명)[과와]|(?<=대)[과와])\s*"
 
 
+# Shared patterns exported as data for the offline browser build.
+GRAMMAR={
+    "prefix":PREFIX.pattern, "question":QUESTION.pattern, "join":JOIN,
+    "words":WORDS, "number":NUMBER, "unit":UNIT, "label":LABEL,
+    "stockStart": r"^(?:(?:재고|보유량|보유|재료|수량|stock|inventory|available)\s*[:=]\s*|"
+                   r"(?:(?:i|we|you) have|given|there are|with)\s+|(?:지금|현재|지금은|나는|우리는)\s+)",
+    "stockEnd": r"(?:(?:가|이|를|을)?\s*(?:(?:가지고|갖고)\s*)?"
+                   r"(?:있어|있고|있어요|있다|있습니다|있을 때|있는데|있다면|보유 중|남았어|있음|있다고 해)|"
+                   r"\s*(?:으로|로)|\s+(?:on hand|in stock|available))$",
+    "bodyEnd": r"\s*(?:(?:를|을|가|이|씩)?\s*(?:(?:더|추가로)\s*)?"
+                  r"(?:필요(?:하다|해요|해|하고|함|해도|합니다|하면|할 때|하다면|한데|해서)|"
+                  r"들어(?:가|가요|간다|가면|갑니다)|넣(?:어|어야 해|으면|는다|습니다)|"
+                  r"사용(?:해|한다|하면|할 때)|쓰(?:면|고|는데)|쓴다|써|쓸 때|추가(?:해|하면|한다)|"
+                  r"들어가는 경우|소모(?:해|한다)|들어감))$",
+    "badLabel": r"\b(?:or|and|except|only|not|about|minus|at least|reserve|with)\b|"
+                           r"이상|이하|미만|제외|남기|최대|최소|약 |빼고|대략|또는",
+    "pair": rf"(.+?)(?:과|와)\s+(.+?)(?:을|를)?\s+({NUMBER})\s*({UNIT})씩",
+    "eachKo": rf"(?:각각?|각 색깔|각 색상|각 색|각 재료(?:를)?|종류별로|색깔별로|색상별로)\s*({NUMBER})\s*({UNIT})?(?:씩)?",
+    "eachEn": rf"({NUMBER})\s+(?:(?:bead|unit|piece|tile|item)s?\s+)?(?:of |from )?each(?: (?:material|type|kind|color|colour|resource))?()",
+    "anyKo": rf"(?:(?:그중|둘 중|둘 중에서|셋 중|세 가지 중|남은 재료 중|나머지 중|어느 색이든|색상 무관|색깔 무관|"
+                         rf"아무 색(?:이나)?|아무 재료(?:나)?|아무거나|어떤 것이든)\s*)+(?:아무거나\s*)?(?:추가로\s*)?({NUMBER})\s*({UNIT})?(?:씩)?(?:\s*추가)?",
+    "anyEn": rf"({NUMBER}|a third)\s+(?:(?:additional|extra|more)\s+)?(?:(?:bead|unit|piece|tile|item)s?\s+)?(?:of |from )?(either|any)(?: (?:type|color|colour|kind|material|resource))?",
+    "leading": rf"({NUMBER})\s+(?:units?\s+)?(?:from |of )?(?:either )?(.+)",
+    "trailing": rf"(.+?)\s*(?:[=:]\s*)?({NUMBER})\s*({UNIT})?(?:씩)?",
+    "group": r"\s*(?:/|\s+or\s+|\s+또는\s+|이나\s+|혹은\s+)\s*",
+    "alternatives": r"\s*(?:\||\s+or alternatively\s+|\s+또는 다른 방식으로\s+|;?\s*대안\s*:\s*)\s*",
+}
+
+
 def clean(question):
     need(type(question) is str and 1 <= len(question) <= 1600, "length")
     text = unicodedata.normalize("NFKC",question).lower().strip()
@@ -73,16 +102,9 @@ def separate(text):
     else:
         need(middle or re.search(r"(?:재고|stock|보유|inventory)\s*[:=]",stock) or
              re.search(r"(?:세트당|묶음당|한 세트에|per kit|each kit)",first[0]), "missing_question")
-    stock = re.sub(r"^(?:(?:재고|보유량|보유|재료|수량|stock|inventory|available)\s*[:=]\s*|"
-                   r"(?:(?:i|we|you) have|given|there are|with)\s+|(?:지금|현재|지금은|나는|우리는)\s+)","",stock)
-    stock = re.sub(r"(?:(?:가|이|를|을)?\s*(?:(?:가지고|갖고)\s*)?"
-                   r"(?:있어|있고|있어요|있다|있습니다|있을 때|있는데|있다면|보유 중|남았어|있음|있다고 해)|"
-                   r"\s*(?:으로|로)|\s+(?:on hand|in stock|available))$","",stock).strip(" .;,:")
-    body = re.sub(r"\s*(?:(?:를|을|가|이|씩)?\s*(?:(?:더|추가로)\s*)?"
-                  r"(?:필요(?:하다|해요|해|하고|함|해도|합니다|하면|할 때|하다면|한데|해서)|"
-                  r"들어(?:가|가요|간다|가면|갑니다)|넣(?:어|어야 해|으면|는다|습니다)|"
-                  r"사용(?:해|한다|하면|할 때)|쓰(?:면|고|는데)|쓴다|써|쓸 때|추가(?:해|하면|한다)|"
-                  r"들어가는 경우|소모(?:해|한다)|들어감))$","",body)
+    stock = re.sub(GRAMMAR["stockStart"],"",stock)
+    stock = re.sub(GRAMMAR["stockEnd"],"",stock).strip(" .;,:")
+    body = re.sub(GRAMMAR["bodyEnd"],"",body)
     body = re.sub(r"(?<=개)[를을이가]$","",body).strip(" .;,:")
     need(bool(stock and body), "incomplete_question")
     return stock,body
@@ -110,8 +132,7 @@ def inventory(text):
             raw,name = item.groups()
             u = None
         need(1<=len(name)<=48 and name not in stock and
-             not re.search(r"\b(?:or|and|except|only|not|about|minus|at least|reserve|with)\b|"
-                           r"이상|이하|미만|제외|남기|최대|최소|약 |빼고|대략|또는",name), "stock_label")
+             not re.search(GRAMMAR["badLabel"],name), "stock_label")
         stock[name]=number(raw)
         units[name]=u
     need(len(stock)<=8, "materials")
@@ -153,27 +174,26 @@ def requirements(body,stock,units):
         return mask
 
     def each_or_any(p):
-        m=re.fullmatch(rf"(.+?)(?:과|와)\s+(.+?)(?:을|를)?\s+({NUMBER})\s*({UNIT})씩",p)
+        m=re.fullmatch(GRAMMAR["pair"],p)
         if m:
             left=resolve(m[1],m[4])
             second=m[2] if m[2] in table else re.sub(r"(?:을|를)$","",m[2])
             right=resolve(second,m[4])
             need(left!=right,"repeated_requirement")
             return [(left,number(m[3])),(right,number(m[3]))]
-        m = re.fullmatch(rf"(?:각각?|각 색깔|각 색상|각 색|각 재료(?:를)?|종류별로|색깔별로|색상별로)\s*({NUMBER})\s*({UNIT})?(?:씩)?",p)
+        m = re.fullmatch(GRAMMAR["eachKo"],p)
         if not m:
-            m = re.fullmatch(rf"({NUMBER})\s+(?:(?:bead|unit|piece|tile|item)s?\s+)?(?:of |from )?each(?: (?:material|type|kind|color|colour|resource))?()",p)
+            m = re.fullmatch(GRAMMAR["eachEn"],p)
         if m:
             return [(resolve(name,m[2]),number(m[1])) for name in names]
-        m = re.fullmatch(rf"(?:(?:그중|둘 중|둘 중에서|셋 중|세 가지 중|남은 재료 중|나머지 중|어느 색이든|색상 무관|색깔 무관|"
-                         rf"아무 색(?:이나)?|아무 재료(?:나)?|아무거나|어떤 것이든)\s*)+(?:아무거나\s*)?(?:추가로\s*)?({NUMBER})\s*({UNIT})?(?:씩)?(?:\s*추가)?",p)
+        m = re.fullmatch(GRAMMAR["anyKo"],p)
         if m:
             need("둘 중" not in p or len(names)==2,"ambiguous_choice")
             need(not ("셋 중" in p or "세 가지" in p) or len(names)==3,"ambiguous_choice")
             for n in names:
                 resolve(n,m[2])
             return [(full,number(m[1]))]
-        m = re.fullmatch(rf"({NUMBER}|a third)\s+(?:(?:additional|extra|more)\s+)?(?:(?:bead|unit|piece|tile|item)s?\s+)?(?:of |from )?(either|any)(?: (?:type|color|colour|kind|material|resource))?",p)
+        m = re.fullmatch(GRAMMAR["anyEn"],p)
         if m:
             need(m[2]!="either" or len(names)==2,"ambiguous_choice")
             return [(full,1 if m[1]=="a third" else number(m[1]))]
@@ -185,16 +205,16 @@ def requirements(body,stock,units):
         special=each_or_any(p)
         if special:
             return special
-        m = re.fullmatch(rf"({NUMBER})\s+(?:units?\s+)?(?:from |of )?(?:either )?(.+)",p)
+        m = re.fullmatch(GRAMMAR["leading"],p)
         if m and not re.search("[가-힣]",p):
             qty,label,u=number(m[1]),m[2],None
         else:
-            m = re.fullmatch(rf"(.+?)\s*(?:[=:]\s*)?({NUMBER})\s*({UNIT})?(?:씩)?",p)
+            m = re.fullmatch(GRAMMAR["trailing"],p)
             need(m, "requirement_syntax")
             label,qty,u=m[1].strip(),number(m[2]),m[3]
         if label.endswith(" 중"):
             label=label[:-2].strip()
-        parts = re.split(r"\s*(?:/|\s+or\s+|\s+또는\s+|이나\s+|혹은\s+)\s*",label.strip("()"))
+        parts = re.split(GRAMMAR["group"],label.strip("()"))
         mask=0
         for name in parts:
             bit=resolve(name.strip(),u)
@@ -215,7 +235,7 @@ def requirements(body,stock,units):
         return tuple(sorted(total.items()))
 
     body=re.sub(r"(?<=씩)\s*쓰고\s+",", ",body)
-    options = re.split(r"\s*(?:\||\s+or alternatively\s+|\s+또는 다른 방식으로\s+|;?\s*대안\s*:\s*)\s*",body)
+    options = re.split(GRAMMAR["alternatives"],body)
     if len(options)==1:
         return Plan(names,slots(body))
     need(len(options)==2,"two_alternatives_only")

@@ -1,4 +1,4 @@
-name: AXI speed R031A
+name: AXI speed R031B
 on:
   push:
     branches: [research/axi-speed]
@@ -31,3 +31,5 @@ jobs:
       - name: Desktop interactions on Linux
         if: runner.os == 'Linux'
         run: xvfb-run -a python -I -B ci/zero_desktop_check.py
+      - name: Inspect packaged CLI, engine and real browser
+        run: python -I -B -X utf8 ci/zero_package_check.py --screenshot
