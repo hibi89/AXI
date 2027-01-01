@@ -1,0 +1,779 @@
+{
+  "id": 53121354423,
+  "sha": "b950f165ba8bce9017aa0c49c75655dfac0300cd",
+  "job": 164497117005,
+  "byName": {
+    "parcel": {
+      "failure": "pass",
+      "actions": [
+        "first"
+      ],
+      "arms": {
+        "first": {
+          "active": true,
+          "train": true,
+          "verified": 6,
+          "ok": 12,
+          "wrong": 0,
+          "hold": 0,
+          "calls": 1,
+          "ms": 8311.308,
+          "replay": 90.482
+        },
+        "generic": {
+          "active": true,
+          "train": true,
+          "verified": 6,
+          "ok": 12,
+          "wrong": 0,
+          "hold": 0,
+          "calls": 1,
+          "ms": 8311.308,
+          "replay": 82.673
+        },
+        "repair": {
+          "active": true,
+          "train": true,
+          "verified": 6,
+          "ok": 12,
+          "wrong": 0,
+          "hold": 0,
+          "calls": 1,
+          "ms": 8311.308,
+          "replay": 80.979
+        }
+      }
+    },
+    "labels": {
+      "failure": "indent",
+      "actions": [
+        "compose"
+      ],
+      "arms": {
+        "first": {
+          "active": false,
+          "train": false,
+          "verified": 0,
+          "ok": 0,
+          "wrong": 0,
+          "hold": 12,
+          "calls": 1,
+          "ms": 10646.133,
+          "replay": 54.614
+        },
+        "generic": {
+          "active": false,
+          "train": false,
+          "verified": 0,
+          "ok": 0,
+          "wrong": 0,
+          "hold": 12,
+          "calls": 2,
+          "ms": 22503.241,
+          "replay": 55.17
+        },
+        "repair": {
+          "active": true,
+          "train": true,
+          "verified": 6,
+          "ok": 12,
+          "wrong": 0,
+          "hold": 0,
+          "calls": 2,
+          "ms": 22503.241,
+          "replay": 108.743
+        }
+      }
+    },
+    "stock": {
+      "failure": "wrong_length",
+      "actions": [
+        "unresolved"
+      ],
+      "arms": {
+        "first": {
+          "active": false,
+          "train": false,
+          "verified": 0,
+          "ok": 0,
+          "wrong": 0,
+          "hold": 12,
+          "calls": 1,
+          "ms": 9427.805,
+          "replay": 57.212
+        },
+        "generic": {
+          "active": false,
+          "train": false,
+          "verified": 0,
+          "ok": 0,
+          "wrong": 0,
+          "hold": 12,
+          "calls": 2,
+          "ms": 20895.538,
+          "replay": 57.334
+        },
+        "repair": {
+          "active": false,
+          "train": false,
+          "verified": 0,
+          "ok": 0,
+          "wrong": 0,
+          "hold": 12,
+          "calls": 2,
+          "ms": 20895.538,
+          "replay": 63.619
+        }
+      }
+    },
+    "alarm": {
+      "failure": "pass",
+      "actions": [
+        "first"
+      ],
+      "arms": {
+        "first": {
+          "active": true,
+          "train": true,
+          "verified": 6,
+          "ok": 12,
+          "wrong": 0,
+          "hold": 0,
+          "calls": 1,
+          "ms": 10351.382,
+          "replay": 79.131
+        },
+        "generic": {
+          "active": true,
+          "train": true,
+          "verified": 6,
+          "ok": 12,
+          "wrong": 0,
+          "hold": 0,
+          "calls": 1,
+          "ms": 10351.382,
+          "replay": 87.232
+        },
+        "repair": {
+          "active": true,
+          "train": true,
+          "verified": 6,
+          "ok": 12,
+          "wrong": 0,
+          "hold": 0,
+          "calls": 1,
+          "ms": 10351.382,
+          "replay": 83.975
+        }
+      }
+    },
+    "billing": {
+      "failure": "wrong_value",
+      "actions": [
+        "unresolved"
+      ],
+      "arms": {
+        "first": {
+          "active": false,
+          "train": false,
+          "verified": 0,
+          "ok": 0,
+          "wrong": 0,
+          "hold": 12,
+          "calls": 1,
+          "ms": 9347.081,
+          "replay": 53.001
+        },
+        "generic": {
+          "active": false,
+          "train": false,
+          "verified": 0,
+          "ok": 0,
+          "wrong": 0,
+          "hold": 12,
+          "calls": 2,
+          "ms": 20731.941,
+          "replay": 71.37
+        },
+        "repair": {
+          "active": false,
+          "train": false,
+          "verified": 0,
+          "ok": 0,
+          "wrong": 0,
+          "hold": 12,
+          "calls": 2,
+          "ms": 20731.941,
+          "replay": 53.988
+        }
+      }
+    },
+    "shorts": {
+      "failure": "wrong_value",
+      "actions": [
+        "compose"
+      ],
+      "arms": {
+        "first": {
+          "active": false,
+          "train": false,
+          "verified": 0,
+          "ok": 0,
+          "wrong": 0,
+          "hold": 12,
+          "calls": 1,
+          "ms": 9382.032,
+          "replay": 57.114
+        },
+        "generic": {
+          "active": false,
+          "train": false,
+          "verified": 0,
+          "ok": 0,
+          "wrong": 0,
+          "hold": 12,
+          "calls": 2,
+          "ms": 18503.453999999998,
+          "replay": 70.292
+        },
+        "repair": {
+          "active": true,
+          "train": true,
+          "verified": 6,
+          "ok": 12,
+          "wrong": 0,
+          "hold": 0,
+          "calls": 2,
+          "ms": 18503.453999999998,
+          "replay": 76.114
+        }
+      }
+    },
+    "changes": {
+      "failure": "syntax_or_operator",
+      "actions": [
+        "compose"
+      ],
+      "arms": {
+        "first": {
+          "active": false,
+          "train": false,
+          "verified": 0,
+          "ok": 0,
+          "wrong": 0,
+          "hold": 12,
+          "calls": 1,
+          "ms": 9295.648,
+          "replay": 137.77
+        },
+        "generic": {
+          "active": false,
+          "train": false,
+          "verified": 0,
+          "ok": 0,
+          "wrong": 0,
+          "hold": 12,
+          "calls": 2,
+          "ms": 19813.470999999998,
+          "replay": 118.36
+        },
+        "repair": {
+          "active": true,
+          "train": true,
+          "verified": 6,
+          "ok": 12,
+          "wrong": 0,
+          "hold": 0,
+          "calls": 2,
+          "ms": 19813.470999999998,
+          "replay": 334.543
+        }
+      }
+    },
+    "packing": {
+      "failure": "wrong_value",
+      "actions": [
+        "unresolved"
+      ],
+      "arms": {
+        "first": {
+          "active": false,
+          "train": false,
+          "verified": 0,
+          "ok": 0,
+          "wrong": 0,
+          "hold": 12,
+          "calls": 1,
+          "ms": 10182.119,
+          "replay": 99.274
+        },
+        "generic": {
+          "active": false,
+          "train": false,
+          "verified": 0,
+          "ok": 0,
+          "wrong": 0,
+          "hold": 12,
+          "calls": 2,
+          "ms": 20256.053,
+          "replay": 56.88
+        },
+        "repair": {
+          "active": false,
+          "train": false,
+          "verified": 0,
+          "ok": 0,
+          "wrong": 0,
+          "hold": 12,
+          "calls": 2,
+          "ms": 20256.053,
+          "replay": 63.375
+        }
+      }
+    },
+    "alerts": {
+      "failure": "indent",
+      "actions": [
+        "generic"
+      ],
+      "arms": {
+        "first": {
+          "active": false,
+          "train": false,
+          "verified": 0,
+          "ok": 0,
+          "wrong": 0,
+          "hold": 12,
+          "calls": 1,
+          "ms": 9466.888,
+          "replay": 70.729
+        },
+        "generic": {
+          "active": true,
+          "train": true,
+          "verified": 6,
+          "ok": 12,
+          "wrong": 0,
+          "hold": 0,
+          "calls": 2,
+          "ms": 20308.781000000003,
+          "replay": 386.327
+        },
+        "repair": {
+          "active": true,
+          "train": true,
+          "verified": 6,
+          "ok": 12,
+          "wrong": 0,
+          "hold": 0,
+          "calls": 2,
+          "ms": 20308.781000000003,
+          "replay": 190.373
+        }
+      }
+    },
+    "discount": {
+      "failure": "pass",
+      "actions": [
+        "first"
+      ],
+      "arms": {
+        "first": {
+          "active": true,
+          "train": true,
+          "verified": 6,
+          "ok": 12,
+          "wrong": 0,
+          "hold": 0,
+          "calls": 1,
+          "ms": 8960.953,
+          "replay": 78.722
+        },
+        "generic": {
+          "active": true,
+          "train": true,
+          "verified": 6,
+          "ok": 12,
+          "wrong": 0,
+          "hold": 0,
+          "calls": 1,
+          "ms": 8960.953,
+          "replay": 79.066
+        },
+        "repair": {
+          "active": true,
+          "train": true,
+          "verified": 6,
+          "ok": 12,
+          "wrong": 0,
+          "hold": 0,
+          "calls": 1,
+          "ms": 8960.953,
+          "replay": 117.162
+        }
+      }
+    },
+    "readings": {
+      "failure": "wrong_value",
+      "actions": [
+        "compose"
+      ],
+      "arms": {
+        "first": {
+          "active": false,
+          "train": false,
+          "verified": 0,
+          "ok": 0,
+          "wrong": 0,
+          "hold": 12,
+          "calls": 1,
+          "ms": 8901.349,
+          "replay": 53.093
+        },
+        "generic": {
+          "active": false,
+          "train": false,
+          "verified": 0,
+          "ok": 0,
+          "wrong": 0,
+          "hold": 12,
+          "calls": 2,
+          "ms": 19264.851000000002,
+          "replay": 91.407
+        },
+        "repair": {
+          "active": true,
+          "train": true,
+          "verified": 6,
+          "ok": 12,
+          "wrong": 0,
+          "hold": 0,
+          "calls": 2,
+          "ms": 19264.851000000002,
+          "replay": 79.386
+        }
+      }
+    },
+    "prefix": {
+      "failure": "syntax_or_operator",
+      "actions": [
+        "compose"
+      ],
+      "arms": {
+        "first": {
+          "active": false,
+          "train": false,
+          "verified": 0,
+          "ok": 0,
+          "wrong": 0,
+          "hold": 12,
+          "calls": 1,
+          "ms": 19366.276,
+          "replay": 77.197
+        },
+        "generic": {
+          "active": false,
+          "train": false,
+          "verified": 0,
+          "ok": 0,
+          "wrong": 0,
+          "hold": 12,
+          "calls": 2,
+          "ms": 40360.633,
+          "replay": 52.357
+        },
+        "repair": {
+          "active": true,
+          "train": true,
+          "verified": 6,
+          "ok": 12,
+          "wrong": 0,
+          "hold": 0,
+          "calls": 2,
+          "ms": 40360.633,
+          "replay": 180.107
+        }
+      }
+    },
+    "returns": {
+      "failure": "pass",
+      "actions": [
+        "first"
+      ],
+      "arms": {
+        "first": {
+          "active": true,
+          "train": true,
+          "verified": 6,
+          "ok": 12,
+          "wrong": 0,
+          "hold": 0,
+          "calls": 1,
+          "ms": 7672.539,
+          "replay": 83.163
+        },
+        "generic": {
+          "active": true,
+          "train": true,
+          "verified": 6,
+          "ok": 12,
+          "wrong": 0,
+          "hold": 0,
+          "calls": 1,
+          "ms": 7672.539,
+          "replay": 243.572
+        },
+        "repair": {
+          "active": true,
+          "train": true,
+          "verified": 6,
+          "ok": 12,
+          "wrong": 0,
+          "hold": 0,
+          "calls": 1,
+          "ms": 7672.539,
+          "replay": 83.8
+        }
+      }
+    },
+    "slots": {
+      "failure": "execution",
+      "actions": [
+        "generic"
+      ],
+      "arms": {
+        "first": {
+          "active": false,
+          "train": false,
+          "verified": 0,
+          "ok": 0,
+          "wrong": 0,
+          "hold": 12,
+          "calls": 1,
+          "ms": 8558.949,
+          "replay": 228.64
+        },
+        "generic": {
+          "active": true,
+          "train": true,
+          "verified": 6,
+          "ok": 12,
+          "wrong": 0,
+          "hold": 0,
+          "calls": 2,
+          "ms": 17961.641,
+          "replay": 231.14
+        },
+        "repair": {
+          "active": true,
+          "train": true,
+          "verified": 6,
+          "ok": 12,
+          "wrong": 0,
+          "hold": 0,
+          "calls": 2,
+          "ms": 17961.641,
+          "replay": 76.199
+        }
+      }
+    },
+    "queue": {
+      "failure": "pass",
+      "actions": [
+        "first"
+      ],
+      "arms": {
+        "first": {
+          "active": true,
+          "train": true,
+          "verified": 6,
+          "ok": 12,
+          "wrong": 0,
+          "hold": 0,
+          "calls": 1,
+          "ms": 8179.369,
+          "replay": 237.959
+        },
+        "generic": {
+          "active": true,
+          "train": true,
+          "verified": 6,
+          "ok": 12,
+          "wrong": 0,
+          "hold": 0,
+          "calls": 1,
+          "ms": 8179.369,
+          "replay": 239.581
+        },
+        "repair": {
+          "active": true,
+          "train": true,
+          "verified": 6,
+          "ok": 12,
+          "wrong": 0,
+          "hold": 0,
+          "calls": 1,
+          "ms": 8179.369,
+          "replay": 222.591
+        }
+      }
+    },
+    "names": {
+      "failure": "syntax_or_operator",
+      "actions": [
+        "compose"
+      ],
+      "arms": {
+        "first": {
+          "active": false,
+          "train": false,
+          "verified": 0,
+          "ok": 0,
+          "wrong": 0,
+          "hold": 12,
+          "calls": 1,
+          "ms": 11264.059,
+          "replay": 237.972
+        },
+        "generic": {
+          "active": false,
+          "train": false,
+          "verified": 0,
+          "ok": 0,
+          "wrong": 0,
+          "hold": 12,
+          "calls": 2,
+          "ms": 27914.621,
+          "replay": 246.91
+        },
+        "repair": {
+          "active": false,
+          "train": true,
+          "verified": 2,
+          "ok": 0,
+          "wrong": 0,
+          "hold": 12,
+          "calls": 2,
+          "ms": 27914.621,
+          "replay": 220.159
+        }
+      }
+    }
+  },
+  "groups": {
+    "new": {
+      "first": {
+        "n": 4,
+        "train": 2,
+        "solved": 2,
+        "perfect": 2,
+        "ok": 24,
+        "wrong": 0,
+        "hold": 24,
+        "calls": 4,
+        "ms": 35674.916,
+        "replay": 787.734
+      },
+      "generic": {
+        "n": 4,
+        "train": 3,
+        "solved": 3,
+        "perfect": 3,
+        "ok": 36,
+        "wrong": 0,
+        "hold": 12,
+        "calls": 6,
+        "ms": 61728.17,
+        "replay": 961.203
+      },
+      "repair": {
+        "n": 4,
+        "train": 4,
+        "solved": 3,
+        "perfect": 3,
+        "ok": 36,
+        "wrong": 0,
+        "hold": 12,
+        "calls": 6,
+        "ms": 61728.17,
+        "replay": 602.749
+      }
+    },
+    "prior": {
+      "first": {
+        "n": 12,
+        "train": 3,
+        "solved": 3,
+        "perfect": 3,
+        "ok": 36,
+        "wrong": 0,
+        "hold": 108,
+        "calls": 12,
+        "ms": 123638.974,
+        "replay": 908.339
+      },
+      "generic": {
+        "n": 12,
+        "train": 4,
+        "solved": 4,
+        "perfect": 4,
+        "ok": 48,
+        "wrong": 0,
+        "hold": 96,
+        "calls": 21,
+        "ms": 230261.606,
+        "replay": 1208.468
+      },
+      "repair": {
+        "n": 12,
+        "train": 9,
+        "solved": 9,
+        "perfect": 9,
+        "ok": 108,
+        "wrong": 0,
+        "hold": 36,
+        "calls": 21,
+        "ms": 230261.606,
+        "replay": 1432.364
+      }
+    },
+    "all": {
+      "first": {
+        "n": 16,
+        "train": 5,
+        "solved": 5,
+        "perfect": 5,
+        "ok": 60,
+        "wrong": 0,
+        "hold": 132,
+        "calls": 16,
+        "ms": 159313.89,
+        "replay": 1696.073
+      },
+      "generic": {
+        "n": 16,
+        "train": 7,
+        "solved": 7,
+        "perfect": 7,
+        "ok": 84,
+        "wrong": 0,
+        "hold": 108,
+        "calls": 27,
+        "ms": 291989.776,
+        "replay": 2169.671
+      },
+      "repair": {
+        "n": 16,
+        "train": 13,
+        "solved": 12,
+        "perfect": 12,
+        "ok": 144,
+        "wrong": 0,
+        "hold": 48,
+        "calls": 27,
+        "ms": 291989.776,
+        "replay": 2035.113
+      }
+    }
+  }
+}
