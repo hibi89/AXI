@@ -33,7 +33,11 @@ ALL=r"^(?:메모\s+)?전\s+(구간|시간대|범위|회차|부문|기간|지점)
 COUNT_HEAD=(r"("+KEY+r")(의\s*수를?\s*(?:알려줘|세어|확인해|구해)|만\s*세어(?:줘|\s*줘)?)")
 COUNT_NOUN=("제품","장비","기기","품목","건","내역","상품","자재","물품","기록","항목","작품","목록","신청","장치")
 ORDER_ITEM=(r"(?<=\S)\s+것부터\s*(?:볼게요|보자|봅니다|살펴보자|볼게)[.!]\s*")
-ALERT=(r"어제|내일|오늘|모레|작년|올해|지난|작주|작년|최근|이달|평소|기간|전용|반품|아침|저녁|새벽|오전|오후|밤|(?:^|[가-힣])만(?:$|\s)|"
+RESTRICT=(r"어제|내일|오늘|모레|작년|올해|지난|주초|월초|연초|주말|월말|연말|최근|이달|평일|주중|휴일|"
+          r"어젯밤|오전|오후|이번\s*(?:주|달|분기|월)|다음\s*(?:주|달|분기|월)|금주|금년|금일|평소|기간")
+SCOPE=(r"^(?:[가-힣]{1,12}\s+){0,3}[가-힣]{1,20}만\s+(?:자료|메모|명단|장부|대장|기록|표|목록|일지)"
+       r"(?:입니다|야|예요|에서|에\s*따르면|을\s*보면|를\s*보면|이며|인데|이고)")
+ALERT=(RESTRICT+r"|전용|반품|아침|저녁|새벽|오전|오후|밤|(?:^|[가-힣])만(?:$|\s)|"
        r"해당|평일|주중|주말|필터|조건|미만|초과|정상|여부|국내|해외|지역별|최신|한정|제외|빼|선택|관련자|이전|이후|외부|내부|평균|오직|주요|마감|긴급|초기|무료|유료|비공개|이상|미만|보다|상위|하위|"
        r"하지만|대신|우선|아닌|외의|추가|없|오직|하고|또는|혹은|하면서|이거나|중에서|고객만|최근|"
        r"(?:^|\s)\S+(?:인|하는|한|된|했던|동안|당일|년|월|일|별|내의|대상|이후|이전|부터|까지)(?=\s|$)")
@@ -41,7 +45,7 @@ ALERT=(r"어제|내일|오늘|모레|작년|올해|지난|작주|작년|최근|�
 
 def style():
     return dict(greeting=GREETING,close=CLOSE,intro=INTRO,topic=TOPIC,annotation=ANNOTATION,
-                quoted=QUOTED,alert=ALERT,meta=META,dup=DUP,same=SAME,source=SOURCE,columns=COLUMNS,
+                quoted=QUOTED,alert=ALERT,restrict=RESTRICT,scope=SCOPE,meta=META,dup=DUP,same=SAME,source=SOURCE,columns=COLUMNS,
                 direct=DIRECT,measure=MEASURE,allrows=ALL,counthead=COUNT_HEAD,nouns=COUNT_NOUN,ordered=ORDER_ITEM)
 
 
@@ -70,6 +74,7 @@ def plain(text,schema,rows):
         if ((not mentions or repeated)
                 and not re.search(BLOCK+"|"+ALERT+"|"+UNSUPPORTED,re.sub(META,"",m[0]),re.I)):
             text=text[m.end():].strip()
+    need(not re.match(SCOPE,text),"coverage")
     m=re.match(COLUMNS,text)
     if m:
         fields=re.split(r"\s*,\s*",m[1])

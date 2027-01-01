@@ -1,4 +1,4 @@
-name: AXI speed R063G
+name: AXI speed R063H
 on:
   push:
     branches: [research/axi-speed]
@@ -22,7 +22,7 @@ jobs:
         with:
           python-version: '3.11'
       - name: Preserve contextual restrictions and refuse unknown filters
-        run: python -I -B -X utf8 ci/zero_work_boundary.py
+        run: python -I -B -X utf8 ci/zero_work_boundary.py --strict
       - name: Independently verify every narrowing step and smallest possible worst-case clarification over each pair
         if: always()
         run: python -I -B -X utf8 ci/zero_order_active.py --strict

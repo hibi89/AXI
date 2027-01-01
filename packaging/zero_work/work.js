@@ -221,6 +221,7 @@ function createWork(data) {
         text=text.slice(match[0].length).trim();
       }
     }
+    need(!pattern(S.scope,"").test(text),"coverage");
     const heads=pattern(S.columns,"").exec(text);
     if(heads){
       const fields=heads[1].split(/\s*,\s*/);
@@ -334,6 +335,7 @@ function createWork(data) {
     }
     const surface=blank(q,ranges);
     need(!pattern(L.block).test(surface),"operation");
+    need(!pattern(L.style.restrict,"").test(surface),"coverage");
     need(!pattern(L.unsupported).test(surface),"meaning");
     const modes={};
     for(const [mode,p] of L.actions){
