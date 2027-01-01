@@ -1,12 +1,13 @@
 """Extract two named sets and explicit matching constraints from Korean instructions."""
 import re
-from .zero_order_read import ATOM
+from .zero_order_read import ATOM,LABEL,NUM
 from .zero_work_schema import need,question
 
 # A declaration may use a role not present in any vocabulary in the code.
 GROUP=r"([가-힣A-Za-z][가-힣A-Za-z0-9_]{0,15}?(?:\s+[가-힣A-Za-z][가-힣A-Za-z0-9_]{0,15}?)?)"
-INVENTORY=r"^"+GROUP+r"(?:은|는|:|이|가)\s*("+ATOM+r"(?:\s*[,·]\s*"+ATOM+r"){1,7})[.!?;]\s*"
+INVENTORY=r"^"+GROUP+r"(?:은|는|:|이|가)\s*("+ATOM+r"(?:\s*[,·]\s*"+ATOM+r"){1,7})(?:\s+(두|세|네|다섯|여섯|일곱|여덟|[2-8])\s*(?:가지|개|명|팀|대|곳|사람)(?:야|이야|입니다|예요|다)?)?[.!?;]\s*"
 UNIQUE=r"(?:일대일(?:로|씩)?|1\s*:\s*1(?:로)?|(?:중복\s*없이|겹치지\s*않게|한\s*번씩만)\s*(?:한\s*(?:명|개|곳|가지|팀|대)씩|하나씩)?|(?:한\s*(?:명|개|곳|가지|팀|대)씩|하나씩)\s*(?:중복\s*없이|겹치지\s*않게))"
+ROUTE=r"(?:"+UNIQUE+r"|각자\s*다른\s+[가-힣]{1,12}(?:을|를)\s*하나씩)"
 AIM=r"(?:배정|배치|짝|배분|배당|연결|할당|매칭|대응|담당|조합|나눠|맡|묶|배분)"
 WANT=(r"^(?:(?:각자|모두|각각|서로|전부|가능한|조건에\s*맞게|다음처럼)\s+){0,2}"+UNIQUE+
       r"(?:\s*(?:각각|한\s*(?:명|개|곳|가지|팀|대)씩|하나씩|서로|짝을|모두|한\s*번씩|각자)){0,2}"
@@ -35,6 +36,10 @@ NO=(r"(?:(?:담당|담당자|짝|몫|전담|배정|배치)(?:이|가|은|는)?\s
     r"아니야|아니다|아닙니다|아니에요|불가능(?:해|하다|합니다)?|불가|금지|안\s*(?:돼|된다|됩니다|가|맡아|써)|제외(?:해|해야\s*해|야|다)?)")
 EITHER=r"@(?:이?나|와|과|하고|\s+또는|\s+혹은)\s*@(?:으?로|을|를|에|에게|중에|중|만|이|가)?\s*"
 ONLY=r"(?:가능(?:해|하다|합니다)|맡을\s*수\s*있(?:어|다)|갈\s*수\s*있(?:어|다)|쓸\s*수\s*있(?:어|다))"
+# A role in "one role per person" is the second inventory, not an extra task.
+EACH=r"^한\s*(?:명|사람|개|팀|곳|대)(?:에|당)\s*한\s*([가-힣]{1,12}?)씩\s*중복\s*없이\s*배정해\s*(?:줄래|주세요|줘|줘요)?$"
+DIFFERENT=(r"^각자\s*다른\s+([가-힣]{1,12})(?:을|를)\s*하나씩\s*배정하면\s*(?:무슨|어떤)\s+"
+           r"([가-힣]{1,12})(?:을|를)\s*(?:입어|써|맡아|받아|사용해|가져|고르게\s*돼)$")
 # Multiple surface patterns may give the same relation. Reject conflicting ones.
 def rules():
     return [
@@ -44,17 +49,19 @@ def rules():
       ("yes",SUB+r"(?:담당|담당자|짝|몫)(?:은|는|이|가)\s+@"+TAIL),
       ("yes",r"@(?:와|과|랑|하고)\s+@(?:은|는|이|가)?\s*(?:한\s*짝|짝)"+TAIL),
       ("no",SUB+OBJ+NO),
+      ("no",SUB+OBJ+r"(?:역|역할|배역|일|업무|담당)(?:을|를)?\s*못\s*(?:해|맡아|하거든|합니다|맡거든|한다고\s*해)"),
+      ("yes",SUB+EITHER+r"중\s*하나의\s*몫"+TAIL),
       ("yes",SUB+EITHER+r"(?:중\s*하나|중\s*한\s*(?:명|개|곳|쪽|가지)|둘\s*중\s*하나)(?:을|를|만|에)?\s*(?:"+YES+r"|"+TAIL+r")"),
       ("yes",SUB+r"@(?:이?나|\s+또는|\s+혹은)\s+@만\s*"+ONLY),
     ]
 
 
 def language():
-    return dict(inventory=INVENTORY,unique=UNIQUE,want=WANT,ask=ASK,aim=AIM,skip=SKIP,bad=BAD,rules=rules())
+    return dict(inventory=INVENTORY,numerals=NUM,label=LABEL,each=EACH,different=DIFFERENT,unique=ROUTE,want=WANT,ask=ASK,aim=AIM,skip=SKIP,bad=BAD,rules=rules())
 
 
 def detect(text):
-    return (isinstance(text,str) and bool(re.search(UNIQUE,text) and re.search(AIM,text)) and
+    return (isinstance(text,str) and bool(re.search(ROUTE,text) and re.search(AIM,text)) and
             bool(re.search(r"[,·]",text)))
 
 
@@ -62,13 +69,19 @@ def read(raw):
     need(isinstance(raw,str) and len(raw)<=2400,"input")
     text=question(re.sub(r"\s*[\r\n]+\s*",". ",raw.strip()))
     need(not re.search(BAD,text),"scope")
-    body=text
+    body=re.sub(LABEL,"",text,count=1)
     roles=[]
     lists=[]
     for _ in range(2):
         m=re.match(INVENTORY,body)
         need(m,"roster")
         names=[v.strip() for v in re.split("[,·]",m[2])]
+        # An unmarked final name may be the original item plus the copula.
+        # Without independent mention of that full name, do not guess a cut.
+        if re.search(r"(?:입니다|이야|예요|야)$",names[-1]) and names[-1] not in body[m.end():]:
+            need(False,"roster")
+        if m[3]:
+            need(len(names)==NUM.get(m[3],int(m[3]) if m[3].isdigit() else 0),"roster")
         need(2<=len(names)<=8 and len(names)==len(set(names)),"roster")
         need(not any(v.lower() in {"__proto__","constructor","prototype","tostring","valueof","hasownproperty"} for v in names),"roster")
         roles.append(m[1])
@@ -83,6 +96,11 @@ def read(raw):
     for raw_part in re.split("[.!?;,]+",body):
         part=re.sub(SKIP,"",raw_part.strip(),count=1)
         if not part:
+            continue
+        explicit=re.fullmatch(EACH,part) or re.fullmatch(DIFFERENT,part)
+        if explicit:
+            need(all(k==roles[1] for k in explicit.groups()),"relation")
+            goals+=1
             continue
         if re.fullmatch(WANT,part):
             goals+=1

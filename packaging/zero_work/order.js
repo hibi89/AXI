@@ -6,11 +6,12 @@
     const text=clean(input.trim().replace(/\s*[\r\n]+\s*/g,". ")).replace(/\s+/g," ");
     need(text.length>=1&&text.length<=800,"input");
     need(!pattern(L.bad,"").test(text),"scope");
-    let body=text,roster=[];
+    let body=text.replace(pattern(L.label,""),""),roster=[];
     const counted=pattern(L.counted,"").exec(body);
-    const start=counted||pattern(L.start,"").exec(body);
+    const bare=pattern(L.bare,"").exec(body);
+    const start=counted||pattern(L.start,"").exec(body)||bare;
     if(start&&/[,·]/.test(start[1])){
-      roster=(counted?counted[1]:start[1].replace(pattern(L.tail,""),"")).trim().split(/[,·]/).map(v=>v.trim());
+      roster=(counted||bare===start?start[1]:start[1].replace(pattern(L.tail,""),"")).trim().split(/[,·]/).map(v=>v.trim());
       if(counted)need(roster.length===(L.numerals[counted[2]]||Number(counted[2])),"names");
       need(roster.length>=2&&roster.length<=8&&unique(roster).length===roster.length,"names");
       need(roster.every(v=>pattern("^"+L.atom+"$","").test(v)&&!L.reserved.includes(v)),"names");
@@ -24,7 +25,10 @@
     for(const original of body.split(/[.!?;,\n]+/)){
       const part=original.trim().replace(pattern(L.strip,""),"").trim();
       if(!part)continue;
-      if(pattern(L.want,"").test(part)){queries++;continue}
+      if(pattern(L.want,"").test(part)){
+        need(!pattern(L.title_guard,"").test(part.split(/순서|순번|차례/)[0]),"scope");
+        queries++;continue
+      }
       const link=linked?.exec(part);
       if(link){
         need(link[1]!==link[2],"names");

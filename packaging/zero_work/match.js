@@ -11,11 +11,13 @@
     need(text.length>0&&text.length<=800,"input");
     need(!pattern(m.bad,"").test(text),"scope");
     const rosters=[],roles=[];
-    let body=text;
+    let body=text.replace(pattern(m.label,""),"");
     for(let i=0;i<2;i++){
       const start=pattern(m.inventory,"").exec(body);
       need(start,"roster");
       const names=start[2].split(/[,·]/).map(v=>v.trim());
+      if(/(?:입니다|이야|예요|야)$/.test(names.at(-1)))need(body.slice(start[0].length).includes(names.at(-1)),"roster");
+      if(start[3])need(names.length===(m.numerals[start[3]]||Number(start[3])),"roster");
       need(names.length>=2&&names.length<=8&&unique(names).length===names.length,"roster");
       need(names.every(v=>!["__proto__","constructor","prototype","tostring","valueof","hasownproperty"].includes(v.toLowerCase())),"roster");
       roles.push(start[1]);rosters.push(names);body=body.slice(start[0].length);
@@ -29,6 +31,11 @@
     for(const original of body.split(/[.!?;,]+/)){
       const part=original.trim().replace(pattern(m.skip,""),"");
       if(!part)continue;
+      const explicit=pattern(m.each,"").exec(part)||pattern(m.different,"").exec(part);
+      if(explicit){
+        need(explicit.slice(1).every(v=>v===roles[1]),"relation");
+        goals++;continue
+      }
       if(pattern(m.want,"").test(part)){goals++;continue}
       if(pattern(m.ask,"").test(part)){asks++;continue}
       const found=[];
