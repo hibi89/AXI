@@ -8,7 +8,7 @@ from axi.desk_engine import EDITION
 
 DIR=ROOT/"packaging"/"desk"
 ENTRY=b"from axi.desk_app import start\nraise SystemExit(start())\n"
-MODULES=old.FILES+FILES+("node","desk_route","desk_kit","desk_engine","desk_repair","desk_store","desk_ui","desk_app")
+MODULES=old.FILES+FILES+("node","desk_sections","desk_route","desk_kit","desk_engine","desk_repair","desk_store","desk_ui","desk_app")
 
 def hashof(blob):return hashlib.sha256(blob).hexdigest()
 
@@ -18,7 +18,18 @@ def package(native=None):
     items={"AXI.pyz":old.archive(files),"START.txt":b"\xef\xbb\xbf"+old.text(DIR/"START.md").replace("\n","\r\n").encode(),
            "AXI.cmd":old.text(DIR/"AXI.cmd").replace("\n","\r\n").encode("ascii"),
            "Install.cmd":old.text(DIR/"Install.cmd").replace("\n","\r\n").encode("ascii")}
-    if native:items["AXI.exe"]=native
+    if native:
+        items["AXI.exe"]=native
+        notices=[]
+        for p in [Path(sys.base_prefix)/"LICENSE.txt",*sorted((Path(sys.base_prefix)/"tcl").glob("*/license.terms"))]:
+            if p.is_file():notices.append(p.parent.name+" / "+p.name+"\n"+p.read_text(encoding="utf-8",errors="replace"))
+        import importlib.metadata
+        for dep in ("pyinstaller","pyinstaller-hooks-contrib"):
+            dist=importlib.metadata.distribution(dep)
+            for f in dist.files or ():
+                if f.name.upper().startswith(("LICENSE","COPYING")):
+                    notices.append(dep+"\n"+dist.locate_file(f).read_text(encoding="utf-8",errors="replace"))
+        items["NOTICES.txt"]=("\n\n".join(notices)).encode("utf-8")
     items["SHA256SUMS.txt"]="".join(hashof(v)+"  "+k+"\n" for k,v in sorted(items.items())).encode()
     return items
 

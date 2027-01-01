@@ -4,6 +4,7 @@ import json,os,queue,sys,threading
 import tkinter as tk
 from tkinter import ttk,filedialog,messagebox
 from tkinter.scrolledtext import ScrolledText
+from .desk_sections import Paused
 from .desk_kit import prepare,present,MODEL
 from .desk_store import Workspace,read,unpack,EDITION,TYPES
 
@@ -209,7 +210,7 @@ class Desk:
         self.rows=self.store.entries()
         self.list.delete(0,"end")
         for r in self.rows:
-            self.list.insert("end",f"#{r['id']}  {STATES[r['status']]}  {NAMES[r['kind']]}")
+            self.list.insert("end",f"#{r['id']}  {STATES[r['status']]}  {NAMES[r['kind']].split()[0]}")
         old=self.memory.get()
         self.models=self.store.memories()
         menu=["새 요청"]+[f"#{x['id']}  {x['label']}" for x in self.models]
@@ -259,6 +260,8 @@ class Desk:
         threading.Thread(target=run,daemon=True).start()
     def start(self,now=True):
         if self.busy:return
+        if self.model.get()==MODEL and len(val(self.data).encode())>6000 and self.kind() in ("auto","draft"):
+            if not messagebox.askyesno("긴 문서","긴 초안 요청은 여러 구간으로 나눠 처리합니다. 완료한 구간을 이 PC에 저장합니다. 계속할까요?"):return
         if self.path and unpack(read(self.path))!=val(self.data):
             raise ValueError("선택 이후 원본이 바뀌었습니다. 다시 열어 주세요.")
         if self.model.get().strip()==MODEL and not present(self.store.root.parent/"models"):
@@ -293,9 +296,11 @@ class Desk:
                 try:
                     for i in items:
                         if self.stop:break
-                        s.run(i,notify=lambda note:self.events.put(("progress",note)))
+                        s.run(i,notify=lambda note:self.events.put(("progress",note)),stop=lambda:self.stop)
                         self.events.put(("done",i))
                 finally:s.close()
+            except Paused as e:
+                if str(e):self.events.put(("error",str(e)))
             except Exception as e:self.events.put(("error",str(e)[:220]))
             finally:self.events.put(("end",None))
         threading.Thread(target=worker,daemon=True).start()
@@ -340,7 +345,16 @@ class Desk:
         if j["status"] in ("APPLIED","RESTORED"):msg+="\n\n작업 사본\n"+str(self.store.path(j))
         if j["status"]=="REVIEW":msg+="\n\n자동 복구를 멈췄습니다. 작업 폴더의 두 사본을 확인하세요."
         put(self.out,msg,True)
+        self.paint()
         self.actions(j,r)
+    def paint(self):
+        self.out.tag_configure("add",foreground="#09694d",background="#ddf5eb")
+        self.out.tag_configure("remove",foreground="#9b302a",background="#ffe9e7")
+        self.out.tag_configure("heading",foreground="#174a89",font=(FONT,11,"bold"))
+        self.out.tag_configure("quiet",foreground=MUTE)
+        for n,line in enumerate(val(self.out).splitlines(),1):
+            tag="heading" if n==1 else "quiet" if line.startswith(("---","+++","@@")) else "add" if line.startswith("+") else "remove" if line.startswith("-") else None
+            if tag:self.out.tag_add(tag,f"{n}.0",f"{n}.end")
     def commit(self):
         i=self.selected
         if messagebox.askyesno("사본 승인",f"#{i}의 변경을 작업 폴더에 저장할까요? 원본은 유지됩니다."):

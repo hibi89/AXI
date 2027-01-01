@@ -129,4 +129,59 @@ class DeskTest(unittest.TestCase):
         self.assertEqual(r["info"]["audit"]["decision"],"refuted")
         self.assertEqual(r["calls"],1)
 
+    def test_routes(self):
+        for req,text,kind in [(Q,A,"repair"),("“행사”를 “모임”으로 바꿔 줘","행사 날짜","edit"),(ASK,CSV,"settle")]:
+            kwargs={"path":self.root/"test.py"} if kind=="repair" else {"data":text}
+            if kind=="repair":kwargs["path"].write_bytes(text.encode())
+            i=self.w.enqueue("auto",req,**kwargs)
+            self.assertEqual(self.w.get(i)["kind"],kind)
+            self.assertEqual(self.w.run(i)["status"],"SOLVED")
+        j=self.w.enqueue("auto","홍보 문구를 작성해 줘",data="공방")
+        self.assertEqual(self.w.run(j)["status"],"HOLD")
+    def test_long_resume(self):
+        from axi.desk_sections import Paused,blocks
+        from axi.desk_kit import MODEL
+        class Adapter:
+            def __init__(self):self.history=[]
+            def generate(self,prompt):
+                self.history.append(prompt)
+                return {"text":"문단 초안 "+str(len(self.history))}
+        text="첫 부분. 가나다라!\n"*1150
+        parts=list(blocks(text))
+        self.assertEqual("".join(parts),text)
+        a=Adapter()
+        i=self.w.enqueue("auto","자료를 요약해 줘",data=text,model=MODEL)
+        with self.assertRaises(Paused):self.w.run(i,a,stop=lambda:len(a.history)==2)
+        self.restart()
+        self.assertEqual(self.w.queue(),[i])
+        r=self.w.run(i,a)
+        self.assertEqual((r["status"],r["info"]["resumed"],len(a.history)),("DRAFT",2,len(parts)))
+        self.assertEqual(r["calls"],len(parts)-2)
+        with self.assertRaises(ValueError):self.w.approve(i)
+    def test_partial_corruption(self):
+        from axi.desk_sections import Paused
+        from axi.desk_kit import MODEL
+        class Adapter:
+            history=[]
+            def generate(self,prompt):
+                self.history.append(prompt)
+                return {"text":"완료"}
+        i=self.w.enqueue("draft","요약해 줘",data="한글\n"*1800,model=MODEL)
+        a=Adapter()
+        with self.assertRaises(Paused):self.w.run(i,a,stop=lambda:bool(a.history))
+        with self.w.db:self.w.db.execute("update part set body='edited'")
+        self.assertEqual(self.w.run(i,a)["status"],"HOLD")
+    def test_scoped(self):
+        for original,change in [(A.replace("80","81"),"경계"),("def f(x):\n    return x < 80","방향")]:
+            j=self.start("repair",Q,A)
+            n=self.w.approve(j)
+            k=self.w.enqueue("repair","지난번처럼",data=original,memory=n)
+            self.assertEqual(self.w.run(k)["status"],"HOLD",change)
+        manual=self.start("repair",Q,A)
+        self.w.apply(manual,"written")
+        p=self.w.path(self.w.get(manual))
+        p.write_bytes(b"manual")
+        self.assertEqual(self.restart(),[(manual,"REVIEW")])
+        self.assertEqual(p.read_bytes(),b"manual")
+
 if __name__=="__main__":unittest.main(verbosity=2)

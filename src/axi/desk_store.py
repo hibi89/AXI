@@ -39,6 +39,7 @@ class Workspace:
               id INTEGER PRIMARY KEY AUTOINCREMENT, created INTEGER, kind TEXT, q TEXT, original BLOB, sha TEXT,
               file TEXT, tests TEXT, memory INTEGER, model TEXT, status TEXT, response TEXT,
               seal TEXT, destination TEXT, expected TEXT, reason TEXT);
+            CREATE TABLE IF NOT EXISTS part(job INTEGER,seq INTEGER,body TEXT,signature TEXT,PRIMARY KEY(job,seq));
             CREATE TABLE IF NOT EXISTS learned(
               id INTEGER PRIMARY KEY AUTOINCREMENT, job INTEGER UNIQUE, label TEXT, data BLOB, sha TEXT);
         """)
@@ -94,13 +95,13 @@ class Workspace:
         require(j["response"],"완료된 검사가 없습니다.")
         return parse(j["response"])
 
-    def run(self,i,adapter=None,notify=lambda msg:None):
+    def run(self,i,adapter=None,notify=lambda msg:None,stop=lambda:False):
         from .desk_kit import launch,MODEL
         j=self.get(i)
         if j["model"]==MODEL and adapter is None:
             try:
                 with launch(self.root.parent/"models",notify) as managed:
-                    return self._run(i,managed)
+                    return self._run(i,managed,notify,stop)
             except (OSError,ValueError,ModelError) as error:
                 if self.get(i)["status"]!="READY":raise
                 if j["kind"]=="work":
@@ -109,16 +110,20 @@ class Workspace:
                         def generate(self,q):raise ModelError("offline")
                     return self._run(i,Unavailable())
                 raise ValueError("모델을 열지 못해 대기열에 남겼습니다. 4B 모델 준비를 다시 확인하세요. "+str(error)[:120]) from error
-        return self._run(i,adapter)
+        return self._run(i,adapter,notify,stop)
 
-    def _run(self,i,adapter=None):
+    def _run(self,i,adapter=None,notify=lambda msg:None,stop=lambda:False):
         j=self.get(i)
         require(j["status"]=="READY","이미 처리된 작업입니다.")
         # A process interruption leaves READY in the journal. Analysis has
         # no file writes. On restart the user explicitly resumes it.
         try:
             m=self.recall(j["memory"]) if j["memory"] else None
-            out=analyze(j["kind"],j["q"],unpack(j["original"]),j["tests"],m,j["model"],adapter)
+            if j["kind"]=="draft" and len(j["original"])>6000 and j["model"]:
+                from .desk_sections import sections
+                out=sections(self,j,adapter,notify,stop)
+            else:
+                out=analyze(j["kind"],j["q"],unpack(j["original"]),j["tests"],m,j["model"],adapter)
         except (ValueError,TypeError,SyntaxError,RecursionError,ModelError,OSError,OverflowError,csv.Error) as exc:
             out=dict(status="HOLD",summary=("모델을 사용할 수 없습니다. 로컬 실행 상태와 이름을 확인하세요." if isinstance(exc,(ModelError,OSError))
                      else "검토 필요 · "+str(exc)[:300]),after=None,rule=None)
@@ -127,6 +132,7 @@ class Workspace:
             cur=self.db.execute("update job set response=?,seal=?,status=? where id=? and status='READY'",
                     (payload,self.seal(j,payload),out["status"],i))
             require(cur.rowcount==1,"다른 창에서 처리한 결과가 있습니다.")
+            if out["status"]=="DRAFT":self.db.execute("delete from part where job=?",(i,))
         return out
 
     def approve(self,i):
