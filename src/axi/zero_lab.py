@@ -1,0 +1,147 @@
+"""Generate small worlds from the text, then refute arithmetic guesses.
+
+All experiments are local. The finite test set does not prove general validity.
+The final quantity always has its own checked witness and upper bound.
+"""
+import ast
+from functools import lru_cache
+from itertools import product
+from .expression import Program
+from .zero_engine import Hold, Plan, inequalities, need, solve_plan
+
+
+def symbols(plan):
+    return tuple("abcdefgh"[:len(plan.names)])
+
+
+def compact_bounds(plan):
+    """Discard cuts that are just sums of independent subproblems."""
+    for ids,cost in inequalities(plan):
+        mask=sum(1<<i for i in ids)
+        reached=1<<ids[0]
+        while True:
+            old=reached
+            for group,_ in plan.slots:
+                if group & reached and group & ~mask == 0:
+                    reached |= group
+            if old==reached:
+                break
+        if reached==mask:
+            yield ids,cost
+
+
+def formula(plan):
+    if plan.recipes:
+        return None
+    terms=[]
+    for ids,qty in compact_bounds(plan):
+        text=" + ".join(symbols(plan)[i] for i in ids)
+        if len(ids)>1:
+            text="("+text+")"
+        terms.append(text if qty==1 else text+" // "+str(qty))
+    return terms[0] if len(terms)==1 else "min("+", ".join(terms)+")"
+
+
+def micro_world(plan):
+    """Construct possible one-unit purchases independently of the flow solver."""
+    n=len(plan.names)
+    if n>4 or sum(q for _,q in plan.slots)>12 or any(sum(row)>12 for row in plan.recipes):
+        return None
+    costs=set(plan.recipes) or {(0,)*n}
+    for mask,q in plan.slots:
+        for _ in range(q):
+            costs={tuple(c+int(i==j) for i,c in enumerate(row))
+                   for row in costs for j in range(n) if mask & (1<<j)}
+            if len(costs)>80:
+                return None
+
+    @lru_cache(None)
+    def count(x):
+        best=0
+        for cost in costs:
+            if all(a>=b for a,b in zip(x,cost)):
+                best=max(best,1+count(tuple(a-b for a,b in zip(x,cost))))
+        return best
+
+    radius={1:30,2:10,3:5,4:3}[n]
+    cases=list(product(range(radius+1),repeat=n))
+    cases.extend(sorted(costs))
+    cases.extend(tuple(2*i for i in row) for row in sorted(costs))
+    # Keep the search bounded even for dense four-dimensional slot groups.
+    if len(costs)>24:
+        cases=cases[:96]+sorted(costs)[:20]
+    out=[(x,count(x)) for x in dict.fromkeys(cases)]
+    count.cache_clear()
+    return out
+
+
+def parse_program(raw,letters):
+    """Numerical DSL only. No calls beyond small integer aggregates."""
+    need(type(raw) is str and 0<len(raw)<=1024, "formula_size")
+    parsed=ast.parse(raw.strip(),mode="eval")
+    need(len(list(ast.walk(parsed)))<=140,"formula_size")
+
+    def walk(node):
+        if type(node) is ast.Name:
+            need(node.id in letters,"formula_symbol")
+        elif type(node) is ast.Constant:
+            need(type(node.value) is int and node.value.bit_length()<=48,"formula_number")
+        elif type(node) is ast.UnaryOp and type(node.op) is ast.USub:
+            walk(node.operand)
+        elif type(node) is ast.BinOp and type(node.op) in (ast.Add,ast.Sub,ast.Mult,ast.FloorDiv,ast.Mod):
+            walk(node.left)
+            walk(node.right)
+        elif type(node) is ast.Call and type(node.func) is ast.Name and not node.keywords:
+            need(node.func.id in ("min","max","sum","abs") and node.args,"formula_function")
+            if len(node.args)==1 and type(node.args[0]) is ast.List:
+                need(node.func.id!="abs" and node.args[0].elts,"formula_list")
+                for item in node.args[0].elts:
+                    walk(item)
+            else:
+                need(node.func.id!="sum","formula_list")
+                for item in node.args:
+                    walk(item)
+        else:
+            raise Hold("formula_language")
+    walk(parsed.body)
+    return Program(ast.unparse(parsed))
+
+
+def run_lab(plan,stock,proposals):
+    need(type(proposals) in (tuple,list) and len(proposals)<=6,"too_many_formulas")
+    letters=symbols(plan)
+    current=plan.stock(stock)
+    answer=solve_plan(plan,stock)
+    checked=micro_world(plan)
+    if checked is not None:
+        for x,v in checked:
+            witness=solve_plan(plan,dict(zip(plan.names,x)))
+            if witness["value"]!=v:
+                raise ArithmeticError("independent microcase mismatch")
+    cases=dict(checked or [])
+    cases[current]=answer["value"]
+    results=[]
+    for raw in proposals:
+        try:
+            p=parse_program(raw,letters)
+        except (SyntaxError,TypeError,ValueError,RecursionError,OverflowError):
+            results.append(dict(status="invalid"))
+            continue
+        failures=0
+        first=None
+        proposed=None
+        for x,v in cases.items():
+            try:
+                y=p.run(dict(zip(letters,x)))
+            except (ValueError,KeyError,TypeError,ArithmeticError,RecursionError):
+                y=None
+            if x==current:
+                proposed=y
+            if y!=v or type(y) is not int:
+                failures+=1
+                if first is None:
+                    first=dict(stock=dict(zip(plan.names,x)),predicted=y,actual=v)
+        results.append(dict(status="refuted" if failures else "consistent_on_samples",
+                            predicted=proposed,errors=failures,counterexample=first))
+    return dict(symbols=dict(zip(letters,plan.names)),replacement=formula(plan),
+                microcases=len(checked or []),tested=len(cases),predictions=results)

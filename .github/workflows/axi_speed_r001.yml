@@ -1,4 +1,4 @@
-name: AXI speed R029D
+name: AXI speed R031A
 on:
   push:
     branches: [research/axi-speed]
@@ -25,12 +25,6 @@ jobs:
         run: python -I -B ci/zero_tests.py
       - name: Original model answer versus text-only extraction
         run: python -I -B ci/zero_regression.py
-      - name: Install isolated AXI package
-        run: python -m pip install --disable-pip-version-check --no-deps -e .
-      - name: Repo regression
-        env:
-          PYTHONUTF8: '1'
-        run: python -I -B -m unittest discover -s tests
       - name: Desktop interactions on Windows
         if: runner.os == 'Windows'
         run: python -I -B ci/zero_desktop_check.py

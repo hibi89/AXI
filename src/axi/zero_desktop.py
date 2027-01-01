@@ -117,7 +117,7 @@ def build(root):
                                              for v in raw.split(","))):
                 raise ValueError
             claims=[int(v) for v in raw.split(",")] if raw else []
-            result=answer(text,claims)
+            result=answer(text,claims,lab=True)
             if result["status"]!="SOLVED":
                 state.configure(text="조건 확인 필요",fg=AMBER)
                 number.configure(text="계산 보류",fg=AMBER)

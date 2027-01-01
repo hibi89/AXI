@@ -103,7 +103,7 @@ def inventory(text):
         if item:
             name,raw,u = item.groups()
             if u:
-                name = re.sub(r"(?<=[가-힣])(?:이|가)$","",name) if name.endswith(("구슬이","재료가")) else name
+                name = re.sub(r"(?<=[가-힣])(?:이|가)$","",name) if name.endswith(("구슬이","재료가","블록이","구슬은","구슬을")) else name
         else:
             item = re.fullmatch(rf"({NUMBER})\s+({LABEL})",part)
             need(item,"stock_syntax")
@@ -153,9 +153,16 @@ def requirements(body,stock,units):
         return mask
 
     def each_or_any(p):
-        m = re.fullmatch(rf"(?:각각?|각 재료(?:를)?|종류별로|색깔별로|색상별로)\s*({NUMBER})\s*({UNIT})?(?:씩)?",p)
+        m=re.fullmatch(rf"(.+?)(?:과|와)\s+(.+?)(?:을|를)?\s+({NUMBER})\s*({UNIT})씩",p)
+        if m:
+            left=resolve(m[1],m[4])
+            second=m[2] if m[2] in table else re.sub(r"(?:을|를)$","",m[2])
+            right=resolve(second,m[4])
+            need(left!=right,"repeated_requirement")
+            return [(left,number(m[3])),(right,number(m[3]))]
+        m = re.fullmatch(rf"(?:각각?|각 색깔|각 색상|각 색|각 재료(?:를)?|종류별로|색깔별로|색상별로)\s*({NUMBER})\s*({UNIT})?(?:씩)?",p)
         if not m:
-            m = re.fullmatch(rf"({NUMBER})\s+(?:[a-z]+\s+)?(?:of |from )?each(?: (?:material|type|kind|color|colour|resource))?()",p)
+            m = re.fullmatch(rf"({NUMBER})\s+(?:(?:bead|unit|piece|tile|item)s?\s+)?(?:of |from )?each(?: (?:material|type|kind|color|colour|resource))?()",p)
         if m:
             return [(resolve(name,m[2]),number(m[1])) for name in names]
         m = re.fullmatch(rf"(?:(?:그중|둘 중|둘 중에서|셋 중|세 가지 중|남은 재료 중|나머지 중|어느 색이든|색상 무관|색깔 무관|"
@@ -166,7 +173,7 @@ def requirements(body,stock,units):
             for n in names:
                 resolve(n,m[2])
             return [(full,number(m[1]))]
-        m = re.fullmatch(rf"({NUMBER}|a third)\s+(?:(?:additional|extra|more)\s+)?(?:[a-z]+\s+)?(?:of |from )?(either|any)(?: (?:type|color|colour|kind|material|resource))?",p)
+        m = re.fullmatch(rf"({NUMBER}|a third)\s+(?:(?:additional|extra|more)\s+)?(?:(?:bead|unit|piece|tile|item)s?\s+)?(?:of |from )?(either|any)(?: (?:type|color|colour|kind|material|resource))?",p)
         if m:
             need(m[2]!="either" or len(names)==2,"ambiguous_choice")
             return [(full,1 if m[1]=="a third" else number(m[1]))]
@@ -200,11 +207,14 @@ def requirements(body,stock,units):
         terms=split_terms(text)
         total={}
         for term in terms:
+            if term.startswith("a third "):
+                need(sum(total.values())==2,"ordinal_mismatch")
             for mask,qty in fixed_or_group(term):
                 need(mask not in total, "repeated_requirement")
                 total[mask]=qty
         return tuple(sorted(total.items()))
 
+    body=re.sub(r"(?<=씩)\s*쓰고\s+",", ",body)
     options = re.split(r"\s*(?:\||\s+or alternatively\s+|\s+또는 다른 방식으로\s+|;?\s*대안\s*:\s*)\s*",body)
     if len(options)==1:
         return Plan(names,slots(body))

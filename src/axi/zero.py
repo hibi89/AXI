@@ -39,7 +39,7 @@ def propose_prompt(question):
             "explanations. Question: "+json.dumps(question,ensure_ascii=False)+" /no_think")
 
 
-def answer(question, proposals=(), model=None):
+def answer(question, proposals=(), model=None, *, formulas=(), lab=False):
     """Compute from the text alone. Candidate answers have no say in extraction."""
     try:
         plan,stock=extract(question)
@@ -65,10 +65,14 @@ def answer(question, proposals=(), model=None):
     value=result["value"]
     checks=[dict(proposed=v,decision=("equal" if v==value else
              "impossible" if v>value else "not_maximal")) for v in attempts]
-    return dict(status="SOLVED",version=1,stock=stock,contract=plan.describe(),**result,
+    solved=dict(status="SOLVED",version=1,stock=stock,contract=plan.describe(),**result,
                 audit=dict(model=external,checks=checks,
                            corrected=any(v!=value for v in attempts),
                            shared_error=len(attempts)>=2 and len(set(attempts))==1 and attempts[0]!=value))
+    if formulas or lab:
+        from .zero_lab import run_lab
+        solved["lab"]=run_lab(plan,stock,formulas)
+    return solved
 
 
 def verify_answer(question, result):
@@ -117,6 +121,20 @@ def explain(result):
             lines.append(f"  {check['proposed']:,}세트 · "+notes[check["decision"]])
     if result["audit"]["model"] in ("invalid","unavailable"):
         lines.extend(["","추가 모델 응답을 사용할 수 없어 계산 결과만 표시합니다."])
+    if "lab" in result:
+        batch=result["lab"]
+        lines+=["","독립 검산 · 작은 재고 조합 "+str(batch["microcases"])+"건",
+               "  "+", ".join(k+" = "+v for k,v in batch["symbols"].items()),
+               "  "+(batch["replacement"] or "두 제조법의 가능 범위로 검산")]
+        for i,test in enumerate(batch["predictions"],1):
+            c=test.get("counterexample")
+            if c:
+                lines.append(f"  식 {i} 반례 · "+", ".join(f"{k} {v}" for k,v in c["stock"].items())+
+                             f" → 예상 {c['predicted']}, 실제 {c['actual']}")
+            elif test["status"]=="invalid":
+                lines.append(f"  식 {i} · 지원하지 않는 문법")
+            else:
+                lines.append(f"  식 {i} · 검사 범위에서 일치")
     return "\n".join(lines)
 
 
@@ -124,6 +142,8 @@ def configure(cli):
     cli.add_argument("question",nargs="?",help="한국어 또는 영어로 재고와 세트당 조건 입력")
     cli.add_argument("--demo",action="store_true",help="내장 구슬 예시 실행")
     cli.add_argument("--proposal",action="append",default=[],type=int,help="비교할 답. 반복 가능")
+    cli.add_argument("--lab",action="store_true",help="반례 탐색과 계산식 출력")
+    cli.add_argument("--formula",action="append",default=[],help="비교할 정수식. 재료 순서대로 a, b, c...")
     cli.add_argument("--json",action="store_true",help="검증서가 포함된 JSON")
     cli.add_argument("--model",help="선택 사항, 설치된 로컬 Ollama 모델의 예측과 대조")
     cli.add_argument("--desktop",action="store_true",help="오프라인 창 열기")
@@ -131,7 +151,7 @@ def configure(cli):
 
 def run(args):
     if args.desktop:
-        if args.question or args.model or args.demo or args.json or args.proposal:
+        if args.question or args.model or args.demo or args.json or args.proposal or args.formula or args.lab:
             raise ValueError("desktop_options")
         from .zero_desktop import launch
         return launch()
@@ -144,7 +164,7 @@ def run(args):
     if args.model:
         from .model import Ollama
         model=Ollama(args.model,limit=1,timeout=60)
-    result=answer(question,args.proposal,model)
+    result=answer(question,args.proposal,model,formulas=args.formula,lab=args.lab)
     print(json.dumps(result,ensure_ascii=True,sort_keys=True) if args.json else explain(result))
     return 0 if result["status"]=="SOLVED" else 3
 
